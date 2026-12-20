@@ -88,7 +88,7 @@ const meta = {
     label: "Full name",
     variant: "simple",
     size: "md",
-    tone: "neutral",
+    tone: "primary",
     type: "text",
     invalid: false,
     disabled: false,

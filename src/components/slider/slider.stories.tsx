@@ -45,7 +45,7 @@ const meta = {
     orientation: "horizontal",
     track: "normal",
     valueLabelDisplay: "auto",
-    tone: "neutral",
+    tone: "primary",
     size: "md",
     disabled: false,
     showLabels: false,

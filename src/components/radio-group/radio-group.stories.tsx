@@ -39,7 +39,7 @@ const meta = {
     options: CONTACT,
     orientation: "vertical",
     size: "md",
-    tone: "neutral",
+    tone: "primary",
   },
 } satisfies Meta<typeof RadioGroup>;
 

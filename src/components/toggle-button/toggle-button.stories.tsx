@@ -35,7 +35,7 @@ const meta = {
   args: {
     children: "Bold",
     variant: "outline",
-    tone: "neutral",
+    tone: "primary",
     size: "md",
     defaultPressed: false,
     disabled: false,

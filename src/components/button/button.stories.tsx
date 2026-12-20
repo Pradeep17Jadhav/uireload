@@ -39,7 +39,7 @@ const meta = {
   args: {
     children: "Save",
     variant: "outline",
-    tone: "neutral",
+    tone: "primary",
     size: "md",
   },
 } satisfies Meta<typeof Button>;

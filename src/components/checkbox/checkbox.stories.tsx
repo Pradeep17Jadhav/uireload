@@ -37,7 +37,7 @@ const meta = {
     id: "terms",
     label: "Email me about new releases",
     size: "md",
-    tone: "neutral",
+    tone: "primary",
     labelPosition: "end",
   },
 } satisfies Meta<typeof Checkbox>;

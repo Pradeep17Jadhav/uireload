@@ -1,21 +1,30 @@
 /*
- * Textbox styles.
+ * Textbox.
  *
- * Every dimension comes from a `--uir-control-*` token, so this file has no hardcoded
- * sizes. The colours come from a per-tone role set declared here, because
- * `--uir-textbox-*` is used by one component only and `docs/foundations.md` section 11
- * step 7 says such a token belongs in the component's own stylesheet rather than in
- * `tokens.css`.
+ * Four treatments of one field:
+ *
+ *   simple    label above, bordered box. The default and the most legible.
+ *   outlined  bordered box, the label rests inside and floats into a notch cut in the top border.
+ *   filled    soft filled box, the label rests inside and floats to the top of the box.
+ *   regular   underline only, the label floats the same way as `filled`.
+ *
+ * The floating variants hide the placeholder while the label rests where the placeholder
+ * would be drawn, so the two can never print over each other: the placeholder appears only
+ * once the label has floated (on focus) and the field is still empty.
+ *
+ * Focus: a mouse click gives a tone border and a soft halo (`:focus-within`); keyboard focus
+ * gives the library's offset ring (`:focus-visible`), never both.
+ *
+ * Component tokens:
+ *   declared here, re-pointed by tone and invalid:
+ *     --uir-textbox-border, --uir-textbox-border-hover, --uir-textbox-ring,
+ *     --uir-textbox-helper, --uir-textbox-fill
+ *   read with fallbacks, never declared:
+ *     --uir-textbox-radius, --uir-textbox-bg, --uir-textbox-notch-bg,
+ *     --uir-textbox-label-color, --uir-textbox-halo
  */
 
 @layer uireload.components {
-  /*
-   * Scoped rather than global. The library ships no reset, so nothing can be assumed: an
-   * author's own `box-sizing: content-box` would otherwise add 2px to every field's
-   * height, and this control's whole reason for existing is that its height matches the
-   * button beside it. Adornment content belongs to the consumer, so it is deliberately
-   * not listed here.
-   */
   .uir-textbox,
   .uir-textbox__label,
   .uir-textbox__control,
@@ -24,58 +33,40 @@
     box-sizing: border-box;
   }
 
-  /* ---- Root ---------------------------------------------------------- */
-
   .uir-textbox {
+    --uir-textbox-border: color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border));
+    --uir-textbox-border-hover: color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border));
+    --uir-textbox-ring: var(--uir-tone-border);
+    --uir-textbox-helper: var(--uir-text-muted);
+    --uir-textbox-fill: var(--uir-surface-sunken);
+
+    /* Private geometry, set per size. */
+    --_h: var(--uir-control-height-md);
+    --_pad-inline: var(--uir-control-pad-inline-md);
+    --_font: var(--uir-control-font-size-md);
+    --_icon: var(--uir-icon-size-md);
+    --_label-space: calc(var(--uir-control-font-size-xs) * 1.35 + 0.125rem);
+
     display: inline-flex;
     flex-direction: column;
     font-family: var(--uir-font-family);
-    /* A field is as wide as its label or its value, never wider than its container. */
+    gap: 0.375rem;
     max-inline-size: 100%;
-
-    /*
-     * The control's outer height, matching `Button`'s outer height for the same size.
-     *
-     * `Button` sets a content-box `block-size` and adds its own 1px borders, so its total
-     * is the token plus 2px. This control is `border-box` and has block padding, so
-     * without this it would come out 2px shorter than the button in the same row. The
-     * arithmetic is stated once, here, rather than repeated per size.
-     */
-    --uir-textbox-height: calc(var(--uir-control-height-md) + var(--uir-control-border-width) * 2);
-
-    /*
-     * The floating label's geometry, derived rather than measured.
-     *
-     * `--uir-textbox-label-lift` is half the floated label's own line box, which is what puts the label's
-     * vertical centre exactly on the control's top edge. Deriving it from `--uir-control-font-size-xs` and
-     * `--uir-line-height` means a change to either moves the label with it, instead of leaving a magic
-     * number that no longer points at the top edge.
-     *
-     * `--uir-textbox-label-rest` is where the label sits before it floats: the control's own block padding,
-     * which is exactly where the input's line box begins. That is why the label and the value share a
-     * baseline at rest rather than merely looking roughly aligned.
-     */
-    --uir-textbox-label-lift: calc(var(--uir-control-font-size-xs) * var(--uir-line-height) / -2);
-    --uir-textbox-label-rest: var(--uir-control-pad-block-md);
-
-    /*
-     * The notch. The label's background has to be opaque and identical to whatever is behind it, or the
-     * control's own border shows through the text. `--uir-textbox-label-bg` is therefore set per variant
-     * to that variant's surface, rather than to a single shared colour that would be wrong for three of the
-     * four.
-     */
-    --uir-textbox-label-bg: var(--uir-surface);
-    --uir-textbox-notch-pad: var(--uir-space-xs);
+    min-inline-size: 0;
   }
 
   .uir-textbox[data-size="sm"] {
-    --uir-textbox-height: calc(var(--uir-control-height-sm) + var(--uir-control-border-width) * 2);
-    --uir-textbox-label-rest: var(--uir-control-pad-block-sm);
+    --_h: var(--uir-control-height-sm);
+    --_pad-inline: var(--uir-control-pad-inline-sm);
+    --_font: var(--uir-control-font-size-sm);
+    --_icon: var(--uir-icon-size-sm);
   }
 
   .uir-textbox[data-size="lg"] {
-    --uir-textbox-height: calc(var(--uir-control-height-lg) + var(--uir-control-border-width) * 2);
-    --uir-textbox-label-rest: var(--uir-control-pad-block-lg);
+    --_h: var(--uir-control-height-lg);
+    --_pad-inline: var(--uir-control-pad-inline-lg);
+    --_font: var(--uir-control-font-size-lg);
+    --_icon: var(--uir-icon-size-lg);
   }
 
   .uir-textbox[data-full-width] {
@@ -83,203 +74,265 @@
     inline-size: 100%;
   }
 
-  /*
-   * Room above the control for the floated label.
-   *
-   * Reserved statically, on the root, rather than by the label itself. The label is absolutely positioned
-   * and therefore out of flow, so without this it would be drawn over whatever the field's previous sibling
-   * is. Because the reservation does not change between the resting and floated states, the field does not
-   * move when the label lifts — which is the whole point of a floating label that does not reflow the page.
-   *
-   * `padding-block-start` rather than `margin-block-start`, because a margin would collapse with an
-   * adjacent sibling's margin and put the field's position at the mercy of whatever is above it.
-   */
-  .uir-textbox[data-variant="outlined"],
-  .uir-textbox[data-variant="filled"],
-  .uir-textbox[data-variant="regular"] {
-    padding-block-start: var(--uir-textbox-label-lift);
+  /* ---- Tone and validity ------------------------------------------------ */
+
+  .uir-textbox[data-tone="neutral"] {
+    --uir-textbox-ring: var(--uir-focus-ring-color);
   }
 
-  /* ---- Label --------------------------------------------------------- */
+  .uir-textbox:is(
+    [data-tone="success"],
+    [data-tone="warning"],
+    [data-tone="danger"],
+    [data-tone="info"]
+  ) {
+    --uir-textbox-border: var(--uir-tone-border);
+    --uir-textbox-helper: var(--uir-tone-text);
+  }
 
-  /*
-   * Clickable, because a native `<label for>` is: pressing it focuses the field. `cursor:
-   * default` rather than `pointer`, since it is a label and not a command.
-   */
+  .uir-textbox[data-invalid] {
+    --uir-textbox-border: var(--uir-danger);
+    --uir-textbox-border-hover: var(--uir-danger-hover);
+    --uir-textbox-ring: var(--uir-danger);
+    --uir-textbox-helper: var(--uir-danger-text);
+    --uir-textbox-fill: var(--uir-danger-soft);
+  }
+
+  /* ---- Label ------------------------------------------------------------ */
+
   .uir-textbox__label {
-    color: var(--uir-text);
+    color: var(--uir-textbox-label-color, var(--uir-text));
     cursor: default;
-    font-size: var(--uir-control-font-size-md);
-    font-weight: var(--uir-control-font-weight);
-    line-height: var(--uir-line-height);
-  }
-
-  .uir-textbox[data-size="sm"] .uir-textbox__label {
     font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
   }
 
   .uir-textbox[data-size="lg"] .uir-textbox__label {
-    font-size: var(--uir-control-font-size-lg);
+    font-size: var(--uir-control-font-size-md);
   }
 
-  /* ---- Floating label ------------------------------------------------ */
+  /* The required asterisk is the one decorative glyph in the label: give it the danger hue. */
+  .uir-textbox__label > [aria-hidden="true"] {
+    color: var(--uir-danger-text);
+  }
 
-  /*
-   * The integrated variants share one label treatment, so it is written once against the three of them
-   * rather than three times. `:is()` is used instead of a selector list because the same three appear again
-   * for the floated state, and one named grouping is easier to keep in step than six comma-separated
-   * selectors.
-   */
+  /* ---- Control ---------------------------------------------------------- */
+
+  .uir-textbox__control {
+    align-items: center;
+    background-color: var(--uir-textbox-bg, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid var(--uir-textbox-border);
+    border-radius: var(--uir-textbox-radius, var(--uir-control-radius));
+    box-shadow: var(--uir-shadow-xs);
+    color: var(--uir-text);
+    cursor: text;
+    display: flex;
+    font-size: var(--_font);
+    gap: var(--uir-control-gap);
+    line-height: var(--uir-line-height);
+    min-block-size: var(--_h);
+    min-inline-size: var(--uir-control-min-width);
+    padding-block: 0;
+    padding-inline: var(--_pad-inline);
+    position: relative;
+    transition:
+      background-color var(--uir-duration) var(--uir-easing),
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-textbox[data-variant="filled"] .uir-textbox__control {
+    background-color: var(--uir-textbox-fill);
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .uir-textbox[data-variant="regular"] .uir-textbox__control {
+    background-color: transparent;
+    border-color: transparent;
+    border-block-end-color: var(--uir-textbox-border);
+    border-radius: 0;
+    box-shadow: none;
+    padding-inline: 0.125rem;
+  }
+
+  .uir-textbox[data-variant="outlined"] .uir-textbox__control {
+    background-color: var(--uir-textbox-bg, var(--uir-background));
+  }
+
+  /* The floating variants are taller, to hold the floated label inside the box. */
+  .uir-textbox:is([data-variant="filled"], [data-variant="regular"]) .uir-textbox__control {
+    min-block-size: calc(var(--_h) + 0.875rem);
+    padding-block: 0.25rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-textbox:not([data-disabled], [data-readonly]) .uir-textbox__control:hover {
+      border-color: var(--uir-textbox-border-hover);
+    }
+
+    .uir-textbox[data-variant="filled"]:not([data-disabled], [data-readonly])
+      .uir-textbox__control:hover {
+      background-color: color-mix(in srgb, var(--uir-text) 6%, var(--uir-textbox-fill));
+      border-color: transparent;
+    }
+
+    .uir-textbox[data-variant="regular"]:not([data-disabled], [data-readonly])
+      .uir-textbox__control:hover {
+      border-color: transparent;
+      border-block-end-color: var(--uir-textbox-border-hover);
+    }
+  }
+
+  /* Pointer focus: the tone border and a soft halo. No outline here, by design. */
+  .uir-textbox:not([data-readonly]) .uir-textbox__control:focus-within {
+    border-color: var(--uir-textbox-ring);
+    box-shadow: 0 0 0 3px
+      var(--uir-textbox-halo, color-mix(in srgb, var(--uir-textbox-ring) 22%, transparent));
+  }
+
+  .uir-textbox[data-variant="filled"]:not([data-readonly]) .uir-textbox__control:focus-within {
+    background-color: var(--uir-textbox-bg, var(--uir-surface-raised));
+  }
+
+  .uir-textbox[data-variant="regular"]:not([data-readonly]) .uir-textbox__control:focus-within {
+    border-color: transparent;
+    border-block-end-color: var(--uir-textbox-ring);
+    box-shadow: inset 0 -1px 0 0 var(--uir-textbox-ring);
+  }
+
+  /* Keyboard focus: the library ring, offset outside the border. */
+  .uir-textbox__control:has(.uir-textbox__input:focus-visible) {
+    outline: var(--uir-focus-ring-width) solid var(--uir-textbox-ring);
+    outline-offset: var(--uir-focus-ring-offset);
+    transition-duration: 0ms;
+  }
+
+  @supports selector(:has(:focus-visible)) {
+    .uir-textbox__input:focus-visible {
+      outline: none;
+    }
+  }
+
+  /* ---- Input ------------------------------------------------------------ */
+
+  .uir-textbox__input {
+    /* The 24px minimum target, on the element the pointer actually hits. */
+    min-block-size: var(--uir-control-height-sm);
+    background: none;
+    border: 0;
+    color: inherit;
+    flex: 1 1 auto;
+    font: inherit;
+    inline-size: 100%;
+    margin: 0;
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .uir-textbox:is([data-variant="filled"], [data-variant="regular"]) .uir-textbox__input {
+    padding-block-start: var(--_label-space);
+  }
+
+  .uir-textbox__input::placeholder {
+    color: var(--uir-text-muted);
+    opacity: 1;
+    transition: color var(--uir-duration) var(--uir-easing);
+  }
+
+  /* The one rule that keeps label and placeholder from printing over each other. */
+  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"]):not(
+      [data-populated]
+    )
+    .uir-textbox__control:not(:focus-within)
+    .uir-textbox__input::placeholder {
+    color: transparent;
+  }
+
+  .uir-textbox[data-multiline] .uir-textbox__control {
+    align-items: flex-start;
+    min-block-size: calc(var(--_h) * 2 + 1rem);
+    padding-block: var(--uir-control-pad-block-md);
+  }
+
+  .uir-textbox[data-multiline] .uir-textbox__input {
+    resize: vertical;
+  }
+
+  .uir-textbox[data-autosize] .uir-textbox__control {
+    min-block-size: var(--_h);
+  }
+
+  .uir-textbox[data-autosize] .uir-textbox__input {
+    resize: none;
+  }
+
+  /* ---- Floating label ----------------------------------------------------- */
+
   .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"]) {
-    /*
-     * The control is the label's containing block.
-     *
-     * Without this the label would position against the root, and `--uir-textbox-label-lift` - which is
-     * derived from the label's own line box - would then be measured from the wrong edge. The root also
-     * reserves the space above the control; this is what puts the label *into* that reservation.
-     */
-    --uir-textbox-label-inline: var(--uir-control-pad-inline-md);
+    --_label-inline: var(--_pad-inline);
   }
 
-  .uir-textbox[data-size="sm"]:is(
-      [data-variant="outlined"],
-      [data-variant="filled"],
-      [data-variant="regular"]
-    ) {
-    --uir-textbox-label-inline: var(--uir-control-pad-inline-sm);
+  .uir-textbox[data-variant="regular"] {
+    --_label-inline: 0.125rem;
   }
 
-  .uir-textbox[data-size="lg"]:is(
-      [data-variant="outlined"],
-      [data-variant="filled"],
-      [data-variant="regular"]
-    ) {
-    --uir-textbox-label-inline: var(--uir-control-pad-inline-lg);
-  }
-
-  /*
-   * The label clears a start adornment.
-   *
-   * The label is absolutely positioned, so it takes no part in the flex layout that places the adornment
-   * before the input. Left at the control's own padding it began at exactly the adornment's inline edge -
-   * measured in a browser at `left 53` for both, across the same vertical band, so the adornment and the
-   * label text were drawn on top of each other.
-   *
-   * The reservation is the adornment's largest plausible width plus the control's own gap, both from tokens.
-   * A narrower adornment - a `$` glyph rather than a 20px icon - therefore leaves a slightly wider gap
-   * instead of an overlap, which is the right way round: a gap is invisible and a collision is not.
-   *
-   * Sized from `--uir-icon-size-*` rather than measured, because measuring would need a layout pass and a
-   * resize observer to stay correct - a runtime cost, and a second source of truth for a box the browser
-   * already knows the size of.
-   */
   .uir-textbox[data-has-start-adornment]:is(
       [data-variant="outlined"],
       [data-variant="filled"],
       [data-variant="regular"]
     ) {
-    --uir-textbox-label-inline: calc(
-      var(--uir-control-pad-inline-md) + var(--uir-icon-size-md) + var(--uir-control-gap)
-    );
+    --_label-inline: calc(var(--_pad-inline) + var(--_icon) + var(--uir-control-gap));
   }
 
-  .uir-textbox[data-size="sm"][data-has-start-adornment]:is(
-      [data-variant="outlined"],
-      [data-variant="filled"],
-      [data-variant="regular"]
-    ) {
-    --uir-textbox-label-inline: calc(
-      var(--uir-control-pad-inline-sm) + var(--uir-icon-size-sm) + var(--uir-control-gap)
-    );
+  /* The outlined label pokes above the box by half its floated height. */
+  .uir-textbox[data-variant="outlined"]:has(.uir-textbox__label) {
+    padding-block-start: calc(var(--uir-control-font-size-xs) * var(--uir-line-height-tight) / 2);
   }
 
-  .uir-textbox[data-size="lg"][data-has-start-adornment]:is(
-      [data-variant="outlined"],
-      [data-variant="filled"],
-      [data-variant="regular"]
-    ) {
-    --uir-textbox-label-inline: calc(
-      var(--uir-control-pad-inline-lg) + var(--uir-icon-size-lg) + var(--uir-control-gap)
-    );
-  }
-
-  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
-    .uir-textbox__control {
-    position: relative;
-  }
-
-  /*
-   * The resting label.
-   *
-   * Absolutely positioned in both states, never in flow. That is what makes the transition free of reflow:
-   * an in-flow label would have to be removed from the flow to float, and the field would change height as
-   * it did. Here the label simply moves within a reservation the root already made.
-   *
-   * It rests at `translate: 0 var(--uir-textbox-label-rest)`, which is the control's own block padding -
-   * exactly where the input's line box begins. That is why the label and the value share a baseline at rest
-   * rather than merely looking roughly aligned.
-   */
   .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
     .uir-textbox__label {
-    color: var(--uir-text-muted);
-    font-size: var(--uir-control-font-size-md);
-    /*
-     * The resting label keeps the control's own weight rather than gaining or losing one when it floats.
-     * A label that changed weight as well as size and position would be three simultaneous changes, and the
-     * weight is the one a user is least likely to read as "this is now the title".
-     */
-    font-weight: var(--uir-control-font-weight);
-    inset-block-start: 0;
-    inset-inline-start: var(--uir-textbox-label-inline);
-    position: absolute;
-    translate: 0 var(--uir-textbox-label-rest);
-    /*
-     * `white-space: nowrap` so a long label truncates with an ellipsis rather than wrapping to a second
-     * line inside a box one line high. The full text is still the accessible name, so nothing is lost to a
-     * screen reader; it is the sighted truncation that is deliberate.
-     */
-    max-inline-size: calc(100% - var(--uir-textbox-label-inline) * 2);
+    color: var(--uir-textbox-label-color, var(--uir-text-muted));
+    font-size: var(--_font);
+    font-weight: var(--uir-font-weight-regular);
+    inset-block-start: 50%;
+    inset-inline-start: var(--_label-inline);
+    line-height: var(--uir-line-height-tight);
+    max-inline-size: calc(100% - var(--_label-inline) - var(--_pad-inline));
     overflow: hidden;
+    pointer-events: none;
+    position: absolute;
     text-overflow: ellipsis;
+    transform-origin: 0 0;
     transition:
       color var(--uir-duration) var(--uir-easing),
       font-size var(--uir-duration) var(--uir-easing),
+      inset-block-start var(--uir-duration) var(--uir-easing),
+      inset-inline-start var(--uir-duration) var(--uir-easing),
       translate var(--uir-duration) var(--uir-easing);
+    translate: 0 -50%;
     white-space: nowrap;
+    z-index: 1;
   }
 
-  .uir-textbox[data-size="sm"]:is(
+  /* A textarea's resting label sits on its first line, not in the middle of the box. */
+  .uir-textbox[data-multiline]:is(
       [data-variant="outlined"],
       [data-variant="filled"],
       [data-variant="regular"]
     )
     .uir-textbox__label {
-    font-size: var(--uir-control-font-size-sm);
+    inset-block-start: calc(var(--uir-control-pad-block-md) + 0.125rem);
+    translate: 0 0;
   }
 
-  .uir-textbox[data-size="lg"]:is(
-      [data-variant="outlined"],
-      [data-variant="filled"],
-      [data-variant="regular"]
-    )
+  .uir-textbox[data-multiline]:is([data-variant="filled"], [data-variant="regular"])
     .uir-textbox__label {
-    font-size: var(--uir-control-font-size-lg);
+    inset-block-start: calc(var(--uir-control-pad-block-md) + var(--_label-space));
   }
 
-  /*
-   * The floated label: focused, or populated.
-   *
-   * `:focus-within` here and `:has(:focus-visible)` for the focus ring is not an inconsistency. The ring is
-   * a focus *indicator*, and `docs/accessibility.md` rule 4 requires one to be keyboard-only, so it keys off
-   * `:focus-visible`. The label's position is not an indicator - it is the field restating what it is, and
-   * a label that stayed put while the field was focused would leave an empty field looking like a filled
-   * one. Every floating-label implementation moves the label on click for that reason.
-   *
-   * `[data-populated]` is the other half, and it is emitted by the component from the value it already
-   * holds rather than tracked separately. `:placeholder-shown` would have covered the common case, but only
-   * when a `placeholder` happened to be supplied, and a label that floated conditionally on an unrelated
-   * prop would stop floating the moment that prop was omitted.
-   */
+  /* Floated: on focus (pointer or keyboard) or once the field has a value. */
   .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
     .uir-textbox__control:focus-within
     .uir-textbox__label,
@@ -289,413 +342,64 @@
       [data-variant="regular"]
     )[data-populated]
     .uir-textbox__label {
-    color: var(--uir-textbox-ring);
     font-size: var(--uir-control-font-size-xs);
-    translate: 0 var(--uir-textbox-label-lift);
+    font-weight: var(--uir-font-weight-medium);
   }
 
-  /*
-   * The notch, for `outlined` only.
-   *
-   * The label straddles the control's top border, so its background has to be opaque and identical to the
-   * control's or the border shows through the glyphs. `padding-inline` widens the painted area past the
-   * text, and `inset-inline-start` is pulled back by the same amount so the *text* still lines up with the
-   * input's text. The negative offset is on a custom property rather than written as `calc(-1 * …)` at the
-   * use site so that the two cannot drift apart.
-   */
-  .uir-textbox[data-variant="outlined"] .uir-textbox__label {
-    background-color: var(--uir-textbox-label-bg);
-    border-start-start-radius: var(--uir-radius-small);
-    border-start-end-radius: var(--uir-radius-small);
-    padding-inline: var(--uir-textbox-notch-pad);
+  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
+    .uir-textbox__control:focus-within
+    .uir-textbox__label {
+    color: var(--uir-textbox-label-color, var(--uir-textbox-ring));
   }
 
-  /*
-   * The same pull-back, floated.
-   *
-   * Written as its own rule rather than folded into the shared floated selector, because it only applies to
-   * `outlined` - the other two have no painted notch to widen. Splitting it out is what keeps the shared
-   * floated rule free of variant exceptions.
-   */
-  .uir-textbox[data-variant="outlined"] .uir-textbox__control:focus-within .uir-textbox__label,
-  .uir-textbox[data-variant="outlined"][data-populated] .uir-textbox__label {
-    inset-inline-start: calc(var(--uir-textbox-label-inline) - var(--uir-textbox-notch-pad));
+  .uir-textbox[data-tone="neutral"]:not([data-invalid])
+    .uir-textbox__control:focus-within
+    .uir-textbox__label {
+    color: var(--uir-textbox-label-color, var(--uir-primary-text));
   }
 
-  /*
-   * `filled` and `regular` have no top border to clear, so their labels float without a painted background.
-   *
-   * Stated rather than left to the absence of the `outlined` rule, because "it looks right" here depends on
-   * a border not existing - and a future change that gave `filled` a top border would silently put a
-   * border through its label.
-   */
-  .uir-textbox:is([data-variant="filled"], [data-variant="regular"]) .uir-textbox__label {
-    background-color: transparent;
-  }
-
-  /* ---- Reduced motion ------------------------------------------------ */
-
-  /*
-   * The label still moves; it just arrives instantly.
-   *
-   * Suppressing the *transition* rather than the *movement* is the point. A floating label has to be in one
-   * place or the other - if it stayed at the resting position while the field was focused, the field would
-   * look empty with a placeholder in it, which is a different and much worse bug. So the end states are
-   * unchanged and only the animation between them is removed.
-   */
-  @media (prefers-reduced-motion: reduce) {
-    .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
-      .uir-textbox__label {
-      transition: none;
-    }
-  }
-
-  /* ---- Control ------------------------------------------------------- */
-
-  /*
-   * The control sets the type scale and the input inherits it. Sizing the text on the
-   * wrapper rather than on the input means a consumer overriding font size on
-   * `.uir-textbox` moves the label, the value and the placeholder together.
-   */
-  .uir-textbox__control {
-    align-items: center;
-    background-color: transparent;
-    border: var(--uir-control-border-width) solid var(--uir-textbox-border);
-    border-radius: var(--uir-control-radius);
-    color: var(--uir-text);
-    display: flex;
-    font-size: var(--uir-control-font-size-md);
-    gap: var(--uir-control-gap);
-    justify-content: flex-start;
-    line-height: var(--uir-line-height);
-    /*
-     * `min-block-size`, never `block-size`: a multiline field must be able to grow with
-     * its `rows`, and a single-line field whose content is taller than the minimum
-     * (a long value in a zoomed layout) must be able to grow too.
-     */
-    min-block-size: var(--uir-textbox-height);
-    /*
-     * `min-inline-size` rather than `inline-size`, so `fullWidth` is the flex parent's
-     * job and the inner control stays free to size itself.
-     */
-    min-inline-size: var(--uir-control-min-width);
-    padding-block: var(--uir-control-pad-block-md);
-    padding-inline: var(--uir-control-pad-inline-md);
-    transition:
-      background-color var(--uir-duration) var(--uir-easing),
-      border-color var(--uir-duration) var(--uir-easing);
-  }
-
-  .uir-textbox[data-size="sm"] .uir-textbox__control {
-    font-size: var(--uir-control-font-size-sm);
-    padding-block: var(--uir-control-pad-block-sm);
-    padding-inline: var(--uir-control-pad-inline-sm);
-  }
-
-  .uir-textbox[data-size="lg"] .uir-textbox__control {
-    font-size: var(--uir-control-font-size-lg);
-    padding-block: var(--uir-control-pad-block-lg);
-    padding-inline: var(--uir-control-pad-inline-lg);
-  }
-
-  /* ---- Emphasis ------------------------------------------------------ */
-
-  /*
-   * Four variants, and the axis is a field's own: how the box is drawn, and whether the label is
-   * integrated into it.
-   *
-   * `simple` is the classic separate-label field and is the default, so the most unsurprising rendering is
-   * also the one a caller gets without asking. The other three integrate the label and share everything
-   * below `fill`, because once the label is inside the box the box treatments stop being independent
-   * decisions - the label's resting position has to sit on the box's surface, whichever surface that is.
-   */
-  .uir-textbox[data-variant="simple"] .uir-textbox__control {
-    background-color: transparent;
-    border-color: var(--uir-textbox-border);
-  }
-
-  /*
-   * `outlined`: the bordered box, with the label floating over its top edge.
-   *
-   * The background is made opaque here even though `simple` is transparent, and that is not a cosmetic
-   * choice. The floating label sits *on* the border, so the label needs a background to paint over that
-   * border with; a transparent control would leave the border showing through the label's own glyphs. The
-   * alternative - a transparent label - means the border cuts straight through the text.
-   */
-  .uir-textbox[data-variant="outlined"] .uir-textbox__control {
-    background-color: var(--uir-surface);
-    border-color: var(--uir-textbox-border);
-  }
-
-  .uir-textbox[data-variant="outlined"] {
-    --uir-textbox-label-bg: var(--uir-surface);
-  }
-
-  /*
-   * `filled`: a filled surface with no box border and a strong bottom edge.
-   *
-   * The label floats to the top edge, where there is no horizontal border to cut through it, so it needs
-   * no notch and no opaque background of its own - it is simply painted on the fill. That is what makes
-   * this variant one rule lighter than `outlined` rather than a copy of it.
-   */
-  .uir-textbox[data-variant="filled"] .uir-textbox__control {
-    background-color: var(--uir-textbox-fill);
-    /*
-     * A transparent block-start border, not `border: 0`.
-     *
-     * The field has to be the same height across all four variants or a form drawn in one variant and a
-     * button drawn in another will not line up. `border: 0` plus a single block-end border saves 1px
-     * against `outlined`'s four sides, and 1px is exactly the kind of difference that reads as "something is
-     * off" without being identifiable. Measured in a browser: 38.6px against 39.6px.
-     */
-    border: var(--uir-control-border-width) solid transparent;
-    border-block-end-color: var(--uir-textbox-border);
-    border-start-start-radius: var(--uir-control-radius);
-    border-start-end-radius: var(--uir-control-radius);
-  }
-
-  /*
-   * `regular`: an underline and nothing else.
-   *
-   * No background and no box, so the resting label has nothing to sit on and the floated one has no border
-   * to clear. Deliberately the lightest field in the family: it should read as "type here" rather than as
-   * a container.
-   */
-  .uir-textbox[data-variant="regular"] .uir-textbox__control {
-    background-color: transparent;
-    /* Transparent on the other three sides, for the same 1px reason as `filled` above. */
-    border: var(--uir-control-border-width) solid transparent;
-    border-block-end-color: var(--uir-textbox-border);
-  }
-
-  /* ---- Intent -------------------------------------------------------- */
-
-  /*
-   * A field's tone supplies five roles, so a new tone is five declarations here and
-   * nothing else changes:
-   *
-   *   --uir-textbox-border        control border at rest
-   *   --uir-textbox-border-hover  control border on hover
-   *   --uir-textbox-ring          focus ring
-   *   --uir-textbox-helper        description text
-   *   --uir-textbox-fill          `solid` background
-   */
-  .uir-textbox[data-tone="neutral"] {
-    /*
-     * `--uir-border-strong` rather than `--uir-border`: the border is a UI component
-     * boundary, so WCAG SC 1.4.11 requires 3:1 against the page and a hairline grey
-     * cannot reach it. Asserted in `tests/contrast.test.ts`.
-     */
-    --uir-textbox-border: var(--uir-border-strong);
-    --uir-textbox-border-hover: var(--uir-text);
-    --uir-textbox-ring: var(--uir-focus-ring-color);
-    --uir-textbox-helper: var(--uir-text-muted);
-    --uir-textbox-fill: var(--uir-surface);
-  }
-
-  .uir-textbox:not([data-tone="neutral"]) {
-    --uir-textbox-border: var(--uir-tone-border);
-    --uir-textbox-border-hover: var(--uir-tone-text);
-    --uir-textbox-ring: var(--uir-tone-border);
-    --uir-textbox-helper: var(--uir-tone-text);
-    --uir-textbox-fill: var(--uir-tone-soft);
-  }
-
-  /*
-   * Validation overrides intent, whatever the tone says.
-   *
-   * Declared after the tone blocks and at the same specificity, so source order is what
-   * makes it win. `tone="positive"` describes an advisory state; once a value has failed
-   * validation that state is no longer true, and a green field claiming "this is fine"
-   * directly above a red error message is worse than no colour at all.
-   *
-   * Not colour-only: the field carries `data-invalid` for CSS and `aria-invalid` for
-   * assistive technology, and the message below it is the text that says what is wrong.
-   * That is what `docs/foundations.md` section 8 requires, and it is why `helperText` is
-   * the documented partner of `invalid`.
-   */
-  .uir-textbox[data-invalid] {
-    --uir-textbox-border: var(--uir-danger);
-    --uir-textbox-border-hover: var(--uir-danger-hover);
-    --uir-textbox-ring: var(--uir-danger);
-    --uir-textbox-helper: var(--uir-danger);
-  }
-
-  .uir-textbox[data-invalid][data-variant="filled"] .uir-textbox__control {
-    background-color: var(--uir-danger-soft);
-  }
-
-  /* ---- Hover --------------------------------------------------------- */
-
-  /*
-   * Gated on a fine pointer with hover, for the same reason as `Button`: a hover state
-   * that persists after a tap is a known mobile annoyance, so every hover rule here is
-   * gates `:hover` the same way with `:not([_is-touch])`.
-   *
-   * A read-only field is excluded, because there is nothing to do about its hover.
-   */
-  @media (hover: hover) and (pointer: fine) {
-    .uir-textbox:not([data-disabled]):not([data-readonly]) .uir-textbox__control:hover {
-      border-color: var(--uir-textbox-border-hover);
-    }
-  }
-
-  /* ---- Focus --------------------------------------------------------- */
-
-  /*
-   * The ring is drawn by the *control*, not by the `<input>`, and offset outwards so a
-   * visible gap separates it from the border.
-   *
-   * The input's own box is the text: `.uir-textbox__input` has `padding: 0`, so it is
-   * exactly the line box, and a ring drawn on it traces 181x26 inside a 207x40 control.
-   * That measured a clearance of -1px between the ring's inner edge and the text — the
-   * ring was drawn *over* the value, not around the field. It also misdescribed the
-   * focusable extent: with an adornment present the ring excluded the adornment, so it
-   * marked less area than the control actually occupies.
-   *
-   * `:has(:focus-visible)` rather than `:focus-within`. `:focus-within` matches on a
-   * mouse click too, which `docs/accessibility.md` rule 4 rules out; `:focus-visible`
-   * keeps the ring keyboard-only, and `:has()` is what puts that state on the wrapper.
-   *
-   * This is also what both references do, and they both put the indication on the field
-   * rather than on the input: one design widens the field's own border via a
-   * a `:focus`-state class, and the other draws an outline on the wrapper via `::after`.
-   *
-   * The offset is the library-wide `--uir-focus-ring-offset`, so the ring lands in the
-   * same place relative to the border as it does on `Button` and `Switch` — which is
-   * what makes a field and a button in one row agree.
-   */
-  .uir-textbox__control:has(.uir-textbox__input:focus-visible) {
-    outline: var(--uir-focus-ring-width) solid var(--uir-textbox-ring);
-    outline-offset: var(--uir-focus-ring-offset);
-    /*
-     * Focusing mid-hover would otherwise animate the border colour while the ring
-     * appeared instantly, which reads as a rendering fault. Same reasoning as `Button`.
-     */
-    transition-duration: 0ms;
-  }
-
-  /*
-   * The input's own ring is suppressed, because two rings is worse than one: the
-   * control's ring and this one would both be drawn, and this one would still be the
-   * one touching the text.
-   *
-   * Suppressing an outline is normally out of scope for this library, so it is gated on
-   * the exact capability the rule above needs. If an engine cannot parse
-   * `:has(:focus-visible)`, the rule above never applies *and* this one does not either,
-   * which leaves the field with a single ring on the input rather than with none. The
-   * gate is what makes the suppression safe, so it must not be dropped.
-   */
-  @supports selector(:has(:focus-visible)) {
-    .uir-textbox__input:focus-visible {
-      outline: none;
-    }
-  }
-
-  /* ---- Input --------------------------------------------------------- */
-
-  .uir-textbox__input {
-    /*
-     * The 24px minimum target, applied to the element the user actually clicks.
-     *
-     * `align-self: stretch` was tried first and does not work here: the control is a flex container
-     * whose own height is content-driven (`min-block-size`, not `block-size`), so there is no
-     * definite cross size for a child to stretch into and the input kept its line-height. At `sm`
-     * that is 22.4px, inside a 32px visible control — the padding above and below the input was not
-     * part of the hit area, and clicking it did nothing.
-     *
-     * A floor on the input is the fix that survives a content-sized parent, and it is invisible for
-     * `md` and `lg`, whose line-heights are already above 24px. At `sm` it grows the field by under
-     * two pixels, which is the cost of meeting WCAG 2.2 SC 2.5.8 as `docs/foundations.md` claims.
-     *
-     * `--uir-control-height-sm` rather than a literal, because that token *is* the 24px minimum and
-     * `tests/target-size.test.ts` asserts it stays at 1.5rem.
-     */
-    min-block-size: var(--uir-control-height-sm);
-    background: none;
-    border: 0;
-    color: inherit;
-    /*
-     * `min-inline-size: 0` is load-bearing. A flex item defaults to `min-width: auto`,
-     * which refuses to shrink below its content, so a long placeholder or a long value
-     * would push the control wider than its container instead of scrolling inside it.
-     */
-    flex: 1 1 auto;
-    font: inherit;
-    inline-size: 100%;
-    margin: 0;
-    min-inline-size: 0;
-    padding: 0;
-  }
-
-  /*
-   * A multiline field gets a starting height of two `lg` controls and grows with `rows`.
-   * `resize: vertical` keeps the browser's resize grip, because a textarea that cannot
-   * be resized by the pointer is a textarea whose height can only be set from JavaScript.
-   * Horizontal resizing is off: it would break the control's width contract with no way
-   * back.
-   */
-  .uir-textbox[data-multiline] .uir-textbox__control {
-    min-block-size: calc(var(--uir-control-height-lg) * 2 + var(--uir-control-border-width) * 2);
-  }
-
-  /*
-   * Auto-sizing: the height is set from the content between `minRows` and `maxRows`, so the
-   * minimum above and the resize grip both give way to it.
-   */
-  .uir-textbox[data-autosize] .uir-textbox__control {
-    min-block-size: var(--uir-control-height-md);
-  }
-
-  .uir-textbox[data-autosize] .uir-textbox__input {
-    resize: none;
-  }
-
-  /*
-   * The integrated variants push a multiline field's text down by one label line, plus the control's gap.
-   *
-   * A single-line field rests its label exactly where the input's line box begins, which is what makes the
-   * two share a baseline. A `<textarea>` has no such single line to align with: its first line starts
-   * directly under the control's padding, so an unadjusted resting label would be drawn on top of it.
-   *
-   * The gap is not decoration. Measured without it, the label's bottom edge and the first line's top edge
-   * landed on exactly the same y - flush, with nothing between them - so the label's descenders and the
-   * text's ascenders met and read as a smudge rather than as two lines.
-   *
-   * The padding goes on the `<textarea>` rather than on the control, so the control's own height is
-   * untouched. The box is already as tall as `rows` makes it, and padding the control would resize the field
-   * instead of only moving the text inside it.
-   */
-  .uir-textbox[data-multiline]:is(
+  .uir-textbox[data-invalid]:is(
       [data-variant="outlined"],
       [data-variant="filled"],
       [data-variant="regular"]
     )
-    .uir-textbox__input {
-    padding-block-start: calc(
-      var(--uir-control-font-size-md) * var(--uir-line-height) + var(--uir-control-gap)
-    );
+    .uir-textbox__label {
+    color: var(--uir-textbox-label-color, var(--uir-danger-text));
   }
 
-  /*
-   * `opacity: 1` on purpose. The browser default is 0.54, which silently drops placeholder
-   * contrast below the value `tests/contrast.test.ts` measures — and a placeholder is
-   * text, so SC 1.4.3 applies to it.
-   */
-  .uir-textbox__input::placeholder {
-    color: var(--uir-text-muted);
-    opacity: 1;
+  /* Outlined floats onto the border; the label's own background cuts the notch. */
+  .uir-textbox[data-variant="outlined"] .uir-textbox__control:focus-within .uir-textbox__label,
+  .uir-textbox[data-variant="outlined"][data-populated] .uir-textbox__label {
+    background-color: var(--uir-textbox-notch-bg, var(--uir-textbox-bg, var(--uir-background)));
+    inset-block-start: calc(var(--uir-control-border-width) * -1);
+    inset-inline-start: calc(var(--_label-inline) - 0.3125rem);
+    padding-inline: 0.3125rem;
+    translate: 0 -50%;
   }
 
-  /* ---- Adornments ---------------------------------------------------- */
+  /* Filled and regular float to the top of the box. */
+  .uir-textbox:is([data-variant="filled"], [data-variant="regular"])
+    .uir-textbox__control:focus-within
+    .uir-textbox__label,
+  .uir-textbox:is([data-variant="filled"], [data-variant="regular"])[data-populated]
+    .uir-textbox__label {
+    inset-block-start: 0.4375rem;
+    translate: 0 0;
+  }
 
-  /*
-   * Decorative by construction: the element sets `aria-hidden`, because an icon beside a
-   * field must not become part of the field's accessible name and must not add a tab
-   * stop either. Anything interactive belongs after the field, as a sibling.
-   */
+  @media (prefers-reduced-motion: reduce) {
+    .uir-textbox__label,
+    .uir-textbox__control,
+    .uir-textbox__input::placeholder {
+      transition: none;
+    }
+  }
+
+  /* ---- Adornments and actions -------------------------------------------- */
+
   .uir-textbox__adornment {
     align-items: center;
+    align-self: center;
     color: var(--uir-text-muted);
     display: inline-flex;
     flex-shrink: 0;
@@ -703,113 +407,56 @@
   }
 
   .uir-textbox__adornment > * {
-    block-size: var(--uir-icon-size-md);
-    inline-size: var(--uir-icon-size-md);
+    block-size: var(--_icon);
+    inline-size: var(--_icon);
   }
 
-  .uir-textbox[data-size="sm"] .uir-textbox__adornment > * {
-    block-size: var(--uir-icon-size-sm);
-    inline-size: var(--uir-icon-size-sm);
-  }
-
-  .uir-textbox[data-size="lg"] .uir-textbox__adornment > * {
-    block-size: var(--uir-icon-size-lg);
-    inline-size: var(--uir-icon-size-lg);
-  }
-
-  /*
-   * The integrated variants give a start adornment a deterministic inline size.
-   *
-   * This is what makes the floating label line up with the text it labels. The label reserves
-   * `padding + icon-size + gap` because it is absolutely positioned and cannot see what the flex layout
-   * actually gave the adornment; the input, by contrast, starts after whatever width the adornment turned
-   * out to be. When the adornment was allowed to size itself - a `$` glyph measured 8.6px against the 20px
-   * reserved - the two disagreed and the label sat 11.4px to the right of the value, which is a far more
-   * visible fault than the collision it replaced.
-   *
-   * Pinning the adornment to `min-inline-size` rather than a fixed one means a wider adornment still wins,
-   * so nothing is clipped; a narrow one is centred in the icon's slot, which is also what makes a field with
-   * a glyph adornment line up with a field using an icon.
-   */
   .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
     .uir-textbox__adornment--start {
     justify-content: flex-start;
-    min-inline-size: var(--uir-icon-size-md);
+    min-inline-size: var(--_icon);
   }
 
-  .uir-textbox[data-size="sm"]:is(
-      [data-variant="outlined"],
-      [data-variant="filled"],
-      [data-variant="regular"]
-    )
-    .uir-textbox__adornment--start {
-    min-inline-size: var(--uir-icon-size-sm);
+  .uir-textbox__control:focus-within .uir-textbox__adornment {
+    color: var(--uir-text);
   }
 
-  .uir-textbox[data-size="lg"]:is(
-      [data-variant="outlined"],
-      [data-variant="filled"],
-      [data-variant="regular"]
-    )
-    .uir-textbox__adornment--start {
-    min-inline-size: var(--uir-icon-size-lg);
-  }
-
-  /* ---- Description --------------------------------------------------- */
-
-  .uir-textbox__helper {
-    color: var(--uir-textbox-helper);
-    font-size: var(--uir-control-font-size-sm);
-    line-height: var(--uir-line-height);
-  }
-
-  /* The reserved row is one line of helper text tall, so a message arriving shifts nothing. */
-  .uir-textbox__helper[data-reserved] {
-    min-block-size: calc(var(--uir-control-font-size-sm) * var(--uir-line-height));
-  }
-
-  /* ---- Actions ------------------------------------------------------- */
-
-  /*
-   * Interactive slots: a clear button, a show-password toggle. Not hidden, so each child
-   * carries its own name. Pulled towards the edge so a ghost `IconButton` sits inside the
-   * border with the same inset as an adornment.
-   */
   .uir-textbox__action {
     align-items: center;
+    align-self: center;
     display: inline-flex;
     flex-shrink: 0;
   }
 
   .uir-textbox__action--end {
-    margin-inline-end: calc(var(--uir-control-gap) * -0.5);
+    margin-inline-end: calc(var(--uir-control-gap) * -0.75);
   }
 
   .uir-textbox__action--start {
-    margin-inline-start: calc(var(--uir-control-gap) * -0.5);
+    margin-inline-start: calc(var(--uir-control-gap) * -0.75);
   }
 
-  /*
-   * The validation message is set at control weight as well as in the danger colour, so
-   * the message explaining the failure is emphasised by more than hue.
-   */
+  /* ---- Helper ------------------------------------------------------------- */
+
+  .uir-textbox__helper {
+    color: var(--uir-textbox-helper);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-textbox__helper[data-reserved] {
+    min-block-size: calc(var(--uir-control-font-size-xs) * var(--uir-line-height));
+  }
+
   .uir-textbox[data-invalid] .uir-textbox__helper {
-    font-weight: var(--uir-control-font-weight);
+    font-weight: var(--uir-font-weight-medium);
   }
 
-  /* ---- Read-only ----------------------------------------------------- */
+  /* ---- Read-only and disabled --------------------------------------------- */
 
-  /*
-   * A read-only field is still a field: focusable, still submitted with the form, and
-   * its value keeps full contrast. Only the background changes, because the affordance is
-   * "you can read this but not type here", and a filled surface says exactly that without
-   * touching the text colour or the 4.5:1 requirement.
-   *
-   * Deliberately not `opacity`, which is what `disabled` uses: dimming the value would
-   * signal that it does not matter, and it does.
-   */
   .uir-textbox[data-readonly] .uir-textbox__control {
     background-color: var(--uir-surface);
+    box-shadow: none;
     cursor: default;
   }
 
@@ -817,17 +464,14 @@
     cursor: default;
   }
 
-  /* ---- Disabled ------------------------------------------------------ */
-
-  /*
-   * `opacity` only, with `pointer-events` deliberately left intact. Setting
-   * sets `pointer-events: none` on disabled controls, which breaks the tooltip that
-   * explains why they are disabled, which is a documented limitation of that approach.
-   * `opacity` with `pointer-events: unset`. A `cursor` gives the affordance without the
-   * side effect.
-   */
   .uir-textbox[data-disabled] .uir-textbox__control {
+    background-color: var(--uir-surface-sunken);
+    box-shadow: none;
     cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-textbox[data-disabled] .uir-textbox__label {
     opacity: var(--uir-disabled-opacity);
   }
 
@@ -835,13 +479,6 @@
     cursor: not-allowed;
   }
 
-  /* ---- Forced colours ------------------------------------------------ */
-
-  /*
-   * In Windows High Contrast the OS replaces the palette, so a field drawn with only a
-   * transparent background and a border colour stops being distinguishable from the page.
-   * The same case is handled in the `forced-colors` block below.
-   */
   @media (forced-colors: active) {
     .uir-textbox__control {
       background-color: Canvas;
@@ -849,28 +486,6 @@
       color: CanvasText;
     }
 
-    /*
-     * The integrated label joins the control in becoming `Canvas`.
-     *
-     * Without this the floated label keeps `--uir-surface` while the control it sits on has become `Canvas`.
-     * In a dark high-contrast theme those are black and near-white respectively, so the label would be a
-     * pale patch straddling the border - which is the precise failure the notch exists to prevent, arriving
-     * through the one media query that replaces both colours it was matched against.
-     *
-     * Applied to `filled` and `regular` too, though their labels are transparent at rest. `Canvas` is what
-     * is behind them in every case, so stating it is correct rather than merely harmless.
-     */
-    /*
-     * The integrated label joins the control in becoming `Canvas`.
-     *
-     * Without this the floated label keeps `--uir-surface` while the control it sits on has become `Canvas`.
-     * In a dark high-contrast theme those are black and near-white respectively, so the label would be a
-     * pale patch straddling the border - which is the precise failure the notch exists to prevent, arriving
-     * through the one media query that replaces both colours it was matched against.
-     *
-     * Applied to `filled` and `regular` too, though their labels are transparent at rest. `Canvas` is what
-     * is behind them in every case, so stating it is correct rather than merely harmless.
-     */
     .uir-textbox__label {
       background-color: Canvas;
     }

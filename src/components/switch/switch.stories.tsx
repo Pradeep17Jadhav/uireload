@@ -38,7 +38,7 @@ const meta = {
     id: "wifi",
     label: "Wi-Fi",
     size: "md",
-    tone: "neutral",
+    tone: "primary",
     labelPosition: "end",
     disabled: false,
     required: false,

@@ -60,7 +60,7 @@ const meta = {
     orientation: "horizontal",
     size: "md",
     variant: "outline",
-    tone: "neutral",
+    tone: "primary",
     disabled: false,
   },
 } satisfies Meta<typeof ToggleButtonGroup>;

@@ -77,7 +77,7 @@ const meta = {
     label: "Deployment region",
     size: "md",
     variant: "outline",
-    tone: "neutral",
+    tone: "primary",
     fullWidth: false,
   },
 } satisfies Meta<typeof SingleSelect>;

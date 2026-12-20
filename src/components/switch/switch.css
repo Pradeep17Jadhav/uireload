@@ -1,11 +1,15 @@
 /*
- * Switch styles.
+ * Switch.
  *
- * Every dimension comes from a `--uir-control-*` token, or from one of the three
- * switch-specific sizes declared on the root. The track-to-handle ratio follows the
- * published track width over handle width, because a switch's
- * readability comes from the handle being visibly displaced at both extremes and those are
- * the reference numbers rather than an invention.
+ * A pill track with a round handle inset by a fixed gap. Off, the track is a visible
+ * neutral grey and the handle is white with a soft shadow; on, the track takes the tone and
+ * the handle slides across. The travel is `track width - track height`, which is exact at
+ * every size because the handle is the track height less twice the inset.
+ *
+ * Component tokens (read with fallbacks, never declared):
+ *   --uir-switch-width, --uir-switch-height, --uir-switch-inset, --uir-switch-gap,
+ *   --uir-switch-track, --uir-switch-track-hover, --uir-switch-track-checked,
+ *   --uir-switch-handle, --uir-switch-label-color
  */
 
 @layer uireload.components {
@@ -17,328 +21,169 @@
     box-sizing: border-box;
   }
 
-  /* ---- Root ---------------------------------------------------------- */
-
   .uir-switch {
-    align-items: center;
-    /*
-     * The three switch-specific dimensions, declared once so nothing downstream repeats
-     * them. `position: relative` is what lets the invisible input cover the whole control.
-     */
-    --uir-switch-track-width: 2.5rem;
-    --uir-switch-track-height: var(--uir-control-height-sm);
-    /* Every tone sets this below; the value here only covers a switch with no tone. */
-    --uir-switch-handle-checked: var(--uir-surface);
-    --uir-switch-handle-size: calc(
-      var(--uir-switch-track-height) - var(--uir-control-border-width) * 4
+    --_w: var(--uir-switch-width, 2.25rem);
+    --_h: var(--uir-switch-height, 1.25rem);
+    --_inset: var(--uir-switch-inset, 2px);
+    --_handle: calc(var(--_h) - var(--_inset) * 2);
+    --_off: var(
+      --uir-switch-track,
+      color-mix(in srgb, var(--uir-text) 24%, var(--uir-surface-raised))
     );
+    --_on: var(--uir-switch-track-checked, var(--uir-tone));
+    /* The hit target, not the drawn track: the input is at least this tall at every size. */
+    --uir-switch-track-height: var(--uir-control-height-sm);
 
+    align-items: flex-start;
+    column-gap: var(--uir-switch-gap, 0.625rem);
     display: inline-flex;
-    /* `gap`, never a physical margin, so the row mirrors in RTL with no extra rule. */
-    gap: var(--uir-control-gap);
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-control-font-size-md);
+    line-height: var(--uir-line-height);
     max-inline-size: 100%;
     position: relative;
+    vertical-align: middle;
   }
 
   .uir-switch[data-size="sm"] {
-    --uir-switch-track-width: 2rem;
-    /*
-     * The full `sm` height, with no shrink factor.
-     *
-     * This was `calc(var(--uir-control-height-sm) * 0.875)`, which is 21px, and it contradicted
-     * `docs/foundations.md`: "All three heights are at least 1.5rem (24px), satisfying WCAG 2.2
-     * SC 2.5.8 Target Size (Minimum)", and shrinking a target size below 24px is an error. The
-     * invisible `<input>` covers the whole control, so a 21px track produced a 22px interactive
-     * target, below the minimum the library documents itself as meeting.
-     *
-     * `sm` is therefore narrower than `md` but the same height, which is the honest expression of
-     * "dense": less horizontal space, same target.
-     */
     --uir-switch-track-height: var(--uir-control-height-sm);
+    --_w: var(--uir-switch-width, 1.875rem);
+    --_h: var(--uir-switch-height, 1.0625rem);
+
+    column-gap: var(--uir-switch-gap, 0.5rem);
+    font-size: var(--uir-control-font-size-sm);
   }
 
   .uir-switch[data-size="lg"] {
-    --uir-switch-track-width: 3rem;
     --uir-switch-track-height: var(--uir-control-height-lg);
+    --_w: var(--uir-switch-width, 2.75rem);
+    --_h: var(--uir-switch-height, 1.5rem);
+
+    column-gap: var(--uir-switch-gap, 0.75rem);
+    font-size: var(--uir-control-font-size-lg);
   }
 
-  /*
-   * `labelPosition` is a logical direction, so this single rule is all RTL needs: it puts
-   * the label first in a right-to-left row, which is what `start` means there.
-   */
   .uir-switch[data-label-position="start"] {
     flex-direction: row-reverse;
   }
 
-  /* ---- Input --------------------------------------------------------- */
-
-  /*
-   * The native checkbox carries focus, form participation, the Space key and `:checked`, so
-   * it cannot be `display: none` — that would remove it from the tab order and from form
-   * submission. It is made invisible and laid over the control instead, so what the user
-   * clicks *is* the element that is clicked.
-   *
-   * `appearance: none` stops the browser's default checkbox being painted on top of the
-   * custom track.
-   */
+  /* The input covers the track, so focus and the pointer land on the control. */
   .uir-switch__input {
     appearance: none;
     background: none;
+    block-size: max(var(--_h), var(--uir-switch-track-height));
     border: 0;
     cursor: pointer;
-    /*
-     * Absolutely positioned to the root's box, so the entire control is one hit target.
-     * Without this a click on the far end of the track would miss the input, and a
-     * consumer's `user.click(track)` would silently do nothing.
-     */
-    inset: 0;
-    inline-size: 100%;
+    inline-size: var(--_w);
+    inset-block-start: calc((1lh - max(var(--_h), var(--uir-switch-track-height))) / 2);
+    inset-inline-start: 0;
     margin: 0;
     opacity: 0;
     position: absolute;
+    z-index: 1;
   }
 
-  /*
-   * The ring is drawn on the input, which is the element that actually has focus, and an
-   * `outline` still traces a transparent element's box — which is the root's box. So the
-   * ring appears around the whole control, with no wrapper ring and no second outline
-   * underneath it.
-   */
-  .uir-switch__input:focus-visible {
-    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
-    outline-offset: var(--uir-focus-ring-offset);
-    transition-duration: 0ms;
+  .uir-switch[data-label-position="start"] .uir-switch__input {
+    inset-inline: auto 0;
   }
 
   .uir-switch__input:disabled {
     cursor: not-allowed;
   }
 
-  /* ---- Track --------------------------------------------------------- */
-
   .uir-switch__track {
     align-items: center;
-    background-color: var(--uir-switch-track);
-    border: var(--uir-control-border-width) solid var(--uir-switch-track-border);
-    border-radius: calc(var(--uir-control-radius) * 2);
-    display: flex;
+    background-color: var(--_off);
+    block-size: var(--_h);
+    border-radius: var(--uir-radius-pill);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
+    display: inline-flex;
     flex-shrink: 0;
-    /*
-     * The padding is what the handle's travel is measured against, and it is symmetric so
-     * the handle sits centred at rest and stops short of the rounded ends. This is why
-     * `--uir-switch-handle-size` subtracts four border widths: two for the track's own
-     * border, two for this inset.
-     */
-    padding: calc(var(--uir-control-border-width) * 2);
-    block-size: var(--uir-switch-track-height);
-    inline-size: var(--uir-switch-track-width);
+    inline-size: var(--_w);
+    margin-block-start: calc((1lh - var(--_h)) / 2);
+    padding-inline: var(--_inset);
+    transition: background-color var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-switch__handle {
+    background-color: var(--uir-switch-handle, #ffffff);
+    block-size: var(--_handle);
+    border-radius: 50%;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 18%),
+      0 1px 3px rgb(0 0 0 / 10%);
+    inline-size: var(--_handle);
     transition:
-      background-color var(--uir-duration) var(--uir-easing),
-      border-color var(--uir-duration) var(--uir-easing);
+      transform var(--uir-duration-slow) var(--uir-easing-emphasized),
+      inline-size var(--uir-duration) var(--uir-easing);
   }
 
   .uir-switch[data-checked] .uir-switch__track {
-    background-color: var(--uir-switch-track-checked);
-    border-color: var(--uir-switch-track-border-checked);
-  }
-
-  /* ---- Handle -------------------------------------------------------- */
-
-  .uir-switch__handle {
-    /*
-     * The off-state fill.
-     *
-     * `--uir-control-handle`, not `--uir-surface-raised`. The latter is a *card* colour — white in the
-     * light scheme and a dark navy in the dark one — which is right for a handle resting on a card and
-     * wrong for one inside a dark track, where it measured 1.09:1 against the track's own
-     * `--uir-surface` and the handle vanished into it. The dark scheme has no light-on-light edge to fall
-     * back on, so the handle has to be light there.
-     *
-     * In the light scheme both tokens are white, and white on a near-white track is about 1.06:1 — which
-     * is the convention every switch follows, because the track's border is what defines the handle's
-     * edge. That is why the track keeps a border rather than being distinguished by fill alone.
-     */
-    background-color: var(--uir-control-handle);
-    block-size: var(--uir-switch-handle-size);
-    border-radius: 50%;
-    inline-size: var(--uir-switch-handle-size);
-    transition: transform var(--uir-duration) var(--uir-easing);
-  }
-
-  /*
-   * The "on" position, as a transform rather than a positional property so it is a pure
-   * compositing change and reflows nothing.
-   *
-   * The distance is computed, not written: `travel` is `track width - handle width - inset`,
-   * so a change to any of the three updates this automatically. A handle that does not reach
-   * the end of its track is the specific failure this exists to prevent.
-   */
-  /*
-   * The on-state fill, chosen against the checked track rather than fixed.
-   *
-   * Stated as a separate rule rather than folded into the checked position rule above, because the two
-   * answer different questions — `transform` says *where* the handle is, this says what it looks like
-   * against the colour now behind it.
-   */
-  .uir-switch[data-checked] .uir-switch__handle {
-    background-color: var(--uir-switch-handle-checked);
+    background-color: var(--_on);
   }
 
   .uir-switch[data-checked] .uir-switch__handle {
-    transform: translateX(
-      calc(
-        var(--uir-switch-track-width) - var(--uir-switch-handle-size) -
-          var(--uir-control-border-width) * 4 - 100%
-      )
-    );
+    transform: translateX(calc(var(--_w) - var(--_h)));
   }
 
-  /*
-   * RTL. One rule, because a transform on the handle would mirror on its own if the value
-   * were physical; negating the whole `calc` flips the direction instead, so the handle
-   * travels towards the end of the track that is visually on the left.
-   */
   [dir="rtl"] .uir-switch[data-checked] .uir-switch__handle {
-    transform: translateX(
-      calc(
-        -1 *
-          (
-            var(--uir-switch-track-width) - var(--uir-switch-handle-size) -
-              var(--uir-control-border-width) * 4 - 100%
-          )
-      )
-    );
+    transform: translateX(calc(var(--_h) - var(--_w)));
   }
-
-  /* ---- Label --------------------------------------------------------- */
 
   .uir-switch__label {
-    color: var(--uir-text);
+    color: var(--uir-switch-label-color, var(--uir-text));
     cursor: pointer;
-    font-size: var(--uir-control-font-size-md);
-    font-weight: var(--uir-control-font-weight);
-    line-height: var(--uir-line-height);
-    /*
-     * A two-line label beside a switch must align to the text edge in both directions.
-     * `lint:css` fails on `left` / `right` here, which is the point.
-     */
+    flex: 1 1 0;
+    min-inline-size: 0;
     text-align: start;
+    user-select: none;
   }
 
-  .uir-switch[data-size="sm"] .uir-switch__label {
-    font-size: var(--uir-control-font-size-sm);
-  }
+  /* ---- States ---------------------------------------------------------- */
 
-  .uir-switch[data-size="lg"] .uir-switch__label {
-    font-size: var(--uir-control-font-size-lg);
-  }
-
-  /* ---- Intent -------------------------------------------------------- */
-
-  /*
-   * A switch's tone supplies five roles, so a new tone is five declarations here and
-   * nothing else changes:
-   *
-   *   --uir-switch-track                track background, off
-   *   --uir-switch-track-border         track border, off
-   *   --uir-switch-track-checked        track background, on
-   *   --uir-switch-track-border-checked track border, on
-   *   --uir-switch-track-active         track background while pressed, off
-   *   --uir-switch-track-checked-active track background while pressed, on
-   *
-   * The two *off* roles deliberately resolve to the same value in every tone, and that is a
-   * decision rather than an oversight: a track is a large area of colour, and a red track on a
-   * switch that is currently off paints a warning where there is nothing to warn about. Tone is
-   * carried by the checked and pressed states, which are the ones the user has actually acted on.
-   *
-   * Worth stating because the four blocks below are otherwise perfect parallels and the two
-   * identical pairs read as copy-paste omissions — they were flagged as dead tokens by an audit
-   * for exactly that reason.
-   *
-   * A track is a large area of colour, so every one of these is a *fill* pair. The
-   * on/off pairs are the two the contrast test measures against the handle drawn on top of
-   * them; the handle is `--uir-surface-raised`, which is the token `tests/contrast.test.ts`
-   * already holds at 4.5:1 against `--uir-surface-raised` backgrounds in every scheme.
-   */
-  .uir-switch[data-tone="neutral"] {
-    --uir-switch-track: var(--uir-surface);
-    --uir-switch-track-border: var(--uir-border-strong);
-    --uir-switch-track-checked: var(--uir-text-muted);
-    --uir-switch-track-border-checked: var(--uir-text-muted);
-    --uir-switch-track-active: var(--uir-neutral-wash-active);
-    --uir-switch-track-checked-active: var(--uir-text);
-    /*
-     * The opposite end of the track from `--uir-control-handle`, and deliberately so.
-     *
-     * The other three tones check to a saturated colour — an accent, a green, a red — so the handle wants
-     * to be the far end of *that*, which `--uir-<tone>-contrast` already is. Neutral checks to
-     * `--uir-text-muted`, a mid grey that is **light in the dark scheme and dark in the light one**, so a
-     * single handle token cannot serve it: pointing it at `--uir-control-handle` measured 6.09:1 against
-     * that track in the dark scheme and 2.08:1 in the light one — one of the two always failing.
-     *
-     * `--uir-surface` is the far end of `--uir-text-muted` in **both** schemes, because it is the track's
-     * own fill: the checked track is the muted text colour and the handle is the surface, which is the
-     * inversion that reads as a filled pill.
-     */
-    --uir-switch-handle-checked: var(--uir-surface);
-  }
-  .uir-switch:not([data-tone="neutral"]) {
-    --uir-switch-track: var(--uir-surface);
-    --uir-switch-track-border: var(--uir-border-strong);
-    --uir-switch-track-checked: var(--uir-tone);
-    --uir-switch-track-border-checked: var(--uir-tone);
-    --uir-switch-track-active: var(--uir-tone-active);
-    --uir-switch-track-checked-active: var(--uir-tone-active);
-    --uir-switch-handle-checked: var(--uir-tone-contrast);
-  }
-
-  /* ---- Hover --------------------------------------------------------- */
-
-  /*
-   * Gated on a fine pointer with hover, for the same reason as `Button`: a hover state that
-   * persists after a tap is a known mobile annoyance, so every hover rule here is gated
-   * `:hover` the same way.
-   *
-   * Read-only is excluded, because there is nothing to do about hovering a control that
-   * cannot change.
-   */
   @media (hover: hover) and (pointer: fine) {
-    .uir-switch:not([data-disabled]) .uir-switch__track:hover {
-      border-color: var(--uir-switch-track-border-checked);
+    .uir-switch:not([data-disabled], [data-checked]):hover .uir-switch__track {
+      background-color: var(
+        --uir-switch-track-hover,
+        color-mix(in srgb, var(--uir-text) 32%, var(--uir-surface-raised))
+      );
+    }
+
+    .uir-switch[data-checked]:not([data-disabled]):hover .uir-switch__track {
+      background-color: var(--uir-tone-hover);
     }
   }
 
-  /* ---- Active -------------------------------------------------------- */
-
-  /*
-   * Pressed, via the adjacent-sibling combinator rather than a wrapper-level `:active`:
-   * the input is the element that receives the press, and the track is its next sibling,
-   * so this is the only selector that can react to it without a parenthesised `:has()`.
-   *
-   * The transition is cut on the handle for the duration of the press, because pressed
-   * switches pressed styling on mousedown and off on mouseup — a transition here would
-   * lag the finger.
-   */
-  .uir-switch:not([data-disabled]) .uir-switch__input:active + .uir-switch__track {
-    background-color: var(--uir-switch-track-active);
+  /* A press stretches the handle a little toward its destination. */
+  .uir-switch:not([data-disabled])
+    .uir-switch__input:active
+    + .uir-switch__track
+    .uir-switch__handle {
+    inline-size: calc(var(--_handle) * 1.2);
   }
 
-  .uir-switch[data-checked]:not([data-disabled]) .uir-switch__input:active + .uir-switch__track {
-    background-color: var(--uir-switch-track-checked-active);
+  .uir-switch[data-checked]:not([data-disabled])
+    .uir-switch__input:active
+    + .uir-switch__track
+    .uir-switch__handle {
+    transform: translateX(calc(var(--_w) - var(--_h) - var(--_handle) * 0.2));
   }
 
-  .uir-switch__input:active + .uir-switch__track .uir-switch__handle {
-    transition-duration: 0ms;
+  [dir="rtl"]
+    .uir-switch[data-checked]:not([data-disabled])
+    .uir-switch__input:active
+    + .uir-switch__track
+    .uir-switch__handle {
+    transform: translateX(calc(var(--_h) - var(--_w) + var(--_handle) * 0.2));
   }
 
-  /* ---- Disabled ------------------------------------------------------ */
+  .uir-switch__input:focus-visible + .uir-switch__track {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
 
-  /*
-   * `opacity` only, with `pointer-events` left intact. Setting
-   * `pointer-events: none` on disabled controls, which breaks the tooltip that explains why
-   * they are disabled.
-   */
-  .uir-switch[data-disabled] {
+  .uir-switch[data-disabled] .uir-switch__track,
+  .uir-switch[data-disabled] .uir-switch__label {
     opacity: var(--uir-disabled-opacity);
   }
 
@@ -346,34 +191,35 @@
     cursor: not-allowed;
   }
 
-  /* ---- Forced colours ------------------------------------------------ */
+  @media (prefers-reduced-motion: reduce) {
+    .uir-switch__track,
+    .uir-switch__handle {
+      transition-duration: 0ms;
+    }
+  }
 
-  /*
-   * In Windows High Contrast the OS replaces the palette, and a control whose entire meaning
-   * is a colour difference becomes a solid block. `CanvasText` on `Canvas` restores the
-   * contrast and the handle gets an explicit border so its position is still readable.
-   *
-   * `forced-color-adjust: none` on the handle is required rather than optional: without it
-   * the OS overrides the handle's own background and the "on" state is a filled track with
-   * no visible knob in it.
-   */
   @media (forced-colors: active) {
     .uir-switch__track {
       background-color: Canvas;
-      border-color: CanvasText;
-    }
-
-    .uir-switch[data-checked] .uir-switch__track {
-      background-color: CanvasText;
+      border: 1px solid CanvasText;
     }
 
     .uir-switch__handle {
-      background-color: Canvas;
-      border: 1px solid CanvasText;
+      background-color: CanvasText;
       forced-color-adjust: none;
     }
 
-    .uir-switch__input:focus-visible {
+    .uir-switch[data-checked] .uir-switch__track {
+      background-color: Highlight;
+      border-color: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .uir-switch[data-checked] .uir-switch__handle {
+      background-color: HighlightText;
+    }
+
+    .uir-switch__input:focus-visible + .uir-switch__track {
       outline-color: Highlight;
     }
   }
