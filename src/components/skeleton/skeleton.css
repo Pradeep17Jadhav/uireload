@@ -24,7 +24,7 @@
 
   .uir-skeleton {
     --uir-skeleton-line-height: 1rem;
-    --uir-skeleton-radius: var(--uir-radius-small);
+    --uir-skeleton-radius: var(--uir-radius-md);
     /*
      * The placeholder's own colours.
      *
@@ -36,7 +36,7 @@
      * rendering. `tests/source-hygiene.test.ts` now fails on a token read but never declared.
      */
     --uir-skeleton-fill: var(--uir-neutral-wash);
-    --uir-skeleton-sheen: rgb(255 255 255 / 55%);
+    --uir-skeleton-sheen: color-mix(in srgb, var(--uir-text) 7%, var(--uir-skeleton-fill));
     --uir-skeleton-duration: 1.4s;
     /*
      * The block a `rounded` or `circular` shape takes when given neither `width` nor `height`.
@@ -44,17 +44,11 @@
     --uir-skeleton-shape-size: 2.5rem;
 
     /*
-     * The sheen is one value for every scheme, and that is the point.
-     *
-     * A translucent white lightens whatever it sits on, so it reads as a band travelling across a
-     * light grey bar in the light scheme and across a dark slate bar in the dark one — with no
-     * per-scheme override and no `color-mix`, which this library does not use anywhere. The *fill* is
-     * what has to change per scheme, and `--uir-neutral-wash` is already redefined for each.
-     *
-     * What matters is that the fill is distinguishable from the page it stands in for: a skeleton the
-     * same colour as its background is not a placeholder, it is a hole in the layout.
+     * The sheen is the fill nudged toward the text colour, so it is a faint band in both schemes.
+     * 0.3.0 used a fixed 55% white, which was subtle on a light bar and a glaring stripe on a dark
+     * one. The fill is `--uir-neutral-wash`, already redefined per scheme, so the placeholder stays
+     * distinguishable from the page it stands in for.
      */
-
     display: grid;
     gap: calc(var(--uir-skeleton-line-height) * 0.5);
     font-family: var(--uir-font-family);

@@ -122,4 +122,52 @@
     position: relative;
     z-index: 1;
   }
+
+  /*
+   * The segmented look (0.4.0).
+   *
+   * The group is a recessed track and each option a borderless segment; the pressed one lifts onto
+   * the raised surface with a small shadow, like a physical switch. The adjoining-border rules above
+   * still hold the geometry for a consumer who restores borders through `classNames`, but here every
+   * segment is borderless, so nothing doubles up.
+   */
+  .uir-toggle-button-group {
+    background-color: var(--uir-toggle-group-track, var(--uir-surface-sunken));
+    border: var(--uir-control-border-width) solid var(--uir-border);
+    border-radius: var(--uir-toggle-group-radius, var(--uir-radius-md));
+    gap: 0.125rem;
+    padding: 0.1875rem;
+  }
+
+  .uir-toggle-button-group > .uir-toggle-button.uir-button {
+    background-color: transparent;
+    block-size: auto;
+    border-color: transparent;
+    border-radius: calc(var(--uir-toggle-group-radius, var(--uir-radius-md)) - 0.1875rem);
+    box-shadow: none;
+    color: var(--uir-text-muted);
+    margin: 0;
+    min-block-size: calc(var(--uir-control-height-md) - 0.5rem);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-toggle-button-group > .uir-toggle-button.uir-button:not([data-disabled]):hover {
+      background-color: transparent;
+      color: var(--uir-text);
+    }
+  }
+
+  .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed],
+  .uir-toggle-button-group
+    > .uir-toggle-button.uir-button[data-pressed]:not([data-disabled]):hover {
+    background-color: var(--uir-toggle-group-thumb, var(--uir-surface-raised));
+    box-shadow:
+      var(--uir-shadow-sm),
+      0 0 0 1px color-mix(in srgb, var(--uir-border) 70%, transparent);
+    color: var(--uir-button-tint, var(--uir-text));
+  }
+
+  .uir-toggle-button-group > .uir-toggle-button.uir-button[data-tone="neutral"][data-pressed] {
+    color: var(--uir-text);
+  }
 }

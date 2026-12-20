@@ -17,7 +17,7 @@
   /* ---- Root ---------------------------------------------------------- */
 
   .uir-loader {
-    --uir-loader-height: 0.5rem;
+    --uir-loader-height: 0.375rem;
     --uir-loader-fill: var(--uir-primary);
     --uir-loader-track: var(--uir-neutral-wash);
 
@@ -28,8 +28,10 @@
      * `valueLabel` widens the row instead of being squeezed against the fill's end
      * — and so the bar's height is the bar's height, whatever the text does.
      */
-    gap: var(--uir-space-xs);
+    align-items: center;
+    column-gap: 0.75rem;
     grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--uir-space-xs);
     inline-size: 100%;
   }
 
@@ -83,7 +85,9 @@
 
     background-color: var(--uir-loader-fill);
     block-size: 100%;
+    border-radius: inherit;
     inline-size: var(--uir-loader-percent);
+    transition: inline-size var(--uir-duration-slow, 300ms) var(--uir-easing);
     /*
      * The fill grows from the inline start, which is what makes it mirror in RTL and
      * in a vertical writing mode without a second rule.
@@ -128,8 +132,9 @@
    */
   .uir-loader__value {
     color: var(--uir-text-muted);
-    font-size: var(--uir-control-font-size-sm);
+    font-size: var(--uir-font-size-xs);
     font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
     grid-column: 2;
     grid-row: 1;
     line-height: var(--uir-line-height);

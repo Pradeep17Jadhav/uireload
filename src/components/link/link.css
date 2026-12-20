@@ -69,8 +69,10 @@
   .uir-link[data-underline="inline"],
   .uir-link[data-underline="always"] {
     text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.15em;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--uir-duration-fast) var(--uir-easing);
   }
 
   /*
@@ -243,6 +245,12 @@
   @media (forced-colors: active) {
     .uir-link:focus-visible {
       outline-color: Highlight;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-link:is([data-underline="inline"], [data-underline="always"]):hover {
+      text-decoration-color: currentcolor;
     }
   }
 }

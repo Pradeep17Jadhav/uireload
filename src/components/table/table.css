@@ -8,7 +8,9 @@
 @layer uireload.components {
   .uir-table-container {
     border: var(--uir-control-border-width) solid var(--uir-table-border, var(--uir-border));
-    border-radius: var(--uir-radius-md);
+    background-color: var(--uir-surface-raised);
+    border-radius: var(--uir-radius-lg);
+    box-shadow: var(--uir-shadow-xs);
     max-inline-size: 100%;
     overflow: auto;
   }
@@ -23,32 +25,39 @@
     border-spacing: 0;
     color: var(--uir-text);
     font-family: var(--uir-font-family);
-    font-size: var(--uir-control-font-size-md);
+    font-size: var(--uir-font-size-sm);
+    font-variant-numeric: tabular-nums;
     inline-size: 100%;
   }
 
   .uir-table__cell {
     border-block-end: var(--uir-control-border-width) solid
       var(--uir-table-border, var(--uir-border));
+    font-weight: var(--uir-font-weight-regular, 400);
     line-height: var(--uir-line-height);
-    padding-block: var(--uir-table-cell-pad-block, calc(var(--uir-space) * 1.25));
-    padding-inline: var(--uir-table-cell-pad-inline, calc(var(--uir-space) * 2));
+    padding-block: var(--uir-table-cell-pad-block, 0.75rem);
+    padding-inline: var(--uir-table-cell-pad-inline, 1rem);
     text-align: start;
     vertical-align: middle;
   }
 
   .uir-table[data-size="sm"] .uir-table__cell {
     font-size: var(--uir-control-font-size-sm);
-    padding-block: var(--uir-table-cell-pad-block, calc(var(--uir-space) * 0.75));
-    padding-inline: var(--uir-table-cell-pad-inline, calc(var(--uir-space) * 1.5));
+    padding-block: var(--uir-table-cell-pad-block, 0.5rem);
+    padding-inline: var(--uir-table-cell-pad-inline, 0.75rem);
   }
 
   .uir-table__cell[data-section="head"] {
     background-color: var(--uir-table-head-fill, var(--uir-surface));
     color: var(--uir-table-head-text, var(--uir-text-muted));
-    font-size: var(--uir-control-font-size-sm);
-    font-weight: var(--uir-font-weight-semibold, 600);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-medium, 500);
     white-space: nowrap;
+  }
+
+  /* A row header in the body reads as the row's label: medium, not the browser's bold. */
+  .uir-table__body th.uir-table__cell {
+    font-weight: var(--uir-font-weight-medium, 500);
   }
 
   .uir-table__cell[data-section="foot"] {
@@ -115,7 +124,10 @@
   }
 
   .uir-table__row[data-selected] {
-    background-color: var(--uir-table-selected, var(--uir-primary-wash));
+    background-color: var(
+      --uir-table-selected,
+      color-mix(in srgb, var(--uir-primary) 9%, transparent)
+    );
   }
 
   /* ---- Sort label ------------------------------------------------------ */
