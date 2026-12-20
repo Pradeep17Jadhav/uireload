@@ -1,2 +1,3 @@
 export { Button } from "./button";
-export type { ButtonProps, ButtonOwnProps, ButtonType } from "./button.types";
+export type { ButtonComponent } from "./button";
+export type { ButtonProps, ButtonOwnProps, ButtonType, ButtonPart } from "./button.types";

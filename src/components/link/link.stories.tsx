@@ -18,7 +18,10 @@ const meta = {
   },
   argTypes: {
     underline: { control: "inline-radio", options: ["inline", "hover", "always", "none"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     target: { control: "text" },
     rel: { control: "text" },
@@ -29,7 +32,7 @@ const meta = {
     children: "Read the documentation",
     href: "/docs",
     underline: "inline",
-    tone: "accent",
+    tone: "primary",
     size: "md",
   },
 } satisfies Meta<typeof Link>;
@@ -162,11 +165,13 @@ export const Disabled: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Link key={tone} {...args} tone={tone}>
-          {tone}
-        </Link>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Link key={tone} {...args} tone={tone}>
+            {tone}
+          </Link>
+        )
+      )}
     </div>
   ),
 };

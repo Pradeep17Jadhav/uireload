@@ -76,7 +76,7 @@ export interface LoaderOwnProps {
   /**
    * Colour.
    *
-   * @default "accent"
+   * @default "primary"
    */
   tone?: Tone | undefined;
 }

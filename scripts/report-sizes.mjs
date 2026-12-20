@@ -25,9 +25,13 @@ const DIST = "dist";
  * enough that a consumer importing twenty components is still defensible.
  *
  * Raise a budget only in the same PR that justifies it, with a reason in review.
+ *
+ * index: 4 -> 6 in 0.4.0. The barrel gained createTheme (a typed theme -> CSS variables
+ * compiler with colour derivation), the default-props provider and the media-query
+ * hooks: 4.4 kB ESM / 5.1 kB CJS. Every one of them tree-shakes away when unused.
  */
 const BUDGETS = {
-  index: 4,
+  index: 6,
   "components/*": 5,
   "icons/*": 1,
 };

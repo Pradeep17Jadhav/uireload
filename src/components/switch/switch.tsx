@@ -11,7 +11,7 @@
  */
 
 import { forwardRef, useEffect, type ChangeEvent } from "react";
-import { composeHandlers, cx, useControllableState } from "../../internal";
+import { composeHandlers, cx, useControllableState, useDefaultProps } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -50,7 +50,8 @@ function isRenderable(node: unknown): boolean {
  * The track is `aria-hidden` because `aria-checked` on the input already states the
  * position, and announcing both would say the same thing twice.
  */
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(props, ref) {
+export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(inProps, ref) {
+  const props = useDefaultProps("Switch", inProps);
   const {
     id,
     label,
@@ -60,7 +61,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     disabled = false,
     required = false,
     size = "md",
-    tone = "neutral",
+    tone = "primary",
     labelPosition = "end",
     className,
     style,

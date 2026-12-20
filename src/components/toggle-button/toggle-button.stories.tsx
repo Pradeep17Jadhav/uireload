@@ -23,8 +23,11 @@ const meta = {
     layout: "centered",
   },
   argTypes: {
-    variant: { control: "inline-radio", options: ["ghost", "outline", "solid"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    variant: { control: "inline-radio", options: ["ghost", "outline", "soft", "solid"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     defaultPressed: { control: "boolean" },
     disabled: { control: "boolean" },

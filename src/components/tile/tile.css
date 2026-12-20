@@ -150,20 +150,11 @@
     --uir-tile-fill: var(--uir-surface-raised);
     --uir-tile-border: var(--uir-border);
     --uir-tile-divider: var(--uir-border);
-    --uir-tile-hover: var(--uir-neutral-fill-hover);
+    --uir-tile-hover: var(--uir-neutral-wash);
     --uir-tile-edge-width: 3px;
   }
-
-  .uir-tile[data-tone="accent"] {
-    --uir-tile-edge: var(--uir-accent);
-  }
-
-  .uir-tile[data-tone="positive"] {
-    --uir-tile-edge: var(--uir-success);
-  }
-
-  .uir-tile[data-tone="danger"] {
-    --uir-tile-edge: var(--uir-danger);
+  .uir-tile:not([data-tone="neutral"]) {
+    --uir-tile-edge: var(--uir-tone-border);
   }
 
   .uir-tile::before {

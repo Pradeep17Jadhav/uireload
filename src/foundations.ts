@@ -17,31 +17,101 @@ export type { Size };
 /**
  * Emphasis ladder, weakest to strongest.
  *
- * `ghost` / `outline` / `solid` describe what the component *looks like*, which is the
- * only thing a variant controls here. Intent is the separate `tone` axis, so a component
- * never has to invent a `variant="danger"` that quietly means "both louder and
+ * `ghost` / `outline` / `soft` / `solid` describe what the component *looks like*, which is
+ * the only thing a variant controls here. Intent is the separate `tone` axis, so a
+ * component never has to invent a `variant="danger"` that quietly means "both louder and
  * destructive".
+ *
+ * `soft` is a tonal fill: the tone's pale `--uir-<tone>-soft` background with the tone's
+ * own dark text. It sits between `outline` and `solid` — clearly filled, never shouting.
  *
  * `outline` is the default rather than `ghost` because a control with no border is
  * ambiguous against an arbitrary background, and ambiguity is the wrong default for
  * something a user has to identify before clicking.
  */
-export const VARIANTS = ["ghost", "outline", "solid"] as const;
+export const VARIANTS = ["ghost", "outline", "soft", "solid"] as const;
 export type Variant = (typeof VARIANTS)[number];
 
 /**
- * Intent. Independent of emphasis, so all four tones exist at every variant.
+ * Intent. Independent of emphasis, so every tone exists at every variant.
  *
- * Every tone pairs with every variant, so a new component gets all twelve combinations
- * from two declarations rather than from an enumerated list that has to be kept in step.
+ * | Tone        | Meaning                                         |
+ * | ----------- | ----------------------------------------------- |
+ * | `primary`   | The affirmative path; the brand colour.         |
+ * | `secondary` | A second brand colour for a parallel path.      |
+ * | `success`   | Confirms something worked.                      |
+ * | `warning`   | Needs attention before going on.                |
+ * | `danger`    | Destructive or irreversible.                    |
+ * | `info`      | Neutral information that still wants noticing.  |
+ * | `neutral`   | No intent. The default.                         |
  *
- * Only these four exist. `info` and `warning` are deliberately absent: a tone has to
- * carry meaning that changes what the user should *do*, and there is no fourth such
- * meaning here. `accent` is the "look at me" tone, `positive` the "this worked" tone and
- * `danger` the "this will cost you" tone. See `docs/foundations.md`.
+ * Every tone resolves through the same eleven `--uir-tone-*` roles (see `src/index.css`),
+ * so a component never enumerates tones and cannot support six of them by accident.
  */
-export const TONES = ["neutral", "accent", "positive", "danger"] as const;
+export const TONES = [
+  "primary",
+  "secondary",
+  "success",
+  "warning",
+  "danger",
+  "info",
+  "neutral",
+] as const;
 export type Tone = (typeof TONES)[number];
+
+/**
+ * The eleven colour roles every tone supplies, as CSS custom property suffixes.
+ *
+ * `--uir-${tone}${role}`: `--uir-primary`, `--uir-primary-hover`, …
+ */
+export const TONE_ROLES = [
+  "",
+  "-hover",
+  "-active",
+  "-contrast",
+  "-text",
+  "-border",
+  "-soft",
+  "-on-soft",
+  "-wash",
+  "-wash-active",
+  "-on-wash",
+] as const;
+export type ToneRole = (typeof TONE_ROLES)[number];
+
+/**
+ * Layout breakpoints, in CSS pixels: the minimum viewport width at which each tier begins.
+ *
+ * The same five tiers and values as the most common React layout grid, so a responsive
+ * prop such as `size={{ xs: 12, md: 6 }}` ports across unchanged. `Grid`, `Stack`,
+ * `useBreakpoint` and `useMediaQuery` helpers all read this one table.
+ */
+export const BREAKPOINTS = {
+  xs: 0,
+  sm: 600,
+  md: 900,
+  lg: 1200,
+  xl: 1536,
+} as const;
+export type Breakpoint = keyof typeof BREAKPOINTS;
+export const BREAKPOINT_KEYS = [
+  "xs",
+  "sm",
+  "md",
+  "lg",
+  "xl",
+] as const satisfies readonly Breakpoint[];
+
+/**
+ * A value that may differ per breakpoint: either one value for every width, or an object
+ * keyed by the breakpoint at which each value starts to apply (mobile first).
+ */
+export type Responsive<T> = T | Partial<Record<Breakpoint, T>>;
+
+/** `min-width` media query for a breakpoint, e.g. `(min-width: 900px)`. */
+export function breakpointQuery(breakpoint: Breakpoint): string {
+  return `(min-width: ${BREAKPOINTS[breakpoint]}px)`;
+}
 
 /**
  * Sizes, shared by every control.

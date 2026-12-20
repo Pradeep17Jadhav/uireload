@@ -44,8 +44,11 @@ const meta = {
   },
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    variant: { control: "inline-radio", options: ["ghost", "outline", "solid"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    variant: { control: "inline-radio", options: ["ghost", "outline", "soft", "solid"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     invalid: { control: "boolean" },
     disabled: { control: "boolean" },
     required: { control: "boolean" },
@@ -160,7 +163,7 @@ export const Invalid: Story = {
   args: {
     invalid: true,
     helperText: "Choose a region before deploying.",
-    tone: "accent",
+    tone: "primary",
     defaultValue: "",
   },
   render: (args) => (
@@ -209,18 +212,20 @@ export const Sizes: Story = {
 export const VariantsAndTones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", maxWidth: "24rem", padding: "2rem" }}>
-      {(["ghost", "outline", "solid"] as const).map((variant) =>
-        (["neutral", "accent", "positive", "danger"] as const).map((tone, index) => (
-          <Select
-            key={`${variant}-${tone}`}
-            {...args}
-            variant={variant}
-            tone={tone}
-            label={`${variant} / ${tone}`}
-            id={`${variant}-${tone}-${index}`}
-            defaultValue="lis"
-          />
-        ))
+      {(["ghost", "outline", "soft", "solid"] as const).map((variant) =>
+        (["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+          (tone, index) => (
+            <Select
+              key={`${variant}-${tone}`}
+              {...args}
+              variant={variant}
+              tone={tone}
+              label={`${variant} / ${tone}`}
+              id={`${variant}-${tone}-${index}`}
+              defaultValue="lis"
+            />
+          )
+        )
       )}
     </div>
   ),

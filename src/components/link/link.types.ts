@@ -5,7 +5,7 @@
  * non-obvious choice — is recorded in `docs/references.md`, which is not published.
  */
 
-import type { AnchorHTMLAttributes, CSSProperties, ReactNode, Ref } from "react";
+import type { ElementType, AnchorHTMLAttributes, CSSProperties, ReactNode, Ref } from "react";
 import type { Tone } from "../../foundations";
 
 export interface LinkOwnProps {
@@ -60,7 +60,7 @@ export interface LinkOwnProps {
   /**
    * How loud the link is.
    *
-   * @default "accent"
+   * @default "primary"
    *
    * Accent by default because a link that does not look like a link is not a link — but the emphasis
    * and the colour are separate axes, so a `neutral` link is available for the case where the colour
@@ -113,4 +113,12 @@ export interface LinkOwnProps {
  * whole job is rendering an anchor.
  */
 export type LinkProps = LinkOwnProps &
-  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkOwnProps | "children">;
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof LinkOwnProps | "children"> & {
+    /**
+     * The element or component to render instead of `<a>`, typically a router's link:
+     * `<Link as={RouterLink} href="/docs">`. It receives `href` and every anchor attribute.
+     * Extra props the component takes pass through untouched.
+     */
+    as?: ElementType | undefined;
+    [prop: `data-${string}`]: unknown;
+  };

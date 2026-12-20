@@ -18,6 +18,7 @@ import {
   useControllableState,
   useFocusTrap,
   useScrollLock,
+  useDefaultProps,
 } from "../../internal";
 
 /*
@@ -35,7 +36,8 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
-export function Drawer(props: DrawerProps) {
+export function Drawer(inProps: DrawerProps) {
+  const props = useDefaultProps("Drawer", inProps);
   const {
     children,
     open: openProp,

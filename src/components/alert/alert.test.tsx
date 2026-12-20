@@ -34,7 +34,7 @@ describe("Alert: role and urgency", () => {
   });
 
   it("stays polite for the other three tones", () => {
-    for (const tone of ["neutral", "accent", "positive"] as const) {
+    for (const tone of ["neutral", "primary", "success"] as const) {
       const { unmount } = render(<Alert tone={tone}>Message</Alert>);
       expect(screen.getByRole("status"), tone).toBeInTheDocument();
       unmount();
@@ -137,10 +137,42 @@ describe("Alert: content", () => {
   });
 
   it("draws no glyph for a neutral alert", () => {
-    render(<Alert>Message</Alert>);
+    render(<Alert tone="neutral">Message</Alert>);
 
     // An information mark beside text that says nothing is decoration.
     expect(document.querySelector(".uir-alert__glyph")).toBeNull();
+  });
+
+  it("defaults to the info tone and the soft variant", () => {
+    render(<Alert>Saved</Alert>);
+    const root = document.querySelector(".uir-alert");
+    expect(root).toHaveAttribute("data-tone", "info");
+    expect(root).toHaveAttribute("data-variant", "soft");
+    expect(root).toHaveAttribute("role", "status");
+  });
+
+  it("hides the glyph with icon={false}", () => {
+    render(
+      <Alert tone="warning" icon={false}>
+        Careful
+      </Alert>
+    );
+    expect(document.querySelector(".uir-alert__glyph")).toBeNull();
+  });
+
+  it("merges classNames and slotProps onto parts", () => {
+    render(
+      <Alert
+        title="Heads up"
+        classNames={{ root: "r", title: "t", message: "m" }}
+        slotProps={{ message: { "data-testid": "msg" } }}
+      >
+        Body
+      </Alert>
+    );
+    expect(document.querySelector(".uir-alert")).toHaveClass("r");
+    expect(document.querySelector(".uir-alert__title")).toHaveClass("t");
+    expect(screen.getByTestId("msg")).toHaveClass("uir-alert__message", "m");
   });
 
   it("draws a glyph for a toned alert", () => {
@@ -260,13 +292,13 @@ describe("Alert: dismiss", () => {
 describe("Alert: presentation", () => {
   it("exposes state as data attributes, not class names", () => {
     render(
-      <Alert tone="positive" variant="solid" title="Done" action={<span>Go</span>}>
+      <Alert tone="success" variant="solid" title="Done" action={<span>Go</span>}>
         Message
       </Alert>
     );
 
     const root = screen.getByRole("status");
-    expect(root).toHaveAttribute("data-tone", "positive");
+    expect(root).toHaveAttribute("data-tone", "success");
     expect(root).toHaveAttribute("data-variant", "solid");
     expect(root).toHaveAttribute("data-urgency", "polite");
     expect(root).toHaveAttribute("data-has-title", "");
@@ -297,8 +329,16 @@ describe("Alert: direction and scheme", () => {
 
   it("renders every tone in every variant in every scheme", () => {
     for (const scheme of ["light", "dark", "high-contrast"] as const) {
-      for (const variant of ["subtle", "outlined", "solid"] as const) {
-        for (const tone of ["neutral", "accent", "positive", "danger"] as const) {
+      for (const variant of ["soft", "outlined", "solid"] as const) {
+        for (const tone of [
+          "primary",
+          "secondary",
+          "success",
+          "warning",
+          "danger",
+          "info",
+          "neutral",
+        ] as const) {
           const { unmount } = renderWithProviders(
             <Alert tone={tone} variant={variant} title="Title">
               Message

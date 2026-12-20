@@ -7,7 +7,7 @@
  */
 
 import { forwardRef } from "react";
-import { cx } from "../../internal";
+import { cx, useDefaultProps } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./text.css".
@@ -45,7 +45,8 @@ const ELEMENTS: Record<TextVariant, "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6
  * heading inside a `summary` to break out of, and would make the accessible name of the thing it
  * labels include the wrapper.
  */
-export const Text = forwardRef<HTMLElement, TextProps>(function Text(props, ref) {
+export const Text = forwardRef<HTMLElement, TextProps>(function Text(inProps, ref) {
+  const props = useDefaultProps("Text", inProps);
   const {
     children,
     variant = "body",

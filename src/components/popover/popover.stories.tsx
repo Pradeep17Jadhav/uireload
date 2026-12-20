@@ -27,7 +27,10 @@ const meta = {
         "Logical, so `start` is left in LTR and right in RTL. Flips to the opposite side when the requested one overflows.",
     },
     align: { control: "inline-radio", options: ["center", "stretch"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     modal: {
       control: "boolean",
       description:
@@ -137,7 +140,7 @@ export const Modal: Story = {
 
     return (
       <div style={{ minBlockSize: "14rem", padding: "2rem" }}>
-        <Button ref={trigger} variant="solid" tone="accent" onClick={() => setOpen(true)}>
+        <Button ref={trigger} variant="solid" tone="primary" onClick={() => setOpen(true)}>
           Open modal
         </Button>
         <Popover {...args} open={open} onOpenChange={setOpen} anchor={trigger} title="Confirm">
@@ -149,7 +152,7 @@ export const Modal: Story = {
             <Button variant="ghost" onClick={() => setOpen(false)}>
               Cancel
             </Button>
-            <Button variant="solid" tone="accent" onClick={() => setOpen(false)}>
+            <Button variant="solid" tone="primary" onClick={() => setOpen(false)}>
               Confirm
             </Button>
           </div>
@@ -267,7 +270,7 @@ export const WithHeaderAndFooter: Story = {
               <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
                 Cancel
               </Button>
-              <Button size="sm" variant="solid" tone="accent" onClick={() => setOpen(false)}>
+              <Button size="sm" variant="solid" tone="primary" onClick={() => setOpen(false)}>
                 Save
               </Button>
             </div>
@@ -286,9 +289,11 @@ export const WithHeaderAndFooter: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "3rem", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Anchored key={tone} {...args} tone={tone} label={`Tone ${tone}`} />
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Anchored key={tone} {...args} tone={tone} label={`Tone ${tone}`} />
+        )
+      )}
     </div>
   ),
 };
@@ -321,7 +326,7 @@ export const VirtualAnchor: Story = {
         <span
           aria-hidden="true"
           style={{
-            background: "var(--uir-accent)",
+            background: "var(--uir-primary)",
             borderRadius: "50%",
             display: "inline-block",
             blockSize: "0.5rem",

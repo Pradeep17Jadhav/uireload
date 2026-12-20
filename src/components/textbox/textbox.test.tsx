@@ -225,13 +225,13 @@ describe("Textbox: value", () => {
 describe("Textbox: states", () => {
   it("exposes states as data attributes, not class names", () => {
     const { container } = render(
-      <Textbox id="name" label="Name" size="lg" variant="filled" tone="accent" invalid fullWidth />
+      <Textbox id="name" label="Name" size="lg" variant="filled" tone="primary" invalid fullWidth />
     );
 
     const root = rootOf(container);
     expect(root).toHaveAttribute("data-size", "lg");
     expect(root).toHaveAttribute("data-variant", "filled");
-    expect(root).toHaveAttribute("data-tone", "accent");
+    expect(root).toHaveAttribute("data-tone", "primary");
     expect(root).toHaveAttribute("data-invalid", "");
     expect(root).toHaveAttribute("data-full-width", "");
     expect(root.className).not.toMatch(/invalid|full-?width/);
@@ -444,14 +444,14 @@ describe("Textbox: variants", () => {
   it("still overrides tone with invalid under every variant", () => {
     for (const variant of ALL) {
       const { container, unmount } = render(
-        <Textbox id={`f-${variant}`} label="Field" variant={variant} tone="positive" invalid />
+        <Textbox id={`f-${variant}`} label="Field" variant={variant} tone="success" invalid />
       );
 
       const root = rootOf(container);
       expect(root, variant).toHaveAttribute("data-invalid", "");
       // `data-tone` keeps saying `positive` - the override is a visual concern, and rewriting the tone
       // attribute would discard the caller's stated intent from the DOM.
-      expect(root, variant).toHaveAttribute("data-tone", "positive");
+      expect(root, variant).toHaveAttribute("data-tone", "success");
       unmount();
     }
   });
@@ -775,7 +775,7 @@ describe("Textbox: no DOM leakage", () => {
         multiline
         fullWidth
         variant="regular"
-        tone="positive"
+        tone="success"
         size="sm"
         value="Ada"
         onValueChange={() => undefined}

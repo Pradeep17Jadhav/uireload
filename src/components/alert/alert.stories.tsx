@@ -15,15 +15,18 @@ const meta = {
   component: Alert,
   parameters: { layout: "fullWidth" },
   argTypes: {
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
-    variant: { control: "inline-radio", options: ["subtle", "outlined", "solid"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
+    variant: { control: "inline-radio", options: ["soft", "outlined", "solid"] },
     urgency: { control: "inline-radio", options: ["polite", "assertive"] },
     dismissible: { control: "boolean" },
     titleLevel: { control: { type: "select" }, options: ["h2", "h3", "h4"] },
   },
   args: {
     tone: "neutral",
-    variant: "subtle",
+    variant: "soft",
     dismissible: false,
     children: "Your changes have been saved.",
   },
@@ -56,23 +59,25 @@ export const Danger: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Alert
-          key={tone}
-          {...args}
-          tone={tone}
-          title={tone === "neutral" ? undefined : `${tone} alert`}
-          children={
-            tone === "danger"
-              ? "Your card was declined. Check the number and try again."
-              : tone === "positive"
-                ? "Deployment finished in 42 seconds."
-                : tone === "accent"
-                  ? "A new version is available. Restart to pick it up."
-                  : "Your changes have been saved."
-          }
-        />
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Alert
+            key={tone}
+            {...args}
+            tone={tone}
+            title={tone === "neutral" ? undefined : `${tone} alert`}
+            children={
+              tone === "danger"
+                ? "Your card was declined. Check the number and try again."
+                : tone === "success"
+                  ? "Deployment finished in 42 seconds."
+                  : tone === "primary"
+                    ? "A new version is available. Restart to pick it up."
+                    : "Your changes have been saved."
+            }
+          />
+        )
+      )}
     </div>
   ),
 };
@@ -86,12 +91,12 @@ export const Tones: Story = {
 export const Variants: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["subtle", "outlined", "solid"] as const).map((variant) => (
+      {(["soft", "outlined", "solid"] as const).map((variant) => (
         <Alert
           key={variant}
           {...args}
           variant={variant}
-          tone={variant === "solid" ? "danger" : "accent"}
+          tone={variant === "solid" ? "danger" : "primary"}
           title={`${variant} variant`}
         />
       ))}
@@ -103,16 +108,18 @@ export const Variants: Story = {
 export const Matrix: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["subtle", "outlined", "solid"] as const).map((variant) =>
-        (["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-          <Alert
-            key={`${variant}-${tone}`}
-            {...args}
-            variant={variant}
-            tone={tone}
-            title={`${tone} · ${variant}`}
-          />
-        ))
+      {(["soft", "outlined", "solid"] as const).map((variant) =>
+        (["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+          (tone) => (
+            <Alert
+              key={`${variant}-${tone}`}
+              {...args}
+              variant={variant}
+              tone={tone}
+              title={`${tone} · ${variant}`}
+            />
+          )
+        )
       )}
     </div>
   ),
@@ -145,17 +152,17 @@ export const CustomTitleLevel: Story = {
  */
 export const WithAction: Story = {
   args: {
-    tone: "accent",
+    tone: "primary",
     title: "A new version is available",
     children: "Restart to pick it up. Your drafts are saved.",
     action: (
       <button
         type="button"
         style={{
-          background: "var(--uir-accent)",
+          background: "var(--uir-primary)",
           border: 0,
           borderRadius: "var(--uir-control-radius)",
-          color: "var(--uir-accent-contrast)",
+          color: "var(--uir-primary-contrast)",
           cursor: "pointer",
           font: "inherit",
           padding: "0.4rem 0.75rem",
@@ -174,14 +181,14 @@ export const WithAction: Story = {
  * and an alert is almost always information they need to still have.
  */
 export const Dismissible: Story = {
-  args: { dismissible: true, tone: "accent", title: "Draft saved", dismissLabel: "Dismiss" },
+  args: { dismissible: true, tone: "primary", title: "Draft saved", dismissLabel: "Dismiss" },
 };
 
 /** A custom dismiss label, which is what a list of alerts needs. */
 export const CustomDismissLabel: Story = {
   args: {
     dismissible: true,
-    tone: "accent",
+    tone: "primary",
     title: "Draft saved",
     dismissLabel: "Dismiss the saved-draft notice",
   },
@@ -195,7 +202,7 @@ export const CustomDismissLabel: Story = {
  */
 export const CustomIcon: Story = {
   args: {
-    tone: "positive",
+    tone: "success",
     icon: (
       <span
         aria-hidden="true"
@@ -234,18 +241,20 @@ export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Alert
-          key={tone}
-          {...args}
-          tone={tone}
-          variant="outlined"
-          title="فشل الدفع"
-          children="لم نتمكن من الخصم من بطاقتك."
-          dismissible
-          dismissLabel="إغلاق"
-        />
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Alert
+            key={tone}
+            {...args}
+            tone={tone}
+            variant="outlined"
+            title="فشل الدفع"
+            children="لم نتمكن من الخصم من بطاقتك."
+            dismissible
+            dismissLabel="إغلاق"
+          />
+        )
+      )}
     </div>
   ),
 };

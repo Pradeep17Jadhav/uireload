@@ -20,7 +20,10 @@ const meta = {
   },
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     labelPosition: { control: "inline-radio", options: ["end", "start"] },
     disabled: { control: "boolean" },
     required: { control: "boolean" },
@@ -84,9 +87,11 @@ export const Tones: Story = {
   args: { checked: undefined, defaultChecked: true },
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Switch {...args} key={tone} tone={tone} id={`tone-${tone}`} label={`Tone ${tone}`} />
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Switch {...args} key={tone} tone={tone} id={`tone-${tone}`} label={`Tone ${tone}`} />
+        )
+      )}
     </div>
   ),
 };
@@ -115,18 +120,20 @@ export const Dark: Story = {
   args: { checked: undefined, defaultChecked: true },
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <div key={tone} style={{ display: "grid", gap: "var(--uir-space-xs)" }}>
-          <Switch {...args} tone={tone} id={`dark-${tone}`} label={`Tone ${tone}`} />
-          <Switch
-            {...args}
-            tone={tone}
-            id={`dark-off-${tone}`}
-            label={`Tone ${tone}, off`}
-            checked={false}
-          />
-        </div>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <div key={tone} style={{ display: "grid", gap: "var(--uir-space-xs)" }}>
+            <Switch {...args} tone={tone} id={`dark-${tone}`} label={`Tone ${tone}`} />
+            <Switch
+              {...args}
+              tone={tone}
+              id={`dark-off-${tone}`}
+              label={`Tone ${tone}, off`}
+              checked={false}
+            />
+          </div>
+        )
+      )}
     </div>
   ),
 };
@@ -184,7 +191,7 @@ export const ToneIsTheOnlyAxis: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)" }}>
       <Switch {...args} id="neutral" label="Neutral" tone="neutral" />
-      <Switch {...args} id="accent" label="Accent" tone="accent" />
+      <Switch {...args} id="primary" label="Accent" tone="primary" />
     </div>
   ),
 };

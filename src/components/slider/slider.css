@@ -495,23 +495,12 @@
    * Four roles per tone, so a new tone is four declarations here and nothing else changes.
    */
   .uir-slider[data-tone="neutral"] {
-    --uir-slider-accent: var(--uir-accent);
+    --uir-slider-accent: var(--uir-primary);
     --uir-slider-ring: var(--uir-focus-ring-color);
   }
-
-  .uir-slider[data-tone="accent"] {
-    --uir-slider-accent: var(--uir-accent);
-    --uir-slider-ring: var(--uir-accent);
-  }
-
-  .uir-slider[data-tone="positive"] {
-    --uir-slider-accent: var(--uir-success);
-    --uir-slider-ring: var(--uir-success);
-  }
-
-  .uir-slider[data-tone="danger"] {
-    --uir-slider-accent: var(--uir-danger);
-    --uir-slider-ring: var(--uir-danger);
+  .uir-slider:not([data-tone="neutral"]) {
+    --uir-slider-accent: var(--uir-tone-border);
+    --uir-slider-ring: var(--uir-tone-border);
   }
 
   /* ---- Vertical ------------------------------------------------------ */

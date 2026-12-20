@@ -62,7 +62,7 @@ describe("Button", () => {
     const { Button } = await import("uireload/components/button");
 
     const { container } = render(
-      <Button startIcon={<span />} variant="solid" tone="accent">
+      <Button startIcon={<span />} variant="solid" tone="primary">
         Save
       </Button>
     );
@@ -587,7 +587,7 @@ describe("Chip", () => {
 
     const { container } = render(
       <>
-        <Chip icon={<span>*</span>} tone="accent">
+        <Chip icon={<span>*</span>} tone="primary">
           With an icon
         </Chip>
         <Chip
@@ -715,7 +715,7 @@ describe("Snackbar", () => {
     const { Button } = await import("uireload/components/button");
 
     render(
-      <Snackbar open duration={null} action={<Button size="sm">Undo</Button>} tone="positive">
+      <Snackbar open duration={null} action={<Button size="sm">Undo</Button>} tone="success">
         Settings saved.
       </Snackbar>
     );
@@ -825,7 +825,7 @@ describe("Loader", () => {
   it("has no accessibility violations when determinate, in every tone", async () => {
     const { Loader } = await import("uireload/components/loader");
 
-    for (const tone of ["neutral", "accent", "positive", "danger"] as const) {
+    for (const tone of ["neutral", "primary", "success", "danger"] as const) {
       const { container, unmount } = render(<Loader value={40} tone={tone} />);
 
       await expectNoViolations(container);
@@ -1077,8 +1077,8 @@ describe("Alert", () => {
   it("has no accessibility violations in every tone, variant and urgency", async () => {
     const { Alert } = await import("uireload/components/alert");
 
-    for (const tone of ["neutral", "accent", "positive", "danger"] as const) {
-      for (const variant of ["subtle", "outlined", "solid"] as const) {
+    for (const tone of ["neutral", "primary", "success", "danger"] as const) {
+      for (const variant of ["soft", "outlined", "solid"] as const) {
         const { container, unmount } = render(
           <Alert
             action={<button type="button">Retry</button>}

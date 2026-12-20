@@ -18,7 +18,10 @@ const meta = {
   },
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     labelPosition: { control: "inline-radio", options: ["start", "end"] },
     disabled: { control: "boolean" },
     required: { control: "boolean" },
@@ -123,25 +126,27 @@ export const ParentAndChildren: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <div key={tone} style={{ display: "flex", gap: "var(--uir-space)" }}>
-          <Checkbox {...args} id={`t-${tone}-off`} label={`${tone} — off`} tone={tone} />
-          <Checkbox
-            {...args}
-            id={`t-${tone}-on`}
-            label={`${tone} — on`}
-            tone={tone}
-            defaultChecked
-          />
-          <Checkbox
-            {...args}
-            id={`t-${tone}-mix`}
-            label={`${tone} — mixed`}
-            tone={tone}
-            indeterminate
-          />
-        </div>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <div key={tone} style={{ display: "flex", gap: "var(--uir-space)" }}>
+            <Checkbox {...args} id={`t-${tone}-off`} label={`${tone} — off`} tone={tone} />
+            <Checkbox
+              {...args}
+              id={`t-${tone}-on`}
+              label={`${tone} — on`}
+              tone={tone}
+              defaultChecked
+            />
+            <Checkbox
+              {...args}
+              id={`t-${tone}-mix`}
+              label={`${tone} — mixed`}
+              tone={tone}
+              indeterminate
+            />
+          </div>
+        )
+      )}
     </div>
   ),
 };

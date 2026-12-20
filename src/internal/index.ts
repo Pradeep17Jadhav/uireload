@@ -41,3 +41,6 @@ export {
   type TrackGeometry,
   type TrackOrientation,
 } from "./track";
+export { partProps, type PartClassNames, type PartSlotProps } from "./slots";
+export { useDefaultProps, getDefaultsContext, type DefaultsMap } from "./defaults";
+export { statusGlyph } from "./status-icon";

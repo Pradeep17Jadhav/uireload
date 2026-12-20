@@ -408,7 +408,7 @@ React logs a warning on mismatch instead of throwing. Those tests spy on
 ## 8. Tree shaking and bundle size
 
 `scripts/report-sizes.mjs` reports raw and gzipped size per entry point and fails
-on a budget: 4 kB gzipped for the barrel, 5 kB per component.
+on a budget: 6 kB gzipped for the barrel, 5 kB per component.
 
 "Lightweight" is a requirement, so it has a measurement. Chunks are excluded from
 the entry-point listing and reported separately, since a shared chunk is a

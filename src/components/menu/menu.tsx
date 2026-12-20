@@ -45,6 +45,7 @@ import {
   useIsomorphicLayoutEffect,
   useRovingFocus,
   type PositionedOverlay,
+  useDefaultProps,
 } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
@@ -65,8 +66,8 @@ const ITEM_SELECTOR = '[role^="menuitem"]';
 const isSeparator = (entry: MenuEntry): entry is Extract<MenuEntry, { type: "separator" }> =>
   "type" in entry && entry.type === "separator";
 
-export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(
-  {
+export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps, ref) {
+  const {
     items,
     anchor,
     open: openProp,
@@ -83,9 +84,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(
     style,
     onKeyDown,
     ...rest
-  },
-  ref
-) {
+  } = useDefaultProps("Menu", inProps);
   const [open, setOpen] = useControllableState<boolean>({
     value: openProp,
     defaultValue: defaultOpen,

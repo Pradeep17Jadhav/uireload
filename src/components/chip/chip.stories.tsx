@@ -18,7 +18,10 @@ const meta = {
   },
   argTypes: {
     intent: { control: "inline-radio", options: ["none", "button", "remove"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     variant: { control: "inline-radio", options: ["filled", "outlined"] },
     disabled: { control: "boolean" },
@@ -89,13 +92,21 @@ export const Disabled: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <div key={tone} style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)" }}>
-          <Chip {...args} tone={tone} intent="none" children={tone} />
-          <Chip {...args} tone={tone} intent="button" children={tone} />
-          <Chip {...args} tone={tone} intent="remove" children={tone} onRemove={() => undefined} />
-        </div>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <div key={tone} style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)" }}>
+            <Chip {...args} tone={tone} intent="none" children={tone} />
+            <Chip {...args} tone={tone} intent="button" children={tone} />
+            <Chip
+              {...args}
+              tone={tone}
+              intent="remove"
+              children={tone}
+              onRemove={() => undefined}
+            />
+          </div>
+        )
+      )}
     </div>
   ),
 };
@@ -109,12 +120,14 @@ export const Tones: Story = {
 export const Variants: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <div key={tone} style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)" }}>
-          <Chip {...args} tone={tone} variant="filled" children={`${tone} filled`} />
-          <Chip {...args} tone={tone} variant="outlined" children={`${tone} outlined`} />
-        </div>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <div key={tone} style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)" }}>
+            <Chip {...args} tone={tone} variant="filled" children={`${tone} filled`} />
+            <Chip {...args} tone={tone} variant="outlined" children={`${tone} outlined`} />
+          </div>
+        )
+      )}
     </div>
   ),
 };
@@ -136,14 +149,16 @@ export const Sizes: Story = {
 export const WithIcon: Story = {
   render: (args) => (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Chip key={tone} {...args} tone={tone}>
-          <span style={{ display: "inline-block", fontSize: "0.9em" }} aria-hidden="true">
-            ●
-          </span>
-          {tone}
-        </Chip>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Chip key={tone} {...args} tone={tone}>
+            <span style={{ display: "inline-block", fontSize: "0.9em" }} aria-hidden="true">
+              ●
+            </span>
+            {tone}
+          </Chip>
+        )
+      )}
     </div>
   ),
 };
@@ -166,7 +181,7 @@ export const FilterRow: Story = {
               <Chip
                 key={filter.id}
                 intent="button"
-                tone={on ? "accent" : "neutral"}
+                tone={on ? "primary" : "neutral"}
                 variant={on ? "filled" : "outlined"}
                 aria-pressed={on}
                 onClick={() =>
@@ -248,7 +263,7 @@ export const HighContrastRtl: Story = {
   render: (args) => (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)", padding: "2rem" }}>
       <Chip {...args} intent="none" tone="danger" children="حرج" />
-      <Chip {...args} intent="button" tone="accent" children="نشط" />
+      <Chip {...args} intent="button" tone="primary" children="نشط" />
       <Chip
         {...args}
         intent="remove"

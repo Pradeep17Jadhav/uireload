@@ -460,7 +460,7 @@ describeIfBuilt("export map", () => {
               ),
               ...icons.map((name) => `import icon_${name} from "uireload/icons/${name}";`),
               "",
-              `const accent: string = TOKENS.accent;`,
+              `const accent: string = TOKENS.background;`,
               `const text: string = formatMessage("{n} left", { n: 1 });`,
               ...components.map(
                 (name) =>

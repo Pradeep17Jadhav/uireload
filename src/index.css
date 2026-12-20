@@ -28,7 +28,7 @@
      * of the design tokens. Only the colour used by the *default* focus rule for
      * arbitrary focusable elements is declared here.
      */
-    --uir-outline-color: var(--uir-accent);
+    --uir-outline-color: var(--uir-focus-ring-color);
     --uir-outline-width: 2px;
     --uir-outline-offset: 2px;
 
@@ -42,6 +42,118 @@
   [data-uir-scheme="dark"],
   [data-uir-scheme="high-contrast"] {
     color-scheme: dark;
+  }
+
+  /*
+   * Tone resolution.
+   *
+   * Every component that takes a `tone` renders it as `data-tone`, and every one of them
+   * paints from the same eleven `--uir-tone-*` roles resolved here. That is what makes the
+   * tone set open-ended in one place: a component never lists the seven tones itself, so a
+   * component cannot support six of them by accident, and a consumer can add an eighth tone
+   * with one rule of their own:
+   *
+   *   :where([data-tone="brand"]) { --uir-tone: #0b6; --uir-tone-contrast: #fff; ... }
+   *
+   * `:where()` keeps the specificity at zero, so a component or a consumer can always
+   * repoint a single role.
+   */
+  :where([data-tone="primary"]) {
+    --uir-tone: var(--uir-primary);
+    --uir-tone-hover: var(--uir-primary-hover);
+    --uir-tone-active: var(--uir-primary-active);
+    --uir-tone-contrast: var(--uir-primary-contrast);
+    --uir-tone-text: var(--uir-primary-text);
+    --uir-tone-border: var(--uir-primary-border);
+    --uir-tone-soft: var(--uir-primary-soft);
+    --uir-tone-on-soft: var(--uir-primary-on-soft);
+    --uir-tone-wash: var(--uir-primary-wash);
+    --uir-tone-wash-active: var(--uir-primary-wash-active);
+    --uir-tone-on-wash: var(--uir-primary-on-wash);
+  }
+
+  :where([data-tone="secondary"]) {
+    --uir-tone: var(--uir-secondary);
+    --uir-tone-hover: var(--uir-secondary-hover);
+    --uir-tone-active: var(--uir-secondary-active);
+    --uir-tone-contrast: var(--uir-secondary-contrast);
+    --uir-tone-text: var(--uir-secondary-text);
+    --uir-tone-border: var(--uir-secondary-border);
+    --uir-tone-soft: var(--uir-secondary-soft);
+    --uir-tone-on-soft: var(--uir-secondary-on-soft);
+    --uir-tone-wash: var(--uir-secondary-wash);
+    --uir-tone-wash-active: var(--uir-secondary-wash-active);
+    --uir-tone-on-wash: var(--uir-secondary-on-wash);
+  }
+
+  :where([data-tone="success"]) {
+    --uir-tone: var(--uir-success);
+    --uir-tone-hover: var(--uir-success-hover);
+    --uir-tone-active: var(--uir-success-active);
+    --uir-tone-contrast: var(--uir-success-contrast);
+    --uir-tone-text: var(--uir-success-text);
+    --uir-tone-border: var(--uir-success-border);
+    --uir-tone-soft: var(--uir-success-soft);
+    --uir-tone-on-soft: var(--uir-success-on-soft);
+    --uir-tone-wash: var(--uir-success-wash);
+    --uir-tone-wash-active: var(--uir-success-wash-active);
+    --uir-tone-on-wash: var(--uir-success-on-wash);
+  }
+
+  :where([data-tone="warning"]) {
+    --uir-tone: var(--uir-warning);
+    --uir-tone-hover: var(--uir-warning-hover);
+    --uir-tone-active: var(--uir-warning-active);
+    --uir-tone-contrast: var(--uir-warning-contrast);
+    --uir-tone-text: var(--uir-warning-text);
+    --uir-tone-border: var(--uir-warning-border);
+    --uir-tone-soft: var(--uir-warning-soft);
+    --uir-tone-on-soft: var(--uir-warning-on-soft);
+    --uir-tone-wash: var(--uir-warning-wash);
+    --uir-tone-wash-active: var(--uir-warning-wash-active);
+    --uir-tone-on-wash: var(--uir-warning-on-wash);
+  }
+
+  :where([data-tone="danger"]) {
+    --uir-tone: var(--uir-danger);
+    --uir-tone-hover: var(--uir-danger-hover);
+    --uir-tone-active: var(--uir-danger-active);
+    --uir-tone-contrast: var(--uir-danger-contrast);
+    --uir-tone-text: var(--uir-danger-text);
+    --uir-tone-border: var(--uir-danger-border);
+    --uir-tone-soft: var(--uir-danger-soft);
+    --uir-tone-on-soft: var(--uir-danger-on-soft);
+    --uir-tone-wash: var(--uir-danger-wash);
+    --uir-tone-wash-active: var(--uir-danger-wash-active);
+    --uir-tone-on-wash: var(--uir-danger-on-wash);
+  }
+
+  :where([data-tone="info"]) {
+    --uir-tone: var(--uir-info);
+    --uir-tone-hover: var(--uir-info-hover);
+    --uir-tone-active: var(--uir-info-active);
+    --uir-tone-contrast: var(--uir-info-contrast);
+    --uir-tone-text: var(--uir-info-text);
+    --uir-tone-border: var(--uir-info-border);
+    --uir-tone-soft: var(--uir-info-soft);
+    --uir-tone-on-soft: var(--uir-info-on-soft);
+    --uir-tone-wash: var(--uir-info-wash);
+    --uir-tone-wash-active: var(--uir-info-wash-active);
+    --uir-tone-on-wash: var(--uir-info-on-wash);
+  }
+
+  :where([data-tone="neutral"]) {
+    --uir-tone: var(--uir-neutral);
+    --uir-tone-hover: var(--uir-neutral-hover);
+    --uir-tone-active: var(--uir-neutral-active);
+    --uir-tone-contrast: var(--uir-neutral-contrast);
+    --uir-tone-text: var(--uir-neutral-text);
+    --uir-tone-border: var(--uir-neutral-border);
+    --uir-tone-soft: var(--uir-neutral-soft);
+    --uir-tone-on-soft: var(--uir-neutral-on-soft);
+    --uir-tone-wash: var(--uir-neutral-wash);
+    --uir-tone-wash-active: var(--uir-neutral-wash-active);
+    --uir-tone-on-wash: var(--uir-neutral-on-wash);
   }
 
   /*

@@ -55,15 +55,15 @@ describe("Loader", () => {
 
       const root = screen.getByTestId("root");
       expect(root).toHaveAttribute("data-size", "md");
-      expect(root).toHaveAttribute("data-tone", "accent");
+      expect(root).toHaveAttribute("data-tone", "primary");
     });
 
     it("exposes each supplied value", () => {
-      render(<Loader data-testid="root" size="lg" tone="positive" value={30} />);
+      render(<Loader data-testid="root" size="lg" tone="success" value={30} />);
 
       const root = screen.getByTestId("root");
       expect(root).toHaveAttribute("data-size", "lg");
-      expect(root).toHaveAttribute("data-tone", "positive");
+      expect(root).toHaveAttribute("data-tone", "success");
     });
 
     it("marks itself determinate only when a value is present", () => {

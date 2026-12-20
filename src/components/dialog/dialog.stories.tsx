@@ -22,7 +22,10 @@ const meta = {
   },
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     urgency: {
       control: "inline-radio",
       options: ["normal", "alert"],
@@ -158,7 +161,7 @@ export const WithAForm: Story = {
               <Button variant="ghost" onClick={() => setOpen(false)}>
                 Cancel
               </Button>
-              <Button variant="solid" tone="accent" onClick={() => setOpen(false)}>
+              <Button variant="solid" tone="primary" onClick={() => setOpen(false)}>
                 Add member
               </Button>
             </div>
@@ -217,13 +220,15 @@ function ControlledDialog({ children, ...props }: Partial<React.ComponentProps<t
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <ControlledDialog key={tone} {...args} tone={tone} title={`Tone ${tone}`}>
-          <p style={{ margin: 0 }}>
-            Intent says what it means; urgency says whether it interrupts.
-          </p>
-        </ControlledDialog>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <ControlledDialog key={tone} {...args} tone={tone} title={`Tone ${tone}`}>
+            <p style={{ margin: 0 }}>
+              Intent says what it means; urgency says whether it interrupts.
+            </p>
+          </ControlledDialog>
+        )
+      )}
     </div>
   ),
 };
@@ -260,7 +265,7 @@ export const RequiresAnExplicitDecision: Story = {
               <Button variant="ghost" onClick={() => setOpen(false)}>
                 Cancel
               </Button>
-              <Button variant="solid" tone="accent" onClick={() => setOpen(false)}>
+              <Button variant="solid" tone="primary" onClick={() => setOpen(false)}>
                 Next
               </Button>
             </div>
@@ -282,7 +287,7 @@ export const RequiresAnExplicitDecision: Story = {
  * next look. Making it `alert` would announce it over whatever they were doing.
  */
 export const NonUrgentNotice: Story = {
-  args: { size: "sm", tone: "positive", showCloseButton: true },
+  args: { size: "sm", tone: "success", showCloseButton: true },
   render: function Render(args) {
     const [open, setOpen] = useState(false);
 

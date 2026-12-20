@@ -18,7 +18,7 @@
 
   .uir-loader {
     --uir-loader-height: 0.5rem;
-    --uir-loader-fill: var(--uir-accent);
+    --uir-loader-fill: var(--uir-primary);
     --uir-loader-track: var(--uir-neutral-wash);
 
     display: grid;
@@ -48,17 +48,8 @@
   .uir-loader[data-tone="neutral"] {
     --uir-loader-fill: var(--uir-text-muted);
   }
-
-  .uir-loader[data-tone="accent"] {
-    --uir-loader-fill: var(--uir-accent);
-  }
-
-  .uir-loader[data-tone="positive"] {
-    --uir-loader-fill: var(--uir-success);
-  }
-
-  .uir-loader[data-tone="danger"] {
-    --uir-loader-fill: var(--uir-danger);
+  .uir-loader:not([data-tone="neutral"]) {
+    --uir-loader-fill: var(--uir-tone-border);
   }
 
   /* ---- Track and fill ------------------------------------------------ */

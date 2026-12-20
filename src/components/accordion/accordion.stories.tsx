@@ -229,9 +229,9 @@ export const WithItemTones: Story = {
   args: {
     items: [
       FAQ[0]!,
-      { ...FAQ[1]!, tone: "positive" },
+      { ...FAQ[1]!, tone: "success" },
       { ...FAQ[2]!, tone: "danger" },
-      { ...FAQ[3]!, tone: "accent" },
+      { ...FAQ[3]!, tone: "primary" },
     ],
   },
 };

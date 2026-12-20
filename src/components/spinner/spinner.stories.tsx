@@ -17,10 +17,13 @@ const meta = {
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     thickness: { control: "inline-radio", options: ["thin", "md", "thick"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     label: { control: "text" },
   },
-  args: { size: "md", thickness: "md", tone: "accent" },
+  args: { size: "md", thickness: "md", tone: "primary" },
 } satisfies Meta<typeof Spinner>;
 
 export default meta;
@@ -151,12 +154,14 @@ export const Tones: Story = {
     <div
       style={{ display: "flex", alignItems: "center", gap: "var(--uir-space-xl)", padding: "2rem" }}
     >
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <div key={tone} style={{ display: "grid", gap: "0.5rem", justifyItems: "center" }}>
-          <Spinner {...args} tone={tone} />
-          <code style={{ color: "var(--uir-text-muted)" }}>{tone}</code>
-        </div>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <div key={tone} style={{ display: "grid", gap: "0.5rem", justifyItems: "center" }}>
+            <Spinner {...args} tone={tone} />
+            <code style={{ color: "var(--uir-text-muted)" }}>{tone}</code>
+          </div>
+        )
+      )}
     </div>
   ),
 };
@@ -205,7 +210,7 @@ export const HighContrastRtl: Story = {
     >
       <Spinner {...args} size="lg" />
       <Spinner {...args} label="جارٍ تحميل المشاريع" />
-      <Spinner {...args} size="lg" tone="positive" />
+      <Spinner {...args} size="lg" tone="success" />
     </div>
   ),
 };

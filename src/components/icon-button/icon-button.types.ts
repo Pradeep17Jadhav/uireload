@@ -4,7 +4,7 @@
  * Reconciliation in `README.md`.
  */
 
-import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
+import type { ComponentPropsWithoutRef, ElementType, ReactNode, Ref } from "react";
 import type { Size, Tone, Variant } from "../../foundations";
 
 /**
@@ -63,17 +63,23 @@ export interface IconButtonOwnProps {
 
   /** Forwarded to the root `<button>`. */
   ref?: Ref<HTMLButtonElement> | undefined;
+
+  /** A URL. Renders an `<a>` unless `as` names another element. */
+  href?: string | undefined;
 }
 
-export interface IconButtonProps
-  extends
-    IconButtonOwnProps,
-    Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof IconButtonOwnProps> {
+/**
+ * IconButton props, polymorphic over the rendered element exactly as `ButtonProps` is:
+ * `<IconButton as={RouterLink} href="/settings" aria-label="Settings">`.
+ */
+export type IconButtonProps<C extends ElementType = "button"> = IconButtonOwnProps & {
+  /** The element or component to render. Defaults to `<button>`, or `<a>` when `href` is set. */
+  as?: C | undefined;
   /**
    * Defaults to `"button"`.
    *
-   * Present for parity with `Button`. There is no label, so `submit` is only
-   * meaningful when the consumer also sets `aria-label`.
+   * Present for parity with `Button`. There is no label, so `submit` is only meaningful when
+   * the consumer also sets `aria-label`.
    */
   type?: "button" | "submit" | "reset" | undefined;
-}
+} & Omit<ComponentPropsWithoutRef<C>, keyof IconButtonOwnProps | "as" | "type">;

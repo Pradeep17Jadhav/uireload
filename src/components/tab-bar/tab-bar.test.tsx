@@ -463,7 +463,7 @@ describe("TabBar: per-tab tone", () => {
         label="Sections"
         items={[
           { value: "a", label: "Errors", tone: "danger" },
-          { value: "b", label: "Fine", tone: "positive" },
+          { value: "b", label: "Fine", tone: "success" },
         ]}
       />
     );
@@ -472,7 +472,7 @@ describe("TabBar: per-tab tone", () => {
     expect(root).toHaveAttribute("data-tone", "danger");
 
     await user.click(tab(1));
-    expect(root).toHaveAttribute("data-tone", "positive");
+    expect(root).toHaveAttribute("data-tone", "success");
   });
 });
 
@@ -499,7 +499,7 @@ describe("TabBar: direction and scheme", () => {
           label="Sections"
           items={[
             { ...item(0), tone: "danger" },
-            { value: "b", label: "Fine", badge: "2", tone: "positive", panel: "p" },
+            { value: "b", label: "Fine", badge: "2", tone: "success", panel: "p" },
           ]}
         />,
         { scheme }

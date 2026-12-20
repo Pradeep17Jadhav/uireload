@@ -4,8 +4,12 @@
  * The reasoning behind each choice is in `README.md`.
  */
 
-import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
+import type { ComponentPropsWithoutRef, ElementType, ReactNode, Ref } from "react";
 import type { Size, Tone, Variant } from "../../foundations";
+import type { PartClassNames, PartSlotProps } from "../../internal/slots";
+
+/** Inner parts of a button, for `classNames` and `slotProps`. */
+export type ButtonPart = "root" | "label" | "startIcon" | "endIcon" | "loading";
 
 /**
  * Props specific to `Button`. Everything else comes from the native element.
@@ -13,9 +17,8 @@ import type { Size, Tone, Variant } from "../../foundations";
  * Deliberately absent, with reasons recorded in `README.md`:
  *
  * - `color` — replaced by `tone`; there is no palette to key into.
- * - `href` / `component` / `asChild` — v1 renders a real `<button>` only. A link
- *   button needs either `asChild` composition or a second code path for
- *   `disabled` on an anchor; both are planned, neither is in v1.
+ * - `component` / `asChild` — `as` covers the same need (render a router link, an anchor,
+ *   any element) with one prop, the same one `Text` and `Tile` take.
  * - `loadingPosition` — repositioning the label around the indicator. The busy indicator
  *   is centred instead, which is
  *   what this does.
@@ -92,11 +95,19 @@ export interface ButtonOwnProps {
   /** Merged onto the root element. */
   className?: string | undefined;
 
+  /** Extra class names per inner part, next to the stable `uir-button__<part>` classes. */
+  classNames?: PartClassNames<ButtonPart> | undefined;
+
+  /** Native attributes per inner part. */
+  slotProps?: PartSlotProps<ButtonPart> | undefined;
+
   /**
-   * Forwarded to the root `<button>`.
-   *
-   * @default "button"
+   * A URL. Renders an `<a>` unless `as` names another element, so a link that looks like a
+   * button is still a link to assistive technology and to the browser's own link handling.
    */
+  href?: string | undefined;
+
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLButtonElement> | undefined;
 }
 
@@ -107,8 +118,17 @@ export interface ButtonOwnProps {
  */
 export type ButtonType = "button" | "submit" | "reset";
 
-export interface ButtonProps
-  extends ButtonOwnProps, Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof ButtonOwnProps> {
+/**
+ * Button props, polymorphic over the rendered element.
+ *
+ * `as` renders the button as any element or component — `as={RouterLink} href="/x"` — and
+ * the props of that element are accepted alongside the button's own. A non-`<button>` root
+ * is disabled with `aria-disabled`, kept out of the tab order, and has its activation
+ * suppressed, because only a native button has a `disabled` attribute that does all three.
+ */
+export type ButtonProps<C extends ElementType = "button"> = ButtonOwnProps & {
+  /** The element or component to render. Defaults to `<button>`, or `<a>` when `href` is set. */
+  as?: C | undefined;
   /** Defaults to `"button"` so a button inside a form does not submit it. */
   type?: ButtonType | undefined;
-}
+} & Omit<ComponentPropsWithoutRef<C>, keyof ButtonOwnProps | "as" | "type">;

@@ -11,7 +11,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { composeHandlers, cx, useControllableState } from "../../internal";
+import { composeHandlers, cx, useControllableState, useDefaultProps } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -49,7 +49,8 @@ function selectable(options: readonly RadioOption[]): string[] {
  * </fieldset>
  * ```
  */
-export function RadioGroup(props: RadioGroupProps) {
+export function RadioGroup(inProps: RadioGroupProps) {
+  const props = useDefaultProps("RadioGroup", inProps);
   const {
     id,
     label,
@@ -62,7 +63,7 @@ export function RadioGroup(props: RadioGroupProps) {
     required = false,
     orientation = "vertical",
     size = "md",
-    tone = "neutral",
+    tone = "primary",
     name,
     helperText,
     clearable = false,

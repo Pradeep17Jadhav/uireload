@@ -46,8 +46,11 @@ const meta = {
     },
     orientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    variant: { control: "inline-radio", options: ["ghost", "outline", "solid"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    variant: { control: "inline-radio", options: ["ghost", "outline", "soft", "solid"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     disabled: { control: "boolean" },
     label: { control: "text" },
   },

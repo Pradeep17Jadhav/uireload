@@ -106,19 +106,10 @@
    * follows the link's own colour rather than being drawn separately.
    */
   .uir-link[data-tone="neutral"] {
-    color: var(--uir-accent);
+    color: var(--uir-primary);
   }
-
-  .uir-link[data-tone="accent"] {
-    color: var(--uir-accent);
-  }
-
-  .uir-link[data-tone="positive"] {
-    color: var(--uir-success);
-  }
-
-  .uir-link[data-tone="danger"] {
-    color: var(--uir-danger);
+  .uir-link:not([data-tone="neutral"]) {
+    color: var(--uir-tone-text);
   }
 
   /* ---- Adornments ---------------------------------------------------- */

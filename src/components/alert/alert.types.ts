@@ -7,6 +7,7 @@
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "../../foundations";
+import type { PartClassNames, PartSlotProps } from "../../internal/slots";
 
 /**
  * How insistently the alert announces itself.
@@ -16,7 +17,10 @@ import type { Tone } from "../../foundations";
  * that interrupts or an info banner that shouts.
  */
 /** How loud it looks. A page of solid alerts is a page of stop signs. */
-export type AlertVariant = "subtle" | "outlined" | "solid";
+export type AlertVariant = "soft" | "outlined" | "solid";
+
+/** Inner parts of an alert, for `classNames` and `slotProps`. */
+export type AlertPart = "root" | "icon" | "body" | "title" | "message" | "action" | "dismiss";
 
 export type AlertUrgency = "polite" | "assertive";
 
@@ -51,20 +55,20 @@ export interface AlertOwnProps {
   /**
    * Advisory intent.
    *
-   * @default "neutral"
+   * @default "info"
    *
-   * Four tones, matching the rest of the library. Note what is absent: there is no `warning` tone, for
-   * the reason `docs/foundations.md` gives for excluding one — a tone has to carry meaning that
-   * changes what the user should *do*, and `accent` already covers "look at this".
+   * Every library tone. `info`, `success`, `warning` and `danger` each draw their own glyph shape
+   * (a circled "i", a circled tick, a triangle, an octagon), so the status does not depend on
+   * colour alone. `primary` and `secondary` take the information glyph; `neutral` takes none.
    */
   tone?: Tone | undefined;
 
   /**
    * How loud it looks.
    *
-   * @default "subtle"
+   * @default "soft"
    *
-   * `subtle` is a wash, `outlined` a border on the surface, `solid` a filled tone. A page of solid
+   * `soft` is the tone's pale fill, `outlined` a tone border on the surface, `solid` a filled tone. A page of solid
    * alerts is a page of stop signs, so solid is for the one thing that is actually wrong.
    */
   variant?: AlertVariant | undefined;
@@ -115,12 +119,18 @@ export interface AlertOwnProps {
    * Leading adornment.
    *
    * A tone glyph when absent, suppressed for `tone="neutral"` — an information mark beside text that
-   * says nothing is decoration.
+   * says nothing is decoration. Pass `false` to hide the glyph for any tone.
    */
-  icon?: ReactNode | undefined;
+  icon?: ReactNode | false | undefined;
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-alert__<part>` classes. */
+  classNames?: PartClassNames<AlertPart> | undefined;
+
+  /** Native attributes per inner part. */
+  slotProps?: PartSlotProps<AlertPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

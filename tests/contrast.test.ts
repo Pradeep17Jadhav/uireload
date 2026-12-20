@@ -26,40 +26,53 @@ import { describe, expect, it } from "vitest";
  * the role that produces it. Keeping the list declarative is the point: adding a tone
  * means adding a row here, and a new row is measured.
  */
+const SCHEMES = ["light", "dark", "high-contrast"] as const;
+const TONE_NAMES = [
+  "primary",
+  "secondary",
+  "success",
+  "warning",
+  "danger",
+  "info",
+  "neutral",
+] as const;
+
 const PAIRS = [
-  // Solid: the tone's fill behind its on-fill foreground.
-  { scheme: "light", label: "accent solid", fg: "--uir-accent-contrast", bg: "--uir-accent" },
-  { scheme: "light", label: "positive solid", fg: "--uir-success-contrast", bg: "--uir-success" },
-  { scheme: "light", label: "danger solid", fg: "--uir-danger-contrast", bg: "--uir-danger" },
-  { scheme: "light", label: "neutral solid", fg: "--uir-text", bg: "--uir-surface-raised" },
-
-  // Ghost and outline: the tone used as text, on the page and on the hover wash.
-  { scheme: "light", label: "accent ghost", fg: "--uir-accent", bg: "--uir-background" },
-  { scheme: "light", label: "accent ghost hover", fg: "--uir-accent", bg: "--uir-accent-subtle" },
-  { scheme: "light", label: "positive ghost", fg: "--uir-success", bg: "--uir-background" },
-  {
-    scheme: "light",
-    label: "positive ghost hover",
-    fg: "--uir-success",
-    bg: "--uir-success-subtle",
-  },
-  { scheme: "light", label: "danger ghost", fg: "--uir-danger", bg: "--uir-background" },
-  { scheme: "light", label: "danger ghost hover", fg: "--uir-danger", bg: "--uir-danger-subtle" },
-  { scheme: "light", label: "neutral ghost", fg: "--uir-text", bg: "--uir-background" },
-  { scheme: "light", label: "muted text on page", fg: "--uir-text-muted", bg: "--uir-background" },
-
   /*
-   * The interaction wash ramp, for every tone in every scheme.
+   * Every tone, in every scheme, measured role by role.
    *
-   * These are the pairs that matter most and were measured last. `ghost` and `outline` carry
-   * the entire press signal in the wash, so a wash that is invisible makes the control look
-   * unresponsive — which is exactly the bug that prompted the ramp. And because the wash is a
-   * darker ground than the page, each tone needs its own `on-wash` step rather than the
-   * resting tint: `--uir-accent` reaches only 4.24:1 on `--uir-accent-wash`, below the
-   * 4.5:1 that `--uir-accent` clears on the page.
+   * - The on-fill colour on each of the three solid fills (rest, hover, press).
+   * - The tone's text colour on the page, a surface and a raised surface: ghost and outline
+   *   labels, links, tinted text in a card.
+   * - The soft variant: its label on its fill, and on the wash it moves to on hover/press.
+   * - The wash ramp, which carries the whole state signal for unfilled controls.
+   *
+   * Adding a tone means adding a name to `TONE_NAMES`, and every row below is measured for it.
    */
-  ...(["light", "dark", "high-contrast"] as const).flatMap((scheme) =>
-    (["neutral", "accent", "success", "danger"] as const).flatMap((tone) => [
+  ...SCHEMES.flatMap((scheme) =>
+    TONE_NAMES.flatMap((tone) => [
+      { scheme, label: `${tone} solid`, fg: `--uir-${tone}-contrast`, bg: `--uir-${tone}` },
+      {
+        scheme,
+        label: `${tone} solid hover`,
+        fg: `--uir-${tone}-contrast`,
+        bg: `--uir-${tone}-hover`,
+      },
+      {
+        scheme,
+        label: `${tone} solid press`,
+        fg: `--uir-${tone}-contrast`,
+        bg: `--uir-${tone}-active`,
+      },
+      { scheme, label: `${tone} text on page`, fg: `--uir-${tone}-text`, bg: "--uir-background" },
+      { scheme, label: `${tone} text on surface`, fg: `--uir-${tone}-text`, bg: "--uir-surface" },
+      {
+        scheme,
+        label: `${tone} text on raised surface`,
+        fg: `--uir-${tone}-text`,
+        bg: "--uir-surface-raised",
+      },
+      { scheme, label: `${tone} soft`, fg: `--uir-${tone}-on-soft`, bg: `--uir-${tone}-soft` },
       {
         scheme,
         label: `${tone} wash hover`,
@@ -72,99 +85,26 @@ const PAIRS = [
         fg: `--uir-${tone}-on-wash`,
         bg: `--uir-${tone}-wash-active`,
       },
+      // A field's value sits on the soft fill of a `filled` textbox.
+      { scheme, label: `${tone} soft field value`, fg: "--uir-text", bg: `--uir-${tone}-soft` },
     ])
   ),
 
-  /*
-   * The static tint fill, which stays pale because a field's value sits on it permanently.
-   *
-   * The foreground is `--uir-text`, not the tone's `-contrast` step: a `solid` field is a pale
-   * tinted box with dark text in it, which is the whole reason this fill is a *tint* rather
-   * than the tone itself. `--uir-accent-contrast` on `--uir-accent-subtle` is 1.09:1.
-   */
-  ...(["light", "dark", "high-contrast"] as const).flatMap((scheme) =>
-    (["accent", "success", "danger"] as const).map((tone) => ({
-      scheme,
-      label: `${tone} solid field value`,
-      fg: "--uir-text",
-      bg: `--uir-${tone}-subtle`,
-    }))
-  ),
-
-  // Dark scheme: the on-fill foregrounds invert, so each is checked against its own.
-  { scheme: "dark", label: "accent solid", fg: "--uir-accent-contrast", bg: "--uir-accent" },
-  { scheme: "dark", label: "positive solid", fg: "--uir-success-contrast", bg: "--uir-success" },
-  { scheme: "dark", label: "danger solid", fg: "--uir-danger-contrast", bg: "--uir-danger" },
-  { scheme: "dark", label: "neutral solid", fg: "--uir-text", bg: "--uir-surface-raised" },
-  { scheme: "dark", label: "accent ghost", fg: "--uir-accent", bg: "--uir-background" },
-  { scheme: "dark", label: "positive ghost", fg: "--uir-success", bg: "--uir-background" },
-  { scheme: "dark", label: "danger ghost", fg: "--uir-danger", bg: "--uir-background" },
-  { scheme: "dark", label: "text on page", fg: "--uir-text", bg: "--uir-background" },
-  { scheme: "dark", label: "muted text on page", fg: "--uir-text-muted", bg: "--uir-background" },
-
-  // High contrast.
-  {
-    scheme: "high-contrast",
-    label: "accent solid",
-    fg: "--uir-accent-contrast",
-    bg: "--uir-accent",
-  },
-  {
-    scheme: "high-contrast",
-    label: "positive solid",
-    fg: "--uir-success-contrast",
-    bg: "--uir-success",
-  },
-  {
-    scheme: "high-contrast",
-    label: "danger solid",
-    fg: "--uir-danger-contrast",
-    bg: "--uir-danger",
-  },
-  {
-    scheme: "high-contrast",
-    label: "text on page",
-    fg: "--uir-text",
-    bg: "--uir-background",
-  },
-
-  // Textbox. A field adds two pairs the buttons never produced: the value sits on the
-  // control's own background rather than on the page, and the description is text the
-  // user has to be able to read. The placeholder pair is the one that silently failed
-  // before, because the browser's 0.54 default opacity is invisible in a screenshot.
-  { scheme: "light", label: "textbox value on page", fg: "--uir-text", bg: "--uir-background" },
-  {
-    scheme: "light",
-    label: "textbox placeholder on page",
-    fg: "--uir-text-muted",
-    bg: "--uir-background",
-  },
-  {
-    scheme: "light",
-    label: "textbox description on page",
-    fg: "--uir-text-muted",
-    bg: "--uir-background",
-  },
-  { scheme: "dark", label: "textbox value on page", fg: "--uir-text", bg: "--uir-background" },
-  {
-    scheme: "dark",
-    label: "textbox placeholder on page",
-    fg: "--uir-text-muted",
-    bg: "--uir-background",
-  },
-  {
-    scheme: "high-contrast",
-    label: "textbox value on page",
-    fg: "--uir-text",
-    bg: "--uir-background",
-  },
-  {
-    scheme: "high-contrast",
-    label: "textbox description on page",
-    fg: "--uir-text-muted",
-    bg: "--uir-background",
-  },
+  // Body text, in every scheme.
+  ...SCHEMES.flatMap((scheme) => [
+    { scheme, label: "text on page", fg: "--uir-text", bg: "--uir-background" },
+    { scheme, label: "text on surface", fg: "--uir-text", bg: "--uir-surface" },
+    { scheme, label: "text on raised surface", fg: "--uir-text", bg: "--uir-surface-raised" },
+    { scheme, label: "muted text on page", fg: "--uir-text-muted", bg: "--uir-background" },
+    { scheme, label: "muted text on raised", fg: "--uir-text-muted", bg: "--uir-surface-raised" },
+  ]),
 ] as const;
+
+/** SC 1.4.11: every tone's border, and the strong border, against the page in every scheme. */
+const BOUNDARIES = SCHEMES.flatMap((scheme) => [
+  ...TONE_NAMES.map((tone) => ({ scheme, fg: `--uir-${tone}-border`, bg: "--uir-background" })),
+  { scheme, fg: "--uir-border-strong", bg: "--uir-background" },
+]);
 
 /** SC 1.4.3 for normal-size text. A control label is 1rem at weight 500, which is not
  * "large text" (18.66px bold / 24px regular), so 4.5 is the applicable threshold. */
@@ -368,7 +308,7 @@ describe("colour contrast", () => {
     for (const scheme of ["light", "dark", "high-contrast"] as const) {
       const tokens = palette(scheme);
 
-      for (const tone of ["accent", "success", "danger"] as const) {
+      for (const tone of TONE_NAMES) {
         const fill = resolve(tokens, `--uir-${tone}`);
         const on = resolve(tokens, `--uir-${tone}-contrast`);
 
@@ -377,13 +317,12 @@ describe("colour contrast", () => {
     }
   });
 
-  it("keeps a non-text border distinguishable from its background", () => {
+  it.each(BOUNDARIES)("$scheme: $fg is a 3:1 boundary", ({ scheme, fg, bg }) => {
     // SC 1.4.11 applies to the outline and focus ring, which convey the control's edge.
-    const tokens = palette("light");
+    const tokens = palette(scheme);
+    const ratio = contrast(resolve(tokens, fg), resolve(tokens, bg));
 
-    expect(
-      contrast(resolve(tokens, "--uir-border-strong"), resolve(tokens, "--uir-background"))
-    ).toBeGreaterThanOrEqual(AA_NON_TEXT);
+    expect(ratio, `${scheme}: ${fg} is ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(AA_NON_TEXT);
   });
 
   it("does not require contrast from disabled text", () => {

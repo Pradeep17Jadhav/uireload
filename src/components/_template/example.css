@@ -35,7 +35,7 @@
   }
 
   .uir-example[data-state="open"] {
-    border-color: var(--uir-accent);
+    border-color: var(--uir-primary);
   }
 
   /*

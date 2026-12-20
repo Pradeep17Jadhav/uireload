@@ -11,7 +11,7 @@
  */
 
 import { forwardRef } from "react";
-import { composeHandlers, cx } from "../../internal";
+import { composeHandlers, cx, useDefaultProps } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -38,7 +38,8 @@ function textOf(children: React.ReactNode): string | undefined {
   return undefined;
 }
 
-export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(props, ref) {
+export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, ref) {
+  const props = useDefaultProps("Chip", inProps);
   const {
     children,
     intent = "none",

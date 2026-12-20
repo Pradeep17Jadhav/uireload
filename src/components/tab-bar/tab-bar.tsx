@@ -11,7 +11,13 @@
  */
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { composeHandlers, composeRefs, cx, useControllableState } from "../../internal";
+import {
+  composeHandlers,
+  composeRefs,
+  cx,
+  useControllableState,
+  useDefaultProps,
+} from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./tab-bar.css".
@@ -26,7 +32,8 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
-export function TabBar(props: TabBarProps) {
+export function TabBar(inProps: TabBarProps) {
+  const props = useDefaultProps("TabBar", inProps);
   const {
     label,
     items,

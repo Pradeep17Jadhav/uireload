@@ -197,26 +197,11 @@
     --uir-tab-wash: var(--uir-neutral-wash);
     --uir-tab-text-selected: var(--uir-neutral-on-wash);
   }
-
-  .uir-tab-bar__tab[data-tone="accent"] {
-    --uir-tab-indicator: var(--uir-accent);
-    --uir-tab-text: var(--uir-accent);
-    --uir-tab-wash: var(--uir-accent-wash);
-    --uir-tab-text-selected: var(--uir-accent-on-wash);
-  }
-
-  .uir-tab-bar__tab[data-tone="positive"] {
-    --uir-tab-indicator: var(--uir-success);
-    --uir-tab-text: var(--uir-success);
-    --uir-tab-wash: var(--uir-success-wash);
-    --uir-tab-text-selected: var(--uir-success-on-wash);
-  }
-
-  .uir-tab-bar__tab[data-tone="danger"] {
-    --uir-tab-indicator: var(--uir-danger);
-    --uir-tab-text: var(--uir-danger);
-    --uir-tab-wash: var(--uir-danger-wash);
-    --uir-tab-text-selected: var(--uir-danger-on-wash);
+  .uir-tab-bar__tab:not([data-tone="neutral"]) {
+    --uir-tab-indicator: var(--uir-tone-border);
+    --uir-tab-text: var(--uir-tone-text);
+    --uir-tab-wash: var(--uir-tone-wash);
+    --uir-tab-text-selected: var(--uir-tone-on-wash);
   }
 
   /*
@@ -271,7 +256,7 @@
    */
   @media (hover: hover) and (pointer: fine) {
     .uir-tab-bar__tab:not(:disabled):hover {
-      background-color: var(--uir-neutral-fill-hover);
+      background-color: var(--uir-neutral-wash);
     }
   }
 
@@ -283,11 +268,11 @@
    * appears to be doing nothing.
    */
   .uir-tab-bar__tab[data-focused] {
-    background-color: var(--uir-neutral-fill-hover);
+    background-color: var(--uir-neutral-wash);
   }
 
   .uir-tab-bar__tab[data-selected][data-focused] {
-    background-color: var(--uir-neutral-fill-active);
+    background-color: var(--uir-neutral-wash-active);
   }
 
   .uir-tab-bar__tab:focus-visible {

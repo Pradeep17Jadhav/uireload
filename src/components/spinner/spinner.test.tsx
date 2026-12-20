@@ -45,16 +45,16 @@ describe("Spinner", () => {
       const root = screen.getByTestId("root");
       expect(root).toHaveAttribute("data-size", "md");
       expect(root).toHaveAttribute("data-thickness", "md");
-      expect(root).toHaveAttribute("data-tone", "accent");
+      expect(root).toHaveAttribute("data-tone", "primary");
     });
 
     it("exposes each supplied value", () => {
-      render(<Spinner data-testid="root" size="lg" thickness="thick" tone="positive" />);
+      render(<Spinner data-testid="root" size="lg" thickness="thick" tone="success" />);
 
       const root = screen.getByTestId("root");
       expect(root).toHaveAttribute("data-size", "lg");
       expect(root).toHaveAttribute("data-thickness", "thick");
-      expect(root).toHaveAttribute("data-tone", "positive");
+      expect(root).toHaveAttribute("data-tone", "success");
     });
 
     it("keeps the state out of the class name", () => {
@@ -65,7 +65,15 @@ describe("Spinner", () => {
     });
 
     it("covers every tone in the shared vocabulary", () => {
-      for (const tone of ["neutral", "accent", "positive", "danger"] as const) {
+      for (const tone of [
+        "primary",
+        "secondary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral",
+      ] as const) {
         const { unmount } = render(<Spinner tone={tone} />);
         expect(document.querySelector(`.uir-spinner[data-tone="${tone}"]`)).not.toBeNull();
         unmount();
@@ -169,6 +177,6 @@ describe("Spinner", () => {
 
     const host = screen.getByTestId("root").parentElement as HTMLElement;
     expect(host).toHaveAttribute("data-uir-scheme", "high-contrast");
-    expect(screen.getByTestId("root")).toHaveAttribute("data-tone", "accent");
+    expect(screen.getByTestId("root")).toHaveAttribute("data-tone", "primary");
   });
 });

@@ -42,7 +42,7 @@ export interface SpinnerOwnProps {
   /**
    * Colour.
    *
-   * @default "accent"
+   * @default "primary"
    *
    * `neutral` for a spinner on a surface where a coloured one would read as a
    * status rather than as activity.

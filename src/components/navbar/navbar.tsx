@@ -26,13 +26,13 @@
  */
 
 import { forwardRef, type MouseEventHandler } from "react";
-import { composeHandlers, cx } from "../../internal";
+import { composeHandlers, cx, useDefaultProps } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { NavbarItem, NavbarProps } from "./navbar.types";
 
-export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
-  {
+export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inProps, ref) {
+  const {
     items,
     label,
     current,
@@ -47,9 +47,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(
     style,
     onClick,
     ...rest
-  },
-  ref
-) {
+  } = useDefaultProps("Navbar", inProps);
   const accessibleName = label ?? resolveMessage(undefined, BASE_MESSAGES, "common.mainNavigation");
 
   return (

@@ -9,7 +9,7 @@
  */
 
 import { forwardRef } from "react";
-import { cx } from "../../internal";
+import { cx, useDefaultProps } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./divider.css".
@@ -24,7 +24,8 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
-export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider(props, ref) {
+export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider(inProps, ref) {
+  const props = useDefaultProps("Divider", inProps);
   const {
     orientation = "horizontal",
     label,

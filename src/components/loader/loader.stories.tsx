@@ -17,14 +17,17 @@ const meta = {
   parameters: { layout: "padded" },
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     value: { control: { type: "number", min: 0, max: 100, step: 5 } },
     max: { control: { type: "number", min: 1, max: 1000 } },
     showValue: { control: "boolean" },
     label: { control: "text" },
     valueLabel: { control: "text" },
   },
-  args: { value: 40, size: "md", tone: "accent", showValue: true },
+  args: { value: 40, size: "md", tone: "primary", showValue: true },
 } satisfies Meta<typeof Loader>;
 
 export default meta;
@@ -144,9 +147,11 @@ export const Sizes: Story = {
 export const Tones: Story = {
   render: (args) => (
     <Frame>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Loader key={tone} {...args} tone={tone} />
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Loader key={tone} {...args} tone={tone} />
+        )
+      )}
     </Frame>
   ),
 };
@@ -196,7 +201,7 @@ export const HighContrastRtl: Story = {
     <Frame>
       <Loader {...args} value={40} label="جارٍ تحميل المشاريع" />
       <Loader {...args} value={undefined} showValue={false} label="جارٍ الاتصال بالخادم" />
-      <Loader {...args} value={88} tone="positive" />
+      <Loader {...args} value={88} tone="success" />
     </Frame>
   ),
 };

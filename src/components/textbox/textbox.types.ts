@@ -104,7 +104,7 @@ export interface TextboxOwnProps {
    * The field's current value failed validation.
    *
    * Sets `aria-invalid` and repaints the control in the `danger` role set, whatever
-   * `tone` says. Validation and intent are separate decisions: `tone="positive"`
+   * `tone` says. Validation and intent are separate decisions: `tone="success"`
    * describes an advisory state, and an advisory state that has been overridden by a
    * server-side error must not still read as a confirmation.
    *

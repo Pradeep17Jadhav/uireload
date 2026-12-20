@@ -25,7 +25,10 @@ const meta = {
   argTypes: {
     orientation: { control: "inline-radio", options: ["vertical", "horizontal"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     clearable: { control: "boolean" },
     disabled: { control: "boolean" },
     required: { control: "boolean" },
@@ -111,16 +114,18 @@ export const Required: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <RadioGroup
-          key={tone}
-          {...args}
-          id={`tone-${tone}`}
-          tone={tone}
-          label={tone}
-          options={CONTACT.slice(0, 2)}
-        />
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <RadioGroup
+            key={tone}
+            {...args}
+            id={`tone-${tone}`}
+            tone={tone}
+            label={tone}
+            options={CONTACT.slice(0, 2)}
+          />
+        )
+      )}
     </div>
   ),
 };

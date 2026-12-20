@@ -257,7 +257,7 @@ describe("Avatar: direction and scheme", () => {
 
   it("renders in every colour scheme", () => {
     for (const scheme of ["light", "dark", "high-contrast"] as const) {
-      const { unmount } = renderWithProviders(<Avatar initials="AL" tone="accent" />, { scheme });
+      const { unmount } = renderWithProviders(<Avatar initials="AL" tone="primary" />, { scheme });
 
       expect(document.querySelector(".uir-avatar"), scheme).toBeInTheDocument();
       unmount();

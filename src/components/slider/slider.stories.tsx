@@ -27,7 +27,10 @@ const meta = {
     orientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
     track: { control: "inline-radio", options: ["normal", "inverted"] },
     valueLabelDisplay: { control: "inline-radio", options: ["auto", "on", "off"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     disabled: { control: "boolean" },
     showLabels: { control: "boolean" },
@@ -320,9 +323,11 @@ export const WithHelperText: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem", maxWidth: "28rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Slider key={tone} {...args} defaultValue={[40]} label={`Volume (${tone})`} tone={tone} />
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Slider key={tone} {...args} defaultValue={[40]} label={`Volume (${tone})`} tone={tone} />
+        )
+      )}
     </div>
   ),
 };
@@ -365,7 +370,7 @@ export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
   render: (args) => (
     <div style={{ display: "grid", gap: "2rem", padding: "2rem", maxWidth: "28rem" }}>
-      <Slider {...args} defaultValue={[40]} label="مستوى الصوت" tone="accent" />
+      <Slider {...args} defaultValue={[40]} label="مستوى الصوت" tone="primary" />
       <Slider
         {...args}
         defaultValue={[20, 80]}

@@ -111,9 +111,9 @@ export const Tones: Story = {
         {...args}
         items={[
           { value: "a", label: "Normal", tone: "neutral", panel: "Neutral." },
-          { value: "b", label: "Synced", tone: "positive", panel: "Positive." },
+          { value: "b", label: "Synced", tone: "success", panel: "Positive." },
           { value: "c", label: "Errors", tone: "danger", badge: "3", panel: "Danger." },
-          { value: "d", label: "Busy", tone: "accent", panel: "Accent." },
+          { value: "d", label: "Busy", tone: "primary", panel: "Accent." },
         ]}
       />
     </div>

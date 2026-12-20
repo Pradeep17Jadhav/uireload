@@ -108,19 +108,9 @@
     --uir-snackbar-accent: transparent;
   }
 
-  .uir-snackbar[data-tone="accent"] {
-    --uir-snackbar-border: var(--uir-accent);
-    --uir-snackbar-accent: var(--uir-accent);
-  }
-
-  .uir-snackbar[data-tone="positive"] {
-    --uir-snackbar-border: var(--uir-success);
-    --uir-snackbar-accent: var(--uir-success);
-  }
-
-  .uir-snackbar[data-tone="danger"] {
-    --uir-snackbar-border: var(--uir-danger);
-    --uir-snackbar-accent: var(--uir-danger);
+  .uir-snackbar:not([data-tone="neutral"]) {
+    --uir-snackbar-border: var(--uir-snackbar-surface);
+    --uir-snackbar-accent: var(--uir-tone-border);
   }
 
   /*
@@ -142,40 +132,13 @@
   /* ---- Glyph --------------------------------------------------------- */
 
   /*
-   * The tone marker.
-   *
-   * A ring rather than an imported icon, so there is nothing to fetch and nothing to theme. It sits in
-   * the surface colour with the tone as its border, which is what keeps it legible on the dark surface
-   * without a second set of icon assets.
+   * The shared status glyph, in the tone's border colour: a 3:1 boundary colour that also reads
+   * on the fixed dark surface, because every tone's border step is a mid-tone.
    */
   .uir-snackbar__glyph {
-    border: 2px solid var(--uir-snackbar-accent);
-    border-radius: 50%;
-    flex-shrink: 0;
     block-size: 1.25em;
+    color: var(--uir-snackbar-accent);
     inline-size: 1.25em;
-  }
-
-  .uir-snackbar__glyph[data-tone="danger"] {
-    /*
-     * The one glyph that is not a ring.
-     *
-     * A ring is read as "information" whatever colour it is, and a failure that looks like a
-     * notification is a failure nobody acts on. Filling it and crossing it is the shape that says
-     * "stop".
-     */
-    background-color: var(--uir-snackbar-accent);
-    position: relative;
-  }
-
-  .uir-snackbar__glyph[data-tone="danger"]::after {
-    block-size: 2px;
-    background-color: var(--uir-snackbar-surface);
-    content: "";
-    inline-size: 60%;
-    position: absolute;
-    inset-block-start: calc(50% - 1px);
-    inset-inline-start: 20%;
   }
 
   .uir-snackbar__icon {
@@ -309,25 +272,12 @@
       forced-color-adjust: none;
     }
 
-    .uir-snackbar[data-tone="accent"] {
-      border-color: LinkText;
-    }
-
-    .uir-snackbar[data-tone="positive"],
-    .uir-snackbar[data-tone="danger"] {
+    .uir-snackbar:not([data-tone="neutral"]) {
       border-width: 2px;
     }
 
     .uir-snackbar__glyph {
-      border-color: CanvasText;
-    }
-
-    .uir-snackbar__glyph[data-tone="danger"] {
-      background-color: Canvas;
-    }
-
-    .uir-snackbar__glyph[data-tone="danger"]::after {
-      background-color: CanvasText;
+      color: CanvasText;
     }
 
     .uir-snackbar__close:focus-visible {

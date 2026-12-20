@@ -14,7 +14,7 @@ import type { Size, Tone } from "../../foundations";
  * colour couples two independent decisions together.
  *
  * Splitting them means a consumer can say "this is urgent" with a name that means urgency rather
- * than with a colour that means it, and can say "positive" without accidentally becoming an
+ * than with a colour that means it, and can say "success" without accidentally becoming an
  * assertive live region.
  *
  * `alertdialog` is the consequential one. An `alertdialog` is an assertive live region: assistive

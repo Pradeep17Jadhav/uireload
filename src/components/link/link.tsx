@@ -11,7 +11,7 @@
  */
 
 import { useEffect } from "react";
-import { cx } from "../../internal";
+import { cx, useDefaultProps } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./link.css".
@@ -26,14 +26,16 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
-export function Link(props: LinkProps) {
+export function Link(inProps: LinkProps) {
+  const props = useDefaultProps("Link", inProps);
   const {
+    as,
     children,
     href,
     target,
     rel,
     underline = "inline",
-    tone = "accent",
+    tone = "primary",
     size = "md",
     external = false,
     endIcon,
@@ -94,8 +96,10 @@ export function Link(props: LinkProps) {
       }
     : onClick;
 
+  const Element = as ?? "a";
+
   return (
-    <a
+    <Element
       {...rest}
       ref={ref}
       href={href}
@@ -139,6 +143,6 @@ export function Link(props: LinkProps) {
         * without needing a font to have it.
         */}
       {external ? <span className="uir-link__external" aria-hidden="true" /> : null}
-    </a>
+    </Element>
   );
 }

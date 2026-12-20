@@ -39,7 +39,10 @@ const meta = {
   argTypes: {
     variant: { control: "inline-radio", options: ["circular", "rounded"] },
     size: { control: "inline-radio", options: ["xs", "sm", "md", "lg", "xl"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     interactive: { control: "boolean" },
     disabled: { control: "boolean" },
   },
@@ -142,9 +145,11 @@ export const Tones: Story = {
     <div
       style={{ display: "flex", alignItems: "center", gap: "var(--uir-space)", padding: "2rem" }}
     >
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Avatar key={tone} {...args} initials={initialsFrom("Ada Lovelace")} tone={tone} />
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Avatar key={tone} {...args} initials={initialsFrom("Ada Lovelace")} tone={tone} />
+        )
+      )}
     </div>
   ),
 };
@@ -239,7 +244,7 @@ export const HighContrastRtl: Story = {
     <div
       style={{ display: "flex", alignItems: "center", gap: "var(--uir-space)", padding: "2rem" }}
     >
-      <Avatar {...args} initials={initialsFrom("أدا لوفلايس")} tone="accent" />
+      <Avatar {...args} initials={initialsFrom("أدا لوفلايس")} tone="primary" />
       <Avatar {...args} initials="ع" interactive />
       <Avatar {...args} initials={initialsFrom("أدا لوفلايس")} tone="danger" />
     </div>

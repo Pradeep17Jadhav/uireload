@@ -329,15 +329,15 @@
    * difference and not a border-width difference — which at a 2px border is hard to see at all.
    */
   .uir-stepper__marker[data-state="completed"] {
-    background-color: var(--uir-accent);
-    border-color: var(--uir-accent);
-    color: var(--uir-accent-contrast);
+    background-color: var(--uir-primary);
+    border-color: var(--uir-primary);
+    color: var(--uir-primary-contrast);
   }
 
   .uir-stepper__marker[data-state="current"] {
-    background-color: var(--uir-accent);
-    border-color: var(--uir-accent);
-    color: var(--uir-accent-contrast);
+    background-color: var(--uir-primary);
+    border-color: var(--uir-primary);
+    color: var(--uir-primary-contrast);
   }
 
   .uir-stepper__marker[data-state="upcoming"] {
@@ -483,7 +483,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .uir-stepper__step--actionable:hover .uir-stepper__marker {
-      border-color: var(--uir-accent);
+      border-color: var(--uir-primary);
     }
   }
 

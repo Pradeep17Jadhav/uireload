@@ -23,7 +23,7 @@
     --uir-accordion-border: var(--uir-border);
     --uir-accordion-surface: var(--uir-surface);
     --uir-accordion-tone-text: var(--uir-text);
-    --uir-accordion-tone-accent: var(--uir-accent);
+    --uir-accordion-tone-accent: var(--uir-primary);
 
     display: grid;
     font-family: var(--uir-font-family);
@@ -141,7 +141,7 @@
   }
 
   .uir-accordion__trigger:hover:not(:disabled) {
-    background-color: var(--uir-accent-wash);
+    background-color: var(--uir-primary-wash);
   }
 
   /*
@@ -261,20 +261,9 @@
     --uir-accordion-tone-text: var(--uir-text);
     --uir-accordion-tone-accent: var(--uir-text-muted);
   }
-
-  .uir-accordion__item[data-tone="accent"] {
-    --uir-accordion-tone-text: var(--uir-accent);
-    --uir-accordion-tone-accent: var(--uir-accent);
-  }
-
-  .uir-accordion__item[data-tone="positive"] {
-    --uir-accordion-tone-text: var(--uir-success);
-    --uir-accordion-tone-accent: var(--uir-success);
-  }
-
-  .uir-accordion__item[data-tone="danger"] {
-    --uir-accordion-tone-text: var(--uir-danger);
-    --uir-accordion-tone-accent: var(--uir-danger);
+  .uir-accordion__item:not([data-tone="neutral"]) {
+    --uir-accordion-tone-text: var(--uir-tone-text);
+    --uir-accordion-tone-accent: var(--uir-tone-border);
   }
 
   /*

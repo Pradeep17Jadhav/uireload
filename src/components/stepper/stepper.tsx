@@ -16,7 +16,7 @@
  */
 
 import { forwardRef, useId } from "react";
-import { composeHandlers, cx } from "../../internal";
+import { composeHandlers, cx, useDefaultProps } from "../../internal";
 import { formatMessage, resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -27,7 +27,8 @@ import { formatMessage, resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { StepperProps, StepperStep } from "./stepper.types";
 
-export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(props, ref) {
+export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(inProps, ref) {
+  const props = useDefaultProps("Stepper", inProps);
   const {
     steps,
     active = 0,

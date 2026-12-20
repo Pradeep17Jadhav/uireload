@@ -242,7 +242,13 @@ describe("CSS data attributes", () => {
         declared.add(match[1] as string);
       }
 
-      for (const match of css.matchAll(/var\(\s*(--uir-[a-z0-9-]+)/g)) {
+      /*
+       * Only a read with no fallback can silently resolve to nothing. A read with a fallback —
+       * `var(--uir-button-radius, var(--uir-control-radius))` — is the public component-token
+       * pattern: the token is deliberately undeclared so a consumer can set it at any scope, and
+       * the fallback is what renders until they do.
+       */
+      for (const match of css.matchAll(/var\(\s*(--uir-[a-z0-9-]+)\s*\)/g)) {
         const token = match[1] as string;
         if (!read.has(token)) read.set(token, []);
         read.get(token)?.push(`${dir}.css`);
@@ -250,9 +256,13 @@ describe("CSS data attributes", () => {
     }
 
     // The theme is where the library-wide tokens live, so it is part of "declared".
-    const theme = strip(readFileSync(join(ROOT, "src/theme/tokens.css"), "utf8"));
-    for (const match of theme.matchAll(/(--uir-[a-z0-9-]+)\s*:/g)) {
-      declared.add(match[1] as string);
+    // The theme is where the library-wide tokens live, and the base layer resolves the shared
+    // `--uir-tone-*` roles, so both are part of "declared".
+    for (const file of ["src/theme/tokens.css", "src/index.css"]) {
+      const theme = strip(readFileSync(join(ROOT, file), "utf8"));
+      for (const match of theme.matchAll(/(--uir-[a-z0-9-]+)\s*:/g)) {
+        declared.add(match[1] as string);
+      }
     }
 
     const undeclared = [...read.entries()]

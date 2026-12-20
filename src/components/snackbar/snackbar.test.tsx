@@ -108,13 +108,13 @@ describe("Snackbar: rendering", () => {
 
   it("exposes state as data attributes, not class names", () => {
     render(
-      <Snackbar open placement="top-start" tone="positive" action={<span>Undo</span>}>
+      <Snackbar open placement="top-start" tone="success" action={<span>Undo</span>}>
         Saved
       </Snackbar>
     );
 
     expect(bar()).toHaveAttribute("data-placement", "top-start");
-    expect(bar()).toHaveAttribute("data-tone", "positive");
+    expect(bar()).toHaveAttribute("data-tone", "success");
     expect(bar()).toHaveAttribute("data-has-action", "");
     expect(bar().className).not.toMatch(/top|positive/);
   });
@@ -571,7 +571,15 @@ describe("Snackbar: direction and scheme", () => {
 
   it("renders every tone in every colour scheme", () => {
     for (const scheme of ["light", "dark", "high-contrast"] as const) {
-      for (const tone of ["neutral", "accent", "positive", "danger"] as const) {
+      for (const tone of [
+        "primary",
+        "secondary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral",
+      ] as const) {
         const { unmount } = renderWithProviders(
           <Snackbar open tone={tone}>
             Message

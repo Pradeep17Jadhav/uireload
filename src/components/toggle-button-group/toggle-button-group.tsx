@@ -28,6 +28,7 @@ import {
   cx,
   useControllableState,
   useRovingFocus,
+  useDefaultProps,
 } from "../../internal";
 import { ToggleButton } from "../toggle-button";
 
@@ -49,7 +50,8 @@ interface MemberProps {
   onClick?: ((event: React.MouseEvent<HTMLButtonElement>) => void) | undefined;
 }
 
-export function ToggleButtonGroup(props: ToggleButtonGroupProps) {
+export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
+  const props = useDefaultProps("ToggleButtonGroup", inProps);
   const {
     label,
     orientation = "horizontal",

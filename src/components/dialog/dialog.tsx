@@ -19,6 +19,7 @@ import {
   useDismiss,
   useFocusTrap,
   useScrollLock,
+  useDefaultProps,
 } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
@@ -55,7 +56,8 @@ function isRenderable(node: unknown): boolean {
  * </div>
  * ```
  */
-export function Dialog(props: DialogProps) {
+export function Dialog(inProps: DialogProps) {
+  const props = useDefaultProps("Dialog", inProps);
   const {
     open: openProp,
     defaultOpen = false,

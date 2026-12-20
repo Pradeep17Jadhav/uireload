@@ -25,8 +25,8 @@
     --uir-navbar-border: var(--uir-border);
     --uir-navbar-text: var(--uir-text);
     --uir-navbar-muted: var(--uir-text-muted);
-    --uir-navbar-accent: var(--uir-accent);
-    --uir-navbar-accent-wash: var(--uir-accent-wash);
+    --uir-navbar-accent: var(--uir-primary);
+    --uir-navbar-accent-wash: var(--uir-primary-wash);
     --uir-navbar-gap: var(--uir-space);
     --uir-navbar-item-padding-block: var(--uir-space-xs);
     --uir-navbar-item-padding-inline: var(--uir-space-sm);

@@ -95,8 +95,8 @@
      * `--uir-*` custom properties do not cross a portal boundary, so a token declared on the root
      * would not reach the listbox inside `Popover`. See `docs/architecture.md`.
      */
-    --uir-select-active: var(--uir-accent-wash-active);
-    --uir-select-active-border: var(--uir-accent);
+    --uir-select-active: var(--uir-primary-wash-active);
+    --uir-select-active-border: var(--uir-primary);
     --uir-select-hover: var(--uir-neutral-wash);
   }
 
@@ -172,28 +172,12 @@
     --uir-select-fill: var(--uir-surface);
   }
 
-  .uir-select[data-tone="accent"] {
-    --uir-select-border: var(--uir-accent);
-    --uir-select-border-hover: var(--uir-accent-hover);
-    --uir-select-ring: var(--uir-accent);
-    --uir-select-helper: var(--uir-text-muted);
-    --uir-select-fill: var(--uir-accent-subtle);
-  }
-
-  .uir-select[data-tone="positive"] {
-    --uir-select-border: var(--uir-success);
-    --uir-select-border-hover: var(--uir-success-hover);
-    --uir-select-ring: var(--uir-success);
-    --uir-select-helper: var(--uir-text-muted);
-    --uir-select-fill: var(--uir-success-subtle);
-  }
-
-  .uir-select[data-tone="danger"] {
-    --uir-select-border: var(--uir-danger);
-    --uir-select-border-hover: var(--uir-danger-hover);
-    --uir-select-ring: var(--uir-danger);
-    --uir-select-helper: var(--uir-danger);
-    --uir-select-fill: var(--uir-danger-subtle);
+  .uir-select:not([data-tone="neutral"]) {
+    --uir-select-border: var(--uir-tone-border);
+    --uir-select-border-hover: var(--uir-tone-text);
+    --uir-select-ring: var(--uir-tone-border);
+    --uir-select-helper: var(--uir-tone-text);
+    --uir-select-fill: var(--uir-tone-soft);
   }
 
   /* Declared after the tone blocks, so source order makes it win at equal specificity. */

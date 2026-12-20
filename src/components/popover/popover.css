@@ -71,20 +71,9 @@
     --uir-popover-border: var(--uir-border);
     --uir-popover-ring: var(--uir-focus-ring-color);
   }
-
-  .uir-popover[data-tone="accent"] {
-    --uir-popover-border: var(--uir-accent);
-    --uir-popover-ring: var(--uir-accent);
-  }
-
-  .uir-popover[data-tone="positive"] {
-    --uir-popover-border: var(--uir-success);
-    --uir-popover-ring: var(--uir-success);
-  }
-
-  .uir-popover[data-tone="danger"] {
-    --uir-popover-border: var(--uir-danger);
-    --uir-popover-ring: var(--uir-danger);
+  .uir-popover:not([data-tone="neutral"]) {
+    --uir-popover-border: var(--uir-tone-border);
+    --uir-popover-ring: var(--uir-tone-border);
   }
 
   /* ---- Backdrop ------------------------------------------------------ */

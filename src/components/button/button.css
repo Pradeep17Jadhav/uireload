@@ -1,34 +1,56 @@
 /*
  * Button styles.
  *
- * Every dimension comes from a `--uir-control-*` or `--uir-icon-size-*` token, so
- * this file has no hardcoded sizes. See `docs/foundations.md`.
+ * Every dimension comes from a `--uir-control-*` or `--uir-icon-size-*` token, and every
+ * colour from the shared `--uir-tone-*` roles, so this file has no hardcoded sizes and no
+ * list of tones. See `docs/foundations.md`.
+ *
+ * Public component tokens. None is declared by the library: each is read with a fallback, so
+ * a consumer can set it on `:root`, on any ancestor, or on one button, and it wins.
+ *
+ *   --uir-button-radius            corner radius            (--uir-control-radius)
+ *   --uir-button-height            block size, every size   (--uir-control-height-<size>)
+ *   --uir-button-padding-inline    inline padding           (--uir-control-pad-inline-<size>)
+ *   --uir-button-font-size         label size               (--uir-control-font-size-<size>)
+ *   --uir-button-font-weight       label weight             (--uir-control-font-weight)
+ *   --uir-button-letter-spacing    label tracking           (--uir-control-letter-spacing)
+ *   --uir-button-text-transform    label case               (--uir-control-text-transform)
+ *   --uir-button-border-width      border width             (--uir-control-border-width)
+ *   --uir-button-gap               icon-to-label gap        (--uir-control-gap)
+ *   --uir-button-shadow            `solid` resting shadow   (--uir-shadow-xs)
  */
 
 @layer uireload.components {
   .uir-button {
     /*
-     * Inline-flex with an explicit gap, so an icon and its label stay at
-     * `--uir-control-gap` whether or not there is a label. A label-less button
-     * collapses to the icon, centred.
+     * Inline-flex with an explicit gap, so an icon and its label stay apart whether or not
+     * there is a label. A label-less button collapses to the icon, centred.
      */
     align-items: center;
-    border: var(--uir-control-border-width) solid transparent;
-    border-radius: var(--uir-control-radius);
+    appearance: none;
+    border: var(--uir-button-border-width, var(--uir-control-border-width)) solid transparent;
+    border-radius: var(--uir-button-radius, var(--uir-control-radius));
+    box-sizing: border-box;
     cursor: pointer;
     display: inline-flex;
-    font-family: var(--uir-font-family);
-    font-weight: var(--uir-control-font-weight);
-    gap: var(--uir-control-gap);
+    font-family: var(--uir-control-font-family);
+    font-weight: var(--uir-button-font-weight, var(--uir-control-font-weight));
+    gap: var(--uir-button-gap, var(--uir-control-gap));
     justify-content: center;
+    letter-spacing: var(--uir-button-letter-spacing, var(--uir-control-letter-spacing));
+    line-height: 1;
     /* Labels must not wrap: a two-line control breaks every row alignment below it. */
     max-inline-size: 100%;
     min-inline-size: var(--uir-control-min-width);
     text-align: center;
+    text-decoration: none;
+    text-transform: var(--uir-button-text-transform, var(--uir-control-text-transform));
     transition:
       background-color var(--uir-duration) var(--uir-easing),
       border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing),
       color var(--uir-duration) var(--uir-easing);
+    user-select: none;
     vertical-align: middle;
     white-space: nowrap;
     /* Keeps a long label ellipsised rather than pushing the control wider. */
@@ -39,38 +61,57 @@
   /* ---- Size ---------------------------------------------------------- */
 
   .uir-button[data-size="sm"] {
-    block-size: var(--uir-control-height-sm);
-    font-size: var(--uir-control-font-size-sm);
-    padding-inline: var(--uir-control-pad-inline-sm);
+    block-size: var(--uir-button-height, var(--uir-control-height-sm));
+    font-size: var(--uir-button-font-size, var(--uir-control-font-size-sm));
+    padding-inline: var(--uir-button-padding-inline, var(--uir-control-pad-inline-sm));
   }
 
   .uir-button[data-size="md"] {
-    block-size: var(--uir-control-height-md);
-    font-size: var(--uir-control-font-size-md);
-    padding-inline: var(--uir-control-pad-inline-md);
+    block-size: var(--uir-button-height, var(--uir-control-height-md));
+    font-size: var(--uir-button-font-size, var(--uir-control-font-size-md));
+    padding-inline: var(--uir-button-padding-inline, var(--uir-control-pad-inline-md));
   }
 
   .uir-button[data-size="lg"] {
-    block-size: var(--uir-control-height-lg);
-    font-size: var(--uir-control-font-size-lg);
-    padding-inline: var(--uir-control-pad-inline-lg);
+    block-size: var(--uir-button-height, var(--uir-control-height-lg));
+    font-size: var(--uir-button-font-size, var(--uir-control-font-size-lg));
+    padding-inline: var(--uir-button-padding-inline, var(--uir-control-pad-inline-lg));
+  }
+
+  /* ---- Intent -------------------------------------------------------- */
+
+  /*
+   * A variant decides *how much* emphasis; a tone decides *what it means*. They multiply,
+   * so every role a variant paints comes from the tone, via the shared `--uir-tone-*` roles
+   * resolved in the base layer. There are two foreground roles at rest on purpose: `solid`
+   * paints the tone's on-fill colour, while `ghost` and `outline` render on the page and
+   * paint the tone's text colour — one foreground for both made unfilled labels invisible.
+   *
+   * The neutral tone keeps a quieter outline: its border is the page's strong border, not
+   * the near-black neutral fill.
+   */
+  .uir-button {
+    --uir-button-fill: var(--uir-tone);
+    --uir-button-fill-hover: var(--uir-tone-hover);
+    --uir-button-fill-active: var(--uir-tone-active);
+    --uir-button-on-fill: var(--uir-tone-contrast);
+    --uir-button-tint: var(--uir-tone-text);
+    --uir-button-tint-border: var(--uir-tone-border);
+    --uir-button-soft: var(--uir-tone-soft);
+    --uir-button-on-soft: var(--uir-tone-on-soft);
+    --uir-button-tint-wash: var(--uir-tone-wash);
+    --uir-button-tint-wash-active: var(--uir-tone-wash-active);
+    --uir-button-tint-on-wash: var(--uir-tone-on-wash);
+  }
+
+  .uir-button[data-tone="neutral"] {
+    --uir-button-tint-border: var(--uir-border-strong);
   }
 
   /* ---- Emphasis ------------------------------------------------------ */
 
-  /*
-   * A variant decides *how much* emphasis; a tone decides *what it means*. They
-   * multiply, so a tone must supply colours for every variant rather than one
-   * foreground.
-   *
-   * An earlier version set a single `--uir-button-text` per tone, which is right for
-   * `solid` and badly wrong for `ghost` and `outline`: those render on the page
-   * background, so a tone's on-fill foreground made their labels invisible. Found by
-   * looking at the Storybook, not by any test. See `tests/button-foundation.test.ts`.
-   */
   .uir-button[data-variant="ghost"] {
     background-color: transparent;
-    border-color: transparent;
     color: var(--uir-button-tint);
   }
 
@@ -80,107 +121,37 @@
     color: var(--uir-button-tint);
   }
 
+  .uir-button[data-variant="soft"] {
+    background-color: var(--uir-button-soft);
+    color: var(--uir-button-on-soft);
+  }
+
   .uir-button[data-variant="solid"] {
     background-color: var(--uir-button-fill);
     border-color: var(--uir-button-fill);
+    box-shadow: var(--uir-button-shadow, var(--uir-shadow-xs));
     color: var(--uir-button-on-fill);
-  }
-
-  /* ---- Intent -------------------------------------------------------- */
-
-  /*
-   * Each tone supplies a full role set, so a new tone is eight declarations here and
-   * nothing else changes:
-   *
-   *   --uir-button-fill / -hover / -active   solid background
-   *   --uir-button-on-fill                   text on that background
-   *   --uir-button-tint                      text for ghost and outline at rest
-   *   --uir-button-tint-border               border for outline
-   *   --uir-button-tint-wash                 ghost/outline hover background
-   *   --uir-button-tint-wash-active          ghost/outline press background
-   *   --uir-button-tint-on-wash              ghost/outline text on either wash
-   */
-  .uir-button[data-tone="neutral"] {
-    /* A surface, not a colour: the neutral tone fills with a weight, not a hue. */
-    --uir-button-fill: var(--uir-neutral-fill);
-    --uir-button-fill-hover: var(--uir-neutral-fill-hover);
-    --uir-button-fill-active: var(--uir-neutral-fill-active);
-    --uir-button-on-fill: var(--uir-text);
-
-    --uir-button-tint: var(--uir-text);
-    --uir-button-tint-border: var(--uir-border-strong);
-    --uir-button-tint-wash: var(--uir-neutral-wash);
-    --uir-button-tint-wash-active: var(--uir-neutral-wash-active);
-    --uir-button-tint-on-wash: var(--uir-neutral-on-wash);
-  }
-
-  .uir-button[data-tone="accent"] {
-    --uir-button-fill: var(--uir-accent);
-    --uir-button-fill-hover: var(--uir-accent-hover);
-    --uir-button-fill-active: var(--uir-accent-active);
-    --uir-button-on-fill: var(--uir-accent-contrast);
-
-    --uir-button-tint: var(--uir-accent);
-    --uir-button-tint-border: var(--uir-accent);
-    --uir-button-tint-wash: var(--uir-accent-wash);
-    --uir-button-tint-wash-active: var(--uir-accent-wash-active);
-    --uir-button-tint-on-wash: var(--uir-accent-on-wash);
-  }
-
-  .uir-button[data-tone="positive"] {
-    --uir-button-fill: var(--uir-success);
-    --uir-button-fill-hover: var(--uir-success-hover);
-    --uir-button-fill-active: var(--uir-success-active);
-    --uir-button-on-fill: var(--uir-success-contrast);
-
-    --uir-button-tint: var(--uir-success);
-    --uir-button-tint-border: var(--uir-success);
-    --uir-button-tint-wash: var(--uir-success-wash);
-    --uir-button-tint-wash-active: var(--uir-success-wash-active);
-    --uir-button-tint-on-wash: var(--uir-success-on-wash);
-  }
-
-  .uir-button[data-tone="danger"] {
-    --uir-button-fill: var(--uir-danger);
-    --uir-button-fill-hover: var(--uir-danger-hover);
-    --uir-button-fill-active: var(--uir-danger-active);
-    --uir-button-on-fill: var(--uir-danger-contrast);
-
-    --uir-button-tint: var(--uir-danger);
-    --uir-button-tint-border: var(--uir-danger);
-    --uir-button-tint-wash: var(--uir-danger-wash);
-    --uir-button-tint-wash-active: var(--uir-danger-wash-active);
-    --uir-button-tint-on-wash: var(--uir-danger-on-wash);
   }
 
   /* ---- Hover --------------------------------------------------------- */
 
   /*
-   * Gated on a fine pointer with hover. A hover state that persists after a tap is a
-   * known mobile annoyance, which is why every hover rule in this library is gated the
- * same way, with
-   * `:not([_is-touch])`.
+   * Gated on a fine pointer with hover: a hover state that persists after a tap is a known
+   * mobile annoyance. Every hover rule in the library is gated the same way.
    *
-   * Each variant shifts a different token, because a ghost button has no fill to darken
-   * and a solid one has no tint to wash.
-   *
-   * `ghost` and `outline` also take the `on-wash` label here. The wash is darker than
-   * the page, so a label that was legible at rest is not automatically legible on top of
-   * it, and each pair is measured in `tests/contrast.test.ts`. Every tone reaches its own
-   * hover label the same way, through the tone's `on-wash` token.
+   * Unfilled and soft variants take the tone's wash *and* its on-wash label: the wash is a
+   * darker ground than the page, so a label legible at rest is not automatically legible on
+   * it. Each pair is measured in `tests/contrast.test.ts`.
    */
   @media (hover: hover) and (pointer: fine) {
-    .uir-button[data-variant="solid"]:not(:disabled):hover {
+    .uir-button[data-variant="solid"]:not([data-disabled]):hover {
       background-color: var(--uir-button-fill-hover);
       border-color: var(--uir-button-fill-hover);
     }
 
-    .uir-button[data-variant="outline"]:not(:disabled):hover {
-      background-color: var(--uir-button-tint-wash);
-      color: var(--uir-button-tint-on-wash);
-    }
-
-    .uir-button[data-variant="ghost"]:not(:disabled):hover {
+    .uir-button:is([data-variant="outline"], [data-variant="ghost"], [data-variant="soft"]):not(
+        [data-disabled]
+      ):hover {
       background-color: var(--uir-button-tint-wash);
       color: var(--uir-button-tint-on-wash);
     }
@@ -188,50 +159,38 @@
 
   /* ---- Active -------------------------------------------------------- */
 
-  .uir-button[data-variant="solid"]:not(:disabled):active {
+  .uir-button[data-variant="solid"]:not([data-disabled]):active {
     background-color: var(--uir-button-fill-active);
     border-color: var(--uir-button-fill-active);
+    box-shadow: none;
   }
 
   /*
-   * The press step, one visible step past hover.
-   *
-   * `outline` and `ghost` used to share a single wash with hover, so a press painted the
-   * button identically to the hover already on screen and the click registered nothing.
-   * An unfilled variant carries distinct hover and
-   * `_Active_Background` values for the same reason.
-   *
-   * `outline` additionally takes the tone's own colour as its border, which is the part
-   * of the press signal that survives `forced-colors: active`.
+   * The press step, one visible step past hover. A press that painted the same as hover
+   * registered nothing on screen.
    */
-  .uir-button[data-variant="outline"]:not(:disabled):active,
-  .uir-button[data-variant="ghost"]:not(:disabled):active {
+  .uir-button:is([data-variant="outline"], [data-variant="ghost"], [data-variant="soft"]):not(
+      [data-disabled]
+    ):active {
     background-color: var(--uir-button-tint-wash-active);
     color: var(--uir-button-tint-on-wash);
   }
 
-  .uir-button[data-variant="outline"]:not(:disabled):active {
+  /* The outline's border takes the tone while pressed: the part of the signal that survives forced colours. */
+  .uir-button[data-variant="outline"]:not([data-disabled]):active {
     border-color: var(--uir-button-tint);
   }
 
-  /*
-   * Kill transitions while pressed. Pressed styling switches on mousedown and
-   * off on mouseup, so the visual press is instantaneous; a transition here would lag
-   * the finger.
-   */
-  .uir-button:not(:disabled):active {
+  /* Pressed styling must be instantaneous; a transition here would lag the finger. */
+  .uir-button:not([data-disabled]):active {
     transition-duration: 0ms;
   }
+
   /* ---- Focus --------------------------------------------------------- */
 
-  /*
-   * `:focus-visible`, never `:focus`: a ring on mouse click is noise, and removing
-   * the ring on keyboard focus is an accessibility failure. The base layer in
-   * `src/index.css` provides the default ring for every focusable element, so this
-   * rule only exists to opt out of the transition while focused.
-   */
+  /* `:focus-visible`, never `:focus`: a ring on mouse click is noise. */
   .uir-button:focus-visible {
-    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline: var(--uir-focus-ring-width) var(--uir-focus-ring-style) var(--uir-focus-ring-color);
     outline-offset: var(--uir-focus-ring-offset);
     transition-duration: 0ms;
   }
@@ -241,22 +200,17 @@
   /*
    * Opacity only. `pointer-events: none` is deliberately NOT set: it makes the control
    * unclickable to a tooltip, and a disabled control is exactly the one a user needs a
-   * tooltip to explain. `pointer-events` is left intact, with `cursor: not-allowed` instead.
-   *
-   * `cursor` rather than `pointer-events: none` gives the affordance without the
-   * side effect. Exempt from WCAG SC 1.4.3 as an inactive component.
+   * tooltip to explain. Exempt from WCAG SC 1.4.3 as an inactive component.
    */
-  .uir-button:disabled {
+  .uir-button[data-disabled] {
+    box-shadow: none;
     cursor: not-allowed;
     opacity: var(--uir-disabled-opacity);
   }
 
   /* ---- Loading ------------------------------------------------------- */
 
-  /*
-   * The wrapper is always in the DOM and toggled here, because inserting it while a
-   * translation is in flight crashes Google Translate (material-ui#27853).
-   */
+  /* Always in the DOM and toggled here, because inserting it mid-translation crashes Google Translate. */
   .uir-button__loading {
     align-items: center;
     display: none;
@@ -270,10 +224,7 @@
     display: flex;
   }
 
-  /*
-   * The label stays in the DOM so the button keeps its width and its accessible
-   * name while loading. It is hidden from sight rather than removed.
-   */
+  /* The label stays in the DOM so the button keeps its width and its accessible name. */
   .uir-button[data-loading] .uir-button__label,
   .uir-button[data-loading] .uir-button__icon {
     opacity: 0;
@@ -284,20 +235,15 @@
     position: relative;
   }
 
-  /*
-   * A minimal indeterminate ring.
-   *
-   * It occupies the same slot a start or end icon would, so it takes
-   * `--uir-icon-size-*` rather than a dimension of its own. Sizing it separately would
-   * make a busy `sm` button show a spinner as large as a `md` button's icon.
-   */
+  /* A minimal indeterminate ring, the size of the icon slot it replaces. */
   .uir-button__spinner {
+    animation: uir-button-spin 700ms linear infinite;
+    block-size: var(--uir-icon-size-md);
     border: 2px solid currentcolor;
     border-block-start-color: transparent;
     border-radius: 50%;
-    block-size: var(--uir-icon-size-md);
+    box-sizing: border-box;
     inline-size: var(--uir-icon-size-md);
-    animation: uir-button-spin 700ms linear infinite;
   }
 
   .uir-button[data-size="sm"] .uir-button__spinner {
@@ -337,6 +283,11 @@
     justify-content: center;
   }
 
+  .uir-button__icon > svg {
+    block-size: 100%;
+    inline-size: 100%;
+  }
+
   .uir-button[data-size="sm"] .uir-button__icon {
     block-size: var(--uir-icon-size-sm);
     inline-size: var(--uir-icon-size-sm);
@@ -352,9 +303,22 @@
     inline-size: var(--uir-icon-size-lg);
   }
 
-  /* A label-less button collapses to the icon's own size. */
-  .uir-button:not(:has(.uir-button__label)) {
-    padding-inline: 0;
+  /* Optical balance: an icon beside a label sits a touch closer to the edge than text does. */
+  .uir-button:has(.uir-button__icon--start):has(.uir-button__label:not(:empty)) {
+    padding-inline-start: calc(
+      var(--uir-button-padding-inline, var(--uir-control-pad-inline-md)) * 0.75
+    );
+  }
+
+  .uir-button:has(.uir-button__icon--end):has(.uir-button__label:not(:empty)) {
+    padding-inline-end: calc(
+      var(--uir-button-padding-inline, var(--uir-control-pad-inline-md)) * 0.75
+    );
+  }
+
+  /* An empty label takes no space, so an icon-only button stays centred. */
+  .uir-button__label:empty {
+    display: none;
   }
 
   /* ---- Full width ---------------------------------------------------- */
@@ -364,16 +328,7 @@
   }
 
   /*
-   * `data-grouped` carries no rules here on purpose.
-   *
-   * `ToggleButtonGroup` marks every member with it, and it used to mean "drop your inline-start
-   * border and flatten your end corners" right here. Both were hardcoded to the inline axis, which
-   * is only correct for `horizontal`: in a vertical group every member but the first lost its
-   * **left** border, leaving a ragged edge, and the radius rules flattened the wrong corners. The
-   * axis is a property of the group and not of the button, so the seam and the corners are styled in
-   * `toggle-button-group.css`, where `data-orientation` is available.
-   *
-   * The attribute stays as a documented hook for consumer CSS that wants to target a group's
-   * members without reaching for `:first-child` / `:last-child`.
+   * `data-grouped` carries no rules here on purpose: the seam between group members is an
+   * axis decision, styled in `toggle-button-group.css` where `data-orientation` is known.
    */
 }

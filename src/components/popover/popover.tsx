@@ -22,6 +22,7 @@ import {
   useRepositionOnChange,
   useScrollLock,
   type PositionedOverlay,
+  useDefaultProps,
 } from "../../internal";
 
 /*
@@ -125,7 +126,8 @@ function asElement(value: unknown): Element | null {
  * because `aria-modal="false"` is noise and some assistive technology treats the mere
  * attribute as a claim of modality.
  */
-export function Popover(props: PopoverProps) {
+export function Popover(inProps: PopoverProps) {
+  const props = useDefaultProps("Popover", inProps);
   const {
     open: openProp,
     defaultOpen = false,

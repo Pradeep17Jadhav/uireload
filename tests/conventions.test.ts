@@ -176,7 +176,7 @@ describe("published stylesheet", () => {
     const layerIndex = css.indexOf("@layer uireload.tokens,");
 
     expect(layerIndex).toBeGreaterThan(-1);
-    expect(css.indexOf("--uir-accent:")).toBeGreaterThan(layerIndex);
+    expect(css.indexOf("--uir-primary:")).toBeGreaterThan(layerIndex);
   });
 
   it.skipIf(!built)("contains no @import, so the published file is self-contained", () => {

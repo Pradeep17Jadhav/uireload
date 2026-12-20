@@ -25,6 +25,7 @@ import {
   useControllableState,
   useIsomorphicLayoutEffect,
   type OverlayPlacement,
+  useDefaultProps,
 } from "../../internal";
 
 /*
@@ -54,7 +55,8 @@ function toOverlay(placement: TooltipPlacement): OverlayPlacement {
   }
 }
 
-export function Tooltip(props: TooltipProps) {
+export function Tooltip(inProps: TooltipProps) {
+  const props = useDefaultProps("Tooltip", inProps);
   const {
     children,
     label,

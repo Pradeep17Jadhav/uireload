@@ -48,10 +48,10 @@ describe("the height tokens themselves", () => {
     }
   });
 
-  it("keeps `sm` at exactly the 24px minimum the docs promise", () => {
+  it("keeps `sm` at the 28px the docs promise, comfortably above the 24px floor", () => {
     // Pinned rather than merely "at least", because foundations.md quotes `1.5rem` verbatim and a
     // silent change to either would make the documentation wrong.
-    expect(TOKENS_CSS).toMatch(/--uir-control-height-sm:\s*1\.5rem;/);
+    expect(TOKENS_CSS).toMatch(/--uir-control-height-sm:\s*1\.75rem;/);
   });
 });
 

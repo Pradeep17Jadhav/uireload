@@ -152,19 +152,31 @@ describe("component stories", () => {
     const expectations: Array<[string, RegExp[]]> = [
       [
         "button/button.stories.tsx",
-        [/ghost.*outline.*solid/s, /neutral.*accent.*positive.*danger/s],
+        [
+          /ghost.*outline.*soft.*solid/s,
+          /primary.*secondary.*success.*warning.*danger.*info.*neutral/s,
+        ],
       ],
       [
         "icon-button/icon-button.stories.tsx",
-        [/ghost.*outline.*solid/s, /neutral.*accent.*positive.*danger/s],
+        [
+          /ghost.*outline.*soft.*solid/s,
+          /primary.*secondary.*success.*warning.*danger.*info.*neutral/s,
+        ],
       ],
       [
         "toggle-button/toggle-button.stories.tsx",
-        [/ghost.*outline.*solid/s, /neutral.*accent.*positive.*danger/s],
+        [
+          /ghost.*outline.*soft.*solid/s,
+          /primary.*secondary.*success.*warning.*danger.*info.*neutral/s,
+        ],
       ],
       [
         "toggle-button-group/toggle-button-group.stories.tsx",
-        [/ghost.*outline.*solid/s, /neutral.*accent.*positive.*danger/s],
+        [
+          /ghost.*outline.*soft.*solid/s,
+          /primary.*secondary.*success.*warning.*danger.*info.*neutral/s,
+        ],
       ],
       [
         /*
@@ -180,7 +192,7 @@ describe("component stories", () => {
         "textbox/textbox.stories.tsx",
         [
           /simple.*outlined.*filled.*regular/s,
-          /neutral.*accent.*positive.*danger/s,
+          /primary.*secondary.*success.*warning.*danger.*info.*neutral/s,
           /text.*email.*number.*password.*search.*tel.*url/s,
         ],
       ],

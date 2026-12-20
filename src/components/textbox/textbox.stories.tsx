@@ -50,7 +50,7 @@ const GroupLabel = ({ children }: { children: ReactNode }) => (
 );
 
 const VARIANTS = ["simple", "outlined", "filled", "regular"] as const;
-const TONES = ["neutral", "accent", "positive", "danger"] as const;
+const TONES = ["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const;
 const SIZES = ["sm", "md", "lg"] as const;
 
 const meta = {
@@ -65,7 +65,10 @@ const meta = {
         "`simple` keeps the label outside the box. The other three integrate it and float it when focused or populated.",
     },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     type: {
       control: "inline-radio",
       options: ["text", "email", "number", "password", "search", "tel", "url"],

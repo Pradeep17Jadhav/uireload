@@ -493,28 +493,12 @@
     --uir-textbox-fill: var(--uir-surface);
   }
 
-  .uir-textbox[data-tone="accent"] {
-    --uir-textbox-border: var(--uir-accent);
-    --uir-textbox-border-hover: var(--uir-accent-hover);
-    --uir-textbox-ring: var(--uir-accent);
-    --uir-textbox-helper: var(--uir-text-muted);
-    --uir-textbox-fill: var(--uir-accent-subtle);
-  }
-
-  .uir-textbox[data-tone="positive"] {
-    --uir-textbox-border: var(--uir-success);
-    --uir-textbox-border-hover: var(--uir-success-hover);
-    --uir-textbox-ring: var(--uir-success);
-    --uir-textbox-helper: var(--uir-text-muted);
-    --uir-textbox-fill: var(--uir-success-subtle);
-  }
-
-  .uir-textbox[data-tone="danger"] {
-    --uir-textbox-border: var(--uir-danger);
-    --uir-textbox-border-hover: var(--uir-danger-hover);
-    --uir-textbox-ring: var(--uir-danger);
-    --uir-textbox-helper: var(--uir-danger);
-    --uir-textbox-fill: var(--uir-danger-subtle);
+  .uir-textbox:not([data-tone="neutral"]) {
+    --uir-textbox-border: var(--uir-tone-border);
+    --uir-textbox-border-hover: var(--uir-tone-text);
+    --uir-textbox-ring: var(--uir-tone-border);
+    --uir-textbox-helper: var(--uir-tone-text);
+    --uir-textbox-fill: var(--uir-tone-soft);
   }
 
   /*
@@ -538,7 +522,7 @@
   }
 
   .uir-textbox[data-invalid][data-variant="filled"] .uir-textbox__control {
-    background-color: var(--uir-danger-subtle);
+    background-color: var(--uir-danger-soft);
   }
 
   /* ---- Hover --------------------------------------------------------- */

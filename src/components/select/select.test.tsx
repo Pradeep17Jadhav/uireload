@@ -267,12 +267,12 @@ describe("Select: form integration", () => {
 
 describe("Select: states", () => {
   it("exposes states as data attributes, not class names", () => {
-    render(<Harness size="lg" variant="solid" tone="accent" invalid fullWidth />);
+    render(<Harness size="lg" variant="solid" tone="primary" invalid fullWidth />);
 
     const root = document.querySelector(".uir-select") as HTMLElement;
     expect(root).toHaveAttribute("data-size", "lg");
     expect(root).toHaveAttribute("data-variant", "solid");
-    expect(root).toHaveAttribute("data-tone", "accent");
+    expect(root).toHaveAttribute("data-tone", "primary");
     expect(root).toHaveAttribute("data-invalid", "");
     expect(root).toHaveAttribute("data-full-width", "");
     expect(root.className).not.toMatch(/invalid|full-?width/);

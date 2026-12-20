@@ -115,14 +115,14 @@ describe("ToggleButton: variants and states", () => {
 
   it("accepts variant, tone and size", () => {
     render(
-      <ToggleButton variant="solid" tone="accent" size="lg">
+      <ToggleButton variant="solid" tone="primary" size="lg">
         Bold
       </ToggleButton>
     );
 
     const button = screen.getByRole("button");
     expect(button).toHaveAttribute("data-variant", "solid");
-    expect(button).toHaveAttribute("data-tone", "accent");
+    expect(button).toHaveAttribute("data-tone", "primary");
     expect(button).toHaveAttribute("data-size", "lg");
   });
 

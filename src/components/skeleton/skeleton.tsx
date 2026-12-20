@@ -10,7 +10,7 @@
  */
 
 import { forwardRef } from "react";
-import { cx } from "../../internal";
+import { cx, useDefaultProps } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -21,7 +21,8 @@ import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { SkeletonProps } from "./skeleton.types";
 
-export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skeleton(props, ref) {
+export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skeleton(inProps, ref) {
+  const props = useDefaultProps("Skeleton", inProps);
   const {
     variant = "text",
     lines = 1,

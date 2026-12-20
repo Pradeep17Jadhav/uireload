@@ -101,23 +101,10 @@
     --uir-dialog-ring: var(--uir-focus-ring-color);
     --uir-dialog-footer: var(--uir-surface);
   }
-
-  .uir-dialog[data-tone="accent"] {
-    --uir-dialog-border: var(--uir-accent);
-    --uir-dialog-ring: var(--uir-accent);
-    --uir-dialog-footer: var(--uir-accent-subtle);
-  }
-
-  .uir-dialog[data-tone="positive"] {
-    --uir-dialog-border: var(--uir-success);
-    --uir-dialog-ring: var(--uir-success);
-    --uir-dialog-footer: var(--uir-success-subtle);
-  }
-
-  .uir-dialog[data-tone="danger"] {
-    --uir-dialog-border: var(--uir-danger);
-    --uir-dialog-ring: var(--uir-danger);
-    --uir-dialog-footer: var(--uir-danger-subtle);
+  .uir-dialog:not([data-tone="neutral"]) {
+    --uir-dialog-border: var(--uir-tone-border);
+    --uir-dialog-ring: var(--uir-tone-border);
+    --uir-dialog-footer: var(--uir-tone-soft);
   }
 
   /*

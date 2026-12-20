@@ -15,7 +15,14 @@
  */
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { composeHandlers, cx, Portal, useControllableState } from "../../internal";
+import {
+  composeHandlers,
+  cx,
+  Portal,
+  statusGlyph,
+  useControllableState,
+  useDefaultProps,
+} from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -43,7 +50,8 @@ const MIN_DURATION = 5000;
 
 const DEFAULT_DURATION = 7000;
 
-export function Snackbar(props: SnackbarProps) {
+export function Snackbar(inProps: SnackbarProps) {
+  const props = useDefaultProps("Snackbar", inProps);
   const {
     children,
     open: openProp,
@@ -288,7 +296,7 @@ export function Snackbar(props: SnackbarProps) {
         {/*
         The tone glyph.
         *
-        * Drawn in CSS rather than imported, and suppressed for a neutral tone: an information mark
+        * The shared status glyph, one shape per status, suppressed for a neutral tone: an information mark
         * beside text that says nothing is decoration. `aria-hidden`, because the tone is not something
         * a screen reader can usefully relay and the message text already carries the meaning.
       */}
@@ -297,7 +305,9 @@ export function Snackbar(props: SnackbarProps) {
             {icon}
           </span>
         ) : tone === "neutral" ? null : (
-          <span className="uir-snackbar__glyph" data-tone={tone} aria-hidden="true" />
+          <span className="uir-snackbar__icon" aria-hidden="true">
+            {statusGlyph(tone, "uir-snackbar__glyph")}
+          </span>
         )}
 
         <div className="uir-snackbar__message">{children}</div>

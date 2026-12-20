@@ -196,23 +196,23 @@ describe("Switch: state", () => {
 describe("Switch: states", () => {
   it("exposes states as data attributes, not class names", () => {
     const { container } = render(
-      <Switch id="wifi" label="Wi-Fi" size="lg" tone="accent" defaultChecked required />
+      <Switch id="wifi" label="Wi-Fi" size="lg" tone="primary" defaultChecked required />
     );
 
     const root = rootOf(container);
     expect(root).toHaveAttribute("data-size", "lg");
-    expect(root).toHaveAttribute("data-tone", "accent");
+    expect(root).toHaveAttribute("data-tone", "primary");
     expect(root).toHaveAttribute("data-checked", "");
     expect(root).toHaveAttribute("data-required", "");
     expect(root.className).not.toMatch(/checked|readonly/);
   });
 
-  it("defaults size to md, tone to neutral and the label to the end", () => {
+  it("defaults size to md, tone to primary and the label to the end", () => {
     const { container } = render(<Switch id="wifi" label="Wi-Fi" />);
 
     const root = rootOf(container);
     expect(root).toHaveAttribute("data-size", "md");
-    expect(root).toHaveAttribute("data-tone", "neutral");
+    expect(root).toHaveAttribute("data-tone", "primary");
     expect(root).toHaveAttribute("data-label-position", "end");
     expect(root).not.toHaveAttribute("data-checked");
   });
@@ -400,7 +400,7 @@ describe("Switch: no DOM leakage", () => {
         onCheckedChange={() => undefined}
         required
         size="sm"
-        tone="positive"
+        tone="success"
         labelPosition="start"
       />
     );

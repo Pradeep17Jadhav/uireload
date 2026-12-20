@@ -9,18 +9,25 @@
  */
 
 import { forwardRef } from "react";
-import { cx, composeHandlers } from "../../internal";
+import type { ElementType, KeyboardEvent, MouseEvent, ReactElement, Ref } from "react";
+import { cx, composeHandlers, partProps, useDefaultProps } from "../../internal";
 import type { ButtonProps } from "./button.types";
 
 /**
  * A button that triggers an action.
  *
- * Renders a real `<button>` with no wrapper, so native form participation, native
- * focus order, native Enter/Space activation and native `:disabled` all apply without
- * this component having to reimplement any of them.
+ * Renders a real `<button>` with no wrapper by default, so native form participation,
+ * native focus order, native Enter/Space activation and native `:disabled` all apply
+ * without this component reimplementing any of them. `as` and `href` render another
+ * element; see `ButtonProps`.
  */
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  {
+/** The implementation's view of the props: the default element's, with `as` widened. */
+type ButtonImplProps = Omit<ButtonProps, "as"> & { as?: ElementType | undefined };
+
+const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(inProps, ref) {
+  const {
+    as,
+    href,
     variant = "outline",
     tone = "neutral",
     size = "md",
@@ -30,56 +37,120 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     startIcon,
     endIcon,
     fullWidth = false,
-    type = "button",
+    type,
     className,
+    classNames,
+    slotProps,
     children,
     onClick,
+    onKeyDown,
+    tabIndex,
+    role,
     ...rest
-  },
-  ref
-) {
+  } = useDefaultProps("Button", inProps);
+
   // `loading` is a stronger claim than `disabled`: it means "do not interact, and do
-  // not let anyone submit the form this lives in". Both attributes are needed — the
-  // boolean for the visual state, the attribute for the behaviour.
+  // not let anyone submit the form this lives in".
   const inert = disabled || loading;
 
+  const Element: ElementType = as ?? (href !== undefined ? "a" : "button");
+  const native = Element === "button";
+  // An anchor with an `href`, or any custom component (a router link), already has link
+  // semantics. Only a bare non-interactive element needs to be told it is a button.
+  const linkLike = Element === "a" || typeof Element !== "string";
+
+  const elementProps: Record<string, unknown> = native
+    ? { type: type ?? "button", disabled: inert, tabIndex, role }
+    : {
+        href,
+        role: role ?? (linkLike ? undefined : "button"),
+        tabIndex: inert ? -1 : (tabIndex ?? (linkLike ? undefined : 0)),
+        "aria-disabled": inert || undefined,
+      };
+
   return (
-    <button
+    <Element
       {...rest}
+      {...elementProps}
       ref={ref}
-      type={type}
-      // `inert` rather than `disabled` alone, so a loading button cannot be submitted.
-      disabled={inert}
-      className={cx("uir-button", className)}
+      className={cx("uir-button", classNames?.root, className)}
       data-variant={variant}
       data-tone={tone}
       data-size={size}
+      data-disabled={inert ? "" : undefined}
       data-loading={loading ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
       aria-busy={loading || undefined}
-      onClick={composeHandlers((event: React.MouseEvent<HTMLButtonElement>) => {
-        // Belt and braces: `disabled` already blocks this, but a consumer could
-        // pass `disabled={false}` through `rest` ordering or render into a form
-        // that submits on click. Being explicit costs one line.
-        if (inert) event.preventDefault();
-      }, onClick)}
+      onClick={composeHandlers(
+        (event: MouseEvent<HTMLElement>) => {
+          // A native disabled button never fires this; an anchor or a custom element does, so
+          // the activation is suppressed here, including the navigation of a disabled link.
+          if (inert) event.preventDefault();
+        },
+        onClick as ((event: MouseEvent<HTMLElement>) => void) | undefined
+      )}
+      onKeyDown={composeHandlers(
+        (event: KeyboardEvent<HTMLElement>) => {
+          // A non-native, non-link root has no built-in keyboard activation.
+          if (native || linkLike || inert) return;
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            event.currentTarget.click();
+          }
+        },
+        onKeyDown as unknown as ((event: KeyboardEvent<HTMLElement>) => void) | undefined
+      )}
     >
       {/*
         The wrapper is always present. Google Translate re-translates the subtree when
-        it changes, and removing the node mid-flight crashes it
-        (material-ui#27853). Visibility is CSS, driven by `data-loading`.
+        it changes, and removing the node mid-flight crashes it. Visibility is CSS, driven
+        by `data-loading`.
       */}
-      <span className="uir-button__loading" aria-hidden="true">
+      <span
+        {...partProps("loading", "uir-button__loading", classNames, slotProps)}
+        aria-hidden="true"
+      >
         {loadingIndicator ?? <span className="uir-button__spinner" />}
       </span>
 
       {startIcon ? (
-        <span className="uir-button__icon uir-button__icon--start">{startIcon}</span>
+        <span
+          {...partProps(
+            "startIcon",
+            "uir-button__icon",
+            classNames,
+            slotProps,
+            "uir-button__icon--start"
+          )}
+        >
+          {startIcon}
+        </span>
       ) : null}
 
-      <span className="uir-button__label">{children}</span>
+      <span {...partProps("label", "uir-button__label", classNames, slotProps)}>{children}</span>
 
-      {endIcon ? <span className="uir-button__icon uir-button__icon--end">{endIcon}</span> : null}
-    </button>
+      {endIcon ? (
+        <span
+          {...partProps(
+            "endIcon",
+            "uir-button__icon",
+            classNames,
+            slotProps,
+            "uir-button__icon--end"
+          )}
+        >
+          {endIcon}
+        </span>
+      ) : null}
+    </Element>
   );
 });
+
+ButtonImpl.displayName = "Button";
+
+/** Polymorphic signature: `as` decides the element, and that element's props are accepted. */
+export type ButtonComponent = (<C extends ElementType = "button">(
+  props: ButtonProps<C> & { ref?: Ref<HTMLButtonElement> | Ref<HTMLElement> | undefined }
+) => ReactElement | null) & { displayName?: string };
+
+export const Button = ButtonImpl as unknown as ButtonComponent;

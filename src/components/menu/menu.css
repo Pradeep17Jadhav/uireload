@@ -91,7 +91,7 @@
 
   .uir-menu__item:hover:not([data-disabled]),
   .uir-menu__item:focus-visible {
-    background-color: var(--uir-accent-wash);
+    background-color: var(--uir-primary-wash);
   }
 
   /*

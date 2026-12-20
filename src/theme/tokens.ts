@@ -15,98 +15,188 @@
  * specificity wars.
  */
 
+import type { Tone, ToneRole } from "../foundations";
+
 export const TOKEN_PREFIX = "--uir";
 
 /**
- * The public token contract, documented as a type so a mismatch between the
+ * The global token contract, documented as a type so a mismatch between the
  * documentation and `tokens.css` is caught in review.
  *
- * This is documentation plus a compile-time checklist; it is not emitted at
- * runtime, because tokens are resolved by CSS.
+ * Tone colours are not listed one by one here: every tone supplies the same eleven roles,
+ * enumerated by `TONE_ROLES` in `src/foundations.ts`, and `toneToken()` builds the names.
  */
 export interface ThemeTokens {
-  /* ---- Color primitives ---------------------------------------------- */
-  /** Library accent, used for focus indicators and primary actions. */
-  accent: string;
-  accentContrast: string;
-  /** Neutral scale: background, surface, border, text. */
+  /* ---- Surfaces and text ----------------------------------------------- */
   background: string;
   surface: string;
   surfaceRaised: string;
+  surfaceSunken: string;
+  backdrop: string;
   border: string;
   borderStrong: string;
   text: string;
   textMuted: string;
   textDisabled: string;
-  danger: string;
-  dangerContrast: string;
-  success: string;
-  warning: string;
 
-  /* ---- Typography ------------------------------------------------------ */
-  fontFamily: string;
-  fontFamilyMono: string;
-  fontSize: string;
-  lineHeight: string;
-  fontWeight: string;
-
-  /* ---- Space & shape --------------------------------------------------- */
-  space: string;
+  /* ---- Shape ----------------------------------------------------------- */
+  shape: string;
+  radiusNone: string;
+  radiusSm: string;
+  radiusMd: string;
+  radiusLg: string;
+  radiusXl: string;
+  radiusPill: string;
   radius: string;
   radiusSmall: string;
   radiusLarge: string;
+
+  /* ---- Border ---------------------------------------------------------- */
   borderWidth: string;
+  borderStyle: string;
+
+  /* ---- Elevation ------------------------------------------------------- */
+  shadowXs: string;
+  shadowSm: string;
+  shadowMd: string;
+  shadowLg: string;
+  shadowXl: string;
   shadow: string;
   shadowLarge: string;
 
+  /* ---- Typography ------------------------------------------------------ */
+  fontFamily: string;
+  fontFamilyHeading: string;
+  fontFamilyMono: string;
+  fontSizeXs: string;
+  fontSizeSm: string;
+  fontSizeMd: string;
+  fontSizeLg: string;
+  fontSizeXl: string;
+  fontSize2xl: string;
+  fontSize3xl: string;
+  fontSize: string;
+  lineHeight: string;
+  lineHeightTight: string;
+  fontWeightRegular: string;
+  fontWeightMedium: string;
+  fontWeightSemibold: string;
+  fontWeightBold: string;
+  fontWeight: string;
+  letterSpacing: string;
+  headingLetterSpacing: string;
+
+  /* ---- Space ----------------------------------------------------------- */
+  spacingUnit: string;
+  spaceXs: string;
+  spaceSm: string;
+  space: string;
+  spaceMd: string;
+  spaceLg: string;
+  spaceXl: string;
+  space2xl: string;
+
   /* ---- Motion ---------------------------------------------------------- */
-  /** Duration tokens must respect `prefers-reduced-motion` in consumer CSS. */
-  duration: string;
+  /** Duration tokens collapse under `prefers-reduced-motion`. */
   durationFast: string;
+  duration: string;
+  durationSlow: string;
   easing: string;
+  easingEmphasized: string;
+
+  /* ---- Focus ----------------------------------------------------------- */
+  focusRingWidth: string;
+  focusRingOffset: string;
+  focusRingStyle: string;
+  focusRingColor: string;
 
   /* ---- Layers ---------------------------------------------------------- */
   zIndexOverlay: string;
+  zIndexToast: string;
+  zIndexTooltip: string;
 }
 
 /**
  * Root CSS custom property names, derived from {@link ThemeTokens}.
  *
- * `--uir-accent` and friends. Exported so tooling and tests can assert the
- * contract without duplicating string literals.
+ * Exported so tooling and tests can assert the contract without duplicating string literals.
  */
 export const TOKENS = {
-  accent: "--uir-accent",
-  accentContrast: "--uir-accent-contrast",
   background: "--uir-background",
   surface: "--uir-surface",
   surfaceRaised: "--uir-surface-raised",
+  surfaceSunken: "--uir-surface-sunken",
+  backdrop: "--uir-backdrop",
   border: "--uir-border",
   borderStrong: "--uir-border-strong",
   text: "--uir-text",
   textMuted: "--uir-text-muted",
   textDisabled: "--uir-text-disabled",
-  danger: "--uir-danger",
-  dangerContrast: "--uir-danger-contrast",
-  success: "--uir-success",
-  warning: "--uir-warning",
-  fontFamily: "--uir-font-family",
-  fontFamilyMono: "--uir-font-family-mono",
-  fontSize: "--uir-font-size",
-  lineHeight: "--uir-line-height",
-  fontWeight: "--uir-font-weight",
-  space: "--uir-space",
+  shape: "--uir-shape",
+  radiusNone: "--uir-radius-none",
+  radiusSm: "--uir-radius-sm",
+  radiusMd: "--uir-radius-md",
+  radiusLg: "--uir-radius-lg",
+  radiusXl: "--uir-radius-xl",
+  radiusPill: "--uir-radius-pill",
   radius: "--uir-radius",
   radiusSmall: "--uir-radius-small",
   radiusLarge: "--uir-radius-large",
   borderWidth: "--uir-border-width",
+  borderStyle: "--uir-border-style",
+  shadowXs: "--uir-shadow-xs",
+  shadowSm: "--uir-shadow-sm",
+  shadowMd: "--uir-shadow-md",
+  shadowLg: "--uir-shadow-lg",
+  shadowXl: "--uir-shadow-xl",
   shadow: "--uir-shadow",
   shadowLarge: "--uir-shadow-large",
-  duration: "--uir-duration",
+  fontFamily: "--uir-font-family",
+  fontFamilyHeading: "--uir-font-family-heading",
+  fontFamilyMono: "--uir-font-family-mono",
+  fontSizeXs: "--uir-font-size-xs",
+  fontSizeSm: "--uir-font-size-sm",
+  fontSizeMd: "--uir-font-size-md",
+  fontSizeLg: "--uir-font-size-lg",
+  fontSizeXl: "--uir-font-size-xl",
+  fontSize2xl: "--uir-font-size-2xl",
+  fontSize3xl: "--uir-font-size-3xl",
+  fontSize: "--uir-font-size",
+  lineHeight: "--uir-line-height",
+  lineHeightTight: "--uir-line-height-tight",
+  fontWeightRegular: "--uir-font-weight-regular",
+  fontWeightMedium: "--uir-font-weight-medium",
+  fontWeightSemibold: "--uir-font-weight-semibold",
+  fontWeightBold: "--uir-font-weight-bold",
+  fontWeight: "--uir-font-weight",
+  letterSpacing: "--uir-letter-spacing",
+  headingLetterSpacing: "--uir-heading-letter-spacing",
+  spacingUnit: "--uir-spacing-unit",
+  spaceXs: "--uir-space-xs",
+  spaceSm: "--uir-space-sm",
+  space: "--uir-space",
+  spaceMd: "--uir-space-md",
+  spaceLg: "--uir-space-lg",
+  spaceXl: "--uir-space-xl",
+  space2xl: "--uir-space-2xl",
   durationFast: "--uir-duration-fast",
+  duration: "--uir-duration",
+  durationSlow: "--uir-duration-slow",
   easing: "--uir-easing",
+  easingEmphasized: "--uir-easing-emphasized",
+  focusRingWidth: "--uir-focus-ring-width",
+  focusRingOffset: "--uir-focus-ring-offset",
+  focusRingStyle: "--uir-focus-ring-style",
+  focusRingColor: "--uir-focus-ring-color",
   zIndexOverlay: "--uir-z-index-overlay",
+  zIndexToast: "--uir-z-index-toast",
+  zIndexTooltip: "--uir-z-index-tooltip",
 } as const satisfies Record<keyof ThemeTokens, `--${string}`>;
+
+/** The CSS custom property for one role of one tone: `toneToken("danger", "-soft")`. */
+export function toneToken(tone: Tone, role: ToneRole = ""): `--uir-${string}` {
+  return `--uir-${tone}${role}`;
+}
 
 /** Named color schemes the library ships defaults for. */
 export const COLOR_SCHEMES = ["light", "dark", "high-contrast"] as const;

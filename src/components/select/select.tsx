@@ -18,7 +18,13 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
-import { composeHandlers, cx, useControllableState, useRovingFocus } from "../../internal";
+import {
+  composeHandlers,
+  cx,
+  useControllableState,
+  useRovingFocus,
+  useDefaultProps,
+} from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 import { Popover } from "../popover";
 
@@ -104,7 +110,8 @@ function flatten(items: readonly SelectItem[]): FlatOption[] {
  * </div>
  * ```
  */
-export function Select(props: SelectProps) {
+export function Select(inProps: SelectProps) {
+  const props = useDefaultProps("Select", inProps);
   const {
     id,
     label,

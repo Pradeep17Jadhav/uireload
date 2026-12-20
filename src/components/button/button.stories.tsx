@@ -19,12 +19,12 @@ const meta = {
   argTypes: {
     variant: {
       control: "inline-radio",
-      options: ["ghost", "outline", "solid"],
+      options: ["ghost", "outline", "soft", "solid"],
       description: "Emphasis. From `docs/foundations.md` section 3.",
     },
     tone: {
       control: "inline-radio",
-      options: ["neutral", "accent", "positive", "danger"],
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
       description: "Intent, independent of emphasis. Section 4.",
     },
     size: {
@@ -73,19 +73,21 @@ export const Variants: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-control-gap)" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <div key={tone} style={{ display: "flex", gap: "var(--uir-control-gap)" }}>
-          <Button {...args} variant="ghost" tone={tone}>
-            {tone}
-          </Button>
-          <Button {...args} variant="outline" tone={tone}>
-            {tone}
-          </Button>
-          <Button {...args} variant="solid" tone={tone}>
-            {tone}
-          </Button>
-        </div>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <div key={tone} style={{ display: "flex", gap: "var(--uir-control-gap)" }}>
+            <Button {...args} variant="ghost" tone={tone}>
+              {tone}
+            </Button>
+            <Button {...args} variant="outline" tone={tone}>
+              {tone}
+            </Button>
+            <Button {...args} variant="solid" tone={tone}>
+              {tone}
+            </Button>
+          </div>
+        )
+      )}
     </div>
   ),
 };
@@ -144,7 +146,7 @@ export const FullWidth: Story = {
   parameters: { layout: "fullscreen" },
   render: (args) => (
     <div style={{ padding: "2rem" }}>
-      <Button {...args} variant="solid" tone="accent" fullWidth>
+      <Button {...args} variant="solid" tone="primary" fullWidth>
         Continue
       </Button>
     </div>

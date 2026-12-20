@@ -19,7 +19,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { TONES, VARIANTS } from "../src/foundations";
+import { TONES, TONE_ROLES, VARIANTS } from "../src/foundations";
 
 /**
  * The stylesheet with comments removed.
@@ -48,22 +48,44 @@ function ruleFor(selector: string): string {
   return css.slice(open + 1, close);
 }
 
-describe("tone roles", () => {
-  it.each(TONES)("supplies every colour role for tone %s", (tone) => {
-    const rule = ruleFor(`.uir-button[data-tone="${tone}"]`);
+const baseCss = readFileSync(join(process.cwd(), "src/index.css"), "utf8").replace(
+  /\/\*[\s\S]*?\*\//g,
+  ""
+);
 
-    for (const role of [
-      "--uir-button-fill",
-      "--uir-button-fill-hover",
-      "--uir-button-fill-active",
-      "--uir-button-on-fill",
-      "--uir-button-tint",
-      "--uir-button-tint-border",
-      "--uir-button-tint-wash",
-      "--uir-button-tint-wash-active",
-      "--uir-button-tint-on-wash",
-    ]) {
-      expect(rule, `${tone} is missing ${role}`).toContain(`${role}:`);
+/** Every role a button paints, and the shared tone role each one must come from. */
+const BUTTON_ROLES = {
+  "--uir-button-fill": "--uir-tone",
+  "--uir-button-fill-hover": "--uir-tone-hover",
+  "--uir-button-fill-active": "--uir-tone-active",
+  "--uir-button-on-fill": "--uir-tone-contrast",
+  "--uir-button-tint": "--uir-tone-text",
+  "--uir-button-tint-border": "--uir-tone-border",
+  "--uir-button-soft": "--uir-tone-soft",
+  "--uir-button-on-soft": "--uir-tone-on-soft",
+  "--uir-button-tint-wash": "--uir-tone-wash",
+  "--uir-button-tint-wash-active": "--uir-tone-wash-active",
+  "--uir-button-tint-on-wash": "--uir-tone-on-wash",
+} as const;
+
+describe("tone roles", () => {
+  it("draws every button role from the shared tone roles", () => {
+    const rule = ruleFor(".uir-button {\n    --uir-button-fill:");
+    expect(rule.length).toBeGreaterThan(0);
+    for (const [role, tone] of Object.entries(BUTTON_ROLES)) {
+      expect(rule, role).toContain(`${role}: var(${tone});`);
+    }
+  });
+
+  it.each(TONES)("resolves every shared role for tone %s in the base layer", (tone) => {
+    const start = baseCss.indexOf(`:where([data-tone="${tone}"])`);
+    expect(start, `no tone rule for ${tone}`).toBeGreaterThan(-1);
+    const rule = baseCss.slice(baseCss.indexOf("{", start) + 1, baseCss.indexOf("}", start));
+
+    for (const role of TONE_ROLES) {
+      expect(rule, `${tone} is missing --uir-tone${role}`).toContain(
+        `--uir-tone${role}: var(--uir-${tone}${role});`
+      );
     }
   });
 
@@ -71,28 +93,23 @@ describe("tone roles", () => {
     const rule = ruleFor(`.uir-button[data-variant="${variant}"]`);
 
     /*
-     * The bug was `solid`, `outline` and `ghost` all resolving `color` from one
-     * per-tone variable. Two distinct foreground roles, used by different variants, is
-     * the shape that makes the bug unrepresentable.
+     * The bug was every variant resolving `color` from one per-tone variable. Distinct
+     * foreground roles, used by different variants, make the bug unrepresentable.
      */
-    const usesTint = rule.includes("var(--uir-button-tint)");
-    const usesOnFill = rule.includes("var(--uir-button-on-fill)");
+    const foreground = /(?:^|\s)color:\s*([^;]+);/.exec(rule)?.[1]?.trim();
+    const expected = {
+      ghost: "var(--uir-button-tint)",
+      outline: "var(--uir-button-tint)",
+      soft: "var(--uir-button-on-soft)",
+      solid: "var(--uir-button-on-fill)",
+    }[variant];
 
-    if (variant === "solid") {
-      expect(usesOnFill, "solid must take its text from --uir-button-on-fill").toBe(true);
-      expect(usesTint, "solid must not take its text from the unfilled tint").toBe(false);
-    } else {
-      expect(usesTint, `${variant} must take its text from --uir-button-tint`).toBe(true);
-      expect(usesOnFill, `${variant} must not take its text from --uir-button-on-fill`).toBe(false);
-    }
+    expect(foreground, variant).toBe(expected);
   });
 
   it("never sets a foreground inside a tone rule", () => {
-    // A `color:` in a tone block would bypass the variant split and reintroduce the
-    // original bug.
-    for (const tone of TONES) {
-      expect(ruleFor(`.uir-button[data-tone="${tone}"]`), tone).not.toMatch(/^\s*color\s*:/m);
-    }
+    // A `color:` in a tone block would bypass the variant split and reintroduce the bug.
+    expect(ruleFor('.uir-button[data-tone="neutral"]')).not.toMatch(/^\s*color\s*:/m);
   });
 });
 
@@ -103,10 +120,12 @@ describe("state rules", () => {
   });
 
   it("excludes disabled controls from hover and active", () => {
-    const interactive = [...css.matchAll(/\.uir-button[^{]*:not\(:disabled\):(hover|active)/g)];
+    const interactive = [
+      ...css.matchAll(/\.uir-button[^{]*:not\(\s*\[data-disabled\]\s*\):(hover|active)/g),
+    ];
 
     expect(interactive.length).toBeGreaterThan(0);
-    expect(css).not.toMatch(/\.uir-button:disabled:hover/);
+    expect(css).not.toMatch(/\.uir-button\[data-disabled\]:hover/);
   });
 
   it("paints a press differently from a hover", () => {
@@ -123,7 +142,10 @@ describe("state rules", () => {
       [
         // A template literal, not a regex literal: `${state}` inside `/.../` is literal text.
         ...css.matchAll(
-          new RegExp(`\\.uir-button[^{]*:not\\(:disabled\\):${state}\\s*\\{([^}]*)\\}`, "g")
+          new RegExp(
+            `\\.uir-button[^{]*:not\\(\\s*\\[data-disabled\\]\\s*\\):${state}\\s*\\{([^}]*)\\}`,
+            "g"
+          )
         ),
       ]
         .flatMap(([, body]) => [...(body ?? "").matchAll(/background-color:\s*([^;]+);/g)])
@@ -158,12 +180,12 @@ describe("state rules", () => {
      * automatically legible on top of it. Without this the press state would be readable but
      * not legible.
      *
-     * Three rules: `outline` and `ghost` on hover, then both variants sharing one press rule.
-     * `solid` is absent on purpose — it keeps its on-fill foreground throughout.
+     * Two rules: the unfilled and soft variants on hover, and the same three sharing one press
+     * rule. `solid` is absent on purpose — it keeps its on-fill foreground throughout.
      */
     expect([
       ...css.matchAll(/:(?:hover|active)\s*\{[^}]*color:\s*var\(--uir-button-tint-on-wash\)/g),
-    ]).toHaveLength(3);
+    ]).toHaveLength(2);
   });
 
   it("does not set pointer-events: none on disabled", () => {
@@ -204,9 +226,9 @@ describe("shared foundations", () => {
     for (const variant of VARIANTS) {
       expect(css, variant).toContain(`data-variant="${variant}"`);
     }
-    for (const tone of TONES) {
-      expect(css, tone).toContain(`data-tone="${tone}"`);
-    }
+    // Tones are not listed per component any more: every one resolves through the shared
+    // roles, which the tone-role tests above assert for the whole vocabulary.
+    expect(css).toContain('data-tone="neutral"');
   });
 });
 describe("the emphasis ladder is a ladder", () => {
@@ -219,24 +241,23 @@ describe("the emphasis ladder is a ladder", () => {
    * This measures the rendered fills rather than trusting a screenshot, so a future tone
    * cannot quietly collapse two variants into one.
    */
-  const SURFACE_CANDIDATES = {
-    light: { page: "#ffffff", raised: "#ffffff" },
-    dark: { page: "#0b1120", raised: "#17233d" },
-    "high-contrast": { page: "#ffffff", raised: "#ffffff" },
-  } as const;
-
-  const NEUTRAL_FILL = {
-    light: "#f1f5f9",
-    dark: "#1e293b",
-    "high-contrast": "#1f2937",
-  } as const;
+  const tokens = readFileSync(join(process.cwd(), "src/theme/tokens.css"), "utf8");
+  const valueIn = (selector: string, token: string): string => {
+    const start = tokens.indexOf(selector);
+    const body = tokens.slice(start, tokens.indexOf("\n}", start));
+    return new RegExp(`${token}:\\s*([^;]+);`).exec(body)?.[1]?.trim() ?? "";
+  };
 
   it("gives each scheme a neutral solid fill that is not the page colour", () => {
-    for (const scheme of ["light", "dark", "high-contrast"] as const) {
-      expect(
-        NEUTRAL_FILL[scheme],
-        `${scheme}: a solid fill equal to the page is not filled`
-      ).not.toBe(SURFACE_CANDIDATES[scheme].page);
+    for (const selector of [
+      ':root,\n[data-uir-scheme="light"]',
+      '[data-uir-scheme="dark"] {',
+      '[data-uir-scheme="high-contrast"] {',
+    ]) {
+      const fill = valueIn(selector, "--uir-neutral");
+      const page = valueIn(selector, "--uir-background");
+      expect(fill, selector).not.toBe("");
+      expect(fill, `${selector}: a solid fill equal to the page is not filled`).not.toBe(page);
     }
   });
 
@@ -266,16 +287,17 @@ describe("the emphasis ladder is a ladder", () => {
       return background ?? "";
     };
 
-    // Three different mechanisms, not three shades of one.
+    // Different mechanisms, not shades of one.
     expect(paint("ghost")).toBe("transparent");
     expect(paint("outline")).toBe("transparent");
+    expect(paint("soft")).toBe("var(--uir-button-soft)");
     expect(paint("solid")).toBe("var(--uir-button-fill)");
 
     // ghost and outline share a background, so the border is what separates them.
     const ghost = ruleFor('.uir-button[data-variant="ghost"]');
     const outline = ruleFor('.uir-button[data-variant="outline"]');
 
-    expect(ghost).toMatch(/border-color:\s*transparent/);
+    expect(ghost).not.toMatch(/border-color/);
     expect(outline).toMatch(/border-color:\s*var\(--uir-button-tint-border\)/);
     expect(source).toContain('data-variant="solid"]');
   });

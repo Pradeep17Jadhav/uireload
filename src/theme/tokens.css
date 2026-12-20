@@ -1,50 +1,57 @@
 /*
  * UIReload design tokens.
  *
- * This file is the single source of truth for theming. It is intentionally
- * plain CSS custom properties: no preprocessor, no build step, no runtime.
+ * This file is the single source of truth for theming. It is intentionally plain CSS
+ * custom properties: no preprocessor, no build step, no runtime.
  *
  * Consumers override by re-declaring the same properties at any scope:
  *
- *   [data-theme="acme"] { --uir-accent: #0b6; --uir-radius: 2px; }
+ *   [data-theme="acme"] { --uir-primary: #0b6; --uir-shape: 0.5; }
  *
- * Do not use `!important` in the library. Consumers must always be able to win
- * without fighting specificity, which is why these declarations stay at zero
- * specificity and component rules live inside @layer uireload.
+ * or generate a whole theme from one object with `createTheme()` (see `docs/theming.md`).
  *
- * This file is also published on its own as `uireload/tokens.css` for consumers who
- * want the token contract without any component styles.
+ * Do not use `!important` in the library. Consumers must always be able to win without
+ * fighting specificity, which is why these declarations stay at low specificity and
+ * component rules live inside @layer uireload.
+ *
+ * Published on its own as `uireload/tokens.css` for consumers who want the token contract
+ * without any component styles.
+ *
+ * ---- Token families ------------------------------------------------------------------
+ *
+ *   Surfaces      --uir-background, --uir-surface(-raised|-sunken), --uir-border(-strong), --uir-text(-muted|-disabled)
+ *   Tones         --uir-<tone>[-hover|-active|-contrast|-text|-border|-soft|-on-soft|-wash|-wash-active|-on-wash]
+ *                 for primary, secondary, success, warning, danger, info, neutral
+ *   Shape         --uir-shape, --uir-radius-{none,sm,md,lg,xl,pill}
+ *   Border        --uir-border-width, --uir-border-style
+ *   Elevation     --uir-shadow-{none,xs,sm,md,lg,xl}
+ *   Type          --uir-font-family(-heading|-mono), --uir-font-size-{xs..3xl}, --uir-font-weight-{regular..bold}
+ *   Space         --uir-spacing-unit, --uir-space-{xs,sm,md,lg,xl,2xl}
+ *   Motion        --uir-duration(-fast|-slow), --uir-easing(-emphasized)
+ *   Focus         --uir-focus-ring-{width,offset,color,style}
+ *   Controls      --uir-control-*   (see docs/foundations.md)
+ *   Components    --uir-<component>-*  (see each component's README; never declared here)
  */
 
 /*
- * `[data-uir-scheme="light"]` is declared alongside `:root` on purpose.
- *
- * Light is the *base* palette, not an override, so there is no `[data-uir-scheme="light"]`
- * rule by default and pinning `light` on an element would do nothing at all. Listing it
- * here makes the pin meaningful whenever it can be.
- *
- * It still cannot beat the auto-dark rule, which lives on
- * `:root:not([data-uir-scheme])` at specificity 0,2,0 and is applied after this block.
- * See "Where the scheme attribute goes" in `docs/theming.md`.
+ * `[data-uir-scheme="light"]` is declared alongside `:root` on purpose: light is the base
+ * palette, and listing it here makes pinning `light` meaningful wherever it can be. It still
+ * cannot beat the auto-dark rule, which lives on `:root:not([data-uir-scheme])` and is applied
+ * after this block. See "Where the scheme attribute goes" in `docs/theming.md`.
  */
 :root,
 [data-uir-scheme="light"] {
-  /* ---- Color primitives ---------------------------------------------- */
-  --uir-accent: #2563eb;
-  --uir-accent-contrast: #ffffff;
-
+  /* ---- Surfaces and text --------------------------------------------- */
   --uir-background: #ffffff;
   --uir-surface: #f8fafc;
   --uir-surface-raised: #ffffff;
+  --uir-surface-sunken: #f1f5f9;
+  --uir-backdrop: rgb(15 23 42 / 45%);
 
   --uir-border: #e2e8f0;
   /*
-   * The outline variant's border, and the neutral tone's fill border.
-   *
-   * This is a UI component boundary, so WCAG SC 1.4.11 applies and requires 3:1 against
-   * the adjacent background. A conventional slate-400 (#94a3b8) reaches only 2.56:1 on
-   * white, which is too faint to be the only thing marking a button as interactive.
-   * Slate-500 gives 4.76:1. Asserted in `tests/contrast.test.ts`.
+   * A UI component boundary, so WCAG SC 1.4.11 applies and requires 3:1 against the
+   * adjacent background. Slate-500 gives 4.76:1 on white. Asserted in `tests/contrast.test.ts`.
    */
   --uir-border-strong: #64748b;
 
@@ -53,359 +60,390 @@
   --uir-text-disabled: #94a3b8;
 
   /*
-   * Darker than a stock red-600 (#dc2626) for the same reason as `--uir-success`:
-   * as a ghost or outline label on a paler wash it would fall below 4.5:1. Red-700
-   * clears every pair, and stays clearly red.
-   */
-  --uir-danger: #b91c1c;
-  --uir-danger-contrast: #ffffff;
-  /*
-   * The success ramp is one step darker than a stock palette scale.
-   *
-   * A conventional green-600 (#16a34a) reaches only 3.30:1 as a fill behind white text
-   * and 3.00:1 as text on the page, which fails WCAG SC 1.4.3 (4.5:1) for a 1rem
-   * button label. Green-700 gives 5.02:1 and 4.57:1 respectively, and remains
-   * unmistakably green. `tests/contrast.test.ts` measures every pair, so this cannot
-   * silently regress.
-   */
-  --uir-success: #15803d;
-  --uir-warning: #d97706;
-
-  /* ---- Typography ------------------------------------------------------ */
-  --uir-font-family: system-ui, -apple-system, "Segoe UI", roboto, helvetica, arial, sans-serif;
-  --uir-font-family-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, monospace;
-  --uir-font-size: 1rem;
-  --uir-line-height: 1.5;
-  --uir-font-weight: 400;
-
-  /* ---- Space & shape --------------------------------------------------- */
-  --uir-space: 0.5rem;
-  /*
-   * Two steps below `--uir-space`, for gaps that are *inside* a control rather than between them.
-   *
-   * A mark to its icon, a bullet to its text, an option's marker to its label. These need to be
-   * visibly tighter than the gap between two controls, and a token is what keeps them consistent —
-   * which is the whole reason they exist rather than four components each inventing `0.25rem`.
-   */
-  --uir-space-sm: 0.375rem;
-  --uir-space-xs: 0.25rem;
-  --uir-radius: 0.375rem;
-  --uir-radius-small: 0.25rem;
-  --uir-radius-large: 0.75rem;
-  --uir-border-width: 1px;
-  --uir-shadow: 0 1px 2px rgb(15 23 42 / 8%);
-  --uir-shadow-large: 0 12px 32px rgb(15 23 42 / 12%);
-
-  /* ---- Motion ---------------------------------------------------------- */
-  --uir-duration: 150ms;
-  --uir-duration-fast: 100ms;
-  --uir-easing: cubic-bezier(0.2, 0, 0.2, 1);
-
-  /* ---- Layers ---------------------------------------------------------- */
-  --uir-z-index-overlay: 1000;
-
-  /* ==================================================================== *
-   * Control tokens.
-   *
-   * The single source of truth for every interactive component's size, shape,
-   * typography and state. A component styles from these and nothing else, which is
-   * how components stay consistent without a review checklist.
-   *
-   * Values calibrated against published enterprise design systems and a three-tier size
-   * scale, then reconciled by eye. Namespaced to `--uir-*`.
-   * Full rationale in `docs/foundations.md`.
-   * ==================================================================== */
-
-  /* Height per size. `md` = 2.25rem, `sm` = 1.5rem (the 24px target-size floor). */
-  --uir-control-height-sm: 1.5rem;
-  --uir-control-height-md: 2.25rem;
-  --uir-control-height-lg: 2.75rem;
-
-  /*
-   * Minimum width. Raised from the 2rem / 2.25rem found in comparable systems
-   * so a short label is never
-   * truncated before a longer one, and so `sm` satisfies WCAG SC 2.5.8 on its own
-   * rather than depending on label length.
-   */
-  --uir-control-min-width: 3rem;
-
-  /*
-   * Inline padding. .4375rem / .5625rem in comparable systems, rounded up, with an
-   * added `lg` step.
-   */
-  --uir-control-pad-inline-sm: 0.5rem;
-  --uir-control-pad-inline-md: 0.75rem;
-  --uir-control-pad-inline-lg: 1rem;
-
-  /*
-   * Block padding, for controls whose content is shorter than the control (inputs,
-   * selects). Kept separate from inline so a dense row can shrink vertically without
-   * also narrowing the label gutter.
-   */
-  --uir-control-pad-block-sm: 0.25rem;
-  --uir-control-pad-block-md: 0.375rem;
-  --uir-control-pad-block-lg: 0.5rem;
-
-  /* Shape. One radius for all controls, so they read as one family. */
-  --uir-control-radius: 0.375rem;
-
-  /*
-   * A control that is a small shape sitting on a surface: a switch's handle, a checkbox's mark.
-   *
-   * Separate from `--uir-surface-raised` on purpose. That token is a *card* colour, so it is white in
-   * the light scheme and a dark navy in the dark one — correct for a handle on a card, and wrong for a
-   * handle inside a dark track, where it measured 1.09:1 against `--uir-surface` and vanished.
-   *
-   * In the light scheme this is white, which on a near-white track is about 1.06:1, and that is the
-   * convention every switch follows: the track's own border is what defines the handle's edge. The
-   * dark value has to be light for exactly the opposite reason — there is no light-on-light edge to
-   * fall back on when the handle and the track are both dark.
+   * A small shape sitting on a track: a switch's handle. White in the light scheme, where the
+   * track's border defines the edge; light in the dark scheme, where there is no light-on-light
+   * edge to fall back on.
    */
   --uir-control-handle: #ffffff;
-  --uir-control-border-width: 1px;
-
-  /* Gap between an icon and the adjacent label. */
-  --uir-control-gap: 0.375rem;
-
-  /* Typography per size. */
-  --uir-control-font-size-sm: 0.875rem;
-  --uir-control-font-size-md: 1rem;
-  --uir-control-font-size-lg: 1.125rem;
-  /*
-   * A step below `sm`, for text that is *about* a control rather than in it: a step's description, a
-   * mark's label, a helper line. Twelve pixels, which is the floor at which a label stays legible at
-   * a forced-colours theme's 1.4 line height.
-   */
-  --uir-control-font-size-xs: 0.75rem;
-
-  /*
-   * Control labels sit slightly heavier than body text. 500 is the closest widely
-   * available weight to semibold without depending on a family that may not
-   * have it, and holding it constant stops the label shifting between variants.
-   */
-  --uir-control-font-weight: 500;
-
-  /*
-   * Icon size per control size. Set below the text size so an icon reads as
-   * subordinate to the label rather than competing with it.
-   */
-  --uir-icon-size-sm: 1rem;
-  --uir-icon-size-md: 1.25rem;
-  --uir-icon-size-lg: 1.5rem;
-
-  /*
-   * Disabled opacity.
-   *
-   * Applied with `pointer-events` left intact. Setting `pointer-events: none`
-   * breaks tooltips on disabled controls, which is a documented limitation of that
-   * approach; `pointer-events: unset` with a `not-allowed` cursor
-   * with `cursor: default`, which is what this token assumes.
-   *
-   * Disabled controls are exempt from WCAG SC 1.4.3 as inactive user interface
-   * components, so a low-contrast disabled state is conformant.
-   */
-  /*
-   * Focus ring. Comparable systems use .125rem (2px) solid at a .0625rem (1px) inset;
-   * the offset here reproduces the gap
-   * that inset achieves while leaving the ring itself outside the control, so it does
-   * not sit under a filled background.
-   */
-  --uir-focus-ring-width: 2px;
-  --uir-focus-ring-offset: 2px;
-  --uir-focus-ring-color: var(--uir-accent);
-
-  --uir-disabled-opacity: 0.38;
 
   /* ==================================================================== *
-   * Interaction colours.
+   * Tones.
    *
-   * Each tone resolves to a set rather than a single colour, because a control has
-   * three visual states per tone (rest / hover / active) plus a subtle fill for the
-   * `ghost` variant. Enterprise systems model exactly this: a background, a hover
-   * background and an active background per tone.
+   * Seven intents, each a full role set rather than a single colour, because a control
+   * paints several states per tone and four emphasis variants:
    *
-   * Without these, every component would invent its own hover colour and they would
-   * drift. Documented in `docs/foundations.md` section 8.
+   *   --uir-<tone>               solid fill
+   *   --uir-<tone>-hover         solid fill on hover
+   *   --uir-<tone>-active        solid fill while pressed
+   *   --uir-<tone>-contrast      text and icons on any of the three fills
+   *   --uir-<tone>-text          the tone used as text on the page (ghost, outline, links)
+   *   --uir-<tone>-border        the tone used as a 3:1 boundary (outline, focus, selection)
+   *   --uir-<tone>-soft          the static tonal fill (soft variant, alerts, selected rows)
+   *   --uir-<tone>-on-soft       text on the soft fill
+   *   --uir-<tone>-wash          hover fill of an unfilled or soft control
+   *   --uir-<tone>-wash-active   press fill of an unfilled or soft control
+   *   --uir-<tone>-on-wash       text on either wash
+   *
+   * Every text/fill pair is measured at or above WCAG SC 1.4.3 (4.5:1) and every border at
+   * SC 1.4.11 (3:1), in all three schemes. `tests/contrast.test.ts` fails the build if one
+   * drifts, so a theme can be changed here with confidence.
+   *
+   * `warning` is the one tone with a dark on-fill: an amber fill bright enough to read as
+   * a warning cannot carry white text at 4.5:1.
    * ==================================================================== */
 
-  /*
-   * The neutral tone's fill ramp.
-   *
-   * `solid` has to look filled, and the neutral tone has no colour to fill with. Using
-   * `--uir-surface-raised` (white in the light scheme) made a neutral `solid` button
-   * pixel-identical to a neutral `outline` button — white on white, differing only by a
-   * border — so the emphasis ladder had only two visible steps for the most common tone.
-   *
-   * These are surfaces, not tones: they carry no meaning, only weight. `accent`,
-   * `positive` and `danger` still fill with their own colour.
-   */
-  --uir-neutral-fill: #f1f5f9;
-  --uir-neutral-fill-hover: #e2e8f0;
-  --uir-neutral-fill-active: #cbd5e1;
+  --uir-primary: #2563eb;
+  --uir-primary-hover: #1d4ed8;
+  --uir-primary-active: #1e40af;
+  --uir-primary-contrast: #ffffff;
+  --uir-primary-text: #1d4ed8;
+  --uir-primary-border: #2563eb;
+  --uir-primary-soft: #eff6ff;
+  --uir-primary-on-soft: #1e40af;
+  --uir-primary-wash: #dbeafe;
+  --uir-primary-wash-active: #bfdbfe;
+  --uir-primary-on-wash: #1e40af;
 
-  --uir-accent-hover: #1d4ed8;
-  --uir-accent-active: #1e40af;
-  /*
-   * The *static* tint fill: a `solid` text field's background, a dialog footer's
-   * background, a listbox's highlighted option. Deliberately the -50 step, because
-   * these are large areas a user has to read text on, not interaction feedback.
-   */
-  --uir-accent-subtle: #eff6ff;
+  --uir-secondary: #7c3aed;
+  --uir-secondary-hover: #6d28d9;
+  --uir-secondary-active: #5b21b6;
+  --uir-secondary-contrast: #ffffff;
+  --uir-secondary-text: #6d28d9;
+  --uir-secondary-border: #7c3aed;
+  --uir-secondary-soft: #f5f3ff;
+  --uir-secondary-on-soft: #5b21b6;
+  --uir-secondary-wash: #ede9fe;
+  --uir-secondary-wash-active: #ddd6fe;
+  --uir-secondary-on-wash: #5b21b6;
 
-  --uir-success-contrast: #ffffff;
+  --uir-success: #15803d;
   --uir-success-hover: #166534;
   --uir-success-active: #14532d;
-  --uir-success-subtle: #f0fdf4;
+  --uir-success-contrast: #ffffff;
+  --uir-success-text: #15803d;
+  --uir-success-border: #16a34a;
+  --uir-success-soft: #f0fdf4;
+  --uir-success-on-soft: #14532d;
+  --uir-success-wash: #dcfce7;
+  --uir-success-wash-active: #bbf7d0;
+  --uir-success-on-wash: #14532d;
 
-  --uir-danger-hover: #991b1b;
-  --uir-danger-active: #7f1d1d;
-  --uir-danger-subtle: #fef2f2;
+  --uir-warning: #f59e0b;
+  --uir-warning-hover: #e98b09;
+  --uir-warning-active: #d97706;
+  --uir-warning-contrast: #1c1003;
+  --uir-warning-text: #b45309;
+  --uir-warning-border: #d97706;
+  --uir-warning-soft: #fffbeb;
+  --uir-warning-on-soft: #92400e;
+  --uir-warning-wash: #fef3c7;
+  --uir-warning-wash-active: #fde68a;
+  --uir-warning-on-wash: #78350f;
 
-  /* ==================================================================== *
-   * Interaction wash ramp.
-   *
-   * Distinct from the `*-subtle` static fill above, because the two have opposite
-   * requirements. A static fill sits under text permanently and wants to be as pale
-   * as possible; a wash is a transient signal competing with the page for attention
-   * and wants to be obvious.
-   *
-   * Three roles per tone:
-   *
-   *   --uir-<tone>-wash          background of an unfilled control on hover
-   *   --uir-<tone>-wash-active   background of an unfilled control while pressed
-   *   --uir-<tone>-on-wash       its label, on either wash
-   *
-   * Why the ramp rather than one value. `ghost` and `outline` have no fill to darken,
-   * so the wash *is* the entire state signal. A single value meant hover and press
-   * rendered identically and pressing a button showed nothing at all — the feedback
-   * arrived and departed within one frame. An unfilled design carries the same trio of
-   * background steps plus a hover label step, which is the shape this ramp takes.
-   *
-   * Why `on-wash` exists at all. Darkening the wash darkens the ground under the
-   * label, so the label has to darken with it. Each pair below is measured at or above
-   * WCAG SC 1.4.3 (4.5:1) — `tests/contrast.test.ts` fails the build if any drifts.
-   *
-   * Why the steps are chosen as they are. On a white page a wash has to clear roughly
-   * 1.2:1 against the page to read as a deliberate fill rather than as noise, and the
-   * press step has to clear more than the hover step or the two states collapse. On a
-   * dark page the same job is done with alpha instead of a lighter hex, because
-   * lightening a dark surface stops reading as "more emphasis" — see the note above
-   * the dark block.
-   * ==================================================================== */
+  --uir-danger: #dc2626;
+  --uir-danger-hover: #b91c1c;
+  --uir-danger-active: #991b1b;
+  --uir-danger-contrast: #ffffff;
+  --uir-danger-text: #b91c1c;
+  --uir-danger-border: #dc2626;
+  --uir-danger-soft: #fef2f2;
+  --uir-danger-on-soft: #991b1b;
+  --uir-danger-wash: #fee2e2;
+  --uir-danger-wash-active: #fecaca;
+  --uir-danger-on-wash: #991b1b;
 
+  --uir-info: #0369a1;
+  --uir-info-hover: #075985;
+  --uir-info-active: #0c4a6e;
+  --uir-info-contrast: #ffffff;
+  --uir-info-text: #0369a1;
+  --uir-info-border: #0284c7;
+  --uir-info-soft: #f0f9ff;
+  --uir-info-on-soft: #0c4a6e;
+  --uir-info-wash: #e0f2fe;
+  --uir-info-wash-active: #bae6fd;
+  --uir-info-on-wash: #0c4a6e;
+
+  --uir-neutral: #1e293b;
+  --uir-neutral-hover: #334155;
+  --uir-neutral-active: #0f172a;
+  --uir-neutral-contrast: #ffffff;
+  --uir-neutral-text: #0f172a;
+  --uir-neutral-border: #64748b;
+  --uir-neutral-soft: #f1f5f9;
+  --uir-neutral-on-soft: #0f172a;
   --uir-neutral-wash: #e2e8f0;
   --uir-neutral-wash-active: #cbd5e1;
   --uir-neutral-on-wash: #0f172a;
 
-  --uir-accent-wash: #dbeafe;
-  --uir-accent-wash-active: #bfdbfe;
-  /* One step darker than `--uir-accent`: 5.49:1 on the hover wash, 4.72:1 on the
-     press wash. `--uir-accent` itself only reaches 4.24:1 on the hover wash. */
-  --uir-accent-on-wash: #1d4ed8;
+  /* ---- Shape ----------------------------------------------------------- */
+  /*
+   * `--uir-shape` is one knob for the whole radius scale: 0 is square, 1 the default, 2 twice
+   * as round. `pill` is exempt, because a pill is a shape, not a degree of rounding.
+   */
+  --uir-shape: 1;
+  --uir-radius-none: 0;
+  --uir-radius-sm: calc(0.25rem * var(--uir-shape));
+  --uir-radius-md: calc(0.5rem * var(--uir-shape));
+  --uir-radius-lg: calc(0.75rem * var(--uir-shape));
+  --uir-radius-xl: calc(1rem * var(--uir-shape));
+  --uir-radius-pill: 9999px;
+  /* Aliases kept as the names components and older themes use. */
+  --uir-radius: var(--uir-radius-md);
+  --uir-radius-small: var(--uir-radius-sm);
+  --uir-radius-large: var(--uir-radius-lg);
 
-  --uir-success-wash: #bbf7d0;
-  --uir-success-wash-active: #86efac;
-  /* `--uir-success-active`, held to the same 4.5:1 floor. */
-  --uir-success-on-wash: #14532d;
+  /* ---- Border ---------------------------------------------------------- */
+  --uir-border-width: 1px;
+  --uir-border-style: solid;
 
-  --uir-danger-wash: #fee2e2;
-  --uir-danger-wash-active: #fecaca;
-  /* `--uir-danger-hover`. */
-  --uir-danger-on-wash: #991b1b;
+  /* ---- Elevation ------------------------------------------------------- */
+  /* Every layer has a zero x-offset, so a shadow casts the same way in both directions. */
+  --uir-shadow-none: none;
+  --uir-shadow-xs: 0 1px 2px rgb(15 23 42 / 6%);
+  --uir-shadow-sm: 0 1px 3px rgb(15 23 42 / 10%), 0 1px 2px rgb(15 23 42 / 6%);
+  --uir-shadow-md: 0 4px 12px -2px rgb(15 23 42 / 10%), 0 2px 4px -2px rgb(15 23 42 / 6%);
+  --uir-shadow-lg: 0 12px 28px -6px rgb(15 23 42 / 16%), 0 4px 10px -4px rgb(15 23 42 / 8%);
+  --uir-shadow-xl: 0 24px 48px -12px rgb(15 23 42 / 25%);
+  --uir-shadow: var(--uir-shadow-sm);
+  --uir-shadow-large: var(--uir-shadow-lg);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --uir-font-family:
+    "Inter", system-ui, -apple-system, "Segoe UI", roboto, helvetica, arial, sans-serif;
+  --uir-font-family-heading: var(--uir-font-family);
+  --uir-font-family-mono: ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, monospace;
+  --uir-font-size-xs: 0.75rem;
+  --uir-font-size-sm: 0.875rem;
+  --uir-font-size-md: 1rem;
+  --uir-font-size-lg: 1.125rem;
+  --uir-font-size-xl: 1.25rem;
+  --uir-font-size-2xl: 1.5rem;
+  --uir-font-size-3xl: 2rem;
+  --uir-font-size: 1rem;
+  --uir-line-height: 1.5;
+  --uir-line-height-tight: 1.25;
+  --uir-font-weight-regular: 400;
+  --uir-font-weight-medium: 500;
+  --uir-font-weight-semibold: 600;
+  --uir-font-weight-bold: 700;
+  --uir-font-weight: var(--uir-font-weight-regular);
+  --uir-letter-spacing: normal;
+  --uir-heading-letter-spacing: -0.011em;
+
+  /* ---- Space ----------------------------------------------------------- */
+  /*
+   * `--uir-spacing-unit` is what a numeric `spacing` prop multiplies (`Stack spacing={2}`
+   * is two units). Eight pixels by default, the most common layout grid.
+   */
+  --uir-spacing-unit: 0.5rem;
+  --uir-space-xs: 0.25rem;
+  --uir-space-sm: 0.375rem;
+  --uir-space: 0.5rem;
+  --uir-space-md: 0.75rem;
+  --uir-space-lg: 1rem;
+  --uir-space-xl: 1.5rem;
+  --uir-space-2xl: 2rem;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  /* Duration tokens collapse under `prefers-reduced-motion`, at the bottom of this file. */
+  --uir-duration-fast: 100ms;
+  --uir-duration: 150ms;
+  --uir-duration-slow: 250ms;
+  --uir-easing: cubic-bezier(0.2, 0, 0.2, 1);
+  --uir-easing-emphasized: cubic-bezier(0.3, 0, 0, 1);
+
+  /* ---- Layers ---------------------------------------------------------- */
+  --uir-z-index-overlay: 1000;
+  --uir-z-index-toast: 1400;
+  --uir-z-index-tooltip: 1500;
+
+  /* ==================================================================== *
+   * Control tokens.
+   *
+   * The single source of truth for every interactive component's size, shape, typography
+   * and state. A component styles from these and nothing else, which is how components
+   * stay consistent without a review checklist. Full rationale in `docs/foundations.md`.
+   * ==================================================================== */
+
+  /* Height per size. `sm` = 1.5rem is the 24px target-size floor (WCAG 2.2 SC 2.5.8). */
+  --uir-control-height-sm: 1.75rem;
+  --uir-control-height-md: 2.25rem;
+  --uir-control-height-lg: 2.75rem;
+  --uir-control-min-width: 3rem;
+
+  --uir-control-pad-inline-sm: 0.625rem;
+  --uir-control-pad-inline-md: 0.875rem;
+  --uir-control-pad-inline-lg: 1.125rem;
+
+  --uir-control-pad-block-sm: 0.25rem;
+  --uir-control-pad-block-md: 0.375rem;
+  --uir-control-pad-block-lg: 0.5rem;
+
+  /* One radius for all controls, so they read as one family. */
+  --uir-control-radius: var(--uir-radius-md);
+  --uir-control-border-width: var(--uir-border-width);
+  --uir-control-gap: 0.5rem;
+
+  --uir-control-font-family: var(--uir-font-family);
+  --uir-control-font-size-xs: 0.75rem;
+  --uir-control-font-size-sm: 0.8125rem;
+  --uir-control-font-size-md: 0.9375rem;
+  --uir-control-font-size-lg: 1.0625rem;
+  /* Slightly heavier than body text, and constant so a label never shifts between variants. */
+  --uir-control-font-weight: var(--uir-font-weight-medium);
+  --uir-control-letter-spacing: normal;
+  /* `uppercase` reproduces an all-caps button style without touching any component. */
+  --uir-control-text-transform: none;
+
+  /* Icon size per control size, set below the text size so the icon stays subordinate. */
+  --uir-icon-size-sm: 1rem;
+  --uir-icon-size-md: 1.125rem;
+  --uir-icon-size-lg: 1.375rem;
+
+  /*
+   * Focus ring. Drawn outside the control so it never sits under a filled background.
+   */
+  --uir-focus-ring-width: 2px;
+  --uir-focus-ring-offset: 2px;
+  --uir-focus-ring-style: solid;
+  --uir-focus-ring-color: var(--uir-primary-border);
+
+  /*
+   * Disabled opacity, applied with `pointer-events` left intact so a tooltip can still
+   * explain why a control is disabled. Inactive components are exempt from SC 1.4.3.
+   */
+  --uir-disabled-opacity: 0.45;
 }
 
 /*
  * Dark scheme.
  *
- * Applied by attribute rather than `prefers-color-scheme` so the consumer stays in
- * control. Auto-apply is opt-in via the media query further down, which respects the
- * documented "no surprise UI" rule.
+ * Applied by attribute rather than `prefers-color-scheme` so the consumer stays in control.
+ * Auto-apply is opt-in via the media query further down. Fills move toward the foreground
+ * on hover, so "more emphasis" still means "brighter", and the soft and wash fills are deep
+ * tints of the tone rather than translucent overlays, so they composite identically over the
+ * page, a surface and a raised surface.
  */
 [data-uir-scheme="dark"] {
-  --uir-accent: #60a5fa;
-  --uir-accent-contrast: #0b1120;
-
   --uir-background: #0b1120;
-  --uir-surface: #111c33;
-  --uir-surface-raised: #17233d;
-  /* A light handle, because the dark scheme's track is dark and there is no border to fall back on. */
+  --uir-surface: #111827;
+  --uir-surface-raised: #182234;
+  --uir-surface-sunken: #070b16;
+  --uir-backdrop: rgb(0 0 0 / 60%);
   --uir-control-handle: #e2e8f0;
 
-  --uir-border: #1e2c47;
-  --uir-border-strong: #475569;
+  --uir-border: #243147;
+  --uir-border-strong: #64748b;
 
   --uir-text: #e2e8f0;
   --uir-text-muted: #94a3b8;
   --uir-text-disabled: #64748b;
 
-  --uir-danger: #f87171;
-  --uir-danger-contrast: #1f0d0d;
+  --uir-shadow-xs: 0 1px 2px rgb(0 0 0 / 40%);
+  --uir-shadow-sm: 0 1px 3px rgb(0 0 0 / 45%), 0 1px 2px rgb(0 0 0 / 30%);
+  --uir-shadow-md: 0 4px 12px -2px rgb(0 0 0 / 50%), 0 2px 4px -2px rgb(0 0 0 / 35%);
+  --uir-shadow-lg: 0 12px 28px -6px rgb(0 0 0 / 60%), 0 4px 10px -4px rgb(0 0 0 / 40%);
+  --uir-shadow-xl: 0 24px 48px -12px rgb(0 0 0 / 70%);
+
+  --uir-primary: #60a5fa;
+  --uir-primary-hover: #93c5fd;
+  --uir-primary-active: #bfdbfe;
+  --uir-primary-contrast: #0b1120;
+  --uir-primary-text: #60a5fa;
+  --uir-primary-border: #60a5fa;
+  --uir-primary-soft: #172554;
+  --uir-primary-on-soft: #bfdbfe;
+  --uir-primary-wash: #1e3a8a;
+  --uir-primary-wash-active: #1e40af;
+  --uir-primary-on-wash: #dbeafe;
+
+  --uir-secondary: #a78bfa;
+  --uir-secondary-hover: #c4b5fd;
+  --uir-secondary-active: #ddd6fe;
+  --uir-secondary-contrast: #0b1120;
+  --uir-secondary-text: #a78bfa;
+  --uir-secondary-border: #a78bfa;
+  --uir-secondary-soft: #2e1065;
+  --uir-secondary-on-soft: #ddd6fe;
+  --uir-secondary-wash: #4c1d95;
+  --uir-secondary-wash-active: #5b21b6;
+  --uir-secondary-on-wash: #ede9fe;
+
   --uir-success: #4ade80;
-  --uir-success-contrast: #0b1120;
-  --uir-warning: #fbbf24;
-
-  /*
-   * Interaction colours invert on a dark surface: hover moves toward the foreground
-   * rather than away from it, so "more emphasis" still means "brighter".
-   */
-  --uir-neutral-fill: #1e293b;
-  --uir-neutral-fill-hover: #334155;
-  --uir-neutral-fill-active: #475569;
-
-  --uir-accent-hover: #93c5fd;
-  --uir-accent-active: #bfdbfe;
-  --uir-accent-subtle: rgba(96, 165, 250, 0.16);
-
   --uir-success-hover: #86efac;
   --uir-success-active: #bbf7d0;
-  --uir-success-subtle: rgba(74, 222, 128, 0.16);
+  --uir-success-contrast: #0b1120;
+  --uir-success-text: #4ade80;
+  --uir-success-border: #4ade80;
+  --uir-success-soft: #052e16;
+  --uir-success-on-soft: #bbf7d0;
+  --uir-success-wash: #14532d;
+  --uir-success-wash-active: #166534;
+  --uir-success-on-wash: #dcfce7;
 
+  --uir-warning: #fbbf24;
+  --uir-warning-hover: #fcd34d;
+  --uir-warning-active: #fde68a;
+  --uir-warning-contrast: #1c1003;
+  --uir-warning-text: #fbbf24;
+  --uir-warning-border: #fbbf24;
+  --uir-warning-soft: #451a03;
+  --uir-warning-on-soft: #fde68a;
+  --uir-warning-wash: #78350f;
+  --uir-warning-wash-active: #92400e;
+  --uir-warning-on-wash: #fef3c7;
+
+  --uir-danger: #f87171;
   --uir-danger-hover: #fca5a5;
   --uir-danger-active: #fecaca;
-  --uir-danger-subtle: rgba(248, 113, 113, 0.16);
+  --uir-danger-contrast: #1f0d0d;
+  --uir-danger-text: #f87171;
+  --uir-danger-border: #f87171;
+  --uir-danger-soft: #450a0a;
+  --uir-danger-on-soft: #fecaca;
+  --uir-danger-wash: #7f1d1d;
+  --uir-danger-wash-active: #991b1b;
+  --uir-danger-on-wash: #fee2e2;
 
-  /*
-   * The wash ramp, inverts with the scheme: on a dark surface the tone's glow is added
-   * as alpha over the page rather than mixed toward a paler hex, so it composites the
-   * same way over `--uir-background` and over `--uir-surface`.
-   *
-   * 0.16 was the old single value and reached only 1.23:1 to 1.37:1 against the page —
-   * effectively invisible. 0.22 and 0.30 are the two steps, and every `on-wash` value
-   * is the tone's own `-active` step, which keeps every label above 7:1.
-   */
+  --uir-info: #38bdf8;
+  --uir-info-hover: #7dd3fc;
+  --uir-info-active: #bae6fd;
+  --uir-info-contrast: #0b1120;
+  --uir-info-text: #38bdf8;
+  --uir-info-border: #38bdf8;
+  --uir-info-soft: #082f49;
+  --uir-info-on-soft: #bae6fd;
+  --uir-info-wash: #0c4a6e;
+  --uir-info-wash-active: #075985;
+  --uir-info-on-wash: #e0f2fe;
+
+  --uir-neutral: #e2e8f0;
+  --uir-neutral-hover: #f1f5f9;
+  --uir-neutral-active: #cbd5e1;
+  --uir-neutral-contrast: #0b1120;
+  --uir-neutral-text: #e2e8f0;
+  --uir-neutral-border: #64748b;
+  --uir-neutral-soft: #1e293b;
+  --uir-neutral-on-soft: #e2e8f0;
   --uir-neutral-wash: #334155;
   --uir-neutral-wash-active: #475569;
-  --uir-neutral-on-wash: #e2e8f0;
-
-  --uir-accent-wash: rgba(96, 165, 250, 0.22);
-  --uir-accent-wash-active: rgba(96, 165, 250, 0.3);
-  --uir-accent-on-wash: #bfdbfe;
-
-  --uir-success-wash: rgba(74, 222, 128, 0.22);
-  --uir-success-wash-active: rgba(74, 222, 128, 0.3);
-  --uir-success-on-wash: #bbf7d0;
-
-  --uir-danger-wash: rgba(248, 113, 113, 0.22);
-  --uir-danger-wash-active: rgba(248, 113, 113, 0.3);
-  --uir-danger-on-wash: #fecaca;
-
-  --uir-shadow: 0 1px 2px rgb(0 0 0 / 40%);
-  --uir-shadow-large: 0 12px 32px rgb(0 0 0 / 55%);
+  --uir-neutral-on-wash: #f1f5f9;
 }
 
 /*
  * High contrast.
  *
  * Built for WCAG 1.4.6 / 1.4.11 users. Borders become explicit rather than relying on
- * color alone, and focus rings are thickened globally.
+ * colour alone, every soft fill is the page itself (the border carries the shape), and
+ * shadows are removed because they carry no information.
  */
 [data-uir-scheme="high-contrast"] {
-  --uir-accent: #0000ee;
-  --uir-accent-contrast: #ffffff;
-
   --uir-background: #ffffff;
   --uir-surface: #ffffff;
   --uir-surface-raised: #ffffff;
+  --uir-surface-sunken: #ffffff;
+  --uir-backdrop: rgb(0 0 0 / 70%);
   /* `Canvas`, the one colour guaranteed to exist in every forced-colours theme. */
   --uir-control-handle: Canvas;
 
@@ -416,66 +454,102 @@
   --uir-text-muted: #1a1a1a;
   --uir-text-disabled: #595959;
 
-  --uir-danger: #c00000;
-  --uir-danger-contrast: #ffffff;
+  --uir-primary: #0000ee;
+  --uir-primary-hover: #0000b3;
+  --uir-primary-active: #000080;
+  --uir-primary-contrast: #ffffff;
+  --uir-primary-text: #0000ee;
+  --uir-primary-border: #0000ee;
+  --uir-primary-soft: #ffffff;
+  --uir-primary-on-soft: #000080;
+  --uir-primary-wash: #e5e7eb;
+  --uir-primary-wash-active: #d1d5db;
+  --uir-primary-on-wash: #000080;
+
+  --uir-secondary: #5b0099;
+  --uir-secondary-hover: #4a007d;
+  --uir-secondary-active: #3a0062;
+  --uir-secondary-contrast: #ffffff;
+  --uir-secondary-text: #5b0099;
+  --uir-secondary-border: #5b0099;
+  --uir-secondary-soft: #ffffff;
+  --uir-secondary-on-soft: #3a0062;
+  --uir-secondary-wash: #e5e7eb;
+  --uir-secondary-wash-active: #d1d5db;
+  --uir-secondary-on-wash: #3a0062;
+
   --uir-success: #006400;
-  --uir-success-contrast: #ffffff;
-  --uir-warning: #7a4b00;
-
-  /*
-   * Hover and active must stay distinguishable without relying on hue alone, so the
-   * border changes weight instead: hover thickens, active thickens further.
-   */
-  --uir-neutral-fill: #1f2937;
-  --uir-neutral-fill-hover: #374151;
-  --uir-neutral-fill-active: #4b5563;
-
-  --uir-accent-hover: #0000ee;
-  --uir-accent-active: #000080;
-  /* The -50 step, so all three tones' hover washes carry the same visual weight. */
-  --uir-accent-subtle: #eff6ff;
-
-  --uir-success-hover: #006400;
+  --uir-success-hover: #005000;
   --uir-success-active: #004000;
-  --uir-success-subtle: #f0fdf4;
-
-  --uir-danger-hover: #c00000;
-  --uir-danger-active: #8a0000;
-  --uir-danger-subtle: #fef2f2;
-
-  /*
-   * The wash ramp. Every tone shares one grey pair here, because hue is not the signal
-   * in this scheme — the two steps differ in lightness and the border carries the rest,
-   * exactly as the `neutral-fill` ramp above does.
-   *
-   * `#e5e7eb` reads at 1.24:1 and `#d1d5db` at 1.47:1 against white, and the labels are
-   * the tones' `-active` steps, so nothing falls below 6.8:1.
-   */
-  --uir-neutral-wash: #e5e7eb;
-  --uir-neutral-wash-active: #d1d5db;
-  --uir-neutral-on-wash: #000000;
-
-  --uir-accent-wash: #e5e7eb;
-  --uir-accent-wash-active: #d1d5db;
-  --uir-accent-on-wash: #000080;
-
+  --uir-success-contrast: #ffffff;
+  --uir-success-text: #006400;
+  --uir-success-border: #006400;
+  --uir-success-soft: #ffffff;
+  --uir-success-on-soft: #004000;
   --uir-success-wash: #e5e7eb;
   --uir-success-wash-active: #d1d5db;
   --uir-success-on-wash: #004400;
 
+  --uir-warning: #7a4b00;
+  --uir-warning-hover: #653e00;
+  --uir-warning-active: #4f3000;
+  --uir-warning-contrast: #ffffff;
+  --uir-warning-text: #7a4b00;
+  --uir-warning-border: #7a4b00;
+  --uir-warning-soft: #ffffff;
+  --uir-warning-on-soft: #4f3000;
+  --uir-warning-wash: #e5e7eb;
+  --uir-warning-wash-active: #d1d5db;
+  --uir-warning-on-wash: #4f3000;
+
+  --uir-danger: #c00000;
+  --uir-danger-hover: #a00000;
+  --uir-danger-active: #8a0000;
+  --uir-danger-contrast: #ffffff;
+  --uir-danger-text: #c00000;
+  --uir-danger-border: #c00000;
+  --uir-danger-soft: #ffffff;
+  --uir-danger-on-soft: #8a0000;
   --uir-danger-wash: #e5e7eb;
   --uir-danger-wash-active: #d1d5db;
   --uir-danger-on-wash: #8a0000;
 
-  --uir-shadow: none;
-  --uir-shadow-large: none;
+  --uir-info: #005a8c;
+  --uir-info-hover: #004a73;
+  --uir-info-active: #003a5c;
+  --uir-info-contrast: #ffffff;
+  --uir-info-text: #005a8c;
+  --uir-info-border: #005a8c;
+  --uir-info-soft: #ffffff;
+  --uir-info-on-soft: #003a5c;
+  --uir-info-wash: #e5e7eb;
+  --uir-info-wash-active: #d1d5db;
+  --uir-info-on-wash: #003a5c;
+
+  --uir-neutral: #000000;
+  --uir-neutral-hover: #1f2937;
+  --uir-neutral-active: #374151;
+  --uir-neutral-contrast: #ffffff;
+  --uir-neutral-text: #000000;
+  --uir-neutral-border: #000000;
+  --uir-neutral-soft: #ffffff;
+  --uir-neutral-on-soft: #000000;
+  --uir-neutral-wash: #e5e7eb;
+  --uir-neutral-wash-active: #d1d5db;
+  --uir-neutral-on-wash: #000000;
+
+  --uir-focus-ring-width: 3px;
+  --uir-shadow-xs: none;
+  --uir-shadow-sm: none;
+  --uir-shadow-md: none;
+  --uir-shadow-lg: none;
+  --uir-shadow-xl: none;
 }
 
 /*
  * Density.
  *
- * Components scale spacing from `--uir-space` scale steps rather than a single
- * multiplier, so density changes do not distort component-internal rhythm.
+ * Changes rhythm, never target size: control heights do not shrink below the 24px floor.
  */
 [data-uir-density="compact"] {
   --uir-space: 0.375rem;
@@ -492,98 +566,147 @@
 /*
  * Optional auto dark mode.
  *
- * Only applies when the consumer has not pinned a scheme. `:where()` keeps this at
- * zero specificity so an explicit `[data-uir-scheme]` on any ancestor still wins,
- * which is what makes the override predictable.
+ * Only applies when the consumer has not pinned a scheme, so an explicit
+ * `[data-uir-scheme]` on the root always wins. Kept in step with the attribute block above
+ * by `tests/theme-tokens.test.ts`.
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-uir-scheme]) {
     color-scheme: dark;
 
-    --uir-accent: #60a5fa;
-    --uir-accent-contrast: #0b1120;
-
     --uir-background: #0b1120;
-    --uir-surface: #111c33;
-    --uir-surface-raised: #17233d;
-    /* A light handle, for the reason the attribute block gives. */
+    --uir-surface: #111827;
+    --uir-surface-raised: #182234;
+    --uir-surface-sunken: #070b16;
+    --uir-backdrop: rgb(0 0 0 / 60%);
     --uir-control-handle: #e2e8f0;
 
-    --uir-border: #1e2c47;
-    --uir-border-strong: #475569;
+    --uir-border: #243147;
+    --uir-border-strong: #64748b;
 
     --uir-text: #e2e8f0;
     --uir-text-muted: #94a3b8;
     --uir-text-disabled: #64748b;
 
-    --uir-danger: #f87171;
-    --uir-danger-contrast: #1f0d0d;
+    --uir-shadow-xs: 0 1px 2px rgb(0 0 0 / 40%);
+    --uir-shadow-sm: 0 1px 3px rgb(0 0 0 / 45%), 0 1px 2px rgb(0 0 0 / 30%);
+    --uir-shadow-md: 0 4px 12px -2px rgb(0 0 0 / 50%), 0 2px 4px -2px rgb(0 0 0 / 35%);
+    --uir-shadow-lg: 0 12px 28px -6px rgb(0 0 0 / 60%), 0 4px 10px -4px rgb(0 0 0 / 40%);
+    --uir-shadow-xl: 0 24px 48px -12px rgb(0 0 0 / 70%);
+
+    --uir-primary: #60a5fa;
+    --uir-primary-hover: #93c5fd;
+    --uir-primary-active: #bfdbfe;
+    --uir-primary-contrast: #0b1120;
+    --uir-primary-text: #60a5fa;
+    --uir-primary-border: #60a5fa;
+    --uir-primary-soft: #172554;
+    --uir-primary-on-soft: #bfdbfe;
+    --uir-primary-wash: #1e3a8a;
+    --uir-primary-wash-active: #1e40af;
+    --uir-primary-on-wash: #dbeafe;
+
+    --uir-secondary: #a78bfa;
+    --uir-secondary-hover: #c4b5fd;
+    --uir-secondary-active: #ddd6fe;
+    --uir-secondary-contrast: #0b1120;
+    --uir-secondary-text: #a78bfa;
+    --uir-secondary-border: #a78bfa;
+    --uir-secondary-soft: #2e1065;
+    --uir-secondary-on-soft: #ddd6fe;
+    --uir-secondary-wash: #4c1d95;
+    --uir-secondary-wash-active: #5b21b6;
+    --uir-secondary-on-wash: #ede9fe;
+
     --uir-success: #4ade80;
-    --uir-success-contrast: #0b1120;
-    --uir-warning: #fbbf24;
-
-    --uir-neutral-fill: #1e293b;
-    --uir-neutral-fill-hover: #334155;
-    --uir-neutral-fill-active: #475569;
-
-    --uir-accent-hover: #93c5fd;
-    --uir-accent-active: #bfdbfe;
-    --uir-accent-subtle: rgba(96, 165, 250, 0.16);
-
     --uir-success-hover: #86efac;
     --uir-success-active: #bbf7d0;
-    --uir-success-subtle: rgba(74, 222, 128, 0.16);
+    --uir-success-contrast: #0b1120;
+    --uir-success-text: #4ade80;
+    --uir-success-border: #4ade80;
+    --uir-success-soft: #052e16;
+    --uir-success-on-soft: #bbf7d0;
+    --uir-success-wash: #14532d;
+    --uir-success-wash-active: #166534;
+    --uir-success-on-wash: #dcfce7;
 
+    --uir-warning: #fbbf24;
+    --uir-warning-hover: #fcd34d;
+    --uir-warning-active: #fde68a;
+    --uir-warning-contrast: #1c1003;
+    --uir-warning-text: #fbbf24;
+    --uir-warning-border: #fbbf24;
+    --uir-warning-soft: #451a03;
+    --uir-warning-on-soft: #fde68a;
+    --uir-warning-wash: #78350f;
+    --uir-warning-wash-active: #92400e;
+    --uir-warning-on-wash: #fef3c7;
+
+    --uir-danger: #f87171;
     --uir-danger-hover: #fca5a5;
     --uir-danger-active: #fecaca;
-    --uir-danger-subtle: rgba(248, 113, 113, 0.16);
+    --uir-danger-contrast: #1f0d0d;
+    --uir-danger-text: #f87171;
+    --uir-danger-border: #f87171;
+    --uir-danger-soft: #450a0a;
+    --uir-danger-on-soft: #fecaca;
+    --uir-danger-wash: #7f1d1d;
+    --uir-danger-wash-active: #991b1b;
+    --uir-danger-on-wash: #fee2e2;
 
+    --uir-info: #38bdf8;
+    --uir-info-hover: #7dd3fc;
+    --uir-info-active: #bae6fd;
+    --uir-info-contrast: #0b1120;
+    --uir-info-text: #38bdf8;
+    --uir-info-border: #38bdf8;
+    --uir-info-soft: #082f49;
+    --uir-info-on-soft: #bae6fd;
+    --uir-info-wash: #0c4a6e;
+    --uir-info-wash-active: #075985;
+    --uir-info-on-wash: #e0f2fe;
+
+    --uir-neutral: #e2e8f0;
+    --uir-neutral-hover: #f1f5f9;
+    --uir-neutral-active: #cbd5e1;
+    --uir-neutral-contrast: #0b1120;
+    --uir-neutral-text: #e2e8f0;
+    --uir-neutral-border: #64748b;
+    --uir-neutral-soft: #1e293b;
+    --uir-neutral-on-soft: #e2e8f0;
     --uir-neutral-wash: #334155;
     --uir-neutral-wash-active: #475569;
-    --uir-neutral-on-wash: #e2e8f0;
-
-    --uir-accent-wash: rgba(96, 165, 250, 0.22);
-    --uir-accent-wash-active: rgba(96, 165, 250, 0.3);
-    --uir-accent-on-wash: #bfdbfe;
-
-    --uir-success-wash: rgba(74, 222, 128, 0.22);
-    --uir-success-wash-active: rgba(74, 222, 128, 0.3);
-    --uir-success-on-wash: #bbf7d0;
-
-    --uir-danger-wash: rgba(248, 113, 113, 0.22);
-    --uir-danger-wash-active: rgba(248, 113, 113, 0.3);
-    --uir-danger-on-wash: #fecaca;
-
-    --uir-shadow: 0 1px 2px rgb(0 0 0 / 40%);
-    --uir-shadow-large: 0 12px 32px rgb(0 0 0 / 55%);
+    --uir-neutral-on-wash: #f1f5f9;
   }
 }
 
 /*
- * Reduced motion.
- *
- * Library animations must not move for users who opted out. Consumers can still opt
- * back in per component by setting `--uir-duration: 0ms` on a subtree.
+ * Reduced motion. Library animations must not move for users who opted out.
  */
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --uir-duration: 0.01ms;
     --uir-duration-fast: 0.01ms;
+    --uir-duration: 0.01ms;
+    --uir-duration-slow: 0.01ms;
   }
 }
 
 /*
- * Forced colors / Windows High Contrast.
- *
- * Replace decorative color with system colors and let the OS draw the borders.
+ * Forced colours / Windows High Contrast. Replace decorative colour with system colours and
+ * let the OS draw the borders.
  */
 @media (forced-colors: active) {
   :root {
     --uir-border: CanvasText;
     --uir-border-strong: CanvasText;
-    --uir-accent: LinkText;
-    --uir-accent-contrast: Canvas;
-    --uir-shadow: none;
-    --uir-shadow-large: none;
+    --uir-primary: Highlight;
+    --uir-primary-contrast: HighlightText;
+    --uir-primary-border: Highlight;
+    --uir-focus-ring-color: Highlight;
+    --uir-shadow-xs: none;
+    --uir-shadow-sm: none;
+    --uir-shadow-md: none;
+    --uir-shadow-lg: none;
+    --uir-shadow-xl: none;
   }
 }

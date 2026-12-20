@@ -233,31 +233,14 @@
     --uir-radio-fill: var(--uir-surface-raised);
     --uir-radio-on-fill: var(--uir-text);
     --uir-radio-ring: var(--uir-focus-ring-color);
-    --uir-radio-hover: var(--uir-neutral-fill-active);
+    --uir-radio-hover: var(--uir-neutral-wash-active);
   }
-
-  .uir-radio-group[data-tone="accent"] {
-    --uir-radio-border: var(--uir-accent);
+  .uir-radio-group:not([data-tone="neutral"]) {
+    --uir-radio-border: var(--uir-tone-border);
     --uir-radio-fill: var(--uir-surface-raised);
-    --uir-radio-on-fill: var(--uir-accent-contrast);
-    --uir-radio-ring: var(--uir-accent);
-    --uir-radio-hover: var(--uir-accent-subtle);
-  }
-
-  .uir-radio-group[data-tone="positive"] {
-    --uir-radio-border: var(--uir-success);
-    --uir-radio-fill: var(--uir-surface-raised);
-    --uir-radio-on-fill: var(--uir-success-contrast);
-    --uir-radio-ring: var(--uir-success);
-    --uir-radio-hover: var(--uir-success-subtle);
-  }
-
-  .uir-radio-group[data-tone="danger"] {
-    --uir-radio-border: var(--uir-danger);
-    --uir-radio-fill: var(--uir-surface-raised);
-    --uir-radio-on-fill: var(--uir-danger-contrast);
-    --uir-radio-ring: var(--uir-danger);
-    --uir-radio-hover: var(--uir-danger-subtle);
+    --uir-radio-on-fill: var(--uir-tone-contrast);
+    --uir-radio-ring: var(--uir-tone-border);
+    --uir-radio-hover: var(--uir-tone-soft);
   }
 
   /* ---- States -------------------------------------------------------- */

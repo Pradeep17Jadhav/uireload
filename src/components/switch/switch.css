@@ -265,7 +265,7 @@
     --uir-switch-track-border: var(--uir-border-strong);
     --uir-switch-track-checked: var(--uir-text-muted);
     --uir-switch-track-border-checked: var(--uir-text-muted);
-    --uir-switch-track-active: var(--uir-neutral-fill-active);
+    --uir-switch-track-active: var(--uir-neutral-wash-active);
     --uir-switch-track-checked-active: var(--uir-text);
     /*
      * The opposite end of the track from `--uir-control-handle`, and deliberately so.
@@ -282,35 +282,14 @@
      */
     --uir-switch-handle-checked: var(--uir-surface);
   }
-
-  .uir-switch[data-tone="accent"] {
+  .uir-switch:not([data-tone="neutral"]) {
     --uir-switch-track: var(--uir-surface);
     --uir-switch-track-border: var(--uir-border-strong);
-    --uir-switch-track-checked: var(--uir-accent);
-    --uir-switch-track-border-checked: var(--uir-accent);
-    --uir-switch-track-active: var(--uir-accent-active);
-    --uir-switch-track-checked-active: var(--uir-accent-active);
-    --uir-switch-handle-checked: var(--uir-accent-contrast);
-  }
-
-  .uir-switch[data-tone="positive"] {
-    --uir-switch-track: var(--uir-surface);
-    --uir-switch-track-border: var(--uir-border-strong);
-    --uir-switch-track-checked: var(--uir-success);
-    --uir-switch-track-border-checked: var(--uir-success);
-    --uir-switch-track-active: var(--uir-success-active);
-    --uir-switch-track-checked-active: var(--uir-success-active);
-    --uir-switch-handle-checked: var(--uir-success-contrast);
-  }
-
-  .uir-switch[data-tone="danger"] {
-    --uir-switch-track: var(--uir-surface);
-    --uir-switch-track-border: var(--uir-border-strong);
-    --uir-switch-track-checked: var(--uir-danger);
-    --uir-switch-track-border-checked: var(--uir-danger);
-    --uir-switch-track-active: var(--uir-danger-active);
-    --uir-switch-track-checked-active: var(--uir-danger-active);
-    --uir-switch-handle-checked: var(--uir-danger-contrast);
+    --uir-switch-track-checked: var(--uir-tone);
+    --uir-switch-track-border-checked: var(--uir-tone);
+    --uir-switch-track-active: var(--uir-tone-active);
+    --uir-switch-track-checked-active: var(--uir-tone-active);
+    --uir-switch-handle-checked: var(--uir-tone-contrast);
   }
 
   /* ---- Hover --------------------------------------------------------- */

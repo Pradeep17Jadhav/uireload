@@ -19,7 +19,10 @@ const meta = {
   },
   argTypes: {
     elevation: { control: "inline-radio", options: ["flat", "raised", "floating"] },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     padding: { control: "inline-radio", options: ["none", "sm", "md", "lg"] },
     interactive: { control: "boolean" },
     loading: { control: "boolean" },
@@ -92,7 +95,7 @@ export const Interactive: Story = {
         </Text>
         {args.children}
       </Tile>
-      <Tile {...args} tone="accent">
+      <Tile {...args} tone="primary">
         <Text variant="h4" gutterBottom>
           With a tone
         </Text>
@@ -147,14 +150,16 @@ export const Tones: Story = {
         padding: "2rem",
       }}
     >
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Tile key={tone} {...args} tone={tone}>
-          <Text variant="h4" gutterBottom>
-            {tone}
-          </Text>
-          {args.children}
-        </Tile>
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Tile key={tone} {...args} tone={tone}>
+            <Text variant="h4" gutterBottom>
+              {tone}
+            </Text>
+            {args.children}
+          </Tile>
+        )
+      )}
     </div>
   ),
 };
@@ -205,7 +210,7 @@ export const WithHeaderAndFooter: Story = {
       </Tile>
       <Tile
         {...args}
-        tone="positive"
+        tone="success"
         header={<Text variant="h4">Installed</Text>}
         footer={
           <Button size="sm" variant="outline">

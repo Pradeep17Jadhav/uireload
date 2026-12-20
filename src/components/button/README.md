@@ -13,34 +13,51 @@ provides; nothing about activation is reimplemented here.
 
 ## Props
 
-| Prop               | Type                                              | Default     | Notes                                   |
-| ------------------ | ------------------------------------------------- | ----------- | --------------------------------------- |
-| `variant`          | `"ghost" \| "outline" \| "solid"`                 | `"outline"` | Emphasis. See `docs/foundations.md` §3. |
-| `tone`             | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"` | Intent, orthogonal to `variant`. §4.    |
-| `size`             | `"sm" \| "md" \| "lg"`                            | `"md"`      | §2.                                     |
-| `disabled`         | `boolean`                                         | `false`     | Native attribute; out of the tab order. |
-| `loading`          | `boolean`                                         | `false`     | Busy state; blocks interaction.         |
-| `loadingIndicator` | `ReactNode`                                       | spinner     | Must be decorative.                     |
-| `startIcon`        | `ReactNode`                                       | —           | Sized by `--uir-icon-size-*`.           |
-| `endIcon`          | `ReactNode`                                       | —           | Meaningless without a label.            |
-| `fullWidth`        | `boolean`                                         | `false`     | The only layout-affecting prop.         |
-| `type`             | `"button" \| "submit" \| "reset"`                 | `"button"`  | Narrowed from `string`.                 |
+| Prop               | Type                                                                                    | Default     | Notes                                                            |
+| ------------------ | --------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------- |
+| `variant`          | `"ghost" \| "outline" \| "soft" \| "solid"`                                             | `"outline"` | Emphasis. See `docs/foundations.md` §3.                          |
+| `tone`             | `"primary" \| "secondary" \| "success" \| "warning" \| "danger" \| "info" \| "neutral"` | `"neutral"` | Intent, orthogonal to `variant`. §4.                             |
+| `size`             | `"sm" \| "md" \| "lg"`                                                                  | `"md"`      | §2.                                                              |
+| `as`               | `ElementType`                                                                           | `"button"`  | Render another element or component (a router link).             |
+| `href`             | `string`                                                                                | —           | Renders an `<a>` unless `as` says otherwise.                     |
+| `disabled`         | `boolean`                                                                               | `false`     | Native on `<button>`; `aria-disabled` + `tabIndex=-1` otherwise. |
+| `loading`          | `boolean`                                                                               | `false`     | Busy state; blocks interaction.                                  |
+| `loadingIndicator` | `ReactNode`                                                                             | spinner     | Must be decorative.                                              |
+| `startIcon`        | `ReactNode`                                                                             | —           | Sized by `--uir-icon-size-*`.                                    |
+| `endIcon`          | `ReactNode`                                                                             | —           | Meaningless without a label.                                     |
+| `fullWidth`        | `boolean`                                                                               | `false`     | The only layout-affecting prop.                                  |
+| `type`             | `"button" \| "submit" \| "reset"`                                                       | `"button"`  | Narrowed from `string`. Only on a native `<button>`.             |
+| `classNames`       | `{ root, label, startIcon, endIcon, loading }`                                          | —           | Extra classes per part.                                          |
+| `slotProps`        | same keys, native attributes                                                            | —           | Attributes per part (`data-testid`, `aria-*`, `style`).          |
 
-Native `ButtonHTMLAttributes` are forwarded, including `form`, `name` and `value`.
+The rendered element's own attributes are forwarded: `form`, `name` and `value` on a
+`<button>`; `target`, `rel` and `download` on an `<a>`; anything a router link accepts with
+`as`. Defaults can be set app-wide with `UIReloadConfigProvider`.
+
+```tsx
+<Button as={RouterLink} href="/settings" variant="soft" tone="primary">
+  Settings
+</Button>
+```
+
+A non-`<button>` root cannot use the `disabled` attribute, so a disabled or loading one gets
+`aria-disabled="true"`, leaves the tab order, and has its click (including link navigation)
+suppressed. A root that is neither a button nor a link also gets `role="button"`,
+`tabIndex=0` and Enter/Space activation.
 
 ## Reconciled design
 
-| Decision         | Choice                        | Why                                                                                                                                                   |
-| ---------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Emphasis names   | `ghost` / `outline` / `solid` | A variant describes appearance only, never intent.                                                                                                    |
-| Intent           | separate `tone` prop          | Separated so emphasis and intent multiply instead of being conflated.                                                                                 |
-| Default variant  | `outline`                     | Visible in a toolbar without competing with the page's one primary action.                                                                            |
-| Default tone     | `neutral`                     | The safe default when there is no provider to resolve a palette.                                                                                      |
-| Sizes            | `sm` / `md` / `lg`            | `Size` was fixed in `src/foundations.ts` before any component existed.                                                                                |
-| Disabled styling | `opacity` only                | `pointer-events: none` breaks the tooltip that explains why a control is disabled.                                                                    |
-| Loading          | always-mounted wrapper        | A conditionally mounted subtree makes Google Translate re-translate it mid-flight, which crashes it.                                                  |
-| Icons            | `startIcon` / `endIcon`       | `startIcon` is unambiguous; a single `icon` does not say which side.                                                                                  |
-| Unfilled states  | two wash steps + `on-wash`    | `ghost` and `outline` have no fill to darken, so the wash is the whole signal. One value made press identical to hover, and the click showed nothing. |
+| Decision         | Choice                                 | Why                                                                                                                                                   |
+| ---------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Emphasis names   | `ghost` / `outline` / `soft` / `solid` | A variant describes appearance only, never intent. `soft` is the tonal fill between the outline and the solid.                                        |
+| Intent           | separate `tone` prop                   | Separated so emphasis and intent multiply instead of being conflated.                                                                                 |
+| Default variant  | `outline`                              | Visible in a toolbar without competing with the page's one primary action.                                                                            |
+| Default tone     | `neutral`                              | The safe default when there is no provider to resolve a palette.                                                                                      |
+| Sizes            | `sm` / `md` / `lg`                     | `Size` was fixed in `src/foundations.ts` before any component existed.                                                                                |
+| Disabled styling | `opacity` only                         | `pointer-events: none` breaks the tooltip that explains why a control is disabled.                                                                    |
+| Loading          | always-mounted wrapper                 | A conditionally mounted subtree makes Google Translate re-translate it mid-flight, which crashes it.                                                  |
+| Icons            | `startIcon` / `endIcon`                | `startIcon` is unambiguous; a single `icon` does not say which side.                                                                                  |
+| Unfilled states  | two wash steps + `on-wash`             | `ghost` and `outline` have no fill to darken, so the wash is the whole signal. One value made press identical to hover, and the click showed nothing. |
 
 ### The wash ramp
 
@@ -54,10 +71,10 @@ matching foreground:
 | `--uir-<tone>-wash-active` | `#bfdbfe` | `rgba(96,165,250,0.30)` | `#d1d5db`     |
 | `--uir-<tone>-on-wash`     | `#1d4ed8` | `#bfdbfe`               | `#000080`     |
 
-(The table shows the `accent` tone; `positive` and `danger` follow the same shape. The
-`neutral` tone's values are the `--uir-neutral-*` steps in `src/theme/tokens.css`.)
+(The table shows the `primary` tone; every other tone follows the same shape in
+`src/theme/tokens.css`.)
 
-This is deliberately **not** `--uir-<tone>-subtle`. That token is the static tint fill — a
+This is deliberately **not** `--uir-<tone>-soft`. That token is the static tint fill — a
 `solid` field's background, where text sits permanently — so it is the palest step
 available, 1.05:1 to 1.09:1 against a white page. A wash has the opposite requirement: it is
 transient feedback competing with the page for attention, so it clears 1.2:1 on hover and
@@ -65,15 +82,14 @@ transient feedback competing with the page for attention, so it clears 1.2:1 on 
 close they collapse back into the single-value bug this ramp exists to fix.
 
 `on-wash` exists because darkening the wash darkens the ground under the label.
-`--uir-accent` clears 4.5:1 on the page but reaches only 4.24:1 on `--uir-accent-wash`, so
+`--uir-primary` clears 4.5:1 on the page but not on `--uir-primary-wash`, so
 each tone darkens (light) or brightens (dark) its own label as the wash deepens. Every pair
 is measured in `tests/contrast.test.ts`.
 
 ### Rejected, with reasons
 
-- **`href` / `component` / `asChild`.** v1 renders a real `<button>` only. A link
-  button needs either `asChild` composition or a second code path for `disabled` on an
-  anchor. Both are planned; neither is silently absent.
+- **`component` / `asChild`.** `as` covers the same need with the prop name `Text` and
+  `Tile` already use.
 - **`loadingPosition`.** Repositioning the label around the indicator. A centred
   busy indicator is overlaid instead.
 - **`loadingDelay`** (commonly offered, default 1000ms). Rejected: it makes `loading`
@@ -109,8 +125,24 @@ Native `<button>` behaviour; nothing is reimplemented.
 .uir-button__icon--end           end icon
 ```
 
-State attributes: `data-variant`, `data-tone`, `data-size`, `data-loading`,
+State attributes: `data-variant`, `data-tone`, `data-size`, `data-disabled`, `data-loading`,
 `data-full-width`, `data-grouped`.
+
+Component tokens — none is declared by the library, so each can be set on `:root`, on any
+ancestor or on one button:
+
+| Token                         | Default                           |
+| ----------------------------- | --------------------------------- |
+| `--uir-button-radius`         | `--uir-control-radius`            |
+| `--uir-button-height`         | `--uir-control-height-<size>`     |
+| `--uir-button-padding-inline` | `--uir-control-pad-inline-<size>` |
+| `--uir-button-font-size`      | `--uir-control-font-size-<size>`  |
+| `--uir-button-font-weight`    | `--uir-control-font-weight`       |
+| `--uir-button-letter-spacing` | `--uir-control-letter-spacing`    |
+| `--uir-button-text-transform` | `--uir-control-text-transform`    |
+| `--uir-button-border-width`   | `--uir-control-border-width`      |
+| `--uir-button-gap`            | `--uir-control-gap`               |
+| `--uir-button-shadow`         | `--uir-shadow-xs` (`solid` only)  |
 
 Every dimension comes from `--uir-control-*` or `--uir-icon-size-*`. There are no
 hardcoded sizes in this file.

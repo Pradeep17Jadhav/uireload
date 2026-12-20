@@ -29,7 +29,10 @@ const meta = {
         "bottom-end",
       ],
     },
-    tone: { control: "inline-radio", options: ["neutral", "accent", "positive", "danger"] },
+    tone: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     live: { control: "inline-radio", options: ["off", "polite", "assertive"] },
     duration: { control: "number" },
     showClose: { control: "boolean" },
@@ -94,9 +97,11 @@ export const AutoDismiss: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["neutral", "accent", "positive", "danger"] as const).map((tone) => (
-        <Snackbar key={tone} {...args} open tone={tone} />
-      ))}
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Snackbar key={tone} {...args} open tone={tone} />
+        )
+      )}
     </div>
   ),
 };
@@ -190,7 +195,7 @@ export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
   args: {
     open: true,
-    tone: "positive",
+    tone: "success",
     children: "تم حفظ الإعدادات.",
     action: <Button size="sm">تراجع</Button>,
   },

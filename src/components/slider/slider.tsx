@@ -19,6 +19,7 @@ import {
   fractionFromPointer,
   nearestThumbIndex,
   useControllableState,
+  useDefaultProps,
 } from "../../internal";
 
 /*
@@ -103,7 +104,8 @@ function fraction(value: number, min: number, max: number): number {
   return span === 0 ? 0 : (value - min) / span;
 }
 
-export function Slider(props: SliderProps) {
+export function Slider(inProps: SliderProps) {
+  const props = useDefaultProps("Slider", inProps);
   const {
     id,
     label,
@@ -121,7 +123,7 @@ export function Slider(props: SliderProps) {
     orientation = "horizontal",
     track: trackProp = "normal",
     disabled = false,
-    tone = "neutral",
+    tone = "primary",
     size = "md",
     snapToStep = true,
     hideValueText = false,

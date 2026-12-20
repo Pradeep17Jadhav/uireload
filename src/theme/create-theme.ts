@@ -1,0 +1,410 @@
+/**
+ * `createTheme`: one typed object in, CSS custom properties out.
+ *
+ * Tokens stay the source of truth. This function only *writes* them: it turns a config
+ * object into `--uir-*` declarations and hands them back as a style object, a stylesheet
+ * string, or a plain record. There is no provider and nothing reads the result at runtime,
+ * so it is SSR safe by construction — call it at module scope, render the string into a
+ * `<style>` tag on the server, or spread `style` onto any subtree.
+ *
+ * ```ts
+ * const theme = createTheme({
+ *   colors: { primary: "#0b6e4f", danger: { base: "#c81e1e", contrast: "#fff" } },
+ *   shape: 0.5,
+ *   fonts: { body: "'IBM Plex Sans', sans-serif" },
+ *   components: { button: { radius: "999px" } },
+ *   dark: { colors: { primary: "#3ddc97" }, background: "#0a0f0d" },
+ * });
+ *
+ * <style>{theme.css(":root")}</style>      // whole app, light + dark blocks
+ * <section style={theme.style}>…</section> // one subtree, light values only
+ * ```
+ */
+
+import type { CSSProperties } from "react";
+import type { Size, Tone } from "../foundations";
+import { TONES } from "../foundations";
+
+/** A length: a number is pixels, a string is used as written. */
+export type ThemeLength = number | string;
+
+/** Every role of one tone. Only `base` is required; the rest are derived when omitted. */
+export interface ToneColors {
+  base: string;
+  hover?: string;
+  active?: string;
+  /** Text and icons on the solid fill. Picked from black/white by luminance when omitted. */
+  contrast?: string;
+  /** The tone used as text on the page. */
+  text?: string;
+  /** The tone used as a 3:1 boundary. */
+  border?: string;
+  soft?: string;
+  onSoft?: string;
+  wash?: string;
+  washActive?: string;
+  onWash?: string;
+}
+
+/** A tone as one colour (the rest is derived) or as a full role set. */
+export type ToneInput = string | ToneColors;
+
+/** Values that differ per colour scheme. */
+export interface ThemeSchemeConfig {
+  /** Tone colours. Unlisted tones keep the shipped palette. */
+  colors?: Partial<Record<Tone, ToneInput>> | undefined;
+  background?: string | undefined;
+  surface?: string | undefined;
+  surfaceRaised?: string | undefined;
+  surfaceSunken?: string | undefined;
+  backdrop?: string | undefined;
+  /** Hairline borders and dividers (`--uir-border`). */
+  borderColor?: string | undefined;
+  borderStrong?: string | undefined;
+  text?: string | undefined;
+  textMuted?: string | undefined;
+  textDisabled?: string | undefined;
+  shadows?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", string>> | undefined;
+  focusRingColor?: string | undefined;
+  /** Raw custom properties, written last. The escape hatch for anything not modelled here. */
+  vars?: Record<`--${string}`, string | number> | undefined;
+}
+
+export type RadiusScale = Partial<Record<"sm" | "md" | "lg" | "xl", ThemeLength>>;
+
+export interface ThemeConfig extends ThemeSchemeConfig {
+  /** Multiplies the whole radius scale: `0` square, `1` default, `2` twice as round. */
+  shape?: number | undefined;
+  /** The radius scale, or one length for every step. */
+  radius?: ThemeLength | RadiusScale | undefined;
+  border?: { width?: ThemeLength | undefined; style?: string | undefined } | undefined;
+  fonts?: { body?: string | undefined; heading?: string | undefined; mono?: string | undefined };
+  typography?:
+    | {
+        fontSize?: ThemeLength | undefined;
+        sizes?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl", ThemeLength>>;
+        lineHeight?: number | string | undefined;
+        weights?: Partial<Record<"regular" | "medium" | "semibold" | "bold", number>>;
+        letterSpacing?: string | undefined;
+        headingLetterSpacing?: string | undefined;
+      }
+    | undefined;
+  /** The multiplier behind numeric `spacing` props. A number is pixels. */
+  spacing?: ThemeLength | undefined;
+  space?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl" | "2xl", ThemeLength>> | undefined;
+  controls?:
+    | {
+        height?: Partial<Record<Size, ThemeLength>> | undefined;
+        fontSize?: Partial<Record<Size, ThemeLength>> | undefined;
+        paddingInline?: Partial<Record<Size, ThemeLength>> | undefined;
+        radius?: ThemeLength | undefined;
+        fontWeight?: number | undefined;
+        letterSpacing?: string | undefined;
+        /** `uppercase` for all-caps control labels. */
+        textTransform?: string | undefined;
+      }
+    | undefined;
+  motion?:
+    | {
+        duration?: number | string | undefined;
+        durationFast?: number | string | undefined;
+        durationSlow?: number | string | undefined;
+        easing?: string | undefined;
+      }
+    | undefined;
+  focusRing?:
+    | {
+        width?: ThemeLength | undefined;
+        offset?: ThemeLength | undefined;
+        style?: string | undefined;
+        color?: string | undefined;
+      }
+    | undefined;
+  /**
+   * Component tokens: `{ button: { radius: 999 } }` writes `--uir-button-radius: 999px`.
+   * Keys are the component's kebab-case name and the token suffix its README lists.
+   */
+  components?: Record<string, Record<string, ThemeLength> | undefined> | undefined;
+  /** Overrides written under `[data-uir-scheme="dark"]` (and the auto-dark media query). */
+  dark?: ThemeSchemeConfig | undefined;
+  /** Overrides written under `[data-uir-scheme="high-contrast"]`. */
+  highContrast?: ThemeSchemeConfig | undefined;
+}
+
+export type ThemeVars = Record<`--${string}`, string>;
+
+export interface Theme {
+  /** Scheme-independent and light values. */
+  vars: ThemeVars;
+  /** Dark-scheme values, if the config had any. */
+  darkVars: ThemeVars;
+  /** High-contrast values, if the config had any. */
+  highContrastVars: ThemeVars;
+  /** `vars` as a React style object, for scoping a theme to one subtree. */
+  style: CSSProperties;
+  /**
+   * A stylesheet. The light block targets `selector`; the dark block targets
+   * `[data-uir-scheme="dark"]` on or inside it, plus the auto-dark media query when the selector
+   * is `:root`.
+   */
+  css: (selector?: string) => string;
+}
+
+const px = (value: ThemeLength): string => (typeof value === "number" ? `${value}px` : value);
+const ms = (value: number | string): string => (typeof value === "number" ? `${value}ms` : value);
+
+/* ---- Colour helpers ----------------------------------------------------- */
+
+function parseRgb(value: string): [number, number, number] | null {
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value.trim());
+  if (hex !== null) {
+    const digits = hex[1] as string;
+    const full =
+      digits.length === 3
+        ? digits
+            .split("")
+            .map((d) => d + d)
+            .join("")
+        : digits;
+    return [0, 2, 4].map((i) => Number.parseInt(full.slice(i, i + 2), 16)) as [
+      number,
+      number,
+      number,
+    ];
+  }
+  const fn = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(value.trim());
+  if (fn !== null) return [Number(fn[1]), Number(fn[2]), Number(fn[3])];
+  return null;
+}
+
+function luminance([r, g, b]: [number, number, number]): number {
+  const channel = (raw: number): number => {
+    const c = raw / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+/**
+ * WCAG 2.x contrast ratio between two `#hex` / `rgb()` colours, or `null` when either is in a
+ * notation this helper cannot read (a `var()`, a named colour, `oklch()`).
+ */
+export function contrastRatio(a: string, b: string): number | null {
+  const x = parseRgb(a);
+  const y = parseRgb(b);
+  if (x === null || y === null) return null;
+  const la = luminance(x);
+  const lb = luminance(y);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+/** Black or white, whichever reads better on `fill`. White when the fill cannot be parsed. */
+function onColor(fill: string): string {
+  const rgb = parseRgb(fill);
+  if (rgb === null) return "#ffffff";
+  return luminance(rgb) > 0.36 ? "#111111" : "#ffffff";
+}
+
+const mix = (a: string, percent: number, b: string): string =>
+  `color-mix(in oklab, ${a} ${percent}%, ${b})`;
+
+/**
+ * Derive a tone's role set from one colour.
+ *
+ * Fills shift toward black in light schemes and toward white in dark ones, so "more
+ * emphasis" always reads as "more contrast with the page". The pale fills mix the tone into
+ * `--uir-background` rather than into white, so the same rule yields a pale tint on a light
+ * page and a deep tint on a dark one. Text on those fills mixes the tone into `--uir-text`.
+ *
+ * Derived values are a good starting point, not a guarantee: for a brand colour that must
+ * meet WCAG exactly, pass the full role set.
+ */
+function deriveTone(input: ToneInput, dark: boolean): Required<ToneColors> {
+  const given: ToneColors = typeof input === "string" ? { base: input } : input;
+  const { base } = given;
+  const toward = dark ? "white" : "black";
+  const readable = (contrastRatio(base, dark ? "#000000" : "#ffffff") ?? 0) >= 4.5;
+
+  return {
+    base,
+    hover: given.hover ?? mix(base, dark ? 82 : 86, toward),
+    active: given.active ?? mix(base, dark ? 68 : 74, toward),
+    contrast: given.contrast ?? onColor(base),
+    text: given.text ?? (readable ? base : mix(base, 72, "var(--uir-text)")),
+    border: given.border ?? base,
+    soft: given.soft ?? mix(base, dark ? 18 : 10, "var(--uir-background)"),
+    onSoft: given.onSoft ?? mix(base, 55, "var(--uir-text)"),
+    wash: given.wash ?? mix(base, dark ? 28 : 18, "var(--uir-background)"),
+    washActive: given.washActive ?? mix(base, dark ? 38 : 28, "var(--uir-background)"),
+    onWash: given.onWash ?? given.onSoft ?? mix(base, 50, "var(--uir-text)"),
+  };
+}
+
+const ROLE_SUFFIX: Record<keyof ToneColors, string> = {
+  base: "",
+  hover: "-hover",
+  active: "-active",
+  contrast: "-contrast",
+  text: "-text",
+  border: "-border",
+  soft: "-soft",
+  onSoft: "-on-soft",
+  wash: "-wash",
+  washActive: "-wash-active",
+  onWash: "-on-wash",
+};
+
+const SURFACES: Record<string, string> = {
+  background: "--uir-background",
+  surface: "--uir-surface",
+  surfaceRaised: "--uir-surface-raised",
+  surfaceSunken: "--uir-surface-sunken",
+  backdrop: "--uir-backdrop",
+  borderColor: "--uir-border",
+  borderStrong: "--uir-border-strong",
+  text: "--uir-text",
+  textMuted: "--uir-text-muted",
+  textDisabled: "--uir-text-disabled",
+};
+
+function schemeVars(config: ThemeSchemeConfig, dark: boolean, out: ThemeVars): void {
+  for (const [key, property] of Object.entries(SURFACES)) {
+    const value = (config as Record<string, unknown>)[key];
+    if (typeof value === "string") out[property as `--${string}`] = value;
+  }
+
+  for (const tone of TONES) {
+    const input = config.colors?.[tone];
+    if (input === undefined) continue;
+    const roles = deriveTone(input, dark);
+    for (const [role, suffix] of Object.entries(ROLE_SUFFIX)) {
+      out[`--uir-${tone}${suffix}`] = roles[role as keyof ToneColors];
+    }
+  }
+
+  for (const [step, value] of Object.entries(config.shadows ?? {})) {
+    out[`--uir-shadow-${step}`] = value;
+  }
+  if (config.focusRingColor !== undefined) out["--uir-focus-ring-color"] = config.focusRingColor;
+  for (const [name, value] of Object.entries(config.vars ?? {})) {
+    out[name as `--${string}`] = String(value);
+  }
+}
+
+function kebab(name: string): string {
+  return name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+}
+
+/** Build a theme. Every key is optional; an empty object produces no declarations. */
+export function createTheme(config: ThemeConfig = {}): Theme {
+  const vars: ThemeVars = {};
+  const set = (name: `--${string}`, value: string | undefined): void => {
+    if (value !== undefined) vars[name] = value;
+  };
+
+  if (config.shape !== undefined) set("--uir-shape", String(config.shape));
+  if (config.radius !== undefined) {
+    const scale: RadiusScale =
+      typeof config.radius === "object"
+        ? config.radius
+        : { sm: config.radius, md: config.radius, lg: config.radius, xl: config.radius };
+    for (const [step, value] of Object.entries(scale)) {
+      if (value !== undefined) set(`--uir-radius-${step}`, px(value));
+    }
+  }
+
+  if (config.border?.width !== undefined) set("--uir-border-width", px(config.border.width));
+  set("--uir-border-style", config.border?.style);
+
+  set("--uir-font-family", config.fonts?.body);
+  set("--uir-font-family-heading", config.fonts?.heading);
+  set("--uir-font-family-mono", config.fonts?.mono);
+
+  const type = config.typography;
+  if (type?.fontSize !== undefined) set("--uir-font-size", px(type.fontSize));
+  for (const [step, value] of Object.entries(type?.sizes ?? {})) {
+    set(`--uir-font-size-${step}`, px(value));
+  }
+  if (type?.lineHeight !== undefined) set("--uir-line-height", String(type.lineHeight));
+  for (const [weight, value] of Object.entries(type?.weights ?? {})) {
+    set(`--uir-font-weight-${weight}`, String(value));
+  }
+  set("--uir-letter-spacing", type?.letterSpacing);
+  set("--uir-heading-letter-spacing", type?.headingLetterSpacing);
+
+  if (config.spacing !== undefined) set("--uir-spacing-unit", px(config.spacing));
+  for (const [step, value] of Object.entries(config.space ?? {})) {
+    set(`--uir-space-${step}`, px(value));
+  }
+
+  const controls = config.controls;
+  for (const [size, value] of Object.entries(controls?.height ?? {})) {
+    set(`--uir-control-height-${size}`, px(value));
+  }
+  for (const [size, value] of Object.entries(controls?.fontSize ?? {})) {
+    set(`--uir-control-font-size-${size}`, px(value));
+  }
+  for (const [size, value] of Object.entries(controls?.paddingInline ?? {})) {
+    set(`--uir-control-pad-inline-${size}`, px(value));
+  }
+  if (controls?.radius !== undefined) set("--uir-control-radius", px(controls.radius));
+  if (controls?.fontWeight !== undefined) {
+    set("--uir-control-font-weight", String(controls.fontWeight));
+  }
+  set("--uir-control-letter-spacing", controls?.letterSpacing);
+  set("--uir-control-text-transform", controls?.textTransform);
+
+  const motion = config.motion;
+  if (motion?.duration !== undefined) set("--uir-duration", ms(motion.duration));
+  if (motion?.durationFast !== undefined) set("--uir-duration-fast", ms(motion.durationFast));
+  if (motion?.durationSlow !== undefined) set("--uir-duration-slow", ms(motion.durationSlow));
+  set("--uir-easing", motion?.easing);
+
+  const ring = config.focusRing;
+  if (ring?.width !== undefined) set("--uir-focus-ring-width", px(ring.width));
+  if (ring?.offset !== undefined) set("--uir-focus-ring-offset", px(ring.offset));
+  set("--uir-focus-ring-style", ring?.style);
+  set("--uir-focus-ring-color", ring?.color);
+
+  schemeVars(config, false, vars);
+
+  for (const [component, tokens] of Object.entries(config.components ?? {})) {
+    for (const [token, value] of Object.entries(tokens ?? {})) {
+      vars[`--uir-${kebab(component)}-${kebab(token)}`] = px(value);
+    }
+  }
+
+  const darkVars: ThemeVars = {};
+  if (config.dark !== undefined) schemeVars(config.dark, true, darkVars);
+  const highContrastVars: ThemeVars = {};
+  if (config.highContrast !== undefined) schemeVars(config.highContrast, false, highContrastVars);
+
+  const block = (selector: string, record: ThemeVars, indent = ""): string =>
+    Object.keys(record).length === 0
+      ? ""
+      : `${indent}${selector} {\n${Object.entries(record)
+          .map(([name, value]) => `${indent}  ${name}: ${value};`)
+          .join("\n")}\n${indent}}\n`;
+
+  const css = (selector = ":root"): string => {
+    const root = selector === ":root";
+    const scoped = (scheme: string): string =>
+      root
+        ? `[data-uir-scheme="${scheme}"]`
+        : `${selector}[data-uir-scheme="${scheme}"], ${selector} [data-uir-scheme="${scheme}"]`;
+
+    let out = block(root ? `:root, [data-uir-scheme="light"]` : selector, vars);
+    out += block(scoped("dark"), darkVars);
+    if (root && Object.keys(darkVars).length > 0) {
+      out += `@media (prefers-color-scheme: dark) {\n${block(
+        ":root:not([data-uir-scheme])",
+        darkVars,
+        "  "
+      )}}\n`;
+    }
+    out += block(scoped("high-contrast"), highContrastVars);
+    return out;
+  };
+
+  return { vars, darkVars, highContrastVars, style: vars, css };
+}

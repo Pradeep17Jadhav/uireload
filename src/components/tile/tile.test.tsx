@@ -277,7 +277,7 @@ describe("Tile: direction and scheme", () => {
     for (const scheme of ["light", "dark", "high-contrast"] as const) {
       for (const elevation of ["flat", "raised", "floating"] as const) {
         const { unmount } = renderWithProviders(
-          <Tile elevation={elevation} tone="accent">
+          <Tile elevation={elevation} tone="primary">
             Body
           </Tile>,
           { scheme }

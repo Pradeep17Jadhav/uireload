@@ -237,9 +237,9 @@
     --uir-pagination-fill: var(--uir-surface-raised);
     --uir-pagination-border: var(--uir-border);
     --uir-pagination-text: var(--uir-text);
-    --uir-pagination-current: var(--uir-accent);
-    --uir-pagination-current-text: var(--uir-accent-contrast);
-    --uir-pagination-hover: var(--uir-neutral-fill-hover);
+    --uir-pagination-current: var(--uir-primary);
+    --uir-pagination-current-text: var(--uir-primary-contrast);
+    --uir-pagination-hover: var(--uir-neutral-wash);
     --uir-pagination-disabled-opacity: var(--uir-disabled-opacity);
   }
 

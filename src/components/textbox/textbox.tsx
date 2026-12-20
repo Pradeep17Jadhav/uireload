@@ -12,7 +12,7 @@
  */
 
 import { forwardRef, useCallback, useEffect, type ChangeEvent } from "react";
-import { composeHandlers, cx, useControllableState } from "../../internal";
+import { composeHandlers, cx, useControllableState, useDefaultProps } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -78,7 +78,8 @@ function isRenderable(node: unknown): boolean {
  * the text entry area. The focus ring is drawn by the `<input>` itself, offset inwards
  * so it lands inside the border rather than outside it; see `textbox.css`.
  */
-export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox(props, ref) {
+export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox(inProps, ref) {
+  const props = useDefaultProps("Textbox", inProps);
   const {
     id,
     label,

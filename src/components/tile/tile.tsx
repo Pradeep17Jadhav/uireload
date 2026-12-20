@@ -7,7 +7,7 @@
  */
 
 import { forwardRef } from "react";
-import { cx } from "../../internal";
+import { cx, useDefaultProps } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./tile.css".
@@ -22,7 +22,8 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
-export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(props, ref) {
+export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, ref) {
+  const props = useDefaultProps("Tile", inProps);
   const {
     children,
     elevation = "flat",

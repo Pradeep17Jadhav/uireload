@@ -7,7 +7,7 @@
  */
 
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { cx } from "../../internal";
+import { cx, useDefaultProps } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./avatar.css".
@@ -43,7 +43,8 @@ function initialsFrom(name: string): string {
   return `${(words[0] as string)[0] ?? ""}${(words[words.length - 1] as string)[0] ?? ""}`.toUpperCase();
 }
 
-export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(props, ref) {
+export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inProps, ref) {
+  const props = useDefaultProps("Avatar", inProps);
   const {
     src,
     alt = "",

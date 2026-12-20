@@ -29,14 +29,20 @@
  */
 
 import { forwardRef } from "react";
-import { cx } from "../../internal";
+import { cx, useDefaultProps } from "../../internal";
 
 import type { SpinnerProps } from "./spinner.types";
 
-export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
-  { className, style, size = "md", thickness = "md", tone = "accent", label, ...rest },
-  ref
-) {
+export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(inProps, ref) {
+  const {
+    className,
+    style,
+    size = "md",
+    thickness = "md",
+    tone = "primary",
+    label,
+    ...rest
+  } = useDefaultProps("Spinner", inProps);
   /*
    * Trimmed and emptiness-tested, rather than `label === undefined`.
    *

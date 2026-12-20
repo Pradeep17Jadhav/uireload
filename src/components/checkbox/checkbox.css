@@ -124,42 +124,20 @@
   /* ---- Intent -------------------------------------------------------- */
 
   /*
-   * Four roles per tone, so a new tone is four declarations here and nothing else changes.
+   * The checked fill and its mark come from the shared tone roles, so every tone works with no
+   * declaration here.
    *
    * The off-state border and fill are tone-neutral on purpose. A red box on a checkbox the user has
    * *not* ticked paints a warning where there is nothing to warn about; tone is carried by the
    * checked state, which is the one the user acted on.
    */
-  .uir-checkbox[data-tone="neutral"] {
+  .uir-checkbox {
     --uir-checkbox-border: var(--uir-border-strong);
-    --uir-checkbox-fill: var(--uir-surface);
-    --uir-checkbox-on-fill: var(--uir-surface);
+    --uir-checkbox-fill: var(--uir-checkbox-bg, var(--uir-surface-raised));
+    --uir-checkbox-checked: var(--uir-tone);
+    --uir-checkbox-on-fill: var(--uir-tone-contrast);
     --uir-checkbox-ring: var(--uir-focus-ring-color);
-    --uir-checkbox-hover: var(--uir-neutral-fill-active);
-  }
-
-  .uir-checkbox[data-tone="accent"] {
-    --uir-checkbox-border: var(--uir-accent);
-    --uir-checkbox-fill: var(--uir-surface);
-    --uir-checkbox-on-fill: var(--uir-surface);
-    --uir-checkbox-ring: var(--uir-accent);
-    --uir-checkbox-hover: var(--uir-accent-subtle);
-  }
-
-  .uir-checkbox[data-tone="positive"] {
-    --uir-checkbox-border: var(--uir-success);
-    --uir-checkbox-fill: var(--uir-surface);
-    --uir-checkbox-on-fill: var(--uir-surface);
-    --uir-checkbox-ring: var(--uir-success);
-    --uir-checkbox-hover: var(--uir-success-subtle);
-  }
-
-  .uir-checkbox[data-tone="danger"] {
-    --uir-checkbox-border: var(--uir-danger);
-    --uir-checkbox-fill: var(--uir-surface);
-    --uir-checkbox-on-fill: var(--uir-surface);
-    --uir-checkbox-ring: var(--uir-danger);
-    --uir-checkbox-hover: var(--uir-danger-subtle);
+    --uir-checkbox-hover: var(--uir-tone-wash);
   }
 
   /* ---- Label and description ----------------------------------------- */
@@ -227,8 +205,8 @@
    */
   .uir-checkbox[data-checked] .uir-checkbox__box,
   .uir-checkbox[data-indeterminate] .uir-checkbox__box {
-    background-color: var(--uir-checkbox-border);
-    border-color: var(--uir-checkbox-border);
+    background-color: var(--uir-checkbox-checked);
+    border-color: var(--uir-checkbox-checked);
   }
 
   /*

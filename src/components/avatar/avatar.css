@@ -212,32 +212,13 @@
     --uir-avatar-badge-fill: var(--uir-success);
     --uir-avatar-badge-text: var(--uir-success-contrast);
   }
-
-  .uir-avatar[data-tone="accent"] {
-    --uir-avatar-fill: var(--uir-accent-wash);
-    --uir-avatar-text: var(--uir-accent-on-wash);
+  .uir-avatar:not([data-tone="neutral"]) {
+    --uir-avatar-fill: var(--uir-tone-wash);
+    --uir-avatar-text: var(--uir-tone-on-wash);
     --uir-avatar-border: transparent;
-    --uir-avatar-hover: var(--uir-accent-wash-active);
-    --uir-avatar-badge-fill: var(--uir-accent);
-    --uir-avatar-badge-text: var(--uir-accent-contrast);
-  }
-
-  .uir-avatar[data-tone="positive"] {
-    --uir-avatar-fill: var(--uir-success-wash);
-    --uir-avatar-text: var(--uir-success-on-wash);
-    --uir-avatar-border: transparent;
-    --uir-avatar-hover: var(--uir-success-wash-active);
-    --uir-avatar-badge-fill: var(--uir-success);
-    --uir-avatar-badge-text: var(--uir-success-contrast);
-  }
-
-  .uir-avatar[data-tone="danger"] {
-    --uir-avatar-fill: var(--uir-danger-wash);
-    --uir-avatar-text: var(--uir-danger-on-wash);
-    --uir-avatar-border: transparent;
-    --uir-avatar-hover: var(--uir-danger-wash-active);
-    --uir-avatar-badge-fill: var(--uir-danger);
-    --uir-avatar-badge-text: var(--uir-danger-contrast);
+    --uir-avatar-hover: var(--uir-tone-wash-active);
+    --uir-avatar-badge-fill: var(--uir-tone);
+    --uir-avatar-badge-text: var(--uir-tone-contrast);
   }
 
   /* ---- States -------------------------------------------------------- */

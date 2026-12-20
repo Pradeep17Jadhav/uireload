@@ -23,13 +23,13 @@
  */
 
 import { forwardRef, type CSSProperties } from "react";
-import { cx } from "../../internal";
+import { cx, useDefaultProps } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { LoaderProps } from "./loader.types";
 
-export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(
-  {
+export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(inProps, ref) {
+  const {
     className,
     style,
     value,
@@ -38,12 +38,10 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(
     showValue = false,
     valueLabel,
     size = "md",
-    tone = "accent",
+    tone = "primary",
     children,
     ...rest
-  },
-  ref
-) {
+  } = useDefaultProps("Loader", inProps);
   const determinate = value !== undefined;
 
   /*

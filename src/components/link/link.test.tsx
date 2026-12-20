@@ -315,7 +315,7 @@ describe("Link: direction and scheme", () => {
   it("renders in every colour scheme", () => {
     for (const scheme of ["light", "dark", "high-contrast"] as const) {
       const { unmount } = renderWithProviders(
-        <Link href="https://example.com" external tone="accent">
+        <Link href="https://example.com" external tone="primary">
           Example
         </Link>,
         { scheme }

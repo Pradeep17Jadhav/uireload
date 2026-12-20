@@ -33,6 +33,7 @@ export type {
 /* --------------------------------------------------------------- theming --- */
 export {
   TOKENS,
+  toneToken,
   COLOR_SCHEMES,
   SCHEME_ATTRIBUTE,
   DENSITY_ATTRIBUTE,
@@ -229,7 +230,54 @@ export {
   isVariant,
   isTone,
   isSize,
+  TONE_ROLES,
+  BREAKPOINTS,
+  BREAKPOINT_KEYS,
+  breakpointQuery,
   type Variant,
   type Tone,
+  type ToneRole,
   type ControlState,
+  type Breakpoint,
+  type Responsive,
 } from "./foundations";
+
+/* ------------------------------------------------------- theme builder --- */
+/*
+ * `createTheme` turns one typed object into `--uir-*` declarations. It writes tokens and
+ * never reads them, so it is pure, SSR safe, and needs no provider.
+ */
+export {
+  createTheme,
+  contrastRatio,
+  type Theme,
+  type ThemeConfig,
+  type ThemeSchemeConfig,
+  type ThemeVars,
+  type ThemeLength,
+  type ToneColors,
+  type ToneInput,
+  type RadiusScale,
+} from "./theme/create-theme";
+
+/* ------------------------------------------------------ default props --- */
+/*
+ * The one context in the library, and it carries props only. Optional: every component
+ * works without it.
+ */
+export {
+  UIReloadConfigProvider,
+  type UIReloadConfigProviderProps,
+  type ComponentDefaults,
+} from "./config";
+
+/* ---------------------------------------------------------------- hooks --- */
+export {
+  useMediaQuery,
+  usePrefersDark,
+  usePrefersReducedMotion,
+  useBreakpoint,
+  up,
+  down,
+  type UseMediaQueryOptions,
+} from "./hooks";
