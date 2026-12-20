@@ -1,0 +1,13 @@
+/*
+ * Icon styles.
+ *
+ * Sizing lives with `.uir-icon` in the base layer, shared with the named set. The one rule here
+ * is a public colour hook for the generic wrapper: `--uir-icon-color` is read, never declared,
+ * so it can be set on any ancestor without touching the icon's own `currentColor` default.
+ */
+
+@layer uireload.components {
+  .uir-icon[data-variant] {
+    color: var(--uir-icon-color, currentColor);
+  }
+}

@@ -60,3 +60,11 @@ export type Size = "sm" | "md" | "lg";
  */
 export type FocusTarget =
   Element | null | undefined | RefObject<Element | null> | (() => Element | null | undefined);
+
+/** Extra class names per inner part. `root` is the element `className` also targets. */
+export type PartClassNames<Part extends string> = Partial<Record<Part, string>>;
+
+/** Native attributes per inner part (`data-testid`, `aria-*`, `style`, an `id`). */
+export type PartSlotProps<Part extends string> = Partial<
+  Record<Part, HTMLAttributes<HTMLElement> & Record<`data-${string}`, string | undefined>>
+>;

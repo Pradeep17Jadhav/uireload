@@ -74,20 +74,22 @@ Emphasis and intent are separate axes, so every tone exists at every emphasis le
 
 ### Icons
 
-285 vector glyphs on a shared 24 unit grid, one module each. Sizing, colour and the
+388 glyphs drawn on one 24 unit grid at one stroke weight: 644 modules, a `Filled` and an
+`Outlined` form for every glyph with a solid body, one bare module for line-only glyphs. Sizing, colour and the
 accessibility contract are documented in [`src/icons/README.md`](./src/icons/README.md).
 
 ```ts
-import AddFilled from "uireload/icons/AddFilled";
-import AddOutlined from "uireload/icons/AddOutlined";
+import Add from "uireload/icons/Add";
+import HomeFilled from "uireload/icons/HomeFilled";
+import HomeOutlined from "uireload/icons/HomeOutlined";
 ```
 
 ```tsx
 // 1em, so it matches the text beside it.
-<AddFilled />
+<HomeOutlined />
 
 // A named icon, for one that is the only content of a control.
-<AddFilled size="sm" title="Add item" />
+<Add size="sm" title="Add item" />
 ```
 
 An icon is decorative unless you give it a `title`: with no name it is removed from the

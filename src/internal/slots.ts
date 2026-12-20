@@ -11,16 +11,10 @@
  * Both are plain data, so they cost nothing when unused and never re-render anything.
  */
 
-import type { HTMLAttributes } from "react";
 import { cx } from "./classnames";
+import type { PartClassNames, PartSlotProps } from "../types";
 
-/** Extra class names per part. `root` is the element `className` also targets. */
-export type PartClassNames<Part extends string> = Partial<Record<Part, string>>;
-
-/** Native attributes per part. */
-export type PartSlotProps<Part extends string> = Partial<
-  Record<Part, HTMLAttributes<HTMLElement> & Record<`data-${string}`, string | undefined>>
->;
+export type { PartClassNames, PartSlotProps };
 
 /**
  * Props for one inner part: the consumer's `slotProps[part]`, then the stable class, the

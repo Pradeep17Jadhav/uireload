@@ -78,14 +78,14 @@ export const AccessibleNames: Story = {
   render: () => (
     <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "max-content max-content" }}>
       <div style={{ display: "flex", gap: "1.25rem" }}>
-        <ICON_SET.AddFilled size="lg" />
-        <ICON_SET.AlertOutlined size="lg" />
-        <ICON_SET.CheckedFilled size="lg" />
+        <ICON_SET.HomeFilled size="lg" />
+        <ICON_SET.WarningOutlined size="lg" />
+        <ICON_SET.CheckCircleFilled size="lg" />
       </div>
       <div style={{ display: "flex", gap: "1.25rem" }}>
-        <ICON_SET.AddFilled size="lg" title="Add item" />
-        <ICON_SET.AlertOutlined size="lg" title="Warning" />
-        <ICON_SET.CheckedFilled size="lg" title="Done" />
+        <ICON_SET.HomeFilled size="lg" title="Add item" />
+        <ICON_SET.WarningOutlined size="lg" title="Warning" />
+        <ICON_SET.CheckCircleFilled size="lg" title="Done" />
       </div>
     </div>
   ),
@@ -100,8 +100,8 @@ export const AccessibleNames: Story = {
 export const Large: Story = {
   render: () => (
     <div style={{ display: "flex", gap: "1.5rem", alignItems: "center" }}>
-      <ICON_SET.AddFilled size="4rem" />
-      <ICON_SET.AlertOutlined size="4rem" />
+      <ICON_SET.HomeFilled size="4rem" />
+      <ICON_SET.WarningOutlined size="4rem" />
       <ICON_SET.At size="4rem" />
       <ICON_SET.CircleOutlined size="4rem" />
       <ICON_SET.BugFilled size="4rem" />

@@ -157,6 +157,16 @@ export type {
   DividerWeight,
 } from "./components/divider";
 
+export { Icon, createIcon } from "./components/icon";
+export type {
+  IconProps,
+  IconOwnProps,
+  IconSize,
+  IconVariant,
+  CreatedIconProps,
+  CreateIconOptions,
+} from "./components/icon";
+
 export { Accordion } from "./components/accordion";
 export type {
   AccordionProps,
@@ -281,3 +291,9 @@ export {
   down,
   type UseMediaQueryOptions,
 } from "./hooks";
+
+/* ----------------------------------------------------------------- slots --- */
+/*
+ * The shapes of `classNames` and `slotProps`, for wrappers that forward them.
+ */
+export type { PartClassNames, PartSlotProps } from "./types";

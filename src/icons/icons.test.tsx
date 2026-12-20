@@ -1,7 +1,7 @@
 /**
  * Icon contract.
  *
- * One suite for all 156 icons, because the contract is shared: they all come out of the
+ * One suite for every icon in the set, because the contract is shared: they all come out of the
  * same two factories, so a property that holds for one and not another is a bug in that
  * one's geometry, and a test per icon would be 156 copies of the same assertions.
  *
@@ -17,8 +17,8 @@ import type { ComponentType } from "react";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import AddFilled from "uireload/icons/AddFilled";
-import AddOutlined from "uireload/icons/AddOutlined";
+import HomeFilled from "uireload/icons/HomeFilled";
+import HomeOutlined from "uireload/icons/HomeOutlined";
 import At from "uireload/icons/At";
 
 const root = process.cwd();
@@ -68,6 +68,8 @@ function pathBounds(d: string): { x: number; y: number; right: number; bottom: n
   const box = { x: Infinity, y: Infinity, right: -Infinity, bottom: -Infinity };
   let cx = 0;
   let cy = 0;
+  let startX = 0;
+  let startY = 0;
 
   const see = (x: number, y: number, pad = 0): void => {
     box.x = Math.min(box.x, x - pad);
@@ -103,6 +105,10 @@ function pathBounds(d: string): { x: number; y: number; right: number; bottom: n
         case "T": {
           cx = relative ? cx + take() : take();
           cy = relative ? cy + take() : take();
+          if (upper === "M") {
+            startX = cx;
+            startY = cy;
+          }
           see(cx, cy);
           break;
         }
@@ -116,13 +122,26 @@ function pathBounds(d: string): { x: number; y: number; right: number; bottom: n
           see(cx, cy);
           break;
         }
-        case "C": {
-          for (let n = 0; n < 3; n += 1) see(relative ? cx + take() : take(), relative ? cy + take() : take());
-          break;
-        }
+        case "C":
         case "S":
         case "Q": {
-          for (let n = 0; n < 2; n += 1) see(relative ? cx + take() : take(), relative ? cy + take() : take());
+          /*
+           * A curve lies inside the hull of its points, so seeing every point is a safe
+           * (loose) bound. Every pair is relative to the point the segment *starts* from,
+           * and the last pair is where the next segment starts.
+           */
+          const pairs = upper === "C" ? 3 : 2;
+          const ox = cx;
+          const oy = cy;
+          for (let n = 0; n < pairs; n += 1) {
+            const px = relative ? ox + take() : take();
+            const py = relative ? oy + take() : take();
+            see(px, py);
+            if (n === pairs - 1) {
+              cx = px;
+              cy = py;
+            }
+          }
           break;
         }
         case "A": {
@@ -145,10 +164,19 @@ function pathBounds(d: string): { x: number; y: number; right: number; bottom: n
            * plenty for a bound, and the shape being bounded is a quarter-circle glyph,
            * not a pixel-accurate trace.
            */
-          const dx = ex - cx;
-          const dy = ey - cy;
+          /*
+           * Elliptical arcs (no rotation is authored): scale y by rx/ry so the ellipse
+           * becomes a circle of radius rx, find the centre there, sample, scale back.
+           */
+          const k = ry === 0 ? 1 : rx / ry;
+          const sx = cx;
+          const sy = cy * k;
+          const tx = ex;
+          const ty = ey * k;
+          const dx = tx - sx;
+          const dy = ty - sy;
           const chord = Math.hypot(dx, dy);
-          const reach = Math.max(rx, ry);
+          const reach = Math.max(rx, chord / 2);
           const offset = Math.sqrt(Math.max(0, reach * reach - (chord / 2) ** 2));
 
           // Unit normal to the chord, rotated a quarter turn.
@@ -156,11 +184,11 @@ function pathBounds(d: string): { x: number; y: number; right: number; bottom: n
           const ny = chord === 0 ? 0 : -dx / chord;
 
           const sign = large === sweep ? 1 : -1;
-          const centreX = (cx + ex) / 2 + sign * offset * nx;
-          const centreY = (cy + ey) / 2 + sign * offset * ny;
+          const centreX = (sx + tx) / 2 + sign * offset * nx;
+          const centreY = (sy + ty) / 2 + sign * offset * ny;
 
-          const from = Math.atan2(cy - centreY, cx - centreX);
-          const to = Math.atan2(ey - centreY, ex - centreX);
+          const from = Math.atan2(sy - centreY, sx - centreX);
+          const to = Math.atan2(ty - centreY, tx - centreX);
 
           // Normalise to the sweep direction, then widen for `large-arc`.
           let turn = to - from;
@@ -171,15 +199,20 @@ function pathBounds(d: string): { x: number; y: number; right: number; bottom: n
 
           for (let step = 0; step <= 24; step += 1) {
             const angle = from + (turn * step) / 24;
-            see(centreX + reach * Math.cos(angle), centreY + reach * Math.sin(angle));
+            see(centreX + reach * Math.cos(angle), (centreY + reach * Math.sin(angle)) / k);
           }
 
           cx = ex;
           cy = ey;
           break;
         }
+        case "Z": {
+          // Closing returns the current point to the subpath's start.
+          cx = startX;
+          cy = startY;
+          break;
+        }
         default:
-          // `Z` takes no arguments; anything else is not a path command we author.
           break;
       }
     } while (repeats());
@@ -251,7 +284,9 @@ describe.each(ICONS)("%s", (name) => {
     // No embedded raster, no font glyph, no external reference: all three would defeat
     // the reason to ship the path in the first place.
     expect(node.querySelector("image")).toBeNull();
-    expect(node.outerHTML).not.toMatch(/url\(|<text|base64/);
+    // A mask reference to an id inside the same svg is the one `url()` allowed: it is how a
+    // filled glyph cuts its detail out, and it reaches nothing outside the icon.
+    expect(node.outerHTML).not.toMatch(/url\((?!#uir-i)|<text|base64/);
 
     /*
      * Every path opens with a moveto.
@@ -379,7 +414,7 @@ describe("size", () => {
   it("defaults to inheriting the surrounding text size", () => {
     // `1em` rather than a pixel value: an icon beside text should be the size of that
     // text without the consumer having to say so, at every step in the type scale.
-    const { container } = render(<AddFilled />);
+    const { container } = render(<HomeFilled />);
 
     expect(svg(container).getAttribute("width")).toBe("1em");
     expect(svg(container).getAttribute("height")).toBe("1em");
@@ -387,7 +422,7 @@ describe("size", () => {
   });
 
   it.each(["sm", "md", "lg"] as const)("maps %s onto a token rather than a length", (size) => {
-    const { container } = render(<AddFilled size={size} />);
+    const { container } = render(<HomeFilled size={size} />);
 
     // A `data-*` hook, so the value stays in CSS and a consumer can restyle it.
     expect(svg(container).getAttribute("data-size")).toBe(size);
@@ -395,7 +430,7 @@ describe("size", () => {
   });
 
   it("applies any other length directly", () => {
-    const { container } = render(<AddFilled size="3rem" />);
+    const { container } = render(<HomeFilled size="3rem" />);
     const node = svg(container);
 
     // Outside a control there is no token to key on, so the length is the answer.
@@ -405,7 +440,7 @@ describe("size", () => {
   });
 
   it("lets an explicit style win over the size prop", () => {
-    const { container } = render(<AddFilled size="3rem" style={{ inlineSize: "10px" }} />);
+    const { container } = render(<HomeFilled size="3rem" style={{ inlineSize: "10px" }} />);
 
     expect(svg(container).getAttribute("style")).toContain("inline-size: 10px");
   });
@@ -413,7 +448,7 @@ describe("size", () => {
 
 describe("variants", () => {
   it("paints a filled icon with a fill and no stroke", () => {
-    const { container } = render(<AddFilled />);
+    const { container } = render(<HomeFilled />);
     const node = svg(container);
 
     expect(node.getAttribute("fill")).toBe("currentColor");
@@ -421,7 +456,7 @@ describe("variants", () => {
   });
 
   it("paints an outlined icon as a stroke at the shared weight", () => {
-    const { container } = render(<AddOutlined />);
+    const { container } = render(<HomeOutlined />);
     const node = svg(container);
 
     // One weight across the whole set. An outline that is 2 in one icon and 1.5 in the
@@ -445,14 +480,14 @@ describe("props", () => {
   it("forwards the ref to the svg element", () => {
     const ref = { current: null as SVGSVGElement | null };
 
-    render(<AddFilled ref={ref as never} />);
+    render(<HomeFilled ref={ref as never} />);
 
     expect(ref.current).toBeInstanceOf(SVGSVGElement);
     expect(ref.current?.getAttribute("class")).toBe("uir-icon");
   });
 
   it("lets consumer attributes override the presentation defaults", () => {
-    const { container } = render(<AddOutlined strokeWidth={3} />);
+    const { container } = render(<HomeOutlined strokeWidth={3} />);
 
     // A single icon that needs to be louder is a legitimate request, and it should not
     // require forking the set.
@@ -465,7 +500,7 @@ describe("props", () => {
     // meaning, and none of these do.
     const { container } = render(
       <div dir="rtl">
-        <AddOutlined />
+        <HomeOutlined />
       </div>
     );
 

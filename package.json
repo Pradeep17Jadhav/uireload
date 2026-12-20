@@ -130,6 +130,16 @@
         "default": "./dist/components/drawer/index.cjs"
       }
     },
+    "./components/icon": {
+      "import": {
+        "types": "./dist/components/icon/index.d.ts",
+        "default": "./dist/components/icon/index.js"
+      },
+      "require": {
+        "types": "./dist/components/icon/index.d.cts",
+        "default": "./dist/components/icon/index.cjs"
+      }
+    },
     "./components/icon-button": {
       "import": {
         "types": "./dist/components/icon-button/index.d.ts",
@@ -393,6 +403,9 @@
       "components/drawer": [
         "./dist/components/drawer/index.d.ts"
       ],
+      "components/icon": [
+        "./dist/components/icon/index.d.ts"
+      ],
       "components/icon-button": [
         "./dist/components/icon-button/index.d.ts"
       ],
@@ -471,29 +484,20 @@
       "icons/AccountCircleOutlined": [
         "./dist/icons/AccountCircleOutlined.d.ts"
       ],
-      "icons/AccountRectFilled": [
-        "./dist/icons/AccountRectFilled.d.ts"
+      "icons/Add": [
+        "./dist/icons/Add.d.ts"
       ],
-      "icons/AccountRectOutlined": [
-        "./dist/icons/AccountRectOutlined.d.ts"
+      "icons/AddBoxFilled": [
+        "./dist/icons/AddBoxFilled.d.ts"
+      ],
+      "icons/AddBoxOutlined": [
+        "./dist/icons/AddBoxOutlined.d.ts"
       ],
       "icons/AddCircleFilled": [
         "./dist/icons/AddCircleFilled.d.ts"
       ],
       "icons/AddCircleOutlined": [
         "./dist/icons/AddCircleOutlined.d.ts"
-      ],
-      "icons/AddFilled": [
-        "./dist/icons/AddFilled.d.ts"
-      ],
-      "icons/AddOutlined": [
-        "./dist/icons/AddOutlined.d.ts"
-      ],
-      "icons/AirplanemodeFilled": [
-        "./dist/icons/AirplanemodeFilled.d.ts"
-      ],
-      "icons/AirplanemodeOutlined": [
-        "./dist/icons/AirplanemodeOutlined.d.ts"
       ],
       "icons/AlarmFilled": [
         "./dist/icons/AlarmFilled.d.ts"
@@ -507,17 +511,11 @@
       "icons/AlbumOutlined": [
         "./dist/icons/AlbumOutlined.d.ts"
       ],
-      "icons/AlertFilled": [
-        "./dist/icons/AlertFilled.d.ts"
+      "icons/AnalyticsFilled": [
+        "./dist/icons/AnalyticsFilled.d.ts"
       ],
-      "icons/AlertOutlined": [
-        "./dist/icons/AlertOutlined.d.ts"
-      ],
-      "icons/AlternateEmailFilled": [
-        "./dist/icons/AlternateEmailFilled.d.ts"
-      ],
-      "icons/AlternateEmailOutlined": [
-        "./dist/icons/AlternateEmailOutlined.d.ts"
+      "icons/AnalyticsOutlined": [
+        "./dist/icons/AnalyticsOutlined.d.ts"
       ],
       "icons/AnnouncementFilled": [
         "./dist/icons/AnnouncementFilled.d.ts"
@@ -525,11 +523,17 @@
       "icons/AnnouncementOutlined": [
         "./dist/icons/AnnouncementOutlined.d.ts"
       ],
-      "icons/ApproveFilled": [
-        "./dist/icons/ApproveFilled.d.ts"
+      "icons/ApartmentFilled": [
+        "./dist/icons/ApartmentFilled.d.ts"
       ],
-      "icons/ApproveOutlined": [
-        "./dist/icons/ApproveOutlined.d.ts"
+      "icons/ApartmentOutlined": [
+        "./dist/icons/ApartmentOutlined.d.ts"
+      ],
+      "icons/AppleFilled": [
+        "./dist/icons/AppleFilled.d.ts"
+      ],
+      "icons/AppleOutlined": [
+        "./dist/icons/AppleOutlined.d.ts"
       ],
       "icons/AppsFilled": [
         "./dist/icons/AppsFilled.d.ts"
@@ -543,29 +547,35 @@
       "icons/ArchiveOutlined": [
         "./dist/icons/ArchiveOutlined.d.ts"
       ],
-      "icons/ArrowDownFilled": [
-        "./dist/icons/ArrowDownFilled.d.ts"
+      "icons/AreaChartFilled": [
+        "./dist/icons/AreaChartFilled.d.ts"
       ],
-      "icons/ArrowDownOutlined": [
-        "./dist/icons/ArrowDownOutlined.d.ts"
+      "icons/AreaChartOutlined": [
+        "./dist/icons/AreaChartOutlined.d.ts"
       ],
-      "icons/ArrowLeftFilled": [
-        "./dist/icons/ArrowLeftFilled.d.ts"
+      "icons/ArrowDown": [
+        "./dist/icons/ArrowDown.d.ts"
       ],
-      "icons/ArrowLeftOutlined": [
-        "./dist/icons/ArrowLeftOutlined.d.ts"
+      "icons/ArrowDownLeft": [
+        "./dist/icons/ArrowDownLeft.d.ts"
       ],
-      "icons/ArrowRightFilled": [
-        "./dist/icons/ArrowRightFilled.d.ts"
+      "icons/ArrowDownRight": [
+        "./dist/icons/ArrowDownRight.d.ts"
       ],
-      "icons/ArrowRightOutlined": [
-        "./dist/icons/ArrowRightOutlined.d.ts"
+      "icons/ArrowLeft": [
+        "./dist/icons/ArrowLeft.d.ts"
       ],
-      "icons/ArrowUpFilled": [
-        "./dist/icons/ArrowUpFilled.d.ts"
+      "icons/ArrowRight": [
+        "./dist/icons/ArrowRight.d.ts"
       ],
-      "icons/ArrowUpOutlined": [
-        "./dist/icons/ArrowUpOutlined.d.ts"
+      "icons/ArrowUp": [
+        "./dist/icons/ArrowUp.d.ts"
+      ],
+      "icons/ArrowUpLeft": [
+        "./dist/icons/ArrowUpLeft.d.ts"
+      ],
+      "icons/ArrowUpRight": [
+        "./dist/icons/ArrowUpRight.d.ts"
       ],
       "icons/ArticleFilled": [
         "./dist/icons/ArticleFilled.d.ts"
@@ -576,35 +586,20 @@
       "icons/At": [
         "./dist/icons/At.d.ts"
       ],
-      "icons/AttachMoneyFilled": [
-        "./dist/icons/AttachMoneyFilled.d.ts"
+      "icons/AttachMoney": [
+        "./dist/icons/AttachMoney.d.ts"
       ],
-      "icons/AttachMoneyOutlined": [
-        "./dist/icons/AttachMoneyOutlined.d.ts"
+      "icons/Attachment": [
+        "./dist/icons/Attachment.d.ts"
       ],
-      "icons/AttachmentFilled": [
-        "./dist/icons/AttachmentFilled.d.ts"
+      "icons/AutoGraph": [
+        "./dist/icons/AutoGraph.d.ts"
       ],
-      "icons/AttachmentOutlined": [
-        "./dist/icons/AttachmentOutlined.d.ts"
+      "icons/BabyFilled": [
+        "./dist/icons/BabyFilled.d.ts"
       ],
-      "icons/AudioFilled": [
-        "./dist/icons/AudioFilled.d.ts"
-      ],
-      "icons/AudioOutlined": [
-        "./dist/icons/AudioOutlined.d.ts"
-      ],
-      "icons/AutoStoriesFilled": [
-        "./dist/icons/AutoStoriesFilled.d.ts"
-      ],
-      "icons/AutoStoriesOutlined": [
-        "./dist/icons/AutoStoriesOutlined.d.ts"
-      ],
-      "icons/AutomaticFilled": [
-        "./dist/icons/AutomaticFilled.d.ts"
-      ],
-      "icons/AutomaticOutlined": [
-        "./dist/icons/AutomaticOutlined.d.ts"
+      "icons/BabyOutlined": [
+        "./dist/icons/BabyOutlined.d.ts"
       ],
       "icons/BadgeFilled": [
         "./dist/icons/BadgeFilled.d.ts"
@@ -612,59 +607,56 @@
       "icons/BadgeOutlined": [
         "./dist/icons/BadgeOutlined.d.ts"
       ],
+      "icons/BankFilled": [
+        "./dist/icons/BankFilled.d.ts"
+      ],
+      "icons/BankOutlined": [
+        "./dist/icons/BankOutlined.d.ts"
+      ],
+      "icons/BanknotesFilled": [
+        "./dist/icons/BanknotesFilled.d.ts"
+      ],
+      "icons/BanknotesOutlined": [
+        "./dist/icons/BanknotesOutlined.d.ts"
+      ],
       "icons/BarChartFilled": [
         "./dist/icons/BarChartFilled.d.ts"
       ],
       "icons/BarChartOutlined": [
         "./dist/icons/BarChartOutlined.d.ts"
       ],
-      "icons/BarcodeFilled": [
-        "./dist/icons/BarcodeFilled.d.ts"
+      "icons/Barcode": [
+        "./dist/icons/Barcode.d.ts"
       ],
-      "icons/BarcodeOutlined": [
-        "./dist/icons/BarcodeOutlined.d.ts"
+      "icons/BatteryChargingFilled": [
+        "./dist/icons/BatteryChargingFilled.d.ts"
       ],
-      "icons/BatteryCharging": [
-        "./dist/icons/BatteryCharging.d.ts"
+      "icons/BatteryChargingOutlined": [
+        "./dist/icons/BatteryChargingOutlined.d.ts"
       ],
-      "icons/BatteryFull": [
-        "./dist/icons/BatteryFull.d.ts"
+      "icons/BatteryFullFilled": [
+        "./dist/icons/BatteryFullFilled.d.ts"
+      ],
+      "icons/BatteryFullOutlined": [
+        "./dist/icons/BatteryFullOutlined.d.ts"
       ],
       "icons/BatteryLow": [
         "./dist/icons/BatteryLow.d.ts"
       ],
-      "icons/BatterySaverFilled": [
-        "./dist/icons/BatterySaverFilled.d.ts"
+      "icons/Bicycle": [
+        "./dist/icons/Bicycle.d.ts"
       ],
-      "icons/BatterySaverOutlined": [
-        "./dist/icons/BatterySaverOutlined.d.ts"
-      ],
-      "icons/BedFilled": [
-        "./dist/icons/BedFilled.d.ts"
-      ],
-      "icons/BedOutlined": [
-        "./dist/icons/BedOutlined.d.ts"
-      ],
-      "icons/BedtimeFilled": [
-        "./dist/icons/BedtimeFilled.d.ts"
-      ],
-      "icons/BedtimeOutlined": [
-        "./dist/icons/BedtimeOutlined.d.ts"
-      ],
-      "icons/BlockFilled": [
-        "./dist/icons/BlockFilled.d.ts"
-      ],
-      "icons/BlockOutlined": [
-        "./dist/icons/BlockOutlined.d.ts"
+      "icons/Block": [
+        "./dist/icons/Block.d.ts"
       ],
       "icons/Bluetooth": [
         "./dist/icons/Bluetooth.d.ts"
       ],
-      "icons/BlurOff": [
-        "./dist/icons/BlurOff.d.ts"
+      "icons/BlurFilled": [
+        "./dist/icons/BlurFilled.d.ts"
       ],
-      "icons/BlurOn": [
-        "./dist/icons/BlurOn.d.ts"
+      "icons/BlurOutlined": [
+        "./dist/icons/BlurOutlined.d.ts"
       ],
       "icons/BoltFilled": [
         "./dist/icons/BoltFilled.d.ts"
@@ -672,11 +664,35 @@
       "icons/BoltOutlined": [
         "./dist/icons/BoltOutlined.d.ts"
       ],
+      "icons/BookFilled": [
+        "./dist/icons/BookFilled.d.ts"
+      ],
+      "icons/BookOpenFilled": [
+        "./dist/icons/BookOpenFilled.d.ts"
+      ],
+      "icons/BookOpenOutlined": [
+        "./dist/icons/BookOpenOutlined.d.ts"
+      ],
+      "icons/BookOutlined": [
+        "./dist/icons/BookOutlined.d.ts"
+      ],
+      "icons/BookmarkAddFilled": [
+        "./dist/icons/BookmarkAddFilled.d.ts"
+      ],
+      "icons/BookmarkAddOutlined": [
+        "./dist/icons/BookmarkAddOutlined.d.ts"
+      ],
       "icons/BookmarkFilled": [
         "./dist/icons/BookmarkFilled.d.ts"
       ],
       "icons/BookmarkOutlined": [
         "./dist/icons/BookmarkOutlined.d.ts"
+      ],
+      "icons/BrushFilled": [
+        "./dist/icons/BrushFilled.d.ts"
+      ],
+      "icons/BrushOutlined": [
+        "./dist/icons/BrushOutlined.d.ts"
       ],
       "icons/BugFilled": [
         "./dist/icons/BugFilled.d.ts"
@@ -684,17 +700,29 @@
       "icons/BugOutlined": [
         "./dist/icons/BugOutlined.d.ts"
       ],
-      "icons/BugReportFilled": [
-        "./dist/icons/BugReportFilled.d.ts"
-      ],
-      "icons/BugReportOutlined": [
-        "./dist/icons/BugReportOutlined.d.ts"
-      ],
       "icons/BuildFilled": [
         "./dist/icons/BuildFilled.d.ts"
       ],
       "icons/BuildOutlined": [
         "./dist/icons/BuildOutlined.d.ts"
+      ],
+      "icons/BurgerFilled": [
+        "./dist/icons/BurgerFilled.d.ts"
+      ],
+      "icons/BurgerOutlined": [
+        "./dist/icons/BurgerOutlined.d.ts"
+      ],
+      "icons/BusFilled": [
+        "./dist/icons/BusFilled.d.ts"
+      ],
+      "icons/BusOutlined": [
+        "./dist/icons/BusOutlined.d.ts"
+      ],
+      "icons/BusinessFilled": [
+        "./dist/icons/BusinessFilled.d.ts"
+      ],
+      "icons/BusinessOutlined": [
+        "./dist/icons/BusinessOutlined.d.ts"
       ],
       "icons/CakeFilled": [
         "./dist/icons/CakeFilled.d.ts"
@@ -702,14 +730,23 @@
       "icons/CakeOutlined": [
         "./dist/icons/CakeOutlined.d.ts"
       ],
+      "icons/CalculatorFilled": [
+        "./dist/icons/CalculatorFilled.d.ts"
+      ],
+      "icons/CalculatorOutlined": [
+        "./dist/icons/CalculatorOutlined.d.ts"
+      ],
       "icons/CalendarMonthFilled": [
         "./dist/icons/CalendarMonthFilled.d.ts"
       ],
       "icons/CalendarMonthOutlined": [
         "./dist/icons/CalendarMonthOutlined.d.ts"
       ],
-      "icons/CalendarToday": [
-        "./dist/icons/CalendarToday.d.ts"
+      "icons/CalendarTodayFilled": [
+        "./dist/icons/CalendarTodayFilled.d.ts"
+      ],
+      "icons/CalendarTodayOutlined": [
+        "./dist/icons/CalendarTodayOutlined.d.ts"
       ],
       "icons/CallEndFilled": [
         "./dist/icons/CallEndFilled.d.ts"
@@ -735,11 +772,23 @@
       "icons/CancelOutlined": [
         "./dist/icons/CancelOutlined.d.ts"
       ],
-      "icons/CardGiftcardFilled": [
-        "./dist/icons/CardGiftcardFilled.d.ts"
+      "icons/CandlestickChartFilled": [
+        "./dist/icons/CandlestickChartFilled.d.ts"
       ],
-      "icons/CardGiftcardOutlined": [
-        "./dist/icons/CardGiftcardOutlined.d.ts"
+      "icons/CandlestickChartOutlined": [
+        "./dist/icons/CandlestickChartOutlined.d.ts"
+      ],
+      "icons/CarFilled": [
+        "./dist/icons/CarFilled.d.ts"
+      ],
+      "icons/CarOutlined": [
+        "./dist/icons/CarOutlined.d.ts"
+      ],
+      "icons/CartAddFilled": [
+        "./dist/icons/CartAddFilled.d.ts"
+      ],
+      "icons/CartAddOutlined": [
+        "./dist/icons/CartAddOutlined.d.ts"
       ],
       "icons/CartFilled": [
         "./dist/icons/CartFilled.d.ts"
@@ -747,11 +796,14 @@
       "icons/CartOutlined": [
         "./dist/icons/CartOutlined.d.ts"
       ],
-      "icons/CastFilled": [
-        "./dist/icons/CastFilled.d.ts"
+      "icons/CashFilled": [
+        "./dist/icons/CashFilled.d.ts"
       ],
-      "icons/CastOutlined": [
-        "./dist/icons/CastOutlined.d.ts"
+      "icons/CashOutlined": [
+        "./dist/icons/CashOutlined.d.ts"
+      ],
+      "icons/Cast": [
+        "./dist/icons/Cast.d.ts"
       ],
       "icons/CelebrateFilled": [
         "./dist/icons/CelebrateFilled.d.ts"
@@ -765,6 +817,15 @@
       "icons/CenterFocusOutlined": [
         "./dist/icons/CenterFocusOutlined.d.ts"
       ],
+      "icons/ChairFilled": [
+        "./dist/icons/ChairFilled.d.ts"
+      ],
+      "icons/ChairOutlined": [
+        "./dist/icons/ChairOutlined.d.ts"
+      ],
+      "icons/ChartAxes": [
+        "./dist/icons/ChartAxes.d.ts"
+      ],
       "icons/ChatBubbleFilled": [
         "./dist/icons/ChatBubbleFilled.d.ts"
       ],
@@ -777,23 +838,26 @@
       "icons/ChatOutlined": [
         "./dist/icons/ChatOutlined.d.ts"
       ],
+      "icons/Check": [
+        "./dist/icons/Check.d.ts"
+      ],
       "icons/CheckBoxFilled": [
         "./dist/icons/CheckBoxFilled.d.ts"
       ],
       "icons/CheckBoxOutlined": [
         "./dist/icons/CheckBoxOutlined.d.ts"
       ],
-      "icons/CheckedFilled": [
-        "./dist/icons/CheckedFilled.d.ts"
+      "icons/CheckCircleFilled": [
+        "./dist/icons/CheckCircleFilled.d.ts"
       ],
-      "icons/CheckedOutlined": [
-        "./dist/icons/CheckedOutlined.d.ts"
+      "icons/CheckCircleOutlined": [
+        "./dist/icons/CheckCircleOutlined.d.ts"
       ],
-      "icons/ChecklistFilled": [
-        "./dist/icons/ChecklistFilled.d.ts"
+      "icons/CheckDouble": [
+        "./dist/icons/CheckDouble.d.ts"
       ],
-      "icons/ChecklistOutlined": [
-        "./dist/icons/ChecklistOutlined.d.ts"
+      "icons/Checklist": [
+        "./dist/icons/Checklist.d.ts"
       ],
       "icons/ChevronDown": [
         "./dist/icons/ChevronDown.d.ts"
@@ -807,6 +871,15 @@
       "icons/ChevronUp": [
         "./dist/icons/ChevronUp.d.ts"
       ],
+      "icons/ChevronsLeft": [
+        "./dist/icons/ChevronsLeft.d.ts"
+      ],
+      "icons/ChevronsRight": [
+        "./dist/icons/ChevronsRight.d.ts"
+      ],
+      "icons/ChevronsUpDown": [
+        "./dist/icons/ChevronsUpDown.d.ts"
+      ],
       "icons/CircleFilled": [
         "./dist/icons/CircleFilled.d.ts"
       ],
@@ -819,44 +892,53 @@
       "icons/ClockOutlined": [
         "./dist/icons/ClockOutlined.d.ts"
       ],
-      "icons/CloseFilled": [
-        "./dist/icons/CloseFilled.d.ts"
+      "icons/Close": [
+        "./dist/icons/Close.d.ts"
       ],
-      "icons/CloseOutlined": [
-        "./dist/icons/CloseOutlined.d.ts"
+      "icons/CloseFull": [
+        "./dist/icons/CloseFull.d.ts"
       ],
-      "icons/ClosedFilled": [
-        "./dist/icons/ClosedFilled.d.ts"
+      "icons/CloudDoneFilled": [
+        "./dist/icons/CloudDoneFilled.d.ts"
       ],
-      "icons/ClosedOutlined": [
-        "./dist/icons/ClosedOutlined.d.ts"
+      "icons/CloudDoneOutlined": [
+        "./dist/icons/CloudDoneOutlined.d.ts"
       ],
-      "icons/CloudDone": [
-        "./dist/icons/CloudDone.d.ts"
+      "icons/CloudDownloadFilled": [
+        "./dist/icons/CloudDownloadFilled.d.ts"
       ],
-      "icons/CloudDownload": [
-        "./dist/icons/CloudDownload.d.ts"
+      "icons/CloudDownloadOutlined": [
+        "./dist/icons/CloudDownloadOutlined.d.ts"
       ],
       "icons/CloudFilled": [
         "./dist/icons/CloudFilled.d.ts"
       ],
-      "icons/CloudOff": [
-        "./dist/icons/CloudOff.d.ts"
+      "icons/CloudOffFilled": [
+        "./dist/icons/CloudOffFilled.d.ts"
+      ],
+      "icons/CloudOffOutlined": [
+        "./dist/icons/CloudOffOutlined.d.ts"
       ],
       "icons/CloudOutlined": [
         "./dist/icons/CloudOutlined.d.ts"
       ],
-      "icons/CloudSync": [
-        "./dist/icons/CloudSync.d.ts"
+      "icons/CloudUploadFilled": [
+        "./dist/icons/CloudUploadFilled.d.ts"
       ],
-      "icons/CodeFilled": [
-        "./dist/icons/CodeFilled.d.ts"
+      "icons/CloudUploadOutlined": [
+        "./dist/icons/CloudUploadOutlined.d.ts"
+      ],
+      "icons/CocktailFilled": [
+        "./dist/icons/CocktailFilled.d.ts"
+      ],
+      "icons/CocktailOutlined": [
+        "./dist/icons/CocktailOutlined.d.ts"
+      ],
+      "icons/Code": [
+        "./dist/icons/Code.d.ts"
       ],
       "icons/CodeOff": [
         "./dist/icons/CodeOff.d.ts"
-      ],
-      "icons/CodeOutlined": [
-        "./dist/icons/CodeOutlined.d.ts"
       ],
       "icons/CoffeeFilled": [
         "./dist/icons/CoffeeFilled.d.ts"
@@ -864,11 +946,17 @@
       "icons/CoffeeOutlined": [
         "./dist/icons/CoffeeOutlined.d.ts"
       ],
-      "icons/ColorPaletteFilled": [
-        "./dist/icons/ColorPaletteFilled.d.ts"
+      "icons/CoinFilled": [
+        "./dist/icons/CoinFilled.d.ts"
       ],
-      "icons/ColorPaletteOutlined": [
-        "./dist/icons/ColorPaletteOutlined.d.ts"
+      "icons/CoinOutlined": [
+        "./dist/icons/CoinOutlined.d.ts"
+      ],
+      "icons/CoinsFilled": [
+        "./dist/icons/CoinsFilled.d.ts"
+      ],
+      "icons/CoinsOutlined": [
+        "./dist/icons/CoinsOutlined.d.ts"
       ],
       "icons/CommentFilled": [
         "./dist/icons/CommentFilled.d.ts"
@@ -885,29 +973,14 @@
       "icons/ComputerOutlined": [
         "./dist/icons/ComputerOutlined.d.ts"
       ],
-      "icons/ConfirmationNumberFilled": [
-        "./dist/icons/ConfirmationNumberFilled.d.ts"
-      ],
-      "icons/ConfirmationNumberOutlined": [
-        "./dist/icons/ConfirmationNumberOutlined.d.ts"
-      ],
-      "icons/ConnectedFilled": [
-        "./dist/icons/ConnectedFilled.d.ts"
-      ],
-      "icons/ConnectedOutlined": [
-        "./dist/icons/ConnectedOutlined.d.ts"
-      ],
       "icons/ConstructionFilled": [
         "./dist/icons/ConstructionFilled.d.ts"
       ],
       "icons/ConstructionOutlined": [
         "./dist/icons/ConstructionOutlined.d.ts"
       ],
-      "icons/ContactlessFilled": [
-        "./dist/icons/ContactlessFilled.d.ts"
-      ],
-      "icons/ContactlessOutlined": [
-        "./dist/icons/ContactlessOutlined.d.ts"
+      "icons/Contactless": [
+        "./dist/icons/Contactless.d.ts"
       ],
       "icons/ContactsFilled": [
         "./dist/icons/ContactsFilled.d.ts"
@@ -915,11 +988,8 @@
       "icons/ContactsOutlined": [
         "./dist/icons/ContactsOutlined.d.ts"
       ],
-      "icons/ContrastFilled": [
-        "./dist/icons/ContrastFilled.d.ts"
-      ],
-      "icons/ContrastOutlined": [
-        "./dist/icons/ContrastOutlined.d.ts"
+      "icons/Contrast": [
+        "./dist/icons/Contrast.d.ts"
       ],
       "icons/CookieFilled": [
         "./dist/icons/CookieFilled.d.ts"
@@ -927,11 +997,11 @@
       "icons/CookieOutlined": [
         "./dist/icons/CookieOutlined.d.ts"
       ],
-      "icons/CopyContentFilled": [
-        "./dist/icons/CopyContentFilled.d.ts"
+      "icons/CopyFilled": [
+        "./dist/icons/CopyFilled.d.ts"
       ],
-      "icons/CopyContentOutlined": [
-        "./dist/icons/CopyContentOutlined.d.ts"
+      "icons/CopyOutlined": [
+        "./dist/icons/CopyOutlined.d.ts"
       ],
       "icons/CopyrightFilled": [
         "./dist/icons/CopyrightFilled.d.ts"
@@ -939,77 +1009,47 @@
       "icons/CopyrightOutlined": [
         "./dist/icons/CopyrightOutlined.d.ts"
       ],
-      "icons/CreateFilled": [
-        "./dist/icons/CreateFilled.d.ts"
-      ],
-      "icons/CreateNewFilled": [
-        "./dist/icons/CreateNewFilled.d.ts"
-      ],
-      "icons/CreateNewOutlined": [
-        "./dist/icons/CreateNewOutlined.d.ts"
-      ],
-      "icons/CreateOutlined": [
-        "./dist/icons/CreateOutlined.d.ts"
-      ],
       "icons/CreditCardFilled": [
         "./dist/icons/CreditCardFilled.d.ts"
       ],
       "icons/CreditCardOutlined": [
         "./dist/icons/CreditCardOutlined.d.ts"
       ],
-      "icons/CropFilled": [
-        "./dist/icons/CropFilled.d.ts"
+      "icons/Crop": [
+        "./dist/icons/Crop.d.ts"
       ],
-      "icons/CropFreeFilled": [
-        "./dist/icons/CropFreeFilled.d.ts"
+      "icons/CrossLine": [
+        "./dist/icons/CrossLine.d.ts"
       ],
-      "icons/CropFreeOutlined": [
-        "./dist/icons/CropFreeOutlined.d.ts"
+      "icons/Crosshair": [
+        "./dist/icons/Crosshair.d.ts"
       ],
-      "icons/CropOutlined": [
-        "./dist/icons/CropOutlined.d.ts"
+      "icons/CurrencyBitcoin": [
+        "./dist/icons/CurrencyBitcoin.d.ts"
       ],
-      "icons/CurrencyEuroFilled": [
-        "./dist/icons/CurrencyEuroFilled.d.ts"
+      "icons/CurrencyEuro": [
+        "./dist/icons/CurrencyEuro.d.ts"
       ],
-      "icons/CurrencyEuroOutlined": [
-        "./dist/icons/CurrencyEuroOutlined.d.ts"
+      "icons/CurrencyPound": [
+        "./dist/icons/CurrencyPound.d.ts"
       ],
-      "icons/CurrencyPoundFilled": [
-        "./dist/icons/CurrencyPoundFilled.d.ts"
+      "icons/CurrencyRupee": [
+        "./dist/icons/CurrencyRupee.d.ts"
       ],
-      "icons/CurrencyPoundOutlined": [
-        "./dist/icons/CurrencyPoundOutlined.d.ts"
+      "icons/CurrencyYen": [
+        "./dist/icons/CurrencyYen.d.ts"
       ],
-      "icons/CurrencyRupeeFilled": [
-        "./dist/icons/CurrencyRupeeFilled.d.ts"
+      "icons/CursorFilled": [
+        "./dist/icons/CursorFilled.d.ts"
       ],
-      "icons/CurrencyRupeeOutlined": [
-        "./dist/icons/CurrencyRupeeOutlined.d.ts"
+      "icons/CursorOutlined": [
+        "./dist/icons/CursorOutlined.d.ts"
       ],
-      "icons/CurrencyUSDFilled": [
-        "./dist/icons/CurrencyUSDFilled.d.ts"
+      "icons/CutFilled": [
+        "./dist/icons/CutFilled.d.ts"
       ],
-      "icons/CurrencyUSDOutlined": [
-        "./dist/icons/CurrencyUSDOutlined.d.ts"
-      ],
-      "icons/CurrencyYenFilled": [
-        "./dist/icons/CurrencyYenFilled.d.ts"
-      ],
-      "icons/CurrencyYenOutlined": [
-        "./dist/icons/CurrencyYenOutlined.d.ts"
-      ],
-      "icons/CutContentFilled": [
-        "./dist/icons/CutContentFilled.d.ts"
-      ],
-      "icons/CutContentOutlined": [
-        "./dist/icons/CutContentOutlined.d.ts"
-      ],
-      "icons/DarkModeFilled": [
-        "./dist/icons/DarkModeFilled.d.ts"
-      ],
-      "icons/DarkModeOutlined": [
-        "./dist/icons/DarkModeOutlined.d.ts"
+      "icons/CutOutlined": [
+        "./dist/icons/CutOutlined.d.ts"
       ],
       "icons/DashboardFilled": [
         "./dist/icons/DashboardFilled.d.ts"
@@ -1035,17 +1075,23 @@
       "icons/DeleteOutlined": [
         "./dist/icons/DeleteOutlined.d.ts"
       ],
+      "icons/DeliveryFilled": [
+        "./dist/icons/DeliveryFilled.d.ts"
+      ],
+      "icons/DeliveryOutlined": [
+        "./dist/icons/DeliveryOutlined.d.ts"
+      ],
       "icons/DevicesFilled": [
         "./dist/icons/DevicesFilled.d.ts"
       ],
       "icons/DevicesOutlined": [
         "./dist/icons/DevicesOutlined.d.ts"
       ],
-      "icons/DirectionsBusFilled": [
-        "./dist/icons/DirectionsBusFilled.d.ts"
+      "icons/DiamondFilled": [
+        "./dist/icons/DiamondFilled.d.ts"
       ],
-      "icons/DirectionsBusOutlined": [
-        "./dist/icons/DirectionsBusOutlined.d.ts"
+      "icons/DiamondOutlined": [
+        "./dist/icons/DiamondOutlined.d.ts"
       ],
       "icons/DnsFilled": [
         "./dist/icons/DnsFilled.d.ts"
@@ -1053,17 +1099,11 @@
       "icons/DnsOutlined": [
         "./dist/icons/DnsOutlined.d.ts"
       ],
-      "icons/DoNotDisturbFilled": [
-        "./dist/icons/DoNotDisturbFilled.d.ts"
+      "icons/DonutChart": [
+        "./dist/icons/DonutChart.d.ts"
       ],
-      "icons/DoNotDisturbOutlined": [
-        "./dist/icons/DoNotDisturbOutlined.d.ts"
-      ],
-      "icons/DownloadFilled": [
-        "./dist/icons/DownloadFilled.d.ts"
-      ],
-      "icons/DownloadOutlined": [
-        "./dist/icons/DownloadOutlined.d.ts"
+      "icons/Download": [
+        "./dist/icons/Download.d.ts"
       ],
       "icons/DraftsFilled": [
         "./dist/icons/DraftsFilled.d.ts"
@@ -1074,11 +1114,59 @@
       "icons/DragHandle": [
         "./dist/icons/DragHandle.d.ts"
       ],
-      "icons/EmojiEmotionsFilled": [
-        "./dist/icons/EmojiEmotionsFilled.d.ts"
+      "icons/DrinkFilled": [
+        "./dist/icons/DrinkFilled.d.ts"
       ],
-      "icons/EmojiEmotionsOutlined": [
-        "./dist/icons/EmojiEmotionsOutlined.d.ts"
+      "icons/DrinkOutlined": [
+        "./dist/icons/DrinkOutlined.d.ts"
+      ],
+      "icons/DumbbellFilled": [
+        "./dist/icons/DumbbellFilled.d.ts"
+      ],
+      "icons/DumbbellOutlined": [
+        "./dist/icons/DumbbellOutlined.d.ts"
+      ],
+      "icons/EditFilled": [
+        "./dist/icons/EditFilled.d.ts"
+      ],
+      "icons/EditNoteFilled": [
+        "./dist/icons/EditNoteFilled.d.ts"
+      ],
+      "icons/EditNoteOutlined": [
+        "./dist/icons/EditNoteOutlined.d.ts"
+      ],
+      "icons/EditOutlined": [
+        "./dist/icons/EditOutlined.d.ts"
+      ],
+      "icons/EggFilled": [
+        "./dist/icons/EggFilled.d.ts"
+      ],
+      "icons/EggOutlined": [
+        "./dist/icons/EggOutlined.d.ts"
+      ],
+      "icons/ElderlyFilled": [
+        "./dist/icons/ElderlyFilled.d.ts"
+      ],
+      "icons/ElderlyOutlined": [
+        "./dist/icons/ElderlyOutlined.d.ts"
+      ],
+      "icons/EmojiFilled": [
+        "./dist/icons/EmojiFilled.d.ts"
+      ],
+      "icons/EmojiOutlined": [
+        "./dist/icons/EmojiOutlined.d.ts"
+      ],
+      "icons/EraserFilled": [
+        "./dist/icons/EraserFilled.d.ts"
+      ],
+      "icons/EraserOutlined": [
+        "./dist/icons/EraserOutlined.d.ts"
+      ],
+      "icons/ErrorFilled": [
+        "./dist/icons/ErrorFilled.d.ts"
+      ],
+      "icons/ErrorOutlined": [
+        "./dist/icons/ErrorOutlined.d.ts"
       ],
       "icons/EventFilled": [
         "./dist/icons/EventFilled.d.ts"
@@ -1086,17 +1174,23 @@
       "icons/EventOutlined": [
         "./dist/icons/EventOutlined.d.ts"
       ],
+      "icons/EventRepeatFilled": [
+        "./dist/icons/EventRepeatFilled.d.ts"
+      ],
+      "icons/EventRepeatOutlined": [
+        "./dist/icons/EventRepeatOutlined.d.ts"
+      ],
       "icons/ExploreFilled": [
         "./dist/icons/ExploreFilled.d.ts"
       ],
       "icons/ExploreOutlined": [
         "./dist/icons/ExploreOutlined.d.ts"
       ],
-      "icons/ExternalLinkFilled": [
-        "./dist/icons/ExternalLinkFilled.d.ts"
+      "icons/ExtendedLine": [
+        "./dist/icons/ExtendedLine.d.ts"
       ],
-      "icons/ExternalLinkOutlined": [
-        "./dist/icons/ExternalLinkOutlined.d.ts"
+      "icons/ExternalLink": [
+        "./dist/icons/ExternalLink.d.ts"
       ],
       "icons/FactCheckFilled": [
         "./dist/icons/FactCheckFilled.d.ts"
@@ -1104,11 +1198,29 @@
       "icons/FactCheckOutlined": [
         "./dist/icons/FactCheckOutlined.d.ts"
       ],
-      "icons/FastForward": [
-        "./dist/icons/FastForward.d.ts"
+      "icons/FamilyFilled": [
+        "./dist/icons/FamilyFilled.d.ts"
       ],
-      "icons/FastRewind": [
-        "./dist/icons/FastRewind.d.ts"
+      "icons/FamilyOutlined": [
+        "./dist/icons/FamilyOutlined.d.ts"
+      ],
+      "icons/FastForwardFilled": [
+        "./dist/icons/FastForwardFilled.d.ts"
+      ],
+      "icons/FastForwardOutlined": [
+        "./dist/icons/FastForwardOutlined.d.ts"
+      ],
+      "icons/FastRewindFilled": [
+        "./dist/icons/FastRewindFilled.d.ts"
+      ],
+      "icons/FastRewindOutlined": [
+        "./dist/icons/FastRewindOutlined.d.ts"
+      ],
+      "icons/FaucetFilled": [
+        "./dist/icons/FaucetFilled.d.ts"
+      ],
+      "icons/FaucetOutlined": [
+        "./dist/icons/FaucetOutlined.d.ts"
       ],
       "icons/FavoriteFilled": [
         "./dist/icons/FavoriteFilled.d.ts"
@@ -1116,26 +1228,38 @@
       "icons/FavoriteOutlined": [
         "./dist/icons/FavoriteOutlined.d.ts"
       ],
+      "icons/FibRetracement": [
+        "./dist/icons/FibRetracement.d.ts"
+      ],
+      "icons/FileDownloadFilled": [
+        "./dist/icons/FileDownloadFilled.d.ts"
+      ],
+      "icons/FileDownloadOutlined": [
+        "./dist/icons/FileDownloadOutlined.d.ts"
+      ],
       "icons/FileFilled": [
         "./dist/icons/FileFilled.d.ts"
       ],
       "icons/FileOutlined": [
         "./dist/icons/FileOutlined.d.ts"
       ],
-      "icons/FilterAltFilled": [
-        "./dist/icons/FilterAltFilled.d.ts"
+      "icons/FileTextFilled": [
+        "./dist/icons/FileTextFilled.d.ts"
       ],
-      "icons/FilterAltOutlined": [
-        "./dist/icons/FilterAltOutlined.d.ts"
+      "icons/FileTextOutlined": [
+        "./dist/icons/FileTextOutlined.d.ts"
       ],
-      "icons/FilterDramaFilled": [
-        "./dist/icons/FilterDramaFilled.d.ts"
+      "icons/FileUploadFilled": [
+        "./dist/icons/FileUploadFilled.d.ts"
       ],
-      "icons/FilterDramaOutlined": [
-        "./dist/icons/FilterDramaOutlined.d.ts"
+      "icons/FileUploadOutlined": [
+        "./dist/icons/FileUploadOutlined.d.ts"
       ],
       "icons/FilterFilled": [
         "./dist/icons/FilterFilled.d.ts"
+      ],
+      "icons/FilterList": [
+        "./dist/icons/FilterList.d.ts"
       ],
       "icons/FilterOutlined": [
         "./dist/icons/FilterOutlined.d.ts"
@@ -1152,6 +1276,24 @@
       "icons/FlagOutlined": [
         "./dist/icons/FlagOutlined.d.ts"
       ],
+      "icons/FlightFilled": [
+        "./dist/icons/FlightFilled.d.ts"
+      ],
+      "icons/FlightOutlined": [
+        "./dist/icons/FlightOutlined.d.ts"
+      ],
+      "icons/FlowerFilled": [
+        "./dist/icons/FlowerFilled.d.ts"
+      ],
+      "icons/FlowerOutlined": [
+        "./dist/icons/FlowerOutlined.d.ts"
+      ],
+      "icons/FolderAddFilled": [
+        "./dist/icons/FolderAddFilled.d.ts"
+      ],
+      "icons/FolderAddOutlined": [
+        "./dist/icons/FolderAddOutlined.d.ts"
+      ],
       "icons/FolderFilled": [
         "./dist/icons/FolderFilled.d.ts"
       ],
@@ -1167,26 +1309,53 @@
       "icons/FormatAlignRight": [
         "./dist/icons/FormatAlignRight.d.ts"
       ],
+      "icons/FormatBold": [
+        "./dist/icons/FormatBold.d.ts"
+      ],
+      "icons/FormatItalic": [
+        "./dist/icons/FormatItalic.d.ts"
+      ],
       "icons/FormatListNumbered": [
         "./dist/icons/FormatListNumbered.d.ts"
       ],
-      "icons/FormatQuote": [
-        "./dist/icons/FormatQuote.d.ts"
+      "icons/FormatQuoteFilled": [
+        "./dist/icons/FormatQuoteFilled.d.ts"
+      ],
+      "icons/FormatQuoteOutlined": [
+        "./dist/icons/FormatQuoteOutlined.d.ts"
+      ],
+      "icons/FormatUnderlined": [
+        "./dist/icons/FormatUnderlined.d.ts"
       ],
       "icons/Forward": [
         "./dist/icons/Forward.d.ts"
       ],
-      "icons/FullScreenCloseFilled": [
-        "./dist/icons/FullScreenCloseFilled.d.ts"
+      "icons/FridgeFilled": [
+        "./dist/icons/FridgeFilled.d.ts"
       ],
-      "icons/FullScreenCloseOutlined": [
-        "./dist/icons/FullScreenCloseOutlined.d.ts"
+      "icons/FridgeOutlined": [
+        "./dist/icons/FridgeOutlined.d.ts"
       ],
-      "icons/FullScreenFilled": [
-        "./dist/icons/FullScreenFilled.d.ts"
+      "icons/FuelFilled": [
+        "./dist/icons/FuelFilled.d.ts"
       ],
-      "icons/FullScreenOutlined": [
-        "./dist/icons/FullScreenOutlined.d.ts"
+      "icons/FuelOutlined": [
+        "./dist/icons/FuelOutlined.d.ts"
+      ],
+      "icons/Fullscreen": [
+        "./dist/icons/Fullscreen.d.ts"
+      ],
+      "icons/FullscreenExit": [
+        "./dist/icons/FullscreenExit.d.ts"
+      ],
+      "icons/Functions": [
+        "./dist/icons/Functions.d.ts"
+      ],
+      "icons/GavelFilled": [
+        "./dist/icons/GavelFilled.d.ts"
+      ],
+      "icons/GavelOutlined": [
+        "./dist/icons/GavelOutlined.d.ts"
       ],
       "icons/GiftFilled": [
         "./dist/icons/GiftFilled.d.ts"
@@ -1194,11 +1363,32 @@
       "icons/GiftOutlined": [
         "./dist/icons/GiftOutlined.d.ts"
       ],
+      "icons/Grid": [
+        "./dist/icons/Grid.d.ts"
+      ],
+      "icons/GridViewFilled": [
+        "./dist/icons/GridViewFilled.d.ts"
+      ],
+      "icons/GridViewOutlined": [
+        "./dist/icons/GridViewOutlined.d.ts"
+      ],
       "icons/GroupsFilled": [
         "./dist/icons/GroupsFilled.d.ts"
       ],
       "icons/GroupsOutlined": [
         "./dist/icons/GroupsOutlined.d.ts"
+      ],
+      "icons/HandHeartFilled": [
+        "./dist/icons/HandHeartFilled.d.ts"
+      ],
+      "icons/HandHeartOutlined": [
+        "./dist/icons/HandHeartOutlined.d.ts"
+      ],
+      "icons/Handshake": [
+        "./dist/icons/Handshake.d.ts"
+      ],
+      "icons/Hanger": [
+        "./dist/icons/Hanger.d.ts"
       ],
       "icons/HeadphonesFilled": [
         "./dist/icons/HeadphonesFilled.d.ts"
@@ -1212,6 +1402,12 @@
       "icons/HelpOutlined": [
         "./dist/icons/HelpOutlined.d.ts"
       ],
+      "icons/HikingFilled": [
+        "./dist/icons/HikingFilled.d.ts"
+      ],
+      "icons/HikingOutlined": [
+        "./dist/icons/HikingOutlined.d.ts"
+      ],
       "icons/History": [
         "./dist/icons/History.d.ts"
       ],
@@ -1220,6 +1416,21 @@
       ],
       "icons/HomeOutlined": [
         "./dist/icons/HomeOutlined.d.ts"
+      ],
+      "icons/HomeWorkFilled": [
+        "./dist/icons/HomeWorkFilled.d.ts"
+      ],
+      "icons/HomeWorkOutlined": [
+        "./dist/icons/HomeWorkOutlined.d.ts"
+      ],
+      "icons/HorizontalLine": [
+        "./dist/icons/HorizontalLine.d.ts"
+      ],
+      "icons/HospitalFilled": [
+        "./dist/icons/HospitalFilled.d.ts"
+      ],
+      "icons/HospitalOutlined": [
+        "./dist/icons/HospitalOutlined.d.ts"
       ],
       "icons/HotelFilled": [
         "./dist/icons/HotelFilled.d.ts"
@@ -1233,11 +1444,32 @@
       "icons/HourglassOutlined": [
         "./dist/icons/HourglassOutlined.d.ts"
       ],
+      "icons/IdCardFilled": [
+        "./dist/icons/IdCardFilled.d.ts"
+      ],
+      "icons/IdCardOutlined": [
+        "./dist/icons/IdCardOutlined.d.ts"
+      ],
       "icons/ImageFilled": [
         "./dist/icons/ImageFilled.d.ts"
       ],
       "icons/ImageOutlined": [
         "./dist/icons/ImageOutlined.d.ts"
+      ],
+      "icons/InboxFilled": [
+        "./dist/icons/InboxFilled.d.ts"
+      ],
+      "icons/InboxOutlined": [
+        "./dist/icons/InboxOutlined.d.ts"
+      ],
+      "icons/IndeterminateCheckBoxFilled": [
+        "./dist/icons/IndeterminateCheckBoxFilled.d.ts"
+      ],
+      "icons/IndeterminateCheckBoxOutlined": [
+        "./dist/icons/IndeterminateCheckBoxOutlined.d.ts"
+      ],
+      "icons/Indicator": [
+        "./dist/icons/Indicator.d.ts"
       ],
       "icons/InfoFilled": [
         "./dist/icons/InfoFilled.d.ts"
@@ -1245,11 +1477,29 @@
       "icons/InfoOutlined": [
         "./dist/icons/InfoOutlined.d.ts"
       ],
+      "icons/InsightsFilled": [
+        "./dist/icons/InsightsFilled.d.ts"
+      ],
+      "icons/InsightsOutlined": [
+        "./dist/icons/InsightsOutlined.d.ts"
+      ],
+      "icons/JournalFilled": [
+        "./dist/icons/JournalFilled.d.ts"
+      ],
+      "icons/JournalOutlined": [
+        "./dist/icons/JournalOutlined.d.ts"
+      ],
       "icons/KeyFilled": [
         "./dist/icons/KeyFilled.d.ts"
       ],
       "icons/KeyOutlined": [
         "./dist/icons/KeyOutlined.d.ts"
+      ],
+      "icons/KeyboardFilled": [
+        "./dist/icons/KeyboardFilled.d.ts"
+      ],
+      "icons/KeyboardOutlined": [
+        "./dist/icons/KeyboardOutlined.d.ts"
       ],
       "icons/LanFilled": [
         "./dist/icons/LanFilled.d.ts"
@@ -1257,14 +1507,23 @@
       "icons/LanOutlined": [
         "./dist/icons/LanOutlined.d.ts"
       ],
-      "icons/LanguageFilled": [
-        "./dist/icons/LanguageFilled.d.ts"
+      "icons/Language": [
+        "./dist/icons/Language.d.ts"
       ],
-      "icons/LanguageOutlined": [
-        "./dist/icons/LanguageOutlined.d.ts"
+      "icons/LaptopFilled": [
+        "./dist/icons/LaptopFilled.d.ts"
+      ],
+      "icons/LaptopOutlined": [
+        "./dist/icons/LaptopOutlined.d.ts"
       ],
       "icons/LastPage": [
         "./dist/icons/LastPage.d.ts"
+      ],
+      "icons/LaundryFilled": [
+        "./dist/icons/LaundryFilled.d.ts"
+      ],
+      "icons/LaundryOutlined": [
+        "./dist/icons/LaundryOutlined.d.ts"
       ],
       "icons/LayersFilled": [
         "./dist/icons/LayersFilled.d.ts"
@@ -1272,29 +1531,17 @@
       "icons/LayersOutlined": [
         "./dist/icons/LayersOutlined.d.ts"
       ],
-      "icons/LightModeFilled": [
-        "./dist/icons/LightModeFilled.d.ts"
+      "icons/LineChart": [
+        "./dist/icons/LineChart.d.ts"
       ],
-      "icons/LightModeOutlined": [
-        "./dist/icons/LightModeOutlined.d.ts"
-      ],
-      "icons/LinkFilled": [
-        "./dist/icons/LinkFilled.d.ts"
+      "icons/Link": [
+        "./dist/icons/Link.d.ts"
       ],
       "icons/LinkOff": [
         "./dist/icons/LinkOff.d.ts"
       ],
-      "icons/LinkOutlined": [
-        "./dist/icons/LinkOutlined.d.ts"
-      ],
       "icons/Loader": [
         "./dist/icons/Loader.d.ts"
-      ],
-      "icons/LocalOfferFilled": [
-        "./dist/icons/LocalOfferFilled.d.ts"
-      ],
-      "icons/LocalOfferOutlined": [
-        "./dist/icons/LocalOfferOutlined.d.ts"
       ],
       "icons/LocationFilled": [
         "./dist/icons/LocationFilled.d.ts"
@@ -1302,11 +1549,41 @@
       "icons/LocationOutlined": [
         "./dist/icons/LocationOutlined.d.ts"
       ],
-      "icons/LogoutFilled": [
-        "./dist/icons/LogoutFilled.d.ts"
+      "icons/LockClockFilled": [
+        "./dist/icons/LockClockFilled.d.ts"
       ],
-      "icons/LogoutOutlined": [
-        "./dist/icons/LogoutOutlined.d.ts"
+      "icons/LockClockOutlined": [
+        "./dist/icons/LockClockOutlined.d.ts"
+      ],
+      "icons/LockFilled": [
+        "./dist/icons/LockFilled.d.ts"
+      ],
+      "icons/LockOpenFilled": [
+        "./dist/icons/LockOpenFilled.d.ts"
+      ],
+      "icons/LockOpenOutlined": [
+        "./dist/icons/LockOpenOutlined.d.ts"
+      ],
+      "icons/LockOutlined": [
+        "./dist/icons/LockOutlined.d.ts"
+      ],
+      "icons/Login": [
+        "./dist/icons/Login.d.ts"
+      ],
+      "icons/Logout": [
+        "./dist/icons/Logout.d.ts"
+      ],
+      "icons/LongPositionFilled": [
+        "./dist/icons/LongPositionFilled.d.ts"
+      ],
+      "icons/LongPositionOutlined": [
+        "./dist/icons/LongPositionOutlined.d.ts"
+      ],
+      "icons/MagnetFilled": [
+        "./dist/icons/MagnetFilled.d.ts"
+      ],
+      "icons/MagnetOutlined": [
+        "./dist/icons/MagnetOutlined.d.ts"
       ],
       "icons/MailFilled": [
         "./dist/icons/MailFilled.d.ts"
@@ -1320,44 +1597,83 @@
       "icons/MapOutlined": [
         "./dist/icons/MapOutlined.d.ts"
       ],
-      "icons/MenuBookFilled": [
-        "./dist/icons/MenuBookFilled.d.ts"
+      "icons/MedicalKitFilled": [
+        "./dist/icons/MedicalKitFilled.d.ts"
       ],
-      "icons/MenuBookOutlined": [
-        "./dist/icons/MenuBookOutlined.d.ts"
+      "icons/MedicalKitOutlined": [
+        "./dist/icons/MedicalKitOutlined.d.ts"
       ],
-      "icons/MenuFilled": [
-        "./dist/icons/MenuFilled.d.ts"
+      "icons/MeditationFilled": [
+        "./dist/icons/MeditationFilled.d.ts"
       ],
-      "icons/MenuOutlined": [
-        "./dist/icons/MenuOutlined.d.ts"
+      "icons/MeditationOutlined": [
+        "./dist/icons/MeditationOutlined.d.ts"
       ],
-      "icons/Mic": [
-        "./dist/icons/Mic.d.ts"
+      "icons/Menu": [
+        "./dist/icons/Menu.d.ts"
       ],
-      "icons/Moon": [
-        "./dist/icons/Moon.d.ts"
+      "icons/MenuOpen": [
+        "./dist/icons/MenuOpen.d.ts"
       ],
-      "icons/MoreHorizFilled": [
-        "./dist/icons/MoreHorizFilled.d.ts"
+      "icons/Merge": [
+        "./dist/icons/Merge.d.ts"
       ],
-      "icons/MoreHorizOutlined": [
-        "./dist/icons/MoreHorizOutlined.d.ts"
+      "icons/MicFilled": [
+        "./dist/icons/MicFilled.d.ts"
+      ],
+      "icons/MicOffFilled": [
+        "./dist/icons/MicOffFilled.d.ts"
+      ],
+      "icons/MicOffOutlined": [
+        "./dist/icons/MicOffOutlined.d.ts"
+      ],
+      "icons/MicOutlined": [
+        "./dist/icons/MicOutlined.d.ts"
+      ],
+      "icons/MicroscopeFilled": [
+        "./dist/icons/MicroscopeFilled.d.ts"
+      ],
+      "icons/MicroscopeOutlined": [
+        "./dist/icons/MicroscopeOutlined.d.ts"
+      ],
+      "icons/MoonFilled": [
+        "./dist/icons/MoonFilled.d.ts"
+      ],
+      "icons/MoonOutlined": [
+        "./dist/icons/MoonOutlined.d.ts"
+      ],
+      "icons/MoreHoriz": [
+        "./dist/icons/MoreHoriz.d.ts"
       ],
       "icons/MoreTime": [
         "./dist/icons/MoreTime.d.ts"
       ],
-      "icons/MoreVertFilled": [
-        "./dist/icons/MoreVertFilled.d.ts"
+      "icons/MoreVert": [
+        "./dist/icons/MoreVert.d.ts"
       ],
-      "icons/MoreVertOutlined": [
-        "./dist/icons/MoreVertOutlined.d.ts"
+      "icons/MotorcycleFilled": [
+        "./dist/icons/MotorcycleFilled.d.ts"
+      ],
+      "icons/MotorcycleOutlined": [
+        "./dist/icons/MotorcycleOutlined.d.ts"
+      ],
+      "icons/MouseFilled": [
+        "./dist/icons/MouseFilled.d.ts"
+      ],
+      "icons/MouseOutlined": [
+        "./dist/icons/MouseOutlined.d.ts"
       ],
       "icons/MovieFilled": [
         "./dist/icons/MovieFilled.d.ts"
       ],
       "icons/MovieOutlined": [
         "./dist/icons/MovieOutlined.d.ts"
+      ],
+      "icons/MultiChartFilled": [
+        "./dist/icons/MultiChartFilled.d.ts"
+      ],
+      "icons/MultiChartOutlined": [
+        "./dist/icons/MultiChartOutlined.d.ts"
       ],
       "icons/MusicFilled": [
         "./dist/icons/MusicFilled.d.ts"
@@ -1377,14 +1693,41 @@
       "icons/NoteOutlined": [
         "./dist/icons/NoteOutlined.d.ts"
       ],
+      "icons/NotificationsActiveFilled": [
+        "./dist/icons/NotificationsActiveFilled.d.ts"
+      ],
+      "icons/NotificationsActiveOutlined": [
+        "./dist/icons/NotificationsActiveOutlined.d.ts"
+      ],
       "icons/NotificationsFilled": [
         "./dist/icons/NotificationsFilled.d.ts"
+      ],
+      "icons/NotificationsOffFilled": [
+        "./dist/icons/NotificationsOffFilled.d.ts"
+      ],
+      "icons/NotificationsOffOutlined": [
+        "./dist/icons/NotificationsOffOutlined.d.ts"
       ],
       "icons/NotificationsOutlined": [
         "./dist/icons/NotificationsOutlined.d.ts"
       ],
-      "icons/OfflineBolt": [
-        "./dist/icons/OfflineBolt.d.ts"
+      "icons/OfflineBoltFilled": [
+        "./dist/icons/OfflineBoltFilled.d.ts"
+      ],
+      "icons/OfflineBoltOutlined": [
+        "./dist/icons/OfflineBoltOutlined.d.ts"
+      ],
+      "icons/OpenFull": [
+        "./dist/icons/OpenFull.d.ts"
+      ],
+      "icons/PaletteFilled": [
+        "./dist/icons/PaletteFilled.d.ts"
+      ],
+      "icons/PaletteOutlined": [
+        "./dist/icons/PaletteOutlined.d.ts"
+      ],
+      "icons/ParallelChannel": [
+        "./dist/icons/ParallelChannel.d.ts"
       ],
       "icons/PasswordFilled": [
         "./dist/icons/PasswordFilled.d.ts"
@@ -1392,14 +1735,26 @@
       "icons/PasswordOutlined": [
         "./dist/icons/PasswordOutlined.d.ts"
       ],
-      "icons/PasteContentFilled": [
-        "./dist/icons/PasteContentFilled.d.ts"
+      "icons/PasteFilled": [
+        "./dist/icons/PasteFilled.d.ts"
       ],
-      "icons/PasteContentOutlined": [
-        "./dist/icons/PasteContentOutlined.d.ts"
+      "icons/PasteOutlined": [
+        "./dist/icons/PasteOutlined.d.ts"
       ],
-      "icons/Pause": [
-        "./dist/icons/Pause.d.ts"
+      "icons/PauseFilled": [
+        "./dist/icons/PauseFilled.d.ts"
+      ],
+      "icons/PauseOutlined": [
+        "./dist/icons/PauseOutlined.d.ts"
+      ],
+      "icons/PenFilled": [
+        "./dist/icons/PenFilled.d.ts"
+      ],
+      "icons/PenOutlined": [
+        "./dist/icons/PenOutlined.d.ts"
+      ],
+      "icons/Percent": [
+        "./dist/icons/Percent.d.ts"
       ],
       "icons/PersonAddFilled": [
         "./dist/icons/PersonAddFilled.d.ts"
@@ -1413,11 +1768,59 @@
       "icons/PersonOutlined": [
         "./dist/icons/PersonOutlined.d.ts"
       ],
-      "icons/Play": [
-        "./dist/icons/Play.d.ts"
+      "icons/PersonRemoveFilled": [
+        "./dist/icons/PersonRemoveFilled.d.ts"
+      ],
+      "icons/PersonRemoveOutlined": [
+        "./dist/icons/PersonRemoveOutlined.d.ts"
+      ],
+      "icons/PetsFilled": [
+        "./dist/icons/PetsFilled.d.ts"
+      ],
+      "icons/PetsOutlined": [
+        "./dist/icons/PetsOutlined.d.ts"
+      ],
+      "icons/PieChartFilled": [
+        "./dist/icons/PieChartFilled.d.ts"
+      ],
+      "icons/PieChartOutlined": [
+        "./dist/icons/PieChartOutlined.d.ts"
+      ],
+      "icons/PiggyBankFilled": [
+        "./dist/icons/PiggyBankFilled.d.ts"
+      ],
+      "icons/PiggyBankOutlined": [
+        "./dist/icons/PiggyBankOutlined.d.ts"
+      ],
+      "icons/PillFilled": [
+        "./dist/icons/PillFilled.d.ts"
+      ],
+      "icons/PillOutlined": [
+        "./dist/icons/PillOutlined.d.ts"
+      ],
+      "icons/PlayFilled": [
+        "./dist/icons/PlayFilled.d.ts"
+      ],
+      "icons/PlayOutlined": [
+        "./dist/icons/PlayOutlined.d.ts"
+      ],
+      "icons/PointerFilled": [
+        "./dist/icons/PointerFilled.d.ts"
+      ],
+      "icons/PointerOutlined": [
+        "./dist/icons/PointerOutlined.d.ts"
+      ],
+      "icons/Polyline": [
+        "./dist/icons/Polyline.d.ts"
       ],
       "icons/Power": [
         "./dist/icons/Power.d.ts"
+      ],
+      "icons/PriceChangeFilled": [
+        "./dist/icons/PriceChangeFilled.d.ts"
+      ],
+      "icons/PriceChangeOutlined": [
+        "./dist/icons/PriceChangeOutlined.d.ts"
       ],
       "icons/PrintFilled": [
         "./dist/icons/PrintFilled.d.ts"
@@ -1437,26 +1840,38 @@
       "icons/QrCodeOutlined": [
         "./dist/icons/QrCodeOutlined.d.ts"
       ],
-      "icons/QuizFilled": [
-        "./dist/icons/QuizFilled.d.ts"
+      "icons/QueryStats": [
+        "./dist/icons/QueryStats.d.ts"
       ],
-      "icons/QuizOutlined": [
-        "./dist/icons/QuizOutlined.d.ts"
+      "icons/RadioChecked": [
+        "./dist/icons/RadioChecked.d.ts"
       ],
-      "icons/RadioButtonChecked": [
-        "./dist/icons/RadioButtonChecked.d.ts"
+      "icons/RadioUnchecked": [
+        "./dist/icons/RadioUnchecked.d.ts"
+      ],
+      "icons/Ray": [
+        "./dist/icons/Ray.d.ts"
       ],
       "icons/ReceiptFilled": [
         "./dist/icons/ReceiptFilled.d.ts"
       ],
+      "icons/ReceiptLongFilled": [
+        "./dist/icons/ReceiptLongFilled.d.ts"
+      ],
+      "icons/ReceiptLongOutlined": [
+        "./dist/icons/ReceiptLongOutlined.d.ts"
+      ],
       "icons/ReceiptOutlined": [
         "./dist/icons/ReceiptOutlined.d.ts"
       ],
-      "icons/Redeem": [
-        "./dist/icons/Redeem.d.ts"
-      ],
       "icons/Redo": [
         "./dist/icons/Redo.d.ts"
+      ],
+      "icons/Refresh": [
+        "./dist/icons/Refresh.d.ts"
+      ],
+      "icons/Remove": [
+        "./dist/icons/Remove.d.ts"
       ],
       "icons/RemoveCircleFilled": [
         "./dist/icons/RemoveCircleFilled.d.ts"
@@ -1464,11 +1879,11 @@
       "icons/RemoveCircleOutlined": [
         "./dist/icons/RemoveCircleOutlined.d.ts"
       ],
-      "icons/RemoveFilled": [
-        "./dist/icons/RemoveFilled.d.ts"
+      "icons/Repeat": [
+        "./dist/icons/Repeat.d.ts"
       ],
-      "icons/RemoveOutlined": [
-        "./dist/icons/RemoveOutlined.d.ts"
+      "icons/Replay": [
+        "./dist/icons/Replay.d.ts"
       ],
       "icons/Reply": [
         "./dist/icons/Reply.d.ts"
@@ -1476,14 +1891,26 @@
       "icons/ReplyAll": [
         "./dist/icons/ReplyAll.d.ts"
       ],
+      "icons/ReportFilled": [
+        "./dist/icons/ReportFilled.d.ts"
+      ],
+      "icons/ReportOutlined": [
+        "./dist/icons/ReportOutlined.d.ts"
+      ],
       "icons/RestaurantFilled": [
         "./dist/icons/RestaurantFilled.d.ts"
       ],
       "icons/RestaurantOutlined": [
         "./dist/icons/RestaurantOutlined.d.ts"
       ],
-      "icons/Restore": [
-        "./dist/icons/Restore.d.ts"
+      "icons/Return": [
+        "./dist/icons/Return.d.ts"
+      ],
+      "icons/RobotFilled": [
+        "./dist/icons/RobotFilled.d.ts"
+      ],
+      "icons/RobotOutlined": [
+        "./dist/icons/RobotOutlined.d.ts"
       ],
       "icons/RouteFilled": [
         "./dist/icons/RouteFilled.d.ts"
@@ -1491,11 +1918,20 @@
       "icons/RouteOutlined": [
         "./dist/icons/RouteOutlined.d.ts"
       ],
-      "icons/RssFeedFilled": [
-        "./dist/icons/RssFeedFilled.d.ts"
+      "icons/RssFeed": [
+        "./dist/icons/RssFeed.d.ts"
       ],
-      "icons/RssFeedOutlined": [
-        "./dist/icons/RssFeedOutlined.d.ts"
+      "icons/RulerFilled": [
+        "./dist/icons/RulerFilled.d.ts"
+      ],
+      "icons/RulerOutlined": [
+        "./dist/icons/RulerOutlined.d.ts"
+      ],
+      "icons/SanitizerFilled": [
+        "./dist/icons/SanitizerFilled.d.ts"
+      ],
+      "icons/SanitizerOutlined": [
+        "./dist/icons/SanitizerOutlined.d.ts"
       ],
       "icons/SaveFilled": [
         "./dist/icons/SaveFilled.d.ts"
@@ -1509,6 +1945,12 @@
       "icons/SchemaOutlined": [
         "./dist/icons/SchemaOutlined.d.ts"
       ],
+      "icons/SchoolFilled": [
+        "./dist/icons/SchoolFilled.d.ts"
+      ],
+      "icons/SchoolOutlined": [
+        "./dist/icons/SchoolOutlined.d.ts"
+      ],
       "icons/ScreenShareFilled": [
         "./dist/icons/ScreenShareFilled.d.ts"
       ],
@@ -1521,11 +1963,14 @@
       "icons/SdCardOutlined": [
         "./dist/icons/SdCardOutlined.d.ts"
       ],
-      "icons/SearchFilled": [
-        "./dist/icons/SearchFilled.d.ts"
+      "icons/Search": [
+        "./dist/icons/Search.d.ts"
       ],
-      "icons/SearchOutlined": [
-        "./dist/icons/SearchOutlined.d.ts"
+      "icons/SeatFilled": [
+        "./dist/icons/SeatFilled.d.ts"
+      ],
+      "icons/SeatOutlined": [
+        "./dist/icons/SeatOutlined.d.ts"
       ],
       "icons/Select": [
         "./dist/icons/Select.d.ts"
@@ -1541,6 +1986,9 @@
       ],
       "icons/SettingsOutlined": [
         "./dist/icons/SettingsOutlined.d.ts"
+      ],
+      "icons/ShapeRectangle": [
+        "./dist/icons/ShapeRectangle.d.ts"
       ],
       "icons/ShareFilled": [
         "./dist/icons/ShareFilled.d.ts"
@@ -1560,20 +2008,47 @@
       "icons/ShoppingBagOutlined": [
         "./dist/icons/ShoppingBagOutlined.d.ts"
       ],
-      "icons/SkipNext": [
-        "./dist/icons/SkipNext.d.ts"
+      "icons/ShortPositionFilled": [
+        "./dist/icons/ShortPositionFilled.d.ts"
       ],
-      "icons/SkipPrevious": [
-        "./dist/icons/SkipPrevious.d.ts"
+      "icons/ShortPositionOutlined": [
+        "./dist/icons/ShortPositionOutlined.d.ts"
       ],
-      "icons/SortFilled": [
-        "./dist/icons/SortFilled.d.ts"
+      "icons/SkipNextFilled": [
+        "./dist/icons/SkipNextFilled.d.ts"
       ],
-      "icons/SortOutlined": [
-        "./dist/icons/SortOutlined.d.ts"
+      "icons/SkipNextOutlined": [
+        "./dist/icons/SkipNextOutlined.d.ts"
+      ],
+      "icons/SkipPreviousFilled": [
+        "./dist/icons/SkipPreviousFilled.d.ts"
+      ],
+      "icons/SkipPreviousOutlined": [
+        "./dist/icons/SkipPreviousOutlined.d.ts"
+      ],
+      "icons/SmartphoneFilled": [
+        "./dist/icons/SmartphoneFilled.d.ts"
+      ],
+      "icons/SmartphoneOutlined": [
+        "./dist/icons/SmartphoneOutlined.d.ts"
+      ],
+      "icons/SortAsc": [
+        "./dist/icons/SortAsc.d.ts"
+      ],
+      "icons/SortDesc": [
+        "./dist/icons/SortDesc.d.ts"
+      ],
+      "icons/SpaFilled": [
+        "./dist/icons/SpaFilled.d.ts"
+      ],
+      "icons/SpaOutlined": [
+        "./dist/icons/SpaOutlined.d.ts"
       ],
       "icons/Spellcheck": [
         "./dist/icons/Spellcheck.d.ts"
+      ],
+      "icons/Split": [
+        "./dist/icons/Split.d.ts"
       ],
       "icons/SportsSoccerFilled": [
         "./dist/icons/SportsSoccerFilled.d.ts"
@@ -1581,14 +2056,26 @@
       "icons/SportsSoccerOutlined": [
         "./dist/icons/SportsSoccerOutlined.d.ts"
       ],
+      "icons/SquareFilled": [
+        "./dist/icons/SquareFilled.d.ts"
+      ],
+      "icons/SquareOutlined": [
+        "./dist/icons/SquareOutlined.d.ts"
+      ],
       "icons/StarFilled": [
         "./dist/icons/StarFilled.d.ts"
+      ],
+      "icons/StarHalf": [
+        "./dist/icons/StarHalf.d.ts"
       ],
       "icons/StarOutlined": [
         "./dist/icons/StarOutlined.d.ts"
       ],
-      "icons/Stop": [
-        "./dist/icons/Stop.d.ts"
+      "icons/StopFilled": [
+        "./dist/icons/StopFilled.d.ts"
+      ],
+      "icons/StopOutlined": [
+        "./dist/icons/StopOutlined.d.ts"
       ],
       "icons/StorefrontFilled": [
         "./dist/icons/StorefrontFilled.d.ts"
@@ -1596,8 +2083,23 @@
       "icons/StorefrontOutlined": [
         "./dist/icons/StorefrontOutlined.d.ts"
       ],
-      "icons/Sun": [
-        "./dist/icons/Sun.d.ts"
+      "icons/SubscriptionsFilled": [
+        "./dist/icons/SubscriptionsFilled.d.ts"
+      ],
+      "icons/SubscriptionsOutlined": [
+        "./dist/icons/SubscriptionsOutlined.d.ts"
+      ],
+      "icons/SubwayFilled": [
+        "./dist/icons/SubwayFilled.d.ts"
+      ],
+      "icons/SubwayOutlined": [
+        "./dist/icons/SubwayOutlined.d.ts"
+      ],
+      "icons/SunFilled": [
+        "./dist/icons/SunFilled.d.ts"
+      ],
+      "icons/SunOutlined": [
+        "./dist/icons/SunOutlined.d.ts"
       ],
       "icons/SupervisorAccountFilled": [
         "./dist/icons/SupervisorAccountFilled.d.ts"
@@ -1617,11 +2119,8 @@
       "icons/SwapVert": [
         "./dist/icons/SwapVert.d.ts"
       ],
-      "icons/SystemFilled": [
-        "./dist/icons/SystemFilled.d.ts"
-      ],
-      "icons/SystemOutlined": [
-        "./dist/icons/SystemOutlined.d.ts"
+      "icons/Sync": [
+        "./dist/icons/Sync.d.ts"
       ],
       "icons/TableFilled": [
         "./dist/icons/TableFilled.d.ts"
@@ -1635,26 +2134,32 @@
       "icons/TagOutlined": [
         "./dist/icons/TagOutlined.d.ts"
       ],
-      "icons/TargetFilled": [
-        "./dist/icons/TargetFilled.d.ts"
+      "icons/Target": [
+        "./dist/icons/Target.d.ts"
       ],
-      "icons/TargetOutlined": [
-        "./dist/icons/TargetOutlined.d.ts"
+      "icons/TaxiFilled": [
+        "./dist/icons/TaxiFilled.d.ts"
       ],
-      "icons/Terminal": [
-        "./dist/icons/Terminal.d.ts"
+      "icons/TaxiOutlined": [
+        "./dist/icons/TaxiOutlined.d.ts"
       ],
-      "icons/TextFieldsFilled": [
-        "./dist/icons/TextFieldsFilled.d.ts"
+      "icons/TempleFilled": [
+        "./dist/icons/TempleFilled.d.ts"
       ],
-      "icons/TextFieldsOutlined": [
-        "./dist/icons/TextFieldsOutlined.d.ts"
+      "icons/TempleOutlined": [
+        "./dist/icons/TempleOutlined.d.ts"
       ],
-      "icons/TextFormatFilled": [
-        "./dist/icons/TextFormatFilled.d.ts"
+      "icons/TerminalFilled": [
+        "./dist/icons/TerminalFilled.d.ts"
       ],
-      "icons/TextFormatOutlined": [
-        "./dist/icons/TextFormatOutlined.d.ts"
+      "icons/TerminalOutlined": [
+        "./dist/icons/TerminalOutlined.d.ts"
+      ],
+      "icons/TextFields": [
+        "./dist/icons/TextFields.d.ts"
+      ],
+      "icons/TextFormat": [
+        "./dist/icons/TextFormat.d.ts"
       ],
       "icons/ThumbDownFilled": [
         "./dist/icons/ThumbDownFilled.d.ts"
@@ -1668,17 +2173,20 @@
       "icons/ThumbUpOutlined": [
         "./dist/icons/ThumbUpOutlined.d.ts"
       ],
+      "icons/TicketFilled": [
+        "./dist/icons/TicketFilled.d.ts"
+      ],
+      "icons/TicketOutlined": [
+        "./dist/icons/TicketOutlined.d.ts"
+      ],
       "icons/TimerFilled": [
         "./dist/icons/TimerFilled.d.ts"
       ],
       "icons/TimerOutlined": [
         "./dist/icons/TimerOutlined.d.ts"
       ],
-      "icons/ToggleOffFilled": [
-        "./dist/icons/ToggleOffFilled.d.ts"
-      ],
-      "icons/ToggleOffOutlined": [
-        "./dist/icons/ToggleOffOutlined.d.ts"
+      "icons/ToggleOff": [
+        "./dist/icons/ToggleOff.d.ts"
       ],
       "icons/ToggleOnFilled": [
         "./dist/icons/ToggleOnFilled.d.ts"
@@ -1686,32 +2194,62 @@
       "icons/ToggleOnOutlined": [
         "./dist/icons/ToggleOnOutlined.d.ts"
       ],
+      "icons/TrainFilled": [
+        "./dist/icons/TrainFilled.d.ts"
+      ],
+      "icons/TrainOutlined": [
+        "./dist/icons/TrainOutlined.d.ts"
+      ],
       "icons/Translate": [
         "./dist/icons/Translate.d.ts"
+      ],
+      "icons/TrendLine": [
+        "./dist/icons/TrendLine.d.ts"
+      ],
+      "icons/TrendingDown": [
+        "./dist/icons/TrendingDown.d.ts"
+      ],
+      "icons/TrendingFlat": [
+        "./dist/icons/TrendingFlat.d.ts"
       ],
       "icons/TrendingUp": [
         "./dist/icons/TrendingUp.d.ts"
       ],
+      "icons/TrophyFilled": [
+        "./dist/icons/TrophyFilled.d.ts"
+      ],
+      "icons/TrophyOutlined": [
+        "./dist/icons/TrophyOutlined.d.ts"
+      ],
+      "icons/TruckFilled": [
+        "./dist/icons/TruckFilled.d.ts"
+      ],
+      "icons/TruckOutlined": [
+        "./dist/icons/TruckOutlined.d.ts"
+      ],
+      "icons/TuneFilled": [
+        "./dist/icons/TuneFilled.d.ts"
+      ],
+      "icons/TuneOutlined": [
+        "./dist/icons/TuneOutlined.d.ts"
+      ],
+      "icons/TvFilled": [
+        "./dist/icons/TvFilled.d.ts"
+      ],
+      "icons/TvOutlined": [
+        "./dist/icons/TvOutlined.d.ts"
+      ],
+      "icons/UmbrellaFilled": [
+        "./dist/icons/UmbrellaFilled.d.ts"
+      ],
+      "icons/UmbrellaOutlined": [
+        "./dist/icons/UmbrellaOutlined.d.ts"
+      ],
       "icons/Undo": [
         "./dist/icons/Undo.d.ts"
       ],
-      "icons/UnlockFilled": [
-        "./dist/icons/UnlockFilled.d.ts"
-      ],
-      "icons/UnlockOutlined": [
-        "./dist/icons/UnlockOutlined.d.ts"
-      ],
-      "icons/UploadCloudFilled": [
-        "./dist/icons/UploadCloudFilled.d.ts"
-      ],
-      "icons/UploadCloudOutlined": [
-        "./dist/icons/UploadCloudOutlined.d.ts"
-      ],
-      "icons/UploadFilled": [
-        "./dist/icons/UploadFilled.d.ts"
-      ],
-      "icons/UploadOutlined": [
-        "./dist/icons/UploadOutlined.d.ts"
+      "icons/Upload": [
+        "./dist/icons/Upload.d.ts"
       ],
       "icons/UsbFilled": [
         "./dist/icons/UsbFilled.d.ts"
@@ -1737,6 +2275,9 @@
       "icons/VerifiedUserOutlined": [
         "./dist/icons/VerifiedUserOutlined.d.ts"
       ],
+      "icons/VerticalLine": [
+        "./dist/icons/VerticalLine.d.ts"
+      ],
       "icons/VibrationFilled": [
         "./dist/icons/VibrationFilled.d.ts"
       ],
@@ -1748,6 +2289,18 @@
       ],
       "icons/VideoOutlined": [
         "./dist/icons/VideoOutlined.d.ts"
+      ],
+      "icons/ViewColumnFilled": [
+        "./dist/icons/ViewColumnFilled.d.ts"
+      ],
+      "icons/ViewColumnOutlined": [
+        "./dist/icons/ViewColumnOutlined.d.ts"
+      ],
+      "icons/ViewListFilled": [
+        "./dist/icons/ViewListFilled.d.ts"
+      ],
+      "icons/ViewListOutlined": [
+        "./dist/icons/ViewListOutlined.d.ts"
       ],
       "icons/VirusFilled": [
         "./dist/icons/VirusFilled.d.ts"
@@ -1773,11 +2326,23 @@
       "icons/VoicemailOutlined": [
         "./dist/icons/VoicemailOutlined.d.ts"
       ],
+      "icons/VolumeDownFilled": [
+        "./dist/icons/VolumeDownFilled.d.ts"
+      ],
+      "icons/VolumeDownOutlined": [
+        "./dist/icons/VolumeDownOutlined.d.ts"
+      ],
       "icons/VolumeFilled": [
         "./dist/icons/VolumeFilled.d.ts"
       ],
       "icons/VolumeOutlined": [
         "./dist/icons/VolumeOutlined.d.ts"
+      ],
+      "icons/WalkFilled": [
+        "./dist/icons/WalkFilled.d.ts"
+      ],
+      "icons/WalkOutlined": [
+        "./dist/icons/WalkOutlined.d.ts"
       ],
       "icons/WalletFilled": [
         "./dist/icons/WalletFilled.d.ts"
@@ -1791,14 +2356,47 @@
       "icons/WarningOutlined": [
         "./dist/icons/WarningOutlined.d.ts"
       ],
+      "icons/WatchlistFilled": [
+        "./dist/icons/WatchlistFilled.d.ts"
+      ],
+      "icons/WatchlistOutlined": [
+        "./dist/icons/WatchlistOutlined.d.ts"
+      ],
+      "icons/WaterDropFilled": [
+        "./dist/icons/WaterDropFilled.d.ts"
+      ],
+      "icons/WaterDropOutlined": [
+        "./dist/icons/WaterDropOutlined.d.ts"
+      ],
       "icons/WebhookFilled": [
         "./dist/icons/WebhookFilled.d.ts"
       ],
       "icons/WebhookOutlined": [
         "./dist/icons/WebhookOutlined.d.ts"
       ],
+      "icons/WhistleFilled": [
+        "./dist/icons/WhistleFilled.d.ts"
+      ],
+      "icons/WhistleOutlined": [
+        "./dist/icons/WhistleOutlined.d.ts"
+      ],
       "icons/Wifi": [
         "./dist/icons/Wifi.d.ts"
+      ],
+      "icons/WifiOff": [
+        "./dist/icons/WifiOff.d.ts"
+      ],
+      "icons/WorkFilled": [
+        "./dist/icons/WorkFilled.d.ts"
+      ],
+      "icons/WorkHistoryFilled": [
+        "./dist/icons/WorkHistoryFilled.d.ts"
+      ],
+      "icons/WorkHistoryOutlined": [
+        "./dist/icons/WorkHistoryOutlined.d.ts"
+      ],
+      "icons/WorkOutlined": [
+        "./dist/icons/WorkOutlined.d.ts"
       ],
       "icons/ZoomIn": [
         "./dist/icons/ZoomIn.d.ts"

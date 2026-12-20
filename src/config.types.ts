@@ -12,6 +12,7 @@ import type { ChipProps } from "./components/chip";
 import type { DialogProps } from "./components/dialog";
 import type { DividerProps } from "./components/divider";
 import type { DrawerProps } from "./components/drawer";
+import type { IconProps } from "./components/icon";
 import type { IconButtonProps } from "./components/icon-button";
 import type { LinkProps } from "./components/link";
 import type { LoaderProps } from "./components/loader";
@@ -45,6 +46,7 @@ export interface ComponentDefaults {
   Dialog?: Partial<DialogProps> | undefined;
   Divider?: Partial<DividerProps> | undefined;
   Drawer?: Partial<DrawerProps> | undefined;
+  Icon?: Partial<IconProps> | undefined;
   IconButton?: Partial<IconButtonProps> | undefined;
   Link?: Partial<LinkProps> | undefined;
   Loader?: Partial<LoaderProps> | undefined;

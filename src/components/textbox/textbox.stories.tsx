@@ -31,9 +31,9 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { IconButton } from "uireload/components/icon-button";
 import { Textbox } from "uireload/components/textbox";
 
-import AttachMoneyOutlined from "uireload/icons/AttachMoneyOutlined";
+import AttachMoney from "uireload/icons/AttachMoney";
 import MailOutlined from "uireload/icons/MailOutlined";
-import SearchOutlined from "uireload/icons/SearchOutlined";
+import Search from "uireload/icons/Search";
 import VisibilityOffOutlined from "uireload/icons/VisibilityOffOutlined";
 import VisibilityOutlined from "uireload/icons/VisibilityOutlined";
 
@@ -644,7 +644,7 @@ export const AriaLabelledOnly: Story = {
         label={undefined}
         aria-label="Search projects"
         placeholder="Search…"
-        startAdornment={<SearchOutlined />}
+        startAdornment={<Search />}
       />
 
       <Textbox
@@ -693,7 +693,7 @@ export const Adornments: Story = {
             variant="outlined"
             id="ad-search"
             label="Search"
-            startAdornment={<SearchOutlined />}
+            startAdornment={<Search />}
           />
         </Field>
 
@@ -706,7 +706,7 @@ export const Adornments: Story = {
             label="Amount"
             type="text"
             inputMode="decimal"
-            startAdornment={<AttachMoneyOutlined />}
+            startAdornment={<AttachMoney />}
             endAdornment="USD"
           />
         </Field>

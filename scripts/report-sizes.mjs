@@ -48,10 +48,13 @@ const BUDGETS = {
  * path data accumulating without anyone noticing, which is the one way an icon set gets
  * expensive.
  *
- * Raised twice, and both raises are the same argument: more glyphs, same per-glyph cost.
+ * Raised three times, and every raise are the same argument: more glyphs, same per-glyph cost.
  *
  *   120 -> 200  129 icons, 108 -> 195 kB. 344 B per module.
  *   200 -> 320  167 icons, 195 -> 306 kB. 347 B per module.
+ *   320 -> 400  0.4.0 redraw: 388 glyphs, 644 modules, 356 kB. 276 B per module, down
+ *               from 347, because each module is now one call with its path data and the
+ *               shared renderer lives in one chunk.
  *
  * The per-module figure is the part that matters and it has not moved: a hundred more
  * glyphs cost the same as the last hundred did, which is what says the path data is not
@@ -59,7 +62,7 @@ const BUDGETS = {
  * removed, so it still bites if a future batch starts emitting heavier paths.
  */
 const TOTALS = {
-  "icons/*": 320,
+  "icons/*": 400,
 };
 
 const KIB = 1024;

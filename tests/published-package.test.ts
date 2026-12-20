@@ -327,17 +327,22 @@ describeIfBuilt("export map", () => {
    * per icon would prove as much, but a link error does not say which of a hundred and
    * fifty specifiers was missing; the guarded probe collects the failures instead.
    */
-  it.each(["esm", "cjs"] as const)("resolves every built icon from %s", (kind) => {
-    const icons = builtIcons();
-    expect(icons.length, "no icons were built").toBeGreaterThan(0);
+  it.each(["esm", "cjs"] as const)(
+    "resolves every built icon from %s",
+    (kind) => {
+      const icons = builtIcons();
+      expect(icons.length, "no icons were built").toBeGreaterThan(0);
 
-    expect(
-      resolveAll(
-        icons.map((name) => `uireload/icons/${name}`),
-        kind
-      )
-    ).toEqual([]);
-  });
+      expect(
+        resolveAll(
+          icons.map((name) => `uireload/icons/${name}`),
+          kind
+        )
+      ).toEqual([]);
+      // Six hundred-odd specifiers resolved in a child process: seconds, not milliseconds.
+    },
+    60_000
+  );
 
   it("ships a declaration file for every built icon", () => {
     for (const name of builtIcons()) {
