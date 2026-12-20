@@ -40,10 +40,13 @@ function isRenderable(node: unknown): boolean {
 /**
  * A single-line or multi-line text field.
  *
- * Structure, which is also the CSS contract:
+ * Two label layouts, chosen by `variant`, and the difference is where the single
+ * `<label>` is rendered rather than how it looks:
+ *
+ * `simple` - the label is a sibling of the box:
  *
  * ```html
- * <div class="uir-textbox" data-size data-variant data-tone data-invalid>
+ * <div class="uir-textbox" data-size data-variant data-tone data-invalid data-populated>
  *   <label class="uir-textbox__label" for>…</label>
  *   <div class="uir-textbox__control">
  *     <span class="uir-textbox__adornment uir-textbox__adornment--start" aria-hidden="true">…</span>
@@ -53,6 +56,23 @@ function isRenderable(node: unknown): boolean {
  *   <div class="uir-textbox__helper" id>…</div>
  * </div>
  * ```
+ *
+ * `outlined` / `filled` / `regular` - the same single label, inside the box, which the
+ * stylesheet floats:
+ *
+ * ```html
+ * <div class="uir-textbox" data-size data-variant data-tone data-invalid data-populated>
+ *   <div class="uir-textbox__control">
+ *     <label class="uir-textbox__label" for>…</label>
+ *     <span class="uir-textbox__adornment uir-textbox__adornment--start" aria-hidden="true">…</span>
+ *     <input class="uir-textbox__input" />
+ *     <span class="uir-textbox__adornment uir-textbox__adornment--end" aria-hidden="true">…</span>
+ *   </div>
+ *   <div class="uir-textbox__helper" id>…</div>
+ * </div>
+ * ```
+ *
+ * Exactly one label element exists in both, so the accessible name is the same either way.
  *
  * The wrapper exists so the border, the background and the adornment slots can surround
  * the text entry area. The focus ring is drawn by the `<input>` itself, offset inwards
@@ -65,7 +85,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     helperText,
     invalid = false,
     size = "md",
-    variant = "outline",
+    variant = "simple",
     tone = "neutral",
     disabled = false,
     readOnly = false,
@@ -93,6 +113,32 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
 
   const hasLabel = isRenderable(label);
   const hasHelper = isRenderable(helperText);
+
+  /*
+   * Whether the label is integrated into the field, which is a structural decision rather than a visual
+   * one: it changes where the `<label>` is rendered in the DOM, so CSS cannot rearrange it.
+   *
+   * `simple` keeps the classic layout with the label outside the control. The other three render the
+   * same single label *inside* it and let the stylesheet float it.
+   */
+  const integrated = variant !== "simple";
+
+  /*
+   * "Does the field have a value", derived from the value the component already holds.
+   *
+   * This is the one part of the floating label CSS cannot answer alone. `:placeholder-shown` would work,
+   * but only when the consumer supplied a placeholder — and a floating label that depended on an unrelated
+   * prop would silently stop floating the moment `placeholder` was omitted.
+   *
+   * Derived rather than stored: `value` is already the single source of truth for controlled and
+   * uncontrolled use alike, so there is no second copy of the input's value to fall out of step. No focus
+   * flag is needed either — CSS answers "is it focused" on its own.
+   *
+   * The one case it cannot see is a native `form.reset()`, which restores the DOM value without going
+   * through React. Recorded as a limitation in `README.md` rather than papered over with a reset listener,
+   * because a listener would be a second source of truth arriving late.
+   */
+  const populated = value !== "";
 
   /*
    * The description is wired to the field, not merely rendered next to it.
@@ -194,6 +240,32 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     onChange: composeHandlers(handleChange, onChange),
   };
 
+  /*
+   * The label, as one element.
+   *
+   * Extracted so that the `required` marker travels with it into whichever position the variant puts it,
+   * rather than being duplicated into two branches. Two copies would mean two accessible names.
+   */
+  const labelNode = hasLabel ? (
+    <label className="uir-textbox__label" htmlFor={id}>
+      {label}
+      {required ? (
+        <>
+          {/*
+            The symbol is decorative and the word is the signal. A bare
+            `*` from CSS (`InputLabel`'s `::after`), which tells a screen reader
+            nothing; `docs/foundations.md` section 8 requires every state to carry
+            text as well as colour.
+          */}
+          <span aria-hidden="true"> *</span>
+          <span className="uir-visually-hidden">
+            {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
+          </span>
+        </>
+      ) : null}
+    </label>
+  ) : null;
+
   return (
     <div
       className={cx("uir-textbox", className)}
@@ -206,28 +278,41 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
       data-readonly={readOnly ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
       data-multiline={multiline ? "" : undefined}
+      /*
+       * Whether a start adornment is rendered, and only ever true when one is.
+       *
+       * The integrated variants position their label absolutely, so it does not participate in the flex
+       * layout that places the adornment before the input - which means the stylesheet cannot work out where
+       * the input's text begins and the label has to be told to clear it.
+       *
+       * Derived from the prop rather than measured, and deliberately not a measurement: reading the
+       * adornment's width at runtime would need a layout pass, a resize observer to stay correct, and a
+       * second source of truth for a box the browser already knows the size of. This instead reserves the
+       * width of the largest adornment the component renders - an icon - so a narrower one leaves a slightly
+       * wider gap and never an overlap.
+       */
+      data-has-start-adornment={isRenderable(startAdornment) ? "" : undefined}
+      /*
+       * The floating label's "has a value" half. Emitted for every variant rather than only the integrated
+       * ones so that a consumer's CSS can key on it uniformly; `simple` simply never reads it.
+       */
+      data-populated={populated ? "" : undefined}
     >
-      {hasLabel ? (
-        <label className="uir-textbox__label" htmlFor={id}>
-          {label}
-          {required ? (
-            <>
-              {/*
-                The symbol is decorative and the word is the signal. A bare
-                `*` from CSS (`InputLabel`'s `::after`), which tells a screen reader
-                nothing; `docs/foundations.md` section 8 requires every state to carry
-                text as well as colour.
-              */}
-              <span aria-hidden="true"> *</span>
-              <span className="uir-visually-hidden">
-                {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
-              </span>
-            </>
-          ) : null}
-        </label>
-      ) : null}
+      {/*
+        `simple` puts the label above the control, which is what makes it the classic layout: the label is
+        a sibling of the box, not part of it.
+      */}
+      {integrated ? null : labelNode}
 
       <div className="uir-textbox__control">
+        {/*
+          The integrated variants put the label *inside* the control, where the stylesheet positions it
+          absolutely — resting where a placeholder would sit, and floating over the top edge once focused
+          or populated. It is still the same single `<label for>`, so the accessible name is unchanged and
+          there is nothing for a consumer's `querySelector("label")` to find twice.
+        */}
+        {integrated ? labelNode : null}
+
         {isRenderable(startAdornment) ? (
           <span className="uir-textbox__adornment uir-textbox__adornment--start" aria-hidden="true">
             {startAdornment}

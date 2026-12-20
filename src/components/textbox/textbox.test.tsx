@@ -225,24 +225,24 @@ describe("Textbox: value", () => {
 describe("Textbox: states", () => {
   it("exposes states as data attributes, not class names", () => {
     const { container } = render(
-      <Textbox id="name" label="Name" size="lg" variant="solid" tone="accent" invalid fullWidth />
+      <Textbox id="name" label="Name" size="lg" variant="filled" tone="accent" invalid fullWidth />
     );
 
     const root = rootOf(container);
     expect(root).toHaveAttribute("data-size", "lg");
-    expect(root).toHaveAttribute("data-variant", "solid");
+    expect(root).toHaveAttribute("data-variant", "filled");
     expect(root).toHaveAttribute("data-tone", "accent");
     expect(root).toHaveAttribute("data-invalid", "");
     expect(root).toHaveAttribute("data-full-width", "");
     expect(root.className).not.toMatch(/invalid|full-?width/);
   });
 
-  it("defaults size to md, variant to outline and tone to neutral", () => {
+  it("defaults size to md, variant to simple and tone to neutral", () => {
     const { container } = render(<Textbox id="name" label="Name" />);
 
     const root = rootOf(container);
     expect(root).toHaveAttribute("data-size", "md");
-    expect(root).toHaveAttribute("data-variant", "outline");
+    expect(root).toHaveAttribute("data-variant", "simple");
     expect(root).toHaveAttribute("data-tone", "neutral");
     expect(root).not.toHaveAttribute("data-invalid");
   });
@@ -336,6 +336,253 @@ describe("Textbox: states", () => {
   });
 });
 
+describe("Textbox: variants", () => {
+  const ALL = ["simple", "outlined", "filled", "regular"] as const;
+
+  it("accepts exactly the four documented variants", () => {
+    for (const variant of ALL) {
+      const { container, unmount } = render(
+        <Textbox id={`f-${variant}`} label="Field" variant={variant} />
+      );
+
+      expect(rootOf(container)).toHaveAttribute("data-variant", variant);
+      unmount();
+    }
+  });
+
+  it("defaults to simple, the classic separate-label field", () => {
+    const { container } = render(<Textbox id="name" label="Name" />);
+
+    expect(rootOf(container)).toHaveAttribute("data-variant", "simple");
+  });
+
+  it("keeps the label outside the control under simple", () => {
+    const { container } = render(<Textbox id="name" label="Name" variant="simple" />);
+
+    const control = container.querySelector(".uir-textbox__control");
+    const label = container.querySelector(".uir-textbox__label");
+
+    // Sibling, not descendant. This is the structural difference between the two layouts, and it is a
+    // DOM fact rather than a visual one, so it is assertable in jsdom.
+    expect(label?.parentElement).toBe(rootOf(container));
+    expect(control?.contains(label as Node)).toBe(false);
+  });
+
+  it("moves the label inside the control under every integrated variant", () => {
+    for (const variant of ["outlined", "filled", "regular"] as const) {
+      const { container, unmount } = render(
+        <Textbox id={`f-${variant}`} label="Field" variant={variant} />
+      );
+
+      const control = container.querySelector(".uir-textbox__control");
+      const label = container.querySelector(".uir-textbox__label");
+
+      expect(control?.contains(label as Node), `${variant} should integrate its label`).toBe(true);
+      unmount();
+    }
+  });
+
+  /*
+   * The single most important structural guarantee in the redesign.
+   *
+   * Two labels would mean two accessible names, and a `querySelector("label")` that returned either one
+   * would make the field's name depend on which the consumer happened to pick.
+   */
+  it("renders exactly one label element in every variant", () => {
+    for (const variant of ALL) {
+      const { container, unmount } = render(
+        <Textbox id={`f-${variant}`} label="Field name" variant={variant} />
+      );
+
+      expect(container.querySelectorAll("label"), variant).toHaveLength(1);
+      unmount();
+    }
+  });
+
+  it("associates that one label with the native input in every variant", () => {
+    for (const variant of ALL) {
+      const { container, unmount } = render(
+        <Textbox id={`f-${variant}`} label="Field name" variant={variant} />
+      );
+
+      const input = container.querySelector("input");
+      const label = container.querySelector("label");
+
+      expect(label?.getAttribute("for"), variant).toBe("f-" + variant);
+      expect(input?.getAttribute("id"), variant).toBe("f-" + variant);
+      unmount();
+    }
+  });
+
+  it("gives the field one accessible name, not two", () => {
+    for (const variant of ALL) {
+      const { container, unmount } = render(
+        <Textbox id={`f-${variant}`} label="Field name" variant={variant} />
+      );
+
+      // `getByRole("textbox", { name })` resolves through the label association, so this fails if the
+      // label is duplicated, detached, or pointed at the wrong element.
+      const input = container.querySelector("input");
+      expect(input?.labels, variant).toHaveLength(1);
+      expect(input?.labels?.[0]?.textContent, variant).toContain("Field name");
+      unmount();
+    }
+  });
+
+  it("carries the required marker into the integrated label too", () => {
+    for (const variant of ALL) {
+      const { container, unmount } = render(
+        <Textbox id={`f-${variant}`} label="Field" variant={variant} required />
+      );
+
+      const label = container.querySelector(".uir-textbox__label") as HTMLElement;
+      expect(label.querySelector(".uir-visually-hidden"), variant).toHaveTextContent("Required");
+      unmount();
+    }
+  });
+
+  it("still overrides tone with invalid under every variant", () => {
+    for (const variant of ALL) {
+      const { container, unmount } = render(
+        <Textbox id={`f-${variant}`} label="Field" variant={variant} tone="positive" invalid />
+      );
+
+      const root = rootOf(container);
+      expect(root, variant).toHaveAttribute("data-invalid", "");
+      // `data-tone` keeps saying `positive` - the override is a visual concern, and rewriting the tone
+      // attribute would discard the caller's stated intent from the DOM.
+      expect(root, variant).toHaveAttribute("data-tone", "positive");
+      unmount();
+    }
+  });
+});
+
+/*
+ * The floating label's "does it float" decision.
+ *
+ * Half of it is CSS (`:focus-within`) and half of it is `data-populated`, which the component derives from
+ * the value it already holds. jsdom cannot lay anything out, so none of this asserts geometry - only that
+ * the signal the stylesheet keys on is present in each of the states the pattern requires.
+ */
+describe("Textbox: floating label state", () => {
+  it("marks an empty field unpopulated", () => {
+    const { container } = render(<Textbox id="f" label="Field" variant="outlined" />);
+
+    expect(rootOf(container)).not.toHaveAttribute("data-populated");
+  });
+
+  it("marks a field populated once it has a value", () => {
+    const { container } = render(<Textbox id="f" label="Field" variant="outlined" value="Ada" />);
+
+    expect(rootOf(container)).toHaveAttribute("data-populated", "");
+  });
+
+  it("marks a field populated from defaultValue without being controlled", () => {
+    const { container } = render(
+      <Textbox id="f" label="Field" variant="outlined" defaultValue="Ada" />
+    );
+
+    expect(rootOf(container)).toHaveAttribute("data-populated", "");
+  });
+
+  it("marks a field populated as the user types, uncontrolled", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Textbox id="f" label="Field" variant="outlined" />);
+
+    await user.type(screen.getByRole("textbox"), "A");
+    expect(rootOf(container)).toHaveAttribute("data-populated", "");
+  });
+
+  it("returns to unpopulated when a controlled value is cleared", () => {
+    const { container, rerender } = render(
+      <Textbox id="f" label="Field" variant="outlined" value="Ada" />
+    );
+    expect(rootOf(container)).toHaveAttribute("data-populated", "");
+
+    rerender(<Textbox id="f" label="Field" variant="outlined" value="" />);
+    expect(rootOf(container)).not.toHaveAttribute("data-populated");
+  });
+
+  it("emits the signal for every variant, so consumer CSS can key on it uniformly", () => {
+    for (const variant of ["simple", "outlined", "filled", "regular"] as const) {
+      const { container, unmount } = render(
+        <Textbox id={`f-${variant}`} label="Field" variant={variant} value="Ada" />
+      );
+
+      expect(rootOf(container), variant).toHaveAttribute("data-populated", "");
+      unmount();
+    }
+  });
+
+  /*
+   * The prompt for a second source of truth.
+   *
+   * `data-populated` has to move when the value does and only when the value does. If it were derived from
+   * a second copy of the value, clearing one and not the other would leave the label floating over an empty
+   * field - which reads as a field with contents in it.
+   */
+  it("tracks the value rather than a separate flag", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Textbox id="f" label="Field" variant="outlined" />);
+    const root = rootOf(container);
+
+    await user.type(screen.getByRole("textbox"), "Ada");
+    expect(root).toHaveAttribute("data-populated", "");
+
+    await user.clear(screen.getByRole("textbox"));
+    expect(root).not.toHaveAttribute("data-populated");
+  });
+});
+
+/*
+ * Label and placeholder are different things, and the floating label must not quietly become one.
+ *
+ * A floating label sits exactly where a placeholder sits, so the two are visually confusable and it is
+ * worth asserting that neither has been allowed to take the other's job.
+ */
+describe("Textbox: label is not the placeholder", () => {
+  it("keeps a consumer's placeholder on the native input", () => {
+    for (const variant of ["simple", "outlined", "filled", "regular"] as const) {
+      const { container, unmount } = render(
+        <Textbox
+          id={`f-${variant}`}
+          label="Email address"
+          placeholder="you@example.com"
+          variant={variant}
+        />
+      );
+
+      const input = container.querySelector("input");
+      expect(input?.getAttribute("placeholder"), variant).toBe("you@example.com");
+      // Still the native attribute on the native element, not painted into the border by a label.
+      expect(container.querySelector(".uir-textbox__label")?.textContent, variant).toContain(
+        "Email address"
+      );
+      unmount();
+    }
+  });
+
+  it("never uses the placeholder as the accessible name", () => {
+    const { container } = render(
+      <Textbox id="f" label="Email address" placeholder="you@example.com" variant="outlined" />
+    );
+
+    const input = container.querySelector("input") as HTMLInputElement;
+    // `labels` is what a screen reader resolves through; the placeholder is not part of it.
+    expect(input.labels?.[0]?.textContent).toContain("Email address");
+    expect(input.labels?.[0]?.textContent).not.toContain("you@example.com");
+  });
+
+  it("floats the label from the value alone, with no placeholder present", () => {
+    // The reason `data-populated` exists rather than `:placeholder-shown`: a label that depended on a
+    // placeholder would silently stop floating the moment the prop was omitted.
+    const { container } = render(<Textbox id="f" label="Field" variant="outlined" value="Ada" />);
+
+    expect(container.querySelector("input")?.hasAttribute("placeholder")).toBe(false);
+    expect(rootOf(container)).toHaveAttribute("data-populated", "");
+  });
+});
+
 describe("Textbox: adornments", () => {
   it("hides adornments from assistive technology", () => {
     const { container } = render(
@@ -353,6 +600,44 @@ describe("Textbox: adornments", () => {
     expect(screen.getByTestId("end").parentElement).toHaveAttribute("aria-hidden", "true");
 
     expect(container.querySelectorAll(".uir-textbox__adornment")).toHaveLength(2);
+  });
+
+  /*
+   * The signal the integrated variants use to move their label clear of the adornment.
+   *
+   * `data-has-start-adornment` rather than a measurement: the label is absolutely positioned, so it takes no
+   * part in the flex layout that puts the adornment before the input, and the stylesheet has to be told to
+   * reserve the space. jsdom cannot assert the resulting geometry, so what is asserted is the signal and
+   * the fact that it tracks the prop in both directions.
+   */
+  it("marks the root when a start adornment is rendered", () => {
+    const { container, rerender } = render(
+      <Textbox id="amount" label="Amount" variant="outlined" startAdornment="$" />
+    );
+    expect(rootOf(container)).toHaveAttribute("data-has-start-adornment", "");
+
+    rerender(<Textbox id="amount" label="Amount" variant="outlined" />);
+    expect(rootOf(container)).not.toHaveAttribute("data-has-start-adornment");
+  });
+
+  it("does not mark the root for an end adornment alone", () => {
+    // Only the *start* slot sits where the label floats, so marking on `endAdornment` would reserve space
+    // that nothing occupies.
+    const { container } = render(
+      <Textbox id="amount" label="Amount" variant="outlined" endAdornment="USD" />
+    );
+
+    expect(rootOf(container)).not.toHaveAttribute("data-has-start-adornment");
+  });
+
+  it("treats a zero adornment as present, because it renders as one", () => {
+    // `isRenderable` counts `0` and `""` as renderable. A falsiness check here would drop the attribute for
+    // a `0` adornment and put the label back on top of it.
+    const { container } = render(
+      <Textbox id="amount" label="Amount" variant="outlined" startAdornment={0} />
+    );
+
+    expect(rootOf(container)).toHaveAttribute("data-has-start-adornment", "");
   });
 
   it("renders no adornment wrappers when none are given", () => {
@@ -489,7 +774,7 @@ describe("Textbox: no DOM leakage", () => {
         readOnly
         multiline
         fullWidth
-        variant="ghost"
+        variant="regular"
         tone="positive"
         size="sm"
         value="Ada"
@@ -503,8 +788,10 @@ describe("Textbox: no DOM leakage", () => {
       "class",
       "data-disabled",
       "data-full-width",
+      "data-has-start-adornment",
       "data-invalid",
       "data-multiline",
+      "data-populated",
       "data-readonly",
       "data-size",
       "data-tone",

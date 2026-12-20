@@ -167,9 +167,19 @@ describe("component stories", () => {
         [/ghost.*outline.*solid/s, /neutral.*accent.*positive.*danger/s],
       ],
       [
+        /*
+         * `Textbox` is the one component that does **not** offer the shared `ghost`/`outline`/`solid`
+         * ladder, and this is the assertion that says so.
+         *
+         * A field's variant axis is different from a button's: it covers both how the box is drawn and where
+         * the label sits, which is why `Textbox` declares its own `TextboxVariant`. Requiring the shared
+         * ladder here would have quietly re-forced the old API, and allowing the old values would have
+         * documented names the component no longer accepts — so the option list is checked positively
+         * against all four current values *and* negatively against the three retired ones.
+         */
         "textbox/textbox.stories.tsx",
         [
-          /ghost.*outline.*solid/s,
+          /simple.*outlined.*filled.*regular/s,
           /neutral.*accent.*positive.*danger/s,
           /text.*email.*number.*password.*search.*tel.*url/s,
         ],
@@ -185,6 +195,40 @@ describe("component stories", () => {
         );
       }
     }
+  });
+
+  it("offers no retired variant value in the Textbox controls", () => {
+    /*
+     * The inverse of the check above, and the reason it is worth having.
+     *
+     * `Textbox`'s variant axis was redesigned: `outline` became `simple`, and `ghost` and `solid` were
+     * dropped rather than kept as aliases. A Storybook control still listing one of the retired names would
+     * set an attribute the component ignores — it renders, it looks plausible, and the consumer's chosen
+     * emphasis silently does nothing. That failure is invisible in review, and the positive assertion alone
+     * would not catch it because it only checks that the four current names are present.
+     *
+     * Scoped to `Textbox`, and only to the values retired *from it*. `solid` and `outline` are still current
+     * elsewhere — `Button` and `IconButton` take `ghost | outline | solid` and `Alert` takes
+     * `subtle | outlined | solid` — so a repo-wide ban would be wrong rather than merely over-eager.
+     *
+     * Scoped to the `options` list rather than the whole file, so a doc comment may still name a retired
+     * value when it explains what the value replaced.
+     */
+    const source = readFileSync(
+      join(root, "src", "components", "textbox", "textbox.stories.tsx"),
+      "utf8"
+    );
+    const retired = /\b(ghost|solid)\b|"outline"/;
+    const offenders: string[] = [];
+
+    for (const match of source.matchAll(/options:\s*\[([^\]]*)\]/g)) {
+      if (retired.test(match[1] as string)) offenders.push(match[0]);
+    }
+
+    expect(
+      offenders,
+      `the Textbox controls offer a retired variant value: ${offenders.join(", ")}`
+    ).toEqual([]);
   });
 
   it("names every IconButton in the story, directly or through args", () => {

@@ -1839,7 +1839,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "storybook": "npm run build:css && storybook dev -p 6006",
+    "storybook": "npm run build:css && storybook dev -p 8999",
     "build-storybook": "npm run build:css && storybook build",
     "size": "node scripts/report-sizes.mjs",
     "sync:exports": "node scripts/sync-exports.mjs",

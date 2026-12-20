@@ -5,7 +5,16 @@
  */
 
 import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
-import type { Size, Tone, Variant } from "../../foundations";
+import type { Size, Tone } from "../../foundations";
+
+/**
+ * How the field's box is drawn, and whether its label is integrated into it.
+ *
+ * A field's own ladder rather than the shared `Variant`, because the two axes are not the same question:
+ * `Button`'s variant is about visual weight, and a field's is about the box's treatment plus where the
+ * label sits. See `README.md`.
+ */
+export type TextboxVariant = "simple" | "outlined" | "filled" | "regular";
 
 /**
  * The elements a `Textbox` can render.
@@ -60,7 +69,15 @@ export type TextboxType = "text" | "email" | "number" | "password" | "search" | 
  */
 export interface TextboxOwnProps {
   /**
-   * Visible label, rendered as a real `<label for>` above the field.
+   * Visible label, rendered as a real `<label for>`.
+   *
+   * Exactly one label element is rendered for every variant. Under `simple` it sits
+   * above the field; under the other three it is rendered *inside* `.uir-textbox__control`
+   * and floats over the top edge when the field is focused or populated.
+   *
+   * It remains a real `<label for>` in all four cases, so it is still a click target
+   * and still the accessible name. The floating presentation is CSS only — there is no
+   * second element and no `::before`/`::after` standing in for one.
    *
    * A visible label that is not programmatically associated is invisible to a screen
    * reader, so `id` is required for this to do anything useful. A development warning
@@ -104,14 +121,25 @@ export interface TextboxOwnProps {
   size?: Size | undefined;
 
   /**
-   * Emphasis of the control's box.
+   * Emphasis of the control's box, and where its label lives.
    *
-   * Reuses the shared ladder rather than a component-specific `standard | filled | outlined`, so a
-   * field and a button in the same row cannot disagree about what "outline" means.
+   * @default "simple"
    *
-   * @default "outline"
+   * Four values, and the axis they describe is a field's own rather than the shared button ladder.
+   * `Button` asks how much visual weight a control carries; a field asks how its box is drawn *and*
+   * whether its label sits inside it. Those are different questions, so this is `TextboxVariant`
+   * rather than the shared `Variant`.
+   *
+   * - `simple` — bordered box, label above it. The straightforward field.
+   * - `outlined` — bordered box, label integrated, floating over the top edge.
+   * - `filled` — filled surface, no box border, label integrated at the top edge.
+   * - `regular` — underline only, label integrated. The lightest field.
+   *
+   * `ghost`, `outline` and `solid` were the previous values. `outline` became `simple`. `ghost` and
+   * `solid` are deliberately not retained as aliases: a deprecated name that still renders is a second
+   * thing to keep in step, with nobody to thank for it.
    */
-  variant?: Variant | undefined;
+  variant?: TextboxVariant | undefined;
 
   /**
    * Advisory intent, orthogonal to `variant`. `invalid` overrides it.

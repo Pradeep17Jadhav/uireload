@@ -75,16 +75,71 @@ navigation rules and the worked example.
 
 ### Textbox — `src/components/textbox/`
 
-| Concern                                         | Source                                                                                                                                                     |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Prop decomposition                              | `@mui/material/TextField/TextField.d.ts` — `BaseTextFieldProps`; `@mui/material/InputBase/InputBase.d.ts`                                                  |
-| `type` vocabulary                               | `@ui5/webcomponents/dist/types/InputType.d.ts` — `Text`, `Email`, `Number`, `Tel`, `URL`, `Password`, `Date`                                               |
-| `type` documented as "a valid HTML5 input type" | `@mui/material/InputBase/InputBase.d.ts`                                                                                                                   |
-| Parts                                           | `@ui5/webcomponents/dist/Input.d.ts` — `@csspart`                                                                                                          |
-| Value-state vocabulary                          | `@ui5/webcomponents/dist/Input.d.ts` — `valueState`, `valueStateMessage`                                                                                   |
-| Focus ring on wrapper                           | `@mui/material/OutlinedInput/OutlinedInput.js` — `.Mui-focused`; `@ui5/webcomponents/dist/css/themes/Input.css` — `_ui5-input-focus-outline` via `::after` |
-| Required marker                                 | `@mui/material/InputLabel/InputLabel.js` — `::after`                                                                                                       |
-| Disabled pointer-events                         | `@mui/material/ButtonBase/ButtonBase.js`                                                                                                                   |
+| Concern                                         | Source                                                                                                                                                                                                                     |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prop decomposition                              | `@mui/material/TextField/TextField.d.ts` — `BaseTextFieldProps`; `@mui/material/InputBase/InputBase.d.ts`                                                                                                                  |
+| `type` vocabulary                               | `@ui5/webcomponents/dist/types/InputType.d.ts` — `Text`, `Email`, `Number`, `Tel`, `URL`, `Password`, `Date`                                                                                                               |
+| `type` documented as "a valid HTML5 input type" | `@mui/material/InputBase/InputBase.d.ts`                                                                                                                                                                                   |
+| Parts                                           | `@ui5/webcomponents/dist/Input.d.ts` — `@csspart`                                                                                                                                                                          |
+| Value-state vocabulary                          | `@ui5/webcomponents/dist/Input.d.ts` — `valueState`, `valueStateMessage`                                                                                                                                                   |
+| Focus ring on wrapper                           | `@mui/material/OutlinedInput/OutlinedInput.js` — `.Mui-focused`; `@ui5/webcomponents/dist/css/themes/Input.css` — `_ui5-input-focus-outline` via `::after`                                                                 |
+| Required marker                                 | `@mui/material/InputLabel/InputLabel.js` — `::after`                                                                                                                                                                       |
+| Disabled pointer-events                         | `@mui/material/ButtonBase/ButtonBase.js`                                                                                                                                                                                   |
+| Variant axis                                    | `@mui/material/TextField/TextField.d.ts` - `variant?: 'standard' \| 'outlined' \| 'filled'`; `TextField`'s own union rather than the shared `ButtonBase` `variant`                                                         |
+| Label compact state                             | `@mui/material/FormControl/FormControl.js` — `filled` state, `onFilled`/`onEmpty`; `@mui/material/InputBase/InputBase.js` — calls them from the value effect; `@mui/material/InputLabel/InputLabel.js` — consumes `shrink` |
+| `shrink` is consumer-overridable                | `@mui/material/InputLabel/InputLabel.d.ts` line 44 — `shrink?: boolean \| undefined`                                                                                                                                       |
+| `type="number"` caveat                          | `mui.com/material-ui/react-text-field/` — _Limitations_, `type="number"`                                                                                                                                                   |
+| `helperText` changes field height               | `mui.com/material-ui/react-text-field/` — _Limitations_, helper text reserving height                                                                                                                                      |
+| Floating-label state flagged as unreliable      | `mui.com/material-ui/react-text-field/` — _Limitations_, floating label / shrink needing a manual override                                                                                                                 |
+
+The variant axis is the one place this component now diverges from a shared foundation type, and it is worth
+recording why rather than leaving it to look like an oversight.
+
+`@mui/material/TextField/TextField.d.ts` declares its **own** `variant` union - `'standard' | 'outlined' |
+'filled'` - rather than reusing the `ghost | outline | solid` ladder that `@mui/material/ButtonBase`
+and the button family share. So the reference implementation itself treats a field's emphasis axis as a
+different question from a control's: `Button`'s variant is one thing, visual weight, while a field's covers
+both how the box is drawn and where its label sits.
+
+`Textbox` goes further, to four values, because `simple` keeps the label outside the box and the other three
+integrate it. That is the axis a shared three-value ladder cannot express, and reusing it would have left
+the integrated-label variants nowhere to live. `ghost` and `solid` were dropped rather than kept as aliases;
+a deprecated name that still renders is a second thing to keep in step, and `tests/stories.test.ts` now
+fails if one reappears in a Storybook control.
+
+The floating label's own mechanism is not taken from either library. Both integrate the label into the box, and
+both reach the label's compact state through a chain rather than deriving it where the value already is.
+`FilledInput.js` and `OutlinedInput.js` are not where that happens — both delegate to `InputBase`, whose value
+effect calls `onFilled()` / `onEmpty()` on a context (`InputBase.js` lines 340-350). The state itself lives in
+`FormControl.js` as a `useState` (`filled`, line 155), travels back down through context, and is handed to the
+label as a `shrink` prop, which applies the class and writes `data-shrink` (`InputLabel.js` lines 35, 188). Three
+files and a context, to answer a question the component holding the value could answer directly.
+
+That chain is also why the reference documentation warns that the floating-label state is unreliable and needs
+a manual override in some cases. Here the label is a single semantic `<label for>` whose position is CSS, keyed
+on `:focus-within` and on a `data-populated` attribute the component derives from the value it already holds — so
+no second copy of the input's value exists, no context carries it, and no focus state is tracked in React. The
+derivation is the answer to that class of problem rather than a workaround for it, and it is also why a native
+`form.reset()` is the one case it cannot see (recorded in the component `README.md`).
+
+Two further findings from the same page are recorded as divergences, because `Textbox` keeps behaviour the
+documentation argues against rather than silently inheriting it:
+
+- **`type="number"` stays in the union.** The reference documentation explicitly recommends against it. Measured
+  here rather than taken on trust, and the strongest reason is not the one the documentation leads with: a number
+  input accepts `.` as its only decimal separator regardless of the user's locale, so in a comma-decimal locale it
+  silently refuses the correct local input, discarding it to `""` with no error. It also keeps values that are not
+  plain numbers (`1e5` survives an assignment intact). The component `README.md` records the full measured table
+  under _Choosing a `type`_, along with the `type="text"` + `inputMode="decimal"` construction the documentation
+  points at, which the `NumberType` story demonstrates. Removing the value from the union would be a smaller API
+  than the reference offers; the caveat is documented instead.
+- **`helperText` still occupies a line.** The same page notes that adding helper text changes a field's height,
+  so side-by-side fields misalign unless one reserves the space. Confirmed here by measurement — and the page's
+  suggested remedy does not survive contact with a browser: a single space in `helperText` produces a 0px helper
+  element and reserves nothing, because a lone collapsible space generates no line box. Only a non-breaking
+  space does. The component `README.md` records the measured table under _Helper text takes a line_, and the
+  `HelperTextHeight` story shows the mismatched pair, the plain-space pair that is _still_ mismatched, the
+  non-breaking-space pair that aligns, and the default grid stretch that hides the entire difference.
 
 ### Switch — `src/components/switch/`
 
