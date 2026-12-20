@@ -13,7 +13,33 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 entirely. It is a breaking release: the icon set is redrawn and partly renamed (table
 below), a few component defaults changed, and theming moved to typed CSS variables.
 
+It is also a visual redesign. Every component was redrawn from scratch on a new palette:
+indigo primary, teal secondary, zinc neutrals, layered shadows, 8px radius on controls and
+12px on surfaces, 150 to 250ms motion that stops under reduced motion, and a designed dark
+scheme rather than an inverted one.
+
 ### Added
+
+- **The 0.4.0 design.** Highlights, component by component:
+  - Form controls: Checkbox, RadioGroup and Switch redrawn (drawn tick and dash, ring
+    with a centre dot, a track that reads in both schemes); Textbox, Select, Combobox and
+    DateField share one field treatment with a tone halo on pointer focus and the outline
+    ring on keyboard focus; Slider has a white thumb with a halo and a value bubble.
+  - Overlays: Dialog, Drawer, Popover, Menu, Select and Combobox popups are rounded,
+    layered and animated, with a blurred backdrop. Dialog becomes a bottom sheet on a
+    phone. Snackbar is a dark toast in both schemes. Tooltip is smaller and denser.
+  - Navigation: Navbar is a translucent bar with pill links and a tone bar under the
+    current page (a sidebar when vertical); TabBar uses an underline indicator;
+    Pagination uses quiet ghost pages; Stepper draws connected markers with a halo on the
+    current step; Accordion is a raised card with a turning chevron.
+  - Display: Button (outline sits on the raised surface with a hairline and shadow),
+    Chip, Avatar and Alert use light tone tints; Tile, Table and List are raised and
+    rounded; ToggleButtonGroup is a segmented control; Loader, Skeleton and Link refined.
+- **`classNames` on 23 more components**: Accordion, Avatar, Checkbox, Chip, Collapse,
+  Dialog, Divider, Drawer, Link, Loader, Menu, Navbar, Pagination, Popover, RadioGroup,
+  Skeleton, Slider, Snackbar, Spinner, Stepper, Switch, TabBar and Tile take a map of
+  extra classes per part, added next to the stable `uir-<component>__<part>` class. Each
+  README has a "Styling parts" table.
 
 - **`createTheme(config)`.** One typed object becomes `--uir-*` custom properties: tone
   colours (with hover, active, soft and wash roles derived when not given), surfaces,
@@ -207,6 +233,22 @@ below), a few component defaults changed, and theming moved to typed CSS variabl
   `date.invalid` with a `{format}` placeholder.
 
 ### Fixed
+
+- **`Menu` always opened at the top-left corner of the page.** It measured its position
+  but never applied it; the surface now sits against its trigger.
+- **`Dialog` stretched to the full viewport height** whatever its content; it now fits
+  its content.
+- **Close and remove glyphs drew a chevron, not a cross** in `Snackbar`, `Drawer` and
+  `Chip`. The `Snackbar` close control was also invisible in the light scheme.
+- **Chevrons and ticks pointed sideways in RTL** in `Accordion`, `Pagination`, `Select`
+  and `Stepper`; Pagination's arrows pointed up and down.
+- **`Accordion` chevrons pointed the wrong way** (up when closed).
+- **`Stepper` connectors did not meet the markers** in any label placement.
+- **`Drawer` painted a focus ring around the whole panel** when it opened.
+- **`Skeleton`'s sheen was a glaring stripe in the dark scheme.**
+- **`Table` row headers rendered in browser bold.**
+- **`Textbox` floating labels overprinted their placeholder**, and the outlined notch
+  showed the wrong background on a coloured surface.
 
 - **`Spinner`'s arc was an ellipse narrower than its track**; both rings now fill the
   root, so the arc lies on the track at every size.

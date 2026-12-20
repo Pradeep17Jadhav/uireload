@@ -6,6 +6,12 @@ Version 0.4.0: 43 components, 644 icon modules, typed theming, no runtime
 dependencies. It is built to replace a general-purpose component kit in a real
 application: forms, dates, overlays, tables, layout and icons are all here.
 
+The 0.4.0 design is new from the ground up: an indigo and zinc palette, 8px controls and
+12px surfaces, layered shadows, short motion that respects reduced motion, and a dark
+scheme designed in its own right. Every part of every component has a stable
+`uir-<component>__<part>` class, state is exposed as `data-*` attributes, and components
+take a `classNames` map so you can restyle one part without fighting specificity.
+
 | Area     | Components                                                                                    |
 | -------- | --------------------------------------------------------------------------------------------- |
 | Actions  | Button, IconButton, ToggleButton, ToggleButtonGroup, Link                                     |
