@@ -73,7 +73,8 @@
   .uir-calendar__nav-button {
     align-items: center;
     block-size: 2rem;
-    border-radius: var(--uir-radius-pill);
+    border-radius: var(--uir-radius-md);
+    color: var(--uir-text-muted);
     display: inline-flex;
     inline-size: 2rem;
     justify-content: center;
@@ -89,7 +90,7 @@
     .uir-calendar__nav-button:not(:disabled):hover,
     .uir-calendar__day:not([data-disabled], [data-selected]):hover,
     .uir-calendar__cell:not([data-disabled], [data-selected]):hover {
-      background-color: var(--uir-neutral-wash);
+      background-color: var(--uir-neutral-soft);
     }
   }
 
@@ -102,8 +103,8 @@
   .uir-calendar__weekday {
     block-size: 2rem;
     color: var(--uir-text-muted);
-    font-size: var(--uir-control-font-size-sm);
-    font-weight: var(--uir-font-weight-medium, 500);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-medium);
     inline-size: var(--uir-calendar-cell-size, 2.25rem);
     text-align: center;
   }
@@ -115,20 +116,34 @@
 
   .uir-calendar__day {
     block-size: var(--uir-calendar-cell-size, 2.25rem);
-    border-radius: var(--uir-calendar-radius, var(--uir-radius-pill));
+    border-radius: var(--uir-calendar-radius, var(--uir-radius-md));
     font-size: var(--uir-control-font-size-sm);
     font-variant-numeric: tabular-nums;
     inline-size: var(--uir-calendar-cell-size, 2.25rem);
     position: relative;
+    transition: background-color var(--uir-duration-fast) var(--uir-easing);
   }
 
   .uir-calendar__day[data-outside] {
-    color: var(--uir-text-muted);
+    color: var(--uir-text-disabled);
   }
 
   .uir-calendar__day[data-today],
   .uir-calendar__cell[data-today] {
-    box-shadow: inset 0 0 0 1px var(--uir-calendar-today, var(--uir-border-strong));
+    color: var(--uir-calendar-today, var(--uir-primary-text));
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  /* Today: a small tone dot under the number, which survives selection in the contrast colour. */
+  .uir-calendar__day[data-today]::after {
+    background-color: currentcolor;
+    block-size: 4px;
+    border-radius: 50%;
+    content: "";
+    inline-size: 4px;
+    inset-block-end: 4px;
+    inset-inline-start: calc(50% - 2px);
+    position: absolute;
   }
 
   .uir-calendar__day[data-selected],
@@ -155,8 +170,9 @@
 
   .uir-calendar__cell {
     block-size: 2.5rem;
-    border-radius: var(--uir-calendar-radius, var(--uir-radius-pill));
+    border-radius: var(--uir-calendar-radius, var(--uir-radius-md));
     font-size: var(--uir-control-font-size-sm);
+    transition: background-color var(--uir-duration-fast) var(--uir-easing);
   }
 
   .uir-calendar :focus-visible {

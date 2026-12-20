@@ -93,13 +93,26 @@ export const AutoDismiss: Story = {
   args: { open: true, duration: 7000 },
 };
 
-/** Every tone. The glyph is the only thing that changes — the surface stays dark and opaque. */
+/**
+ * Every tone, stacked up the end edge. The glyph is the only thing that changes: the surface stays
+ * dark and opaque. A snackbar is fixed to the viewport, so each one is offset with `style` here;
+ * an app shows one at a time.
+ */
 export const Tones: Story = {
   render: (args) => (
-    <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
+    <div style={{ minHeight: "30rem" }}>
       {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
-        (tone) => (
-          <Snackbar key={tone} {...args} open tone={tone} />
+        (tone, index) => (
+          <Snackbar
+            key={tone}
+            {...args}
+            open
+            tone={tone}
+            duration={null}
+            style={{ insetBlockEnd: `calc(1rem + ${index} * 4rem)` }}
+          >
+            {`${tone[0]?.toUpperCase()}${tone.slice(1)}: settings saved.`}
+          </Snackbar>
         )
       )}
     </div>

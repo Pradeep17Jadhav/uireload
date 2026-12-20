@@ -1,9 +1,16 @@
 /*
- * Accordion styles.
+ * Accordion.
  *
- * One thing here is a correctness requirement rather than a look: a collapsed panel is hidden with the
- * `hidden` attribute in the markup, not with `height: 0`. `hidden` is what takes the panel out of the tab
- * sequence, so a panel hidden by CSS alone would keep its links reachable by Tab while being invisible.
+ * Rows of headings that disclose panels. The outlined variant is a raised card with hairline
+ * dividers; plain is borderless. Triggers are full-width, medium-weight text with a chevron
+ * that points down when closed and turns up when open. The panel is muted body text indented to
+ * the title.
+ *
+ * Component tokens (declared here so a theme can re-point them):
+ *   --uir-accordion-border, --uir-accordion-surface, --uir-accordion-tone-text,
+ *   --uir-accordion-tone-accent
+ * Read with a fallback, never declared:
+ *   --uir-accordion-radius, --uir-accordion-hover, --uir-accordion-padding
  */
 
 @layer uireload.components {
@@ -17,48 +24,41 @@
     box-sizing: border-box;
   }
 
-  /* ---- Root ---------------------------------------------------------- */
-
   .uir-accordion {
     --uir-accordion-border: var(--uir-border);
-    --uir-accordion-surface: var(--uir-surface);
+    --uir-accordion-surface: var(--uir-surface-raised);
     --uir-accordion-tone-text: var(--uir-text);
     --uir-accordion-tone-accent: var(--uir-primary);
+    --_pad: var(--uir-accordion-padding, 1rem);
 
     display: grid;
     font-family: var(--uir-font-family);
-    /*
-     * The items are adjacent siblings, so a plain grid gap cannot draw the seams between them: a gap is
-     * transparent, and the surfaces would read as separate cards rather than as one divided list. The
-     * separator is a border on the item instead, and `border-block-start` is removed from every item but
-     * the first.
-     */
     gap: 0;
     inline-size: 100%;
+  }
+
+  .uir-accordion[data-size="sm"] {
+    --_pad: var(--uir-accordion-padding, 0.75rem);
+  }
+
+  .uir-accordion[data-size="lg"] {
+    --_pad: var(--uir-accordion-padding, 1.25rem);
   }
 
   .uir-accordion[data-variant="outlined"] {
     background-color: var(--uir-accordion-surface);
     border: 1px solid var(--uir-accordion-border);
-    border-radius: var(--uir-radius-large);
-    /* The outline is drawn around the group, so the items' own seams must not reach the rounded corner. */
+    border-radius: var(--uir-accordion-radius, var(--uir-radius-lg));
+    box-shadow: var(--uir-shadow-xs);
     overflow: hidden;
   }
 
   .uir-accordion[data-variant="plain"] {
-    --uir-accordion-border: transparent;
-
-    gap: var(--uir-space-xs);
+    --uir-accordion-border: var(--uir-border);
+    --_pad: 0;
   }
 
-  /* ---- Item ---------------------------------------------------------- */
-
   .uir-accordion__item {
-    /*
-     * Not the first child rather than not the first of type, because the markup between items is stable
-     * today and `:first-child` would break the moment a consumer could insert something. `:not(:first-child)`
-     * on the item is the direct statement of "not the top of the group".
-     */
     position: relative;
   }
 
@@ -66,37 +66,20 @@
     background-color: var(--uir-accordion-border);
     block-size: 1px;
     content: "";
-    /*
-     * Full-bleed to the item's edges so the seam reaches the group's border in the outlined variant. A seam
-     * inset to the text column stops short of the outline and leaves a notch at each side.
-     */
+    inset-block-start: 0;
     inset-inline: 0;
     position: absolute;
-    inset-block-start: 0;
   }
 
-  /* The seam must not cross an open panel's text, so it is dropped while the item is expanded. */
-  .uir-accordion__item[data-expanded]::before {
-    display: none;
-  }
-
-  /* ---- Heading ------------------------------------------------------- */
-
-  /*
-   * The heading element carries no margin of its own.
-   *
-   * `<h2>`–`<h6>` have a UA margin that would push the first item off the group's rounded corner and open
-   * a gap between two adjacent items' seams. It is reset here rather than fought with a negative margin.
-   */
   .uir-accordion__heading {
     font: inherit;
     margin: 0;
   }
 
-  /* ---- Trigger ------------------------------------------------------- */
+  /* ---- Trigger ----------------------------------------------------------- */
 
   .uir-accordion__trigger {
-    --uir-accordion-trigger-height: var(--uir-control-height-lg);
+    --uir-accordion-trigger-height: 3rem;
 
     align-items: center;
     background-color: transparent;
@@ -106,185 +89,127 @@
     display: flex;
     font-family: inherit;
     font-size: var(--uir-control-font-size-md);
-    font-weight: var(--uir-control-font-weight);
-    gap: var(--uir-space-sm);
+    font-weight: var(--uir-font-weight-medium);
+    gap: 0.75rem;
     inline-size: 100%;
     justify-content: space-between;
     line-height: var(--uir-line-height);
     min-block-size: var(--uir-accordion-trigger-height);
-    padding-block: var(--uir-space-sm);
-    padding-inline: var(--uir-space);
+    padding-block: 0.75rem;
+    padding-inline: var(--_pad);
     text-align: start;
-    transition: background-color var(--uir-duration-fast) var(--uir-easing);
+    transition:
+      background-color var(--uir-duration-fast) var(--uir-easing),
+      color var(--uir-duration-fast) var(--uir-easing);
   }
 
   .uir-accordion[data-size="sm"] .uir-accordion__trigger {
-    --uir-accordion-trigger-height: var(--uir-control-height-sm);
+    --uir-accordion-trigger-height: 2.5rem;
 
     font-size: var(--uir-control-font-size-sm);
-    padding-inline: var(--uir-space-sm);
+    padding-block: 0.5rem;
   }
 
   .uir-accordion[data-size="lg"] .uir-accordion__trigger {
-    /*
-     * Derived rather than a fourth control-height token.
-     *
-     * The height ladder stops at `--uir-control-height-lg`, and an accordion header is not a control — it
-     * is a full-width row of text, so it only needs to be visibly taller than the buttons inside its panels,
-     * not to hit a minimum target size. One `--uir-space` step above `lg` gives that without adding a token
-     * whose only user would be this one rule.
-     */
-    --uir-accordion-trigger-height: calc(var(--uir-control-height-lg) + var(--uir-space));
+    --uir-accordion-trigger-height: 3.5rem;
 
     font-size: var(--uir-control-font-size-lg);
-    padding-inline: var(--uir-space);
+    padding-block: 1rem;
   }
 
-  .uir-accordion__trigger:hover:not(:disabled) {
-    background-color: var(--uir-primary-wash);
+  @media (hover: hover) and (pointer: fine) {
+    .uir-accordion__trigger:hover:not(:disabled) {
+      background-color: var(--uir-accordion-hover, var(--uir-neutral-soft));
+    }
+
+    .uir-accordion[data-variant="plain"] .uir-accordion__trigger:hover:not(:disabled) {
+      background-color: transparent;
+      color: var(--uir-accordion-tone-accent);
+    }
   }
 
-  /*
-   * The focus ring belongs on the trigger, and it is drawn with `outline` rather than a box-shadow or a
-   * sibling element, because `outline` follows the border-radius in every engine and cannot be missed by a
-   * consumer rule that sets `overflow: hidden` on the group.
-   *
-   * The offset is the ring's own width, pulled inward so the ring sits *inside* the row. An outline drawn
-   * outside would be clipped by the group's `overflow: hidden` on the first and last items, which is exactly
-   * where a user tabbing through the list is looking.
-   */
   .uir-accordion__trigger:focus-visible {
     outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
     outline-offset: calc(-1 * var(--uir-focus-ring-width));
   }
 
-  /*
-   * A disabled header is `display: block` so it is still announced as disabled by a screen reader that
-   * walks the heading, but it must not look pressable.
-   */
   .uir-accordion__trigger:disabled {
     background-color: transparent;
     color: var(--uir-text-disabled);
     cursor: not-allowed;
   }
 
-  /*
-   * `aria-disabled` on an *open* header that will not collapse. Not styled as disabled — it still has to
-   * look like the active item, because it is the open one. The only signal is that the chevron stops
-   * turning, which is honest: the control really does nothing.
-   */
   .uir-accordion__trigger[aria-disabled="true"] {
     cursor: default;
   }
 
-  /* ---- Title --------------------------------------------------------- */
-
   .uir-accordion__title {
-    /*
-     * `min-inline-size: 0` so a long unbroken title can shrink and wrap inside the flex row. Without it the
-     * title's min-content width pushes the chevron out of the trigger rather than the text wrapping.
-     */
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
 
-  /* ---- Chevron ------------------------------------------------------- */
-
-  /*
-   * A rotated square with two borders, which is a chevron without an SVG.
-   *
-   * `border-block-start` and `border-inline-start` are the two edges that form the point, so the shape
-   * mirrors in RTL on its own: the `rotate` that opens the panel then turns the same way in both reading
-   * directions, which a `border-top`/`border-left` pair could not do.
-   */
+  /* A drawn chevron: down when closed, up when open. */
   .uir-accordion__icon {
-    border-block-start: 2px solid currentcolor;
-    border-inline-start: 2px solid currentcolor;
-    block-size: 0.5em;
+    block-size: 0.4375rem;
+    border-block-end: 1.5px solid currentcolor;
+    border-inline-end: 1.5px solid currentcolor;
+    color: var(--uir-text-muted);
     display: block;
     flex-shrink: 0;
-    font-size: 1.25em;
-    inline-size: 0.5em;
+    inline-size: 0.4375rem;
+    margin-block-start: -0.25rem;
+    margin-inline-end: 0.25rem;
     rotate: 45deg;
-    transition: rotate var(--uir-duration) var(--uir-easing);
+    transition:
+      rotate var(--uir-duration) var(--uir-easing-emphasized),
+      margin var(--uir-duration) var(--uir-easing-emphasized);
   }
 
-  /*
-   * Rotated a further quarter turn to point down when open.
-   *
-   * Written as a separate rule on the *item* rather than on the trigger's `aria-expanded`, so the chevron's
-   * state is derived from the same source as the panel's and cannot disagree with it.
-   */
   .uir-accordion__item[data-expanded] .uir-accordion__icon {
+    margin-block-start: 0.25rem;
     rotate: 225deg;
   }
 
-  /* ---- Panel --------------------------------------------------------- */
+  /* ---- Panel ------------------------------------------------------------- */
 
   .uir-accordion__panel {
-    color: var(--uir-text);
-    /*
-     * `padding-inline` matches the trigger's so the panel's text lines up with the title above it. The
-     * `lg` variant is overridden because the trigger's own padding is size-dependent and the two must
-     * agree at every size.
-     */
-    padding-block-end: var(--uir-space);
-    padding-inline: var(--uir-space);
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-sm);
+    line-height: var(--uir-line-height);
+    padding-block: 0 1rem;
+    padding-inline: var(--_pad);
   }
 
   .uir-accordion[data-size="sm"] .uir-accordion__panel {
-    padding-block-end: var(--uir-space-sm);
-    padding-inline: var(--uir-space-sm);
+    font-size: var(--uir-control-font-size-sm);
+    padding-block-end: 0.75rem;
   }
 
   .uir-accordion[data-size="lg"] .uir-accordion__panel {
-    padding-block-end: var(--uir-space);
-    padding-inline: var(--uir-space);
+    font-size: var(--uir-font-size-md);
+    padding-block-end: 1.25rem;
   }
 
-  .uir-accordion[data-variant="plain"] .uir-accordion__panel {
-    padding-inline-start: 0;
-  }
-
-  /*
-   * `hidden` sets `display: none`, which a `display` declaration here would override — so the panel is
-   * restated as hidden explicitly rather than relying on the attribute winning a cascade. Without this, a
-   * future `display: flex` on the panel would silently make every collapsed panel visible again.
-   */
   .uir-accordion__panel[hidden] {
     display: none;
   }
 
-  /* ---- Item tone ----------------------------------------------------- */
+  /* ---- Tone -------------------------------------------------------------- */
 
   .uir-accordion__item[data-tone="neutral"] {
     --uir-accordion-tone-text: var(--uir-text);
-    --uir-accordion-tone-accent: var(--uir-text-muted);
-  }
-  .uir-accordion__item:not([data-tone="neutral"]) {
-    --uir-accordion-tone-text: var(--uir-tone-text);
-    --uir-accordion-tone-accent: var(--uir-tone-border);
+    --uir-accordion-tone-accent: var(--uir-text);
   }
 
-  /*
-   * An open item's title takes the accent.
-   *
-   * Keyed on the item's own `data-expanded` rather than on a class, so the visual state and the state
-   * announced through `aria-expanded` come from one attribute and cannot drift.
-   */
-  .uir-accordion__item[data-expanded] .uir-accordion__trigger {
+  .uir-accordion__item[data-tone]:not([data-tone="neutral"]) {
+    --uir-accordion-tone-text: var(--uir-tone-text);
+    --uir-accordion-tone-accent: var(--uir-tone-text);
+  }
+
+  .uir-accordion__item[data-expanded] .uir-accordion__icon {
     color: var(--uir-accordion-tone-accent);
   }
 
-  /* ---- Reduced motion ------------------------------------------------ */
-
-  /*
-   * The chevron stops turning.
-   *
-   * There is no height animation to suppress here — the panel is hidden with `hidden` rather than collapsed
-   * — so the motion being removed is exactly the rotation and nothing else. The chevron keeps its open
-   * position, so the state is still visible without any of the movement.
-   */
   @media (prefers-reduced-motion: reduce) {
     .uir-accordion__icon,
     .uir-accordion__trigger {
@@ -292,13 +217,6 @@
     }
   }
 
-  /* ---- Forced colours ------------------------------------------------ */
-
-  /*
-   * The seam becomes `CanvasText`, the one colour a forced-colours theme guarantees to be visible against
-   * `Canvas`. Left as a translucent token it can resolve to nothing at all, which turns a divided list into
-   * an undifferentiated block with several indistinguishable headers.
-   */
   @media (forced-colors: active) {
     .uir-accordion[data-variant="outlined"] {
       border-color: CanvasText;

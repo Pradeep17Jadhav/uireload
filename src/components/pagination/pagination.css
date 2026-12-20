@@ -52,28 +52,21 @@
   .uir-pagination__page {
     align-items: center;
     background-color: var(--uir-pagination-fill);
+    block-size: var(--uir-pagination-size);
     border: var(--uir-control-border-width) solid var(--uir-pagination-border);
-    border-radius: var(--uir-control-radius);
+    border-radius: var(--uir-radius-md);
     color: var(--uir-pagination-text);
     cursor: pointer;
     display: inline-flex;
     flex-shrink: 0;
     font-family: inherit;
-    /*
-     * `tabular-nums`, so a page number does not change width as it counts and the row does not
-     * shuffle sideways as the current page moves.
-     */
     font-variant-numeric: tabular-nums;
-    font-weight: var(--uir-control-font-weight);
+    font-weight: var(--uir-font-weight-medium);
     justify-content: center;
-    /*
-     * Square, and sized off the control height so every target meets the 24px floor — including the
-     * edge controls, which is the case usually given a smaller size.
-     */
-    block-size: var(--uir-pagination-size);
-    inline-size: var(--uir-pagination-size);
     margin: 0;
-    padding: 0;
+    min-inline-size: var(--uir-pagination-size);
+    padding: 0 0.375rem;
+    transition: background-color var(--uir-duration-fast) var(--uir-easing);
   }
 
   .uir-pagination__page {
@@ -89,6 +82,7 @@
   .uir-pagination__page[data-current] {
     background-color: var(--uir-pagination-current);
     border-color: var(--uir-pagination-current);
+    box-shadow: var(--uir-shadow-xs);
     color: var(--uir-pagination-current-text);
     cursor: default;
   }
@@ -234,12 +228,12 @@
   /* ---- Tokens -------------------------------------------------------- */
 
   .uir-pagination {
-    --uir-pagination-fill: var(--uir-surface-raised);
-    --uir-pagination-border: var(--uir-border);
+    --uir-pagination-fill: transparent;
+    --uir-pagination-border: transparent;
     --uir-pagination-text: var(--uir-text);
     --uir-pagination-current: var(--uir-primary);
     --uir-pagination-current-text: var(--uir-primary-contrast);
-    --uir-pagination-hover: var(--uir-neutral-wash);
+    --uir-pagination-hover: var(--uir-neutral-soft);
     --uir-pagination-disabled-opacity: var(--uir-disabled-opacity);
   }
 

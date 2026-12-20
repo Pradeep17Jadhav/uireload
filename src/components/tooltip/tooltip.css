@@ -22,14 +22,15 @@
   }
 
   .uir-tooltip {
-    --uir-tooltip-radius: var(--uir-radius-small);
+    --uir-tooltip-radius: var(--uir-radius-sm);
 
     background-color: var(--uir-tooltip-fill);
     border-radius: var(--uir-tooltip-radius);
-    box-shadow: var(--uir-shadow);
+    box-shadow: var(--uir-shadow-md);
     color: var(--uir-tooltip-text);
     font-family: var(--uir-font-family);
-    font-size: var(--uir-control-font-size-sm);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-medium);
     /*
      * `position: fixed` here rather than in the inline style.
      *
@@ -50,9 +51,9 @@
      * it is set in a different document from the page it is describing.
      */
     line-height: 1.35;
-    max-inline-size: 20ch;
-    padding-block: 0.25rem;
-    padding-inline: 0.5rem;
+    max-inline-size: 32ch;
+    padding-block: 0.3125rem;
+    padding-inline: 0.625rem;
     /*
      * Above everything, because a tooltip that renders behind the thing it describes is worse than no
      * tooltip: it is a tooltip the user cannot read and no way to know why.
@@ -116,8 +117,8 @@
    * `Snackbar`'s is.
    */
   .uir-tooltip {
-    --uir-tooltip-fill: #1e293b;
-    --uir-tooltip-text: #f8fafc;
+    --uir-tooltip-fill: var(--uir-neutral);
+    --uir-tooltip-text: var(--uir-neutral-contrast);
   }
 
   /* ---- States -------------------------------------------------------- */

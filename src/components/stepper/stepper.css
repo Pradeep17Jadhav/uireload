@@ -23,7 +23,7 @@
   /* ---- Root ---------------------------------------------------------- */
 
   .uir-stepper {
-    --uir-stepper-marker: 1.75rem;
+    --uir-stepper-marker: 2rem;
     --uir-stepper-gap: var(--uir-space);
 
     color: var(--uir-text);
@@ -94,7 +94,8 @@
    */
   .uir-stepper__item:not(:first-child)::before {
     background-color: var(--uir-stepper-connector);
-    block-size: var(--uir-control-border-width);
+    block-size: 2px;
+    border-radius: 1px;
     content: "";
     inset-block-start: calc(var(--uir-stepper-marker) / 2);
     /*
@@ -118,6 +119,14 @@
     position: absolute;
   }
 
+  /* The connector into a step that has been reached takes the tone. */
+  .uir-stepper__item:not(:first-child):has(
+      [data-state="completed"],
+      [data-state="current"]
+    )::before {
+    background-color: var(--uir-primary);
+  }
+
   /*
    * A vertical stepper's connector runs down instead, and only part of the way — between one step's
    * marker and the next, not across the whole row. `inset-inline-*` becomes the cross axis here,
@@ -130,11 +139,12 @@
  * nothing else in it. This is the case that gives a continuous line from marker to marker, and it is
  * why those placements are the default for a horizontal strip.
  */
+  /* Centred markers: the line runs from the previous step's centre to this one's. */
   .uir-stepper[data-label-placement="block-start"] .uir-stepper__item:not(:first-child)::before,
   .uir-stepper[data-label-placement="block-end"] .uir-stepper__item:not(:first-child)::before {
-    inset-block-start: calc(var(--uir-stepper-marker) / 2);
-    inset-inline-end: calc(-1 * var(--uir-stepper-gap));
-    inset-inline-start: 0;
+    inset-block-start: calc(var(--uir-stepper-marker) / 2 - 1px);
+    inset-inline-end: 50%;
+    inset-inline-start: calc(-50% - var(--uir-stepper-gap));
   }
 
   /*
@@ -147,7 +157,7 @@
    * is expressed rather than tuned to one label.
    */
   .uir-stepper[data-label-placement="block-start"] .uir-stepper__item:not(:first-child)::before {
-    inset-block-start: calc(100% - var(--uir-stepper-marker) / 2);
+    inset-block-start: calc(100% - var(--uir-stepper-marker) / 2 - 1px);
   }
 
   /*
@@ -162,9 +172,9 @@
  * a horizontal strip defaults to for exactly this reason.
  */
   .uir-stepper[data-label-placement="inline-end"] .uir-stepper__item:not(:first-child)::before {
-    inset-block-start: calc(var(--uir-stepper-marker) / 2);
-    inset-inline-end: calc(-1 * var(--uir-stepper-gap));
-    inset-inline-start: 100%;
+    inset-block-start: calc(var(--uir-stepper-marker) / 2 - 1px);
+    inset-inline-end: calc(100% + 0.5rem);
+    inset-inline-start: calc(-1 * var(--uir-stepper-gap) + 0.5rem);
   }
 
   /*
@@ -176,12 +186,25 @@
  * connector's way.
  */
   .uir-stepper[data-orientation="vertical"] .uir-stepper__item:not(:first-child)::before {
-    block-size: auto;
-    inset-block-end: calc(-1 * var(--uir-stepper-gap));
-    inset-block-start: var(--uir-stepper-marker);
-    inset-inline-end: auto;
-    inset-inline-start: calc(var(--uir-stepper-marker) / 2);
-    inline-size: var(--uir-control-border-width);
+    display: none;
+  }
+
+  /* Vertical: each step draws the line down to the next marker, so a tall step stretches it. */
+  .uir-stepper[data-orientation="vertical"] .uir-stepper__item:not(:last-child)::after {
+    background-color: var(--uir-stepper-connector);
+    border-radius: 1px;
+    content: "";
+    inline-size: 2px;
+    inset-block: calc(var(--uir-stepper-marker) + 0.25rem) -1.25rem;
+    inset-inline-start: calc(var(--uir-stepper-marker) / 2 - 1px);
+    position: absolute;
+  }
+
+  .uir-stepper[data-orientation="vertical"]
+    .uir-stepper__item:not(:last-child):has(
+      + .uir-stepper__item :is([data-state="completed"], [data-state="current"])
+    )::after {
+    background-color: var(--uir-primary);
   }
 
   /* ---- Label placement ------------------------------------------------ */
@@ -256,11 +279,6 @@
    * The connector for this placement is confined to the gap between steps, because the label lies
    * between this marker and the next one and a line joining them has no route around it.
    */
-  .uir-stepper[data-label-placement="inline-end"] .uir-stepper__item:not(:first-child)::before {
-    inset-block-start: calc(var(--uir-stepper-marker) / 2);
-    inset-inline-end: calc(-1 * var(--uir-stepper-gap));
-    inset-inline-start: 100%;
-  }
 
   /*
    * The error text, which spans the full width under a block-placed label: there is no marker column
@@ -308,18 +326,24 @@
   .uir-stepper__marker {
     align-items: center;
     background-color: var(--uir-stepper-marker-fill);
-    border: var(--uir-control-border-width) solid var(--uir-stepper-marker-border);
+    block-size: var(--uir-stepper-marker);
+    border: 1.5px solid var(--uir-stepper-marker-border);
     border-radius: 50%;
     color: var(--uir-stepper-marker-text);
     display: inline-flex;
     flex-shrink: 0;
-    font-size: var(--uir-control-font-size-sm);
+    font-size: var(--uir-font-size-xs);
     font-variant-numeric: tabular-nums;
-    font-weight: var(--uir-control-font-weight);
-    block-size: var(--uir-stepper-marker);
+    font-weight: var(--uir-font-weight-semibold);
     inline-size: var(--uir-stepper-marker);
     justify-content: center;
     line-height: 1;
+    position: relative;
+    transition:
+      background-color var(--uir-duration) var(--uir-easing),
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
+    z-index: 1;
   }
 
   /*
@@ -335,9 +359,10 @@
   }
 
   .uir-stepper__marker[data-state="current"] {
-    background-color: var(--uir-primary);
-    border-color: var(--uir-primary);
-    color: var(--uir-primary-contrast);
+    background-color: var(--uir-surface-raised);
+    border: 2px solid var(--uir-primary);
+    box-shadow: 0 0 0 4px var(--uir-primary-soft);
+    color: var(--uir-primary-text);
   }
 
   .uir-stepper__marker[data-state="upcoming"] {
@@ -382,16 +407,10 @@
   }
 
   .uir-stepper__label {
-    /*
-     * `text-wrap: balance` rather than `nowrap`.
-     *
-     * A stepper label that wraps to three ragged lines makes the strip unreadable, and truncating it
-     * hides which step it is. Balancing is the only option that keeps every word.
-     */
     color: var(--uir-stepper-label);
     font-size: var(--uir-control-font-size-sm);
-    font-weight: var(--uir-control-font-weight);
-    line-height: var(--uir-line-height);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
     text-wrap: balance;
   }
 
@@ -476,7 +495,7 @@
     --uir-stepper-marker-text: var(--uir-text);
     --uir-stepper-marker-text-muted: var(--uir-text-muted);
     --uir-stepper-label: var(--uir-text);
-    --uir-stepper-connector: var(--uir-border-strong);
+    --uir-stepper-connector: var(--uir-border);
   }
 
   /* ---- States -------------------------------------------------------- */
@@ -553,5 +572,18 @@
     .uir-stepper__error {
       color: LinkText;
     }
+  }
+
+  .uir-stepper[data-orientation="vertical"] .uir-stepper__strip {
+    row-gap: 1.5rem;
+  }
+
+  .uir-stepper[data-orientation="horizontal"][data-label-placement="inline-end"]
+    .uir-stepper__strip {
+    --uir-stepper-gap: 3rem;
+  }
+
+  .uir-stepper[data-label-placement="inline-end"] .uir-stepper__step {
+    gap: 0.625rem;
   }
 }

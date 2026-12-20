@@ -31,16 +31,30 @@
    * portal so it paints on top without a z-index of its own.
    */
   .uir-drawer__backdrop {
+    animation: uir-drawer-fade var(--uir-duration) var(--uir-easing);
+    backdrop-filter: blur(2px);
     background-color: var(--uir-drawer-backdrop);
     inset: 0;
     position: fixed;
     z-index: var(--uir-z-index-overlay);
   }
 
+  @keyframes uir-drawer-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-drawer__backdrop {
+      animation: none;
+    }
+  }
+
   /* ---- Panel --------------------------------------------------------- */
 
   .uir-drawer {
-    --uir-drawer-pad: var(--uir-space);
+    --uir-drawer-pad: 1.25rem;
 
     background-color: var(--uir-drawer-fill);
     color: var(--uir-text);
@@ -53,7 +67,7 @@
      * A panel flush to the viewport edge has no outside for a shadow to fall on; the rule is what
      * separates it from the page behind it.
      */
-    box-shadow: var(--uir-shadow-large);
+    box-shadow: var(--uir-shadow-xl);
     /*
      * `min-block-size: 100%` on an inline drawer and `min-inline-size: 100%` on a block one, so the
      * panel spans its edge even when its content is short — a drawer that stops halfway is a drawer
@@ -175,14 +189,11 @@
 
   .uir-drawer__title {
     color: var(--uir-text);
-    font-size: var(--uir-control-font-size-lg);
-    font-weight: var(--uir-control-font-weight);
-    line-height: var(--uir-line-height);
+    font-size: var(--uir-font-size-md);
+    font-weight: var(--uir-font-weight-semibold);
+    letter-spacing: -0.01em;
+    line-height: var(--uir-line-height-tight);
     margin: 0;
-    /*
-     * `min-inline-size: 0` so a long title truncates rather than pushing the close control off the
-     * edge of the panel.
-     */
     min-inline-size: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -232,16 +243,13 @@
   /*
    * The cross.
    *
-   * Two bars crossing, each a single `border-block-start` on a pseudo-element rotated about its own
-   * inline-start edge — so four arms come from two declarations and there is no SVG to import and no
-   * request to make.
+   * Two bars crossing, each a single `border-block-start` on a pseudo-element rotated about its
+   * centre, so four arms come from two declarations and there is no SVG to import and no request to
+   * make. Rotating about the inline-start edge, as 0.3.0 did, fanned both bars out from one corner
+   * and drew a chevron instead of a cross.
    *
    * `currentColor` throughout, which is what makes it correct in every colour scheme and in forced
    * colours with nothing extra to keep in step.
-   *
-   * `transform-origin: left center` is load-bearing: without it the rotation is about the element's
-   * own centre, the two bars do not meet in the middle, and the glyph ends up offset up and to the
-   * right of where the rotation put it.
    */
   .uir-drawer__close-glyph {
     block-size: 0.75em;
@@ -256,10 +264,10 @@
     content: "";
     display: block;
     inline-size: 100%;
-    inset-block-start: 50%;
+    inset-block-start: calc(50% - 0.75px);
     inset-inline-start: 0;
     position: absolute;
-    transform-origin: left center;
+    transform-origin: center;
   }
 
   .uir-drawer__close-glyph::before {
@@ -268,6 +276,15 @@
 
   .uir-drawer__close-glyph::after {
     transform: rotate(-45deg);
+  }
+
+  /*
+   * The panel takes focus on open so a screen reader starts inside it. That focus is programmatic,
+   * not a place the user tabbed to, so the panel paints no ring: a ring around the whole drawer
+   * read as a stray coloured edge. Its controls keep their own rings.
+   */
+  .uir-drawer:focus {
+    outline: none;
   }
 
   /* ---- Tokens and states --------------------------------------------- */
@@ -282,7 +299,7 @@
      */
     --uir-drawer-size: 20rem;
     --uir-drawer-fill: var(--uir-surface-raised);
-    --uir-drawer-backdrop: rgb(15 23 42 / 45%);
+    --uir-drawer-backdrop: var(--uir-backdrop);
   }
 
   /*

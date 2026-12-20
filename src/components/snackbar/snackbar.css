@@ -21,13 +21,13 @@
 
   .uir-snackbar {
     --uir-snackbar-gap: var(--uir-control-gap);
-    --uir-snackbar-pad: var(--uir-control-pad-block-md) var(--uir-control-pad-inline-md);
+    --uir-snackbar-pad: 0.75rem 1rem;
 
     align-items: center;
     background-color: var(--uir-snackbar-fill);
     border: var(--uir-control-border-width) solid var(--uir-snackbar-border);
-    border-radius: var(--uir-radius);
-    box-shadow: var(--uir-shadow-large);
+    border-radius: var(--uir-radius-lg);
+    box-shadow: var(--uir-shadow-xl);
     color: var(--uir-snackbar-text);
     display: flex;
     font-family: var(--uir-font-family);
@@ -59,6 +59,23 @@
    */
   .uir-snackbar:not([data-open]) {
     visibility: hidden;
+  }
+
+  @keyframes uir-snackbar-in {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+
+  .uir-snackbar[data-open] {
+    animation: uir-snackbar-in var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-snackbar[data-open] {
+      animation: none;
+    }
   }
 
   /* ---- Placement ----------------------------------------------------- */
@@ -104,12 +121,12 @@
   .uir-snackbar[data-tone="neutral"] {
     --uir-snackbar-fill: var(--uir-snackbar-surface);
     --uir-snackbar-text: var(--uir-snackbar-surface-text);
-    --uir-snackbar-border: transparent;
+    --uir-snackbar-border: rgb(255 255 255 / 10%);
     --uir-snackbar-accent: transparent;
   }
 
   .uir-snackbar:not([data-tone="neutral"]) {
-    --uir-snackbar-border: var(--uir-snackbar-surface);
+    --uir-snackbar-border: rgb(255 255 255 / 10%);
     --uir-snackbar-accent: var(--uir-tone-border);
   }
 
@@ -121,11 +138,11 @@
    * whatever it covers. It is declared on the component so a consumer can override it for a brand.
    */
   .uir-snackbar {
-    --uir-snackbar-surface: #1e293b;
-    --uir-snackbar-surface-text: #f8fafc;
+    --uir-snackbar-surface: #18181b;
+    --uir-snackbar-surface-text: #fafafa;
     --uir-snackbar-fill: var(--uir-snackbar-surface);
     --uir-snackbar-text: var(--uir-snackbar-surface-text);
-    --uir-snackbar-border: transparent;
+    --uir-snackbar-border: rgb(255 255 255 / 10%);
     --uir-snackbar-accent: transparent;
   }
 
@@ -185,21 +202,39 @@
     flex-shrink: 0;
   }
 
+  /* The toast surface is always dark, so the control's tint comes from it, not from the page. */
+  .uir-snackbar .uir-snackbar__close.uir-button {
+    border-color: transparent;
+    color: rgb(255 255 255 / 70%);
+    margin-block: -0.25rem;
+    margin-inline-end: -0.375rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-snackbar .uir-snackbar__close.uir-button:not([data-disabled]):hover {
+      background-color: rgb(255 255 255 / 10%);
+      color: #fff;
+    }
+  }
+
+  .uir-snackbar .uir-snackbar__close.uir-button:not([data-disabled]):active {
+    background-color: rgb(255 255 255 / 16%);
+    color: #fff;
+  }
+
   /*
    * The cross.
    *
-   * Two bars crossing, each a single `border-block-start` on a pseudo-element rotated about its own
-   * inline-start edge — so four arms come from two declarations, with no SVG to import and no request
-   * to make.
+   * Two bars crossing, each a single `border-block-start` on a pseudo-element rotated about its
+   * centre, so four arms come from two declarations, with no SVG to import and no request to make.
+   * Rotating about the inline-start edge, as 0.3.0 did, fanned both bars out from one corner and drew
+   * a chevron instead of a cross.
    *
    * This replaces a square with a block-start and an inline-start border rotated 45 degrees. That drew
    * **one** arm of a cross, not two, which is why the control read as an up-arrow: the other arm was
    * never there. A box with all four borders and a background-coloured patch over the middle would draw
    * a cross too, but the patch is the *page's* colour, which is what makes it wrong over the
    * snackbar's own surface.
-   *
-   * `transform-origin: left center` is load-bearing — without it the rotation is about the element's
-   * own centre and the two bars do not meet in the middle.
    */
   .uir-snackbar__close-glyph {
     block-size: 0.75em;
@@ -214,10 +249,10 @@
     content: "";
     display: block;
     inline-size: 100%;
-    inset-block-start: 50%;
+    inset-block-start: calc(50% - 0.75px);
     inset-inline-start: 0;
     position: absolute;
-    transform-origin: left center;
+    transform-origin: center;
   }
 
   .uir-snackbar__close-glyph::before {

@@ -29,8 +29,8 @@
   .uir-date-field__label {
     color: var(--uir-text);
     font-size: var(--uir-control-font-size-sm);
-    font-weight: var(--uir-control-font-weight);
-    line-height: var(--uir-line-height);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
   }
 
   .uir-date-field__required {
@@ -39,39 +39,47 @@
 
   .uir-date-field__control {
     align-items: center;
-    background-color: var(--uir-date-field-fill, var(--uir-surface));
+    background-color: var(--uir-date-field-fill, var(--uir-surface-raised));
     border: var(--uir-control-border-width) solid
-      var(--uir-date-field-border, var(--uir-border-strong));
+      var(
+        --uir-date-field-border,
+        color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+      );
     border-radius: var(--uir-date-field-radius, var(--uir-control-radius));
+    box-shadow: var(--uir-shadow-xs);
     cursor: text;
     display: flex;
     gap: calc(var(--uir-control-gap) * 0.5);
-    min-block-size: calc(var(--uir-control-height-md) + var(--uir-control-border-width) * 2);
-    padding-inline: var(--uir-control-pad-inline-md) calc(var(--uir-control-pad-inline-md) * 0.375);
-    transition: border-color var(--uir-duration) var(--uir-easing);
+    min-block-size: var(--uir-control-height-md);
+    padding-inline: var(--uir-control-pad-inline-md) 0.25rem;
+    transition:
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
   }
 
   .uir-date-field[data-size="sm"] .uir-date-field__control {
-    min-block-size: calc(var(--uir-control-height-sm) + var(--uir-control-border-width) * 2);
-    padding-inline: var(--uir-control-pad-inline-sm) calc(var(--uir-control-pad-inline-sm) * 0.375);
+    min-block-size: var(--uir-control-height-sm);
+    padding-inline: var(--uir-control-pad-inline-sm) 0.125rem;
   }
 
   .uir-date-field[data-size="lg"] .uir-date-field__control {
-    min-block-size: calc(var(--uir-control-height-lg) + var(--uir-control-border-width) * 2);
-    padding-inline: var(--uir-control-pad-inline-lg) calc(var(--uir-control-pad-inline-lg) * 0.375);
+    min-block-size: var(--uir-control-height-lg);
+    padding-inline: var(--uir-control-pad-inline-lg) 0.375rem;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .uir-date-field:not([data-disabled]) .uir-date-field__control:hover {
-      border-color: var(--uir-date-field-border-hover, var(--uir-text));
+      border-color: var(
+        --uir-date-field-border-hover,
+        color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
+      );
     }
   }
 
   .uir-date-field__control:focus-within {
-    border-color: var(--uir-date-field-ring, var(--uir-focus-ring-color));
-    outline: var(--uir-focus-ring-width) solid
-      var(--uir-date-field-ring, var(--uir-focus-ring-color));
-    outline-offset: calc(-1 * (var(--uir-focus-ring-width) + var(--uir-control-border-width)));
+    border-color: var(--uir-date-field-ring, var(--uir-primary));
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--uir-date-field-ring, var(--uir-primary)) 22%, transparent);
   }
 
   .uir-date-field[data-invalid] .uir-date-field__control {
@@ -79,7 +87,8 @@
   }
 
   .uir-date-field[data-invalid] .uir-date-field__control:focus-within {
-    outline-color: var(--uir-danger);
+    border-color: var(--uir-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--uir-danger) 22%, transparent);
   }
 
   .uir-date-field[data-disabled] {
@@ -152,7 +161,7 @@
 
   .uir-date-field__helper {
     color: var(--uir-text-muted);
-    font-size: var(--uir-control-font-size-sm);
+    font-size: var(--uir-control-font-size-xs);
     line-height: var(--uir-line-height);
   }
 
