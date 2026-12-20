@@ -396,6 +396,11 @@
     transform: rotate(45deg) translate(-0.05em, -0.1em);
   }
 
+  /* Logical borders swap sides in RTL, so the tick turns the other way to stay a tick. */
+  [dir="rtl"] .uir-stepper__tick {
+    transform: rotate(-45deg) translate(0.05em, -0.1em);
+  }
+
   /* ---- Text ---------------------------------------------------------- */
 
   .uir-stepper__text {

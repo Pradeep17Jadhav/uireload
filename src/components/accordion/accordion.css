@@ -170,6 +170,18 @@
     rotate: 225deg;
   }
 
+  /*
+   * The chevron's borders are logical, so in RTL they swap sides; the rotation turns the other way
+   * to keep it pointing down (and up when open) rather than sideways.
+   */
+  [dir="rtl"] .uir-accordion__icon {
+    rotate: -45deg;
+  }
+
+  [dir="rtl"] .uir-accordion__item[data-expanded] .uir-accordion__icon {
+    rotate: -225deg;
+  }
+
   /* ---- Panel ------------------------------------------------------------- */
 
   .uir-accordion__panel {

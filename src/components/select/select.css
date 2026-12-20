@@ -180,6 +180,19 @@
     transform: rotate(225deg);
   }
 
+  /* Logical borders swap sides in RTL, so the glyphs turn the other way to keep their shape. */
+  [dir="rtl"] .uir-select__chevron {
+    transform: rotate(-45deg);
+  }
+
+  [dir="rtl"] .uir-select__trigger[aria-expanded="true"] .uir-select__chevron {
+    transform: rotate(-225deg);
+  }
+
+  [dir="rtl"] .uir-select__option[data-selected] .uir-select__option-label::after {
+    transform: translateY(-0.125rem) rotate(-45deg);
+  }
+
   .uir-select__adornment {
     align-items: center;
     color: var(--uir-text-muted);

@@ -184,8 +184,21 @@
    * not on the glyph, since a transform on the glyph would be overwritten here and the chevrons would
    * stop pointing anywhere.
    */
-  [dir="rtl"] .uir-pagination__chevron {
-    transform: scaleX(-1);
+  /*
+   * RTL. The chevron's borders are logical and already swap sides, so mirroring the element as
+   * well (0.3.0) flipped it twice and drew the arrows pointing up and down. Turning the rotation
+   * the other way is the whole fix: prev and first point right, next and last point left.
+   */
+  [dir="rtl"] .uir-pagination__chevron[data-direction="prev"]::before,
+  [dir="rtl"] .uir-pagination__chevron[data-direction="first"]::before,
+  [dir="rtl"] .uir-pagination__chevron[data-direction="first"]::after {
+    transform: rotate(45deg);
+  }
+
+  [dir="rtl"] .uir-pagination__chevron[data-direction="next"]::before,
+  [dir="rtl"] .uir-pagination__chevron[data-direction="last"]::before,
+  [dir="rtl"] .uir-pagination__chevron[data-direction="last"]::after {
+    transform: rotate(-135deg);
   }
 
   /* ---- Gap ----------------------------------------------------------- */
