@@ -357,3 +357,32 @@ describe("computeOverlayPosition: RTL", () => {
     expect(ltr.top).toBe(rtl.top);
   });
 });
+
+describe("computeOverlayPosition: start and end alignment", () => {
+  const base = { ...ROOMY, anchorRect: rect(100, 400), surfaceWidth: 200, surfaceHeight: 150 };
+
+  it("lines the surface up with the anchor's inline start", () => {
+    expect(computeOverlayPosition({ ...base, placement: "bottom", align: "start" }).left).toBe(400);
+    expect(
+      computeOverlayPosition({ ...base, placement: "bottom", align: "start", direction: "rtl" })
+        .left
+    ).toBe(300);
+  });
+
+  it("lines the surface up with the anchor's inline end", () => {
+    expect(computeOverlayPosition({ ...base, placement: "bottom", align: "end" }).left).toBe(300);
+    expect(
+      computeOverlayPosition({ ...base, placement: "bottom", align: "end", direction: "rtl" }).left
+    ).toBe(400);
+  });
+
+  it("aligns block ends beside the anchor", () => {
+    const result = computeOverlayPosition({
+      ...base,
+      anchorRect: rect(400, 400),
+      placement: "end",
+      align: "end",
+    });
+    expect(result.top).toBe(420 - 150);
+  });
+});

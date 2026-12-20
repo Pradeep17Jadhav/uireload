@@ -105,13 +105,18 @@ export type {
   PopoverVirtualAnchor,
 } from "./components/popover";
 
-export { Dialog } from "./components/dialog";
+export { Dialog, DialogTitle, DialogContent, DialogActions } from "./components/dialog";
 export type {
   DialogProps,
   DialogOwnProps,
   DialogUrgency,
   DialogCloseReason,
   DialogInitialFocus,
+  DialogMaxWidth,
+  DialogScroll,
+  DialogTitleProps,
+  DialogContentProps,
+  DialogActionsProps,
 } from "./components/dialog";
 
 export { Select, isOptionGroup } from "./components/select";

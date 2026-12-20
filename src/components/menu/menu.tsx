@@ -70,6 +70,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
   const {
     items,
     anchor,
+    anchorPosition = null,
     open: openProp,
     defaultOpen = false,
     onOpenChange,
@@ -111,9 +112,20 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
   const measure = useCallback(() => {
     const surface = surfaceRef.current;
     const element = anchorRef.current;
-    if (surface === null || element === null) return;
+    if (surface === null || (element === null && anchorPosition === null)) return;
 
-    const anchorRect = element.getBoundingClientRect();
+    // A point is a zero-size rectangle: the same flip-and-clamp applies to it.
+    const anchorRect =
+      anchorPosition === null
+        ? (element as Element).getBoundingClientRect()
+        : {
+            top: anchorPosition.y,
+            bottom: anchorPosition.y,
+            left: anchorPosition.x,
+            right: anchorPosition.x,
+            width: 0,
+            height: 0,
+          };
     const box = surface.getBoundingClientRect();
 
     /*
@@ -128,8 +140,8 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
       surfaceHeight: box.height,
       viewportWidth: view.innerWidth,
       viewportHeight: view.innerHeight,
-      placement,
-      offset,
+      placement: anchorPosition === null ? placement : "bottom",
+      offset: anchorPosition === null ? offset : 0,
       viewportPadding: 8,
       /*
        * `align: "center"` centres the surface on the anchor across the cross axis.
@@ -138,8 +150,8 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
        * inline edge to the anchor's - is what `placement` already decides, since `start` and `end` are logical
        * sides rather than alignments. `stretch` is for a fill-width surface, which a menu of commands never is.
        */
-      align: "center",
-      direction: readDirection(element),
+      align: anchorPosition === null ? "center" : "start",
+      direction: readDirection(element ?? surface),
     });
 
     /*
@@ -169,7 +181,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
         ? current
         : next
     );
-  }, [offset, placement]);
+  }, [anchorPosition, offset, placement]);
 
   /*
    * Whether the surface node exists yet.

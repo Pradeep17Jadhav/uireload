@@ -45,6 +45,12 @@ export type DialogCloseReason = "escape" | "backdrop-press";
  */
 export type DialogInitialFocus = "auto" | "container";
 
+/** A fixed width cap, on the shared layout breakpoints. */
+export type DialogMaxWidth = "xs" | "sm" | "md" | "lg" | "xl";
+
+/** Where a tall dialog scrolls: inside the surface (`paper`) or the whole overlay (`body`). */
+export type DialogScroll = "paper" | "body";
+
 export interface DialogOwnProps {
   /**
    * Controlled open state. `undefined` means uncontrolled; see `useControllableState`.
@@ -114,6 +120,26 @@ export interface DialogOwnProps {
    * @default "md"
    */
   size?: Size | undefined;
+
+  /**
+   * A width cap on the layout breakpoints: `xs` 444px, `sm` 600px, `md` 900px, `lg` 1200px,
+   * `xl` 1536px; `false` for no cap beyond the viewport. Overrides `size` when set.
+   */
+  maxWidth?: DialogMaxWidth | false | undefined;
+
+  /** Take the full width of the cap rather than shrinking to the content. */
+  fullWidth?: boolean | undefined;
+
+  /** Cover the whole viewport, with no radius and no margin. */
+  fullScreen?: boolean | undefined;
+
+  /**
+   * Where a tall dialog scrolls. `paper` keeps the header and footer in view and scrolls the
+   * content; `body` lets the whole dialog grow and scrolls the overlay instead.
+   *
+   * @default "paper"
+   */
+  scroll?: DialogScroll | undefined;
 
   /**
    * Where focus goes on open.
@@ -199,3 +225,20 @@ export interface DialogOwnProps {
 
 export type DialogProps = DialogOwnProps &
   Omit<HTMLAttributes<HTMLDivElement>, keyof DialogOwnProps | "title" | "role">;
+
+/** `DialogTitle`: the heading, which names the dialog. */
+export type DialogTitleProps = HTMLAttributes<HTMLHeadingElement> & {
+  ref?: Ref<HTMLHeadingElement> | undefined;
+};
+
+/** `DialogContent`: the scrolling body. */
+export type DialogContentProps = HTMLAttributes<HTMLDivElement> & {
+  /** Rules above and below the content. */
+  dividers?: boolean | undefined;
+  ref?: Ref<HTMLDivElement> | undefined;
+};
+
+/** `DialogActions`: the button row. */
+export type DialogActionsProps = HTMLAttributes<HTMLDivElement> & {
+  ref?: Ref<HTMLDivElement> | undefined;
+};

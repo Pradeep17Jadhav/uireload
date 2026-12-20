@@ -9,27 +9,28 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                     | Type                                                             | Default          | Notes                       |
-| ------------------------ | ---------------------------------------------------------------- | ---------------- | --------------------------- |
-| `children`               | `ReactNode`                                                      | —                |                             |
-| `open`                   | `boolean`                                                        | `false`          | Controlled when set.        |
-| `defaultOpen`            | `boolean`                                                        | `false`          | Uncontrolled initial state. |
-| `onClose`                | `(reason: DrawerCloseReason) => void`                            | —                | **The request.**            |
-| `onDismiss`              | `(reason: DrawerCloseReason) => void`                            | —                | **The fact.**               |
-| `placement`              | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Logical.                    |
-| `modal`                  | `boolean`                                                        | **`false`**      | Focus trap and scroll lock. |
-| `size`                   | `string`                                                         | `20rem`          | Inline for a side drawer.   |
-| `title`                  | `ReactNode`                                                      | —                | A real `<h2>`.              |
-| `showClose`              | `boolean`                                                        | `true`           |                             |
-| `closeLabel`             | `string`                                                         | `"Close"`        |                             |
-| `header`                 | `ReactNode`                                                      | —                | Pinned above the title bar. |
-| `footer`                 | `ReactNode`                                                      | —                | Pinned below the body.      |
-| `dismissOnBackdropClick` | `boolean`                                                        | `true`           | Only when `modal`.          |
-| `disabled`               | `boolean`                                                        | `false`          | Appearance.                 |
-| `initialFocus`           | `"first" \| "container" \| "none"`                               | `"first"`        | See below.                  |
-| `className`              | `string`                                                         | —                | Merged onto the **panel**.  |
-| `style`                  | `CSSProperties`                                                  | —                | Merged onto the **panel**.  |
-| `ref`                    | `Ref<HTMLDivElement>`                                            | —                | The **panel**.              |
+| Prop                     | Type                                                             | Default                | Notes                                      |
+| ------------------------ | ---------------------------------------------------------------- | ---------------------- | ------------------------------------------ |
+| `children`               | `ReactNode`                                                      | —                      |                                            |
+| `open`                   | `boolean`                                                        | `false`                | Controlled when set.                       |
+| `defaultOpen`            | `boolean`                                                        | `false`                | Uncontrolled initial state.                |
+| `onClose`                | `(reason: DrawerCloseReason) => void`                            | —                      | **The request.**                           |
+| `onDismiss`              | `(reason: DrawerCloseReason) => void`                            | —                      | **The fact.**                              |
+| `placement`              | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"`       | Logical.                                   |
+| `modal`                  | `boolean`                                                        | **`false`**            | Focus trap and scroll lock.                |
+| `size`                   | `string`                                                         | `20rem`                | Inline for a side drawer.                  |
+| `title`                  | `ReactNode`                                                      | —                      | A real `<h2>`.                             |
+| `handle`                 | `boolean`                                                        | `true` for `block-end` | Bottom-sheet grab handle; drag to dismiss. |
+| `showClose`              | `boolean`                                                        | `true`                 |                                            |
+| `closeLabel`             | `string`                                                         | `"Close"`              |                                            |
+| `header`                 | `ReactNode`                                                      | —                      | Pinned above the title bar.                |
+| `footer`                 | `ReactNode`                                                      | —                      | Pinned below the body.                     |
+| `dismissOnBackdropClick` | `boolean`                                                        | `true`                 | Only when `modal`.                         |
+| `disabled`               | `boolean`                                                        | `false`                | Appearance.                                |
+| `initialFocus`           | `"first" \| "container" \| "none"`                               | `"first"`              | See below.                                 |
+| `className`              | `string`                                                         | —                      | Merged onto the **panel**.                 |
+| `style`                  | `CSSProperties`                                                  | —                      | Merged onto the **panel**.                 |
+| `ref`                    | `Ref<HTMLDivElement>`                                            | —                      | The **panel**.                             |
 
 ## `modal` defaults to `false`, and that is the component's most consequential decision
 
@@ -152,7 +153,9 @@ Escape is handled on the panel rather than on `document`, so a consumer's own `o
 
 ```
 .uir-drawer               the panel; data-placement, data-modal,
-                          data-vertical, data-disabled
+                          data-vertical, data-disabled, data-handle, data-dragging
+.uir-drawer__handle       the bottom-sheet grab area; aria-hidden
+.uir-drawer__handle-bar   the visible pill
 .uir-drawer__backdrop     the scrim; aria-hidden; modal only
 .uir-drawer__header       pinned above the title bar
 .uir-drawer__titlebar     grid: title and close
@@ -164,7 +167,17 @@ Escape is handled on the panel rather than on `document`, so a consumer's own `o
 ```
 
 Component-local tokens: `--uir-drawer-size`, `--uir-drawer-fill`, `--uir-drawer-backdrop`,
-`--uir-drawer-pad`, `--uir-drawer-close-hover`, `--uir-drawer-close-active`.
+`--uir-drawer-pad`, `--uir-drawer-close-hover`, `--uir-drawer-close-active`, and for sheets
+`--uir-drawer-sheet-radius` and `--uir-drawer-sheet-max-height` (read, never declared).
+
+## Bottom sheets
+
+A `block-end` drawer is a bottom sheet: it gets a grab handle, rounded top corners and a
+90vh cap. Dragging the handle down past a quarter of the panel's height, or flicking it,
+dismisses with reason `dismiss` (so `onClose` can veto it like any other request); a shorter
+drag springs back. The handle is `aria-hidden` because Escape and the close button already
+offer the same action to the keyboard. `handle={false}` turns it off; `handle` on a
+`block-start` drawer puts it on the bottom edge.
 
 The panel is `display: flex` with `flex: 1; min-block-size: 0; overflow-y: auto` on the body — the
 `min-block-size: 0` is load-bearing, because without it a flex item refuses to shrink below its content

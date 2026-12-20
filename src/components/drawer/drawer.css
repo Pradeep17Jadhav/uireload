@@ -104,6 +104,51 @@
     inset-inline: 0;
   }
 
+  /* ---- Bottom sheet -------------------------------------------------- */
+
+  /*
+   * With a handle the panel reads as a sheet: rounded on the edge facing the page, capped short
+   * of the full viewport so the page behind stays visible, and draggable by the handle.
+   */
+  .uir-drawer[data-handle] {
+    max-block-size: var(--uir-drawer-sheet-max-height, 90vh);
+  }
+
+  .uir-drawer[data-handle][data-placement="block-end"] {
+    border-start-start-radius: var(--uir-drawer-sheet-radius, var(--uir-radius-xl));
+    border-start-end-radius: var(--uir-drawer-sheet-radius, var(--uir-radius-xl));
+  }
+
+  .uir-drawer[data-handle][data-placement="block-start"] {
+    border-end-start-radius: var(--uir-drawer-sheet-radius, var(--uir-radius-xl));
+    border-end-end-radius: var(--uir-drawer-sheet-radius, var(--uir-radius-xl));
+  }
+
+  .uir-drawer__handle {
+    cursor: grab;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    padding-block: 0.625rem 0.375rem;
+    touch-action: none;
+  }
+
+  .uir-drawer[data-placement="block-start"] .uir-drawer__handle {
+    order: 99;
+    padding-block: 0.375rem 0.625rem;
+  }
+
+  .uir-drawer[data-dragging] .uir-drawer__handle {
+    cursor: grabbing;
+  }
+
+  .uir-drawer__handle-bar {
+    background-color: var(--uir-border-strong);
+    block-size: 0.25rem;
+    border-radius: var(--uir-radius-pill);
+    inline-size: 2.5rem;
+  }
+
   /* ---- Header, title and footer -------------------------------------- */
 
   .uir-drawer__header {

@@ -14,7 +14,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "uireload-test";
 
-import { Dialog } from "uireload/components/dialog";
+import { Dialog, DialogActions, DialogContent, DialogTitle } from "uireload/components/dialog";
 
 /** A trigger plus an open dialog, which is the only shape that makes sense. */
 function Harness({ defaultOpen = true, ...props }: Partial<React.ComponentProps<typeof Dialog>>) {
@@ -516,5 +516,58 @@ describe("Dialog: direction and scheme", () => {
       expect(screen.getByRole("dialog"), scheme).toBeInTheDocument();
       unmount();
     }
+  });
+});
+
+describe("Dialog: parts, widths and scrolling", () => {
+  it("is named by a DialogTitle part and renders parts in place", () => {
+    render(
+      <Dialog open>
+        <DialogTitle>Delete account</DialogTitle>
+        <DialogContent dividers>This cannot be undone.</DialogContent>
+        <DialogActions>
+          <button type="button">Cancel</button>
+        </DialogActions>
+      </Dialog>
+    );
+    const dialog = screen.getByRole("dialog", { name: "Delete account" });
+    expect(dialog.querySelectorAll(".uir-dialog__content")).toHaveLength(1);
+    expect(dialog.querySelector(".uir-dialog__content")).toHaveAttribute("data-dividers", "");
+    expect(dialog.querySelector(".uir-dialog__actions")).toContainElement(
+      screen.getByRole("button", { name: "Cancel" })
+    );
+  });
+
+  it("reports maxWidth, fullWidth, fullScreen and scroll as attributes", () => {
+    const { unmount } = render(
+      <Dialog open label="x" maxWidth="sm" fullWidth scroll="body">
+        body
+      </Dialog>
+    );
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveAttribute("data-max-width", "sm");
+    expect(dialog).toHaveAttribute("data-full-width", "");
+    expect(dialog).toHaveAttribute("data-scroll", "body");
+    expect(dialog.parentElement).toHaveClass("uir-dialog__scroller");
+    unmount();
+
+    render(
+      <Dialog open label="x" fullScreen maxWidth={false}>
+        body
+      </Dialog>
+    );
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-full-screen", "");
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-max-width", "none");
+  });
+
+  it("closes on a press on the body scroller outside the surface", async () => {
+    const onClose = vi.fn();
+    render(
+      <Dialog open label="x" scroll="body" onClose={onClose}>
+        body
+      </Dialog>
+    );
+    await userEvent.click(screen.getByRole("dialog").parentElement!);
+    expect(onClose).toHaveBeenCalledWith("backdrop-press");
   });
 });

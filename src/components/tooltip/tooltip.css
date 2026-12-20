@@ -69,9 +69,14 @@
    *
    * `pointer-events: none`, because a tooltip the pointer cannot enter is a tooltip that dismisses the
    * instant the user moves toward it to read the last word.
+   *
+   * Drawn only with `arrow` on. Its position along the edge is the measured
+   * `--uir-tooltip-arrow-start`, so it keeps pointing at the trigger when the surface had to
+   * shift to stay on screen; 50% until measured.
    */
-  .uir-tooltip::before {
+  .uir-tooltip[data-arrow]::before {
     background-color: inherit;
+    pointer-events: none;
     block-size: 0.5rem;
     content: "";
     inline-size: 0.5rem;
@@ -79,55 +84,26 @@
     transform: rotate(45deg);
   }
 
-  .uir-tooltip[data-placement="top"]::before {
+  .uir-tooltip[data-arrow][data-placement="top"]::before {
     inset-block-end: -0.25rem;
-    inset-inline-start: calc(50% - 0.25rem);
+    inset-inline-start: calc(var(--uir-tooltip-arrow-start, 50%) - 0.25rem);
   }
 
-  .uir-tooltip[data-placement="bottom"]::before {
+  .uir-tooltip[data-arrow][data-placement="bottom"]::before {
     inset-block-start: -0.25rem;
-    inset-inline-start: calc(50% - 0.25rem);
+    inset-inline-start: calc(var(--uir-tooltip-arrow-start, 50%) - 0.25rem);
   }
 
-  .uir-tooltip[data-placement="start"]::before,
-  .uir-tooltip[data-placement="end"]::before {
-    inset-block-start: calc(50% - 0.25rem);
+  .uir-tooltip[data-arrow][data-placement="start"]::before,
+  .uir-tooltip[data-arrow][data-placement="end"]::before {
+    inset-block-start: calc(var(--uir-tooltip-arrow-start, 50%) - 0.25rem);
   }
 
-  .uir-tooltip[data-placement="start"]::before {
+  .uir-tooltip[data-arrow][data-placement="start"]::before {
     inset-inline-end: -0.25rem;
   }
 
-  /*
-   * Where the arrow sits.
-   *
-   * Keyed on `data-placement`, which is **logical** — the overlay algorithm reports the side it used in
-   * the reading direction's own terms, so `start` and `end` are already direction-agnostic and need no
-   * `dir` rule to mirror.
-   *
-   * The surface went to `start`, so the arrow is on its `inline-end` edge: one edge inward, in both
-   * axes, always. Every declaration is a logical inset.
-   */
-  .uir-tooltip[data-placement="top"]::before {
-    inset-block-end: -0.25rem;
-    inset-inline-start: calc(50% - 0.25rem);
-  }
-
-  .uir-tooltip[data-placement="bottom"]::before {
-    inset-block-start: -0.25rem;
-    inset-inline-start: calc(50% - 0.25rem);
-  }
-
-  .uir-tooltip[data-placement="start"]::before,
-  .uir-tooltip[data-placement="end"]::before {
-    inset-block-start: calc(50% - 0.25rem);
-  }
-
-  .uir-tooltip[data-placement="start"]::before {
-    inset-inline-end: -0.25rem;
-  }
-
-  .uir-tooltip[data-placement="end"]::before {
+  .uir-tooltip[data-arrow][data-placement="end"]::before {
     inset-inline-start: -0.25rem;
   }
 

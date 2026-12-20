@@ -442,3 +442,62 @@ function advance(ms: number): void {
 function fireEventEnter(): void {
   fireEvent.pointerEnter(trigger());
 }
+
+/** jsdom's pointer events carry no `pointerType`, so a touch is built by hand. */
+function touch(target: Element, type: string): void {
+  const event = new MouseEvent(type, {
+    bubbles: type !== "pointerenter" && type !== "pointerleave",
+  });
+  Object.defineProperty(event, "pointerType", { value: "touch" });
+  fireEvent(target, event);
+}
+
+describe("Tooltip: touch and arrow", () => {
+  it("opens on a long press, not on a tap, and lingers after lifting", () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <Tooltip label="Delete row" touchDelay={500} touchHideDelay={1000}>
+          <button type="button">x</button>
+        </Tooltip>
+      );
+      const trigger = screen.getByRole("button").parentElement!;
+      touch(trigger, "pointerover");
+      touch(trigger, "pointerdown");
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+      expect(screen.getByRole("tooltip", { hidden: true })).not.toBeVisible();
+      act(() => {
+        vi.advanceTimersByTime(300);
+      });
+      expect(screen.getByRole("tooltip")).toBeVisible();
+      touch(trigger, "pointerup");
+      act(() => {
+        vi.advanceTimersByTime(900);
+      });
+      expect(screen.getByRole("tooltip")).toBeVisible();
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(screen.getByRole("tooltip", { hidden: true })).not.toBeVisible();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("draws the arrow unless turned off", () => {
+    const { rerender } = render(
+      <Tooltip label="Hint" open>
+        <span>i</span>
+      </Tooltip>
+    );
+    expect(screen.getByRole("tooltip")).toHaveAttribute("data-arrow", "");
+    rerender(
+      <Tooltip label="Hint" open arrow={false}>
+        <span>i</span>
+      </Tooltip>
+    );
+    expect(screen.getByRole("tooltip")).not.toHaveAttribute("data-arrow");
+  });
+});

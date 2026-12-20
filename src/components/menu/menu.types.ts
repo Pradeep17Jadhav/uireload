@@ -104,6 +104,14 @@ export interface MenuOwnProps {
    */
   anchor: Element | RefObject<Element | null> | null;
 
+  /**
+   * Open at a point instead of beside the anchor: viewport coordinates, as a pointer event's
+   * `clientX` / `clientY`. For context menus and "right-click here" actions. The menu's
+   * inline-start top corner goes at the point, flipping and clamping to stay on screen.
+   * The anchor may be `null` then; focus returns to it on close only if it is given.
+   */
+  anchorPosition?: { x: number; y: number } | null | undefined;
+
   /** Controlled open state. `undefined` means uncontrolled. */
   open?: boolean | undefined;
 

@@ -409,3 +409,63 @@ describe("Drawer: direction and scheme", () => {
     }
   });
 });
+
+/** jsdom has no `PointerEvent`, so pointer events are built on `MouseEvent` to keep `clientY`. */
+function pointer(target: Element, type: string, clientY: number): void {
+  const event = new MouseEvent(type, { bubbles: true, clientY });
+  Object.defineProperty(event, "pointerId", { value: 1 });
+  fireEvent(target, event);
+}
+
+describe("Drawer: bottom sheet handle", () => {
+  function sheet(onClose = vi.fn()) {
+    render(
+      <Drawer open placement="block-end" aria-label="Filters" onClose={onClose}>
+        content
+      </Drawer>
+    );
+    const panel = screen.getByRole("dialog", { name: "Filters" });
+    panel.getBoundingClientRect = () => ({ height: 400 }) as DOMRect;
+    return { panel, handle: panel.querySelector(".uir-drawer__handle")!, onClose };
+  }
+
+  it("shows a decorative handle on block-end sheets only", () => {
+    const { panel, handle } = sheet();
+    expect(panel).toHaveAttribute("data-handle", "");
+    expect(handle).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("dismisses when dragged past a quarter of its height", () => {
+    const { handle, onClose } = sheet();
+    pointer(handle, "pointerdown", 100);
+    pointer(handle, "pointermove", 260);
+    expect(handle.parentElement).toHaveAttribute("data-dragging", "");
+    pointer(handle, "pointerup", 260);
+    expect(onClose).toHaveBeenCalledWith("dismiss");
+  });
+
+  it("springs back after a short drag", () => {
+    const { panel, handle, onClose } = sheet();
+    pointer(handle, "pointerdown", 100);
+    pointer(handle, "pointermove", 120);
+    pointer(handle, "pointerup", 120);
+    expect(onClose).not.toHaveBeenCalled();
+    expect(panel).not.toHaveAttribute("data-dragging");
+  });
+
+  it("has no handle on side drawers unless asked, and none when turned off", () => {
+    const { unmount } = render(
+      <Drawer open placement="inline-start" aria-label="Nav">
+        x
+      </Drawer>
+    );
+    expect(screen.getByRole("dialog").querySelector(".uir-drawer__handle")).toBeNull();
+    unmount();
+    render(
+      <Drawer open placement="block-end" handle={false} aria-label="Sheet">
+        x
+      </Drawer>
+    );
+    expect(screen.getByRole("dialog")).not.toHaveAttribute("data-handle");
+  });
+});

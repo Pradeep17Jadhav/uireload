@@ -11,7 +11,18 @@
  * from `src/internal/overlay.ts` and `src/internal/focus.ts`.
  */
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Children,
+  createContext,
+  forwardRef,
+  isValidElement,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   Portal,
   cx,
@@ -19,6 +30,7 @@ import {
   useDismiss,
   useFocusTrap,
   useScrollLock,
+  useSafeId,
   useDefaultProps,
 } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
@@ -31,7 +43,13 @@ import { resolveMessage, BASE_MESSAGES } from "../../i18n";
  * every consumer bundle.
  */
 
-import type { DialogCloseReason, DialogProps } from "./dialog.types";
+import type {
+  DialogActionsProps,
+  DialogCloseReason,
+  DialogContentProps,
+  DialogProps,
+  DialogTitleProps,
+} from "./dialog.types";
 
 /**
  * Whether a slot has anything to render. `0` and `""` count as renderable; only `undefined`,
@@ -68,6 +86,10 @@ export function Dialog(inProps: DialogProps) {
     label,
     tone = "neutral",
     size = "md",
+    maxWidth,
+    fullWidth = false,
+    fullScreen = false,
+    scroll = "paper",
     initialFocus = "auto",
     restoreFocus = true,
     closeOnEscape = true,
@@ -99,6 +121,7 @@ export function Dialog(inProps: DialogProps) {
    * effect off ref identity, so it never looks again. This is the same trap `Popover` fell into.
    */
   const [surfaceNode, setSurfaceNode] = useState<HTMLDivElement | null>(null);
+  const generatedId = useSafeId("uir-dialog");
 
   const attachSurface = useCallback((node: HTMLDivElement | null) => {
     setSurfaceNode(node);
@@ -170,8 +193,16 @@ export function Dialog(inProps: DialogProps) {
 
   if (!open) return null;
 
+  const hasTitlePart = Children.toArray(children).some(
+    (child) => isValidElement(child) && child.type === DialogTitle
+  );
+  const usesParts =
+    hasTitlePart ||
+    Children.toArray(children).some(
+      (child) => isValidElement(child) && PARTS.has(child.type as unknown as object)
+    );
   const hasTitle = isRenderable(title);
-  const titleId = hasTitle && id !== undefined ? `${id}-title` : undefined;
+  const titleId = hasTitle || hasTitlePart ? `${id ?? generatedId}-title` : undefined;
 
   /*
    * The surface's accessible name.
@@ -212,65 +243,78 @@ export function Dialog(inProps: DialogProps) {
         }}
       />
 
-      <div
-        {...rest}
-        ref={mergeRefs(attachSurface, ref)}
-        id={id}
-        className={cx("uir-dialog", className)}
-        style={style}
-        /*
-         * `alertdialog` when `urgency="alert"`, because an `alertdialog` is an assertive live
-         * region: assistive technology announces the dialog as soon as it appears rather than
-         * waiting to be read. That is exactly right for a destructive confirmation the user must
-         * not miss, and wrong for anything routine.
-         */
-        role={urgency === "alert" ? "alertdialog" : "dialog"}
-        /*
-         * `tabindex="-1"` so the surface is programmatically focusable but not a tab stop.
-         *
-         * Required for `initialFocus="container"` — a `<div>` without it is not focusable at all,
-         * so `element.focus()` silently does nothing and focus stays on `<body>`, outside the dialog
-         * the user is supposed to be inside. `useFocusTrap` sets the same attribute for an empty
-         * dialog; setting it here covers both paths from the markup.
-         */
-        tabIndex={-1}
-        aria-modal="true"
-        aria-label={labelledBy === undefined ? accessibleName : undefined}
-        aria-labelledby={labelledBy}
-        data-size={size}
-        data-tone={tone}
-        data-urgency={urgency}
+      <Scroller
+        body={scroll === "body" && !fullScreen}
+        onBackdropPress={() => {
+          if (closeOnBackdropPress) close("backdrop-press");
+        }}
       >
-        {(isRenderable(header) || hasTitle || showCloseButton) && (
-          <div className="uir-dialog__header">
-            {isRenderable(header) ? (
-              <div className="uir-dialog__header-content">{header}</div>
-            ) : null}
+        <div
+          {...rest}
+          ref={mergeRefs(attachSurface, ref)}
+          id={id}
+          className={cx("uir-dialog", className)}
+          style={style}
+          /*
+           * `alertdialog` when `urgency="alert"`, because an `alertdialog` is an assertive live
+           * region: assistive technology announces the dialog as soon as it appears rather than
+           * waiting to be read. That is exactly right for a destructive confirmation the user must
+           * not miss, and wrong for anything routine.
+           */
+          role={urgency === "alert" ? "alertdialog" : "dialog"}
+          /*
+           * `tabindex="-1"` so the surface is programmatically focusable but not a tab stop.
+           *
+           * Required for `initialFocus="container"` — a `<div>` without it is not focusable at all,
+           * so `element.focus()` silently does nothing and focus stays on `<body>`, outside the dialog
+           * the user is supposed to be inside. `useFocusTrap` sets the same attribute for an empty
+           * dialog; setting it here covers both paths from the markup.
+           */
+          tabIndex={-1}
+          aria-modal="true"
+          aria-label={labelledBy === undefined ? accessibleName : undefined}
+          aria-labelledby={labelledBy}
+          data-size={size}
+          data-max-width={maxWidth === false ? "none" : maxWidth}
+          data-full-width={fullWidth ? "" : undefined}
+          data-full-screen={fullScreen ? "" : undefined}
+          data-scroll={scroll === "body" ? "body" : undefined}
+          data-tone={tone}
+          data-urgency={urgency}
+        >
+          {(isRenderable(header) || hasTitle || (showCloseButton && !hasTitlePart)) && (
+            <div className="uir-dialog__header">
+              {isRenderable(header) ? (
+                <div className="uir-dialog__header-content">{header}</div>
+              ) : null}
 
-            {hasTitle ? (
-              <h2 className="uir-dialog__title" id={titleId}>
-                {title}
-              </h2>
-            ) : null}
+              {hasTitle ? (
+                <h2 className="uir-dialog__title" id={titleId}>
+                  {title}
+                </h2>
+              ) : null}
 
-            {showCloseButton ? (
-              <button
-                type="button"
-                className="uir-dialog__close"
-                aria-label={closeLabel}
-                onClick={() => close("escape")}
-              >
-                {/* A typographic glyph, decorative by construction: the button's name is the label. */}
-                <span aria-hidden="true">×</span>
-              </button>
-            ) : null}
-          </div>
-        )}
+              {showCloseButton ? (
+                <button
+                  type="button"
+                  className="uir-dialog__close"
+                  aria-label={closeLabel}
+                  onClick={() => close("escape")}
+                >
+                  {/* A typographic glyph, decorative by construction: the button's name is the label. */}
+                  <span aria-hidden="true">×</span>
+                </button>
+              ) : null}
+            </div>
+          )}
 
-        <div className="uir-dialog__content">{children}</div>
+          <DialogContext.Provider value={titleId ?? null}>
+            {usesParts ? children : <div className="uir-dialog__content">{children}</div>}
+          </DialogContext.Provider>
 
-        {isRenderable(footer) ? <div className="uir-dialog__footer">{footer}</div> : null}
-      </div>
+          {isRenderable(footer) ? <div className="uir-dialog__footer">{footer}</div> : null}
+        </div>
+      </Scroller>
     </Portal>
   );
 }
@@ -295,3 +339,73 @@ function mergeRefs(
     }
   };
 }
+
+/** The title id, shared with `DialogTitle`. */
+const DialogContext = createContext<string | null>(null);
+
+/**
+ * In `scroll="body"` mode the overlay itself scrolls, so the surface sits in a full-viewport
+ * scroller. A press on the scroller, outside the surface, is a backdrop press.
+ */
+function Scroller({
+  body,
+  onBackdropPress,
+  children,
+}: {
+  body: boolean;
+  onBackdropPress: () => void;
+  children: ReactNode;
+}) {
+  if (!body) return <>{children}</>;
+  return (
+    <div
+      className="uir-dialog__scroller"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onBackdropPress();
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** The dialog's heading. Names the dialog through `aria-labelledby`. */
+export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle(
+  { className, id, ...rest },
+  ref
+) {
+  const titleId = useContext(DialogContext);
+  return (
+    <h2
+      {...rest}
+      ref={ref}
+      id={id ?? titleId ?? undefined}
+      className={cx("uir-dialog__title", "uir-dialog__title-part", className)}
+    />
+  );
+});
+
+/** The dialog's body. Scrolls when the dialog is taller than the viewport. */
+export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
+  { className, dividers = false, ...rest },
+  ref
+) {
+  return (
+    <div
+      {...rest}
+      ref={ref}
+      className={cx("uir-dialog__content", className)}
+      data-dividers={dividers ? "" : undefined}
+    />
+  );
+});
+
+/** The dialog's button row, aligned to the inline end. */
+export const DialogActions = forwardRef<HTMLDivElement, DialogActionsProps>(function DialogActions(
+  { className, ...rest },
+  ref
+) {
+  return <div {...rest} ref={ref} className={cx("uir-dialog__actions", className)} />;
+});
+
+const PARTS = new Set<object>([DialogTitle, DialogContent, DialogActions]);

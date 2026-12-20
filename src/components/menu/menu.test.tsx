@@ -562,3 +562,20 @@ describe("Menu", () => {
     expect(onAction).toHaveBeenCalledWith("copy");
   });
 });
+
+describe("Menu: anchorPosition", () => {
+  it("opens at a point with no anchor element", () => {
+    render(
+      <Menu
+        anchor={null}
+        anchorPosition={{ x: 120, y: 80 }}
+        open
+        label="Row actions"
+        items={[{ id: "copy", label: "Copy" }]}
+      />
+    );
+    const menu = screen.getByRole("menu");
+    expect(menu).toBeInTheDocument();
+    expect(screen.getByRole("menuitem", { name: "Copy" })).toBeInTheDocument();
+  });
+});

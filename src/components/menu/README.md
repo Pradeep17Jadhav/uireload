@@ -13,22 +13,23 @@ recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                  | Type                            | Default    | Notes                                   |
-| --------------------- | ------------------------------- | ---------- | --------------------------------------- |
-| `items`               | `readonly MenuEntry[]`          | —          | Required.                               |
-| `anchor`              | `Element \| RefObject<Element>` | —          | Required. Also the focus-return target. |
-| `open`                | `boolean`                       | —          | `undefined` means uncontrolled.         |
-| `defaultOpen`         | `boolean`                       | `false`    |                                         |
-| `onOpenChange`        | `(open: boolean) => void`       | —          |                                         |
-| `onAction`            | `(id: string) => void`          | —          |                                         |
-| `label`               | `string`                        | `"Menu"`   | The menu's accessible name.             |
-| `initialFocus`        | `"first" \| "last"`             | `"first"`  | Which row is focused on open.           |
-| `placement`           | `MenuPlacement`                 | `"bottom"` | Logical sides.                          |
-| `offset`              | `number`                        | `4`        | Pixels from the anchor.                 |
-| `closeOnEscape`       | `boolean`                       | `true`     |                                         |
-| `closeOnOutsidePress` | `boolean`                       | `true`     |                                         |
-| `className`           | `string`                        | —          |                                         |
-| `ref`                 | `Ref<HTMLDivElement>`           | —          |                                         |
+| Prop                  | Type                            | Default    | Notes                                                                         |
+| --------------------- | ------------------------------- | ---------- | ----------------------------------------------------------------------------- |
+| `items`               | `readonly MenuEntry[]`          | —          | Required.                                                                     |
+| `anchor`              | `Element \| RefObject<Element>` | —          | Required (may be `null` with `anchorPosition`). Also the focus-return target. |
+| `anchorPosition`      | `{ x: number; y: number }`      | —          | Open at a viewport point, for context menus.                                  |
+| `open`                | `boolean`                       | —          | `undefined` means uncontrolled.                                               |
+| `defaultOpen`         | `boolean`                       | `false`    |                                                                               |
+| `onOpenChange`        | `(open: boolean) => void`       | —          |                                                                               |
+| `onAction`            | `(id: string) => void`          | —          |                                                                               |
+| `label`               | `string`                        | `"Menu"`   | The menu's accessible name.                                                   |
+| `initialFocus`        | `"first" \| "last"`             | `"first"`  | Which row is focused on open.                                                 |
+| `placement`           | `MenuPlacement`                 | `"bottom"` | Logical sides.                                                                |
+| `offset`              | `number`                        | `4`        | Pixels from the anchor.                                                       |
+| `closeOnEscape`       | `boolean`                       | `true`     |                                                                               |
+| `closeOnOutsidePress` | `boolean`                       | `true`     |                                                                               |
+| `className`           | `string`                        | —          |                                                                               |
+| `ref`                 | `Ref<HTMLDivElement>`           | —          |                                                                               |
 
 `MenuItem` is `{ id, label, role?, checked?, disabled?, icon?, description?, closeOnSelect?, onSelect? }`.
 A separator is `{ type: "separator" }`.

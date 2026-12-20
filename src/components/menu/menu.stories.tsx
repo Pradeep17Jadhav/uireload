@@ -387,3 +387,42 @@ export const WithAComposedBusyRow: Story = {
     );
   },
 };
+
+/** A context menu: right-click the box and the menu opens at the pointer. */
+export const AtPointer: Story = {
+  render: function Render() {
+    const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
+    return (
+      <div
+        onContextMenu={(event) => {
+          event.preventDefault();
+          setPoint({ x: event.clientX, y: event.clientY });
+        }}
+        style={{
+          blockSize: "12rem",
+          border: "1px dashed var(--uir-border-strong)",
+          display: "grid",
+          placeItems: "center",
+          margin: "2rem",
+        }}
+      >
+        Right-click anywhere in this box
+        <Menu
+          anchor={null}
+          anchorPosition={point}
+          open={point !== null}
+          onOpenChange={(next) => {
+            if (!next) setPoint(null);
+          }}
+          label="Row actions"
+          items={[
+            { id: "copy", label: "Copy" },
+            { id: "rename", label: "Rename" },
+            { type: "separator" },
+            { id: "delete", label: "Delete" },
+          ]}
+        />
+      </div>
+    );
+  },
+};

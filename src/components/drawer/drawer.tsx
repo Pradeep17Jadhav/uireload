@@ -9,7 +9,7 @@
  * than one that does not, because the user cannot reach the navigation item they opened it to change.
  */
 
-import { useCallback, useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   composeHandlers,
   composeRefs,
@@ -48,6 +48,7 @@ export function Drawer(inProps: DrawerProps) {
     modal = false,
     size,
     title,
+    handle,
     showClose = true,
     closeLabel,
     header,
@@ -177,6 +178,39 @@ export function Drawer(inProps: DrawerProps) {
   };
 
   const vertical = placement === "inline-start" || placement === "inline-end";
+  const showHandle = handle ?? placement === "block-end";
+
+  /*
+   * Dragging the handle. Only along the axis that leaves the page, so a block-end sheet can be
+   * pulled down and a block-start one up; the panel follows the pointer through a transform and
+   * either dismisses or springs back on release.
+   */
+  const drag = useRef<{ start: number; at: number; time: number } | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const sign = placement === "block-start" ? -1 : 1;
+
+  const onHandlePointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
+    if (disabled) return;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    drag.current = { start: event.clientY, at: event.clientY, time: event.timeStamp };
+  };
+
+  const onHandlePointerMove = (event: React.PointerEvent<HTMLDivElement>): void => {
+    if (drag.current === null) return;
+    drag.current.at = event.clientY;
+    setDragOffset(Math.max(0, (event.clientY - drag.current.start) * sign));
+  };
+
+  const onHandlePointerUp = (event: React.PointerEvent<HTMLDivElement>): void => {
+    const state = drag.current;
+    drag.current = null;
+    if (state === null) return;
+    const distance = Math.max(0, (event.clientY - state.start) * sign);
+    const height = panelRef.current?.getBoundingClientRect().height ?? 0;
+    const velocity = distance / Math.max(1, event.timeStamp - state.time);
+    setDragOffset(0);
+    if (distance > height * 0.25 || (distance > 24 && velocity > 0.6)) requestClose("dismiss");
+  };
 
   /*
    * The accessible name.
@@ -235,13 +269,33 @@ export function Drawer(inProps: DrawerProps) {
             style={{
               ...style,
               ...(size === undefined ? {} : vertical ? { inlineSize: size } : { blockSize: size }),
+              ...(dragOffset === 0
+                ? {}
+                : { transform: `translateY(${dragOffset * sign}px)`, transition: "none" }),
             }}
             data-placement={placement}
             data-modal={modal ? "" : undefined}
             data-disabled={disabled ? "" : undefined}
             data-vertical={vertical ? "" : undefined}
+            data-handle={showHandle && !vertical ? "" : undefined}
+            data-dragging={dragOffset === 0 ? undefined : ""}
             onKeyDown={handleKeyDown}
           >
+            {showHandle && !vertical ? (
+              <div
+                className="uir-drawer__handle"
+                aria-hidden="true"
+                onPointerDown={onHandlePointerDown}
+                onPointerMove={onHandlePointerMove}
+                onPointerUp={onHandlePointerUp}
+                onPointerCancel={() => {
+                  drag.current = null;
+                  setDragOffset(0);
+                }}
+              >
+                <span className="uir-drawer__handle-bar" />
+              </div>
+            ) : null}
             {isRenderable(header) ? <div className="uir-drawer__header">{header}</div> : null}
 
             {isRenderable(title) || showClose ? (

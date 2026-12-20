@@ -76,6 +76,16 @@ export interface DrawerOwnProps {
   title?: ReactNode | undefined;
 
   /**
+   * A grab handle on the edge facing the page, for a bottom sheet. Dragging the handle away
+   * from the page past a quarter of the panel (or flicking it) dismisses with reason `dismiss`;
+   * a shorter drag springs back. Decorative to assistive technology: Escape and the close
+   * button are the keyboard paths.
+   *
+   * @default true for `block-end`, false otherwise
+   */
+  handle?: boolean | undefined;
+
+  /**
    * Whether a dismiss control is shown in the header.
    *
    * @default true

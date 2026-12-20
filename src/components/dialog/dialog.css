@@ -77,8 +77,110 @@
    * that, and the content region scrolls instead.
    */
   .uir-dialog {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .uir-dialog > * {
+    flex: 0 0 auto;
+  }
+
+  /*
+   * `min-block-size: 0` is what lets the content shrink below its own height and scroll, rather
+   * than pushing the footer past the bottom of the viewport.
+   */
+  .uir-dialog > .uir-dialog__content {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  /* ---- Width caps, full width, full screen ------------------------- */
+
+  .uir-dialog[data-max-width="xs"] {
+    --uir-dialog-width-md: 444px;
+  }
+
+  .uir-dialog[data-max-width="sm"] {
+    --uir-dialog-width-md: 600px;
+  }
+
+  .uir-dialog[data-max-width="md"] {
+    --uir-dialog-width-md: 900px;
+  }
+
+  .uir-dialog[data-max-width="lg"] {
+    --uir-dialog-width-md: 1200px;
+  }
+
+  .uir-dialog[data-max-width="xl"] {
+    --uir-dialog-width-md: 1536px;
+  }
+
+  .uir-dialog[data-max-width="none"] {
+    --uir-dialog-width-md: calc(100vw - var(--uir-space) * 4);
+  }
+
+  .uir-dialog[data-max-width] {
+    max-inline-size: min(var(--uir-dialog-width-md), calc(100vw - var(--uir-space) * 4));
+  }
+
+  .uir-dialog[data-full-width] {
+    inline-size: 100%;
+  }
+
+  .uir-dialog[data-full-screen] {
+    block-size: 100%;
+    border: 0;
+    border-radius: 0;
+    inline-size: 100%;
+    max-block-size: none;
+    max-inline-size: none;
+  }
+
+  /* ---- Body scrolling ------------------------------------------------ */
+
+  /*
+   * `scroll="body"`: the overlay scrolls and the surface grows to its content. The scroller
+   * covers the viewport above the backdrop; a press on it outside the surface closes.
+   */
+  .uir-dialog__scroller {
+    inset: 0;
+    overflow-y: auto;
+    padding-block: calc(var(--uir-space) * 2);
+    position: fixed;
+    z-index: calc(var(--uir-z-index-overlay) + 1);
+  }
+
+  .uir-dialog[data-scroll="body"] {
+    inset: auto;
+    margin-inline: auto;
+    max-block-size: none;
+    overflow: visible;
+    position: relative;
+  }
+
+  /* ---- Parts ---------------------------------------------------------- */
+
+  .uir-dialog__title-part {
+    margin: 0;
+    padding: var(--uir-space) var(--uir-space) 0;
+  }
+
+  .uir-dialog__content[data-dividers] {
+    border-block: var(--uir-control-border-width) solid var(--uir-border);
+  }
+
+  .uir-dialog__title-part + .uir-dialog__content:not([data-dividers]) {
+    padding-block-start: calc(var(--uir-space) * 0.75);
+  }
+
+  .uir-dialog__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--uir-space) * 0.5);
+    justify-content: flex-end;
+    padding: calc(var(--uir-space) * 0.75) var(--uir-space);
   }
 
   .uir-dialog[data-size="sm"] {
@@ -139,7 +241,7 @@
     margin: 0;
   }
 
-  /* The content region scrolls; the header and footer do not. See the grid rows above. */
+  /* The content region scrolls; the header and footer do not. See the flex rules above. */
   .uir-dialog__content {
     overflow-y: auto;
     padding: var(--uir-space);

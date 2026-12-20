@@ -15,7 +15,7 @@
  *    arrived at the element and there is no accidental-pass-through equivalent.
  */
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import {
   composeRefs,
   computeOverlayPosition,
@@ -63,6 +63,9 @@ export function Tooltip(inProps: TooltipProps) {
     placement = "top",
     offset = 8,
     delay = 400,
+    touchDelay = 700,
+    touchHideDelay = 1500,
+    arrow = true,
     hideDelay = 200,
     open: openProp,
     onOpenChange,
@@ -85,9 +88,12 @@ export function Tooltip(inProps: TooltipProps) {
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const [position, setPosition] = useState<{ top: number; left: number; side: string } | null>(
-    null
-  );
+  const [position, setPosition] = useState<{
+    top: number;
+    left: number;
+    side: string;
+    arrow: number;
+  } | null>(null);
 
   const clearTimers = useCallback(() => {
     if (openTimer.current !== null) {
@@ -121,11 +127,14 @@ export function Tooltip(inProps: TooltipProps) {
     [clearTimers, delay, setOpen]
   );
 
-  const hide = useCallback(() => {
-    clearTimers();
+  const hide = useCallback(
+    (after: number = hideDelay) => {
+      clearTimers();
 
-    closeTimer.current = setTimeout(() => setOpen(false), hideDelay);
-  }, [clearTimers, hideDelay, setOpen]);
+      closeTimer.current = setTimeout(() => setOpen(false), after);
+    },
+    [clearTimers, hideDelay, setOpen]
+  );
 
   useEffect(() => clearTimers, [clearTimers]);
 
@@ -191,7 +200,12 @@ export function Tooltip(inProps: TooltipProps) {
       direction,
     });
 
-    setPosition({ top: next.top, left: next.left, side: next.placement });
+    setPosition({
+      top: next.top,
+      left: next.left,
+      side: next.placement,
+      arrow: next.arrowStartPercent,
+    });
   }, [offset, placement]);
 
   /**
@@ -281,10 +295,30 @@ export function Tooltip(inProps: TooltipProps) {
         aria-describedby={describe === "tooltip" && open ? tooltipId : undefined}
         aria-label={describe === "label" && typeof label === "string" ? label : undefined}
         data-open={open ? "" : undefined}
-        onPointerEnter={() => show(false)}
-        onPointerLeave={hide}
+        /*
+         * Touch is told apart by `pointerType`. A tap fires enter, down, up and leave in one burst,
+         * so hover handlers would flash the tooltip on every press; touch instead opens on a long
+         * press and lingers after the finger lifts, so it can be read.
+         */
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "touch") show(false);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType !== "touch") hide();
+        }}
+        onPointerDown={(event) => {
+          if (event.pointerType !== "touch") return;
+          clearTimers();
+          openTimer.current = setTimeout(() => setOpen(true), touchDelay);
+        }}
+        onPointerUp={(event) => {
+          if (event.pointerType === "touch") hide(touchHideDelay);
+        }}
+        onPointerCancel={(event) => {
+          if (event.pointerType === "touch") hide(touchHideDelay);
+        }}
         onFocus={() => show(true)}
-        onBlur={hide}
+        onBlur={() => hide()}
         onKeyDown={onKeyDown}
       >
         {children}
@@ -306,6 +340,7 @@ export function Tooltip(inProps: TooltipProps) {
             role="tooltip"
             className="uir-tooltip"
             data-placement={position?.side ?? placement}
+            data-arrow={arrow ? "" : undefined}
             hidden={!open}
             style={
               /*
@@ -313,7 +348,13 @@ export function Tooltip(inProps: TooltipProps) {
                * shrink-to-fit at the moment it is measured — measuring a static block read its
                * container's width instead of its own and put the tooltip beside its trigger.
                */
-              position === null ? undefined : { top: position.top, left: position.left }
+              position === null
+                ? undefined
+                : ({
+                    top: position.top,
+                    left: position.left,
+                    "--uir-tooltip-arrow-start": `${position.arrow}%`,
+                  } as CSSProperties)
             }
           >
             {label}

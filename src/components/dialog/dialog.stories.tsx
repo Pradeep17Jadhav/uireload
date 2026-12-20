@@ -10,7 +10,7 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Button } from "uireload/components/button";
-import { Dialog } from "uireload/components/dialog";
+import { Dialog, DialogActions, DialogContent, DialogTitle } from "uireload/components/dialog";
 import { Switch } from "uireload/components/switch";
 import { Textbox } from "uireload/components/textbox";
 
@@ -349,6 +349,67 @@ export const HighContrastRtl: Story = {
           <p style={{ margin: 0 }}>لا يمكن التراجع عن هذا الإجراء.</p>
         </Dialog>
       </div>
+    );
+  },
+};
+
+/**
+ * Composed from parts, with a breakpoint width cap. `DialogTitle` names the dialog; the content
+ * scrolls between the title and the actions.
+ */
+export const Parts: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(true);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open</Button>
+        <Dialog open={open} onOpenChange={setOpen} maxWidth="sm" fullWidth>
+          <DialogTitle>Import statement</DialogTitle>
+          <DialogContent dividers>
+            {Array.from({ length: 12 }, (_, index) => (
+              <p key={index}>Row {index + 1}: matched to an existing account.</p>
+            ))}
+          </DialogContent>
+          <DialogActions>
+            <Button variant="ghost" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={() => setOpen(false)}>Import</Button>
+          </DialogActions>
+        </Dialog>
+      </>
+    );
+  },
+};
+
+/** The whole overlay scrolls instead of the content. */
+export const BodyScroll: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(true);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open</Button>
+        <Dialog open={open} onOpenChange={setOpen} title="Terms" scroll="body" maxWidth="md">
+          {Array.from({ length: 30 }, (_, index) => (
+            <p key={index}>Clause {index + 1}. The quick brown fox jumps over the lazy dog.</p>
+          ))}
+        </Dialog>
+      </>
+    );
+  },
+};
+
+/** Edge to edge, for phones or immersive flows. */
+export const FullScreen: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(true);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open</Button>
+        <Dialog open={open} onOpenChange={setOpen} title="Edit profile" fullScreen showCloseButton>
+          <p>Full-screen content.</p>
+        </Dialog>
+      </>
     );
   },
 };

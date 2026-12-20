@@ -71,6 +71,31 @@ export interface TooltipOwnProps {
   hideDelay?: number | undefined;
 
   /**
+   * How long a finger must rest on the trigger before the tooltip opens.
+   *
+   * @default 700
+   *
+   * A tap is an activation on touch screens, so a tooltip that opened on every tap would flash
+   * over every button press. A long press is the touch equivalent of hovering.
+   */
+  touchDelay?: number | undefined;
+
+  /**
+   * How long the tooltip stays after the finger lifts.
+   *
+   * @default 1500
+   */
+  touchHideDelay?: number | undefined;
+
+  /**
+   * Draws the pointer triangle, which follows the trigger when the surface had to shift to stay
+   * on screen.
+   *
+   * @default true
+   */
+  arrow?: boolean | undefined;
+
+  /**
    * Whether the tooltip is shown at all.
    *
    * @default false

@@ -80,7 +80,7 @@ type PhysicalSide = "top" | "bottom" | "left" | "right";
 
 export interface ComputePositionOptions {
   /** The anchor's rect, in viewport coordinates. */
-  anchorRect: DOMRectReadOnly;
+  anchorRect: Pick<DOMRectReadOnly, "top" | "right" | "bottom" | "left" | "width" | "height">;
   /** The surface's size, in pixels. */
   surfaceWidth: number;
   surfaceHeight: number;
