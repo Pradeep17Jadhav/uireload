@@ -1,0 +1,146 @@
+/*
+ * Grid. Breakpoints: sm 600px, md 900px, lg 1200px, xl 1536px (xs is 0).
+ *
+ * An item's span lives in `--uir-grid-<bp>`; the rule for each breakpoint copies it into
+ * `--uir-grid-span`, and one width rule turns that into a size that accounts for the parent's
+ * gaps: span/columns of the row, less the share of gaps the item does not straddle.
+ */
+@layer uireload.components {
+  /*
+   * The resolved span and offset are reset on every grid element, so a nested item never
+   * inherits its ancestor's.
+   */
+  .uir-grid {
+    --uir-grid-span: initial;
+    --uir-grid-offset: initial;
+
+    box-sizing: border-box;
+    min-inline-size: 0;
+  }
+
+  .uir-grid[data-container] {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /*
+   * When no span applies, `--uir-grid-span` is unset, the calc is invalid at computed-value
+   * time, and the width falls back to `auto`. That is what makes `auto` and `grow` work.
+   */
+  .uir-grid[data-item] {
+    flex: 0 0 auto;
+    inline-size: calc(
+      100% * var(--uir-grid-span) / var(--uir-grid-parent-columns, 12) -
+        (var(--uir-grid-parent-columns, 12) - var(--uir-grid-span)) *
+        (var(--uir-grid-parent-gap, 0px) / var(--uir-grid-parent-columns, 12))
+    );
+    margin-inline-start: calc(
+      100% * var(--uir-grid-offset) / var(--uir-grid-parent-columns, 12) +
+        var(--uir-grid-parent-gap, 0px) * var(--uir-grid-offset) /
+        var(--uir-grid-parent-columns, 12)
+    );
+  }
+
+  .uir-grid[data-xs="span"] {
+    --uir-grid-span: var(--uir-grid-xs, 12);
+    flex: 0 0 auto;
+  }
+
+  .uir-grid[data-xs="auto"] {
+    --uir-grid-span: initial;
+    flex: 0 0 auto;
+  }
+
+  .uir-grid[data-xs="grow"] {
+    --uir-grid-span: initial;
+    flex: 1 1 0;
+  }
+
+  .uir-grid[data-offset-xs] {
+    --uir-grid-offset: var(--uir-grid-offset-xs, 0);
+  }
+
+  @media (width >= 600px) {
+    .uir-grid[data-sm="span"] {
+      --uir-grid-span: var(--uir-grid-sm, 12);
+      flex: 0 0 auto;
+    }
+
+    .uir-grid[data-sm="auto"] {
+      --uir-grid-span: initial;
+      flex: 0 0 auto;
+    }
+
+    .uir-grid[data-sm="grow"] {
+      --uir-grid-span: initial;
+      flex: 1 1 0;
+    }
+
+    .uir-grid[data-offset-sm] {
+      --uir-grid-offset: var(--uir-grid-offset-sm, 0);
+    }
+  }
+
+  @media (width >= 900px) {
+    .uir-grid[data-md="span"] {
+      --uir-grid-span: var(--uir-grid-md, 12);
+      flex: 0 0 auto;
+    }
+
+    .uir-grid[data-md="auto"] {
+      --uir-grid-span: initial;
+      flex: 0 0 auto;
+    }
+
+    .uir-grid[data-md="grow"] {
+      --uir-grid-span: initial;
+      flex: 1 1 0;
+    }
+
+    .uir-grid[data-offset-md] {
+      --uir-grid-offset: var(--uir-grid-offset-md, 0);
+    }
+  }
+
+  @media (width >= 1200px) {
+    .uir-grid[data-lg="span"] {
+      --uir-grid-span: var(--uir-grid-lg, 12);
+      flex: 0 0 auto;
+    }
+
+    .uir-grid[data-lg="auto"] {
+      --uir-grid-span: initial;
+      flex: 0 0 auto;
+    }
+
+    .uir-grid[data-lg="grow"] {
+      --uir-grid-span: initial;
+      flex: 1 1 0;
+    }
+
+    .uir-grid[data-offset-lg] {
+      --uir-grid-offset: var(--uir-grid-offset-lg, 0);
+    }
+  }
+
+  @media (width >= 1536px) {
+    .uir-grid[data-xl="span"] {
+      --uir-grid-span: var(--uir-grid-xl, 12);
+      flex: 0 0 auto;
+    }
+
+    .uir-grid[data-xl="auto"] {
+      --uir-grid-span: initial;
+      flex: 0 0 auto;
+    }
+
+    .uir-grid[data-xl="grow"] {
+      --uir-grid-span: initial;
+      flex: 1 1 0;
+    }
+
+    .uir-grid[data-offset-xl] {
+      --uir-grid-offset: var(--uir-grid-offset-xl, 0);
+    }
+  }
+}

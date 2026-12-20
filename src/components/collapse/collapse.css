@@ -1,0 +1,50 @@
+/*
+ * Collapse. A one-track grid animates from `0fr` to `1fr`; the inner element clips.
+ *
+ * Tokens read here, never declared: `--uir-collapse-duration`. `--uir-collapse-min` is the
+ * inline `collapsedSize`.
+ */
+@layer uireload.components {
+  .uir-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--uir-collapse-duration, var(--uir-duration-slow, 250ms))
+      var(--uir-easing);
+  }
+
+  .uir-collapse[data-open] {
+    grid-template-rows: 1fr;
+  }
+
+  .uir-collapse[data-orientation="horizontal"] {
+    grid-template-columns: 0fr;
+    grid-template-rows: none;
+    transition-property: grid-template-columns;
+  }
+
+  .uir-collapse[data-orientation="horizontal"][data-open] {
+    grid-template-columns: 1fr;
+  }
+
+  .uir-collapse__inner {
+    min-block-size: var(--uir-collapse-min, 0px);
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .uir-collapse[data-orientation="horizontal"] .uir-collapse__inner {
+    min-block-size: 0;
+    min-inline-size: var(--uir-collapse-min, 0px);
+  }
+
+  /* Collapsed content is hidden once the track is closed, so it is not painted or found. */
+  .uir-collapse:not([data-open]) .uir-collapse__inner {
+    visibility: hidden;
+    transition: visibility 0s linear var(--uir-collapse-duration, var(--uir-duration-slow, 250ms));
+  }
+
+  /* A partly visible collapse (`collapsedSize`) keeps its visible part painted. */
+  .uir-collapse[data-partial]:not([data-open]) .uir-collapse__inner {
+    visibility: visible;
+  }
+}

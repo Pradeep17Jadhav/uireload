@@ -51,6 +51,12 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
    * the back door. A caller whose label variable resolved to nothing gets the decorative form, which is
    * the safe reading.
    */
+  const namedSize = size === "sm" || size === "md" || size === "lg";
+  const namedThickness = typeof thickness === "string";
+  const custom: Record<string, string> = {};
+  if (!namedSize) custom["--uir-spinner-size"] = typeof size === "number" ? `${size}px` : size;
+  if (!namedThickness) custom["--uir-spinner-track-width"] = `${thickness}px`;
+
   const name = typeof label === "string" ? label.trim() : "";
   const hasName = name !== "";
 
@@ -59,9 +65,9 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
       {...rest}
       ref={ref}
       className={cx("uir-spinner", className)}
-      style={style}
-      data-size={size}
-      data-thickness={thickness}
+      style={namedSize && namedThickness ? style : { ...custom, ...style }}
+      data-size={namedSize ? size : "custom"}
+      data-thickness={namedThickness ? thickness : "custom"}
       data-tone={tone}
       /*
        * The indeterminate form of `progressbar` is the role with no `aria-valuenow`.

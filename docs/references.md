@@ -850,6 +850,46 @@ reader the position and the count; the explicit attributes would say it twice.
 | Month grid  | `@ui5/webcomponents/dist/MonthPicker.d.ts` — twelve months, three per row |
 | Composition | `DateField` at month granularity, so typing and popup behave the same     |
 
+### Table - `src/components/table/`
+
+| Concern              | Source                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Part family          | `@mui/material/Table*/*.d.ts` - `Table`, `TableHead`, `TableBody`, `TableRow`, `TableCell`, `TableContainer`, `TableSortLabel` |
+| Cell props           | `@mui/material/TableCell/TableCell.d.ts` - `align`, `padding`, `sortDirection`, `size`                                         |
+| Sticky header, size  | `@mui/material/Table/Table.d.ts` - `stickyHeader`, `size`                                                                      |
+| Header row and cells | `@ui5/webcomponents/dist/TableHeaderRow.d.ts`, `TableHeaderCell.d.ts` - `sticky`, header cell semantics                        |
+| Row selection state  | `@ui5/webcomponents/dist/TableSelection.d.ts` - selected rows announced on the row                                             |
+
+### Grid - `src/components/grid/`
+
+| Concern           | Source                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Prop names        | `@mui/material/Grid/Grid.d.ts` - `container`, `columns`, `size`, `offset`, `spacing`, `wrap`                              |
+| Breakpoint values | `@mui/system/createBreakpoints/createBreakpoints.d.ts` - `BreakpointsOptions.values` (600 / 900 / 1200 / 1536 by default) |
+
+### Stack, Box - `src/components/stack/`, `src/components/box/`
+
+| Concern     | Source                                                                               |
+| ----------- | ------------------------------------------------------------------------------------ |
+| Stack props | `@mui/material/Stack/Stack.d.ts` - `direction`, `spacing`, `divider`, `useFlexGap`   |
+| Box scope   | `@mui/material/Box/Box.d.ts` - `component`; system shorthands reduced to layout ones |
+
+### Collapse - `src/components/collapse/`
+
+| Concern    | Source                                                                                         |
+| ---------- | ---------------------------------------------------------------------------------------------- |
+| Prop names | `@mui/material/Collapse/Collapse.d.ts` - `in`, `collapsedSize`, `orientation`, `unmountOnExit` |
+| Panel role | `@ui5/webcomponents/dist/Panel.d.ts` - collapsed content is not reachable                      |
+
+### List - `src/components/list/`
+
+| Concern          | Source                                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| Part family      | `@mui/material/List*/*.d.ts` - `ListItem`, `ListItemButton`, `ListItemIcon`, `ListItemText`, `ListSubheader` |
+| Secondary action | `@mui/material/ListItem/ListItem.d.ts` - `secondaryAction`, `disablePadding`, `divider`                      |
+| Item content     | `@ui5/webcomponents/dist/ListItemStandard.d.ts` - `text`, `description`, `icon`                              |
+| Group header     | `@ui5/webcomponents/dist/ListItemGroupHeader.d.ts`                                                           |
+
 ### Foundations - `src/foundations.ts`, `src/theme/tokens.css`, `docs/foundations.md`
 
 | Concern               | Source                                                                                                   |

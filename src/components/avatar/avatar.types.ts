@@ -5,7 +5,7 @@
  * non-obvious choice — is recorded in `docs/references.md`, which is not published.
  */
 
-import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
+import type { CSSProperties, HTMLAttributes, ImgHTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "../../foundations";
 
 /**
@@ -81,8 +81,26 @@ export interface AvatarOwnProps {
    * control is a panel, which is the right ceiling for a button and the wrong one for a picture of a
    * person. `sm` / `md` / `lg` keep the control heights so an avatar still lines up with the control
    * beside it.
+   *
+   * A number is a diameter in pixels and a string any CSS length; the initials scale with it.
    */
-  size?: AvatarSize | undefined;
+  size?: AvatarSize | number | (string & {}) | undefined;
+
+  /**
+   * How the image fills the avatar. `contain` suits logos, which should not be cropped.
+   *
+   * @default "cover"
+   */
+  fit?: "cover" | "contain" | undefined;
+
+  /**
+   * Fallback content when there is no image (or it failed): an icon, or initials computed by the
+   * caller. `initials` wins when both are given.
+   */
+  children?: ReactNode;
+
+  /** Props for the inner image, such as `loading` or `onError`. */
+  slotProps?: { img?: ImgHTMLAttributes<HTMLImageElement> | undefined } | undefined;
 
   /**
    * Fill when there is no image.
@@ -129,5 +147,4 @@ export interface AvatarOwnProps {
   ref?: Ref<HTMLElement> | undefined;
 }
 
-export type AvatarProps = AvatarOwnProps &
-  Omit<HTMLAttributes<HTMLElement>, keyof AvatarOwnProps | "children">;
+export type AvatarProps = AvatarOwnProps & Omit<HTMLAttributes<HTMLElement>, keyof AvatarOwnProps>;

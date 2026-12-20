@@ -1,0 +1,34 @@
+/* Stack: the gap and alignment are inline styles; direction and the switches live here. */
+@layer uireload.components {
+  .uir-stack {
+    box-sizing: border-box;
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .uir-stack[data-direction="row"] {
+    flex-direction: row;
+  }
+
+  .uir-stack[data-direction="row-reverse"] {
+    flex-direction: row-reverse;
+  }
+
+  .uir-stack[data-direction="column"] {
+    flex-direction: column;
+  }
+
+  .uir-stack[data-direction="column-reverse"] {
+    flex-direction: column-reverse;
+  }
+
+  .uir-stack[data-wrap] {
+    flex-wrap: wrap;
+  }
+
+  @media (width < 600px) {
+    .uir-stack[data-stack-below-sm] {
+      flex-direction: column;
+    }
+  }
+}

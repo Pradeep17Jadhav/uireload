@@ -1,0 +1,71 @@
+/**
+ * Collapse: shows and hides content with a size transition.
+ *
+ * The transition is a grid track going from `0fr` to `1fr`, so the content's natural size is
+ * never measured in JavaScript and the animation is right for content that changes while open.
+ * Collapsed content is `inert` and hidden from assistive technology, so it cannot be tabbed into.
+ */
+
+import { forwardRef, useEffect, useRef, useState } from "react";
+import { cx, useDefaultProps } from "../../internal";
+import type { CollapseProps } from "./collapse.types";
+
+export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Collapse(inProps, ref) {
+  const {
+    in: open,
+    orientation = "vertical",
+    collapsedSize = "0px",
+    unmountOnExit = false,
+    onTransitionDone,
+    className,
+    style,
+    children,
+    onTransitionEnd,
+    ...rest
+  } = useDefaultProps("Collapse", inProps);
+
+  const innerRef = useRef<HTMLDivElement | null>(null);
+  /* Whether the content is mounted: always while open, and until the exit finishes. */
+  const [mounted, setMounted] = useState(open || !unmountOnExit);
+
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      return;
+    }
+    if (!unmountOnExit) return;
+    // A fallback for when no transition runs (reduced motion off-screen, or no layout).
+    const timer = setTimeout(() => setMounted(false), 400);
+    return () => clearTimeout(timer);
+  }, [open, unmountOnExit]);
+
+  /* `inert` is set as a DOM property, which works the same across React versions. */
+  useEffect(() => {
+    const node = innerRef.current;
+    if (node !== null) node.inert = !open;
+  }, [open, mounted]);
+
+  const size = typeof collapsedSize === "number" ? `${collapsedSize}px` : collapsedSize;
+
+  return (
+    <div
+      {...rest}
+      ref={ref}
+      className={cx("uir-collapse", className)}
+      style={{ ...style, ["--uir-collapse-min" as string]: size }}
+      data-open={open ? "" : undefined}
+      data-orientation={orientation}
+      data-partial={size === "0px" || size === "0" ? undefined : ""}
+      onTransitionEnd={(event) => {
+        onTransitionEnd?.(event);
+        if (event.target !== event.currentTarget) return;
+        if (!open && unmountOnExit) setMounted(false);
+        onTransitionDone?.(open);
+      }}
+    >
+      <div ref={innerRef} className="uir-collapse__inner" aria-hidden={open ? undefined : true}>
+        {mounted ? children : null}
+      </div>
+    </div>
+  );
+});

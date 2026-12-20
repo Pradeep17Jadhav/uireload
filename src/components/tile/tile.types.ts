@@ -21,9 +21,26 @@ export interface TileOwnProps {
    * - `floating` — a larger shadow and no border. For the one or two things on a page that genuinely
    *   float above it.
    *
+   * A number from 0 to 5 picks a step of the shadow scale directly (`0` none … `5` the largest),
+   * for code migrated from a numeric elevation; values above 5 use the largest.
+   *
    * @default "flat"
    */
-  elevation?: "flat" | "raised" | "floating" | undefined;
+  elevation?: "flat" | "raised" | "floating" | number | undefined;
+
+  /**
+   * Corner radius: a step of the radius scale, or a CSS length (a number is pixels).
+   *
+   * @default the theme radius
+   */
+  radius?: "none" | "sm" | "md" | "lg" | number | (string & {}) | undefined;
+
+  /**
+   * Draw the border. `false` gives a borderless surface, separated only by its fill and shadow.
+   *
+   * @default true, except for `floating`
+   */
+  outlined?: boolean | undefined;
 
   /**
    * Whether the whole tile is activatable.

@@ -9,19 +9,22 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop          | Type                                   | Default      | Notes                               |
-| ------------- | -------------------------------------- | ------------ | ----------------------------------- |
-| `src`         | `string`                               | —            |                                     |
-| `alt`         | `string`                               | —            | `""` is meaningful. See below.      |
-| `initials`    | `string`                               | —            | See `initialsFrom` below.           |
-| `variant`     | `"circular" \| "rounded"`              | `"circular"` |                                     |
-| `size`        | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"`       | Own ladder. See below.              |
-| `tone`        | `Tone`                                 | `"neutral"`  | The fill when there is no image.    |
-| `interactive` | `boolean`                              | `false`      | Renders a `<button>`.               |
-| `badge`       | `ReactNode`                            | —            | `aria-hidden`.                      |
-| `disabled`    | `boolean`                              | `false`      | Only meaningful with `interactive`. |
-| `className`   | `string`                               | —            |                                     |
-| `ref`         | `Ref<HTMLElement>`                     | —            |                                     |
+| Prop          | Type                                                       | Default      | Notes                                                            |
+| ------------- | ---------------------------------------------------------- | ------------ | ---------------------------------------------------------------- |
+| `src`         | `string`                                                   | —            |                                                                  |
+| `alt`         | `string`                                                   | —            | `""` is meaningful. See below.                                   |
+| `initials`    | `string`                                                   | —            | See `initialsFrom` below.                                        |
+| `variant`     | `"circular" \| "rounded"`                                  | `"circular"` |                                                                  |
+| `size`        | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| number \| string` | `"md"`       | Own ladder; a number is pixels, a string any CSS length (0.4.0). |
+| `fit`         | `"cover" \| "contain"`                                     | `"cover"`    | `contain` for logos (0.4.0).                                     |
+| `children`    | `ReactNode`                                                | —            | Fallback content, e.g. an icon or caller-made initials (0.4.0).  |
+| `slotProps`   | `{ img?: ImgHTMLAttributes }`                              | —            | Props for the inner `<img>`, e.g. `loading` (0.4.0).             |
+| `tone`        | `Tone`                                                     | `"neutral"`  | The fill when there is no image.                                 |
+| `interactive` | `boolean`                                                  | `false`      | Renders a `<button>`.                                            |
+| `badge`       | `ReactNode`                                                | —            | `aria-hidden`.                                                   |
+| `disabled`    | `boolean`                                                  | `false`      | Only meaningful with `interactive`.                              |
+| `className`   | `string`                                                   | —            |                                                                  |
+| `ref`         | `Ref<HTMLElement>`                                         | —            |                                                                  |
 
 ## An image failing is normal, not exceptional
 
@@ -145,9 +148,9 @@ of twenty should not cost twenty tab presses.
 
 ```
 .uir-avatar              the root, or the <button> when interactive;
-                         data-variant, data-size, data-tone,
+                         data-variant, data-size (… | custom), data-tone,
                          data-interactive, data-has-image,
-                         data-disabled
+                         data-disabled, data-fit (contain)
 .uir-avatar__image       the <img>; alt is never empty-by-accident
 .uir-avatar__initials    the derived or supplied initials
 .uir-avatar__glyph       the empty-state mark

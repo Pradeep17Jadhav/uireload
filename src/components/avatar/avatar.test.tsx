@@ -264,3 +264,36 @@ describe("Avatar: direction and scheme", () => {
     }
   });
 });
+
+describe("Avatar: 0.4.0 sizing, fit and fallbacks", () => {
+  it("takes a pixel or CSS-length size", () => {
+    const { rerender } = render(<Avatar data-testid="a" size={56} initials="AB" />);
+    const root = screen.getByTestId("a");
+    expect(root).toHaveAttribute("data-size", "custom");
+    expect(root.style.getPropertyValue("--uir-avatar-size")).toBe("56px");
+    rerender(<Avatar data-testid="a" size="3rem" initials="AB" />);
+    expect(screen.getByTestId("a").style.getPropertyValue("--uir-avatar-size")).toBe("3rem");
+  });
+
+  it("shows children when there is no image, and after the image fails", () => {
+    const onError = vi.fn();
+    render(
+      <Avatar
+        data-testid="a"
+        src="/missing.png"
+        alt=""
+        fit="contain"
+        slotProps={{ img: { loading: "lazy", onError } }}
+      >
+        PJ
+      </Avatar>
+    );
+    const img = screen.getByTestId("a").querySelector("img")!;
+    expect(img).toHaveAttribute("loading", "lazy");
+    expect(screen.getByTestId("a")).toHaveAttribute("data-fit", "contain");
+    fireEvent.error(img);
+    expect(onError).toHaveBeenCalled();
+    expect(screen.getByTestId("a")).toHaveTextContent("PJ");
+    expect(screen.getByTestId("a")).not.toHaveAttribute("data-fit");
+  });
+});

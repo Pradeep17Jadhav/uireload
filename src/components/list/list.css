@@ -1,0 +1,165 @@
+/*
+ * List.
+ *
+ * Tokens read here, never declared: `--uir-list-item-pad-block`, `--uir-list-item-pad-inline`,
+ * `--uir-list-hover`, `--uir-list-selected`, `--uir-list-selected-text`, `--uir-list-radius`.
+ */
+@layer uireload.components {
+  .uir-list {
+    box-sizing: border-box;
+    color: var(--uir-text);
+    font-family: var(--uir-font-family);
+    list-style: none;
+    margin: 0;
+    padding-block: calc(var(--uir-space) * 1);
+    padding-inline: 0;
+  }
+
+  .uir-list[data-disable-padding] {
+    padding-block: 0;
+  }
+
+  .uir-list__item {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    gap: calc(var(--uir-space) * 1.5);
+    padding-block: var(--uir-list-item-pad-block, calc(var(--uir-space) * 1));
+    padding-inline: var(--uir-list-item-pad-inline, calc(var(--uir-space) * 2));
+    position: relative;
+  }
+
+  .uir-list[data-dense] .uir-list__item {
+    padding-block: calc(var(--uir-space) * 0.5);
+  }
+
+  .uir-list__item[data-disable-padding] {
+    padding: 0;
+  }
+
+  .uir-list__item[data-divider],
+  .uir-list__button[data-divider] {
+    border-block-end: var(--uir-control-border-width) solid var(--uir-border);
+  }
+
+  .uir-list__action {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-inline-start: auto;
+  }
+
+  .uir-list__item[data-disable-padding] .uir-list__action {
+    padding-inline-end: calc(var(--uir-space) * 1);
+  }
+
+  .uir-list__button {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: var(--uir-list-radius, 0);
+    box-sizing: border-box;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    flex: 1 1 auto;
+    font: inherit;
+    gap: calc(var(--uir-space) * 1.5);
+    inline-size: 100%;
+    margin: 0;
+    min-block-size: 2.75rem;
+    padding-block: var(--uir-list-item-pad-block, calc(var(--uir-space) * 1));
+    padding-inline: var(--uir-list-item-pad-inline, calc(var(--uir-space) * 2));
+    text-align: start;
+    text-decoration: none;
+    transition: background-color var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-list[data-dense] .uir-list__button {
+    min-block-size: 2.25rem;
+    padding-block: calc(var(--uir-space) * 0.5);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-list__button:not([data-disabled]):hover {
+      background-color: var(--uir-list-hover, var(--uir-neutral-wash));
+    }
+  }
+
+  .uir-list__button:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: calc(-1 * var(--uir-focus-ring-width));
+  }
+
+  .uir-list__button[data-selected] {
+    background-color: var(--uir-list-selected, var(--uir-primary-wash));
+    color: var(--uir-list-selected-text, var(--uir-primary-text, var(--uir-text)));
+    font-weight: var(--uir-font-weight-medium, 500);
+  }
+
+  .uir-list__button[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-list__icon {
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: var(--uir-icon-size-md);
+    justify-content: center;
+    min-inline-size: 1.5rem;
+  }
+
+  .uir-list__button[data-selected] .uir-list__icon {
+    color: inherit;
+  }
+
+  .uir-list__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .uir-list__text[data-inset] {
+    padding-inline-start: calc(1.5rem + var(--uir-space) * 1.5);
+  }
+
+  .uir-list__primary {
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-list__secondary {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-sm);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-list__subheader {
+    background-color: var(--uir-surface);
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-semibold, 600);
+    line-height: 2.5;
+    padding-inline: calc(var(--uir-space) * 2);
+  }
+
+  .uir-list__subheader[data-sticky] {
+    inset-block-start: 0;
+    position: sticky;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-list__button {
+      transition-duration: 0ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-list__button[data-selected] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

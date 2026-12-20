@@ -55,10 +55,22 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
     interactive = false,
     badge,
     disabled = false,
+    fit = "cover",
+    slotProps,
+    children,
     className,
     style,
     ...rest
   } = props;
+
+  const namedSize =
+    size === "xs" || size === "sm" || size === "md" || size === "lg" || size === "xl";
+  const rootStyle = namedSize
+    ? style
+    : {
+        ["--uir-avatar-size" as string]: typeof size === "number" ? `${size}px` : size,
+        ...style,
+      };
 
   /*
    * Whether the image failed to load.
@@ -80,14 +92,30 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
 
   const showImage = src !== undefined && !failed;
   const text = initials ?? "";
+  const imgProps = slotProps?.img;
 
   const inner = (
     <>
       {showImage ? (
-        <img className="uir-avatar__image" src={src} alt={alt} onError={() => setFailed(true)} />
+        <img
+          {...imgProps}
+          className={cx("uir-avatar__image", imgProps?.className)}
+          src={src}
+          alt={alt}
+          onError={(event) => {
+            imgProps?.onError?.(event);
+            setFailed(true);
+          }}
+        />
       ) : (
         <span className="uir-avatar__initials" aria-hidden={alt === "" ? undefined : "true"}>
-          {text === "" ? <span className="uir-avatar__glyph" /> : text}
+          {text !== "" ? (
+            text
+          ) : isRenderable(children) ? (
+            children
+          ) : (
+            <span className="uir-avatar__glyph" />
+          )}
         </span>
       )}
 
@@ -101,7 +129,8 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
 
   const data = {
     "data-variant": variant,
-    "data-size": size,
+    "data-size": namedSize ? size : "custom",
+    "data-fit": showImage && fit === "contain" ? "contain" : undefined,
     "data-tone": tone,
     "data-interactive": interactive ? "" : undefined,
     "data-disabled": disabled ? "" : undefined,
@@ -124,7 +153,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
         ref={ref as React.Ref<HTMLButtonElement>}
         type="button"
         className={cx("uir-avatar", className)}
-        style={style}
+        style={rootStyle}
         {...data}
         disabled={disabled}
       >
@@ -143,7 +172,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
        */
       ref={ref as React.Ref<HTMLDivElement>}
       className={cx("uir-avatar", className)}
-      style={style}
+      style={rootStyle}
       {...data}
     >
       {inner}

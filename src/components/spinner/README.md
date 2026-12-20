@@ -10,14 +10,14 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop        | Type                        | Default    | Notes                                          |
-| ----------- | --------------------------- | ---------- | ---------------------------------------------- |
-| `size`      | `"sm" \| "md" \| "lg"`      | `"md"`     | Diameter.                                      |
-| `thickness` | `"thin" \| "md" \| "thick"` | `"md"`     | Ring width, as a fraction of the diameter.     |
-| `tone`      | `Tone`                      | `"accent"` |                                                |
-| `label`     | `string`                    | —          | **Decides the accessibility role.** See below. |
-| `className` | `string`                    | —          |                                                |
-| `ref`       | `Ref<HTMLSpanElement>`      | —          |                                                |
+| Prop        | Type                                       | Default     | Notes                                                                  |
+| ----------- | ------------------------------------------ | ----------- | ---------------------------------------------------------------------- |
+| `size`      | `"sm" \| "md" \| "lg" \| number \| string` | `"md"`      | Diameter. A number is pixels, a string any CSS length (0.4.0).         |
+| `thickness` | `"thin" \| "md" \| "thick" \| number`      | `"md"`      | Ring width, as a fraction of the diameter; a number is pixels (0.4.0). |
+| `tone`      | `Tone \| "inherit"`                        | `"primary"` | `inherit` uses the surrounding text colour (0.4.0).                    |
+| `label`     | `string`                                   | —           | **Decides the accessibility role.** See below.                         |
+| `className` | `string`                                   | —           |                                                                        |
+| `ref`       | `Ref<HTMLSpanElement>`                     | —           |                                                                        |
 
 ## There is no `value` prop, on purpose
 
@@ -63,12 +63,10 @@ reporting `0` claims the first while meaning the second.
 
 A ring drawn as one circle cannot show rotation: it is symmetric, so turning it in place is
 imperceptible. So there are two elements — a full-circle track that does not move, and an arc that
-covers three-quarters of one and does.
+covers half of one and does.
 
-The arc is sized at `75%` of the ring and centred with a margin, and the gap it leaves is the only
-thing making the rotation readable. Both the ring width and the arc size are expressed against the
-diameter as `--uir-spinner-size`, so they scale together — four separate values per size would drift,
-and the arc's gap would be the first thing to.
+Both rings fill the root exactly, so the arc lies on the track at every size. The ring width is
+expressed against the diameter (`--uir-spinner-size`), so the two scale together.
 
 `thickness` scales the ring width proportionally rather than adding a fixed amount, which is what keeps
 the gap open at `sm` instead of closing it until the ring reads as a solid disc.
@@ -81,12 +79,12 @@ None. A spinner is not interactive and has no tab stop. In the labelled form it 
 ## CSS contract
 
 ```
-.uir-spinner          the root; data-size, data-thickness, data-tone
+.uir-spinner          the root; data-size (sm | md | lg | custom), data-thickness (… | custom), data-tone
 .uir-spinner__track   the full ring behind the arc
-.uir-spinner__arc     the turning three-quarter arc
+.uir-spinner__arc     the turning half arc
 ```
 
-Component-local tokens: `--uir-spinner-size`, `--uir-spinner-track-width`, `--uir-spinner-arc`,
+Component-local tokens: `--uir-spinner-size`, `--uir-spinner-track-width`,
 `--uir-spinner-fill`, `--uir-spinner-track`, `--uir-spinner-duration`.
 
 The rotation is a `transform` on the **arc**, not on the root, so it is a compositing change and the

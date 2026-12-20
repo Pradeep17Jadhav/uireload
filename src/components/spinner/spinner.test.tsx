@@ -180,3 +180,27 @@ describe("Spinner", () => {
     expect(screen.getByTestId("root")).toHaveAttribute("data-tone", "primary");
   });
 });
+
+describe("Spinner: custom size, thickness and inherited colour", () => {
+  it("takes a pixel diameter and ring width", () => {
+    render(<Spinner data-testid="root" size={32} thickness={3} />);
+    const root = screen.getByTestId("root");
+    expect(root).toHaveAttribute("data-size", "custom");
+    expect(root).toHaveAttribute("data-thickness", "custom");
+    expect(root.style.getPropertyValue("--uir-spinner-size")).toBe("32px");
+    expect(root.style.getPropertyValue("--uir-spinner-track-width")).toBe("3px");
+  });
+
+  it("takes a CSS length and keeps a named thickness", () => {
+    render(<Spinner data-testid="root" size="1.25em" thickness="thin" />);
+    const root = screen.getByTestId("root");
+    expect(root.style.getPropertyValue("--uir-spinner-size")).toBe("1.25em");
+    expect(root).toHaveAttribute("data-thickness", "thin");
+    expect(root.style.getPropertyValue("--uir-spinner-track-width")).toBe("");
+  });
+
+  it("inherits the surrounding colour", () => {
+    render(<Spinner data-testid="root" tone="inherit" />);
+    expect(screen.getByTestId("root")).toHaveAttribute("data-tone", "inherit");
+  });
+});

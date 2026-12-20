@@ -126,6 +126,51 @@
     border-color: transparent;
   }
 
+  /* A numeric elevation: one step of the shadow scale each. */
+  .uir-tile[data-shadow="1"] {
+    --uir-tile-shadow: var(--uir-shadow-xs);
+  }
+
+  .uir-tile[data-shadow="2"] {
+    --uir-tile-shadow: var(--uir-shadow-sm);
+  }
+
+  .uir-tile[data-shadow="3"] {
+    --uir-tile-shadow: var(--uir-shadow-md);
+  }
+
+  .uir-tile[data-shadow="4"] {
+    --uir-tile-shadow: var(--uir-shadow-lg);
+  }
+
+  .uir-tile[data-shadow="5"] {
+    --uir-tile-shadow: var(--uir-shadow-xl);
+  }
+
+  .uir-tile[data-outlined="false"] {
+    border-color: transparent;
+  }
+
+  .uir-tile[data-outlined="true"] {
+    border-color: var(--uir-tile-border);
+  }
+
+  .uir-tile[data-radius="none"] {
+    --uir-tile-radius: 0;
+  }
+
+  .uir-tile[data-radius="sm"] {
+    --uir-tile-radius: var(--uir-radius-sm);
+  }
+
+  .uir-tile[data-radius="md"] {
+    --uir-tile-radius: var(--uir-radius-md);
+  }
+
+  .uir-tile[data-radius="lg"] {
+    --uir-tile-radius: var(--uir-radius-lg);
+  }
+
   /* ---- Intent -------------------------------------------------------- */
 
   /*

@@ -36,6 +36,8 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
     tone = "neutral",
     padding = "md",
     maxHeight,
+    radius,
+    outlined,
     loading = false,
     className,
     style,
@@ -53,8 +55,15 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
    */
   const interactive = interactiveProp ?? href !== undefined;
 
+  const numericElevation = typeof elevation === "number";
+  const shadowStep = numericElevation ? Math.min(5, Math.max(0, Math.round(elevation))) : undefined;
+  const namedRadius = radius === "none" || radius === "sm" || radius === "md" || radius === "lg";
+
   const data = {
-    "data-elevation": elevation,
+    "data-elevation": numericElevation ? "custom" : elevation,
+    "data-shadow": shadowStep,
+    "data-radius": radius === undefined ? undefined : namedRadius ? radius : "custom",
+    "data-outlined": outlined === undefined ? undefined : outlined ? "true" : "false",
     "data-tone": tone,
     "data-padding": padding,
     "data-interactive": interactive ? "" : undefined,
@@ -74,10 +83,14 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
    * `max-block-size` rather than `max-height`, so a consumer writing in a vertical-rtl script gets the
    * bound in the right physical direction.
    */
-  const rootStyle =
-    maxHeight === undefined
-      ? style
-      : { ...style, maxBlockSize: typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight };
+  const custom: Record<string, string> = {};
+  if (maxHeight !== undefined) {
+    custom["maxBlockSize"] = typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight;
+  }
+  if (radius !== undefined && !namedRadius) {
+    custom["--uir-tile-radius"] = typeof radius === "number" ? `${radius}px` : radius;
+  }
+  const rootStyle = Object.keys(custom).length === 0 ? style : { ...custom, ...style };
 
   const body = (
     <>

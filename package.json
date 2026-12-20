@@ -70,6 +70,16 @@
         "default": "./dist/components/avatar/index.cjs"
       }
     },
+    "./components/box": {
+      "import": {
+        "types": "./dist/components/box/index.d.ts",
+        "default": "./dist/components/box/index.js"
+      },
+      "require": {
+        "types": "./dist/components/box/index.d.cts",
+        "default": "./dist/components/box/index.cjs"
+      }
+    },
     "./components/button": {
       "import": {
         "types": "./dist/components/button/index.d.ts",
@@ -108,6 +118,16 @@
       "require": {
         "types": "./dist/components/chip/index.d.cts",
         "default": "./dist/components/chip/index.cjs"
+      }
+    },
+    "./components/collapse": {
+      "import": {
+        "types": "./dist/components/collapse/index.d.ts",
+        "default": "./dist/components/collapse/index.js"
+      },
+      "require": {
+        "types": "./dist/components/collapse/index.d.cts",
+        "default": "./dist/components/collapse/index.cjs"
       }
     },
     "./components/combobox": {
@@ -170,6 +190,16 @@
         "default": "./dist/components/form-field/index.cjs"
       }
     },
+    "./components/grid": {
+      "import": {
+        "types": "./dist/components/grid/index.d.ts",
+        "default": "./dist/components/grid/index.js"
+      },
+      "require": {
+        "types": "./dist/components/grid/index.d.cts",
+        "default": "./dist/components/grid/index.cjs"
+      }
+    },
     "./components/icon": {
       "import": {
         "types": "./dist/components/icon/index.d.ts",
@@ -198,6 +228,16 @@
       "require": {
         "types": "./dist/components/link/index.d.cts",
         "default": "./dist/components/link/index.cjs"
+      }
+    },
+    "./components/list": {
+      "import": {
+        "types": "./dist/components/list/index.d.ts",
+        "default": "./dist/components/list/index.js"
+      },
+      "require": {
+        "types": "./dist/components/list/index.d.cts",
+        "default": "./dist/components/list/index.cjs"
       }
     },
     "./components/loader": {
@@ -320,6 +360,16 @@
         "default": "./dist/components/spinner/index.cjs"
       }
     },
+    "./components/stack": {
+      "import": {
+        "types": "./dist/components/stack/index.d.ts",
+        "default": "./dist/components/stack/index.js"
+      },
+      "require": {
+        "types": "./dist/components/stack/index.d.cts",
+        "default": "./dist/components/stack/index.cjs"
+      }
+    },
     "./components/stepper": {
       "import": {
         "types": "./dist/components/stepper/index.d.ts",
@@ -348,6 +398,16 @@
       "require": {
         "types": "./dist/components/tab-bar/index.d.cts",
         "default": "./dist/components/tab-bar/index.cjs"
+      }
+    },
+    "./components/table": {
+      "import": {
+        "types": "./dist/components/table/index.d.ts",
+        "default": "./dist/components/table/index.js"
+      },
+      "require": {
+        "types": "./dist/components/table/index.d.cts",
+        "default": "./dist/components/table/index.cjs"
       }
     },
     "./components/text": {
@@ -435,6 +495,9 @@
       "components/avatar": [
         "./dist/components/avatar/index.d.ts"
       ],
+      "components/box": [
+        "./dist/components/box/index.d.ts"
+      ],
       "components/button": [
         "./dist/components/button/index.d.ts"
       ],
@@ -446,6 +509,9 @@
       ],
       "components/chip": [
         "./dist/components/chip/index.d.ts"
+      ],
+      "components/collapse": [
+        "./dist/components/collapse/index.d.ts"
       ],
       "components/combobox": [
         "./dist/components/combobox/index.d.ts"
@@ -465,6 +531,9 @@
       "components/form-field": [
         "./dist/components/form-field/index.d.ts"
       ],
+      "components/grid": [
+        "./dist/components/grid/index.d.ts"
+      ],
       "components/icon": [
         "./dist/components/icon/index.d.ts"
       ],
@@ -473,6 +542,9 @@
       ],
       "components/link": [
         "./dist/components/link/index.d.ts"
+      ],
+      "components/list": [
+        "./dist/components/list/index.d.ts"
       ],
       "components/loader": [
         "./dist/components/loader/index.d.ts"
@@ -510,6 +582,9 @@
       "components/spinner": [
         "./dist/components/spinner/index.d.ts"
       ],
+      "components/stack": [
+        "./dist/components/stack/index.d.ts"
+      ],
       "components/stepper": [
         "./dist/components/stepper/index.d.ts"
       ],
@@ -518,6 +593,9 @@
       ],
       "components/tab-bar": [
         "./dist/components/tab-bar/index.d.ts"
+      ],
+      "components/table": [
+        "./dist/components/table/index.d.ts"
       ],
       "components/text": [
         "./dist/components/text/index.d.ts"
@@ -2488,10 +2566,10 @@
   },
   "scripts": {
     "clean": "rimraf dist coverage storybook-static .consumer-test",
-    "build": "npm run clean:dist && npm run lint:css && tsup && node scripts/bundle-css.mjs",
+    "build": "npm run clean:dist && npm run lint:css && node --max-old-space-size=8192 node_modules/tsup/dist/cli-default.js && node scripts/bundle-css.mjs",
     "clean:dist": "rimraf dist",
     "build:css": "node scripts/bundle-css.mjs",
-    "build:js": "tsup",
+    "build:js": "node --max-old-space-size=8192 node_modules/tsup/dist/cli-default.js",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

@@ -134,6 +134,22 @@
     overflow: hidden;
   }
 
+  /* `fit="contain"`: a logo is shown whole on a transparent ground, with a little inset. */
+  .uir-avatar[data-fit="contain"] {
+    background-color: transparent;
+  }
+
+  .uir-avatar[data-fit="contain"] .uir-avatar__image {
+    object-fit: contain;
+    padding: 8%;
+  }
+
+  /* An icon given as the fallback scales with the avatar. */
+  .uir-avatar__initials > svg {
+    block-size: 60%;
+    inline-size: 60%;
+  }
+
   /*
    * One initial may be given as a single glyph rather than two, and it can read better large.
    *

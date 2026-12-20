@@ -1,0 +1,190 @@
+/*
+ * Table.
+ *
+ * Tokens read here, never declared: `--uir-table-border`, `--uir-table-head-fill`,
+ * `--uir-table-head-text`, `--uir-table-stripe`, `--uir-table-hover`, `--uir-table-selected`,
+ * `--uir-table-cell-pad-block`, `--uir-table-cell-pad-inline`.
+ */
+@layer uireload.components {
+  .uir-table-container {
+    border: var(--uir-control-border-width) solid var(--uir-table-border, var(--uir-border));
+    border-radius: var(--uir-radius-md);
+    max-inline-size: 100%;
+    overflow: auto;
+  }
+
+  .uir-table-container:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  .uir-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--uir-text);
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-control-font-size-md);
+    inline-size: 100%;
+  }
+
+  .uir-table__cell {
+    border-block-end: var(--uir-control-border-width) solid
+      var(--uir-table-border, var(--uir-border));
+    line-height: var(--uir-line-height);
+    padding-block: var(--uir-table-cell-pad-block, calc(var(--uir-space) * 1.25));
+    padding-inline: var(--uir-table-cell-pad-inline, calc(var(--uir-space) * 2));
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .uir-table[data-size="sm"] .uir-table__cell {
+    font-size: var(--uir-control-font-size-sm);
+    padding-block: var(--uir-table-cell-pad-block, calc(var(--uir-space) * 0.75));
+    padding-inline: var(--uir-table-cell-pad-inline, calc(var(--uir-space) * 1.5));
+  }
+
+  .uir-table__cell[data-section="head"] {
+    background-color: var(--uir-table-head-fill, var(--uir-surface));
+    color: var(--uir-table-head-text, var(--uir-text-muted));
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-semibold, 600);
+    white-space: nowrap;
+  }
+
+  .uir-table__cell[data-section="foot"] {
+    border-block-end: 0;
+    font-weight: var(--uir-font-weight-semibold, 600);
+  }
+
+  /* Inside a bordered container the container's own edge closes the table. */
+  .uir-table-container .uir-table__body .uir-table__row:last-child .uir-table__cell {
+    border-block-end: 0;
+  }
+
+  .uir-table__cell[data-align="center"] {
+    text-align: center;
+  }
+
+  .uir-table__cell[data-align="end"] {
+    text-align: end;
+  }
+
+  .uir-table__cell[data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .uir-table__cell[data-padding="none"] {
+    padding: 0;
+  }
+
+  .uir-table__cell[data-padding="checkbox"] {
+    inline-size: 3rem;
+    padding-block: 0;
+    padding-inline: calc(var(--uir-space) * 0.5);
+  }
+
+  .uir-table__cell[data-no-wrap] {
+    max-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .uir-table[data-bordered] .uir-table__cell + .uir-table__cell {
+    border-inline-start: var(--uir-control-border-width) solid
+      var(--uir-table-border, var(--uir-border));
+  }
+
+  .uir-table[data-sticky-header] .uir-table__cell[data-section="head"] {
+    inset-block-start: 0;
+    position: sticky;
+    z-index: 1;
+  }
+
+  .uir-table[data-striped] .uir-table__body .uir-table__row:nth-child(even) {
+    background-color: var(
+      --uir-table-stripe,
+      color-mix(in srgb, var(--uir-neutral-wash) 45%, transparent)
+    );
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-table[data-hover] .uir-table__body .uir-table__row:hover {
+      background-color: var(--uir-table-hover, var(--uir-neutral-wash));
+    }
+  }
+
+  .uir-table__row[data-selected] {
+    background-color: var(--uir-table-selected, var(--uir-primary-wash));
+  }
+
+  /* ---- Sort label ------------------------------------------------------ */
+
+  .uir-table__sort {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .uir-table__sort:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  .uir-table__sort[data-active] {
+    color: var(--uir-text);
+  }
+
+  .uir-table__sort-icon {
+    block-size: 1rem;
+    fill: none;
+    inline-size: 1rem;
+    opacity: 0;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    transition:
+      opacity var(--uir-duration) var(--uir-easing),
+      transform var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-table__sort[data-active] .uir-table__sort-icon {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-table__sort:not([data-active]):hover .uir-table__sort-icon {
+      opacity: 0.5;
+    }
+  }
+
+  .uir-table__sort[data-direction="desc"] .uir-table__sort-icon {
+    transform: rotate(180deg);
+  }
+
+  .uir-table__sort:disabled {
+    cursor: default;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-table__sort-icon {
+      transition-duration: 0ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-table__row[data-selected] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

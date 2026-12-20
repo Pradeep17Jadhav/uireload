@@ -289,3 +289,31 @@ describe("Tile: direction and scheme", () => {
     }
   });
 });
+
+describe("Tile: surface options (0.4.0)", () => {
+  it("maps a numeric elevation onto the shadow scale, clamped", () => {
+    const { rerender } = render(<Tile data-testid="t" elevation={2} />);
+    expect(screen.getByTestId("t")).toHaveAttribute("data-elevation", "custom");
+    expect(screen.getByTestId("t")).toHaveAttribute("data-shadow", "2");
+    rerender(<Tile data-testid="t" elevation={24} />);
+    expect(screen.getByTestId("t")).toHaveAttribute("data-shadow", "5");
+    rerender(<Tile data-testid="t" elevation={0} />);
+    expect(screen.getByTestId("t")).toHaveAttribute("data-shadow", "0");
+  });
+
+  it("takes a named or custom radius, and drops the border", () => {
+    const { rerender } = render(<Tile data-testid="t" radius="lg" outlined={false} />);
+    const tile = screen.getByTestId("t");
+    expect(tile).toHaveAttribute("data-radius", "lg");
+    expect(tile).toHaveAttribute("data-outlined", "false");
+    rerender(<Tile data-testid="t" radius={12} maxHeight={200} />);
+    expect(screen.getByTestId("t")).toHaveAttribute("data-radius", "custom");
+    expect(screen.getByTestId("t").style.getPropertyValue("--uir-tile-radius")).toBe("12px");
+    expect(screen.getByTestId("t").style.maxBlockSize).toBe("200px");
+  });
+
+  it("renders the element asked for", () => {
+    render(<Tile data-testid="t" as="section" />);
+    expect(screen.getByTestId("t").tagName).toBe("SECTION");
+  });
+});

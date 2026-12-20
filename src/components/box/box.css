@@ -1,0 +1,6 @@
+/* Box: every shorthand is an inline style; the class only sets the box model. */
+@layer uireload.components {
+  .uir-box {
+    box-sizing: border-box;
+  }
+}
