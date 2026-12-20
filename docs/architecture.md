@@ -222,14 +222,21 @@ story from CSS to markup, and makes the published stylesheet un-inspectable. Rej
 ### Decision
 
 CSS custom properties only. No provider, no context, no JavaScript that reads a
-token.
+token at render time.
 
 ```css
 [data-theme="acme"] {
-  --uir-accent: #0b6;
+  --uir-primary: #0b6;
   --uir-radius: 2px;
 }
 ```
+
+**0.4.0 adds two things without changing that decision.** `createTheme(config)` is a pure
+function from a typed config to custom-property declarations: it runs once (at build time,
+or when the app starts) and its output is ordinary CSS, so it keeps every property argued
+for below. `UIReloadConfigProvider` exists for default _props_, which are React values and
+cannot be expressed in CSS. It carries no styling, reads no browser state, and is optional;
+a component outside it renders with its own defaults.
 
 ### Why no `ThemeProvider`
 
@@ -253,8 +260,10 @@ The case _against_, which won:
    better first-run experience than "install, wrap your app, choose a provider
    import."
 
-What we give up: derived colors computed in JS, and enforcement of a theme's
-completeness. Both are recoverable. A malformed theme shows up immediately as
+What we gave up was derived colours computed in JS and enforcement of a theme's
+completeness. `createTheme` recovers the first (it derives the hover, active, soft and wash
+roles of a tone from its base) and much of the second (its config is typed), without a
+provider. A malformed theme shows up immediately as
 unstyled UI, which is a fast, obvious failure.
 
 ### What is enforced
@@ -472,12 +481,24 @@ them knowing about the others — three of the four compose `Button` and inherit
 behaviour outright.
 
 Three axes are separated rather than conflated, which is the main divergence from both
-reference libraries: **emphasis** (`variant`: `ghost` / `outline` / `solid`), **intent**
-(`tone`: `neutral` / `accent` / `positive` / `danger`) and **size** (`sm` / `md` / `lg`).
+reference libraries: **emphasis** (`variant`: `ghost` / `outline` / `soft` / `solid`),
+**intent** (`tone`: `primary` / `secondary` / `success` / `warning` / `danger` / `info` /
+`neutral`, since 0.4.0) and **size** (`sm` / `md` / `lg`).
 One common shape folds intent into `color` and emphasis into `variant`; the other folds both
 into a single `design` property.
 Separating them is what makes `variant="solid" tone="danger"` expressible — a destructive
 primary action — instead of needing a ninth design value.
+
+### Parts, state and component tokens (0.4.0)
+
+Every component exposes three styling surfaces, and each component README documents them:
+stable `uir-<component>__<part>` classes; `data-*` attributes for state (a test fails if a
+stylesheet keys on an attribute nothing emits, or if an emitted attribute is undocumented);
+and component tokens read as `var(--uir-<component>-<name>, <global fallback>)`, never
+declared, so a consumer can set them at any scope. `classNames` and `slotProps` reach the
+parts from React. Layout values that vary per instance (a Grid span, an Avatar size) travel
+as inline custom properties rather than inline declarations, so a stylesheet rule can still
+override them.
 
 ### What the first four components changed in the foundations
 

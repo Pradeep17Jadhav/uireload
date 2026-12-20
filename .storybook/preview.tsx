@@ -14,6 +14,7 @@ import type { Preview } from "@storybook/react";
  * - `npm run storybook` runs `build:css` first, so this is never stale.
  */
 import "../dist/index.css";
+import { presetCss, type PresetName } from "./presets";
 
 /*
  * The two library stylesheets are imported here so every story gets tokens and base
@@ -59,6 +60,19 @@ const preview: Preview = {
   },
 
   globalTypes: {
+    theme: {
+      description: "Theme preset: the library default, or a migrated application's look",
+      defaultValue: "default",
+      toolbar: {
+        icon: "paintbrush",
+        items: [
+          { value: "default", title: "UIReload default" },
+          { value: "trading", title: "TradingReload look" },
+          { value: "money", title: "MoneyReload look" },
+        ],
+        dynamicTitle: true,
+      },
+    },
     direction: {
       description: "Text direction",
       defaultValue: "ltr",
@@ -118,8 +132,10 @@ const preview: Preview = {
       const direction = (context.globals.direction ?? "ltr") as Direction;
       const scheme = (context.globals.scheme ?? "light") as Scheme;
       const density = (context.globals.density ?? "comfortable") as Density;
+      const theme = (context.globals.theme ?? "default") as PresetName;
 
       applyGlobals(scheme, density);
+      applyPreset(theme);
 
       return (
         <div
@@ -156,4 +172,23 @@ function applyGlobals(scheme: Scheme, density: Density): void {
   const root = document.documentElement;
   root.setAttribute("data-uir-scheme", scheme);
   root.setAttribute("data-uir-density", density);
+}
+
+/**
+ * Install the chosen preset's stylesheet, replacing the previous one.
+ *
+ * A `<style>` element rather than inline variables on a wrapper, because the preset's dark and
+ * high-contrast blocks are keyed on `data-uir-scheme` at the root, exactly as an application
+ * would install `createTheme(...).css()`.
+ */
+function applyPreset(name: PresetName): void {
+  const id = "uir-storybook-preset";
+  let style = document.getElementById(id);
+  if (style === null) {
+    style = document.createElement("style");
+    style.id = id;
+    document.head.appendChild(style);
+  }
+  const css = presetCss(name);
+  if (style.textContent !== css) style.textContent = css;
 }

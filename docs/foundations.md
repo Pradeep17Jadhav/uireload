@@ -27,7 +27,7 @@ conflated. **Emphasis** (`variant`) is how loud a control is. **Intent** (`tone`
 what it does. They multiply:
 
 ```
-ghost / outline / solid   x   neutral / accent / positive / danger
+ghost / outline / soft / solid   x   primary / secondary / success / warning / danger / info / neutral
 ```
 
 That is why `variant="danger"` does not exist here: it would mean "louder _and_
@@ -78,11 +78,12 @@ accessibility regression.
 
 How much visual weight the control carries. Weakest to strongest.
 
-| Variant   | Background  | Border  | Use                                          |
-| --------- | ----------- | ------- | -------------------------------------------- |
-| `ghost`   | transparent | none    | Tertiary actions, dialogs, table rows.       |
-| `outline` | transparent | visible | Secondary actions, toolbars, control groups. |
-| `solid`   | filled      | visible | The primary action on a screen.              |
+| Variant   | Background  | Border  | Use                                                   |
+| --------- | ----------- | ------- | ----------------------------------------------------- |
+| `ghost`   | transparent | none    | Tertiary actions, dialogs, table rows.                |
+| `outline` | transparent | visible | Secondary actions, toolbars, control groups.          |
+| `soft`    | pale tone   | none    | Quiet emphasis: filters, status, a tonal CTA (0.4.0). |
+| `solid`   | filled      | visible | The primary action on a screen.                       |
 
 **Default: `outline`.** This is a deliberate divergence: one common shape defaults to the
 borderless tier and the other to the bordered one. `outline` was chosen because it
@@ -127,29 +128,33 @@ to get wrong, not loud.
 
 - The three variants must be distinguishable at every tone. A tone that cannot fill
   visibly needs a surface ramp, not a reuse of a surface token.
-- Exactly one `solid` + `accent` control per page region is the intent. Nothing
+- Exactly one `solid` + `primary` control per page region is the intent. Nothing
   enforces this; it is a design-review convention.
 
 ---
 
 ## 4. Intent: `tone`
 
-What the action means. Independent of `variant`, so all four tones exist at every
-emphasis level.
+What the action means. Independent of `variant`, so every tone exists at every emphasis
+level.
 
-| Tone       | Meaning                      |
-| ---------- | ---------------------------- |
-| `neutral`  | Default. No intent.          |
-| `accent`   | The affirmative path.        |
-| `positive` | Confirms success.            |
-| `danger`   | Destructive or irreversible. |
+| Tone        | Meaning                                       |
+| ----------- | --------------------------------------------- |
+| `neutral`   | Default. No intent.                           |
+| `primary`   | The affirmative path; the brand colour.       |
+| `secondary` | A second brand colour for supporting actions. |
+| `success`   | Confirms success, or a gain.                  |
+| `warning`   | Needs attention but is not destructive.       |
+| `danger`    | Destructive or irreversible; a loss.          |
+| `info`      | Neutral information that should stand out.    |
 
 **Default: `neutral`.**
 
-`info` and `warning` tones are deliberately absent. Elsewhere they are palette slots
-in a theme object; there is no palette here, and a `warning`-toned button with no
-`warning` in the consumer's theme would render as an undefined colour. A tone set is
-only useful if every value in it is guaranteed to render.
+Until 0.4.0 there were four tones (`neutral`, `accent`, `positive`, `danger`), and `info`
+and `warning` were left out because a tone is only useful if it is guaranteed to render.
+0.4.0 keeps that guarantee for all seven: every tone ships a complete role ramp in light,
+dark and high contrast, each pair contrast-tested, and `createTheme` derives the full ramp
+from one base colour. `accent` became `primary` and `positive` became `success`.
 
 ---
 
@@ -302,12 +307,12 @@ There is no palette and no `color` prop. A control's colours come from
 `--uir-*` semantic tokens:
 
 ```
---uir-accent          --uir-accent-contrast
---uir-surface         --uir-surface-raised
+--uir-<tone>          --uir-<tone>-hover    --uir-<tone>-active   --uir-<tone>-contrast
+--uir-<tone>-text     --uir-<tone>-border   --uir-<tone>-soft     --uir-<tone>-on-soft
+--uir-<tone>-wash     --uir-<tone>-wash-active                    --uir-<tone>-on-wash
+--uir-surface         --uir-surface-raised  --uir-surface-sunken
 --uir-text            --uir-text-muted      --uir-text-disabled
 --uir-border          --uir-border-strong
---uir-danger          --uir-danger-contrast
---uir-success         --uir-warning
 ```
 
 A tone supplies a **role set**, not a single colour, because a control paints three
@@ -327,24 +332,25 @@ states per tone plus a wash for unfilled variants:
 
 There are deliberately **two** foreground roles at rest, not one. A single per-tone
 foreground is correct for `solid` and makes the other two variants' labels invisible:
-white-on-blue becomes white-on-white. Adding a tone means adding these nine declarations
-and nothing else.
+white-on-blue becomes white-on-white. Since 0.4.0 the base layer maps `[data-tone]` onto
+shared `--uir-tone-*` roles once, so every component reads the same role names and a new
+tone needs only its ramp in `tokens.css`.
 
 ### 8.1 Two kinds of pale fill
 
-`--uir-<tone>-subtle` and `--uir-<tone>-wash` are both pale tints of the tone, and they
+`--uir-<tone>-soft` and `--uir-<tone>-wash` are both pale tints of the tone, and they
 have **opposite** requirements, so they are not interchangeable:
 
-| Token                 | Used for                                                   | Wants to be                                            |
-| --------------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
-| `--uir-<tone>-subtle` | a `solid` field's background, a dialog footer's background | as pale as possible — text sits on it permanently      |
-| `--uir-<tone>-wash`   | an unfilled control's hover and press background           | obvious — it is the only state signal that variant has |
+| Token               | Used for                                                 | Wants to be                                            |
+| ------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| `--uir-<tone>-soft` | the `soft` variant's fill, a selected row, a status chip | as pale as possible — text sits on it permanently      |
+| `--uir-<tone>-wash` | an unfilled control's hover and press background         | obvious — it is the only state signal that variant has |
 
 The wash is therefore **two** steps, `-wash` and `-wash-active`, plus an `-on-wash`
 foreground. All three exist because of a real defect: `ghost` and `outline` have no fill
 to darken, so a single wash token made hover and press render identically, and the press
 registered nothing at all — the signal appeared and vanished inside one frame. The static
-`-subtle` step was 1.05:1 to 1.09:1 against a white page, which is below what an eye reads
+`-soft` step was 1.05:1 to 1.09:1 against a white page, which is below what an eye reads
 as a deliberate fill. The wash ramp clears 1.2:1 on hover and 1.4:1 on press, or the two
 states collapse into each other again.
 
@@ -352,7 +358,7 @@ Enterprise systems model the same split: an unfilled variant carries separate ba
 hover-background, active-background and hover-text values rather than one shared tint.
 
 `-on-wash` exists because darkening the wash darkens the ground under the label.
-`--uir-accent` clears 4.5:1 on the page but only reaches 4.24:1 on `--uir-accent-wash`, so
+A tone that clears 4.5:1 on the page can fall below it on its own `-wash` (the old `accent` reached 4.24:1), so
 each tone darkens (light) or brightens (dark) its own label as the wash deepens.
 
 ### Contrast is measured, not reviewed

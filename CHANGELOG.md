@@ -7,139 +7,74 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-20
+
+0.4.0 is the release that lets an application move off a general-purpose component kit
+entirely. It is a breaking release: the icon set is redrawn and partly renamed (table
+below), a few component defaults changed, and theming moved to typed CSS variables.
+
 ### Added
 
-- **An icon set: 449 vector glyphs, one module each.** Imported by name, so an
-  application that uses four icons ships four icons.
-
-  ```ts
-  import AddFilled from "uireload/icons/AddFilled";
-  import AddOutlined from "uireload/icons/AddOutlined";
-  ```
-
-  - **Naming.** Every icon is `PascalCase`, because the module name *is* the
-    identifier written at the call site. A base name is always either `Filled`
-    **and** `Outlined`, or bare — never a lone variant, and never a bare form
-    *and* a pair. Sixty-three icons have only one honest form and carry no postfix
-    at all; the full list is in [`src/icons/README.md`](./src/icons/README.md), and it
-    runs longer than it looks because a *mark* — an arrow, a transport control, a text
-    alignment, a slashed thing — has no solid form that is better than the mark.
-  - **No aliases.** A name that already ships under another name is not added
-    again: `Build` is the cog, `Automatic` is the refresh, `Create` is the
-    pencil, `Approve` is the disc-and-tick, `Cancel` is the ring-and-cross,
-    `Checklist` is the rows, `FullScreen` is the arrows. A second glyph that
-    differs only by name is a second answer to a question that already has one.
-    `Expand` and `Collapse` were drawn twice and dropped twice: the four-arrow
-    form is `FullScreen`, and at 20px an arrow leaving a box and an arrow
-    entering one are the same eight pixels.
-  - **The two variants mean two different things, deliberately.** A shape with a
-    solid form is filled, with the detail knocked out by `fill-rule`. A *mark* —
-    a paperclip, an arrow, a Bluetooth rune, a currency sign — has no solid form
-    that is better than the mark itself, so its `Filled` variant is the same
-    construction at a heavier weight. One weight per family, everywhere: an
-    outline that is 2 in one icon and 1.5 in the next reads as two sets rather
-    than two weights.
-  - **Sizing is `em` by default**, so an icon beside text is the size of that text
-    at every step in the type scale — the most common way an icon set looks
-    wrong. `size="sm" | "md" | "lg"` resolves the shared `--uir-icon-size-*`
-    tokens through a `data-*` hook, and any other string is applied as a CSS
-    length for icons outside a control.
-  - **Decorative by default.** With no `title`, an icon is `aria-hidden` and out
-    of the accessibility tree entirely, which is correct beside a visible label.
-    Supplying `title` makes it `role="img"` with a `<title>`, for the case where
-    the icon is the only content of a control. The two halves are set together
-    and cannot be set apart on purpose: `role="img"` with no name is worse than
-    either alternative.
-  - **Vector throughout, on one 24 unit grid.** No raster, no font glyph, no
-    external reference. The geometry is original, and the grid is what makes 449
-    separate files look like one set — so the test suite asserts it for every one
-    of them, including that each glyph stays inside its own viewport.
-  - **Path data stays inside a grammar the test suite can read.** The bounds
-    check parses each glyph's own path data — jsdom has neither `getBBox` nor
-    canvas — so the vocabulary is the moveto, lineto, `H`, `V`, arc and closepath
-    commands, and anything wider has to justify itself. A cubic may appear, but
-    nothing relative may follow it in the same subpath, because the parser reads
-    `C`/`S`/`Q` as bare point lists. An arc advances correctly, which is why the
-    drawn-out curves in this set are arcs.
-  - **One module per icon, not a registry.** `uireload/icons/*` is the single
-    pattern subpath in the export map; the reason, and why components do not get
-    one, is written up in `scripts/build-exports.mjs`.
-  - Documented in [`src/icons/README.md`](./src/icons/README.md), with a
-    Storybook gallery that renders the whole shelf at every size and in both
-    colour schemes.
-- **129 more icons: the ones a page actually reaches for.** `Home`, `Menu`,
-  `MoreVert`, `MoreHoriz`, the four `Chevron`s, `Dashboard`, `Logout`, `Delete`,
-  `Save`, `Download`, `Upload`, `Share`, `Print`, `Link`, `ExternalLink`,
-  `Filter`, `Sort`, `Send`, `Flag`, `Search`, `ZoomIn`, `ZoomOut`, `Unlock`,
-  `Key`, `Visibility`, `VisibilityOff`, `Folder`, `File`, `Note`, `Tag`,
-  `Bookmark`, `Drafts`, `Archive`, `Layers`, `Table`, `Barcode`, `QrCode`,
-  `TextFormat`, `Cart`, `Wallet`, `Gift`, `Info`, `Help`, `Warning`, `Verified`,
-  `Hourglass`, `Timer`, `Location`, `Language`, `Block`, `Play`, `Pause`,
-  `Stop`, `Volume`, `Mute`, `Mic`, `Video`, `Music`, `Person`, `Users`,
-  `PersonAdd`, `Star`, `Favorite`, `Power`, `Wifi`. 56 shapes ship as a
-  `Filled`/`Outlined` pair and 17 as one bare module, taking the set from 156
-  glyphs to 285.
-- **100 more icons: the ones still missing after two rounds.** Chosen by how often a
-  page reaches for them rather than by what is easy to draw, so the conspicuous gaps
-  went first. `Mail` was the most glaring absence in the whole set. `Settings` and
-  `Notifications` are the two most-used glyphs in any interface and neither was
-  present. Also `CheckBox`, `ConfirmationNumber`, `Fingerprint`, `Shield`,
-  `Password`, `VerifiedUser`, `Apps`, `Devices`, `SdCard`, `Usb`, `Route`,
-  `Database`, `Dns`, `Lan`, `Webhook`, `Schema`, `BugReport`, `Headphones`,
-  `Movie`, `ShoppingBag`, `Storefront`, `LocalOffer`, `Receipt`, `CardGiftcard`,
-  `Article`, `MenuBook`, `AutoStories`, `EmojiEmotions`, `SportsSoccer`, `Quiz`,
-  `FactCheck`, `Event`, `Explore`, `Map`, `Hotel`, `Restaurant`,
-  `DirectionsBus`, `Terminal`, `DataObject`, `DataArray`, `CodeOff`, `LinkOff`,
-  `PushPin`, `SkipNext`, `SkipPrevious`, `FastForward`, `FastRewind`, `Reply`,
-  `ReplyAll`, `Forward`, `SwapHoriz`, `SwapVert`, `CompareArrows`, `FirstPage`,
-  `LastPage`, `MoreTime`, `FormatQuote`, `FormatAlignLeft`, `FormatAlignCenter`,
-  `FormatAlignRight`, `FormatListNumbered`, `Translate`, `TrendingUp`, `ThumbUp`,
-  `ThumbDown`, `AddCircle`, `RemoveCircle`, `Remove`, `RadioButtonChecked`,
-  `ToggleOn`, `ToggleOff`, `RssFeed`, `BatterySaver`, `ScreenShare`, `Vibration`,
-  `Airplanemode`, `DoNotDisturb`, `Restore`, `CloudDone`, `CloudOff`, `CloudSync`,
-  `CloudDownload`, `Contacts`, `Voicemail`, `AlternateEmail`, `Badge`, `Groups`,
-  `SupervisorAccount`, `SupportAgent`, `FilterAlt`, `FilterDrama`, `TextFields`,
-  `Spellcheck`. 64 shapes ship as a `Filled`/`Outlined` pair and 36 as one bare
-  module, taking the set from 285 to 449.
-  - **`Build` is a wrench now, not a cog.** `Settings` needs the gear, and a cog
-    named `Build` was never what the name meant — it is the one icon in the set
-    whose *label* was wrong rather than its drawing. Two cogs in one set is one cog
-    too many.
-  - **Names that would have been a second answer were cut, not drawn.** `Sms`
-    because `ChatBubble` is already a bubble with lines; `NavigateBefore` /
-    `NavigateNext` because they are `SkipPrevious` / `SkipNext` stood up;
-    `Description` because it is `Note`; `Percent` because it is the inside of
-    `LocalOffer`; `Replay` because it is `Automatic`; `Clear` because it is a second
-    `Cancel`; `Pending`, `Brightness`, `Storage` and `Inventory` against
-    `Timer`, `Sun`, `Database` and `Dns`; `Hub` against `Lan`; and `Forum`,
-    because the set already had three speech bubbles and a fourth is not a fourth
-    idea. `Refresh`, `Success`, `Error`, `Task`, `Edit`, `Expand` and `Collapse`
-    remain declined for the reasons given above.
-- **48 of the original icons redrawn** (91 modules). The first 156 had been
-  proof-sheeted but never actually looked at, and a review found five distinct kinds
-  of failure. Each is now a rule rather than a one-off fix:
-  - **Wrong, not ugly** — a solid form that said something else.
-    `CalendarMonth` and `CalendarToday` were black rectangles whose day cells were
-    the only thing separating them from a black rectangle. `CreditCard` was a slab
-    with a one-pixel stripe. `CreateNew` was a black square with a white dot where
-    the `+` should be. `Cookie` had a third of itself bitten out of its forehead.
-    `BarChart` was four bars of near-identical height — a barcode, and `Barcode`
-    already exists.
-  - **Illegible** — `Attachment` read as an oval, `Cast` as scratches, `Bed` as a
-    flag on a pole, `Bug` as a table lamp, `Cake` as a chart with a rind, `System`
-    as a monitor with an unexplained disc inside it.
-  - **Asymmetric** — `Add`, the most-used glyph in any interface, had an
-    off-centre cross with unequal arms. `Contrast` split at an angle, so a
-    half-black circle read as a crescent. `Contactless` had its fan on one side
-    only. `UploadCloud` cut its arrow out of the top-left corner.
-  - **Inconsistent family** — the four `Arrow*` were four different arrows and are
-    now one construction rotated four ways. `BlurOn` was a droplet while `BlurOff`
-    was a slashed circle, which is half a pair. `CropFree` was the same four
-    corner brackets as `FullScreen`. `Chat` read as a flag. Five `Currency*`
-    glyphs each wore a circle, which turned five different problems into one.
-  - **Over-heavy** — `FullScreen`'s filled form was four disconnected blobs;
-    `PasteContent` and `CopyContent` were single solid squares that said "one
-    sheet" instead of "two".
+- **`createTheme(config)`.** One typed object becomes `--uir-*` custom properties: tone
+  colours (with hover, active, soft and wash roles derived when not given), surfaces,
+  text, borders, shadows, radius and `shape`, typography, spacing, control sizing,
+  motion, focus ring, per-component tokens, and separate `dark` and `highContrast`
+  blocks. It returns a `style` object for a scoped theme and `css()` for a stylesheet.
+  Contrast is checked by `contrastRatio`. See [`docs/theming.md`](./docs/theming.md).
+- **`UIReloadConfigProvider`** sets default props for any component
+  (`defaults={{ Button: { variant: "solid" } }}`); it carries no styles, so it is
+  SSR safe and optional.
+- **Seven tones everywhere:** `primary`, `secondary`, `success`, `warning`, `danger`,
+  `info`, `neutral`, each with light, dark and high-contrast ramps that pass contrast
+  tests, plus a **`soft`** variant (a pale tonal fill) on Button, IconButton,
+  ToggleButton, ToggleButtonGroup and Alert.
+- **Hooks:** `useMediaQuery`, `useBreakpoint` and `BREAKPOINTS` (`sm` 600, `md` 900,
+  `lg` 1200, `xl` 1536), `usePrefersDark`, `usePrefersReducedMotion`. All SSR safe.
+- **Stable styling hooks on every component:** `uir-<component>__<part>` classes,
+  documented `data-*` state attributes, `classNames` and `slotProps` for parts, and
+  per-component tokens (`--uir-button-radius`, `--uir-table-border`, …) read with
+  fallbacks so they can be set at any scope.
+- **`as`** on `Button`, `IconButton` and `Link`, for router links.
+- **Icon set, redrawn.** 388 glyphs, 644 modules, all generated from one definition per
+  shape (`scripts/icons/`) on a 24 unit grid at one stroke. Filled and outlined forms
+  are built from the same parts, so a pair cannot drift. Covers every icon the
+  migrating applications import. **`Icon`** and **`createIcon`** wrap your own SVGs in
+  the same contract. The familiar-name lookup table is in
+  [`src/icons/README.md`](./src/icons/README.md).
+- **Form fields:** `FormField`, `Label` and `HelperText`. `FormField` wires the label,
+  description, `invalid`, `required` and `disabled` into the control inside it.
+- **`Combobox`**: an editable combobox with filtering, async `loading`, custom values,
+  `renderOption`, clearing and `autoHighlight`.
+- **Dates with no date library:** `Calendar`, `DateField` and `MonthPicker`, on native
+  `Date` and `Intl`. ISO values (`YYYY-MM-DD`, `YYYY-MM`), `DD/MM/YYYY` display by
+  default (any `format`), typed entry with lenient parsing, a popover with day, month
+  and year views, `min`/`max`, `shouldDisableDate`, locale week start.
+- **Layout:** `Grid` (12 columns, `size`/`offset` per breakpoint, plus the older
+  `item`/`xs`/`sm` shorthand), `Stack` (gap, dividers, `stackBelowSm`), `Box` (layout
+  shorthands only), `Collapse` (no measuring; collapsed content is `inert`).
+- **Data display:** `Table` with `TableHead`, `TableBody`, `TableFoot`, `TableRow`,
+  `TableCell`, `TableContainer` and `TableSortLabel`; `List` with `ListItem`,
+  `ListItemButton`, `ListItemIcon`, `ListItemText` and `ListSubheader`.
+- **`Textbox`:** `date`, `time`, `datetime-local`, `month`, `week` and `color` types,
+  `minRows`/`maxRows` auto-sizing, `reserveHelperSpace`, `startAction`/`endAction`
+  slots, `classNames`/`slotProps`.
+- **`Select`:** `multiple` with checkboxes, `renderValue`, option `icon`,
+  `menuMaxHeight`, `popupClassName`.
+- **`Menu`:** `anchorPosition` opens a context menu at the pointer.
+- **`Tooltip`:** an arrow that keeps pointing at the trigger after flipping and
+  shifting, and long-press on touch (`touchDelay`, `touchHideDelay`).
+- **`Dialog`:** `DialogTitle`, `DialogContent` and `DialogActions` parts, `maxWidth`
+  on the layout breakpoints, `fullWidth`, `fullScreen` and `scroll="body"`.
+- **`Drawer`:** bottom sheets get a drag handle that dismisses on a drag or a flick.
+- **`Spinner`:** any pixel or CSS size, a pixel `thickness`, `tone="inherit"`.
+- **`Avatar`:** any size, `fit="contain"` for logos, `children` as the fallback,
+  `slotProps.img`.
+- **`Tile`** stands in for a plain surface: numeric `elevation` (0–5), `radius`,
+  `outlined`, and `as`.
+- **`Alert`:** `soft`, `outlined` and `solid`, with status glyphs; Snackbar status
+  glyphs.
+- **Storybook theme toolbar** with presets reproducing the two migrating applications'
+  looks, next to direction, scheme and density.
 - **`Divider`, `Skeleton`, `Avatar`, `Alert`.** Four components with no shared theme
   beyond the token contract.
   - **`Divider`** renders identically whether or not it is in the accessibility
@@ -203,96 +138,82 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **Breaking: icon names.** Line-only marks now have bare names (`Add`, `Close`,
+  `Search`, …), and some shapes were renamed to the name people search for. Every
+  removed name and its replacement (`*` stands for `Filled` / `Outlined`):
+
+| Before | Now |
+| --- | --- |
+| `AccountRect*` | `IdCard*` |
+| `Airplanemode*` | `Flight*` |
+| `Alert*` | `Warning*` |
+| `AlternateEmail*` | `At` |
+| `Approve*` | `CheckCircle*` |
+| `Audio*` | `Volume*` |
+| `Automatic*` | `Refresh` |
+| `AutoStories*` | `Book*` |
+| `BatterySaver*` | `BatteryLow` |
+| `Bed*` | `Hotel*` |
+| `Bedtime*` | `Moon*` |
+| `BlurOff` | removed (no replacement) |
+| `BlurOn` | `BlurOutlined` |
+| `BugReport*` | `Bug*` |
+| `CardGiftcard*` | `Gift*` |
+| `Checked*` | `CheckCircle*` |
+| `Closed*` | `Lock*` |
+| `CloudSync` | `Sync` |
+| `ColorPalette*` | `Palette*` |
+| `ConfirmationNumber*` | `Ticket*` |
+| `Connected*` | `Link` |
+| `CopyContent*` | `Copy*` |
+| `Create*` | `Edit*` |
+| `CreateNew*` | `AddBox*` |
+| `CropFree*` | `Fullscreen` |
+| `CurrencyUSD*` | `AttachMoney` |
+| `CutContent*` | `Cut*` |
+| `DarkMode*` | `Moon*` |
+| `DirectionsBus*` | `Bus*` |
+| `DoNotDisturb*` | `Block` |
+| `EmojiEmotions*` | `Emoji*` |
+| `FilterAlt*` | `Filter*` |
+| `FilterDrama*` | `Cloud*` |
+| `FullScreen*` | `Fullscreen` |
+| `FullScreenClose*` | `FullscreenExit` |
+| `LightMode*` | `Sun*` |
+| `LocalOffer*` | `Tag*` |
+| `MenuBook*` | `Book*` |
+| `PasteContent*` | `Paste*` |
+| `Quiz*` | `Help*` |
+| `RadioButtonChecked` | `RadioChecked` |
+| `Redeem` | `GiftOutlined` |
+| `Restore` | `History` |
+| `Sort*` | `FilterList` |
+| `System*` | `Tune*` |
+| `Unlock*` | `LockOpen*` |
+| `UploadCloud*` | `CloudUpload*` |
+
+  Names that only lost or gained a variant postfix: `Add*` → `Add`, `ArrowDown*` → `ArrowDown`, `ArrowLeft*` → `ArrowLeft`, `ArrowRight*` → `ArrowRight`, `ArrowUp*` → `ArrowUp`, `Attachment*` → `Attachment`, `AttachMoney*` → `AttachMoney`, `Barcode*` → `Barcode`, `BatteryCharging` → `BatteryCharging*`, `BatteryFull` → `BatteryFullOutlined`, `Block*` → `Block`, `CalendarToday` → `CalendarTodayOutlined`, `Cast*` → `Cast`, `Checklist*` → `Checklist`, `Close*` → `Close`, `CloudDone` → `CloudDoneOutlined`, `CloudDownload` → `CloudDownloadOutlined`, `CloudOff` → `CloudOffOutlined`, `Code*` → `Code`, `Contactless*` → `Contactless`, `Contrast*` → `Contrast`, `Crop*` → `Crop`, `CurrencyEuro*` → `CurrencyEuro`, `CurrencyPound*` → `CurrencyPound`, `CurrencyRupee*` → `CurrencyRupee`, `CurrencyYen*` → `CurrencyYen`, `Download*` → `Download`, `ExternalLink*` → `ExternalLink`, `FastForward` → `FastForwardOutlined`, `FastRewind` → `FastRewindOutlined`, `FormatQuote` → `FormatQuoteOutlined`, `Language*` → `Language`, `Link*` → `Link`, `Logout*` → `Logout`, `Menu*` → `Menu`, `Mic` → `MicOutlined`, `Moon` → `Moon*`, `MoreHoriz*` → `MoreHoriz`, `MoreVert*` → `MoreVert`, `OfflineBolt` → `OfflineBoltOutlined`, `Pause` → `PauseOutlined`, `Play` → `Play*`, `Remove*` → `Remove`, `RssFeed*` → `RssFeed`, `Search*` → `Search`, `SkipNext` → `SkipNextOutlined`, `SkipPrevious` → `SkipPreviousOutlined`, `Stop` → `StopOutlined`, `Sun` → `Sun*`, `Target*` → `Target`, `Terminal` → `TerminalOutlined`, `TextFields*` → `TextFields`, `TextFormat*` → `TextFormat`, `ToggleOff*` → `ToggleOff`, `Upload*` → `Upload`.
+- **Positioning** accepts `start` and `end` alignment, mirrored in RTL (Popover, Menu,
+  DateField).
+- **Build:** the type-declaration build runs with a larger heap; with about 700 entry
+  points it ran out of memory at Node's default.
+- **Coverage thresholds** raised from 60/70/60/60 to 85/90/85/85 (lines, functions,
+  branches, statements), with stories excluded from the measurement.
 - `BASE_MESSAGES` gains `common.page`, `common.previousPage`, `common.nextPage`,
   `common.firstPage`, `common.lastPage`, `common.step` and `common.of` (the last
   with a `{total}` placeholder, so "Page 3 of 12" is not concatenated — the word
   order is the translator's to choose).
-- **An icon imports `cx` from `../internal/classnames`, not from the barrel.** The
-  barrel is right for components, which need most of it. An icon needs one
-  twenty-line function, and going through the barrel dragged the focus trap, the
-  overlay positioning maths and the scroll lock into every icon's chunk — 15.6 kB a
-  consumer of a single glyph never runs. An icon now pulls three small chunks
-  instead.
-- **`./icons/*` is the one pattern subpath in the export map**, with an explicit
-  `typesVersions` line per icon because that map cannot pattern its own target.
-  The "no wildcard subpath" rule is now scoped to `./components/*`, which is where
-  it was actually about explicit per-component entries; the rationale is in
-  `scripts/build-exports.mjs`.
-- **The aggregate `icons/*` size budget goes from 120 to 320 kB gzipped**, which is
-  the cost of the whole catalogue: 449 icons at 305 kB. It is a growth tripwire
-  rather than a download size — an application imports the four glyphs its page
-  uses — so the ceiling sits just above the current figure instead of being
-  removed, and the per-icon 1 kB budget still runs on all 449. The per-glyph cost
-  is what justifies the raise and it has not moved: 344 bytes per module at 285
-  icons, 347 at 449. Two hundred and eighty-nine more glyphs cost what the last
-  hundred and twenty-nine did, which is what says path data is not accumulating.
+- `BASE_MESSAGES` also gains the `combobox.*` and `date.*` strings, including
+  `date.invalid` with a `{format}` placeholder.
 
 ### Fixed
 
-- **An icon could render as nothing at all.** `StarFilled` shipped as
-  `12 1.8L14.59 8.44…Z` — a coordinate pair with no command in front of it, which
-  is not a path. The bounds parser read the bare pair as two no-op tokens, carried
-  on from the first real command and reported a perfectly plausible box, so the
-  suite passed a glyph that drew nothing. Every path is now asserted to open with a
-  moveto.
-- **A zero-radius arc silently truncated a path.** `A0 0 0 0` is specified to
-  degrade to a line; Chrome drops the rest of the path instead. Five filled icons
-  were solid black rectangles with their knockouts missing, because the knockout
-  that should have cut the detail out was the thing that broke it.
-- **Knockouts stopped cutting when a shape followed a `Z`.** A relative `m` after
-  `Z` is measured from where that subpath *began*, not where it ended, which threw
-  `VerifiedFilled`'s tick half a unit off the viewport and `SendOutlined`'s fold
-  eight units out of it.
-- **`M7.1 11.9 3.2 3.3` is a line, not a relative move.** The second coordinate
-  pair after a `moveto` is an implicit `lineto`, which put `Checked`'s tick in the
-  wrong place entirely.
+- **`Spinner`'s arc was an ellipse narrower than its track**; both rings now fill the
+  root, so the arc lies on the track at every size.
 - **`tests/published-package.test.ts` failed as a timeout** rather than as a
   failure. It spawned one `node` process per component per module format; resolving
   every built component and every built icon in one process per format brings the
   component check from 11.4s (timed out) to 420ms, and still names each failure.
-- **A base name could be a bare form *and* a pair.** `BlurOff` existed as
-  `BlurOff`, `BlurOffFilled` and `BlurOffOutlined` at once: three modules for one
-  glyph, and a breaking change to a published specifier. Nothing asserted the
-  union — the existing check reads "lone variant" and "both variants", and all
-  three at once satisfies both — so `tests/package-structure.test.ts` now rejects
-  the mixture.
-- **A filled icon could lose its detail without failing anything.** `filledIcon`
-  paints `fill: currentColor` with `stroke: none`, so a filled variant whose detail
-  is a *stroke* paints that detail in the same ink as the shape it sits on, and it
-  disappears. `DoNotDisturbFilled` was a plain black disc, `ExploreFilled` had no
-  needle, `LocalOfferFilled` had a bare tag, `BatterySaverFilled` had no leaf,
-  `EmojiEmotionsFilled` had no mouth, `HotelFilled` had no headboard,
-  `LanFilled` had no link, `ScreenShareFilled` had no arrow, `TextFieldsFilled`
-  had no stem, `VerifiedUserFilled` had no person, `StorefrontFilled` had no shop
-  and `AttachMoneyFilled` had no currency sign. Every one passed the bounds check,
-  because the glyph was perfectly in bounds — it was just missing. Detail inside a
-  filled icon is now a knockout in the same `fillRule="evenodd"` path as its shape.
-- **Two knockouts in one shape painted their overlap back in.** Where two knockout
-  regions cross, the count reaches three and `evenodd` fills it, so `AddCircleFilled`
-  grew a diamond instead of a plus. A plus is now drawn as one closed outline, and
-  knockout regions are kept disjoint; `Fingerprint`, `FormatListNumbered` and
-  `OfflineBolt` became single modules instead, because neither admits an honest
-  solid form.
-- **A glyph could be geometrically fine and still wrong.** `Badge` was two
-  overlapping circles, one of which bulged 4.4 units off the grid; `RssFeed`'s
-  arcs swept *below* the dot instead of above it; `FilterDrama`'s hill bulged
-  sideways; `SupervisorAccount`'s ring ran off the left edge; `EmojiEmotions`'s
-  mouth was a crescent down the right-hand side. Each is one wrong angle or one
-  wrong sign, and the test suite passes all of them, because a mirrored or
-  rotated glyph is still inside its own viewport.
-- **A cubic left the bounds parser measuring from the wrong point.** `C`, `S` and
-  `Q` are read as bare point lists without advancing the current point, so a
-  relative command after one is measured from the subpath's start.
-  `DatabaseFilled` reported a left bound of −4 while drawing nothing left of `x=4`.
-  Every curve drawn out that way is now an arc, which advances correctly.
-- **A wide flat arc reported a bound far wider than it draws.** The parser models
-  every arc as a circle of radius `max(rx, ry)`, so `A8 3.4` claimed a bottom of 26
-  on a 24 unit grid. `Database`'s lid is now four circular arcs, which measure
-  themselves exactly.
-- **`Redeem` and `CompareArrows` said something else.** `Redeem` was a gift box
-  with a bar, which reads as a blob; it is a voucher with an arrow going into it.
-  `CompareArrows`' two arrows overlapped into a single shape; they are now
-  side by side.
 
 ## [0.3.0] - 2026-10-02
 

@@ -42,16 +42,20 @@ export default defineConfig({
         "src/index.ts",
         "src/**/*.types.ts",
         "src/**/*.test.{ts,tsx}",
+        // Stories are documentation rendered by Storybook, not code a test should exercise.
+        "src/**/*.stories.{ts,tsx}",
+        "src/types.ts",
         "src/components/_template/**",
         ".storybook/**",
       ],
       thresholds: {
-        // Low while the library is infrastructure-only. Raise deliberately as
-        // components land rather than letting coverage drift down.
-        lines: 60,
-        functions: 70,
-        branches: 60,
-        statements: 60,
+        // A few points under what the suite reaches (0.4.0: lines and statements 88.5,
+        // branches 89.1, functions 94.6), so a change that drops coverage fails rather
+        // than drifting. Raise them as coverage rises; do not lower them to land a change.
+        lines: 85,
+        functions: 90,
+        branches: 85,
+        statements: 85,
       },
     },
   },

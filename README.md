@@ -2,11 +2,20 @@
 
 Small, composable, accessible React primitives.
 
-**Status: architecture only.** This repository contains the build, test, theming,
-i18n, RTL and packaging foundations for a component library. It contains **no UI
-components yet** — that is deliberate, and it is the current state of the project.
-The first component can be added without any architectural restructuring; see
-[Contributing](./CONTRIBUTING.md).
+Version 0.4.0: 43 components, 644 icon modules, typed theming, no runtime
+dependencies. It is built to replace a general-purpose component kit in a real
+application: forms, dates, overlays, tables, layout and icons are all here.
+
+| Area     | Components                                                                                    |
+| -------- | --------------------------------------------------------------------------------------------- |
+| Actions  | Button, IconButton, ToggleButton, ToggleButtonGroup, Link                                     |
+| Forms    | FormField, Label, HelperText, Textbox, Select, Combobox, Checkbox, RadioGroup, Switch, Slider |
+| Dates    | DateField, Calendar, MonthPicker (native `Date` and `Intl`, no date library)                  |
+| Overlays | Dialog (+ Title, Content, Actions), Drawer, Popover, Menu, Tooltip, Snackbar                  |
+| Display  | Text, Alert, Avatar, Chip, Divider, Skeleton, Spinner, Loader, Tile, Icon                     |
+| Data     | Table (+ Head, Body, Foot, Row, Cell, Container, SortLabel), List (+ Item, ItemButton, …)     |
+| Layout   | Grid, Stack, Box, Collapse                                                                    |
+| Nav      | Navbar, TabBar, Pagination, Stepper, Accordion                                                |
 
 ---
 
@@ -15,7 +24,8 @@ The first component can be added without any architectural restructuring; see
 - **Lightweight.** No runtime dependencies, zero CSS-in-JS, measured bundle budgets.
 - **Independently consumable.** `uireload/components/<name>` per component; the
   barrel is a convenience, not a requirement.
-- **Consumer-controlled theming.** CSS custom properties. No provider, no context.
+- **Consumer-controlled theming.** CSS custom properties, generated from a typed
+  `createTheme` config or written by hand. No provider is required for styling.
 - **CSS isolation.** `uir-`-prefixed classes inside `@layer`, so the library is safe
   to drop into any existing build setup.
 - **Accessible by construction.** WAI-ARIA APG is the specification, not
@@ -54,7 +64,7 @@ import "uireload/styles.css";
 ```
 
 ```tsx
-<Button variant="solid" tone="accent" size="md">
+<Button variant="solid" tone="primary" size="md">
   Save
 </Button>
 
@@ -64,13 +74,20 @@ import "uireload/styles.css";
 </ToggleButtonGroup>
 ```
 
-Emphasis and intent are separate axes, so every tone exists at every emphasis level:
+Emphasis (`variant`) and intent (`tone`) are separate axes, so every tone exists at
+every emphasis level. Variants: `solid`, `soft`, `outline`, `ghost`. Tones:
+`primary`, `secondary`, `success`, `warning`, `danger`, `info`, `neutral`.
 
-|           | `neutral` | `accent`       | `positive` | `danger`              |
-| --------- | --------- | -------------- | ---------- | --------------------- |
-| `solid`   |           | Primary action | Confirm    | Destructive primary   |
-| `outline` |           | Secondary      |            | Destructive secondary |
-| `ghost`   | Tertiary  | Quiet accent   |            | Quiet destructive     |
+|           | `neutral` | `primary`      | `success` | `danger`              |
+| --------- | --------- | -------------- | --------- | --------------------- |
+| `solid`   |           | Primary action | Confirm   | Destructive primary   |
+| `soft`    | Filter    | Quiet primary  | Status    | Quiet destructive     |
+| `outline` |           | Secondary      |           | Destructive secondary |
+| `ghost`   | Tertiary  | Quiet accent   |           | Quiet destructive     |
+
+Every component carries stable `uir-<component>__<part>` classes, documented `data-*`
+state attributes, and `classNames` / `slotProps` for its parts, so a design can be matched
+without fighting specificity.
 
 ### Icons
 
@@ -98,22 +115,37 @@ an icon-only button.
 
 ## Theming
 
-Override CSS custom properties at any scope you choose. No provider to mount.
+Generate the custom properties from one typed object:
 
-```css
-:root {
-  --uir-accent: #2563eb;
-  --uir-radius: 0.375rem;
-}
+```ts
+import { createTheme } from "uireload";
 
-[data-theme="brandy"] {
-  --uir-accent: #7c3aed;
-  --uir-radius: 0;
-}
+const theme = createTheme({
+  colors: { primary: "#7959f7", secondary: "#18b7a0" },
+  background: "#f3f5fb",
+  radius: { sm: 10, md: 16, lg: 20 },
+  controls: { radius: 999, fontWeight: 600 },
+  dark: { colors: { primary: "#8c71ff" }, background: "#07080b", surface: "#11131a" },
+});
+
+// A stylesheet for the whole app, light and dark …
+const css = theme.css();
+// … or a style object for one subtree.
+<section style={theme.style}>…</section>;
 ```
 
-The full token list is in [`src/theme/tokens.css`](./src/theme/tokens.css) and is
-mirrored as a typed contract in `src/theme/tokens.ts`.
+Or set any `--uir-*` property by hand at any scope. Default props for any component go
+through the optional `UIReloadConfigProvider`:
+
+```tsx
+<UIReloadConfigProvider defaults={{ Button: { variant: "solid" }, Tile: { padding: "lg" } }}>
+  <App />
+</UIReloadConfigProvider>
+```
+
+The token list is in [`src/theme/tokens.css`](./src/theme/tokens.css), typed in
+`src/theme/tokens.ts`, and explained in [`docs/theming.md`](./docs/theming.md). Storybook
+has a theme toolbar with presets for two real application looks.
 
 ## Repository layout
 
@@ -127,11 +159,10 @@ src/
   i18n/                message catalog and interpolation
   internal/            private utilities: focus, state, refs, events, RTL
   icons/               one module per glyph, plus the shared icon factory
+  config.tsx           UIReloadConfigProvider and default props
+  hooks.ts             useMediaQuery, useBreakpoint, usePrefersDark, usePrefersReducedMotion
   components/
-    button/            Button
-    icon-button/       IconButton
-    toggle-button/     ToggleButton
-    toggle-button-group/ ToggleButtonGroup
+    <name>/            one folder per component: tsx, types, css, README, tests, stories
     _template/         authoring template, excluded from the build
 tests/
   conventions.test.ts        CSS and token architecture
@@ -160,20 +191,22 @@ scripts/
   component requirements
 - [`docs/testing.md`](./docs/testing.md) — what to test and what is enforced
 - [`docs/roadmap.md`](./docs/roadmap.md) — what is deferred, and on what trigger
+- [`docs/references.md`](./docs/references.md) — where each component's API came from
+- [`CHANGELOG.md`](./CHANGELOG.md) — including the 0.4.0 icon rename table
 
 ## Development
 
 ```bash
 npm install
 npm run verify     # format, lint, CSS lint, typecheck, build, tests, size, packaging
-npm run storybook  # stories with RTL / dark / high-contrast / density toolbars
+npm run storybook  # stories with theme preset / RTL / scheme / density toolbars
 npm test           # vitest
 ```
 
 ## Contributing
 
-Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) first. To add the first component, copy
-`src/components/_template`.
+Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) first. To add a component, copy
+`src/components/_template`, then run `npm run sync:exports`.
 
 ## License
 

@@ -5,38 +5,23 @@ be revisited. Everything here is deliberately conditional: a design system's
 architecture should be re-examined when evidence contradicts it, not when a
 quarter passes.
 
-## Now: architecture only
+## Now: 0.4.0, a full replacement kit
 
-The repository contains foundations and zero components. The first component can be
-added with `cp -r src/components/_template src/components/<name>` plus
-`npm run sync:exports`.
+0.4.0 has 43 components and 644 icon modules, enough to move the two applications it was
+measured against (one trading dashboard, one personal-finance site) off a general-purpose
+kit entirely: forms with field wiring, a combobox, dates on native `Date`, overlays with
+parts, tables, lists, a responsive grid, and a typed theme. Coverage thresholds were raised
+to 85/90/85/85 (lines, functions, branches, statements).
 
-Two tests fail when the first component lands, on purpose:
+## Next
 
-- `tests/package-structure.test.ts` "has no components yet".
-- The deep-import probe in `tests/published-package.test.ts` becomes meaningful.
-
-That is a tripwire, not a bug: it forces a review of the packaging conventions at
-exactly the moment they start mattering.
-
-## Next: the first component
-
-The choice is deliberately open. It should be picked for which infrastructure it
-stresses, not for how easy it is:
-
-| Candidate          | What it would prove                                                      |
-| ------------------ | ------------------------------------------------------------------------ |
-| `Button`           | The floor. If the foundations are wrong, they show up here first.        |
-| `Dialog`           | Focus trap, focus restoration, scroll lock, portal SSR, escape handling. |
-| `Select` (listbox) | Roving focus, typeahead, DOM-positioned popover, keyboard contract.      |
-| `Tabs`             | Roving focus across a composite with roving orientation.                 |
-
-A dialog is probably the highest-value first component: it exercises the most
-infrastructure at once, and it is where focus bugs are most visible to users.
-
-**Before the first component ships**, raise the coverage thresholds in
-`vitest.config.ts`. They sit at infrastructure-era values and would otherwise become
-the new floor.
+| Candidate                                            | Why                                                                                 |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Date range selection                                 | Both applications pick a single date or month today; a range is the next request.   |
+| Table sorting and selection helpers                  | `Table` renders what it is given; a `useTableSort` hook would remove repeated code. |
+| Virtualised `List` / `Table` body                    | Only when a consumer's row count makes rendering every row measurable.              |
+| Responsive `spacing` / `direction` on Grid and Stack | Per-breakpoint objects, if inline media queries in consumers keep appearing.        |
+| `Autocomplete` with chips (multi-value)              | `Combobox` is single-value; multi-value selection uses `Select multiple` for now.   |
 
 ## Deferred by design
 
@@ -51,14 +36,13 @@ Each of these has a trigger, not a date.
 | `aria-live` politeness                                  | The first component that announces state.                                                                                                                                                                                                                                                                                                                                                                 |
 | Visual regression                                       | A specific class of regression is escaping review.                                                                                                                                                                                                                                                                                                                                                        |
 | Automated AT testing                                    | A testing vendor or budget becomes available.                                                                                                                                                                                                                                                                                                                                                             |
-| `href` / `asChild` on `Button`                          | A real consumer needs a link button; `asChild` is the right primitive and it is not written yet.                                                                                                                                                                                                                                                                                                          |
 | Context instead of child cloning in `ToggleButtonGroup` | The group rebuilds each child, so it needs each child's `value` prop. A child that is a _component_ or a fragment hides it, and the group collapses to one empty button. It now logs an error, but the constraint is real. Revisit when a second group component needs the same behaviour: a context plus member registration removes the constraint, and the registration cost is amortised across both. |
 | Per-subtree light and dark simultaneously               | Auto dark mode is decided on `:root`, so a `light` pin below the root cannot undo it. Plain CSS cannot express this. Revisit only if a real consumer needs it, and then likely with an explicit opt-out attribute rather than `:has()`.                                                                                                                                                                   |
 
 ## Explicitly out of scope
 
-- **A theme provider.** The architecture is CSS custom properties. Adding one later
-  would be a _new_ API, not a migration, and there is no component that needs it now.
+- **A theme provider for styling.** The architecture is CSS custom properties;
+  `createTheme` generates them, and `UIReloadConfigProvider` carries default props only.
 - **CSS-in-JS.** See `architecture.md` for the reasoning.
 - **A monorepo.** See `architecture.md` for the trigger conditions.
 - **Shipping a styled `sx` prop.** It would make every component a styling API
