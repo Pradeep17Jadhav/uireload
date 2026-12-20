@@ -37,6 +37,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
       size = "md",
       lazy = false,
       disabled = false,
+      classNames,
       className,
       style,
       onClick,
@@ -166,7 +167,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
       <div
         {...rest}
         ref={ref}
-        className={cx("uir-accordion", className)}
+        className={cx("uir-accordion", classNames?.root, className)}
         style={style}
         data-selection-mode={selectionMode}
         data-size={size}
@@ -202,12 +203,12 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
           return (
             <div
               key={item.id}
-              className="uir-accordion__item"
+              className={cx("uir-accordion__item", classNames?.["item"])}
               data-expanded={isOpen ? "" : undefined}
               data-disabled={itemDisabled ? "" : undefined}
               data-tone={item.tone}
             >
-              <Heading className="uir-accordion__heading">
+              <Heading className={cx("uir-accordion__heading", classNames?.["heading"])}>
                 {/*
                 The button is the *only* thing inside the heading element.
 
@@ -219,7 +220,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
                 <button
                   type="button"
                   id={triggerId}
-                  className="uir-accordion__trigger"
+                  className={cx("uir-accordion__trigger", classNames?.["trigger"])}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   aria-disabled={cannotCollapse || undefined}
@@ -238,19 +239,24 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
                     headerClickHandled.current = true;
                   }}
                 >
-                  <span className="uir-accordion__title">{item.title}</span>
+                  <span className={cx("uir-accordion__title", classNames?.["title"])}>
+                    {item.title}
+                  </span>
                   {/*
                   A CSS-drawn chevron, matching how every other disclosure affordance in the library is
                   drawn: no icon import, no `sx`, and `aria-hidden` because "collapsed" is already carried
                   by `aria-expanded` and saying it twice is noise.
                 */}
-                  <span className="uir-accordion__icon" aria-hidden="true" />
+                  <span
+                    className={cx("uir-accordion__icon", classNames?.["icon"])}
+                    aria-hidden="true"
+                  />
                 </button>
               </Heading>
 
               <div
                 id={panelId}
-                className="uir-accordion__panel"
+                className={cx("uir-accordion__panel", classNames?.["panel"])}
                 /*
                  * `role="region"` plus `aria-labelledby` makes the panel a landmark named by its own header,
                  * so a screen reader user can jump to it by name.

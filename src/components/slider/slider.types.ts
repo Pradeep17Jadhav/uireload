@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Slider prop types.
  *
@@ -16,6 +17,25 @@ export interface SliderMark {
   /** What is drawn under the track. */
   label?: ReactNode | undefined;
 }
+
+/** Inner parts of a slider, for `classNames`: each takes a class next to the stable `uir-slider__<part>` one. */
+export type SliderPart =
+  | "root"
+  | "header"
+  | "helper"
+  | "input"
+  | "inputs"
+  | "label"
+  | "labels"
+  | "mark"
+  | "mark-label"
+  | "marks"
+  | "rail"
+  | "readout"
+  | "readout-value"
+  | "thumb"
+  | "track"
+  | "value-label";
 
 export interface SliderOwnProps {
   /**
@@ -163,6 +183,9 @@ export interface SliderOwnProps {
 
   /** Merged onto the component root, never onto a thumb. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-slider__<part>` classes. */
+  classNames?: PartClassNames<SliderPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

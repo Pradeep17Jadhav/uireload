@@ -46,6 +46,7 @@ export function TabBar(inProps: TabBarProps) {
     scrollable = true,
     activation = "automatic",
     disabled = false,
+    classNames,
     className,
     style,
     ref,
@@ -247,7 +248,7 @@ export function TabBar(inProps: TabBarProps) {
   return (
     <div
       {...rest}
-      className={cx("uir-tab-bar", className)}
+      className={cx("uir-tab-bar", classNames?.root, className)}
       style={style}
       data-orientation={orientation}
       data-disabled={disabled ? "" : undefined}
@@ -265,7 +266,7 @@ export function TabBar(inProps: TabBarProps) {
       <div
         ref={composeRefs(stripRef, ref)}
         role="tablist"
-        className="uir-tab-bar__strip"
+        className={cx("uir-tab-bar__strip", classNames?.["strip"])}
         aria-label={label}
         aria-orientation={orientation === "vertical" ? "vertical" : undefined}
         onKeyDown={handleKeyDown}
@@ -295,7 +296,7 @@ export function TabBar(inProps: TabBarProps) {
               id={`${baseId}-tab-${CSS.escape(item.value)}`}
               type="button"
               role="tab"
-              className="uir-tab-bar__tab"
+              className={cx("uir-tab-bar__tab", classNames?.["tab"])}
               aria-selected={isSelected}
               /*
                * `aria-controls` only when there is a panel to control.
@@ -335,7 +336,7 @@ export function TabBar(inProps: TabBarProps) {
                 select(item.value);
               }, undefined)}
             >
-              <span className="uir-tab-bar__label">{item.label}</span>
+              <span className={cx("uir-tab-bar__label", classNames?.["label"])}>{item.label}</span>
 
               {/*
                 The badge is inside the button and inside the tab's label, so it is part of the
@@ -343,7 +344,9 @@ export function TabBar(inProps: TabBarProps) {
                 users see — which is the opposite of what a count is for.
               */}
               {isRenderable(item.badge) ? (
-                <span className="uir-tab-bar__badge">{item.badge}</span>
+                <span className={cx("uir-tab-bar__badge", classNames?.["badge"])}>
+                  {item.badge}
+                </span>
               ) : null}
             </button>
           );
@@ -377,7 +380,7 @@ export function TabBar(inProps: TabBarProps) {
             key={`panel-${item.value}`}
             id={`${baseId}-panel-${CSS.escape(item.value)}`}
             role="tabpanel"
-            className="uir-tab-bar__panel"
+            className={cx("uir-tab-bar__panel", classNames?.["panel"])}
             aria-labelledby={`${baseId}-tab-${CSS.escape(item.value)}`}
             tabIndex={0}
             hidden={item.value !== selected}

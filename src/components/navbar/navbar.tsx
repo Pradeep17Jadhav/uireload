@@ -29,7 +29,8 @@ import { forwardRef, type MouseEventHandler } from "react";
 import { composeHandlers, cx, useDefaultProps } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
-import type { NavbarItem, NavbarProps } from "./navbar.types";
+import type { PartClassNames } from "../../types";
+import type { NavbarItem, NavbarPart, NavbarProps } from "./navbar.types";
 
 export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inProps, ref) {
   const {
@@ -43,6 +44,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     actions,
     size = "md",
     disabled = false,
+    classNames,
     className,
     style,
     onClick,
@@ -54,7 +56,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     <nav
       {...rest}
       ref={ref}
-      className={cx("uir-navbar", className)}
+      className={cx("uir-navbar", classNames?.root, className)}
       style={style}
       /*
        * `aria-label` rather than `aria-labelledby`: a navigation bar has no visible heading of its own, and
@@ -65,12 +67,15 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
       data-position={position}
       data-size={size}
     >
-      {brand !== undefined ? <div className="uir-navbar__brand">{brand}</div> : null}
+      {brand !== undefined ? (
+        <div className={cx("uir-navbar__brand", classNames?.["brand"])}>{brand}</div>
+      ) : null}
 
-      <ul className="uir-navbar__list">
+      <ul className={cx("uir-navbar__list", classNames?.["list"])}>
         {items.map((item) => (
           <NavbarEntry
             key={item.id}
+            classNames={classNames}
             item={item}
             current={current === undefined ? item.current === true : current === item.id}
             disabled={disabled}
@@ -80,7 +85,9 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
         ))}
       </ul>
 
-      {actions !== undefined ? <div className="uir-navbar__actions">{actions}</div> : null}
+      {actions !== undefined ? (
+        <div className={cx("uir-navbar__actions", classNames?.["actions"])}>{actions}</div>
+      ) : null}
     </nav>
   );
 });
@@ -98,7 +105,9 @@ function NavbarEntry({
   disabled,
   onNavigate,
   onClick,
+  classNames,
 }: {
+  classNames: PartClassNames<NavbarPart> | undefined;
   item: NavbarItem;
   current: boolean;
   disabled: boolean;
@@ -109,13 +118,15 @@ function NavbarEntry({
   const label = (
     <>
       {item.icon !== undefined ? (
-        <span className="uir-navbar__icon" aria-hidden="true">
+        <span className={cx("uir-navbar__icon", classNames?.["icon"])} aria-hidden="true">
           {item.icon}
         </span>
       ) : null}
-      <span className="uir-navbar__label">{item.label}</span>
+      <span className={cx("uir-navbar__label", classNames?.["label"])}>{item.label}</span>
       {item.description !== undefined ? (
-        <span className="uir-navbar__description">{item.description}</span>
+        <span className={cx("uir-navbar__description", classNames?.["description"])}>
+          {item.description}
+        </span>
       ) : null}
     </>
   );
@@ -145,7 +156,7 @@ function NavbarEntry({
    */
   if (item.href !== undefined) {
     return (
-      <li className="uir-navbar__item">
+      <li className={cx("uir-navbar__item", classNames?.["item"])}>
         <a
           {...shared}
           /*
@@ -176,7 +187,7 @@ function NavbarEntry({
 
   if (item.onSelect !== undefined || onNavigate !== undefined) {
     return (
-      <li className="uir-navbar__item">
+      <li className={cx("uir-navbar__item", classNames?.["item"])}>
         <button
           {...shared}
           type="button"
@@ -199,7 +210,7 @@ function NavbarEntry({
   }
 
   return (
-    <li className="uir-navbar__item">
+    <li className={cx("uir-navbar__item", classNames?.["item"])}>
       <span {...shared} className="uir-navbar__link uir-navbar__link--static">
         {label}
       </span>

@@ -39,6 +39,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
     radius,
     outlined,
     loading = false,
+    classNames,
     className,
     style,
     as,
@@ -95,7 +96,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
   const body = (
     <>
       {isRenderable(header) ? (
-        <div className="uir-tile__header" data-uir-part="header">
+        <div className={cx("uir-tile__header", classNames?.["header"])} data-uir-part="header">
           {header}
         </div>
       ) : null}
@@ -107,12 +108,16 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
         placeholder is what a sighted user sees, and a screen reader should not read out text the user
         cannot see is stale. `aria-busy` on the root says the region is loading.
         */}
-      <div className="uir-tile__body" data-uir-part="body" aria-hidden={loading || undefined}>
+      <div
+        className={cx("uir-tile__body", classNames?.["body"])}
+        data-uir-part="body"
+        aria-hidden={loading || undefined}
+      >
         {children}
       </div>
 
       {isRenderable(footer) ? (
-        <div className="uir-tile__footer" data-uir-part="footer">
+        <div className={cx("uir-tile__footer", classNames?.["footer"])} data-uir-part="footer">
           {footer}
         </div>
       ) : null}
@@ -133,7 +138,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
         href={loading ? undefined : href}
         target={target}
         rel={rel}
-        className={cx("uir-tile", className)}
+        className={cx("uir-tile", classNames?.root, className)}
         style={rootStyle}
         {...data}
         aria-busy={loading || undefined}
@@ -159,7 +164,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
         {...rest}
         ref={ref as React.Ref<HTMLButtonElement>}
         type="button"
-        className={cx("uir-tile", className)}
+        className={cx("uir-tile", classNames?.root, className)}
         style={rootStyle}
         {...data}
         aria-busy={loading || undefined}
@@ -183,7 +188,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
     <Element
       {...rest}
       ref={ref}
-      className={cx("uir-tile", className)}
+      className={cx("uir-tile", classNames?.root, className)}
       style={rootStyle}
       {...data}
       aria-busy={loading || undefined}

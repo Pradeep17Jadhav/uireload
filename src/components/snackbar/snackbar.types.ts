@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Snackbar prop types.
  *
@@ -17,6 +18,9 @@ import type { Tone } from "../../foundations";
  * by accident — or, more often, gets it wrong in a way that is very hard to see.
  */
 export type SnackbarCloseReason = "timeout" | "dismiss" | "escape";
+
+/** Inner parts of a snackbar, for `classNames`: each takes a class next to the stable `uir-snackbar__<part>` one. */
+export type SnackbarPart = "root" | "action" | "close" | "close-glyph" | "icon" | "message";
 
 export interface SnackbarOwnProps {
   /** The message. The only required prop. */
@@ -147,6 +151,9 @@ export interface SnackbarOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-snackbar__<part>` classes. */
+  classNames?: PartClassNames<SnackbarPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

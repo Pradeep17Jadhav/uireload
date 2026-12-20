@@ -138,3 +138,17 @@ weight would make every link in a paragraph half a step heavier than the text ar
 - **Truncation.** A very long URL used as link text wraps rather than truncating. Truncating a link
   hides the destination, which is the one thing the text is for; `Text`'s `noWrap` is the deliberate
   opt-out.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class          |
+| ---------------- | --------------------- |
+| `root`           | `.uir-link`           |
+| `end-icon`       | `.uir-link__end-icon` |
+| `external`       | `.uir-link__external` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

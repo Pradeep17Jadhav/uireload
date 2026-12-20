@@ -149,6 +149,7 @@ export function Popover(inProps: PopoverProps) {
     header,
     footer,
     arrow = false,
+    classNames,
     className,
     style,
     onClose,
@@ -372,13 +373,18 @@ export function Popover(inProps: PopoverProps) {
 
   return (
     <Portal>
-      {modal ? <div className="uir-popover__backdrop" data-uir-popover-backdrop="" /> : null}
+      {modal ? (
+        <div
+          className={cx("uir-popover__backdrop", classNames?.["backdrop"])}
+          data-uir-popover-backdrop=""
+        />
+      ) : null}
 
       <div
         {...rest}
         ref={attachSurface}
         id={id}
-        className={cx("uir-popover", className)}
+        className={cx("uir-popover", classNames?.root, className)}
         style={{
           ...style,
           // Positioning is the one thing the component must win, so it is written after the
@@ -403,25 +409,29 @@ export function Popover(inProps: PopoverProps) {
       >
         {arrow ? (
           <span
-            className="uir-popover__arrow"
+            className={cx("uir-popover__arrow", classNames?.["arrow"])}
             aria-hidden="true"
             style={{ insetInlineStart: `${position.arrowStartPercent}%` }}
           />
         ) : null}
 
-        {header !== undefined ? <div className="uir-popover__header">{header}</div> : null}
+        {header !== undefined ? (
+          <div className={cx("uir-popover__header", classNames?.["header"])}>{header}</div>
+        ) : null}
 
         {titleId !== undefined ? (
-          <div className="uir-popover__header">
-            <h2 className="uir-popover__title" id={titleId}>
+          <div className={cx("uir-popover__header", classNames?.["header"])}>
+            <h2 className={cx("uir-popover__title", classNames?.["title"])} id={titleId}>
               {title}
             </h2>
           </div>
         ) : null}
 
-        <div className="uir-popover__content">{children}</div>
+        <div className={cx("uir-popover__content", classNames?.["content"])}>{children}</div>
 
-        {footer !== undefined ? <div className="uir-popover__footer">{footer}</div> : null}
+        {footer !== undefined ? (
+          <div className={cx("uir-popover__footer", classNames?.["footer"])}>{footer}</div>
+        ) : null}
       </div>
     </Portal>
   );

@@ -68,6 +68,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       value,
       name,
       helperText,
+      classNames,
       className,
       style,
       onChange,
@@ -144,7 +145,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
     return (
       <span
-        className={cx("uir-checkbox", className)}
+        className={cx("uir-checkbox", classNames?.root, className)}
         style={style}
         data-size={size}
         data-tone={tone}
@@ -159,7 +160,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           ref={attachInput}
           id={id}
           type="checkbox"
-          className="uir-checkbox__input"
+          className={cx("uir-checkbox__input", classNames?.["input"])}
           checked={checked}
           disabled={disabled}
           required={required}
@@ -188,10 +189,14 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         there is no icon to import, no request and nothing to theme. `aria-hidden` because the
         input carries the state.
       */}
-        <span className="uir-checkbox__box" aria-hidden="true" />
+        <span className={cx("uir-checkbox__box", classNames?.["box"])} aria-hidden="true" />
 
         {hasLabel ? (
-          <label className="uir-checkbox__label" id={labelId} htmlFor={id}>
+          <label
+            className={cx("uir-checkbox__label", classNames?.["label"])}
+            id={labelId}
+            htmlFor={id}
+          >
             {label}
             {required ? (
               <>
@@ -209,7 +214,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         ) : null}
 
         {hasHelper ? (
-          <span className="uir-checkbox__helper" id={helperId}>
+          <span className={cx("uir-checkbox__helper", classNames?.["helper"])} id={helperId}>
             {helperText}
           </span>
         ) : null}

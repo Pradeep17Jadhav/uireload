@@ -30,6 +30,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
     height,
     animate = true,
     label,
+    classNames,
     className,
     style,
     ...rest
@@ -55,7 +56,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
   const bars = Array.from({ length: count }, (_, index) => (
     <span
       key={index}
-      className="uir-skeleton__bar"
+      className={cx("uir-skeleton__bar", classNames?.["bar"])}
       aria-hidden="true"
       style={{
         /*
@@ -94,7 +95,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
       aria-live="polite"
       aria-busy="true"
       aria-label={name}
-      className={cx("uir-skeleton", className)}
+      className={cx("uir-skeleton", classNames?.root, className)}
       /*
        * The consumer's width and height land on the *root*, so a skeleton occupies the same box the
        * content will — which is the only reason it prevents a layout shift.
@@ -111,7 +112,11 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
       data-animate={animate ? "" : undefined}
       data-lines={count}
     >
-      {variant === "text" ? bars : <span className="uir-skeleton__shape" aria-hidden="true" />}
+      {variant === "text" ? (
+        bars
+      ) : (
+        <span className={cx("uir-skeleton__shape", classNames?.["shape"])} aria-hidden="true" />
+      )}
     </div>
   );
 });

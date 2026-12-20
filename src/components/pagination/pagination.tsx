@@ -43,6 +43,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       lastLabel,
       size = "md",
       disabled = false,
+      classNames,
       className,
       style,
       ...rest
@@ -125,12 +126,16 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       <button
         key="edge"
         type="button"
-        className="uir-pagination__control"
+        className={cx("uir-pagination__control", classNames?.["control"])}
         aria-label={firstName}
         disabled={disabled || current === 0}
         onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(() => go(0), undefined)}
       >
-        <span className="uir-pagination__chevron" data-direction="first" aria-hidden="true" />
+        <span
+          className={cx("uir-pagination__chevron", classNames?.["chevron"])}
+          data-direction="first"
+          aria-hidden="true"
+        />
       </button>
     );
 
@@ -145,7 +150,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
          * page, and a user moving between them by landmark has nothing to tell them apart.
          */
         aria-label={`${noun}s`}
-        className={cx("uir-pagination", className)}
+        className={cx("uir-pagination", classNames?.root, className)}
         style={style}
         data-size={size}
         data-disabled={disabled ? "" : undefined}
@@ -155,7 +160,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         {showEdges ? (
           <button
             type="button"
-            className="uir-pagination__control"
+            className={cx("uir-pagination__control", classNames?.["control"])}
             aria-label={prevName}
             disabled={disabled || current === 0}
             onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(
@@ -163,7 +168,11 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
               undefined
             )}
           >
-            <span className="uir-pagination__chevron" data-direction="prev" aria-hidden="true" />
+            <span
+              className={cx("uir-pagination__chevron", classNames?.["chevron"])}
+              data-direction="prev"
+              aria-hidden="true"
+            />
           </button>
         ) : null}
 
@@ -175,14 +184,18 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
              * `aria-hidden`, because it carries no information a screen reader can use: the gap is a
              * visual compression of a range, and announcing "ellipsis" is announcing a piece of CSS.
              */
-            <span key="gap" className="uir-pagination__gap" aria-hidden="true">
+            <span
+              key="gap"
+              className={cx("uir-pagination__gap", classNames?.["gap"])}
+              aria-hidden="true"
+            >
               …
             </span>
           ) : (
             <button
               key={slot}
               type="button"
-              className="uir-pagination__page"
+              className={cx("uir-pagination__page", classNames?.["page"])}
               /*
                * `aria-current="page"`, not `aria-pressed`.
                *
@@ -208,7 +221,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         {showEdges ? (
           <button
             type="button"
-            className="uir-pagination__control"
+            className={cx("uir-pagination__control", classNames?.["control"])}
             aria-label={nextName}
             disabled={disabled || current === last}
             onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(
@@ -216,14 +229,18 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
               undefined
             )}
           >
-            <span className="uir-pagination__chevron" data-direction="next" aria-hidden="true" />
+            <span
+              className={cx("uir-pagination__chevron", classNames?.["chevron"])}
+              data-direction="next"
+              aria-hidden="true"
+            />
           </button>
         ) : null}
 
         {showEdges ? (
           <button
             type="button"
-            className="uir-pagination__control"
+            className={cx("uir-pagination__control", classNames?.["control"])}
             aria-label={lastName}
             disabled={disabled || current === last}
             onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(
@@ -231,7 +248,11 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
               undefined
             )}
           >
-            <span className="uir-pagination__chevron" data-direction="last" aria-hidden="true" />
+            <span
+              className={cx("uir-pagination__chevron", classNames?.["chevron"])}
+              data-direction="last"
+              aria-hidden="true"
+            />
           </button>
         ) : null}
 
@@ -243,7 +264,11 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         announced after whatever the user is currently reading rather than cutting it off.
        */}
         {announcePosition ? (
-          <span className="uir-pagination__status" role="status" aria-live="polite">
+          <span
+            className={cx("uir-pagination__status", classNames?.["status"])}
+            role="status"
+            aria-live="polite"
+          >
             {/*
             Composed through `formatMessage` rather than by string concatenation.
            *

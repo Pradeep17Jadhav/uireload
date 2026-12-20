@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Divider prop types.
  *
@@ -12,6 +13,9 @@ export type DividerOrientation = "horizontal" | "vertical";
 
 /** How heavy the rule is drawn. */
 export type DividerWeight = "thin" | "thick";
+
+/** Inner parts of a divider, for `classNames`: each takes a class next to the stable `uir-divider__<part>` one. */
+export type DividerPart = "root" | "label";
 
 export interface DividerOwnProps {
   /**
@@ -63,6 +67,9 @@ export interface DividerOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-divider__<part>` classes. */
+  classNames?: PartClassNames<DividerPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

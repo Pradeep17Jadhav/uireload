@@ -20,7 +20,8 @@ import { resolveMessage, BASE_MESSAGES } from "../../i18n";
  * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
  */
 
-import type { RadioGroupProps, RadioOption } from "./radio-group.types";
+import type { PartClassNames } from "../../types";
+import type { RadioGroupPart, RadioGroupProps, RadioOption } from "./radio-group.types";
 
 /** Whether a slot has anything to render. */
 function isRenderable(node: unknown): boolean {
@@ -67,6 +68,7 @@ export function RadioGroup(inProps: RadioGroupProps) {
     name,
     helperText,
     clearable = false,
+    classNames,
     className,
     style,
     ref,
@@ -266,7 +268,7 @@ export function RadioGroup(inProps: RadioGroupProps) {
       id={id}
       onClick={handleClick}
       onChange={handleChange}
-      className={cx("uir-radio-group", className)}
+      className={cx("uir-radio-group", classNames?.root, className)}
       style={style}
       /*
        * A fieldset, not a div with `role="radiogroup"`.
@@ -287,7 +289,7 @@ export function RadioGroup(inProps: RadioGroupProps) {
       data-required={required ? "" : undefined}
     >
       {hasLabel ? (
-        <legend className="uir-radio-group__label" id={legendId}>
+        <legend className={cx("uir-radio-group__label", classNames?.["label"])} id={legendId}>
           {label}
           {required ? (
             <>
@@ -301,9 +303,14 @@ export function RadioGroup(inProps: RadioGroupProps) {
         </legend>
       ) : null}
 
-      <div className="uir-radio-group__options" ref={containerRef} onKeyDown={onKeyDown}>
+      <div
+        className={cx("uir-radio-group__options", classNames?.["options"])}
+        ref={containerRef}
+        onKeyDown={onKeyDown}
+      >
         {options.map((option, index) => (
           <Option
+            classNames={classNames}
             key={option.value}
             option={option}
             id={id === undefined ? undefined : `${id}-${CSS.escape(option.value)}`}
@@ -317,7 +324,7 @@ export function RadioGroup(inProps: RadioGroupProps) {
       </div>
 
       {hasHelper ? (
-        <div className="uir-radio-group__helper" id={helperId}>
+        <div className={cx("uir-radio-group__helper", classNames?.["helper"])} id={helperId}>
           {helperText}
         </div>
       ) : null}
@@ -333,6 +340,7 @@ interface OptionProps {
   disabled: boolean;
   required: boolean;
   isTabStop: boolean;
+  classNames: PartClassNames<RadioGroupPart> | undefined;
 }
 
 /**
@@ -342,12 +350,21 @@ interface OptionProps {
  * redundant for correctness — but the roving tabindex below has to put `tabIndex="0"` on one
  * *specific* input, and an explicit role makes that the contract rather than an implication.
  */
-function Option({ option, id, groupName, checked, disabled, required, isTabStop }: OptionProps) {
+function Option({
+  option,
+  id,
+  groupName,
+  checked,
+  disabled,
+  required,
+  isTabStop,
+  classNames,
+}: OptionProps) {
   const name = option.textValue ?? (typeof option.label === "string" ? option.label : undefined);
 
   return (
     <span
-      className="uir-radio-group__option"
+      className={cx("uir-radio-group__option", classNames?.["option"])}
       data-checked={checked ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
     >
@@ -361,7 +378,7 @@ function Option({ option, id, groupName, checked, disabled, required, isTabStop 
         id={id}
         type="radio"
         role="radio"
-        className="uir-radio-group__input"
+        className={cx("uir-radio-group__input", classNames?.["input"])}
         name={groupName}
         value={option.value}
         checked={checked}
@@ -377,12 +394,17 @@ function Option({ option, id, groupName, checked, disabled, required, isTabStop 
         tabIndex={isTabStop && !disabled ? 0 : -1}
       />
 
-      <span className="uir-radio-group__dot" aria-hidden="true" />
+      <span className={cx("uir-radio-group__dot", classNames?.["dot"])} aria-hidden="true" />
 
-      <label className="uir-radio-group__option-label" htmlFor={id}>
+      <label
+        className={cx("uir-radio-group__option-label", classNames?.["option-label"])}
+        htmlFor={id}
+      >
         {option.label}
         {isRenderable(option.children) ? (
-          <span className="uir-radio-group__option-detail">{option.children}</span>
+          <span className={cx("uir-radio-group__option-detail", classNames?.["option-detail"])}>
+            {option.children}
+          </span>
         ) : null}
       </label>
     </span>

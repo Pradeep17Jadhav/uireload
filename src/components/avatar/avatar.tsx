@@ -58,6 +58,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
     fit = "cover",
     slotProps,
     children,
+    classNames,
     className,
     style,
     ...rest
@@ -99,7 +100,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
       {showImage ? (
         <img
           {...imgProps}
-          className={cx("uir-avatar__image", imgProps?.className)}
+          className={cx("uir-avatar__image", classNames?.["image"], imgProps?.className)}
           src={src}
           alt={alt}
           onError={(event) => {
@@ -108,19 +109,22 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
           }}
         />
       ) : (
-        <span className="uir-avatar__initials" aria-hidden={alt === "" ? undefined : "true"}>
+        <span
+          className={cx("uir-avatar__initials", classNames?.["initials"])}
+          aria-hidden={alt === "" ? undefined : "true"}
+        >
           {text !== "" ? (
             text
           ) : isRenderable(children) ? (
             children
           ) : (
-            <span className="uir-avatar__glyph" />
+            <span className={cx("uir-avatar__glyph", classNames?.["glyph"])} />
           )}
         </span>
       )}
 
       {isRenderable(badge) ? (
-        <span className="uir-avatar__badge" aria-hidden="true">
+        <span className={cx("uir-avatar__badge", classNames?.["badge"])} aria-hidden="true">
           {badge}
         </span>
       ) : null}
@@ -152,7 +156,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
         {...rest}
         ref={ref as React.Ref<HTMLButtonElement>}
         type="button"
-        className={cx("uir-avatar", className)}
+        className={cx("uir-avatar", classNames?.root, className)}
         style={rootStyle}
         {...data}
         disabled={disabled}
@@ -171,7 +175,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
        * the button variant untypeable.
        */
       ref={ref as React.Ref<HTMLDivElement>}
-      className={cx("uir-avatar", className)}
+      className={cx("uir-avatar", classNames?.root, className)}
       style={rootStyle}
       {...data}
     >

@@ -185,3 +185,20 @@ the keyboard appears to be doing nothing.
 - **A router integration.** `value` is a string; wiring it to a route is the consumer's.
 - **`aria-setsize` / `aria-posinset`.** Not stated, because every tab in this strip is present in the
   DOM. They matter only when some tabs are not — which is the overflow case above.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class          |
+| ---------------- | --------------------- |
+| `root`           | `.uir-tab-bar`        |
+| `badge`          | `.uir-tab-bar__badge` |
+| `label`          | `.uir-tab-bar__label` |
+| `panel`          | `.uir-tab-bar__panel` |
+| `strip`          | `.uir-tab-bar__strip` |
+| `tab`            | `.uir-tab-bar__tab`   |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

@@ -213,3 +213,22 @@ jitter.
   phone. `Popover` here flips and clamps within the viewport; a bottom sheet is a different
   component.
 - **Entry and exit animation.** Deliberately absent, as elsewhere.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class           |
+| ---------------- | ---------------------- |
+| `root`           | `.uir-select`          |
+| `label`          | `.uir-select__label`   |
+| `trigger`        | `.uir-select__trigger` |
+| `value`          | `.uir-select__value`   |
+| `helper`         | `.uir-select__helper`  |
+| `popup`          | `.uir-select__popup`   |
+| `listbox`        | `.uir-select__listbox` |
+| `option`         | `.uir-select__option`  |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

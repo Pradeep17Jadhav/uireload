@@ -104,3 +104,22 @@ Tokens (read, never declared): `--uir-combobox-border`, `--uir-combobox-border-h
 
 - No multiple selection (chips). Use `Select` with `multiple` for a fixed list.
 - No grouping of options.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class             |
+| ---------------- | ------------------------ |
+| `root`           | `.uir-combobox`          |
+| `label`          | `.uir-combobox__label`   |
+| `control`        | `.uir-combobox__control` |
+| `input`          | `.uir-combobox__input`   |
+| `helper`         | `.uir-combobox__helper`  |
+| `popup`          | `.uir-combobox__popup`   |
+| `listbox`        | `.uir-combobox__listbox` |
+| `option`         | `.uir-combobox__option`  |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

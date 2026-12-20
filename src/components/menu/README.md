@@ -187,3 +187,21 @@ The tick and the check column are CSS-drawn from two borders, so both mirror in 
   pattern describes.
 - **A `menu`-level focus failure mode.** There is no re-focus retry if the surface is replaced mid-open; the
   menu re-focuses on the next open.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class             |
+| ---------------- | ------------------------ |
+| `root`           | `.uir-menu`              |
+| `check`          | `.uir-menu__check`       |
+| `description`    | `.uir-menu__description` |
+| `icon`           | `.uir-menu__icon`        |
+| `item`           | `.uir-menu__item`        |
+| `label`          | `.uir-menu__label`       |
+| `separator`      | `.uir-menu__separator`   |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

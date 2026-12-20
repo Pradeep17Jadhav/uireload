@@ -17,6 +17,7 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Colla
     collapsedSize = "0px",
     unmountOnExit = false,
     onTransitionDone,
+    classNames,
     className,
     style,
     children,
@@ -51,7 +52,7 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Colla
     <div
       {...rest}
       ref={ref}
-      className={cx("uir-collapse", className)}
+      className={cx("uir-collapse", classNames?.root, className)}
       style={{ ...style, ["--uir-collapse-min" as string]: size }}
       data-open={open ? "" : undefined}
       data-orientation={orientation}
@@ -63,7 +64,11 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Colla
         onTransitionDone?.(open);
       }}
     >
-      <div ref={innerRef} className="uir-collapse__inner" aria-hidden={open ? undefined : true}>
+      <div
+        ref={innerRef}
+        className={cx("uir-collapse__inner", classNames?.["inner"])}
+        aria-hidden={open ? undefined : true}
+      >
         {mounted ? children : null}
       </div>
     </div>

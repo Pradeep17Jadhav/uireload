@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Dialog prop types.
  *
@@ -50,6 +51,18 @@ export type DialogMaxWidth = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** Where a tall dialog scrolls: inside the surface (`paper`) or the whole overlay (`body`). */
 export type DialogScroll = "paper" | "body";
+
+/** Inner parts of a dialog, for `classNames`: each takes a class next to the stable `uir-dialog__<part>` one. */
+export type DialogPart =
+  | "root"
+  | "backdrop"
+  | "close"
+  | "content"
+  | "footer"
+  | "header"
+  | "header-content"
+  | "scroller"
+  | "title";
 
 export interface DialogOwnProps {
   /**
@@ -211,6 +224,9 @@ export interface DialogOwnProps {
 
   /** Merged onto the surface element. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-dialog__<part>` classes. */
+  classNames?: PartClassNames<DialogPart> | undefined;
 
   /** Inline styles for the surface element. Used sparingly. */
   style?: CSSProperties | undefined;

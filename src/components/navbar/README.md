@@ -140,3 +140,22 @@ depends on `orientation`.
   truncation policy is theirs.
 - **A secondary or breadcrumb variant.** A breadcrumb is an ordered path, not a set of destinations, and it
   belongs in a `<nav>` with its own label rather than as a mode of this one.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class               |
+| ---------------- | -------------------------- |
+| `root`           | `.uir-navbar`              |
+| `actions`        | `.uir-navbar__actions`     |
+| `brand`          | `.uir-navbar__brand`       |
+| `description`    | `.uir-navbar__description` |
+| `icon`           | `.uir-navbar__icon`        |
+| `item`           | `.uir-navbar__item`        |
+| `label`          | `.uir-navbar__label`       |
+| `list`           | `.uir-navbar__list`        |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

@@ -30,6 +30,7 @@ import type { LoaderProps } from "./loader.types";
 
 export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(inProps, ref) {
   const {
+    classNames,
     className,
     style,
     value,
@@ -62,7 +63,7 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
     <div
       {...rest}
       ref={ref}
-      className={cx("uir-loader", className)}
+      className={cx("uir-loader", classNames?.root, className)}
       style={style}
       data-size={size}
       data-tone={tone}
@@ -78,9 +79,9 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
         The track and the fill are two elements because the fill has to be *on* the
         track and a pseudo-element cannot be the one carrying the accessible state.
       */}
-      <div className="uir-loader__track">
+      <div className={cx("uir-loader__track", classNames?.["track"])}>
         <div
-          className="uir-loader__fill"
+          className={cx("uir-loader__fill", classNames?.["fill"])}
           /*
            * A custom property rather than `inlineSize`, so the fill is a percentage
            * of its own track and the same rule serves any `max`. Cast because
@@ -93,7 +94,7 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
       </div>
 
       {(showValue || valueLabel !== undefined) && (
-        <span className="uir-loader__value">
+        <span className={cx("uir-loader__value", classNames?.["value"])}>
           {valueLabel ?? (determinate ? `${Math.round(percent)}%` : null)}
         </span>
       )}

@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Prop types for Navbar.
  *
@@ -51,6 +52,10 @@ export interface NavbarItem {
   description?: ReactNode | undefined;
 }
 
+/** Inner parts of a navbar, for `classNames`: each takes a class next to the stable `uir-navbar__<part>` one. */
+export type NavbarPart =
+  "root" | "actions" | "brand" | "description" | "icon" | "item" | "label" | "list";
+
 export interface NavbarOwnProps {
   /** The destinations, in order. */
   items: readonly NavbarItem[];
@@ -103,6 +108,9 @@ export interface NavbarOwnProps {
 
   /** Merged onto the component root, never onto a link. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-navbar__<part>` classes. */
+  classNames?: PartClassNames<NavbarPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

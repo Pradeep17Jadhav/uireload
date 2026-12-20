@@ -181,3 +181,23 @@ text can be pulled up beside the legend.
   error message wired to `aria-invalid` is a form concern above this component and is not implemented.
 - **`aria-invalid`.** Not stated on the fieldset when a consumer knows the group is invalid. There
   is no prop for it because the component cannot know; pass it through the root props.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class                      |
+| ---------------- | --------------------------------- |
+| `root`           | `.uir-radio-group`                |
+| `dot`            | `.uir-radio-group__dot`           |
+| `helper`         | `.uir-radio-group__helper`        |
+| `input`          | `.uir-radio-group__input`         |
+| `label`          | `.uir-radio-group__label`         |
+| `option`         | `.uir-radio-group__option`        |
+| `option-detail`  | `.uir-radio-group__option-detail` |
+| `option-label`   | `.uir-radio-group__option-label`  |
+| `options`        | `.uir-radio-group__options`       |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

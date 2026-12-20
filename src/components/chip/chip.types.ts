@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Chip prop types.
  *
@@ -7,6 +8,9 @@
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, Tone } from "../../foundations";
+
+/** Inner parts of a chip, for `classNames`: each takes a class next to the stable `uir-chip__<part>` one. */
+export type ChipPart = "root" | "icon" | "label" | "remove" | "remove-glyph";
 
 export interface ChipOwnProps {
   /** What the chip says. The only required prop. */
@@ -94,6 +98,9 @@ export interface ChipOwnProps {
 
   /** Merged onto the component root, never onto the remove button. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-chip__<part>` classes. */
+  classNames?: PartClassNames<ChipPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

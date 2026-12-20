@@ -178,3 +178,21 @@ page of stop signs, and a stop sign that is always there is a decoration.
 - **An `onDismiss` reason.** `Dialog`, `Popover`, `Snackbar` and `Drawer` all report _why_ they were
   dismissed. A single alert's dismiss button has exactly one reason, so a reason parameter would be a
   parameter with one legal value.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class          |
+| ---------------- | --------------------- |
+| `root`           | `.uir-alert`          |
+| `icon`           | `.uir-alert__icon`    |
+| `body`           | `.uir-alert__body`    |
+| `title`          | `.uir-alert__title`   |
+| `message`        | `.uir-alert__message` |
+| `action`         | `.uir-alert__action`  |
+| `dismiss`        | `.uir-alert__dismiss` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

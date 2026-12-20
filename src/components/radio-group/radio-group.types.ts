@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Radio group prop types.
  *
@@ -43,6 +44,18 @@ export interface RadioOption {
   /** Rendered after the label, inside the row. Decorative by default; see `textValue`. */
   children?: ReactNode | undefined;
 }
+
+/** Inner parts of a radio group, for `classNames`: each takes a class next to the stable `uir-radio-group__<part>` one. */
+export type RadioGroupPart =
+  | "root"
+  | "dot"
+  | "helper"
+  | "input"
+  | "label"
+  | "option"
+  | "option-detail"
+  | "option-label"
+  | "options";
 
 export interface RadioGroupOwnProps {
   /**
@@ -131,6 +144,9 @@ export interface RadioGroupOwnProps {
 
   /** Merged onto the component root, never onto an option. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-radio-group__<part>` classes. */
+  classNames?: PartClassNames<RadioGroupPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

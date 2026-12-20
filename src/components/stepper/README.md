@@ -290,3 +290,28 @@ lines makes the strip unreadable, and truncating it hides _which_ step it is.
   count, so the explicit ARIA attributes would say the same thing twice.
 - **Branch / conditional steps.** A wizard whose steps depend on earlier answers needs its own model of
   which steps exist; this component takes a flat list and renders what it is given.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class                |
+| ---------------- | --------------------------- |
+| `root`           | `.uir-stepper`              |
+| `content`        | `.uir-stepper__content`     |
+| `description`    | `.uir-stepper__description` |
+| `error`          | `.uir-stepper__error`       |
+| `item`           | `.uir-stepper__item`        |
+| `label`          | `.uir-stepper__label`       |
+| `marker`         | `.uir-stepper__marker`      |
+| `number`         | `.uir-stepper__number`      |
+| `optional`       | `.uir-stepper__optional`    |
+| `status`         | `.uir-stepper__status`      |
+| `step`           | `.uir-stepper__step`        |
+| `strip`          | `.uir-stepper__strip`       |
+| `text`           | `.uir-stepper__text`        |
+| `tick`           | `.uir-stepper__tick`        |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

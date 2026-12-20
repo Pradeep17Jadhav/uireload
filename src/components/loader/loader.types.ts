@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Prop types for Loader.
  *
@@ -12,6 +13,9 @@ import type { Tone } from "../../foundations";
 
 /** Bar height. */
 export type LoaderSize = "sm" | "md" | "lg";
+
+/** Inner parts of a loader, for `classNames`: each takes a class next to the stable `uir-loader__<part>` one. */
+export type LoaderPart = "root" | "fill" | "track" | "value";
 
 export interface LoaderOwnProps {
   /**
@@ -79,6 +83,9 @@ export interface LoaderOwnProps {
    * @default "primary"
    */
   tone?: Tone | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-loader__<part>` classes. */
+  classNames?: PartClassNames<LoaderPart> | undefined;
 }
 
 export interface LoaderProps extends UIReloadBaseProps<HTMLDivElement>, LoaderOwnProps {}

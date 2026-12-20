@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Prop types for Spinner.
  *
@@ -12,6 +13,9 @@ import type { Tone } from "../../foundations";
 
 /** Diameter. */
 export type SpinnerSize = "sm" | "md" | "lg";
+
+/** Inner parts of a spinner, for `classNames`: each takes a class next to the stable `uir-spinner__<part>` one. */
+export type SpinnerPart = "root" | "arc" | "track";
 
 export interface SpinnerOwnProps {
   /**
@@ -60,6 +64,9 @@ export interface SpinnerOwnProps {
    * ring's width in pixels.
    */
   thickness?: "thin" | "md" | "thick" | number | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-spinner__<part>` classes. */
+  classNames?: PartClassNames<SpinnerPart> | undefined;
 }
 
 export interface SpinnerProps extends UIReloadBaseProps<HTMLSpanElement>, SpinnerOwnProps {}

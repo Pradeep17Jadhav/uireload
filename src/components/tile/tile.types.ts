@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Tile prop types.
  *
@@ -7,6 +8,9 @@
 
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "../../foundations";
+
+/** Inner parts of a tile, for `classNames`: each takes a class next to the stable `uir-tile__<part>` one. */
+export type TilePart = "root" | "body" | "footer" | "header";
 
 export interface TileOwnProps {
   /** What to render inside the tile. */
@@ -122,6 +126,9 @@ export interface TileOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-tile__<part>` classes. */
+  classNames?: PartClassNames<TilePart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

@@ -186,3 +186,20 @@ surface that shifts under text while the pointer crosses it is text the user can
   message whose only dismissal gesture needs a finger is a message some users cannot dismiss.
 - **`onTransitionEnd`.** No exit animation, so there is nothing to await. A consumer animating the
   element out themselves has to know that.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class                 |
+| ---------------- | ---------------------------- |
+| `root`           | `.uir-snackbar`              |
+| `action`         | `.uir-snackbar__action`      |
+| `close`          | `.uir-snackbar__close`       |
+| `close-glyph`    | `.uir-snackbar__close-glyph` |
+| `icon`           | `.uir-snackbar__icon`        |
+| `message`        | `.uir-snackbar__message`     |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

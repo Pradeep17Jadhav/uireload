@@ -81,6 +81,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
     offset = 4,
     closeOnEscape = true,
     closeOnOutsidePress = true,
+    classNames,
     className,
     style,
     onKeyDown,
@@ -446,7 +447,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
       <div
         {...rest}
         ref={surfaceRefCallback}
-        className={cx("uir-menu", className)}
+        className={cx("uir-menu", classNames?.root, className)}
         /*
          * The measured coordinates, applied inline. Until the first measurement the surface is laid out but not
          * painted, so it cannot flash at the viewport's corner before it moves onto its anchor.
@@ -476,7 +477,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
             return (
               <div
                 key={entry.id ?? `separator-${entryIndex}`}
-                className="uir-menu__separator"
+                className={cx("uir-menu__separator", classNames?.["separator"])}
                 role="separator"
               />
             );
@@ -491,7 +492,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
             <div
               key={entry.id}
               {...getItemProps(current)}
-              className="uir-menu__item"
+              className={cx("uir-menu__item", classNames?.["item"])}
               /*
                * Roving navigation is attached to each *row*, not to the surface.
                *
@@ -541,22 +542,26 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
               }}
             >
               {entry.icon !== undefined ? (
-                <span className="uir-menu__icon" aria-hidden="true">
+                <span className={cx("uir-menu__icon", classNames?.["icon"])} aria-hidden="true">
                   {entry.icon}
                 </span>
               ) : null}
 
-              <span className="uir-menu__label">{entry.label}</span>
+              <span className={cx("uir-menu__label", classNames?.["label"])}>{entry.label}</span>
 
               {entry.description !== undefined ? (
-                <span className="uir-menu__description">{entry.description}</span>
+                <span className={cx("uir-menu__description", classNames?.["description"])}>
+                  {entry.description}
+                </span>
               ) : null}
 
               {/*
                * The check mark is decorative. `aria-checked` on the row is what a screen reader reports,
                * and a tick read as a character on top of that is the same fact twice.
                */}
-              {checked ? <span className="uir-menu__check" aria-hidden="true" /> : null}
+              {checked ? (
+                <span className={cx("uir-menu__check", classNames?.["check"])} aria-hidden="true" />
+              ) : null}
             </div>
           );
         })}

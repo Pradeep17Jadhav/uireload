@@ -42,6 +42,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     stepLabel,
     label,
     disabled = false,
+    classNames,
     className,
     style,
     ...rest
@@ -113,12 +114,16 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
    * with a tick in it" has told the user nothing about where they are in a wizard.
    */
   const marker = (index: number, state: string): React.ReactNode => (
-    <span className="uir-stepper__marker" data-state={state} aria-hidden="true">
+    <span
+      className={cx("uir-stepper__marker", classNames?.["marker"])}
+      data-state={state}
+      aria-hidden="true"
+    >
       {state === "completed" ? (
         /* Two borders rotated, so the tick is `currentcolor` and needs nothing in forced colours. */
-        <span className="uir-stepper__tick" />
+        <span className={cx("uir-stepper__tick", classNames?.["tick"])} />
       ) : (
-        <span className="uir-stepper__number">{index + 1}</span>
+        <span className={cx("uir-stepper__number", classNames?.["number"])}>{index + 1}</span>
       )}
     </span>
   );
@@ -126,15 +131,20 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
   const body = (item: StepperStep, index: number, state: string): React.ReactNode => (
     <>
       {marker(index, state)}
-      <span className="uir-stepper__text">
-        <span className="uir-stepper__label">{item.label}</span>
+      <span className={cx("uir-stepper__text", classNames?.["text"])}>
+        <span className={cx("uir-stepper__label", classNames?.["label"])}>{item.label}</span>
         {item.description === undefined ? null : (
-          <span className="uir-stepper__description">{item.description}</span>
+          <span className={cx("uir-stepper__description", classNames?.["description"])}>
+            {item.description}
+          </span>
         )}
         {item.optional === true ? (
           /* `aria-hidden` because "optional" is a claim about the *rule*, not about this step; it is
              already in the header's accessible name. */
-          <span className="uir-stepper__optional" aria-hidden="true" />
+          <span
+            className={cx("uir-stepper__optional", classNames?.["optional"])}
+            aria-hidden="true"
+          />
         ) : null}
       </span>
     </>
@@ -188,14 +198,14 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     if (!canEnter(index)) {
       return (
         <div
-          className="uir-stepper__step"
+          className={cx("uir-stepper__step", classNames?.["step"])}
           {...shared}
           aria-current={current_}
           key={item.id ?? index}
         >
           {body(item, index, state)}
           {item.errorText === undefined ? null : (
-            <span className="uir-stepper__error" id={errorId}>
+            <span className={cx("uir-stepper__error", classNames?.["error"])} id={errorId}>
               {item.errorText}
             </span>
           )}
@@ -222,7 +232,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
       >
         {body(item, index, state)}
         {item.errorText === undefined ? null : (
-          <span className="uir-stepper__error" id={errorId}>
+          <span className={cx("uir-stepper__error", classNames?.["error"])} id={errorId}>
             {item.errorText}
           </span>
         )}
@@ -234,7 +244,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     <div
       {...rest}
       ref={ref}
-      className={cx("uir-stepper", className)}
+      className={cx("uir-stepper", classNames?.root, className)}
       style={style}
       aria-label={label}
       data-orientation={orientation}
@@ -250,15 +260,17 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
         before each one is information — it is the difference between "step 2 of 4" read as an
         isolated fragment and read as the second of four things.
        */}
-      <ol className="uir-stepper__strip">
+      <ol className={cx("uir-stepper__strip", classNames?.["strip"])}>
         {steps.map((item, index) => (
-          <li className="uir-stepper__item" key={item.id ?? index}>
+          <li className={cx("uir-stepper__item", classNames?.["item"])} key={item.id ?? index}>
             {renderStep(item, index)}
           </li>
         ))}
       </ol>
 
-      {showContent ? <div className="uir-stepper__content">{children}</div> : null}
+      {showContent ? (
+        <div className={cx("uir-stepper__content", classNames?.["content"])}>{children}</div>
+      ) : null}
 
       {/*
         The status region.
@@ -269,7 +281,11 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
         nothing to observe.
        */}
       {announcePosition ? (
-        <span className="uir-stepper__status" role="status" aria-live="polite">
+        <span
+          className={cx("uir-stepper__status", classNames?.["status"])}
+          role="status"
+          aria-live="polite"
+        >
           {/*
             Composed through `formatMessage`, not concatenated: "Step 2 of 4" in English is not
             "Schritt 2 von 4" in German, and the word order is the translator's to choose.

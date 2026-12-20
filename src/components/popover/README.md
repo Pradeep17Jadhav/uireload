@@ -175,3 +175,21 @@ longer exists.
 - **`autoUpdate` from Floating UI.** The observer set here covers resize, scroll and content
   growth, but not layout shifts from sibling movement without a scroll event. Recorded rather
   than approximated.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class             |
+| ---------------- | ------------------------ |
+| `root`           | `.uir-popover`           |
+| `arrow`          | `.uir-popover__arrow`    |
+| `backdrop`       | `.uir-popover__backdrop` |
+| `content`        | `.uir-popover__content`  |
+| `footer`         | `.uir-popover__footer`   |
+| `header`         | `.uir-popover__header`   |
+| `title`          | `.uir-popover__title`    |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

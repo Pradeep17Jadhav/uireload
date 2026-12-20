@@ -31,6 +31,7 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
     label,
     weight = "thin",
     decorative = false,
+    classNames,
     className,
     style,
     ...rest
@@ -61,7 +62,7 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
     <div
       {...rest}
       ref={ref}
-      className={cx("uir-divider", className)}
+      className={cx("uir-divider", classNames?.root, className)}
       style={style}
       data-orientation={resolvedOrientation}
       data-weight={weight}
@@ -96,7 +97,7 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
          * in a sibling element would be loose text on the page that a screen reader meets before the
          * rule it belongs to.
          */
-        <span className="uir-divider__label">{label}</span>
+        <span className={cx("uir-divider__label", classNames?.["label"])}>{label}</span>
       ) : null}
     </div>
   );

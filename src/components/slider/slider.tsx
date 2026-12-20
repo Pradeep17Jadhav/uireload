@@ -129,6 +129,7 @@ export function Slider(inProps: SliderProps) {
     hideValueText = false,
     name,
     helperText,
+    classNames,
     className,
     style,
     ref,
@@ -529,7 +530,7 @@ export function Slider(inProps: SliderProps) {
     <div
       {...rest}
       ref={rootRef}
-      className={cx("uir-slider", className)}
+      className={cx("uir-slider", classNames?.root, className)}
       style={style}
       data-orientation={orientation}
       data-size={size}
@@ -540,20 +541,27 @@ export function Slider(inProps: SliderProps) {
       data-value-label={valueLabelDisplay}
       onKeyDown={handleKeyDown}
     >
-      <div className="uir-slider__header">
+      <div className={cx("uir-slider__header", classNames?.["header"])}>
         {/*
           A real `<label for>` pointing at the first thumb, plus the current value beside it.
           Not an `aria-label` on the root: the root is not the slider, each thumb is, and a label
           associated with the first input is what a browser and a screen reader both understand.
         */}
-        <label className="uir-slider__label" id={labelId} htmlFor={`${baseId}-0`}>
+        <label
+          className={cx("uir-slider__label", classNames?.["label"])}
+          id={labelId}
+          htmlFor={`${baseId}-0`}
+        >
           {label}
         </label>
 
         {hideValueText ? null : (
-          <span className="uir-slider__readout">
+          <span className={cx("uir-slider__readout", classNames?.["readout"])}>
             {thumbs.map((thumb, index) => (
-              <span key={`readout-${index}`} className="uir-slider__readout-value">
+              <span
+                key={`readout-${index}`}
+                className={cx("uir-slider__readout-value", classNames?.["readout-value"])}
+              >
                 {getAriaValueText?.(thumb.value, index) ?? thumb.value}
               </span>
             ))}
@@ -567,7 +575,7 @@ export function Slider(inProps: SliderProps) {
         thumb's own value in a second role.
       */}
       <div
-        className="uir-slider__rail"
+        className={cx("uir-slider__rail", classNames?.["rail"])}
         ref={railRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -576,7 +584,7 @@ export function Slider(inProps: SliderProps) {
       >
         <div
           aria-hidden="true"
-          className="uir-slider__track"
+          className={cx("uir-slider__track", classNames?.["track"])}
           style={
             {
               "--uir-slider-from": start,
@@ -588,7 +596,7 @@ export function Slider(inProps: SliderProps) {
           <span
             key={`thumb-${index}`}
             aria-hidden="true"
-            className="uir-slider__thumb"
+            className={cx("uir-slider__thumb", classNames?.["thumb"])}
             style={{ "--uir-slider-at": thumb.at } as React.CSSProperties}
           />
         ))}
@@ -605,7 +613,7 @@ export function Slider(inProps: SliderProps) {
           * announced value cannot disagree — which is the property the native pointer maths used to
           * provide, and the reason it had to be given up deliberately rather than by accident.
           */}
-        <div className="uir-slider__inputs">
+        <div className={cx("uir-slider__inputs", classNames?.["inputs"])}>
           {thumbs.map((thumb, index) => (
             <input
               key={`input-${index}`}
@@ -618,7 +626,7 @@ export function Slider(inProps: SliderProps) {
               )}
               id={`${baseId}-${index}`}
               type="range"
-              className="uir-slider__input"
+              className={cx("uir-slider__input", classNames?.["input"])}
               aria-labelledby={labelId}
               aria-describedby={hasHelper ? helperId : undefined}
               min={min}
@@ -657,11 +665,11 @@ export function Slider(inProps: SliderProps) {
           of the thumb it belongs to.
         */}
         {valueLabelDisplay === "off" ? null : (
-          <div className="uir-slider__labels" aria-hidden="true">
+          <div className={cx("uir-slider__labels", classNames?.["labels"])} aria-hidden="true">
             {thumbs.map((thumb, index) => (
               <span
                 key={`bubble-${index}`}
-                className="uir-slider__value-label"
+                className={cx("uir-slider__value-label", classNames?.["value-label"])}
                 style={{ "--uir-slider-at": thumb.at } as React.CSSProperties}
               >
                 {getAriaValueText?.(thumb.value, index) ?? thumb.value}
@@ -672,15 +680,17 @@ export function Slider(inProps: SliderProps) {
       </div>
 
       {marks && marks.length > 0 ? (
-        <div className="uir-slider__marks" aria-hidden="true">
+        <div className={cx("uir-slider__marks", classNames?.["marks"])} aria-hidden="true">
           {marks.map((mark) => (
             <span
               key={mark.value}
-              className="uir-slider__mark"
+              className={cx("uir-slider__mark", classNames?.["mark"])}
               style={{ "--uir-slider-at": fraction(mark.value, min, max) } as React.CSSProperties}
             >
               {showLabels && isRenderable(mark.label) ? (
-                <span className="uir-slider__mark-label">{mark.label}</span>
+                <span className={cx("uir-slider__mark-label", classNames?.["mark-label"])}>
+                  {mark.label}
+                </span>
               ) : null}
             </span>
           ))}
@@ -688,7 +698,7 @@ export function Slider(inProps: SliderProps) {
       ) : null}
 
       {hasHelper ? (
-        <span className="uir-slider__helper" id={helperId}>
+        <span className={cx("uir-slider__helper", classNames?.["helper"])} id={helperId}>
           {helperText}
         </span>
       ) : null}

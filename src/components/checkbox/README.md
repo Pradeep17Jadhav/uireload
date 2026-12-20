@@ -141,3 +141,19 @@ markup and the accessible name are identical in both directions.
 - **`displayOnly`.** Some designs offer a non-interactive presentation state. It is `disabled` with
   a different paint, and the difference is presentational, so it is left to CSS via
   `data-disabled`.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class            |
+| ---------------- | ----------------------- |
+| `root`           | `.uir-checkbox`         |
+| `box`            | `.uir-checkbox__box`    |
+| `helper`         | `.uir-checkbox__helper` |
+| `input`          | `.uir-checkbox__input`  |
+| `label`          | `.uir-checkbox__label`  |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

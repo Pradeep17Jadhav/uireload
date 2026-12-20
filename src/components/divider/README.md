@@ -127,3 +127,16 @@ follows the element's box in both writing directions without a direction-specifi
 - **Vertical labels.** Rejected rather than deferred, for the reason above. A rotated label is
   readable in Latin script and unusable in most others, so shipping one as a prop would be shipping a
   component that only works in one language.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class          |
+| ---------------- | --------------------- |
+| `root`           | `.uir-divider`        |
+| `label`          | `.uir-divider__label` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

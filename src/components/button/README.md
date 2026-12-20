@@ -157,3 +157,17 @@ hardcoded sizes in this file.
 - The loading state keeps the accessible name and adds `aria-busy`.
 - Loading is a stronger claim than `disabled`: it also blocks form submission, so a
   double submit is not possible.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class           |
+| ---------------- | ---------------------- |
+| `root`           | `.uir-button`          |
+| `label`          | `.uir-button__label`   |
+| `loading`        | `.uir-button__loading` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

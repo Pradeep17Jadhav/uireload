@@ -111,3 +111,17 @@ you measure: a skeleton whose box is not the box the content will occupy is not 
   looks like a flash rather than a load. Deliberately not built in: the threshold is a product
   decision, and a component that guesses it introduces a visible delay for content that is genuinely
   fast.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class           |
+| ---------------- | ---------------------- |
+| `root`           | `.uir-skeleton`        |
+| `bar`            | `.uir-skeleton__bar`   |
+| `shape`          | `.uir-skeleton__shape` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

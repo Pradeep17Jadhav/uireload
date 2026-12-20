@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Checkbox prop types.
  *
@@ -7,6 +8,9 @@
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, Tone } from "../../foundations";
+
+/** Inner parts of a checkbox, for `classNames`: each takes a class next to the stable `uir-checkbox__<part>` one. */
+export type CheckboxPart = "root" | "box" | "helper" | "input" | "label";
 
 export interface CheckboxOwnProps {
   /**
@@ -110,6 +114,9 @@ export interface CheckboxOwnProps {
 
   /** Merged onto the component root, never onto the input. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-checkbox__<part>` classes. */
+  classNames?: PartClassNames<CheckboxPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

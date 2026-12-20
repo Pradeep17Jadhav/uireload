@@ -35,6 +35,7 @@ import type { SpinnerProps } from "./spinner.types";
 
 export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(inProps, ref) {
   const {
+    classNames,
     className,
     style,
     size = "md",
@@ -64,7 +65,7 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
     <span
       {...rest}
       ref={ref}
-      className={cx("uir-spinner", className)}
+      className={cx("uir-spinner", classNames?.root, className)}
       style={namedSize && namedThickness ? style : { ...custom, ...style }}
       data-size={namedSize ? size : "custom"}
       data-thickness={namedThickness ? thickness : "custom"}
@@ -83,8 +84,8 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
         rotation, because a circle has no landmarks. The arc is the bordered one and
         is what turns.
       */}
-      <span className="uir-spinner__track" />
-      <span className="uir-spinner__arc" />
+      <span className={cx("uir-spinner__track", classNames?.["track"])} />
+      <span className={cx("uir-spinner__arc", classNames?.["arc"])} />
     </span>
   );
 });

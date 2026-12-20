@@ -164,3 +164,18 @@ a neutral tone.
   consumer's.
 - **Images.** `header` and `footer` take arbitrary content, so an image works — but with no sizing
   contract of its own.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class        |
+| ---------------- | ------------------- |
+| `root`           | `.uir-tile`         |
+| `body`           | `.uir-tile__body`   |
+| `footer`         | `.uir-tile__footer` |
+| `header`         | `.uir-tile__header` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

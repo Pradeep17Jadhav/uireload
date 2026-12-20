@@ -56,6 +56,7 @@ export function Drawer(inProps: DrawerProps) {
     dismissOnBackdropClick = true,
     disabled = false,
     initialFocus = "first",
+    classNames,
     className,
     style,
     ref,
@@ -236,7 +237,7 @@ export function Drawer(inProps: DrawerProps) {
              * focusable stop that goes nowhere.
              */
             <div
-              className="uir-drawer__backdrop"
+              className={cx("uir-drawer__backdrop", classNames?.["backdrop"])}
               onPointerDown={onBackdropClick}
               aria-hidden="true"
             />
@@ -265,7 +266,7 @@ export function Drawer(inProps: DrawerProps) {
              * path above cannot focus the panel at all.
              */
             tabIndex={-1}
-            className={cx("uir-drawer", className)}
+            className={cx("uir-drawer", classNames?.root, className)}
             style={{
               ...style,
               ...(size === undefined ? {} : vertical ? { inlineSize: size } : { blockSize: size }),
@@ -283,7 +284,7 @@ export function Drawer(inProps: DrawerProps) {
           >
             {showHandle && !vertical ? (
               <div
-                className="uir-drawer__handle"
+                className={cx("uir-drawer__handle", classNames?.["handle"])}
                 aria-hidden="true"
                 onPointerDown={onHandlePointerDown}
                 onPointerMove={onHandlePointerMove}
@@ -293,13 +294,15 @@ export function Drawer(inProps: DrawerProps) {
                   setDragOffset(0);
                 }}
               >
-                <span className="uir-drawer__handle-bar" />
+                <span className={cx("uir-drawer__handle-bar", classNames?.["handle-bar"])} />
               </div>
             ) : null}
-            {isRenderable(header) ? <div className="uir-drawer__header">{header}</div> : null}
+            {isRenderable(header) ? (
+              <div className={cx("uir-drawer__header", classNames?.["header"])}>{header}</div>
+            ) : null}
 
             {isRenderable(title) || showClose ? (
-              <div className="uir-drawer__titlebar">
+              <div className={cx("uir-drawer__titlebar", classNames?.["titlebar"])}>
                 {isRenderable(title) ? (
                   /*
                    * An `<h2>`.
@@ -309,7 +312,7 @@ export function Drawer(inProps: DrawerProps) {
                    * `header`. One level in the component, rather than a prop every caller has to
                    * think about.
                    */
-                  <h2 className="uir-drawer__title" id={titleId}>
+                  <h2 className={cx("uir-drawer__title", classNames?.["title"])} id={titleId}>
                     {title}
                   </h2>
                 ) : (
@@ -327,7 +330,7 @@ export function Drawer(inProps: DrawerProps) {
                    * those impossible rather than merely fixed.
                    */
                   <IconButton
-                    className="uir-drawer__close"
+                    className={cx("uir-drawer__close", classNames?.["close"])}
                     aria-label={closeLabel ?? "Close"}
                     onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(() => {
                       requestClose("dismiss");
@@ -344,16 +347,21 @@ export function Drawer(inProps: DrawerProps) {
                        * the *page's* colour, which is what makes it wrong over a translucent backdrop and
                        * on a scrollbar. Two bars need nothing but `currentColor`.
                        */
-                      <span className="uir-drawer__close-glyph" aria-hidden="true" />
+                      <span
+                        className={cx("uir-drawer__close-glyph", classNames?.["close-glyph"])}
+                        aria-hidden="true"
+                      />
                     }
                   </IconButton>
                 ) : null}
               </div>
             ) : null}
 
-            <div className="uir-drawer__body">{children}</div>
+            <div className={cx("uir-drawer__body", classNames?.["body"])}>{children}</div>
 
-            {isRenderable(footer) ? <div className="uir-drawer__footer">{footer}</div> : null}
+            {isRenderable(footer) ? (
+              <div className={cx("uir-drawer__footer", classNames?.["footer"])}>{footer}</div>
+            ) : null}
           </div>
         </>
       ) : null}

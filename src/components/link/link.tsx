@@ -40,6 +40,7 @@ export function Link(inProps: LinkProps) {
     external = false,
     endIcon,
     disabled = false,
+    classNames,
     className,
     style,
     ref,
@@ -113,7 +114,7 @@ export function Link(inProps: LinkProps) {
       target={target}
       rel={rel}
       onClick={handleClick}
-      className={cx("uir-link", className)}
+      className={cx("uir-link", classNames?.root, className)}
       style={style}
       data-underline={underline}
       data-tone={tone}
@@ -130,7 +131,7 @@ export function Link(inProps: LinkProps) {
       {children}
 
       {isRenderable(endIcon) ? (
-        <span className="uir-link__end-icon" aria-hidden="true">
+        <span className={cx("uir-link__end-icon", classNames?.["end-icon"])} aria-hidden="true">
           {endIcon}
         </span>
       ) : null}
@@ -142,7 +143,9 @@ export function Link(inProps: LinkProps) {
         * signal, so it is drawn from borders and rotated — a shape that reads as "leaves this page"
         * without needing a font to have it.
         */}
-      {external ? <span className="uir-link__external" aria-hidden="true" /> : null}
+      {external ? (
+        <span className={cx("uir-link__external", classNames?.["external"])} aria-hidden="true" />
+      ) : null}
     </Element>
   );
 }

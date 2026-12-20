@@ -221,3 +221,25 @@ wait for it, and a `prefers-reduced-motion` user should not be the only one for 
   motion that `prefers-reduced-motion` has to undo correctly.
 - **Nested drawers.** A second `Drawer` while one is open produces two `role="dialog"` elements and two
   focus traps. Nothing coordinates them, and the right behaviour is a product decision.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class               |
+| ---------------- | -------------------------- |
+| `root`           | `.uir-drawer`              |
+| `backdrop`       | `.uir-drawer__backdrop`    |
+| `body`           | `.uir-drawer__body`        |
+| `close`          | `.uir-drawer__close`       |
+| `close-glyph`    | `.uir-drawer__close-glyph` |
+| `footer`         | `.uir-drawer__footer`      |
+| `handle`         | `.uir-drawer__handle`      |
+| `handle-bar`     | `.uir-drawer__handle-bar`  |
+| `header`         | `.uir-drawer__header`      |
+| `title`          | `.uir-drawer__title`       |
+| `titlebar`       | `.uir-drawer__titlebar`    |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

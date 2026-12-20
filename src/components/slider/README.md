@@ -237,3 +237,30 @@ marks and the bubbles all read the same property, so they cannot disagree about 
   touch device.
 - **`aria-valuemin` / `aria-valuemax` overrides** for a non-contiguous scale. Not applicable to a
   linear slider, and recorded so its absence is understood rather than assumed.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class                 |
+| ---------------- | ---------------------------- |
+| `root`           | `.uir-slider`                |
+| `header`         | `.uir-slider__header`        |
+| `helper`         | `.uir-slider__helper`        |
+| `input`          | `.uir-slider__input`         |
+| `inputs`         | `.uir-slider__inputs`        |
+| `label`          | `.uir-slider__label`         |
+| `labels`         | `.uir-slider__labels`        |
+| `mark`           | `.uir-slider__mark`          |
+| `mark-label`     | `.uir-slider__mark-label`    |
+| `marks`          | `.uir-slider__marks`         |
+| `rail`           | `.uir-slider__rail`          |
+| `readout`        | `.uir-slider__readout`       |
+| `readout-value`  | `.uir-slider__readout-value` |
+| `thumb`          | `.uir-slider__thumb`         |
+| `track`          | `.uir-slider__track`         |
+| `value-label`    | `.uir-slider__value-label`   |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

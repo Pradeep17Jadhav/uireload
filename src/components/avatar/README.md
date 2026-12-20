@@ -187,3 +187,19 @@ both variants with no per-variant child rules.
   state, and showing a shimmer before the initials appear would be a flash for no gain.
 - **`Badge` as a sub-component.** The badge is a `ReactNode` you position yourself, because "where does
   a notification badge go" has more answers than a design system should choose between.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class            |
+| ---------------- | ----------------------- |
+| `root`           | `.uir-avatar`           |
+| `badge`          | `.uir-avatar__badge`    |
+| `glyph`          | `.uir-avatar__glyph`    |
+| `image`          | `.uir-avatar__image`    |
+| `initials`       | `.uir-avatar__initials` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

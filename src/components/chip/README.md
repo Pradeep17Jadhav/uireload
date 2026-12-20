@@ -153,3 +153,19 @@ user it is clickable, which it is not — so only a chip that does something cha
 - **Keyboard-removable chips from the list.** The remove control is reachable by Tab, but a list of
   removable chips gives no shortcut to step through them. That is a list-level concern — roving focus
   across a list — and is recorded rather than half-built here.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class              |
+| ---------------- | ------------------------- |
+| `root`           | `.uir-chip`               |
+| `icon`           | `.uir-chip__icon`         |
+| `label`          | `.uir-chip__label`        |
+| `remove`         | `.uir-chip__remove`       |
+| `remove-glyph`   | `.uir-chip__remove-glyph` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

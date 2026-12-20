@@ -190,3 +190,19 @@ whole `calc`; the handle does not move in its own coordinate system, it moves in
   consumer's own markup, as the `SettingsGroup` story shows. A `SwitchGroup` component is
   not written.
 - **Positioning the label in the middle** (`labelPosition="both"`). Not in either library.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class          |
+| ---------------- | --------------------- |
+| `root`           | `.uir-switch`         |
+| `handle`         | `.uir-switch__handle` |
+| `input`          | `.uir-switch__input`  |
+| `label`          | `.uir-switch__label`  |
+| `track`          | `.uir-switch__track`  |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

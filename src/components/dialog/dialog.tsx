@@ -34,6 +34,7 @@ import {
   useDefaultProps,
 } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
+import type { PartClassNames } from "../../types";
 
 /*
  * NOTE: this file deliberately does NOT import "./dialog.css".
@@ -47,6 +48,7 @@ import type {
   DialogActionsProps,
   DialogCloseReason,
   DialogContentProps,
+  DialogPart,
   DialogProps,
   DialogTitleProps,
 } from "./dialog.types";
@@ -98,6 +100,7 @@ export function Dialog(inProps: DialogProps) {
     footer,
     showCloseButton = false,
     closeButtonLabel,
+    classNames,
     className,
     style,
     children,
@@ -236,7 +239,7 @@ export function Dialog(inProps: DialogProps) {
         button would be an axe violation and a tab stop nobody can name.
       */}
       <div
-        className="uir-dialog__backdrop"
+        className={cx("uir-dialog__backdrop", classNames?.["backdrop"])}
         aria-hidden="true"
         onClick={() => {
           if (closeOnBackdropPress) close("backdrop-press");
@@ -244,6 +247,7 @@ export function Dialog(inProps: DialogProps) {
       />
 
       <Scroller
+        classNames={classNames}
         body={scroll === "body" && !fullScreen}
         onBackdropPress={() => {
           if (closeOnBackdropPress) close("backdrop-press");
@@ -253,7 +257,7 @@ export function Dialog(inProps: DialogProps) {
           {...rest}
           ref={mergeRefs(attachSurface, ref)}
           id={id}
-          className={cx("uir-dialog", className)}
+          className={cx("uir-dialog", classNames?.root, className)}
           style={style}
           /*
            * `alertdialog` when `urgency="alert"`, because an `alertdialog` is an assertive live
@@ -283,13 +287,15 @@ export function Dialog(inProps: DialogProps) {
           data-urgency={urgency}
         >
           {(isRenderable(header) || hasTitle || (showCloseButton && !hasTitlePart)) && (
-            <div className="uir-dialog__header">
+            <div className={cx("uir-dialog__header", classNames?.["header"])}>
               {isRenderable(header) ? (
-                <div className="uir-dialog__header-content">{header}</div>
+                <div className={cx("uir-dialog__header-content", classNames?.["header-content"])}>
+                  {header}
+                </div>
               ) : null}
 
               {hasTitle ? (
-                <h2 className="uir-dialog__title" id={titleId}>
+                <h2 className={cx("uir-dialog__title", classNames?.["title"])} id={titleId}>
                   {title}
                 </h2>
               ) : null}
@@ -297,7 +303,7 @@ export function Dialog(inProps: DialogProps) {
               {showCloseButton ? (
                 <button
                   type="button"
-                  className="uir-dialog__close"
+                  className={cx("uir-dialog__close", classNames?.["close"])}
                   aria-label={closeLabel}
                   onClick={() => close("escape")}
                 >
@@ -309,10 +315,16 @@ export function Dialog(inProps: DialogProps) {
           )}
 
           <DialogContext.Provider value={titleId ?? null}>
-            {usesParts ? children : <div className="uir-dialog__content">{children}</div>}
+            {usesParts ? (
+              children
+            ) : (
+              <div className={cx("uir-dialog__content", classNames?.["content"])}>{children}</div>
+            )}
           </DialogContext.Provider>
 
-          {isRenderable(footer) ? <div className="uir-dialog__footer">{footer}</div> : null}
+          {isRenderable(footer) ? (
+            <div className={cx("uir-dialog__footer", classNames?.["footer"])}>{footer}</div>
+          ) : null}
         </div>
       </Scroller>
     </Portal>
@@ -351,7 +363,9 @@ function Scroller({
   body,
   onBackdropPress,
   children,
+  classNames,
 }: {
+  classNames?: PartClassNames<DialogPart> | undefined;
   body: boolean;
   onBackdropPress: () => void;
   children: ReactNode;
@@ -359,7 +373,7 @@ function Scroller({
   if (!body) return <>{children}</>;
   return (
     <div
-      className="uir-dialog__scroller"
+      className={cx("uir-dialog__scroller", classNames?.["scroller"])}
       onClick={(event) => {
         if (event.target === event.currentTarget) onBackdropPress();
       }}

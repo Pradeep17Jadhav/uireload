@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Avatar prop types.
  *
@@ -32,6 +33,9 @@ export type AvatarShape = "circular" | "rounded";
  * large enough to head a section without ceasing to read as the same component as an `lg`.
  */
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
+
+/** Inner parts of a avatar, for `classNames`: each takes a class next to the stable `uir-avatar__<part>` one. */
+export type AvatarPart = "root" | "badge" | "glyph" | "image" | "initials";
 
 export interface AvatarOwnProps {
   /**
@@ -134,6 +138,9 @@ export interface AvatarOwnProps {
 
   /** Merged onto the component root, never onto the image. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-avatar__<part>` classes. */
+  classNames?: PartClassNames<AvatarPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

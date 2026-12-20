@@ -115,3 +115,17 @@ with it.
   `<Text>` beside it.
 - **`ui5-busy-indicator`'s blocking form.** That is a region-level overlay that traps interaction, which
   is a different component with a different focus contract. Not built here.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class          |
+| ---------------- | --------------------- |
+| `root`           | `.uir-spinner`        |
+| `arc`            | `.uir-spinner__arc`   |
+| `track`          | `.uir-spinner__track` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

@@ -195,3 +195,23 @@ it scrolls and the title and actions stay in view.
 - **Multiple stacked dialogs.** Supported by the scroll-lock counter, and it is what UI5 advises
   ("each dialog element should be separate in the markup. Avoid nesting dialogs"). Nested markup is
   not tested because both libraries warn against it.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class                  |
+| ---------------- | ----------------------------- |
+| `root`           | `.uir-dialog`                 |
+| `backdrop`       | `.uir-dialog__backdrop`       |
+| `close`          | `.uir-dialog__close`          |
+| `content`        | `.uir-dialog__content`        |
+| `footer`         | `.uir-dialog__footer`         |
+| `header`         | `.uir-dialog__header`         |
+| `header-content` | `.uir-dialog__header-content` |
+| `scroller`       | `.uir-dialog__scroller`       |
+| `title`          | `.uir-dialog__title`          |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

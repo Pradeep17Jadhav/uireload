@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Tab bar prop types.
  *
@@ -63,6 +64,9 @@ export interface TabItem {
    */
   panel?: ReactNode | undefined;
 }
+
+/** Inner parts of a tab bar, for `classNames`: each takes a class next to the stable `uir-tab-bar__<part>` one. */
+export type TabBarPart = "root" | "badge" | "label" | "panel" | "strip" | "tab";
 
 export interface TabBarOwnProps {
   /** Accessible name for the whole tab bar. */
@@ -143,6 +147,9 @@ export interface TabBarOwnProps {
 
   /** Merged onto the component root, never onto a tab. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-tab-bar__<part>` classes. */
+  classNames?: PartClassNames<TabBarPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

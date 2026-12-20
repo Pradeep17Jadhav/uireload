@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Prop types for Menu.
  *
@@ -90,6 +91,9 @@ export type MenuPlacement = OverlayPlacement;
 /** Which item receives focus when the menu opens. */
 export type MenuInitialFocus = "first" | "last";
 
+/** Inner parts of a menu, for `classNames`: each takes a class next to the stable `uir-menu__<part>` one. */
+export type MenuPart = "root" | "check" | "description" | "icon" | "item" | "label" | "separator";
+
 export interface MenuOwnProps {
   /** The rows to render, in order. Interleave {@link MenuSeparator}s freely. */
   items: readonly MenuEntry[];
@@ -157,6 +161,9 @@ export interface MenuOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-menu__<part>` classes. */
+  classNames?: PartClassNames<MenuPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

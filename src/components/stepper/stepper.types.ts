@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Stepper prop types.
  *
@@ -59,6 +60,23 @@ export interface StepperStep {
  * and it is the one where a label beside its marker reads in one pass.
  */
 export type StepperLabelPlacement = "inline-end" | "block-start" | "block-end";
+
+/** Inner parts of a stepper, for `classNames`: each takes a class next to the stable `uir-stepper__<part>` one. */
+export type StepperPart =
+  | "root"
+  | "content"
+  | "description"
+  | "error"
+  | "item"
+  | "label"
+  | "marker"
+  | "number"
+  | "optional"
+  | "status"
+  | "step"
+  | "strip"
+  | "text"
+  | "tick";
 
 export interface StepperOwnProps {
   /** The steps. Order is the order. */
@@ -144,6 +162,9 @@ export interface StepperOwnProps {
 
   /** Merged onto the component root, never onto a header. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-stepper__<part>` classes. */
+  classNames?: PartClassNames<StepperPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

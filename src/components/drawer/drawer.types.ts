@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Drawer prop types.
  *
@@ -6,6 +7,20 @@
  */
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
+
+/** Inner parts of a drawer, for `classNames`: each takes a class next to the stable `uir-drawer__<part>` one. */
+export type DrawerPart =
+  | "root"
+  | "backdrop"
+  | "body"
+  | "close"
+  | "close-glyph"
+  | "footer"
+  | "handle"
+  | "handle-bar"
+  | "header"
+  | "title"
+  | "titlebar";
 
 export interface DrawerOwnProps {
   /** The drawer's content. */
@@ -131,6 +146,9 @@ export interface DrawerOwnProps {
 
   /** Merged onto the panel, never onto the backdrop. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-drawer__<part>` classes. */
+  classNames?: PartClassNames<DrawerPart> | undefined;
 
   /** Inline styles for the panel. Used sparingly. */
   style?: CSSProperties | undefined;

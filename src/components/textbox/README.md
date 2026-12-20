@@ -442,3 +442,19 @@ Recorded rather than worked around, per `AGENTS.md` section 7.
 - **`prefers-reduced-motion` removes the transition, not the movement.** The label still moves between its
   two positions instantly. Suppressing the movement itself would leave a focused empty field displaying a
   resting label, which is a much worse bug than an animation.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class            |
+| ---------------- | ----------------------- |
+| `root`           | `.uir-textbox`          |
+| `label`          | `.uir-textbox__label`   |
+| `control`        | `.uir-textbox__control` |
+| `input`          | `.uir-textbox__input`   |
+| `helper`         | `.uir-textbox__helper`  |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Switch prop types.
  *
@@ -27,6 +28,9 @@ import type { Size, Tone } from "../../foundations";
  * - `disableRipple`, `disableFocusRipple` — Material machinery; a focus ring is never
  *   optional.
  */
+/** Inner parts of a switch, for `classNames`: each takes a class next to the stable `uir-switch__<part>` one. */
+export type SwitchPart = "root" | "handle" | "input" | "label" | "track";
+
 export interface SwitchOwnProps {
   /**
    * Visible label, rendered as a real `<label for>` beside the control.
@@ -115,6 +119,9 @@ export interface SwitchOwnProps {
 
   /** Merged onto the component root, never onto the `<input>`. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-switch__<part>` classes. */
+  classNames?: PartClassNames<SwitchPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

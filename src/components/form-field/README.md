@@ -60,3 +60,17 @@ Tokens (read, never declared): `--uir-form-field-gap`, `--uir-label-color`,
 - The label is a real `<label for>`, so clicking it focuses the control.
 - The description is wired by `aria-describedby`; a control's own `aria-describedby` wins.
 - "Required" is a visually hidden string from `base-messages.ts`; the asterisk is `aria-hidden`.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class              |
+| ---------------- | ------------------------- |
+| `root`           | `.uir-form-field`         |
+| `label`          | `.uir-form-field__label`  |
+| `helper`         | `.uir-form-field__helper` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

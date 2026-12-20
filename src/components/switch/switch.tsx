@@ -63,6 +63,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     size = "md",
     tone = "primary",
     labelPosition = "end",
+    classNames,
     className,
     style,
     onChange,
@@ -136,7 +137,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
 
   return (
     <span
-      className={cx("uir-switch", className)}
+      className={cx("uir-switch", classNames?.root, className)}
       style={style}
       data-size={size}
       data-tone={tone}
@@ -157,7 +158,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         id={id}
         type="checkbox"
         role="switch"
-        className="uir-switch__input"
+        className={cx("uir-switch__input", classNames?.["input"])}
         checked={checked}
         disabled={disabled}
         required={required}
@@ -165,12 +166,12 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         onChange={composeHandlers(handleChange, onChange)}
       />
 
-      <span className="uir-switch__track" aria-hidden="true">
-        <span className="uir-switch__handle" />
+      <span className={cx("uir-switch__track", classNames?.["track"])} aria-hidden="true">
+        <span className={cx("uir-switch__handle", classNames?.["handle"])} />
       </span>
 
       {hasLabel ? (
-        <label className="uir-switch__label" htmlFor={id}>
+        <label className={cx("uir-switch__label", classNames?.["label"])} htmlFor={id}>
           {label}
           {required ? (
             <>

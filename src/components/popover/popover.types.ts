@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Popover prop types.
  *
@@ -47,6 +48,9 @@ export type PopoverAlign = "center" | "stretch" | "start" | "end";
  * tell them apart from a single boolean `onClose`.
  */
 export type PopoverCloseReason = "escape" | "outside-press";
+
+/** Inner parts of a popover, for `classNames`: each takes a class next to the stable `uir-popover__<part>` one. */
+export type PopoverPart = "root" | "arrow" | "backdrop" | "content" | "footer" | "header" | "title";
 
 export interface PopoverOwnProps {
   /**
@@ -229,6 +233,9 @@ export interface PopoverOwnProps {
 
   /** Merged onto the surface element. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-popover__<part>` classes. */
+  classNames?: PartClassNames<PopoverPart> | undefined;
 
   /** Inline styles for the surface element. Used sparingly. */
   style?: CSSProperties | undefined;

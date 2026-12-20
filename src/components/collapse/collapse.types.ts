@@ -1,4 +1,8 @@
+import type { PartClassNames } from "../../types";
 import type { HTMLAttributes, ReactNode, Ref } from "react";
+
+/** Inner parts of a collapse, for `classNames`: each takes a class next to the stable `uir-collapse__<part>` one. */
+export type CollapsePart = "root" | "inner";
 
 export interface CollapseOwnProps {
   /** Shown (`true`) or collapsed (`false`). */
@@ -13,6 +17,9 @@ export interface CollapseOwnProps {
   onTransitionDone?: ((open: boolean) => void) | undefined;
   children?: ReactNode;
   ref?: Ref<HTMLDivElement> | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-collapse__<part>` classes. */
+  classNames?: PartClassNames<CollapsePart> | undefined;
 }
 
 export type CollapseProps = CollapseOwnProps &

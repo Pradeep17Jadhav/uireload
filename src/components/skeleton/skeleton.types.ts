@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Skeleton prop types.
  *
@@ -9,6 +10,9 @@ import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 
 /** What the skeleton is standing in for. */
 export type SkeletonVariant = "text" | "rounded" | "circular";
+
+/** Inner parts of a skeleton, for `classNames`: each takes a class next to the stable `uir-skeleton__<part>` one. */
+export type SkeletonPart = "root" | "bar" | "shape";
 
 export interface SkeletonOwnProps {
   /**
@@ -72,6 +76,9 @@ export interface SkeletonOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-skeleton__<part>` classes. */
+  classNames?: PartClassNames<SkeletonPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

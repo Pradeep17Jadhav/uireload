@@ -44,3 +44,16 @@ Tokens (read, never declared): `--uir-collapse-duration` (default `--uir-duratio
 - Collapsed content is `inert` and hidden from assistive technology.
 - The control that toggles it should carry `aria-expanded` and `aria-controls`.
 - Reduced motion turns the transition off.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class           |
+| ---------------- | ---------------------- |
+| `root`           | `.uir-collapse`        |
+| `inner`          | `.uir-collapse__inner` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

@@ -68,6 +68,7 @@ export function Snackbar(inProps: SnackbarProps) {
     live = "polite",
     action,
     icon,
+    classNames,
     className,
     style,
     ref,
@@ -253,7 +254,7 @@ export function Snackbar(inProps: SnackbarProps) {
       <div
         {...rest}
         ref={ref}
-        className={cx("uir-snackbar", className)}
+        className={cx("uir-snackbar", classNames?.root, className)}
         style={style}
         data-placement={placement}
         data-tone={tone}
@@ -301,18 +302,20 @@ export function Snackbar(inProps: SnackbarProps) {
         * a screen reader can usefully relay and the message text already carries the meaning.
       */}
         {isRenderable(icon) ? (
-          <span className="uir-snackbar__icon" aria-hidden="true">
+          <span className={cx("uir-snackbar__icon", classNames?.["icon"])} aria-hidden="true">
             {icon}
           </span>
         ) : tone === "neutral" ? null : (
-          <span className="uir-snackbar__icon" aria-hidden="true">
+          <span className={cx("uir-snackbar__icon", classNames?.["icon"])} aria-hidden="true">
             {statusGlyph(tone, "uir-snackbar__glyph")}
           </span>
         )}
 
-        <div className="uir-snackbar__message">{children}</div>
+        <div className={cx("uir-snackbar__message", classNames?.["message"])}>{children}</div>
 
-        {isRenderable(action) ? <div className="uir-snackbar__action">{action}</div> : null}
+        {isRenderable(action) ? (
+          <div className={cx("uir-snackbar__action", classNames?.["action"])}>{action}</div>
+        ) : null}
 
         {showClose ? (
           /*
@@ -327,7 +330,7 @@ export function Snackbar(inProps: SnackbarProps) {
            * inside, so without it the close would fire twice.
            */
           <IconButton
-            className="uir-snackbar__close"
+            className={cx("uir-snackbar__close", classNames?.["close"])}
             aria-label={closeName}
             onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>((event) => {
               event.stopPropagation();
@@ -335,7 +338,10 @@ export function Snackbar(inProps: SnackbarProps) {
             }, undefined)}
           >
             {/* Two crossed bars, so the cross is `currentColor` in every scheme. */}
-            <span className="uir-snackbar__close-glyph" aria-hidden="true" />
+            <span
+              className={cx("uir-snackbar__close-glyph", classNames?.["close-glyph"])}
+              aria-hidden="true"
+            />
           </IconButton>
         ) : null}
       </div>

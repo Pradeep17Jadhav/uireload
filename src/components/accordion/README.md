@@ -158,3 +158,21 @@ with no second rule, and the same rotation then opens the panel in either readin
   which is the failure this design avoids.
 - **A panel-level action beside the header.** The pattern notes that some accordions allow this. It is
   deliberately excluded, because anything inside the heading element changes the heading's accessible name.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class              |
+| ---------------- | ------------------------- |
+| `root`           | `.uir-accordion`          |
+| `heading`        | `.uir-accordion__heading` |
+| `icon`           | `.uir-accordion__icon`    |
+| `item`           | `.uir-accordion__item`    |
+| `panel`          | `.uir-accordion__panel`   |
+| `title`          | `.uir-accordion__title`   |
+| `trigger`        | `.uir-accordion__trigger` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

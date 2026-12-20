@@ -74,3 +74,22 @@ Tokens (read, never declared): `--uir-date-field-border`, `--uir-date-field-bord
 - A real text input with a `<label for>`, so typing works with any assistive technology.
 - The button has `aria-haspopup="dialog"` and `aria-expanded`, and a localised name.
 - The format message is announced politely when the text is rejected.
+
+## Styling parts
+
+Pass `classNames` to add a class to any part. It is added next to the stable class, never instead
+of it, so the library's own rules still apply and yours win by coming later or being more specific.
+
+| `classNames` key | Stable class                |
+| ---------------- | --------------------------- |
+| `root`           | `.uir-date-field`           |
+| `label`          | `.uir-date-field__label`    |
+| `control`        | `.uir-date-field__control`  |
+| `input`          | `.uir-date-field__input`    |
+| `button`         | `.uir-date-field__button`   |
+| `helper`         | `.uir-date-field__helper`   |
+| `popup`          | `.uir-date-field__popup`    |
+| `calendar`       | `.uir-date-field__calendar` |
+
+State is exposed as `data-*` attributes on these elements (see above), so style states with
+selectors such as `.my-class[data-disabled]` rather than extra props.

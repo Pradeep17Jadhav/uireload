@@ -51,6 +51,7 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
     onRemove,
     disabled = false,
     buttonLabel,
+    classNames,
     className,
     style,
     onClick,
@@ -86,17 +87,17 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
         thing twice. An icon that carries meaning the text does not belongs in the text.
       */}
       {isRenderable(icon) ? (
-        <span className="uir-chip__icon" aria-hidden="true">
+        <span className={cx("uir-chip__icon", classNames?.["icon"])} aria-hidden="true">
           {icon}
         </span>
       ) : null}
 
-      <span className="uir-chip__label">{children}</span>
+      <span className={cx("uir-chip__label", classNames?.["label"])}>{children}</span>
 
       {hasRemove ? (
         <button
           type="button"
-          className="uir-chip__remove"
+          className={cx("uir-chip__remove", classNames?.["remove"])}
           /*
            * `aria-label` rather than a visually hidden span.
            *
@@ -132,7 +133,10 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
             A CSS-drawn cross: two rotated bars, so there is no icon to import and no request. The
             button has an `aria-label`, so the shape is presentational and `aria-hidden` is correct.
           */}
-          <span className="uir-chip__remove-glyph" aria-hidden="true" />
+          <span
+            className={cx("uir-chip__remove-glyph", classNames?.["remove-glyph"])}
+            aria-hidden="true"
+          />
         </button>
       ) : null}
     </>
@@ -149,7 +153,7 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
     return (
       <span
         {...rest}
-        className={cx("uir-chip", className)}
+        className={cx("uir-chip", classNames?.root, className)}
         style={style}
         {...data}
         onClick={onClick}
@@ -176,7 +180,7 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
          */
         ref={ref as React.Ref<HTMLButtonElement>}
         type="button"
-        className={cx("uir-chip", className)}
+        className={cx("uir-chip", classNames?.root, className)}
         style={style}
         {...data}
         aria-label={buttonLabel}
@@ -204,7 +208,13 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
    * control is focusable.
    */
   return (
-    <span {...rest} className={cx("uir-chip", className)} style={style} {...data} onClick={onClick}>
+    <span
+      {...rest}
+      className={cx("uir-chip", classNames?.root, className)}
+      style={style}
+      {...data}
+      onClick={onClick}
+    >
       {content}
     </span>
   );

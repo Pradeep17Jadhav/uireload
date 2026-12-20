@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Link prop types.
  *
@@ -7,6 +8,9 @@
 
 import type { ElementType, AnchorHTMLAttributes, CSSProperties, ReactNode, Ref } from "react";
 import type { Tone } from "../../foundations";
+
+/** Inner parts of a link, for `classNames`: each takes a class next to the stable `uir-link__<part>` one. */
+export type LinkPart = "root" | "end-icon" | "external";
 
 export interface LinkOwnProps {
   /** What to render. */
@@ -97,6 +101,9 @@ export interface LinkOwnProps {
 
   /** Merged onto the component root, never onto the icon. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-link__<part>` classes. */
+  classNames?: PartClassNames<LinkPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;

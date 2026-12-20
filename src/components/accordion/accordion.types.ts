@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Prop types for Accordion.
  *
@@ -44,6 +45,9 @@ export type AccordionSelectionMode = "single" | "multiple";
  * accordion is a section of a page rather than the page itself.
  */
 export type AccordionHeadingLevel = 2 | 3 | 4 | 5 | 6;
+
+/** Inner parts of a accordion, for `classNames`: each takes a class next to the stable `uir-accordion__<part>` one. */
+export type AccordionPart = "root" | "heading" | "icon" | "item" | "panel" | "title" | "trigger";
 
 export interface AccordionOwnPropsBase {
   /** The sections to render, in order. */
@@ -108,6 +112,9 @@ export interface AccordionOwnPropsBase {
 
   /** Merged onto the component root, never onto a header. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-accordion__<part>` classes. */
+  classNames?: PartClassNames<AccordionPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: React.CSSProperties | undefined;

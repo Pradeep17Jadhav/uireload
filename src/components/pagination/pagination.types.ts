@@ -1,3 +1,4 @@
+import type { PartClassNames } from "../../types";
 /**
  * Pagination prop types.
  *
@@ -7,6 +8,9 @@
 
 import type { CSSProperties, HTMLAttributes, Ref } from "react";
 import type { Size } from "../../foundations";
+
+/** Inner parts of a pagination, for `classNames`: each takes a class next to the stable `uir-pagination__<part>` one. */
+export type PaginationPart = "root" | "chevron" | "control" | "gap" | "page" | "status";
 
 export interface PaginationOwnProps {
   /**
@@ -104,6 +108,9 @@ export interface PaginationOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Extra class names per inner part, next to the stable `uir-pagination__<part>` classes. */
+  classNames?: PartClassNames<PaginationPart> | undefined;
 
   /** Inline styles for the component root. Used sparingly. */
   style?: CSSProperties | undefined;
