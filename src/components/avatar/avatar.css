@@ -229,10 +229,10 @@
     --uir-avatar-badge-text: var(--uir-success-contrast);
   }
   .uir-avatar:not([data-tone="neutral"]) {
-    --uir-avatar-fill: var(--uir-tone-wash);
-    --uir-avatar-text: var(--uir-tone-on-wash);
+    --uir-avatar-fill: color-mix(in srgb, var(--uir-tone) 16%, var(--uir-surface-raised));
+    --uir-avatar-text: var(--uir-tone-text);
     --uir-avatar-border: transparent;
-    --uir-avatar-hover: var(--uir-tone-wash-active);
+    --uir-avatar-hover: color-mix(in srgb, var(--uir-tone) 24%, var(--uir-surface-raised));
     --uir-avatar-badge-fill: var(--uir-tone);
     --uir-avatar-badge-text: var(--uir-tone-contrast);
   }

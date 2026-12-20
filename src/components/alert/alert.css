@@ -31,10 +31,10 @@
    * fills which property, and the three variants differ only in that choice.
    */
   .uir-alert {
-    --uir-alert-fill: var(--uir-tone-soft);
-    --uir-alert-text: var(--uir-tone-on-soft);
+    --uir-alert-fill: color-mix(in srgb, var(--uir-tone) 7%, var(--uir-surface-raised));
+    --uir-alert-text: var(--uir-text);
     --uir-alert-glyph: var(--uir-tone-text);
-    --uir-alert-border: transparent;
+    --uir-alert-border: color-mix(in srgb, var(--uir-tone-border) 30%, transparent);
 
     align-items: flex-start;
     background-color: var(--uir-alert-fill);
@@ -52,13 +52,26 @@
 
   /* The neutral tone's soft fill is a surface, so its glyph and text use the page's own text. */
   .uir-alert[data-tone="neutral"] {
+    --uir-alert-fill: var(--uir-surface-raised);
     --uir-alert-border: var(--uir-border);
+    --uir-alert-glyph: var(--uir-text-muted);
+  }
+
+  /* The title carries the tone; the message stays body text, so a long message reads easily. */
+  .uir-alert:not([data-variant="solid"]) .uir-alert__title {
+    color: var(--uir-alert-title, var(--uir-tone-text));
+  }
+
+  .uir-alert[data-tone="neutral"]:not([data-variant="solid"]) .uir-alert__title {
+    color: var(--uir-alert-title, var(--uir-text));
   }
 
   .uir-alert[data-variant="outlined"] {
     --uir-alert-fill: var(--uir-surface-raised);
     --uir-alert-text: var(--uir-text);
-    --uir-alert-border: var(--uir-tone-border);
+    --uir-alert-border: color-mix(in srgb, var(--uir-tone-border) 55%, var(--uir-border));
+    --uir-alert-fill: var(--uir-surface-raised);
+    box-shadow: var(--uir-shadow-xs);
   }
 
   .uir-alert[data-variant="solid"] {
@@ -102,7 +115,7 @@
   }
 
   .uir-alert__title {
-    font-size: var(--uir-font-size-md);
+    font-size: var(--uir-font-size-sm);
     font-weight: var(--uir-font-weight-semibold);
     line-height: var(--uir-line-height);
     margin: 0;

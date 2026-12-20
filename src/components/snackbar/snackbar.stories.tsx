@@ -90,7 +90,7 @@ export const WithAction: Story = {
  * again.
  */
 export const AutoDismiss: Story = {
-  args: { open: true, duration: 7000 },
+  args: { open: true, duration: 1000 },
 };
 
 /**

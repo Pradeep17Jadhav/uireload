@@ -104,8 +104,12 @@
     --uir-button-tint-on-wash: var(--uir-tone-on-wash);
   }
 
+  .uir-button:not([data-tone="neutral"]) {
+    --uir-button-tint-border: color-mix(in srgb, var(--uir-tone-border) 45%, transparent);
+  }
+
   .uir-button[data-tone="neutral"] {
-    --uir-button-tint-border: var(--uir-border-strong);
+    --uir-button-tint-border: color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border));
   }
 
   /* ---- Emphasis ------------------------------------------------------ */
@@ -116,8 +120,9 @@
   }
 
   .uir-button[data-variant="outline"] {
-    background-color: transparent;
+    background-color: var(--uir-surface-raised);
     border-color: var(--uir-button-tint-border);
+    box-shadow: var(--uir-button-shadow, var(--uir-shadow-xs));
     color: var(--uir-button-tint);
   }
 

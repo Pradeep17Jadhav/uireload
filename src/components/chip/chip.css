@@ -135,19 +135,32 @@
   }
 
   /*
-   * The cross: a square with two opposite borders, rotated 45°.
+   * The cross: two bars on pseudo-elements, each rotated about its centre.
    *
-   * Two borders rather than an SVG or a glyph, so there is nothing to import, no request, and the
-   * shape inherits `currentcolor` — which is why the forced-colours rule below needs to say nothing
-   * about it.
+   * 0.3.0 drew a square with two adjacent borders rotated 45 degrees, which is a chevron, not a
+   * cross: the remove control read as "expand". Bars inherit `currentcolor`, so the forced-colours
+   * rule below needs to say nothing about them.
    */
   .uir-chip__remove-glyph {
-    block-size: 0.5em;
-    border-block-start: 1.5px solid currentcolor;
-    border-inline-start: 1.5px solid currentcolor;
+    block-size: 0.625em;
     display: block;
-    inline-size: 0.5em;
-    transform: rotate(45deg) translateY(-1px);
+    inline-size: 0.625em;
+    position: relative;
+  }
+
+  .uir-chip__remove-glyph::before,
+  .uir-chip__remove-glyph::after {
+    border-block-start: 1.5px solid currentcolor;
+    content: "";
+    inline-size: 100%;
+    inset-block-start: calc(50% - 0.75px);
+    inset-inline-start: 0;
+    position: absolute;
+    transform: rotate(45deg);
+  }
+
+  .uir-chip__remove-glyph::after {
+    transform: rotate(-45deg);
   }
 
   /* ---- Intent -------------------------------------------------------- */
@@ -167,11 +180,11 @@
     --uir-chip-active: var(--uir-neutral-wash-active);
   }
   .uir-chip:not([data-tone="neutral"]) {
-    --uir-chip-fill: var(--uir-tone-wash);
-    --uir-chip-text: var(--uir-tone-on-wash);
+    --uir-chip-fill: color-mix(in srgb, var(--uir-tone) 12%, var(--uir-surface-raised));
+    --uir-chip-text: var(--uir-tone-text);
     --uir-chip-ring: var(--uir-tone);
-    --uir-chip-hover: var(--uir-tone-wash-active);
-    --uir-chip-active: var(--uir-tone-wash-active);
+    --uir-chip-hover: color-mix(in srgb, var(--uir-tone) 18%, var(--uir-surface-raised));
+    --uir-chip-active: color-mix(in srgb, var(--uir-tone) 24%, var(--uir-surface-raised));
   }
 
   /* ---- Variant ------------------------------------------------------- */
@@ -184,8 +197,8 @@
    * shape a low-vision user can see and a label they cannot read.
    */
   .uir-chip[data-variant="outlined"] {
-    background-color: var(--uir-surface-raised);
-    border-color: var(--uir-chip-text);
+    background-color: transparent;
+    border-color: color-mix(in srgb, var(--uir-chip-text) 40%, transparent);
   }
 
   /* ---- States -------------------------------------------------------- */

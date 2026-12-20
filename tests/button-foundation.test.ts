@@ -289,11 +289,12 @@ describe("the emphasis ladder is a ladder", () => {
 
     // Different mechanisms, not shades of one.
     expect(paint("ghost")).toBe("transparent");
-    expect(paint("outline")).toBe("transparent");
+    // Outline sits on the raised surface with a hairline and a shadow: a secondary button.
+    expect(paint("outline")).toBe("var(--uir-surface-raised)");
     expect(paint("soft")).toBe("var(--uir-button-soft)");
     expect(paint("solid")).toBe("var(--uir-button-fill)");
 
-    // ghost and outline share a background, so the border is what separates them.
+    // ghost has no border; outline is defined by one.
     const ghost = ruleFor('.uir-button[data-variant="ghost"]');
     const outline = ruleFor('.uir-button[data-variant="outline"]');
 

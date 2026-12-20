@@ -17,9 +17,9 @@
   /* ---- Root ---------------------------------------------------------- */
 
   .uir-tile {
-    --uir-tile-pad: var(--uir-space);
-    --uir-tile-radius: var(--uir-radius);
-    --uir-tile-shadow: none;
+    --uir-tile-pad: 1.25rem;
+    --uir-tile-radius: var(--uir-radius-lg);
+    --uir-tile-shadow: var(--uir-shadow-xs);
 
     background-color: var(--uir-tile-fill);
     border: var(--uir-control-border-width) solid var(--uir-tile-border);
@@ -45,11 +45,11 @@
   }
 
   .uir-tile[data-padding="sm"] {
-    --uir-tile-pad: calc(var(--uir-space) * 0.75);
+    --uir-tile-pad: 0.75rem;
   }
 
   .uir-tile[data-padding="lg"] {
-    --uir-tile-pad: calc(var(--uir-space) * 1.5);
+    --uir-tile-pad: 1.75rem;
   }
 
   /*
@@ -116,12 +116,12 @@
   }
 
   .uir-tile[data-elevation="raised"] {
-    --uir-tile-shadow: var(--uir-shadow);
+    --uir-tile-shadow: var(--uir-shadow-sm);
   }
 
   .uir-tile[data-elevation="floating"] {
-    --uir-tile-shadow: var(--uir-shadow-large);
-    --uir-tile-radius: var(--uir-radius-large);
+    --uir-tile-shadow: var(--uir-shadow-lg);
+    --uir-tile-radius: var(--uir-radius-xl);
     /* A floating tile has no border — the shadow is the edge. */
     border-color: transparent;
   }
@@ -212,11 +212,13 @@
      * cannot move.
      */
     background-color: var(--uir-tile-edge);
+    border-end-end-radius: var(--uir-tile-edge-width);
+    border-start-end-radius: var(--uir-tile-edge-width);
     content: "";
-    inset-block: 0;
-    inset-inline-start: 0;
-    position: absolute;
     inline-size: var(--uir-tile-edge-width);
+    inset-block: 0.875rem;
+    inset-inline-start: calc(-1 * var(--uir-control-border-width));
+    position: absolute;
   }
 
   /*
