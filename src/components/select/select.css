@@ -1,12 +1,17 @@
 /*
- * Select styles.
+ * Select.
  *
- * The trigger reuses the same token set as `Textbox`'s control, deliberately: a select and a text
- * field side by side in a form have to be the same height, the same radius and the same type scale,
- * and that is only guaranteed if both read the same tokens. The listbox reuses `Popover`'s surface
- * tokens for the same reason.
+ * The trigger is drawn exactly like a `Textbox` field (same height, radius, border, shadow and
+ * focus treatment) so the two sit in a form as one family. The popup is a raised menu: inset
+ * rows with rounded highlights, a tone check on the selected row, muted group headings.
  *
- * Nothing here hardcodes a dimension.
+ * Component tokens:
+ *   declared here, re-pointed by tone and invalid:
+ *     --uir-select-height, --uir-select-border, --uir-select-border-hover, --uir-select-ring,
+ *     --uir-select-helper, --uir-select-fill, --uir-select-active, --uir-select-active-border,
+ *     --uir-select-hover
+ *   read with a fallback, never declared:
+ *     --uir-select-radius, --uir-select-bg, --uir-select-menu-max-height
  */
 
 @layer uireload.components {
@@ -17,13 +22,30 @@
     box-sizing: border-box;
   }
 
-  /* ---- Root ---------------------------------------------------------- */
-
   .uir-select {
+    --uir-select-height: var(--uir-control-height-md);
+    --uir-select-border: color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border));
+    --uir-select-border-hover: color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border));
+    --uir-select-ring: var(--uir-tone-border);
+    --uir-select-helper: var(--uir-text-muted);
+    --uir-select-fill: var(--uir-surface-sunken);
+    --uir-select-active: var(--uir-neutral-soft);
+    --uir-select-active-border: var(--uir-tone);
+    --uir-select-hover: var(--uir-neutral-soft);
+
     display: inline-flex;
     flex-direction: column;
     font-family: var(--uir-font-family);
+    gap: 0.375rem;
     max-inline-size: 100%;
+  }
+
+  .uir-select[data-size="sm"] {
+    --uir-select-height: var(--uir-control-height-sm);
+  }
+
+  .uir-select[data-size="lg"] {
+    --uir-select-height: var(--uir-control-height-lg);
   }
 
   .uir-select[data-full-width] {
@@ -31,102 +53,102 @@
     inline-size: 100%;
   }
 
-  /* ---- Label --------------------------------------------------------- */
+  .uir-select[data-tone="neutral"] {
+    --uir-select-ring: var(--uir-focus-ring-color);
+    --uir-select-active-border: var(--uir-primary);
+  }
+
+  .uir-select:is(
+    [data-tone="success"],
+    [data-tone="warning"],
+    [data-tone="danger"],
+    [data-tone="info"]
+  ) {
+    --uir-select-border: var(--uir-tone-border);
+    --uir-select-helper: var(--uir-tone-text);
+  }
+
+  .uir-select[data-invalid] {
+    --uir-select-border: var(--uir-danger);
+    --uir-select-border-hover: var(--uir-danger-hover);
+    --uir-select-ring: var(--uir-danger);
+    --uir-select-helper: var(--uir-danger-text);
+  }
+
+  /* ---- Label and helper ------------------------------------------------- */
 
   .uir-select__label {
     color: var(--uir-text);
     cursor: default;
-    font-size: var(--uir-control-font-size-md);
-    font-weight: var(--uir-control-font-weight);
-    line-height: var(--uir-line-height);
-  }
-
-  .uir-select[data-size="sm"] .uir-select__label {
     font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
   }
 
   .uir-select[data-size="lg"] .uir-select__label {
-    font-size: var(--uir-control-font-size-lg);
+    font-size: var(--uir-control-font-size-md);
   }
 
-  /* ---- Trigger ------------------------------------------------------- */
+  .uir-select__helper {
+    color: var(--uir-select-helper);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
 
-  /*
-   * The same construction as `Textbox`'s control, for the same reason: a select and a field in the
-   * same form row must line up exactly.
-   */
+  .uir-select[data-invalid] .uir-select__helper {
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  /* ---- Trigger ---------------------------------------------------------- */
+
   .uir-select__trigger {
     align-items: center;
-    background-color: transparent;
+    background-color: var(--uir-select-bg, var(--uir-surface-raised));
     border: var(--uir-control-border-width) solid var(--uir-select-border);
-    border-radius: var(--uir-control-radius);
+    border-radius: var(--uir-select-radius, var(--uir-control-radius));
+    box-shadow: var(--uir-shadow-xs);
     color: var(--uir-text);
     cursor: pointer;
     display: flex;
     font-family: inherit;
     font-size: var(--uir-control-font-size-md);
     gap: var(--uir-control-gap);
-    /*
-     * A control's content is a single line that truncates, never two lines. The trigger holds a
-     * label, and a wrapping label would change the control's height mid-interaction — which breaks
-     * the row it sits in exactly when the user opens it.
-     */
+    inline-size: 100%;
+    line-height: var(--uir-line-height);
     max-inline-size: 100%;
     min-block-size: var(--uir-select-height);
     min-inline-size: var(--uir-control-min-width);
-    padding-block: var(--uir-control-pad-block-md);
-    padding-inline: var(--uir-control-pad-inline-md);
+    padding-block: 0;
+    padding-inline: var(--uir-control-pad-inline-md) 0.75rem;
     text-align: start;
     transition:
       background-color var(--uir-duration) var(--uir-easing),
-      border-color var(--uir-duration) var(--uir-easing);
-    inline-size: 100%;
-  }
-
-  .uir-select {
-    --uir-select-height: calc(var(--uir-control-height-md) + var(--uir-control-border-width) * 2);
-
-    /*
-     * The listbox's own two colours, as component-local tokens because only this component uses
-     * them. Declared on the root rather than on the listbox so the popover — which is portalled and
-     * therefore *not* a descendant of the root — still resolves them.
-     *
-     * That inheritance detail is the reason these two are here and not on `.uir-select__listbox`:
-     * `--uir-*` custom properties do not cross a portal boundary, so a token declared on the root
-     * would not reach the listbox inside `Popover`. See `docs/architecture.md`.
-     */
-    --uir-select-active: var(--uir-primary-wash-active);
-    --uir-select-active-border: var(--uir-primary);
-    --uir-select-hover: var(--uir-neutral-wash);
-  }
-
-  .uir-select[data-size="sm"] {
-    --uir-select-height: calc(var(--uir-control-height-sm) + var(--uir-control-border-width) * 2);
-  }
-
-  .uir-select[data-size="lg"] {
-    --uir-select-height: calc(var(--uir-control-height-lg) + var(--uir-control-border-width) * 2);
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
   }
 
   .uir-select[data-size="sm"] .uir-select__trigger {
     font-size: var(--uir-control-font-size-sm);
-    padding-block: var(--uir-control-pad-block-sm);
-    padding-inline: var(--uir-control-pad-inline-sm);
+    padding-inline: var(--uir-control-pad-inline-sm) 0.5rem;
   }
 
   .uir-select[data-size="lg"] .uir-select__trigger {
     font-size: var(--uir-control-font-size-lg);
-    padding-block: var(--uir-control-pad-block-lg);
-    padding-inline: var(--uir-control-pad-inline-lg);
+    padding-inline: var(--uir-control-pad-inline-lg) 0.875rem;
   }
 
-  /*
-   * The value absorbs the ellipsis and the trigger does not shrink.
-   *
-   * A flex item's default `min-width: auto` refuses to shrink below its content, so a long option
-   * would push the trigger wider than its container instead of truncating — so the minimum is
-   * zeroed, exactly as on `Textbox`.
-   */
+  .uir-select[data-variant="ghost"] .uir-select__trigger {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .uir-select[data-variant="solid"] .uir-select__trigger {
+    background-color: var(--uir-select-fill);
+    border-color: transparent;
+    box-shadow: none;
+  }
+
   .uir-select__value {
     flex: 1 1 auto;
     min-inline-size: 0;
@@ -135,97 +157,28 @@
     white-space: nowrap;
   }
 
-  /*
-   * The placeholder. Not `opacity`, for the same reason as `Textbox`: the browser's default would
-   * put it below the contrast the tokens were measured at.
-   */
   .uir-select[data-empty] .uir-select__value {
     color: var(--uir-text-muted);
   }
 
-  /* ---- Emphasis ------------------------------------------------------ */
-
-  .uir-select[data-variant="ghost"] .uir-select__trigger {
-    background-color: transparent;
-    border-color: transparent;
-  }
-
-  .uir-select[data-variant="outline"] .uir-select__trigger {
-    background-color: transparent;
-  }
-
-  .uir-select[data-variant="solid"] .uir-select__trigger {
-    background-color: var(--uir-select-fill);
-  }
-
-  /* ---- Intent -------------------------------------------------------- */
-
-  /*
-   * Five roles, matching `Textbox`'s five, so the two controls read as one family and a new tone is
-   * the same five declarations in both places.
-   */
-  .uir-select[data-tone="neutral"] {
-    --uir-select-border: var(--uir-border-strong);
-    --uir-select-border-hover: var(--uir-text);
-    --uir-select-ring: var(--uir-focus-ring-color);
-    --uir-select-helper: var(--uir-text-muted);
-    --uir-select-fill: var(--uir-surface);
-  }
-
-  .uir-select:not([data-tone="neutral"]) {
-    --uir-select-border: var(--uir-tone-border);
-    --uir-select-border-hover: var(--uir-tone-text);
-    --uir-select-ring: var(--uir-tone-border);
-    --uir-select-helper: var(--uir-tone-text);
-    --uir-select-fill: var(--uir-tone-soft);
-  }
-
-  /* Declared after the tone blocks, so source order makes it win at equal specificity. */
-  .uir-select[data-invalid] {
-    --uir-select-border: var(--uir-danger);
-    --uir-select-border-hover: var(--uir-danger-hover);
-    --uir-select-ring: var(--uir-danger);
-    --uir-select-helper: var(--uir-danger);
-  }
-
-  /* ---- Chevron ------------------------------------------------------- */
-
-  /*
-   * Two borders meeting at a point, the same construction as `Popover`'s arrow: no markup, no
-   * request, nothing extra to theme.
-   *
-   * `rotate` rather than swapping borders, so it transitions. `transform` is a compositing
-   * property, which is why the open state can animate this without a repaint.
-   */
+  /* A drawn chevron, rotated half a turn while open. */
   .uir-select__chevron {
-    border-block-end: 2px solid var(--uir-text-muted);
-    border-inline-end: 2px solid var(--uir-text-muted);
-    block-size: 0.375rem;
+    block-size: 0.4375rem;
+    border-block-end: 1.5px solid currentcolor;
+    border-inline-end: 1.5px solid currentcolor;
+    color: var(--uir-text-muted);
     flex-shrink: 0;
-    inline-size: 0.375rem;
-    margin-inline-start: auto;
-    transition: transform var(--uir-duration) var(--uir-easing);
-
-    /*
-     * The rotation that makes this a chevron rather than a corner.
-     *
-     * A block-end border and an inline-end border meet in the **bottom-inline-end corner**, so with no
-     * rotation at all the closed control showed an `⌐`-shaped corner pointing south-*east* — down and to
-     * the trailing side. The open state already rotated, so only the closed one looked wrong, which is
-     * why this read as a subtle angle rather than as a missing rule.
-     *
-     * 45 degrees puts that corner at the bottom: the chevron points south, over the list. The open state
-     * is a separate absolute `rotate(225deg)` — `transform` replaces rather than composes — which puts
-     * the corner at the top, so the closed and open chevrons are 180 degrees apart as they should be.
-     */
+    inline-size: 0.4375rem;
+    margin-block-start: -0.25rem;
+    margin-inline: auto 0.25rem;
     transform: rotate(45deg);
+    transition: transform var(--uir-duration) var(--uir-easing-emphasized);
   }
 
   .uir-select__trigger[aria-expanded="true"] .uir-select__chevron {
+    margin-block-start: 0.25rem;
     transform: rotate(225deg);
   }
-
-  /* ---- Adornments ---------------------------------------------------- */
 
   .uir-select__adornment {
     align-items: center;
@@ -250,144 +203,113 @@
     inline-size: var(--uir-icon-size-lg);
   }
 
-  /* ---- States -------------------------------------------------------- */
-
   @media (hover: hover) and (pointer: fine) {
     .uir-select:not([data-disabled]) .uir-select__trigger:hover {
       border-color: var(--uir-select-border-hover);
     }
+
+    .uir-select[data-variant="ghost"]:not([data-disabled]) .uir-select__trigger:hover {
+      background-color: var(--uir-neutral-soft);
+      border-color: transparent;
+    }
+
+    .uir-select[data-variant="solid"]:not([data-disabled]) .uir-select__trigger:hover {
+      background-color: color-mix(in srgb, var(--uir-text) 6%, var(--uir-select-fill));
+      border-color: transparent;
+    }
   }
 
-  /*
-   * The open trigger keeps the "pressed" border rather than the hover one, so the control the
-   * user is interacting with stays visibly the same one while the listbox is up.
-   */
   .uir-select:not([data-disabled]) .uir-select__trigger[aria-expanded="true"] {
-    border-color: var(--uir-select-border-hover);
+    border-color: var(--uir-select-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--uir-select-ring) 22%, transparent);
   }
 
-  /*
-   * The ring is drawn by the trigger itself, offset inwards so it lands inside the border rather
-   * than floating outside the control. `Textbox` does the same thing on its `<input>`, and for the
-   * same reason: a wrapper ring would be a second ring under the base layer's own.
-   */
   .uir-select__trigger:focus-visible {
     outline: var(--uir-focus-ring-width) solid var(--uir-select-ring);
-    outline-offset: calc(-1 * (var(--uir-focus-ring-width) + var(--uir-control-border-width)));
+    outline-offset: var(--uir-focus-ring-offset);
     transition-duration: 0ms;
   }
 
-  /*
-   * Disabled. `opacity` only, with `pointer-events` intact, for the reason every control in this
-   * library states: `pointer-events: none` breaks the tooltip that explains why.
-   */
   .uir-select[data-disabled] .uir-select__trigger {
+    background-color: var(--uir-surface-sunken);
+    box-shadow: none;
     cursor: not-allowed;
     opacity: var(--uir-disabled-opacity);
   }
 
-  /* ---- Description --------------------------------------------------- */
-
-  .uir-select__helper {
-    color: var(--uir-select-helper);
-    font-size: var(--uir-control-font-size-sm);
-    line-height: var(--uir-line-height);
-  }
-
-  .uir-select[data-invalid] .uir-select__helper {
-    font-weight: var(--uir-control-font-weight);
-  }
-
-  /* ---- Listbox ------------------------------------------------------- */
+  /* ---- Popup ------------------------------------------------------------ */
 
   /*
-   * The popover's own padding is removed, because a listbox's options should reach the surface's
-   * edge. `Popover` is composed with no `header`, `title` or `footer`, so the content region is the
-   * whole surface, and this rule is what makes that read as a list rather than as a panel.
+   * The popup is portaled out of `.uir-select`, so the roles it uses are declared on it again.
    */
   .uir-select__popover {
+    --uir-select-active: var(--uir-neutral-soft);
+    --uir-select-active-border: var(--uir-primary);
+    --uir-select-hover: var(--uir-neutral-soft);
+
     min-inline-size: 0;
     padding: 0;
   }
 
+  .uir-select__popover .uir-popover__content {
+    padding: 0;
+  }
+
+  .uir-select__popover *,
+  .uir-select__popover *::before,
+  .uir-select__popover *::after {
+    box-sizing: border-box;
+  }
+
+  .uir-select__option:focus-visible {
+    outline: 2px solid var(--uir-focus-ring-color);
+    outline-offset: -2px;
+  }
+
   .uir-select__listbox {
-    /*
-     * Bounded so a list of two hundred options cannot be taller than the viewport. `max-block-size`
-     * rather than `block-size`, so a short list still shrinks to its content.
-     */
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
     max-block-size: var(--uir-select-menu-max-height, min(60vh, 18rem));
     overflow-y: auto;
-    padding: calc(var(--uir-space) * 0.5) 0;
+    padding: 0.25rem;
+    scroll-padding-block: 0.25rem;
+  }
+
+  .uir-select__group + .uir-select__group {
+    border-block-start: 1px solid var(--uir-border);
+    margin-block-start: 0.25rem;
+    padding-block-start: 0.25rem;
   }
 
   .uir-select__group-label {
     color: var(--uir-text-muted);
-    font-size: var(--uir-control-font-size-sm);
-    font-weight: var(--uir-control-font-weight);
-    padding: calc(var(--uir-space) * 0.5) var(--uir-space);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-medium);
+    letter-spacing: 0.02em;
+    padding: 0.375rem 0.625rem 0.25rem;
   }
 
-  /*
-   * One option.
-   *
-   * `cursor: pointer` because the option is a real choice, and the listbox itself is not — which is
-   * why this rule is here and not on `.uir-select__listbox`.
-   */
   .uir-select__option {
     align-items: center;
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-text);
     cursor: pointer;
     display: flex;
     font-size: var(--uir-control-font-size-md);
-    /*
-     * No padding on the option itself. The highlight is inset by `box-shadow` instead, so a
-     * highlighted option does not shift the options below it when the highlight moves — a padding
-     * change here would make arrowing down a list visibly jitter.
-     */
-    padding-block: calc(var(--uir-space) * 0.625);
-    padding-inline: var(--uir-space);
-  }
-
-  .uir-select__option {
-    gap: calc(var(--uir-space) * 0.75);
+    gap: 0.625rem;
+    line-height: var(--uir-line-height);
+    min-block-size: 2rem;
+    padding-block: 0.375rem;
+    padding-inline: 0.625rem;
+    transition: background-color var(--uir-duration-fast) var(--uir-easing);
   }
 
   .uir-select__option-icon {
+    color: var(--uir-text-muted);
     display: inline-flex;
     flex: 0 0 auto;
-    color: var(--uir-text-muted);
     font-size: var(--uir-icon-size-md);
-  }
-
-  /*
-   * Multiple selection: a checkbox square per option. The square is drawn, not an input: the option
-   * itself carries `aria-selected`, and a nested checkbox would be a second, conflicting control.
-   */
-  .uir-select__check {
-    flex: 0 0 auto;
-    inline-size: 1rem;
-    block-size: 1rem;
-    border: var(--uir-control-border-width) solid var(--uir-border-strong);
-    border-radius: var(--uir-radius-sm);
-    display: inline-grid;
-    place-items: center;
-  }
-
-  .uir-select__option[data-selected] .uir-select__check {
-    background-color: var(--uir-primary);
-    border-color: var(--uir-primary);
-  }
-
-  .uir-select__option[data-selected] .uir-select__check::after {
-    content: "";
-    inline-size: 0.3rem;
-    block-size: 0.55rem;
-    border: solid var(--uir-primary-contrast);
-    border-width: 0 2px 2px 0;
-    transform: translateY(-0.06rem) rotate(45deg);
-  }
-
-  .uir-select[data-multiple] .uir-select__option[data-selected] .uir-select__option-label::after {
-    content: none;
   }
 
   .uir-select__option-label {
@@ -398,25 +320,10 @@
     white-space: nowrap;
   }
 
-  /*
-   * The highlighted option: `data-active` is the roving focus position, which moves with the arrow
-   * keys and is *not* the selection. `box-shadow: inset` keeps it from affecting layout.
-   */
-  .uir-select__option[data-active] {
-    background-color: var(--uir-select-active);
-    box-shadow: inset 0 0 0 var(--uir-control-border-width) var(--uir-select-active-border);
-  }
-
-  /*
-   * The selected option, marked independently of the highlight.
-   *
-   * A tick rather than a colour change: colour alone would make "which one is selected" and "which
-   * one is highlighted" indistinguishable, and `docs/foundations.md` §8 requires a non-colour signal.
-   */
-  .uir-select__option[data-selected] .uir-select__option-label::after {
-    content: "✓";
-    color: var(--uir-select-active-border);
-    margin-inline-start: var(--uir-space);
+  .uir-select__option-detail {
+    color: var(--uir-text-muted);
+    display: block;
+    font-size: var(--uir-font-size-xs);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -425,30 +332,94 @@
     }
   }
 
-  /*
-   * A disabled option is dimmed *and* says so through `aria-disabled` in the markup. Not
-   * `pointer-events: none` — the option still needs to be readable, and the cursor is the only
-   * affordance being given up.
-   */
+  .uir-select__option {
+    position: relative;
+  }
+
+  .uir-select__option[data-active] {
+    background-color: var(--uir-select-active);
+  }
+
+  /* The keyboard-active row also carries a short tone bar on its leading edge. */
+  .uir-select__option[data-active]::before {
+    background-color: var(--uir-select-active-border);
+    block-size: 1rem;
+    border-radius: 2px;
+    content: "";
+    inline-size: 2px;
+    inset-block-start: calc(50% - 0.5rem);
+    inset-inline-start: 0;
+    position: absolute;
+  }
+
+  .uir-select__option[data-selected] {
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  /* Single selection: a tone tick after the label. */
+  .uir-select__option[data-selected] .uir-select__option-label::after {
+    border-block-end: 2px solid var(--uir-select-active-border);
+    border-inline-end: 2px solid var(--uir-select-active-border);
+    block-size: 0.5rem;
+    content: "";
+    display: inline-block;
+    inline-size: 0.25rem;
+    margin-inline-start: 0.625rem;
+    transform: translateY(-0.125rem) rotate(45deg);
+  }
+
+  .uir-select__option-label {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .uir-select__option[data-selected]:has(.uir-select__check) .uir-select__option-label::after {
+    content: none;
+  }
+
+  /* Multiple selection: a checkbox square before the label. */
+  .uir-select__check {
+    background-color: var(--uir-surface-raised);
+    block-size: 1rem;
+    border: 1.5px solid var(--uir-border-strong);
+    border-radius: 0.25rem;
+    display: inline-grid;
+    flex: 0 0 auto;
+    inline-size: 1rem;
+    place-items: center;
+  }
+
+  .uir-select__option[data-selected] .uir-select__check {
+    background-color: var(--uir-select-active-border);
+    border-color: var(--uir-select-active-border);
+  }
+
+  .uir-select__option[data-selected] .uir-select__check::after {
+    block-size: 0.5rem;
+    border: solid var(--uir-tone-contrast);
+    border-width: 0 2px 2px 0;
+    content: "";
+    inline-size: 0.25rem;
+    transform: translateY(-0.0625rem) rotate(45deg);
+  }
+
+  .uir-select[data-tone="neutral"] .uir-select__option[data-selected] .uir-select__check::after {
+    border-color: var(--uir-primary-contrast);
+  }
+
   .uir-select__option[data-disabled] {
     cursor: not-allowed;
     opacity: var(--uir-disabled-opacity);
   }
 
-  /* ---- Reduced motion ------------------------------------------------ */
-
-  /*
-   * The chevron still rotates and still lands in the right place; it just stops taking
-   * `--uir-duration`. The rotation is not decoration — it is how the control says whether the list
-   * is open — so it is not removed, only made instantaneous.
-   */
   @media (prefers-reduced-motion: reduce) {
-    .uir-select__chevron {
+    .uir-select__chevron,
+    .uir-select__trigger,
+    .uir-select__option {
       transition-duration: 0ms;
     }
   }
-
-  /* ---- Forced colours ------------------------------------------------ */
 
   @media (forced-colors: active) {
     .uir-select__trigger {
@@ -457,10 +428,6 @@
       color: CanvasText;
     }
 
-    /*
-     * The selected tick is a glyph rather than a colour, so it survives forced colours untouched.
-     * The highlight gets an explicit border, because a `background-color` would be replaced.
-     */
     .uir-select__option[data-active] {
       background-color: Highlight;
       color: HighlightText;
@@ -468,7 +435,7 @@
     }
 
     .uir-select__option[data-selected] .uir-select__option-label::after {
-      color: CanvasText;
+      border-color: CanvasText;
     }
 
     .uir-select__option[data-selected] .uir-select__check {

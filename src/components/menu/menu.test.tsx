@@ -579,3 +579,18 @@ describe("Menu: anchorPosition", () => {
     expect(screen.getByRole("menuitem", { name: "Copy" })).toBeInTheDocument();
   });
 });
+
+describe("positioning", () => {
+  it("applies the measured coordinates to the surface", async () => {
+    renderWithProviders(<Harness />);
+
+    const menu = screen.getByRole("menu");
+
+    // Before the fix the position was computed and never written, so every menu opened at the corner.
+    await waitFor(() => {
+      expect(menu.style.top).not.toBe("");
+    });
+    expect(menu.style.left).not.toBe("");
+    expect(menu.style.visibility).toBe("");
+  });
+});

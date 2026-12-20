@@ -537,6 +537,7 @@ export function Slider(inProps: SliderProps) {
       data-disabled={disabled ? "" : undefined}
       data-range={thumbCount > 1 ? "" : undefined}
       data-track={trackProp}
+      data-value-label={valueLabelDisplay}
       onKeyDown={handleKeyDown}
     >
       <div className="uir-slider__header">

@@ -1,8 +1,20 @@
 /*
- * Navbar styles.
+ * Navbar.
  *
- * The current item is marked by a filled block rather than by colour alone: colour is the one thing a
- * high-contrast theme and a monochrome print both discard, and "which page am I on" has to survive that.
+ * Horizontal: a 56px bar (48 / 64 at sm / lg) with the brand, a row of quiet links and the
+ * actions. Links are muted text in a pill that tints on hover; the current page reads in full
+ * text weight and carries a 2px tone indicator on the bar's bottom edge.
+ *
+ * Vertical: a sidebar of full-width rows, icon beside label with the description under it.
+ * The current row is tinted with the tone and marked by a bar on its inline-start edge.
+ *
+ * Component tokens (declared here so a theme can re-point them):
+ *   --uir-navbar-surface, --uir-navbar-border, --uir-navbar-text, --uir-navbar-muted,
+ *   --uir-navbar-accent, --uir-navbar-accent-wash, --uir-navbar-gap,
+ *   --uir-navbar-item-padding-block, --uir-navbar-item-padding-inline,
+ *   --uir-navbar-font-size, --uir-navbar-min-block
+ * Read with a fallback, never declared:
+ *   --uir-navbar-height, --uir-navbar-hover, --uir-navbar-indicator
  */
 
 @layer uireload.components {
@@ -18,22 +30,22 @@
     box-sizing: border-box;
   }
 
-  /* ---- Root ---------------------------------------------------------- */
-
   .uir-navbar {
-    --uir-navbar-surface: var(--uir-surface);
+    --uir-navbar-surface: color-mix(in srgb, var(--uir-background) 88%, transparent);
     --uir-navbar-border: var(--uir-border);
     --uir-navbar-text: var(--uir-text);
     --uir-navbar-muted: var(--uir-text-muted);
     --uir-navbar-accent: var(--uir-primary);
-    --uir-navbar-accent-wash: var(--uir-primary-wash);
-    --uir-navbar-gap: var(--uir-space);
-    --uir-navbar-item-padding-block: var(--uir-space-xs);
-    --uir-navbar-item-padding-inline: var(--uir-space-sm);
+    --uir-navbar-accent-wash: var(--uir-primary-soft);
+    --uir-navbar-gap: 1.5rem;
+    --uir-navbar-item-padding-block: 0.375rem;
+    --uir-navbar-item-padding-inline: 0.75rem;
     --uir-navbar-font-size: var(--uir-control-font-size-md);
-    --uir-navbar-min-block: var(--uir-control-height-lg);
+    --uir-navbar-min-block: var(--uir-control-height-md);
+    --_bar: var(--uir-navbar-height, 3.5rem);
 
     align-items: center;
+    backdrop-filter: saturate(180%) blur(12px);
     background-color: var(--uir-navbar-surface);
     border-block-end: 1px solid var(--uir-navbar-border);
     color: var(--uir-navbar-text);
@@ -42,76 +54,49 @@
     font-size: var(--uir-navbar-font-size);
     gap: var(--uir-navbar-gap);
     line-height: var(--uir-line-height);
-    padding-inline: var(--uir-space);
+    min-block-size: var(--_bar);
+    padding-inline: 1.25rem;
     position: relative;
+    z-index: var(--uir-z-sticky, 10);
   }
 
   .uir-navbar[data-size="sm"] {
-    --uir-navbar-item-padding-block: 0;
+    --uir-navbar-item-padding-block: 0.25rem;
+    --uir-navbar-item-padding-inline: 0.625rem;
     --uir-navbar-font-size: var(--uir-control-font-size-sm);
-    --uir-navbar-min-block: var(--uir-control-height-md);
+    --uir-navbar-min-block: var(--uir-control-height-sm);
+    --_bar: var(--uir-navbar-height, 3rem);
   }
 
   .uir-navbar[data-size="lg"] {
-    --uir-navbar-item-padding-block: var(--uir-space-sm);
+    --uir-navbar-item-padding-block: 0.5rem;
+    --uir-navbar-item-padding-inline: 0.875rem;
     --uir-navbar-font-size: var(--uir-control-font-size-lg);
     --uir-navbar-min-block: var(--uir-control-height-lg);
+    --_bar: var(--uir-navbar-height, 4rem);
   }
 
-  /*
-   * `sticky` and `fixed` both take the bar out of the flow; only `sticky` leaves its space behind.
-   *
-   * The `inset-block-start: 0` is what makes either of them stick to the top, and it is logical so a
-   * horizontal bar pinned in a vertically-scrolling page reads the same in both writing modes.
-   */
   .uir-navbar[data-position="sticky"] {
     inset-block-start: 0;
     position: sticky;
   }
 
-  /*
-   * `fixed` removes the bar's space from the document, so whatever follows it slides underneath. Padding that
-   * keeps content clear is the consumer's to add — the bar cannot know what is below it, and guessing would
-   * add a gap to every page that does not need one.
-   */
   .uir-navbar[data-position="fixed"] {
     inset-block-start: 0;
     inset-inline: 0;
     position: fixed;
   }
 
-  /*
-   * A vertical bar is a sidebar: full height, items stacked, and a border down the inline end rather than
-   * across the block end.
-   *
-   * Written against the logical axes, so `data-orientation="vertical"` is the only difference — the same
-   * rules produce a sidebar in a vertical writing mode without a second set of physical overrides.
-   */
-  .uir-navbar[data-orientation="vertical"] {
-    align-items: stretch;
-    border-block-end: 0;
-    border-inline-end: 1px solid var(--uir-navbar-border);
-    block-size: 100%;
-    flex-direction: column;
-    padding-block: var(--uir-space);
-    padding-inline: 0;
-  }
+  /* ---- Brand and actions ---------------------------------------------------- */
 
-  /* ---- Brand and actions --------------------------------------------- */
-
-  /*
-   * The brand and the actions are shrink-proof.
-   *
-   * A long product name must not squeeze the navigation out of the row, and the trailing controls must not be
-   * pushed off the end by it. `min-inline-size: 0` on the brand lets a long name wrap or ellipsize rather
-   * than pushing everything else out.
-   */
   .uir-navbar__brand {
     align-items: center;
     display: flex;
     flex-shrink: 0;
-    font-weight: var(--uir-control-font-weight);
-    gap: var(--uir-space-xs);
+    font-size: calc(var(--uir-navbar-font-size) + 0.0625rem);
+    font-weight: var(--uir-font-weight-semibold);
+    gap: 0.5rem;
+    letter-spacing: -0.01em;
     min-inline-size: 0;
   }
 
@@ -119,143 +104,207 @@
     align-items: center;
     display: flex;
     flex-shrink: 0;
-    gap: var(--uir-space-xs);
+    gap: 0.5rem;
     margin-inline-start: auto;
   }
 
-  .uir-navbar[data-orientation="vertical"] .uir-navbar__actions {
-    margin-block-start: var(--uir-space);
-    margin-inline-start: 0;
-  }
+  /* ---- Links ---------------------------------------------------------------- */
 
-  /* ---- List ---------------------------------------------------------- */
-
-  /*
-   * The list is a real `<ul>`, so the UA's bullets and padding are reset rather than worked around.
-   *
-   * A navigation bar is a list of places, and that is what lets a screen reader user jump it as a list. The
-   * `<ul>` is in the markup; this only removes the rendering that does not apply to a horizontal bar.
-   */
   .uir-navbar__list {
-    align-items: center;
+    align-items: stretch;
+    align-self: stretch;
     display: flex;
+    gap: 0.25rem;
     list-style: none;
     margin: 0;
+    min-inline-size: 0;
     padding: 0;
   }
 
-  .uir-navbar[data-orientation="vertical"] .uir-navbar__list {
-    align-items: stretch;
-    flex-direction: column;
-    gap: var(--uir-space-xs);
-  }
-
   .uir-navbar__item {
+    align-items: center;
     display: flex;
     list-style: none;
+    position: relative;
   }
-
-  /* ---- Link ---------------------------------------------------------- */
 
   .uir-navbar__link {
     align-items: center;
     background-color: transparent;
     border: 0;
-    border-radius: var(--uir-radius-small);
-    color: inherit;
+    border-radius: var(--uir-radius-md);
+    color: var(--uir-navbar-muted);
     cursor: pointer;
     display: inline-flex;
     font: inherit;
-    gap: var(--uir-space-xs);
-    justify-content: center;
+    font-weight: var(--uir-font-weight-medium);
+    gap: 0.5rem;
     min-block-size: var(--uir-navbar-min-block);
     padding-block: var(--uir-navbar-item-padding-block);
     padding-inline: var(--uir-navbar-item-padding-inline);
+    text-align: start;
     text-decoration: none;
-    /* Stated rather than relied on the UA default, which differs between a link and a button. */
-    text-align: center;
+    transition:
+      background-color var(--uir-duration) var(--uir-easing),
+      color var(--uir-duration) var(--uir-easing);
+    white-space: nowrap;
   }
 
-  .uir-navbar__link:hover:not([data-disabled]):not([data-current]) {
-    background-color: var(--uir-navbar-accent-wash);
+  @media (hover: hover) and (pointer: fine) {
+    .uir-navbar__link:not([data-disabled], .uir-navbar__link--static):hover {
+      background-color: var(--uir-navbar-hover, var(--uir-neutral-soft));
+      color: var(--uir-navbar-text);
+    }
   }
 
-  /*
-   * One focus rule for both elements.
-   *
-   * `:focus-visible` rather than `:focus`, and an `outline` rather than a shadow: the ring is the one thing
-   * that must survive a forced-colours theme, and `outline` follows the border-radius in every engine.
-   */
+  .uir-navbar__link:not([data-disabled], .uir-navbar__link--static):active {
+    background-color: var(--uir-neutral-wash);
+  }
+
   .uir-navbar__link:focus-visible {
     outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
-    outline-offset: calc(-1 * var(--uir-focus-ring-width));
+    outline-offset: 0;
   }
 
-  /*
-   * The current page.
-   *
-   * A filled block and a weight change, not a colour change alone. "Which page am I on" has to survive a
-   * monochrome print and a high-contrast theme, and both of those discard a subtle foreground tint — the
-   * one thing that must not be the sole signal is the most important thing on the bar.
-   */
   .uir-navbar__link[data-current] {
-    background-color: var(--uir-navbar-accent-wash);
-    color: var(--uir-navbar-accent);
-    font-weight: var(--uir-control-font-weight);
+    color: var(--uir-navbar-text);
+  }
+
+  /* The current page's indicator: a short tone bar on the bar's bottom edge. */
+  .uir-navbar__item:has(> [data-current])::after {
+    background-color: var(--uir-navbar-indicator, var(--uir-navbar-accent));
+    block-size: 2px;
+    border-radius: 2px 2px 0 0;
+    content: "";
+    inset-block-end: -1px;
+    inset-inline: var(--uir-navbar-item-padding-inline);
+    pointer-events: none;
+    position: absolute;
   }
 
   .uir-navbar__link[data-disabled] {
     color: var(--uir-text-disabled);
-    cursor: default;
+    cursor: not-allowed;
   }
 
-  /*
-   * A non-interactive entry: a section name that is not yet a page.
-   *
-   * It is still rendered as a link-shaped element so the bar's rhythm matches, but with no pointer cursor,
-   * because there is nothing to press.
-   */
   .uir-navbar__link--static {
     cursor: default;
   }
 
   .uir-navbar__icon {
     align-items: center;
-    display: flex;
+    display: inline-flex;
     flex-shrink: 0;
+    grid-area: icon;
+    opacity: 0.85;
+  }
+
+  .uir-navbar__icon > * {
+    block-size: var(--uir-icon-size-md);
+    inline-size: var(--uir-icon-size-md);
+  }
+
+  .uir-navbar__link[data-current] .uir-navbar__icon {
+    color: var(--uir-navbar-accent);
+    opacity: 1;
   }
 
   .uir-navbar__label {
+    grid-area: label;
     min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .uir-navbar__description {
     color: var(--uir-navbar-muted);
-    font-size: var(--uir-control-font-size-sm);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-regular);
+    grid-area: desc;
+    line-height: var(--uir-line-height-tight);
+    white-space: normal;
   }
 
-  /*
-   * A vertical bar stacks the description under its label; a horizontal one has no room for it and it is not
-   * rendered at all, which is why the `description` prop's documentation mentions vertical bars.
-   */
   .uir-navbar[data-orientation="horizontal"] .uir-navbar__description {
     display: none;
   }
 
-  .uir-navbar[data-orientation="vertical"] .uir-navbar__link {
-    align-items: start;
+  /* ---- Vertical ------------------------------------------------------------- */
+
+  .uir-navbar[data-orientation="vertical"] {
+    align-items: stretch;
+    backdrop-filter: none;
+    background-color: var(--uir-surface);
+    block-size: 100%;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--uir-navbar-border);
     flex-direction: column;
-    justify-content: center;
+    gap: 1rem;
+    min-block-size: 0;
+    padding: 1rem 0.75rem;
   }
 
-  /* ---- Forced colours ------------------------------------------------ */
+  .uir-navbar[data-orientation="vertical"] .uir-navbar__brand {
+    padding-inline: var(--uir-navbar-item-padding-inline);
+  }
 
-  /*
-   * The current item's wash becomes `Highlight`.
-   *
-   * A translucent accent wash can resolve to nothing under a forced-colours theme, which would leave the
-   * current page marked by nothing but a font-weight change — the one signal that has just been removed.
-   */
+  .uir-navbar[data-orientation="vertical"] .uir-navbar__list {
+    align-self: auto;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .uir-navbar[data-orientation="vertical"] .uir-navbar__item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .uir-navbar[data-orientation="vertical"] .uir-navbar__link {
+    align-items: center;
+    column-gap: 0;
+    display: grid;
+    grid-template-areas:
+      "icon label"
+      "icon desc";
+    grid-template-columns: auto minmax(0, 1fr);
+    inline-size: 100%;
+    row-gap: 0.125rem;
+    white-space: normal;
+  }
+
+  .uir-navbar[data-orientation="vertical"] .uir-navbar__link:has(.uir-navbar__icon) {
+    column-gap: 0.625rem;
+  }
+
+  .uir-navbar[data-orientation="vertical"] .uir-navbar__link:has(.uir-navbar__description) {
+    padding-block: 0.5rem;
+  }
+
+  .uir-navbar[data-orientation="vertical"] .uir-navbar__link[data-current] {
+    background-color: var(--uir-navbar-accent-wash);
+    color: var(--uir-primary-on-soft);
+  }
+
+  .uir-navbar[data-orientation="vertical"] .uir-navbar__item:has(> [data-current])::after {
+    block-size: auto;
+    border-radius: 0 2px 2px 0;
+    inline-size: 3px;
+    inset-block: 0.5rem;
+    inset-inline: -0.75rem auto;
+  }
+
+  .uir-navbar[data-orientation="vertical"] .uir-navbar__actions {
+    margin-block-start: auto;
+    margin-inline-start: 0;
+    padding-inline: var(--uir-navbar-item-padding-inline);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-navbar__link {
+      transition: none;
+    }
+  }
+
   @media (forced-colors: active) {
     .uir-navbar {
       border-color: CanvasText;
@@ -267,7 +316,11 @@
       forced-color-adjust: none;
     }
 
-    .uir-navbar__link:hover:not([data-disabled]):not([data-current]) {
+    .uir-navbar__item:has(> [data-current])::after {
+      background-color: Highlight;
+    }
+
+    .uir-navbar__link:not([data-disabled], .uir-navbar__link--static):hover {
       background-color: Canvas;
       outline: var(--uir-focus-ring-width) solid CanvasText;
     }

@@ -447,7 +447,16 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
         {...rest}
         ref={surfaceRefCallback}
         className={cx("uir-menu", className)}
-        style={style}
+        /*
+         * The measured coordinates, applied inline. Until the first measurement the surface is laid out but not
+         * painted, so it cannot flash at the viewport's corner before it moves onto its anchor.
+         */
+        style={{
+          ...(position === null
+            ? { visibility: "hidden" as const }
+            : { top: position.top, left: position.left }),
+          ...style,
+        }}
         /*
          * `role="menu"` with a name, per the pattern. `aria-label` rather than `aria-labelledby` because the
          * menu has no visible heading of its own; the trigger's own text would be the better label, and a

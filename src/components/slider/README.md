@@ -176,7 +176,7 @@ A continuous slider (`step={null}`) uses a hundredth of the range for the arrows
 
 ```
 .uir-slider              the root; data-orientation, data-size, data-tone, data-track,
-                         data-range, data-disabled
+                         data-range, data-disabled, data-value-label (auto/on/off)
 .uir-slider__header      label and readout
 .uir-slider__label       the real <label for> the first thumb
 .uir-slider__readout     the current value, one span per thumb
