@@ -11,8 +11,16 @@
  * agrees with.
  */
 
-import { forwardRef, useCallback, useEffect, type ChangeEvent } from "react";
-import { composeHandlers, cx, useControllableState, useDefaultProps } from "../../internal";
+import { forwardRef, useCallback, useEffect, useRef, type ChangeEvent } from "react";
+import {
+  composeHandlers,
+  cx,
+  partProps,
+  useControllableState,
+  useDefaultProps,
+  useFieldContext,
+  useIsomorphicLayoutEffect,
+} from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -35,6 +43,36 @@ import type { TextboxElement, TextboxProps } from "./textbox.types";
  */
 function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
+}
+
+/** Types whose empty field still shows a browser-drawn hint, so the label must float. */
+const ALWAYS_POPULATED = new Set(["date", "time", "datetime-local", "month", "week", "color"]);
+
+/**
+ * Size a textarea to its content between two row counts.
+ *
+ * Measured from the element itself: its line height and its vertical padding and borders,
+ * so it is right for every size and density without knowing the tokens. The height is reset
+ * to `auto` first, because `scrollHeight` never reports less than the current height.
+ */
+function autosize(node: HTMLTextAreaElement, minRows: number, maxRows: number): void {
+  const style = getComputedStyle(node);
+  const fontSize = Number.parseFloat(style.fontSize) || 16;
+  const lineHeight = Number.parseFloat(style.lineHeight) || fontSize * 1.5;
+  const chrome =
+    (Number.parseFloat(style.paddingTop) || 0) +
+    (Number.parseFloat(style.paddingBottom) || 0) +
+    (Number.parseFloat(style.borderTopWidth) || 0) +
+    (Number.parseFloat(style.borderBottomWidth) || 0);
+
+  node.style.height = "auto";
+  const content = node.scrollHeight;
+  const min = minRows * lineHeight + chrome;
+  const max = maxRows * lineHeight + chrome;
+  const height = Math.min(Math.max(content, min), max);
+
+  node.style.height = `${height}px`;
+  node.style.overflowY = content > max ? "auto" : "hidden";
 }
 
 /**
@@ -79,23 +117,31 @@ function isRenderable(node: unknown): boolean {
  * so it lands inside the border rather than outside it; see `textbox.css`.
  */
 export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox(inProps, ref) {
+  const field = useFieldContext();
   const props = useDefaultProps("Textbox", inProps);
   const {
-    id,
+    id = field?.id,
     label,
     helperText,
-    invalid = false,
+    invalid = field?.invalid ?? false,
     size = "md",
     variant = "simple",
     tone = "neutral",
-    disabled = false,
+    disabled = field?.disabled ?? false,
     readOnly = false,
-    required = false,
+    required = field?.required ?? false,
     fullWidth = false,
     multiline = false,
     rows,
+    minRows,
+    maxRows,
+    reserveHelperSpace = false,
     startAdornment,
     endAdornment,
+    startAction,
+    endAction,
+    classNames,
+    slotProps,
     value: valueProp,
     defaultValue,
     onValueChange,
@@ -139,7 +185,19 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    * through React. Recorded as a limitation in `README.md` rather than papered over with a reset listener,
    * because a listener would be a second source of truth arriving late.
    */
-  const populated = value !== "";
+  const populated = value !== "" || (!multiline && ALWAYS_POPULATED.has(type));
+
+  /*
+   * Auto-sizing: on whenever either bound is given. Runs before paint so the field never
+   * flashes at the wrong height, and again on every value change.
+   */
+  const autoSize = multiline && (minRows !== undefined || maxRows !== undefined);
+  const textareaNode = useRef<HTMLTextAreaElement | null>(null);
+  useIsomorphicLayoutEffect(() => {
+    const node = textareaNode.current;
+    if (!autoSize || node === null) return;
+    autosize(node, minRows ?? 1, maxRows ?? Number.POSITIVE_INFINITY);
+  }, [autoSize, maxRows, minRows, value]);
 
   /*
    * The description is wired to the field, not merely rendered next to it.
@@ -153,7 +211,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    * and a wrong order is worse than one that is merely not ours.
    */
   const helperId = hasHelper && id !== undefined ? `${id}-helper` : undefined;
-  const describedBy = rest["aria-describedby"] ?? helperId;
+  const describedBy = rest["aria-describedby"] ?? helperId ?? field?.helperId;
 
   /*
    * `aria-invalid` is derived from `invalid`, so a field cannot look invalid to a
@@ -214,6 +272,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    */
   const elementRef = useCallback(
     (node: TextboxElement | null): void => {
+      textareaNode.current = node instanceof HTMLTextAreaElement ? node : null;
       if (typeof ref === "function") ref(node);
       else if (ref !== null && ref !== undefined) {
         // `RefObject.current` is readonly in the type system; the cast is the standard
@@ -248,7 +307,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    * rather than being duplicated into two branches. Two copies would mean two accessible names.
    */
   const labelNode = hasLabel ? (
-    <label className="uir-textbox__label" htmlFor={id}>
+    <label {...partProps("label", "uir-textbox__label", classNames, slotProps)} htmlFor={id}>
       {label}
       {required ? (
         <>
@@ -269,8 +328,8 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
 
   return (
     <div
-      className={cx("uir-textbox", className)}
-      style={style}
+      {...partProps("root", "uir-textbox", classNames, slotProps, className)}
+      style={{ ...slotProps?.root?.style, ...style }}
       data-size={size}
       data-variant={variant}
       data-tone={tone}
@@ -279,6 +338,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
       data-readonly={readOnly ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
       data-multiline={multiline ? "" : undefined}
+      data-autosize={autoSize ? "" : undefined}
       /*
        * Whether a start adornment is rendered, and only ever true when one is.
        *
@@ -292,7 +352,9 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
        * width of the largest adornment the component renders - an icon - so a narrower one leaves a slightly
        * wider gap and never an overlap.
        */
-      data-has-start-adornment={isRenderable(startAdornment) ? "" : undefined}
+      data-has-start-adornment={
+        isRenderable(startAdornment) || isRenderable(startAction) ? "" : undefined
+      }
       /*
        * The floating label's "has a value" half. Emitted for every variant rather than only the integrated
        * ones so that a consumer's CSS can key on it uniformly; `simple` simply never reads it.
@@ -305,7 +367,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
       */}
       {integrated ? null : labelNode}
 
-      <div className="uir-textbox__control">
+      <div {...partProps("control", "uir-textbox__control", classNames, slotProps)}>
         {/*
           The integrated variants put the label *inside* the control, where the stylesheet positions it
           absolutely — resting where a placeholder would sit, and floating over the top edge once focused
@@ -314,8 +376,20 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
         */}
         {integrated ? labelNode : null}
 
+        {isRenderable(startAction) ? (
+          <span className="uir-textbox__action uir-textbox__action--start">{startAction}</span>
+        ) : null}
+
         {isRenderable(startAdornment) ? (
-          <span className="uir-textbox__adornment uir-textbox__adornment--start" aria-hidden="true">
+          <span
+            {...partProps(
+              "startAdornment",
+              "uir-textbox__adornment uir-textbox__adornment--start",
+              classNames,
+              slotProps
+            )}
+            aria-hidden="true"
+          >
             {startAdornment}
           </span>
         ) : null}
@@ -326,33 +400,53 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
         */}
         {multiline ? (
           <textarea
+            {...slotProps?.input}
             {...rest}
             {...shared}
             ref={elementRef}
-            className="uir-textbox__input"
-            rows={rows}
+            className={cx("uir-textbox__input", classNames?.input, slotProps?.input?.className)}
+            rows={autoSize ? (minRows ?? 1) : rows}
           />
         ) : (
           <input
+            {...slotProps?.input}
             {...rest}
             {...shared}
             ref={elementRef}
-            className="uir-textbox__input"
+            className={cx("uir-textbox__input", classNames?.input, slotProps?.input?.className)}
             type={type}
           />
         )}
 
         {isRenderable(endAdornment) ? (
-          <span className="uir-textbox__adornment uir-textbox__adornment--end" aria-hidden="true">
+          <span
+            {...partProps(
+              "endAdornment",
+              "uir-textbox__adornment uir-textbox__adornment--end",
+              classNames,
+              slotProps
+            )}
+            aria-hidden="true"
+          >
             {endAdornment}
           </span>
+        ) : null}
+
+        {isRenderable(endAction) ? (
+          <span className="uir-textbox__action uir-textbox__action--end">{endAction}</span>
         ) : null}
       </div>
 
       {hasHelper ? (
-        <div className="uir-textbox__helper" id={helperId}>
+        <div {...partProps("helper", "uir-textbox__helper", classNames, slotProps)} id={helperId}>
           {helperText}
         </div>
+      ) : reserveHelperSpace ? (
+        <div
+          {...partProps("helper", "uir-textbox__helper", classNames, slotProps)}
+          data-reserved=""
+          aria-hidden="true"
+        />
       ) : null}
     </div>
   );

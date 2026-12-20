@@ -127,7 +127,25 @@ describe("CSS data attributes", () => {
    * reports every one of those as dead. What has to hold is the weaker, and correct, claim that
    * nothing in the library styles an attribute that nothing in the library emits.
    */
-  const EMITTED_ANYWHERE = new Set([...EMITTED_BY_COMPONENT.values()].flatMap((set) => [...set]));
+  /*
+   * Shared markup in `src/internal` (the calendar surface behind `Calendar`, `DateField` and
+   * `MonthPicker`) emits attributes too, and its stylesheet lives with the component that
+   * documents it.
+   */
+  const EMITTED_BY_INTERNAL = readdirSync(join(ROOT, "src/internal"))
+    .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+    .flatMap((file) =>
+      [
+        ...strip(readFileSync(join(ROOT, "src/internal", file), "utf8")).matchAll(
+          /data-([a-z0-9-]+)\s*=/g
+        ),
+      ].map((match) => match[1] as string)
+    );
+
+  const EMITTED_ANYWHERE = new Set([
+    ...[...EMITTED_BY_COMPONENT.values()].flatMap((set) => [...set]),
+    ...EMITTED_BY_INTERNAL,
+  ]);
 
   it("has no stylesheet rule keyed on an attribute nothing in the library emits", () => {
     const report: string[] = [];

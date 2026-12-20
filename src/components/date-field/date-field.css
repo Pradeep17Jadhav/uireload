@@ -1,0 +1,174 @@
+/*
+ * DateField and MonthPicker: the field. The popup is the calendar surface (calendar.css).
+ *
+ * Component tokens, read here and never declared, so a theme sets them on any ancestor:
+ * `--uir-date-field-border`, `--uir-date-field-border-hover`, `--uir-date-field-ring`,
+ * `--uir-date-field-fill`, `--uir-date-field-radius`.
+ */
+@layer uireload.components {
+  .uir-date-field,
+  .uir-date-field__control,
+  .uir-date-field__input {
+    box-sizing: border-box;
+  }
+
+  .uir-date-field {
+    display: inline-flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: calc(var(--uir-space) * 0.375);
+    max-inline-size: 100%;
+    min-inline-size: var(--uir-control-min-width);
+  }
+
+  .uir-date-field[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-date-field__label {
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-control-font-weight);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-date-field__required {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-date-field__control {
+    align-items: center;
+    background-color: var(--uir-date-field-fill, var(--uir-surface));
+    border: var(--uir-control-border-width) solid
+      var(--uir-date-field-border, var(--uir-border-strong));
+    border-radius: var(--uir-date-field-radius, var(--uir-control-radius));
+    cursor: text;
+    display: flex;
+    gap: calc(var(--uir-control-gap) * 0.5);
+    min-block-size: calc(var(--uir-control-height-md) + var(--uir-control-border-width) * 2);
+    padding-inline: var(--uir-control-pad-inline-md) calc(var(--uir-control-pad-inline-md) * 0.375);
+    transition: border-color var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-date-field[data-size="sm"] .uir-date-field__control {
+    min-block-size: calc(var(--uir-control-height-sm) + var(--uir-control-border-width) * 2);
+    padding-inline: var(--uir-control-pad-inline-sm) calc(var(--uir-control-pad-inline-sm) * 0.375);
+  }
+
+  .uir-date-field[data-size="lg"] .uir-date-field__control {
+    min-block-size: calc(var(--uir-control-height-lg) + var(--uir-control-border-width) * 2);
+    padding-inline: var(--uir-control-pad-inline-lg) calc(var(--uir-control-pad-inline-lg) * 0.375);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-date-field:not([data-disabled]) .uir-date-field__control:hover {
+      border-color: var(--uir-date-field-border-hover, var(--uir-text));
+    }
+  }
+
+  .uir-date-field__control:focus-within {
+    border-color: var(--uir-date-field-ring, var(--uir-focus-ring-color));
+    outline: var(--uir-focus-ring-width) solid
+      var(--uir-date-field-ring, var(--uir-focus-ring-color));
+    outline-offset: calc(-1 * (var(--uir-focus-ring-width) + var(--uir-control-border-width)));
+  }
+
+  .uir-date-field[data-invalid] .uir-date-field__control {
+    border-color: var(--uir-danger);
+  }
+
+  .uir-date-field[data-invalid] .uir-date-field__control:focus-within {
+    outline-color: var(--uir-danger);
+  }
+
+  .uir-date-field[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-date-field[data-disabled] .uir-date-field__control {
+    cursor: not-allowed;
+  }
+
+  .uir-date-field__input {
+    font-variant-numeric: tabular-nums;
+    background: transparent;
+    border: 0;
+    color: var(--uir-text);
+    flex: 1 1 auto;
+    font: inherit;
+    font-size: var(--uir-control-font-size-md);
+    inline-size: 100%;
+    margin: 0;
+    min-inline-size: 0;
+    outline: none;
+    padding: 0;
+  }
+
+  .uir-date-field[data-size="sm"] .uir-date-field__input {
+    font-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-date-field[data-size="lg"] .uir-date-field__input {
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  .uir-date-field__input::placeholder {
+    color: var(--uir-text-muted);
+    opacity: 1;
+  }
+
+  .uir-date-field__button {
+    align-items: center;
+    background: transparent;
+    block-size: 1.75rem;
+    border: 0;
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    inline-size: 1.75rem;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .uir-date-field__button svg {
+    block-size: 1.125rem;
+    fill: none;
+    inline-size: 1.125rem;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.75;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-date-field__button:not(:disabled):hover {
+      background-color: var(--uir-neutral-wash);
+      color: var(--uir-text);
+    }
+  }
+
+  .uir-date-field__helper {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-sm);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-date-field[data-invalid] .uir-date-field__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-date-field__popover {
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-date-field__control {
+      transition-duration: 0ms;
+    }
+  }
+}

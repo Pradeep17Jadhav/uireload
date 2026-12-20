@@ -1,0 +1,144 @@
+import { useState } from "react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+import { DateField } from "uireload/components/date-field";
+import { FormField } from "uireload/components/form-field";
+import { MonthPicker } from "uireload/components/month-picker";
+
+function field(name: RegExp | string = /Date/) {
+  return screen.getByRole("textbox", { name });
+}
+
+describe("DateField", () => {
+  it("shows ISO values as DD/MM/YYYY by default", () => {
+    render(<DateField id="d" label="Date" defaultValue="2026-03-07" />);
+    expect(field()).toHaveValue("07/03/2026");
+    expect(field()).toHaveAttribute("placeholder", "dd/mm/yyyy");
+  });
+
+  it("reports ISO as soon as typed text is a complete date", async () => {
+    const onChange = vi.fn();
+    render(<DateField id="d" label="Date" onChange={onChange} />);
+    await userEvent.type(field(), "7/3/2026");
+    expect(onChange).toHaveBeenLastCalledWith("2026-03-07");
+    await userEvent.tab();
+    expect(field()).toHaveValue("07/03/2026");
+  });
+
+  it("flags text that is not a date on blur, and says how to fix it", async () => {
+    const onChange = vi.fn();
+    render(<DateField id="d" label="Date" helperText="Statement date" onChange={onChange} />);
+    await userEvent.type(field(), "31/02/2026");
+    await userEvent.tab();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field()).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText("Enter a date as DD/MM/YYYY")).toHaveAttribute("id", "d-helper");
+  });
+
+  it("rejects out-of-range dates", async () => {
+    const onChange = vi.fn();
+    render(<DateField id="d" label="Date" max="2026-01-31" onChange={onChange} />);
+    await userEvent.type(field(), "01/02/2026");
+    await userEvent.tab();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getByText("Date is out of range")).toBeInTheDocument();
+  });
+
+  it("empties to null", async () => {
+    const onChange = vi.fn();
+    render(<DateField id="d" label="Date" defaultValue="2026-03-07" onChange={onChange} />);
+    await userEvent.clear(field());
+    expect(onChange).toHaveBeenLastCalledWith(null);
+  });
+
+  it("opens a calendar on the button, picks, closes and returns focus", async () => {
+    function Harness() {
+      const [value, setValue] = useState<string | null>("2026-03-07");
+      return (
+        <>
+          <DateField id="d" label="Date" value={value} onChange={setValue} locale="en-GB" />
+          <output>{value}</output>
+        </>
+      );
+    }
+    render(<Harness />);
+    const button = screen.getByRole("button", { name: "Choose date" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(button);
+    expect(screen.getByRole("grid")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /, 7 March 2026$/ })).toHaveFocus();
+    await userEvent.keyboard("{ArrowRight}{Enter}");
+    expect(screen.getByRole("status")).toHaveTextContent("2026-03-08");
+    expect(field()).toHaveValue("08/03/2026");
+    expect(screen.queryByRole("grid")).toBeNull();
+    expect(field()).toHaveFocus();
+  });
+
+  it("opens with Alt+ArrowDown and closes with Escape", async () => {
+    render(<DateField id="d" label="Date" locale="en-GB" />);
+    field().focus();
+    await userEvent.keyboard("{Alt>}{ArrowDown}{/Alt}");
+    expect(screen.getByRole("grid")).toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("grid")).toBeNull();
+  });
+
+  it("uses a custom format and submits ISO through a hidden input", () => {
+    const { container } = render(
+      <DateField id="d" label="Date" format="YYYY-MM-DD" name="when" defaultValue="2026-03-07" />
+    );
+    expect(field()).toHaveValue("2026-03-07");
+    expect(container.querySelector<HTMLInputElement>('input[type="hidden"]')?.value).toBe(
+      "2026-03-07"
+    );
+  });
+
+  it("reads its flags from a FormField", () => {
+    render(
+      <FormField id="f" label="Due" helperText="Pick one" required>
+        <DateField />
+      </FormField>
+    );
+    const input = screen.getByRole("textbox", { name: /Due/ });
+    expect(input).toBeRequired();
+    expect(input).toHaveAttribute("aria-describedby", "f-helper");
+  });
+});
+
+describe("MonthPicker", () => {
+  it("shows and types month names, reporting YYYY-MM", async () => {
+    const onChange = vi.fn();
+    render(
+      <MonthPicker id="m" label="Month" defaultValue="2026-03" locale="en-GB" onChange={onChange} />
+    );
+    const input = field(/Month/);
+    expect(input).toHaveValue("March 2026");
+    await userEvent.clear(input);
+    await userEvent.type(input, "sep 2025");
+    expect(onChange).toHaveBeenLastCalledWith("2025-09");
+    await userEvent.tab();
+    expect(input).toHaveValue("September 2025");
+  });
+
+  it("picks from a month grid and can open on years", async () => {
+    const onChange = vi.fn();
+    render(
+      <MonthPicker
+        id="m"
+        label="Month"
+        defaultValue="2026-03"
+        locale="en-GB"
+        openTo="year"
+        max="2026-06"
+        onChange={onChange}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Choose month" }));
+    await userEvent.click(screen.getByRole("button", { name: "2025" }));
+    await userEvent.click(screen.getByRole("button", { name: "November 2025" }));
+    expect(onChange).toHaveBeenLastCalledWith("2025-11");
+    expect(field(/Month/)).toHaveValue("November 2025");
+  });
+});

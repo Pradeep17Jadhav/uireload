@@ -19,7 +19,7 @@ Keyboard and dismissal follow the WAI-ARIA APG Dialog pattern, implemented by `u
 | `defaultOpen`            | `boolean`                                         | `false`     | Uncontrolled.                                    |
 | `onOpenChange`           | `(open: boolean) => void`                         | —           | Every intended change.                           |
 | `placement`              | `"top" \| "bottom" \| "start" \| "end"`           | `"bottom"`  | Logical. Flips when it would overflow.           |
-| `align`                  | `"center" \| "stretch"`                           | `"center"`  | Cross-axis only.                                 |
+| `align`                  | `"center" \| "stretch" \| "start" \| "end"`       | `"center"`  | Cross-axis only. `start`/`end` mirror in RTL.    |
 | `offset`                 | `number`                                          | `8`         | Anchor edge to surface edge, in pixels.          |
 | `viewportPadding`        | `number`                                          | `8`         | Minimum gap to a viewport edge.                  |
 | `modal`                  | `boolean`                                         | `false`     | Focus, trap, scroll lock, backdrop.              |
@@ -43,7 +43,7 @@ Keyboard and dismissal follow the WAI-ARIA APG Dialog pattern, implemented by `u
 | ------------------------- | ----------------------------- | ------------------------------------------------------------------------------- |
 | Placement vocabulary      | `top`/`bottom`/`start`/`end`  | Logical, so it mirrors in RTL with no extra rule.                               |
 | Cross-axis                | one `align` prop              | The cross axis is implied by the placement, so two props is one too many.       |
-| `start` / `end` for align | **rejected**                  | They duplicate `placement`, and accepting both lets them disagree.              |
+| `start` / `end` for align | accepted (0.4.0)              | Field popups (a calendar under a date field) line up with the field's edge.     |
 | Modality                  | `modal`, default `false`      | A dropdown list must not lock the page.                                         |
 | Dismissal reason          | `"escape" \| "outside-press"` | A boolean is not enough for unsaved work; a named reason is.                    |
 | Naming                    | `title` for a visible heading | A visible heading names the surface for sighted and assistive technology alike. |

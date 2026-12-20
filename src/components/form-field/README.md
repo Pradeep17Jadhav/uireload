@@ -1,0 +1,62 @@
+# FormField, Label, HelperText
+
+Field primitives for any control. `FormField` renders a real `<label for>`, a description
+announced through `aria-describedby`, and shares the `invalid`, `required` and `disabled`
+flags with the control inside it. `Textbox`, `Select`, `Combobox` and `DateField` read those
+flags automatically, but their own props win.
+
+```tsx
+<FormField label="Email" helperText="We never share it" required>
+  <Textbox type="email" />
+</FormField>
+
+<FormField label="Colour" helperText="Any CSS colour">
+  {(field) => <input {...field} />}
+</FormField>
+```
+
+## Props
+
+### FormField
+
+| Prop                       | Type                                | Default     | Notes                                              |
+| -------------------------- | ----------------------------------- | ----------- | -------------------------------------------------- |
+| `id`                       | `string`                            | generated   | The control's id. Generated ids are selector-safe. |
+| `label`                    | `ReactNode`                         | —           | A `<label for>` pointing at the control.           |
+| `helperText`               | `ReactNode`                         | —           | Its id is `${id}-helper`.                          |
+| `reserveHelperSpace`       | `boolean`                           | `false`     | Keeps the row's height with no `helperText`.       |
+| `invalid`                  | `boolean`                           | `false`     | Danger description; `aria-invalid` on the control. |
+| `required`                 | `boolean`                           | `false`     | Marker plus a hidden "Required" in the label.      |
+| `disabled`                 | `boolean`                           | `false`     | Tells the control; dims the label.                 |
+| `layout`                   | `"stacked" \| "inline"`             | `"stacked"` | Inline puts the label beside the control.          |
+| `children`                 | `ReactNode \| (field) => ReactNode` | —           | The function form receives props to spread.        |
+| `classNames` / `slotProps` | per part: `root`, `label`, `helper` | —           |                                                    |
+
+### Label
+
+`htmlFor`, `required` and `disabled`, each defaulting from the enclosing `FormField`.
+
+### HelperText
+
+`id` and `invalid`, each defaulting from the enclosing `FormField`.
+
+## CSS contract
+
+```
+.uir-form-field            data-layout, data-invalid, data-disabled
+.uir-form-field__label     the Label
+.uir-form-field__control   wraps the control
+.uir-form-field__helper    the HelperText; data-reserved when empty and reserved
+.uir-label                 data-required, data-disabled
+.uir-label__marker         the visible asterisk, aria-hidden
+.uir-helper-text           data-invalid
+```
+
+Tokens (read, never declared): `--uir-form-field-gap`, `--uir-label-color`,
+`--uir-label-font-size`, `--uir-label-font-weight`, `--uir-helper-text-color`.
+
+## Accessibility
+
+- The label is a real `<label for>`, so clicking it focuses the control.
+- The description is wired by `aria-describedby`; a control's own `aria-describedby` wins.
+- "Required" is a visually hidden string from `base-messages.ts`; the asterisk is `aria-hidden`.

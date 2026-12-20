@@ -53,6 +53,23 @@ export const BASE_MESSAGES = {
   "common.step": "Step",
   "common.of": "of {total}",
 
+  /* Combobox and the date components. */
+  "combobox.noOptions": "No options",
+  "combobox.clear": "Clear",
+  "combobox.toggle": "Show options",
+  "date.choose": "Choose date",
+  "date.chooseMonth": "Choose month",
+  "date.previousMonth": "Previous month",
+  "date.nextMonth": "Next month",
+  "date.previousYear": "Previous year",
+  "date.nextYear": "Next year",
+  "date.previousYears": "Previous years",
+  "date.nextYears": "Next years",
+  "date.showYears": "Choose year",
+  "date.showMonths": "Choose month",
+  "date.invalid": "Enter a date as {format}",
+  "date.outOfRange": "Date is out of range",
+
   /* Example namespace, showing the convention a first component will follow.
      Not referenced by any shipped component yet. */
   "example.itemSelected": "{count} of {total} selected",
@@ -83,6 +100,21 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "common.step": [],
   "common.of": ["total"],
   "example.itemSelected": ["count", "total"],
+  "combobox.noOptions": [],
+  "combobox.clear": [],
+  "combobox.toggle": [],
+  "date.choose": [],
+  "date.chooseMonth": [],
+  "date.previousMonth": [],
+  "date.nextMonth": [],
+  "date.previousYear": [],
+  "date.nextYear": [],
+  "date.previousYears": [],
+  "date.nextYears": [],
+  "date.showYears": [],
+  "date.showMonths": [],
+  "date.invalid": ["format"],
+  "date.outOfRange": [],
 };
 
 /** Locale codes UIReload ships base strings for. English is the only complete catalog today. */

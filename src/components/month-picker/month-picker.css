@@ -1,0 +1,10 @@
+/*
+ * MonthPicker renders a DateField, with `uir-month-picker` on its root, (date-field.css) with `data-granularity="month"`, and a
+ * calendar surface in its month view (calendar.css). Only the differences live here.
+ */
+@layer uireload.components {
+  /* A month name is wider than a numeric date, and is not tabular. */
+  .uir-month-picker .uir-date-field__input {
+    font-variant-numeric: normal;
+  }
+}

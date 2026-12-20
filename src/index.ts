@@ -77,6 +77,7 @@ export type {
   TextboxProps,
   TextboxOwnProps,
   TextboxType,
+  TextboxPart,
   TextboxElement,
 } from "./components/textbox";
 
@@ -117,6 +118,9 @@ export { Select, isOptionGroup } from "./components/select";
 export type {
   SelectProps,
   SelectOwnProps,
+  SelectPart,
+  SelectSingleProps,
+  SelectMultipleProps,
   SelectItem,
   SelectOption,
   SelectOptionGroup,
@@ -297,3 +301,38 @@ export {
  * The shapes of `classNames` and `slotProps`, for wrappers that forward them.
  */
 export type { PartClassNames, PartSlotProps } from "./types";
+
+export { FormField, Label, HelperText } from "./components/form-field";
+export type {
+  FormFieldProps,
+  FormFieldOwnProps,
+  FormFieldPart,
+  FormFieldRenderProps,
+  LabelProps,
+  LabelOwnProps,
+  HelperTextProps,
+  HelperTextOwnProps,
+} from "./components/form-field";
+
+export { Combobox } from "./components/combobox";
+export type {
+  ComboboxProps,
+  ComboboxOption,
+  ComboboxOptionState,
+  ComboboxInputReason,
+  ComboboxPart,
+} from "./components/combobox";
+
+export { Calendar } from "./components/calendar";
+export type { CalendarProps, CalendarOwnProps, CalendarView } from "./components/calendar";
+
+export { DateField } from "./components/date-field";
+export type {
+  DateFieldProps,
+  DateFieldOwnProps,
+  DateFieldPart,
+  DateFieldView,
+} from "./components/date-field";
+
+export { MonthPicker } from "./components/month-picker";
+export type { MonthPickerProps } from "./components/month-picker";

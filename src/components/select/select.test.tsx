@@ -17,7 +17,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "uireload-test";
 
-import { Select, type SelectItem } from "uireload/components/select";
+import { Select, type SelectItem, type SelectProps } from "uireload/components/select";
+
+type SingleProps = Extract<SelectProps, { multiple?: false | undefined }>;
 
 const OPTIONS: SelectItem[] = [
   { value: "draft", label: "Draft" },
@@ -42,9 +44,16 @@ function Harness({
   options = OPTIONS,
   defaultValue,
   ...props
-}: Partial<React.ComponentProps<typeof Select>> & { options?: SelectItem[] }) {
+}: Partial<SingleProps> & { options?: SelectItem[] }) {
   return (
-    <Select {...props} id="status" label="Status" options={options} defaultValue={defaultValue} />
+    <Select
+      {...props}
+      multiple={false}
+      id="status"
+      label="Status"
+      options={options}
+      defaultValue={defaultValue}
+    />
   );
 }
 
@@ -803,5 +812,96 @@ describe("Select: direction and scheme", () => {
       expect(screen.getByRole("button", { name: /Status/ }), scheme).toBeInTheDocument();
       unmount();
     }
+  });
+});
+
+describe("Select: multiple, rich content and slots", () => {
+  const LIST: SelectItem[] = [
+    { value: "a", label: "Alpha" },
+    { value: "b", label: "Beta" },
+    { value: "c", label: "Gamma", icon: <svg data-testid="icon-c" /> },
+  ];
+
+  it("toggles several values, keeps the list open and reports arrays", async () => {
+    const onChange = vi.fn();
+    render(
+      <Select id="m" label="Letters" multiple options={LIST} onChange={onChange} name="letters" />
+    );
+    await userEvent.click(screen.getByRole("button", { name: /Letters/ }));
+    const listbox = screen.getByRole("listbox");
+    expect(listbox).toHaveAttribute("aria-multiselectable", "true");
+
+    await userEvent.click(screen.getByRole("option", { name: "Gamma" }));
+    await userEvent.click(screen.getByRole("option", { name: "Alpha" }));
+    expect(onChange).toHaveBeenLastCalledWith(["a", "c"]);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Alpha" })).toHaveAttribute("aria-selected", "true");
+
+    await userEvent.click(screen.getByRole("option", { name: "Alpha" }));
+    expect(onChange).toHaveBeenLastCalledWith(["c"]);
+  });
+
+  it("submits one hidden input per selected value", () => {
+    const { container } = render(
+      <Select id="m2" label="Letters" multiple options={LIST} defaultValue={["a", "b"]} name="l" />
+    );
+    const inputs = container.querySelectorAll<HTMLInputElement>('input[type="hidden"][name="l"]');
+    expect([...inputs].map((input) => input.value)).toEqual(["a", "b"]);
+    expect(screen.getByRole("button", { name: /Letters/ })).toHaveTextContent("Alpha, Beta");
+  });
+
+  it("renders a custom value and option icons", async () => {
+    render(
+      <Select
+        id="r"
+        label="Pick"
+        options={LIST}
+        defaultValue="c"
+        renderValue={(option) => `→ ${typeof option?.label === "string" ? option.label : ""}`}
+      />
+    );
+    expect(screen.getByRole("button", { name: /Pick/ })).toHaveTextContent("→ Gamma");
+    await userEvent.click(screen.getByRole("button", { name: /Pick/ }));
+    expect(screen.getByTestId("icon-c").closest(".uir-select__option-icon")).not.toBeNull();
+  });
+
+  it("caps the menu height and decorates parts", async () => {
+    render(
+      <Select
+        id="s"
+        label="Pick"
+        options={LIST}
+        menuMaxHeight={120}
+        popupClassName="pop"
+        classNames={{ root: "r", trigger: "t", option: "o" }}
+        slotProps={{ trigger: { "data-testid": "trigger" } }}
+      />
+    );
+    expect(screen.getByTestId("trigger")).toHaveClass("uir-select__trigger", "t");
+    expect(screen.getByTestId("trigger").closest(".uir-select")).toHaveClass("r");
+    await userEvent.click(screen.getByTestId("trigger"));
+    const listbox = screen.getByRole("listbox");
+    expect(listbox.style.maxBlockSize).toBe("120px");
+    expect(listbox.closest(".pop")).not.toBeNull();
+    expect(screen.getAllByRole("option")[0]).toHaveClass("o");
+  });
+
+  it("shows the placeholder for an empty value unless an option has that value", () => {
+    const { unmount } = render(
+      <Select id="e" label="Pick" options={LIST} placeholder="None yet" multiple={false} />
+    );
+    expect(screen.getByRole("button", { name: /Pick/ })).toHaveTextContent("None yet");
+    unmount();
+    render(
+      <Select
+        id="e"
+        label="Pick"
+        options={[{ value: "", label: "Any" }, ...LIST]}
+        placeholder="None yet"
+        defaultValue=""
+        multiple={false}
+      />
+    );
+    expect(screen.getByRole("button", { name: /Pick/ })).toHaveTextContent("Any");
   });
 });

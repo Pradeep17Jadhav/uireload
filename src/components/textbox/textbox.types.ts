@@ -6,6 +6,7 @@
 
 import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, Tone } from "../../foundations";
+import type { PartClassNames, PartSlotProps } from "../../types";
 
 /**
  * How the field's box is drawn, and whether its label is integrated into it.
@@ -39,13 +40,28 @@ export type TextboxElement = HTMLInputElement | HTMLTextAreaElement;
  * `string`; a typo in `type="emmial"` would then be an inert attribute rather than a
  * compile error.
  *
- * Excluded on purpose, and therefore a gap: `date`, `time`, `datetime-local`, `month`,
- * `week`, `color`, `range` and `file` are not text entry, and a date picker needs
- * locale-aware parsing and a calendar surface that this component has no opinion about.
- * A consumer who needs one today renders a native `<input>` and styles it with
- * `.uir-textbox__control`. See `README.md`.
+ * The date and time types render the browser's own picker. Their label always floats, because
+ * the browser paints a format hint (`dd/mm/yyyy`) in an empty field, which a resting label
+ * would sit on top of. For a picker with this library's look, see `DateField`.
  */
-export type TextboxType = "text" | "email" | "number" | "password" | "search" | "tel" | "url";
+export type TextboxType =
+  | "text"
+  | "email"
+  | "number"
+  | "password"
+  | "search"
+  | "tel"
+  | "url"
+  | "date"
+  | "time"
+  | "datetime-local"
+  | "month"
+  | "week"
+  | "color";
+
+/** The parts `classNames` and `slotProps` can address. */
+export type TextboxPart =
+  "root" | "label" | "control" | "input" | "helper" | "startAdornment" | "endAdornment";
 
 /**
  * Props specific to `Textbox`. Everything else comes from the native element.
@@ -53,15 +69,13 @@ export type TextboxType = "text" | "email" | "number" | "password" | "search" | 
  * Deliberately absent, with reasons recorded in `README.md`:
  *
  * - `color` / `error` — `tone` and `invalid` instead. See `README.md`.
- * - `sx`, `slots`, `slotProps`, `classes`, `inputProps`, `inputComponent`,
- *   `renderSuffix` — theme and override machinery this library deliberately rejects
- *   (`AGENTS.md` section 4).
+ * - `sx`, `slots`, `classes`, `inputComponent`, `renderSuffix` — theme and override
+ *   machinery this library deliberately rejects (`AGENTS.md` section 4). Per-part classes
+ *   and attributes are `classNames` and `slotProps`.
  * - `margin: 'dense' | 'none'` — density is `[data-uir-density]` in this
  *   library, not a per-field prop.
  * - `showClearIcon` — a clear button is an interactive child, and needs the
  *   `Button` this library already has. Recorded as a gap rather than reinvented here.
- * - `minRows` / `maxRows` — need an auto-sizing algorithm, which is its own
- *   component.
  * - `accessibleName` / `accessibleNameRef` — a real `<label for>` is strictly
  *   better than an ARIA name override: it also gives a visible, clickable target.
  *   `aria-label` and `aria-labelledby` are forwarded natively when they are the right
@@ -183,19 +197,50 @@ export interface TextboxOwnProps {
   multiline?: boolean | undefined;
 
   /**
-   * Visible rows, when `multiline`.
-   *
-   * Left unset by default so the browser's own two-row default applies; a
-   * `TextareaAutosize` behaviour is not reproduced. See `README.md`.
+   * Visible rows, when `multiline`. A fixed height; see `minRows` / `maxRows` to grow.
    */
   rows?: number | undefined;
+
+  /**
+   * Grow with the content from this many rows, when `multiline`. Setting either `minRows`
+   * or `maxRows` turns auto-sizing on.
+   */
+  minRows?: number | undefined;
+
+  /** Stop growing at this many rows and scroll instead, when `multiline`. */
+  maxRows?: number | undefined;
+
+  /**
+   * Keep the helper row's height even when there is no `helperText`, so a message
+   * appearing on validation does not push the form down.
+   */
+  reserveHelperSpace?: boolean | undefined;
+
+  /**
+   * Interactive content after the text entry area: a clear button, a show-password toggle.
+   * Unlike `endAdornment` it is *not* hidden from assistive technology, so it must carry its
+   * own accessible name (an `IconButton` with `aria-label`).
+   */
+  endAction?: ReactNode | undefined;
+
+  /** Interactive content before the text entry area. Same rules as {@link endAction}. */
+  startAction?: ReactNode | undefined;
+
+  /** Extra class names per part. */
+  classNames?: PartClassNames<TextboxPart> | undefined;
+
+  /**
+   * Native attributes per part. `slotProps.input` lands on the `<input>`/`<textarea>`, under
+   * the props passed to the Textbox itself.
+   */
+  slotProps?: PartSlotProps<TextboxPart> | undefined;
 
   /**
    * Content placed before the text entry area.
    *
    * Rendered as a non-interactive, `aria-hidden` slot, so an icon or a unit cannot
    * steal a keystroke or add to the field's accessible name. Anything that *is*
-   * interactive belongs after the field, as a sibling.
+   * interactive belongs in `startAction` / `endAction`.
    */
   startAdornment?: ReactNode | undefined;
 

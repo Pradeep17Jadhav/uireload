@@ -16,30 +16,35 @@ the selection; `Home` / `End` move to the first and last option; and typing sele
 
 ## Props
 
-| Prop                              | Type                                              | Default              | Notes                                     |
-| --------------------------------- | ------------------------------------------------- | -------------------- | ----------------------------------------- |
-| `options`                         | `readonly SelectItem[]`                           | —                    | Required. Options and groups.             |
-| `label`                           | `ReactNode`                                       | —                    | Visible `<label for>`. Needs an `id`.     |
-| `value`                           | `string`                                          | —                    | Controlled.                               |
-| `defaultValue`                    | `string`                                          | —                    | Uncontrolled. Read once at mount.         |
-| `onChange`                        | `(value: string) => void`                         | —                    | Reports a **value**, not an event.        |
-| `placeholder`                     | `string`                                          | `"Select an option"` | Shown when nothing matches.               |
-| `helperText`                      | `ReactNode`                                       | —                    | Announced via `aria-describedby`.         |
-| `size`                            | `"sm" \| "md" \| "lg"`                            | `"md"`               | Shared ladder.                            |
-| `variant`                         | `"ghost" \| "outline" \| "solid"`                 | `"outline"`          | Box emphasis.                             |
-| `tone`                            | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"`          | Advisory intent.                          |
-| `invalid`                         | `boolean`                                         | `false`              | Overrides `tone`; sets `aria-invalid`.    |
-| `disabled`                        | `boolean`                                         | `false`              | Native `disabled`.                        |
-| `required`                        | `boolean`                                         | `false`              | Hidden "Required" on the label.           |
-| `fullWidth`                       | `boolean`                                         | `false`              |                                           |
-| `closeOnSelect`                   | `boolean`                                         | `true`               |                                           |
-| `closeOnOutsidePress`             | `boolean`                                         | `true`               |                                           |
-| `typeahead`                       | `boolean`                                         | `true`               | See "typing commits, browsing does not".  |
-| `typeaheadDelay`                  | `number`                                          | `1000`               | UI5's `_typingTimeoutID` default.         |
-| `name`                            | `string`                                          | —                    | Emits a hidden input for form submission. |
-| `startAdornment` / `endAdornment` | `ReactNode`                                       | —                    | Inside the trigger.                       |
-| `className`                       | `string`                                          | —                    | Merged onto the **root**.                 |
-| `ref`                             | `Ref<HTMLButtonElement>`                          | —                    | The trigger.                              |
+| Prop                              | Type                                        | Default              | Notes                                                               |
+| --------------------------------- | ------------------------------------------- | -------------------- | ------------------------------------------------------------------- |
+| `options`                         | `readonly SelectItem[]`                     | —                    | Required. Options and groups.                                       |
+| `label`                           | `ReactNode`                                 | —                    | Visible `<label for>`. Needs an `id`.                               |
+| `multiple`                        | `boolean`                                   | `false`              | Several values; the list stays open.                                |
+| `value`                           | `string` (`string[]` when `multiple`)       | —                    | Controlled.                                                         |
+| `defaultValue`                    | `string` (`string[]` when `multiple`)       | —                    | Uncontrolled. Read once at mount.                                   |
+| `onChange`                        | `(value) => void`, value as above           | —                    | Reports a **value**, not an event.                                  |
+| `renderValue`                     | `(option \| options) => ReactNode`          | —                    | Custom trigger content.                                             |
+| `menuMaxHeight`                   | `string \| number`                          | `min(60vh, 18rem)`   | Longer lists scroll.                                                |
+| `popupClassName`                  | `string`                                    | —                    | On the popup surface.                                               |
+| `classNames` / `slotProps`        | per part                                    | —                    | Parts: root, label, trigger, value, helper, popup, listbox, option. |
+| `placeholder`                     | `string`                                    | `"Select an option"` | Shown when nothing matches.                                         |
+| `helperText`                      | `ReactNode`                                 | —                    | Announced via `aria-describedby`.                                   |
+| `size`                            | `"sm" \| "md" \| "lg"`                      | `"md"`               | Shared ladder.                                                      |
+| `variant`                         | `"ghost" \| "outline" \| "soft" \| "solid"` | `"outline"`          | Box emphasis.                                                       |
+| `tone`                            | any of the seven tones                      | `"neutral"`          | Advisory intent.                                                    |
+| `invalid`                         | `boolean`                                   | `false`              | Overrides `tone`; sets `aria-invalid`.                              |
+| `disabled`                        | `boolean`                                   | `false`              | Native `disabled`.                                                  |
+| `required`                        | `boolean`                                   | `false`              | Hidden "Required" on the label.                                     |
+| `fullWidth`                       | `boolean`                                   | `false`              |                                                                     |
+| `closeOnSelect`                   | `boolean`                                   | `!multiple`          |                                                                     |
+| `closeOnOutsidePress`             | `boolean`                                   | `true`               |                                                                     |
+| `typeahead`                       | `boolean`                                   | `true`               | See "typing commits, browsing does not".                            |
+| `typeaheadDelay`                  | `number`                                    | `1000`               | UI5's `_typingTimeoutID` default.                                   |
+| `name`                            | `string`                                    | —                    | Emits a hidden input for form submission.                           |
+| `startAdornment` / `endAdornment` | `ReactNode`                                 | —                    | Inside the trigger.                                                 |
+| `className`                       | `string`                                    | —                    | Merged onto the **root**.                                           |
+| `ref`                             | `Ref<HTMLButtonElement>`                    | —                    | The trigger.                                                        |
 
 **There is no `closeOnEscape` prop.** It is typed as `closeOnEscape?: never` so that passing it is a
 type error rather than a silently ignored prop. A listbox that cannot be dismissed with Escape
@@ -142,7 +147,13 @@ Not implemented, and recorded rather than approximated: `PageUp`/`PageDown` (UI5
 ```
 
 State attributes on the root: `data-size`, `data-variant`, `data-tone`, `data-invalid`,
-`data-disabled`, `data-required`, `data-full-width`, `data-empty`.
+`data-disabled`, `data-required`, `data-full-width`, `data-empty`, `data-multiple`.
+
+Options may carry an `icon` (rendered in `.uir-select__option-icon`). With `multiple`, each option
+shows a drawn check square (`.uir-select__check`) and the listbox has `aria-multiselectable`; the
+option itself stays the one control, with `aria-selected`.
+
+Component token: `--uir-select-menu-max-height` (read, never declared).
 
 Component-local tokens: `--uir-select-height`, `--uir-select-border`, `--uir-select-border-hover`,
 `--uir-select-ring`, `--uir-select-helper`, `--uir-select-fill`, `--uir-select-active`,

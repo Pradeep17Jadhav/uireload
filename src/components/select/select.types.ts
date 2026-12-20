@@ -6,6 +6,7 @@
 
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode, Ref } from "react";
 import type { Size, Tone, Variant } from "../../foundations";
+import type { PartClassNames, PartSlotProps } from "../../types";
 
 /**
  * One option.
@@ -38,6 +39,8 @@ export interface SelectOption {
    * is what makes it usable with a keyboard rather than merely visible.
    */
   disabled?: boolean | undefined;
+  /** Leading visual for the option (an icon, an avatar, a swatch). Decorative. */
+  icon?: ReactNode | undefined;
   /** Rendered after the label. Decorative by default; see `textValue`. */
   children?: ReactNode | undefined;
 }
@@ -74,6 +77,41 @@ function isOptionGroup(item: SelectItem): item is SelectOptionGroup {
   return (item as SelectOptionGroup).group === true;
 }
 
+/** The parts `classNames` and `slotProps` can address. */
+export type SelectPart =
+  "root" | "label" | "trigger" | "value" | "helper" | "popup" | "listbox" | "option";
+
+/** Single selection: one value, a string. */
+export interface SelectSingleProps {
+  /** Allow choosing several values. */
+  multiple?: false | undefined;
+
+  /**
+   * Controlled selected value. `undefined` means uncontrolled. A value matching no option
+   * renders the placeholder.
+   */
+  value?: string | undefined;
+
+  /** Initial value when uncontrolled. */
+  defaultValue?: string | undefined;
+
+  /** Called with the newly selected value. */
+  onChange?: ((value: string) => void) | undefined;
+
+  /** Custom trigger content for the selected option (`undefined` when nothing is selected). */
+  renderValue?: ((option: SelectOption | undefined) => ReactNode) | undefined;
+}
+
+/** Multiple selection: an array of values. The list stays open while choosing. */
+export interface SelectMultipleProps {
+  multiple: true;
+  value?: readonly string[] | undefined;
+  defaultValue?: readonly string[] | undefined;
+  onChange?: ((value: string[]) => void) | undefined;
+  /** Custom trigger content for the selected options, in option order. */
+  renderValue?: ((options: SelectOption[]) => ReactNode) | undefined;
+}
+
 export interface SelectOwnProps {
   /**
    * Visible label, rendered as a real `<label for>` above the trigger.
@@ -85,29 +123,6 @@ export interface SelectOwnProps {
 
   /** The options. Groups may be nested one level deep. */
   options: readonly SelectItem[];
-
-  /**
-   * Controlled selected value. `undefined` means uncontrolled.
-   *
-   * A value matching no option renders the placeholder, which is the documented behaviour:
-   * "If
-   * the given value does not match any existing option, no option will be selected and the Select
-   * component will be displayed as empty."
-   */
-  value?: string | undefined;
-
-  /** Initial value when uncontrolled. */
-  defaultValue?: string | undefined;
-
-  /**
-   * Called with the newly selected value.
-   *
-   * Typed rather than an event handler, unlike `Textbox` and `Switch`, because a Select has no
-   * meaningful change *event* to hand back: the native event is the trigger's `click` or the
-   * listbox's `keydown`, and neither says which option was chosen. A value is the only thing a
-   * consumer needs.
-   */
-  onChange?: ((value: string) => void) | undefined;
 
   /** Text shown when no option is selected. Also the accessible name of the listbox. */
   placeholder?: string | undefined;
@@ -223,6 +238,22 @@ export interface SelectOwnProps {
   /** Rendered inside the trigger, after the value. */
   endAdornment?: ReactNode | undefined;
 
+  /**
+   * Maximum height of the open list, as a CSS length or a number of pixels. Longer lists scroll.
+   *
+   * @default "18rem"
+   */
+  menuMaxHeight?: string | number | undefined;
+
+  /** Extra class names on the popup surface (shorthand for `classNames.popup`). */
+  popupClassName?: string | undefined;
+
+  /** Extra class names per part. */
+  classNames?: PartClassNames<SelectPart> | undefined;
+
+  /** Native attributes per part. */
+  slotProps?: PartSlotProps<SelectPart> | undefined;
+
   /** Merged onto the component root, never onto the trigger. */
   className?: string | undefined;
 
@@ -247,7 +278,15 @@ export interface SelectOwnProps {
  * meaningless, since a `<button>` fires none.
  */
 export type SelectProps = SelectOwnProps &
+  (SelectSingleProps | SelectMultipleProps) &
   Omit<
     ButtonHTMLAttributes<HTMLButtonElement>,
-    keyof SelectOwnProps | "children" | "className" | "style" | "type" | "value"
+    | keyof SelectOwnProps
+    | keyof SelectSingleProps
+    | "children"
+    | "className"
+    | "style"
+    | "type"
+    | "value"
+    | "defaultValue"
   >;

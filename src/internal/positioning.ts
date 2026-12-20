@@ -94,7 +94,7 @@ export interface ComputePositionOptions {
   /** Minimum gap to the viewport edge. */
   viewportPadding: number;
   /** Cross-axis alignment. `stretch` pins the inline edges and skips arrow placement. */
-  align: "center" | "stretch";
+  align: "center" | "stretch" | "start" | "end";
   /** `"rtl"` resolves `start` / `end` to the physical left / right. */
   direction: "ltr" | "rtl";
 }
@@ -180,6 +180,15 @@ export function computeOverlayPosition({
         return { top, left: anchorRect.left + anchorRect.width / 2 - surfaceWidth / 2 };
       }
 
+      // `start` / `end` line the surface's inline edge up with the anchor's, mirrored in RTL.
+      const endAligned = (align === "end") !== (direction === "rtl");
+      if (align === "start" || align === "end") {
+        return {
+          top,
+          left: endAligned ? anchorRect.right - surfaceWidth : anchorRect.left,
+        };
+      }
+
       /*
        * `stretch` pins the surface's inline-start edge to the anchor's, which is the
        * physical right edge in RTL. That is what makes a stretched dropdown in an RTL
@@ -194,6 +203,8 @@ export function computeOverlayPosition({
     if (align === "center") {
       return { top: anchorRect.top + anchorRect.height / 2 - surfaceHeight / 2, left };
     }
+
+    if (align === "end") return { top: anchorRect.bottom - surfaceHeight, left };
 
     // Stretched beside the anchor: the block-start edge lines up. The block axis has no
     // direction of its own to mirror.

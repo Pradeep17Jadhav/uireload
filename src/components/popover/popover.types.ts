@@ -35,7 +35,7 @@ export type PopoverPlacement = "top" | "bottom" | "start" | "end";
  * `placement="bottom" align="end"` is the same request as `placement="bottom"`, and
  * accepting both would let them disagree.
  */
-export type PopoverAlign = "center" | "stretch";
+export type PopoverAlign = "center" | "stretch" | "start" | "end";
 
 /**
  * Why the popover closed.
@@ -95,7 +95,8 @@ export interface PopoverOwnProps {
   placement?: PopoverPlacement | undefined;
 
   /**
-   * Alignment along the cross axis.
+   * Alignment along the cross axis: centred, stretched to the anchor, or lined up with its
+   * start or end edge (mirrored in RTL).
    *
    * @default "center"
    */

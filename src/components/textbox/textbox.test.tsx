@@ -918,3 +918,67 @@ describe("Textbox: direction and scheme", () => {
     }
   });
 });
+
+describe("Textbox: 0.4.0 additions", () => {
+  it("floats the label for date types, which always show a format hint", () => {
+    const { container } = render(<Textbox id="d" label="Date" type="date" variant="outlined" />);
+    expect(container.querySelector(".uir-textbox")).toHaveAttribute("data-populated", "");
+    expect(container.querySelector("input")).toHaveAttribute("type", "date");
+  });
+
+  it("reserves the helper row when asked, hidden from assistive technology", () => {
+    const { container, rerender } = render(<Textbox id="r" label="Name" reserveHelperSpace />);
+    const reserved = container.querySelector(".uir-textbox__helper");
+    expect(reserved).toHaveAttribute("data-reserved", "");
+    expect(reserved).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector("input")).not.toHaveAttribute("aria-describedby");
+
+    rerender(<Textbox id="r" label="Name" reserveHelperSpace helperText="Too short" />);
+    expect(container.querySelector(".uir-textbox__helper")).not.toHaveAttribute("data-reserved");
+    expect(container.querySelector("input")).toHaveAttribute("aria-describedby", "r-helper");
+  });
+
+  it("auto-sizes a multiline field between minRows and maxRows", () => {
+    const { container } = render(
+      <Textbox id="a" label="Notes" multiline minRows={2} maxRows={6} defaultValue="x" />
+    );
+    const textarea = container.querySelector("textarea")!;
+    expect(container.querySelector(".uir-textbox")).toHaveAttribute("data-autosize", "");
+    expect(textarea).toHaveAttribute("rows", "2");
+    expect(textarea.style.height).toMatch(/px$/);
+  });
+
+  it("keeps actions in the accessibility tree and adornments out of it", () => {
+    render(
+      <Textbox
+        id="p"
+        label="Password"
+        endAdornment={<span data-testid="unit">kg</span>}
+        endAction={<button type="button">Show</button>}
+      />
+    );
+    expect(
+      screen.getByRole("button", { name: "Show" }).closest(".uir-textbox__action")
+    ).not.toBeNull();
+    expect(screen.getByTestId("unit").parentElement).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("puts slotProps.input on the input and classNames on the parts", () => {
+    const { container } = render(
+      <Textbox
+        id="s"
+        label="Search"
+        classNames={{ root: "r", control: "c", input: "i", label: "l" }}
+        slotProps={{
+          input: { "data-testid": "field", inputMode: "numeric" },
+          root: { "data-testid": "root" },
+        }}
+      />
+    );
+    expect(screen.getByTestId("field")).toHaveClass("uir-textbox__input", "i");
+    expect(screen.getByTestId("field")).toHaveAttribute("inputmode", "numeric");
+    expect(screen.getByTestId("root")).toHaveClass("uir-textbox", "r");
+    expect(container.querySelector(".uir-textbox__control")).toHaveClass("c");
+    expect(container.querySelector("label")).toHaveClass("l");
+  });
+});

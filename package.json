@@ -80,6 +80,16 @@
         "default": "./dist/components/button/index.cjs"
       }
     },
+    "./components/calendar": {
+      "import": {
+        "types": "./dist/components/calendar/index.d.ts",
+        "default": "./dist/components/calendar/index.js"
+      },
+      "require": {
+        "types": "./dist/components/calendar/index.d.cts",
+        "default": "./dist/components/calendar/index.cjs"
+      }
+    },
     "./components/checkbox": {
       "import": {
         "types": "./dist/components/checkbox/index.d.ts",
@@ -98,6 +108,26 @@
       "require": {
         "types": "./dist/components/chip/index.d.cts",
         "default": "./dist/components/chip/index.cjs"
+      }
+    },
+    "./components/combobox": {
+      "import": {
+        "types": "./dist/components/combobox/index.d.ts",
+        "default": "./dist/components/combobox/index.js"
+      },
+      "require": {
+        "types": "./dist/components/combobox/index.d.cts",
+        "default": "./dist/components/combobox/index.cjs"
+      }
+    },
+    "./components/date-field": {
+      "import": {
+        "types": "./dist/components/date-field/index.d.ts",
+        "default": "./dist/components/date-field/index.js"
+      },
+      "require": {
+        "types": "./dist/components/date-field/index.d.cts",
+        "default": "./dist/components/date-field/index.cjs"
       }
     },
     "./components/dialog": {
@@ -128,6 +158,16 @@
       "require": {
         "types": "./dist/components/drawer/index.d.cts",
         "default": "./dist/components/drawer/index.cjs"
+      }
+    },
+    "./components/form-field": {
+      "import": {
+        "types": "./dist/components/form-field/index.d.ts",
+        "default": "./dist/components/form-field/index.js"
+      },
+      "require": {
+        "types": "./dist/components/form-field/index.d.cts",
+        "default": "./dist/components/form-field/index.cjs"
       }
     },
     "./components/icon": {
@@ -178,6 +218,16 @@
       "require": {
         "types": "./dist/components/menu/index.d.cts",
         "default": "./dist/components/menu/index.cjs"
+      }
+    },
+    "./components/month-picker": {
+      "import": {
+        "types": "./dist/components/month-picker/index.d.ts",
+        "default": "./dist/components/month-picker/index.js"
+      },
+      "require": {
+        "types": "./dist/components/month-picker/index.d.cts",
+        "default": "./dist/components/month-picker/index.cjs"
       }
     },
     "./components/navbar": {
@@ -388,11 +438,20 @@
       "components/button": [
         "./dist/components/button/index.d.ts"
       ],
+      "components/calendar": [
+        "./dist/components/calendar/index.d.ts"
+      ],
       "components/checkbox": [
         "./dist/components/checkbox/index.d.ts"
       ],
       "components/chip": [
         "./dist/components/chip/index.d.ts"
+      ],
+      "components/combobox": [
+        "./dist/components/combobox/index.d.ts"
+      ],
+      "components/date-field": [
+        "./dist/components/date-field/index.d.ts"
       ],
       "components/dialog": [
         "./dist/components/dialog/index.d.ts"
@@ -402,6 +461,9 @@
       ],
       "components/drawer": [
         "./dist/components/drawer/index.d.ts"
+      ],
+      "components/form-field": [
+        "./dist/components/form-field/index.d.ts"
       ],
       "components/icon": [
         "./dist/components/icon/index.d.ts"
@@ -417,6 +479,9 @@
       ],
       "components/menu": [
         "./dist/components/menu/index.d.ts"
+      ],
+      "components/month-picker": [
+        "./dist/components/month-picker/index.d.ts"
       ],
       "components/navbar": [
         "./dist/components/navbar/index.d.ts"

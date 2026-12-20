@@ -797,6 +797,59 @@ already rejected for `TabBar` on the same grounds. `ariaSetsize` / `ariaPosinset
 (`@ui5/webcomponents-fiori/dist/Wizard.d.ts`) - the strip is an `<ol>`, which already gives a screen
 reader the position and the count; the explicit attributes would say it twice.
 
+### Icon - `src/components/icon/`
+
+| Concern               | Source                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------- |
+| Generic wrapper       | `@mui/material/SvgIcon/SvgIcon.d.ts` — children as path data, `viewBox`, `titleAccess`                  |
+| Factory               | `@mui/material/utils/createSvgIcon.d.ts` — `createSvgIcon(path, displayName)`                           |
+| Decorative by default | `@ui5/webcomponents/dist/Icon.d.ts` — `mode` (`Image` / `Decorative` / `Interactive`), `accessibleName` |
+
+### FormField, Label, HelperText - `src/components/form-field/`
+
+| Concern          | Source                                                                                                                        |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Field context    | `@mui/material/FormControl/FormControl.d.ts` — `required`, `error`, `disabled` shared with descendants                        |
+| Label            | `@mui/material/FormLabel/FormLabel.d.ts`; `@ui5/webcomponents/dist/Label.d.ts` — `for`, `required`, `showColon` (not adopted) |
+| Description      | `@mui/material/FormHelperText/FormHelperText.d.ts` — `error`                                                                  |
+| Render-prop form | Own design: spreads `id`, `aria-describedby`, `aria-invalid` onto any control                                                 |
+
+### Combobox - `src/components/combobox/`
+
+| Concern            | Source                                                                                                                                                                                 |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prop decomposition | `@mui/material/useAutocomplete/useAutocomplete.d.ts` — `getOptionLabel`, `isOptionEqualToValue`, `filterOptions`, `openOnFocus`, `autoHighlight`, `freeSolo` (here `allowCustomValue`) |
+| Input text model   | `@mui/material/useAutocomplete/useAutocomplete.d.ts` — `inputValue`, `onInputChange` with a reason                                                                                     |
+| Filter vs value    | `@ui5/webcomponents/dist/ComboBox.d.ts` — `filterValue` distinct from `value`                                                                                                          |
+| Loading row        | `@ui5/webcomponents/dist/ComboBox.d.ts` — `loading`                                                                                                                                    |
+| Keyboard and ARIA  | WAI-ARIA APG, editable combobox with list autocomplete; `aria-activedescendant`                                                                                                        |
+
+### Calendar - `src/components/calendar/`
+
+| Concern           | Source                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------ |
+| Views             | `@ui5/webcomponents/dist/Calendar.d.ts` — day, month and year pickers, `_currentPickerDOM`       |
+| Disabled days     | `@ui5/webcomponents/dist/Calendar.d.ts` — `disabledDates`; MUI X `shouldDisableDate` (prop name) |
+| Range             | `@ui5/webcomponents/dist/DatePicker.d.ts` — `minDate`, `maxDate`                                 |
+| Week start        | `Intl.Locale` week info; UI5 `firstDayOfWeek` (concept)                                          |
+| Keyboard and ARIA | WAI-ARIA APG date picker dialog: grid, roving tab stop, Page keys                                |
+
+### DateField - `src/components/date-field/`
+
+| Concern            | Source                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Value vs display   | `@ui5/webcomponents/dist/DatePicker.d.ts` — `valueFormat` vs `displayFormat`; ISO value, patterned display |
+| Placeholder        | `@ui5/webcomponents/dist/DatePicker.d.ts` — the display format is the placeholder                          |
+| Invalid typed text | `@ui5/webcomponents/dist/DatePicker.d.ts` — `isValid`, value state on bad input                            |
+| Views / `openTo`   | MoneyReload's month pickers (`views`, `openTo="year"`, `format="MMMM YYYY"`)                               |
+
+### MonthPicker - `src/components/month-picker/`
+
+| Concern     | Source                                                                    |
+| ----------- | ------------------------------------------------------------------------- |
+| Month grid  | `@ui5/webcomponents/dist/MonthPicker.d.ts` — twelve months, three per row |
+| Composition | `DateField` at month granularity, so typing and popup behave the same     |
+
 ### Foundations - `src/foundations.ts`, `src/theme/tokens.css`, `docs/foundations.md`
 
 | Concern               | Source                                                                                                   |

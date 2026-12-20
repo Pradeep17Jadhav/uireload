@@ -1,0 +1,76 @@
+# DateField
+
+A date input you can type into, with a calendar popup. Values in and out are ISO strings
+(`YYYY-MM-DD`); the display defaults to `DD/MM/YYYY` and is configurable. No date library.
+`MonthPicker` is this component at month granularity.
+
+```tsx
+<DateField label="Payment date" value={date} onChange={setDate} max="2026-12-31" />
+<DateField label="Due" format="YYYY-MM-DD" name="due" />
+```
+
+## Design notes
+
+The text is the source of truth while typing: `onChange` fires with ISO as soon as the text
+is a complete, valid, in-range date (a four-digit year is needed while typing), and with
+`null` when the field is emptied. On blur the text is re-formatted, or, if it is not a date,
+the field is marked invalid with a message saying which format to use. The popup is the
+`Calendar` surface in a `Popover`. Provenance is recorded in `docs/references.md`.
+
+Typing is lenient: any separator works (`7-3-2026`, `07.03.2026`), so do digits run together
+(`07032026`), and a two-digit year is read as 20YY on blur.
+
+## Props
+
+| Prop                                          | Type                              | Default        | Notes                                                         |
+| --------------------------------------------- | --------------------------------- | -------------- | ------------------------------------------------------------- |
+| `value` / `defaultValue`                      | `string \| null`                  | `null`         | ISO. `""` is treated as empty.                                |
+| `onChange`                                    | `(value: string \| null) => void` | —              |                                                               |
+| `format`                                      | `string`                          | `"DD/MM/YYYY"` | `DD D MM M MMM MMMM YYYY YY`.                                 |
+| `granularity`                                 | `"day" \| "month"`                | `"day"`        | Prefer `MonthPicker` for months.                              |
+| `min` / `max`                                 | `string`                          | —              | ISO.                                                          |
+| `shouldDisableDate`                           | `(iso) => boolean`                | —              |                                                               |
+| `locale` / `weekStartsOn`                     |                                   | browser        | As on `Calendar`.                                             |
+| `openTo`                                      | `"day" \| "month" \| "year"`      | first view     |                                                               |
+| `closeOnSelect`                               | `boolean`                         | `true`         |                                                               |
+| `label`, `helperText`                         | `ReactNode`                       | —              |                                                               |
+| `invalidDateText`                             | `ReactNode`                       | localised      | Replaces the helper while the text is not a date.             |
+| `invalid`, `required`, `disabled`, `readOnly` | `boolean`                         | `false`        | Read from an enclosing `FormField` when unset.                |
+| `size`                                        | `"sm" \| "md" \| "lg"`            | `"md"`         |                                                               |
+| `fullWidth`                                   | `boolean`                         | `false`        |                                                               |
+| `name`                                        | `string`                          | —              | Submits the ISO value through a hidden input.                 |
+| `classNames` / `slotProps`                    | per part                          | —              | root, label, control, input, button, helper, popup, calendar. |
+
+Other input attributes go to the text `<input>`.
+
+## Keyboard
+
+| Key               | Action                  |
+| ----------------- | ----------------------- |
+| `Alt`+`ArrowDown` | Opens the calendar.     |
+| `Enter`           | Commits the typed text. |
+| `Escape`          | Closes the calendar.    |
+
+Inside the calendar, see `Calendar`. Picking returns focus to the input.
+
+## CSS contract
+
+```
+.uir-date-field            data-size, data-granularity, data-open, data-invalid,
+                           data-disabled, data-full-width
+.uir-date-field__label
+.uir-date-field__control   the box; focus ring via :focus-within
+.uir-date-field__input
+.uir-date-field__button    opens the calendar
+.uir-date-field__helper
+.uir-date-field__popover   the Popover surface, holding .uir-calendar
+```
+
+Tokens (read, never declared): `--uir-date-field-border`, `--uir-date-field-border-hover`,
+`--uir-date-field-ring`, `--uir-date-field-fill`, `--uir-date-field-radius`.
+
+## Accessibility
+
+- A real text input with a `<label for>`, so typing works with any assistive technology.
+- The button has `aria-haspopup="dialog"` and `aria-expanded`, and a localised name.
+- The format message is announced politely when the text is rejected.

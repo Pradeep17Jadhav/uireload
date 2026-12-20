@@ -1,0 +1,173 @@
+import { useState } from "react";
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+import { Combobox, type ComboboxOption } from "uireload/components/combobox";
+
+const FRUIT: ComboboxOption[] = [
+  { value: "apple", label: "Apple" },
+  { value: "banana", label: "Banana" },
+  { value: "cherry", label: "Cherry", disabled: true },
+  { value: "creme", label: "Crème brûlée", description: "Dessert" },
+];
+
+function input() {
+  return screen.getByRole("combobox");
+}
+
+describe("Combobox", () => {
+  it("is an ARIA combobox wired to its listbox", async () => {
+    render(<Combobox id="f" label="Fruit" options={FRUIT} />);
+    expect(input()).toHaveAttribute("aria-expanded", "false");
+    expect(input()).toHaveAttribute("aria-autocomplete", "list");
+    await userEvent.click(input());
+    expect(input()).toHaveAttribute("aria-expanded", "true");
+    expect(input()).toHaveAttribute("aria-controls", "f-listbox");
+    expect(screen.getAllByRole("option")).toHaveLength(4);
+  });
+
+  it("filters as you type, ignoring case and accents, and picks with Enter", async () => {
+    const onChange = vi.fn();
+    render(<Combobox id="f" label="Fruit" options={FRUIT} onChange={onChange} />);
+    await userEvent.type(input(), "CREME");
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    expect(input()).toHaveAttribute("aria-activedescendant", "f-option-0");
+    await userEvent.keyboard("{Enter}");
+    expect(onChange).toHaveBeenCalledWith(FRUIT[3]);
+    expect(input()).toHaveValue("Crème brûlée");
+    expect(input()).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("moves with the arrows and skips disabled options", async () => {
+    const onChange = vi.fn();
+    render(<Combobox id="f" label="Fruit" options={FRUIT} onChange={onChange} />);
+    input().focus();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(input()).toHaveAttribute("aria-activedescendant", "f-option-0");
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    expect(input()).toHaveAttribute("aria-activedescendant", "f-option-3");
+    await userEvent.keyboard("{ArrowUp}");
+    expect(input()).toHaveAttribute("aria-activedescendant", "f-option-1");
+    await userEvent.keyboard("{Enter}");
+    expect(onChange).toHaveBeenCalledWith(FRUIT[1]);
+  });
+
+  it("selects with a click and shows a selected state", async () => {
+    render(<Combobox id="f" label="Fruit" options={FRUIT} defaultValue={FRUIT[0]} />);
+    expect(input()).toHaveValue("Apple");
+    await userEvent.click(input());
+    expect(screen.getByRole("option", { name: "Apple" })).toHaveAttribute("aria-selected", "true");
+    await userEvent.click(screen.getByRole("option", { name: "Banana" }));
+    expect(input()).toHaveValue("Banana");
+  });
+
+  it("puts the label back on blur unless custom values are allowed", async () => {
+    const { unmount } = render(
+      <>
+        <Combobox id="f" label="Fruit" options={FRUIT} defaultValue={FRUIT[0]} />
+        <button type="button">next</button>
+      </>
+    );
+    await userEvent.clear(input());
+    await userEvent.type(input(), "zzz");
+    await userEvent.click(screen.getByRole("button", { name: "next" }));
+    expect(input()).toHaveValue("Apple");
+    unmount();
+
+    const onInputChange = vi.fn();
+    render(
+      <>
+        <Combobox
+          id="g"
+          label="Symbol"
+          options={FRUIT}
+          allowCustomValue
+          onInputChange={onInputChange}
+        />
+        <button type="button">next</button>
+      </>
+    );
+    await userEvent.type(input(), "TCS");
+    await userEvent.click(screen.getByRole("button", { name: "next" }));
+    expect(input()).toHaveValue("TCS");
+    expect(onInputChange).toHaveBeenLastCalledWith("TCS", "input");
+  });
+
+  it("clears with Escape when closed and with the clear button", async () => {
+    const onChange = vi.fn();
+    render(
+      <Combobox id="f" label="Fruit" options={FRUIT} defaultValue={FRUIT[1]} onChange={onChange} />
+    );
+    input().focus();
+    await userEvent.keyboard("{Escape}");
+    expect(onChange).toHaveBeenLastCalledWith(null);
+    expect(input()).toHaveValue("");
+
+    await userEvent.type(input(), "App");
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(input()).toHaveValue("");
+  });
+
+  it("shows no-options and loading rows", async () => {
+    const { rerender } = render(<Combobox id="f" label="Fruit" options={FRUIT} />);
+    await userEvent.type(input(), "xyz");
+    expect(screen.getByText("No options")).toBeInTheDocument();
+    rerender(<Combobox id="f" label="Fruit" options={[]} loading />);
+    expect(screen.getByText("Loading")).toBeInTheDocument();
+  });
+
+  it("works with arbitrary objects, custom rendering and server-side filtering", async () => {
+    interface Stock {
+      symbol: string;
+      exchange: string;
+    }
+    const stocks: Stock[] = [
+      { symbol: "TCS", exchange: "NSE" },
+      { symbol: "INFY", exchange: "BSE" },
+    ];
+    function Harness() {
+      const [value, setValue] = useState<Stock | null>(null);
+      return (
+        <>
+          <Combobox<Stock>
+            id="s"
+            label="Stock"
+            options={stocks}
+            value={value}
+            onChange={setValue}
+            getOptionLabel={(o) => o.symbol}
+            getOptionKey={(o) => `${o.exchange}:${o.symbol}`}
+            filterOptions={(items) => items}
+            renderOption={(o) => (
+              <span>
+                <strong>{o.symbol}</strong> {o.exchange}
+              </span>
+            )}
+          />
+          <output>{value?.exchange ?? "none"}</output>
+        </>
+      );
+    }
+    render(<Harness />);
+    await userEvent.type(input(), "zz");
+    expect(screen.getAllByRole("option")).toHaveLength(2);
+    await userEvent.click(screen.getByText("BSE"));
+    expect(screen.getByRole("status")).toHaveTextContent("BSE");
+    expect(input()).toHaveValue("INFY");
+  });
+
+  it("opens on focus when asked, and caps the menu height", async () => {
+    render(<Combobox id="f" label="Fruit" options={FRUIT} openOnFocus menuMaxHeight={100} />);
+    act(() => input().focus());
+    expect(screen.getByRole("listbox").style.maxBlockSize).toBe("100px");
+    await userEvent.keyboard("{Escape}");
+    expect(input()).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("does nothing when disabled", () => {
+    render(<Combobox id="f" label="Fruit" options={FRUIT} disabled />);
+    expect(input()).toBeDisabled();
+    expect(screen.queryByRole("listbox")).toBeNull();
+  });
+});

@@ -9,7 +9,14 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Button } from "uireload/components/button";
-import { Select, type SelectItem } from "uireload/components/select";
+import { Select, type SelectItem, type SelectProps } from "uireload/components/select";
+import AccountCircleOutlined from "uireload/icons/AccountCircleOutlined";
+import Flight from "uireload/icons/FlightOutlined";
+import HomeOutlined from "uireload/icons/HomeOutlined";
+
+/** The single-value form, so story args keep one `value` type. */
+type SingleSelectProps = Extract<SelectProps, { multiple?: false | undefined }>;
+const SingleSelect = Select as (props: SingleSelectProps) => ReturnType<typeof Select>;
 import { Switch } from "uireload/components/switch";
 
 const CITIES: SelectItem[] = [
@@ -38,7 +45,7 @@ const TIMEZONES: SelectItem[] = [
 
 const meta = {
   title: "Components/Select",
-  component: Select,
+  component: SingleSelect,
   parameters: {
     layout: "fullWidth",
   },
@@ -73,7 +80,7 @@ const meta = {
     tone: "neutral",
     fullWidth: false,
   },
-} satisfies Meta<typeof Select>;
+} satisfies Meta<typeof SingleSelect>;
 
 export default meta;
 
@@ -97,7 +104,7 @@ export const Default: Story = {
 
     return (
       <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-        <Select {...args} value={region} onChange={setRegion} />
+        <SingleSelect {...args} value={region} onChange={setRegion} />
         <p style={{ color: "var(--uir-text-muted)", marginTop: "var(--uir-space)" }}>
           Selected: <code>{region}</code>
         </p>
@@ -121,7 +128,7 @@ export const WithGroups: Story = {
 
     return (
       <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-        <Select {...args} value={state} onChange={setState} />
+        <SingleSelect {...args} value={state} onChange={setState} />
       </div>
     );
   },
@@ -145,7 +152,7 @@ export const WithDisabledOptions: Story = {
 
     return (
       <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-        <Select {...args} value={region} onChange={setRegion} />
+        <SingleSelect {...args} value={region} onChange={setRegion} />
       </div>
     );
   },
@@ -168,7 +175,7 @@ export const Invalid: Story = {
   },
   render: (args) => (
     <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-      <Select {...args} />
+      <SingleSelect {...args} />
     </div>
   ),
 };
@@ -185,7 +192,7 @@ export const Required: Story = {
   args: { required: true, helperText: "Used for billing." },
   render: (args) => (
     <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-      <Select {...args} />
+      <SingleSelect {...args} />
     </div>
   ),
 };
@@ -195,9 +202,10 @@ export const Sizes: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", maxWidth: "24rem", padding: "2rem" }}>
       {(["sm", "md", "lg"] as const).map((size) => (
-        <Select
+        <SingleSelect
           key={size}
           {...args}
+
           size={size}
           label={`Region (${size})`}
           id={`size-${size}`}
@@ -215,9 +223,10 @@ export const VariantsAndTones: Story = {
       {(["ghost", "outline", "soft", "solid"] as const).map((variant) =>
         (["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
           (tone, index) => (
-            <Select
+            <SingleSelect
               key={`${variant}-${tone}`}
               {...args}
+
               variant={variant}
               tone={tone}
               label={`${variant} / ${tone}`}
@@ -244,7 +253,7 @@ export const Disabled: Story = {
   args: { disabled: true, helperText: "Managed by your organisation." },
   render: (args) => (
     <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-      <Select {...args} />
+      <SingleSelect {...args} />
     </div>
   ),
 };
@@ -259,7 +268,7 @@ export const InAForm: Story = {
   args: { name: "region", defaultValue: "dub", label: "Region", required: true },
   render: (args) => (
     <form style={{ display: "grid", gap: "var(--uir-space)", maxWidth: "24rem", padding: "2rem" }}>
-      <Select {...args} />
+      <SingleSelect {...args} />
       <div style={{ display: "flex", gap: "var(--uir-space)" }}>
         <Button variant="ghost" type="reset">
           Reset
@@ -292,7 +301,7 @@ export const Typeahead: Story = {
           with it.
         </p>
         <div style={{ maxWidth: "24rem" }}>
-          <Select {...args} value={region} onChange={setRegion} />
+          <SingleSelect {...args} value={region} onChange={setRegion} />
         </div>
       </div>
     );
@@ -330,7 +339,7 @@ export const RichOptionContent: Story = {
   },
   render: (args) => (
     <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-      <Select {...args} />
+      <SingleSelect {...args} />
     </div>
   ),
 };
@@ -346,7 +355,7 @@ export const WithASummary: Story = {
 
     return (
       <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-        <Select {...args} value={region} onChange={setRegion} />
+        <SingleSelect {...args} value={region} onChange={setRegion} />
         <p
           id="summary-region-hint"
           style={{ color: "var(--uir-text-muted)", marginTop: "var(--uir-space)" }}
@@ -376,7 +385,49 @@ export const HighContrastRtl: Story = {
   args: { options: CITIES, defaultValue: "ber", label: "منطقة النشر" },
   render: (args) => (
     <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-      <Select {...args} />
+      <SingleSelect {...args} />
+    </div>
+  ),
+};
+
+/** Several values. The list stays open while choosing; the trigger lists the choices. */
+export const Multiple: Story = {
+  render: function Render(args) {
+    const [values, setValues] = useState<string[]>(["ams", "fra"]);
+    const {
+      value: _value,
+      defaultValue: _default,
+      onChange: _onChange,
+      renderValue: _rv,
+      ...rest
+    } = args;
+
+    return (
+      <div style={{ maxWidth: "24rem", padding: "2rem" }}>
+        <Select {...rest} multiple value={values} onChange={setValues} menuMaxHeight={240} />
+      </div>
+    );
+  },
+};
+
+/** Rich options: a leading icon per option and a custom trigger rendering. */
+export const RichOptions: Story = {
+  render: (args) => (
+    <div style={{ maxWidth: "24rem", padding: "2rem" }}>
+      <SingleSelect
+        {...args}
+        id="rich"
+        label="Category"
+        defaultValue="travel"
+        options={[
+          { value: "home", label: "Home", icon: <HomeOutlined /> },
+          { value: "travel", label: "Travel", icon: <Flight />, children: "Flights, hotels" },
+          { value: "people", label: "People", icon: <AccountCircleOutlined /> },
+        ]}
+        renderValue={(option) =>
+          option === undefined ? "Pick one" : <strong>{option.label}</strong>
+        }
+      />
     </div>
   ),
 };

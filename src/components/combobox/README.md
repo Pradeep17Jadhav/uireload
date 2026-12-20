@@ -1,0 +1,106 @@
+# Combobox
+
+A text input that filters a list of options: autocomplete, typeahead search, or a picker
+for a long list. Generic over the option type, so it takes your own objects.
+
+```tsx
+<Combobox label="Country" options={countries} onChange={setCountry} />
+
+<Combobox<Stock>
+  label="Stock symbol"
+  options={results}
+  loading={loading}
+  allowCustomValue
+  filterOptions={(items) => items}       // server already filtered
+  getOptionLabel={(s) => s.symbol}
+  getOptionKey={(s) => `${s.exchange}:${s.symbol}`}
+  renderOption={(s) => <><strong>{s.symbol}</strong> {s.exchange}</>}
+  onInputChange={(text, reason) => reason === "input" && search(text)}
+  onChange={setStock}
+/>
+```
+
+## Design notes
+
+The keyboard and focus model is the WAI-ARIA APG editable combobox with list autocomplete.
+Focus never leaves the input; the highlighted option is `aria-activedescendant`. The popup
+is composed from `Popover`, non-modal and without autofocus. Provenance is recorded in
+`docs/references.md`.
+
+## Props
+
+| Prop                                                                 | Type                           | Default            | Notes                                                        |
+| -------------------------------------------------------------------- | ------------------------------ | ------------------ | ------------------------------------------------------------ |
+| `options`                                                            | `readonly T[]`                 | —                  | Required.                                                    |
+| `value` / `defaultValue`                                             | `T \| null`                    | `null`             | Controlled / uncontrolled selection.                         |
+| `onChange`                                                           | `(value: T \| null) => void`   | —                  | `null` when cleared.                                         |
+| `inputValue`                                                         | `string`                       | —                  | Controlled text.                                             |
+| `onInputChange`                                                      | `(text, reason) => void`       | —                  | reason: `input`, `select`, `clear`, `reset`.                 |
+| `getOptionLabel`                                                     | `(option) => string`           | `option.label`     |                                                              |
+| `getOptionKey`                                                       | `(option) => string`           | `option.value`     | Used for React keys and equality.                            |
+| `getOptionDisabled`                                                  | `(option) => boolean`          | `option.disabled`  |                                                              |
+| `isOptionEqualToValue`                                               | `(option, value) => boolean`   | key equality       |                                                              |
+| `filterOptions`                                                      | `(options, text) => T[]`       | contains           | Case- and accent-insensitive; matches `description` too.     |
+| `renderOption`                                                       | `(option, state) => ReactNode` | label              | state: `selected`, `active`, `disabled`, `inputValue`.       |
+| `allowCustomValue`                                                   | `boolean`                      | `false`            | Keep typed text on blur.                                     |
+| `loading`                                                            | `boolean`                      | `false`            | Shows `loadingText`.                                         |
+| `noOptionsText` / `loadingText`                                      | `ReactNode`                    | localised          |                                                              |
+| `clearable`                                                          | `boolean`                      | `true`             | Clear button; `Escape` on a closed list clears.              |
+| `openOnFocus`                                                        | `boolean`                      | `false`            |                                                              |
+| `autoHighlight`                                                      | `boolean`                      | `true`             | Typing highlights the first match, so `Enter` picks it.      |
+| `label`, `helperText`, `invalid`, `required`, `disabled`, `readOnly` |                                |                    | Read from an enclosing `FormField` when unset.               |
+| `size`                                                               | `"sm" \| "md" \| "lg"`         | `"md"`             |                                                              |
+| `fullWidth`                                                          | `boolean`                      | `false`            |                                                              |
+| `startAdornment`                                                     | `ReactNode`                    | —                  | Decorative, `aria-hidden`.                                   |
+| `menuMaxHeight`                                                      | `number \| string`             | `min(60vh, 18rem)` |                                                              |
+| `popupClassName`                                                     | `string`                       | —                  |                                                              |
+| `classNames` / `slotProps`                                           | per part                       | —                  | root, label, control, input, helper, popup, listbox, option. |
+
+Other input attributes (`name`, `placeholder`, `autoFocus`, `on*`) go to the `<input>`.
+
+## Keyboard
+
+| Key                | Action                                                       |
+| ------------------ | ------------------------------------------------------------ |
+| `ArrowDown` / `Up` | Opens the list; moves the highlight, skipping disabled ones. |
+| `Alt`+`ArrowDown`  | Opens without moving the highlight.                          |
+| `Alt`+`ArrowUp`    | Closes.                                                      |
+| `Enter`            | Picks the highlighted option.                                |
+| `Escape`           | Closes and restores the text; on a closed list, clears.      |
+| `Tab`              | Closes and settles the text, then moves on.                  |
+
+## CSS contract
+
+```
+.uir-combobox                     data-size, data-open, data-invalid, data-disabled,
+                                  data-full-width, data-loading
+.uir-combobox__label
+.uir-combobox__control            the box; focus ring via :focus-within
+.uir-combobox__input              role="combobox"
+.uir-combobox__clear / __toggle   buttons, out of the tab order
+.uir-combobox__helper
+.uir-combobox__popover            the Popover surface
+.uir-combobox__listbox            role="listbox"
+.uir-combobox__option             role="option"; data-active, data-selected, data-disabled
+.uir-combobox__option-label / __option-description
+.uir-combobox__empty              "No options" / "Loading"
+```
+
+Each option also carries `data-index`.
+
+Tokens (read, never declared): `--uir-combobox-border`, `--uir-combobox-border-hover`,
+`--uir-combobox-ring`, `--uir-combobox-fill`, `--uir-combobox-radius`,
+`--uir-combobox-menu-max-height`, `--uir-combobox-active`.
+
+## Accessibility
+
+- The input has `role="combobox"`, `aria-expanded`, `aria-controls` and
+  `aria-activedescendant`; options have `aria-selected` and `aria-disabled`.
+- The clear and toggle buttons are named from `base-messages.ts` and kept out of the tab
+  order, because every action they offer is on the keyboard already.
+- Selection is shown by weight and an inline-start bar, not by colour alone.
+
+## Gaps
+
+- No multiple selection (chips). Use `Select` with `multiple` for a fixed list.
+- No grouping of options.

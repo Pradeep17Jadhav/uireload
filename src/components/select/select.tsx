@@ -24,6 +24,8 @@ import {
   useControllableState,
   useRovingFocus,
   useDefaultProps,
+  useFieldContext,
+  partProps,
 } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 import { Popover } from "../popover";
@@ -111,25 +113,32 @@ function flatten(items: readonly SelectItem[]): FlatOption[] {
  * ```
  */
 export function Select(inProps: SelectProps) {
+  const field = useFieldContext();
   const props = useDefaultProps("Select", inProps);
   const {
-    id,
+    id = field?.id,
     label,
     options,
+    multiple = false,
     value: valueProp,
     defaultValue,
     onChange,
+    renderValue,
+    menuMaxHeight,
+    popupClassName,
+    classNames,
+    slotProps,
     placeholder = "Select an option",
     helperText,
     size = "md",
     variant = "outline",
     tone = "neutral",
-    invalid = false,
-    disabled = false,
-    required = false,
+    invalid = field?.invalid ?? false,
+    disabled = field?.disabled ?? false,
+    required = field?.required ?? false,
     fullWidth = false,
     closeOnOutsidePress = true,
-    closeOnSelect = true,
+    closeOnSelect = !multiple,
     typeahead = true,
     typeaheadDelay = 1000,
     name,
@@ -143,14 +152,23 @@ export function Select(inProps: SelectProps) {
 
   const flat = useMemo(() => flatten(options), [options]);
 
-  const [selected, setSelected] = useControllableState<string | null>({
-    value: valueProp,
-    // `undefined` must be forwarded as `undefined`, or the Select becomes permanently controlled
-    // with nothing selected and silently ignores `defaultValue`. `null` means "controlled, nothing
-    // selected", which is a real and common state.
-    defaultValue: defaultValue ?? null,
-    onChange: (next) => onChange?.(next ?? ""),
+  /*
+   * One selection model for both modes: an array of values. Single selection is the array of
+   * at most one, which keeps every keyboard path identical between the two. `undefined` is
+   * forwarded as `undefined` so an uncontrolled Select stays uncontrolled.
+   */
+  const toArray = (input: string | readonly string[] | undefined): string[] | undefined =>
+    input === undefined ? undefined : typeof input === "string" ? [input] : [...input];
+
+  const [selectedValues, setSelectedValues] = useControllableState<string[]>({
+    value: toArray(valueProp),
+    defaultValue: toArray(defaultValue) ?? [],
+    onChange: (next) => {
+      if (multiple) (onChange as ((value: string[]) => void) | undefined)?.(next);
+      else (onChange as ((value: string) => void) | undefined)?.(next[0] ?? "");
+    },
   });
+  const selected = selectedValues[0] ?? null;
 
   const [open, setOpen] = useState(false);
   /**
@@ -212,11 +230,10 @@ export function Select(inProps: SelectProps) {
   const typeaheadRef = useRef<{ text: string; at: number }>({ text: "", at: 0 });
 
   const selectedIndex = flat.findIndex((entry) => entry.option.value === selected);
-  const hasSelection = selectedIndex !== -1;
   const hasLabel = isRenderable(label);
   const hasHelper = isRenderable(helperText);
   const helperId = hasHelper && id !== undefined ? `${id}-helper` : undefined;
-  const describedBy = rest["aria-describedby"] ?? helperId;
+  const describedBy = rest["aria-describedby"] ?? helperId ?? field?.helperId;
 
   /*
    * The trigger's accessible name.
@@ -265,11 +282,22 @@ export function Select(inProps: SelectProps) {
       const entry = flat[index];
       if (entry === undefined || entry.option.disabled) return;
 
-      setSelected(entry.option.value);
+      const chosen = entry.option.value;
+      if (multiple) {
+        setSelectedValues(
+          selectedValues.includes(chosen)
+            ? selectedValues.filter((value) => value !== chosen)
+            : flat
+                .map((item) => item.option.value)
+                .filter((value) => value === chosen || selectedValues.includes(value))
+        );
+      } else {
+        setSelectedValues([chosen]);
+      }
       setActiveIndex(index);
       if (closeOnSelect) setOpen(false);
     },
-    [closeOnSelect, flat, setSelected]
+    [closeOnSelect, flat, multiple, selectedValues, setSelectedValues]
   );
 
   /* ---- Opening ------------------------------------------------------- */
@@ -372,7 +400,15 @@ export function Select(inProps: SelectProps) {
 
       if (match === undefined) return;
 
-      setSelected(flat[match]?.option.value ?? "");
+      // Typing commits a single value; with several selectable it only moves the highlight.
+      if (multiple) {
+        indexBeforeOpen.current = selectedIndex;
+        setActiveIndex(match);
+        setOpen(true);
+        return;
+      }
+
+      setSelectedValues([flat[match]?.option.value ?? ""]);
       setActiveIndex(match);
       if (open) closeList();
     },
@@ -381,8 +417,19 @@ export function Select(inProps: SelectProps) {
      * its setter identity is safe in dependency arrays — so it is deliberately absent. Every other
      * dependency here is a value this callback actually reads.
      */
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeIndex, closeList, disabled, enabledIndexes, flat, open, step, typeahead, typeaheadDelay]
+
+    [
+      closeList,
+      disabled,
+      enabledIndexes,
+      flat,
+      multiple,
+      open,
+      selectedIndex,
+      setSelectedValues,
+      typeahead,
+      typeaheadDelay,
+    ]
   );
 
   /**
@@ -523,7 +570,7 @@ export function Select(inProps: SelectProps) {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       if (activeIndex >= 0) select(activeIndex);
-      triggerRef.current?.focus();
+      if (!multiple || event.key === "Enter") triggerRef.current?.focus();
       return;
     }
 
@@ -587,12 +634,40 @@ export function Select(inProps: SelectProps) {
 
   /* ---- Rendering ----------------------------------------------------- */
 
-  const displayText = hasSelection ? (flat[selectedIndex] as FlatOption).option.label : placeholder;
+  const selectedOptions = flat
+    .filter((entry) => selectedValues.includes(entry.option.value))
+    .map((entry) => entry.option);
+  const isEmpty = selectedOptions.length === 0;
+
+  let displayText: ReactNode;
+  if (renderValue !== undefined) {
+    displayText = multiple
+      ? (renderValue as (options: SelectOption[]) => ReactNode)(selectedOptions)
+      : (renderValue as (option: SelectOption | undefined) => ReactNode)(selectedOptions[0]);
+  } else if (isEmpty) {
+    displayText = placeholder;
+  } else if (multiple) {
+    displayText = selectedOptions.map((option, index) => (
+      <span key={option.value}>
+        {index > 0 ? ", " : null}
+        {option.label}
+      </span>
+    ));
+  } else {
+    displayText = (flat[selectedIndex] as FlatOption).option.label;
+  }
+
+  const maxHeight =
+    menuMaxHeight === undefined
+      ? undefined
+      : typeof menuMaxHeight === "number"
+        ? `${menuMaxHeight}px`
+        : menuMaxHeight;
 
   return (
     <div
-      className={cx("uir-select", className)}
-      style={style}
+      {...partProps("root", "uir-select", classNames, slotProps, className)}
+      style={{ ...slotProps?.root?.style, ...style }}
       data-size={size}
       data-variant={variant}
       data-tone={tone}
@@ -600,10 +675,15 @@ export function Select(inProps: SelectProps) {
       data-disabled={disabled ? "" : undefined}
       data-required={required ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
-      data-empty={hasSelection ? undefined : ""}
+      data-empty={isEmpty ? "" : undefined}
+      data-multiple={multiple ? "" : undefined}
     >
       {hasLabel ? (
-        <label className="uir-select__label" id={labelId} htmlFor={id}>
+        <label
+          {...partProps("label", "uir-select__label", classNames, slotProps)}
+          id={labelId}
+          htmlFor={id}
+        >
           {label}
           {required ? (
             <>
@@ -625,10 +705,10 @@ export function Select(inProps: SelectProps) {
       */}
       <button
         {...rest}
+        {...partProps("trigger", "uir-select__trigger", classNames, slotProps)}
         ref={attachTrigger}
         id={id}
         type="button"
-        className="uir-select__trigger"
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -650,7 +730,9 @@ export function Select(inProps: SelectProps) {
           </span>
         ) : null}
 
-        <span className="uir-select__value">{displayText}</span>
+        <span {...partProps("value", "uir-select__value", classNames, slotProps)}>
+          {displayText}
+        </span>
 
         {isRenderable(endAdornment) ? (
           <span className="uir-select__adornment uir-select__adornment--end" aria-hidden="true">
@@ -671,12 +753,16 @@ export function Select(inProps: SelectProps) {
         so the form actually receives it
         behaviour, reached through the one element the platform offers.
       */}
-      {name === undefined ? null : (
+      {name === undefined ? null : multiple ? (
+        selectedValues.map((value) => (
+          <input key={value} type="hidden" name={name} value={value} disabled={disabled} readOnly />
+        ))
+      ) : (
         <input type="hidden" name={name} value={selected ?? ""} disabled={disabled} readOnly />
       )}
 
       {hasHelper ? (
-        <div className="uir-select__helper" id={helperId}>
+        <div {...partProps("helper", "uir-select__helper", classNames, slotProps)} id={helperId}>
           {helperText}
         </div>
       ) : null}
@@ -702,7 +788,7 @@ export function Select(inProps: SelectProps) {
         placement="bottom"
         align="stretch"
         id={id === undefined ? undefined : `${id}-listbox`}
-        className="uir-select__popover"
+        className={cx("uir-select__popover", popupClassName, classNames?.popup)}
         closeOnEscape={false}
         closeOnOutsidePress={closeOnOutsidePress}
         closeOnAnchorOutOfView
@@ -710,9 +796,15 @@ export function Select(inProps: SelectProps) {
         label={typeof label === "string" ? label : undefined}
       >
         <div
+          {...partProps("listbox", "uir-select__listbox", classNames, slotProps)}
+          style={
+            maxHeight === undefined
+              ? slotProps?.listbox?.style
+              : { ...slotProps?.listbox?.style, maxBlockSize: maxHeight }
+          }
           ref={attachListbox}
-          className="uir-select__listbox"
           role="listbox"
+          aria-multiselectable={multiple || undefined}
           aria-labelledby={labelledBy}
           onKeyDown={onListboxKeyDown}
           onClick={(event) => {
@@ -757,14 +849,14 @@ export function Select(inProps: SelectProps) {
   /** One option. Declared inside the component so it closes over `flat` and `activeIndex`. */
   function renderOption(option: SelectOption) {
     const index = flat.findIndex((entry) => entry.option.value === option.value);
-    const isSelected = option.value === selected;
+    const isSelected = selectedValues.includes(option.value);
     const isActive = index === activeIndex;
 
     return (
       <div
         key={option.value}
+        {...partProps("option", "uir-select__option", classNames, slotProps)}
         role="option"
-        className="uir-select__option"
         aria-selected={isSelected}
         aria-disabled={option.disabled || undefined}
         tabIndex={isActive ? 0 : -1}
@@ -773,6 +865,12 @@ export function Select(inProps: SelectProps) {
         data-selected={isSelected ? "" : undefined}
         data-disabled={option.disabled ? "" : undefined}
       >
+        {multiple ? <span className="uir-select__check" aria-hidden="true" /> : null}
+        {isRenderable(option.icon) ? (
+          <span className="uir-select__option-icon" aria-hidden="true">
+            {option.icon}
+          </span>
+        ) : null}
         <span className="uir-select__option-label">
           {option.label}
           {isRenderable(option.children) ? (

@@ -315,7 +315,7 @@
      * Bounded so a list of two hundred options cannot be taller than the viewport. `max-block-size`
      * rather than `block-size`, so a short list still shrinks to its content.
      */
-    max-block-size: min(60vh, 24rem);
+    max-block-size: var(--uir-select-menu-max-height, min(60vh, 18rem));
     overflow-y: auto;
     padding: calc(var(--uir-space) * 0.5) 0;
   }
@@ -345,6 +345,49 @@
      */
     padding-block: calc(var(--uir-space) * 0.625);
     padding-inline: var(--uir-space);
+  }
+
+  .uir-select__option {
+    gap: calc(var(--uir-space) * 0.75);
+  }
+
+  .uir-select__option-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    color: var(--uir-text-muted);
+    font-size: var(--uir-icon-size-md);
+  }
+
+  /*
+   * Multiple selection: a checkbox square per option. The square is drawn, not an input: the option
+   * itself carries `aria-selected`, and a nested checkbox would be a second, conflicting control.
+   */
+  .uir-select__check {
+    flex: 0 0 auto;
+    inline-size: 1rem;
+    block-size: 1rem;
+    border: var(--uir-control-border-width) solid var(--uir-border-strong);
+    border-radius: var(--uir-radius-sm);
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .uir-select__option[data-selected] .uir-select__check {
+    background-color: var(--uir-primary);
+    border-color: var(--uir-primary);
+  }
+
+  .uir-select__option[data-selected] .uir-select__check::after {
+    content: "";
+    inline-size: 0.3rem;
+    block-size: 0.55rem;
+    border: solid var(--uir-primary-contrast);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-0.06rem) rotate(45deg);
+  }
+
+  .uir-select[data-multiple] .uir-select__option[data-selected] .uir-select__option-label::after {
+    content: none;
   }
 
   .uir-select__option-label {
@@ -426,6 +469,11 @@
 
     .uir-select__option[data-selected] .uir-select__option-label::after {
       color: CanvasText;
+    }
+
+    .uir-select__option[data-selected] .uir-select__check {
+      background-color: CanvasText;
+      border-color: CanvasText;
     }
   }
 }

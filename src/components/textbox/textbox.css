@@ -640,6 +640,18 @@
   }
 
   /*
+   * Auto-sizing: the height is set from the content between `minRows` and `maxRows`, so the
+   * minimum above and the resize grip both give way to it.
+   */
+  .uir-textbox[data-autosize] .uir-textbox__control {
+    min-block-size: var(--uir-control-height-md);
+  }
+
+  .uir-textbox[data-autosize] .uir-textbox__input {
+    resize: none;
+  }
+
+  /*
    * The integrated variants push a multiline field's text down by one label line, plus the control's gap.
    *
    * A single-line field rests its label exactly where the input's line box begins, which is what makes the
@@ -749,6 +761,32 @@
     color: var(--uir-textbox-helper);
     font-size: var(--uir-control-font-size-sm);
     line-height: var(--uir-line-height);
+  }
+
+  /* The reserved row is one line of helper text tall, so a message arriving shifts nothing. */
+  .uir-textbox__helper[data-reserved] {
+    min-block-size: calc(var(--uir-control-font-size-sm) * var(--uir-line-height));
+  }
+
+  /* ---- Actions ------------------------------------------------------- */
+
+  /*
+   * Interactive slots: a clear button, a show-password toggle. Not hidden, so each child
+   * carries its own name. Pulled towards the edge so a ghost `IconButton` sits inside the
+   * border with the same inset as an adornment.
+   */
+  .uir-textbox__action {
+    align-items: center;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .uir-textbox__action--end {
+    margin-inline-end: calc(var(--uir-control-gap) * -0.5);
+  }
+
+  .uir-textbox__action--start {
+    margin-inline-start: calc(var(--uir-control-gap) * -0.5);
   }
 
   /*

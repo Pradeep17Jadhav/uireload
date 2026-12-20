@@ -1,0 +1,59 @@
+/*
+ * FormField, Label, HelperText.
+ *
+ * Tokens read here, never declared: `--uir-form-field-gap`, `--uir-label-color`,
+ * `--uir-label-font-size`, `--uir-label-font-weight`, `--uir-helper-text-color`.
+ */
+@layer uireload.components {
+  .uir-form-field {
+    display: grid;
+    gap: var(--uir-form-field-gap, calc(var(--uir-space) * 0.375));
+    min-inline-size: 0;
+  }
+
+  .uir-form-field[data-layout="inline"] {
+    align-items: center;
+    grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr);
+    column-gap: var(--uir-space);
+  }
+
+  .uir-form-field[data-layout="inline"] .uir-form-field__helper {
+    grid-column: 2;
+  }
+
+  .uir-form-field__control {
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .uir-label {
+    color: var(--uir-label-color, var(--uir-text));
+    font-size: var(--uir-label-font-size, var(--uir-control-font-size-sm));
+    font-weight: var(--uir-label-font-weight, var(--uir-control-font-weight));
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-label[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-label__marker {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-helper-text {
+    color: var(--uir-helper-text-color, var(--uir-text-muted));
+    font-size: var(--uir-control-font-size-sm);
+    line-height: var(--uir-line-height);
+    min-block-size: 0;
+  }
+
+  .uir-helper-text[data-invalid] {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-helper-text[data-reserved] {
+    min-block-size: calc(var(--uir-control-font-size-sm) * var(--uir-line-height));
+  }
+}

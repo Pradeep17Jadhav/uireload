@@ -1,0 +1,72 @@
+# Calendar
+
+An inline calendar for picking a day, or a month grid for picking a month. Values are ISO
+strings (`YYYY-MM-DD`, or `YYYY-MM` at month granularity), so no time zone is ever involved.
+Built on `Intl`; there is no date library. `DateField` and `MonthPicker` use the same surface
+in their popups.
+
+```tsx
+<Calendar value={due} onChange={setDue} min="2026-01-01" locale="en-GB" />
+<Calendar granularity="month" value={month} onChange={setMonth} />
+```
+
+## Design notes
+
+The day view is the WAI-ARIA APG date picker grid: a `role="grid"` table named by the month
+heading, weekday column headers with the full name in `abbr`, and one roving tab stop.
+Provenance is recorded in `docs/references.md`.
+
+## Props
+
+| Prop                     | Type                         | Default    | Notes                                                 |
+| ------------------------ | ---------------------------- | ---------- | ----------------------------------------------------- |
+| `value` / `defaultValue` | `string \| null`             | `null`     | ISO day, or `YYYY-MM` at month granularity.           |
+| `onChange`               | `(value: string) => void`    | —          | Same form as `value`.                                 |
+| `granularity`            | `"day" \| "month"`           | `"day"`    | `month` stops at the month grid.                      |
+| `min` / `max`            | `string`                     | —          | ISO. A `YYYY-MM` `max` includes that whole month.     |
+| `shouldDisableDate`      | `(iso: string) => boolean`   | —          | Disables single days.                                 |
+| `locale`                 | `string`                     | browser    | Month and weekday names.                              |
+| `weekStartsOn`           | `number` (0 = Sunday)        | locale's   | From `Intl.Locale` week info, else Monday.            |
+| `openTo`                 | `"day" \| "month" \| "year"` | first view |                                                       |
+| `showOutsideDays`        | `boolean`                    | `true`     | Neighbouring months' days in the first and last week. |
+| `autoFocus`              | `boolean`                    | `false`    | Focuses the current cell on mount.                    |
+
+Other `div` attributes go to the root.
+
+## Keyboard
+
+| Key                   | Day view                          | Month and year views |
+| --------------------- | --------------------------------- | -------------------- |
+| Arrows                | ±1 day, ±1 week (mirrored in RTL) | ±1, ±1 row of three  |
+| `Home` / `End`        | Start / end of the week           | First / last cell    |
+| `PageUp` / `PageDown` | ±1 month (`Shift`: ±1 year)       | —                    |
+| `Enter` / `Space`     | Pick                              | Pick                 |
+
+The heading button switches to the year view; picking a year shows its months, and picking a
+month shows its days (or, at month granularity, picks it).
+
+## CSS contract
+
+```
+.uir-calendar                  data-view (day | month | year), data-mode (date | month)
+.uir-calendar__header
+.uir-calendar__title           the heading button; .uir-calendar__caret has data-open in the year view
+.uir-calendar__nav-button      previous / next
+.uir-calendar__grid            role="grid"
+.uir-calendar__weekday         column headers
+.uir-calendar__day             data-cursor, data-selected, data-today, data-outside, data-disabled
+.uir-calendar__cells           the month or year grid
+.uir-calendar__cell            same attributes as a day
+.uir-calendar__footer
+```
+
+Tokens (read, never declared): `--uir-calendar-cell-size`, `--uir-calendar-selected`,
+`--uir-calendar-on-selected`, `--uir-calendar-today`, `--uir-calendar-radius`.
+
+## Accessibility
+
+- Each day's name is the full localised date ("Saturday, 7 March 2026"); today has
+  `aria-current="date"`; the selected day's cell has `aria-selected`.
+- Disabled days stay focusable with `aria-disabled`, so arrowing never jumps over them
+  silently, and are struck through as well as dimmed.
+- Navigation labels come from `base-messages.ts` (`date.*`).

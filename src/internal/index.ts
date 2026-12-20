@@ -44,3 +44,25 @@ export {
 export { partProps, type PartClassNames, type PartSlotProps } from "./slots";
 export { useDefaultProps, getDefaultsContext, type DefaultsMap } from "./defaults";
 export { statusGlyph } from "./status-icon";
+export { getFieldContext, useFieldContext, useSafeId, type FieldContextValue } from "./field";
+export {
+  addDays,
+  addMonths,
+  clampDate,
+  daysInMonth,
+  formatDate,
+  fromISO,
+  fromISOUpper,
+  makeDate,
+  monthNames,
+  outOfRange,
+  parseDate,
+  sameDay,
+  sameMonth,
+  toISO,
+  toISOMonth,
+  today,
+  weekdayNames,
+  weekStartFor,
+} from "./date";
+export { CalendarPanel, type CalendarPanelProps, type CalendarView } from "./calendar-panel";
