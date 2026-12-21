@@ -74,9 +74,13 @@ It returns:
 Install `css()` once, at build time or in a `<style>` in the document head, so the first
 paint is already themed. `contrastRatio(a, b)` is exported for checking a palette.
 
-`ThemeConfig` covers colours (seven tones), surfaces, text, borders, shadows, focus ring,
-radius and `shape` (a multiplier for every radius), border width, fonts and type scale,
-spacing, control heights, padding, radius and weight, motion, and per-component tokens.
+`ThemeConfig` covers every token scale: colours (seven tones), surfaces, text, borders, shadows
+(including the handle, thumb and inset shadows), radius and `shape`, border and stroke widths, fonts,
+the type scale, weights, line heights, letter spacing, headings, underlines, measures and inline
+glyphs, the fixed length scale (`space: { 8: "0.5rem" }`) and its named steps, panel sizes and
+containers, control heights, padding, icon sizes, gap, radius and weight, motion (every duration and
+easing), focus ring and halos, z-index layers, opacity steps, and per-component tokens. `vars` remains
+the escape hatch for anything else.
 
 ## Default props: `UIReloadConfigProvider`
 
@@ -192,22 +196,31 @@ changes do not distort component-internal rhythm.
 
 ## Tokens
 
-Full list with default values: [`src/theme/tokens.css`](../src/theme/tokens.css).
-The typed contract, exported as `TOKENS`, is in
-[`src/theme/tokens.ts`](../src/theme/tokens.ts).
+The typed contract, exported as `TOKENS`, is in [`src/theme/tokens.ts`](../src/theme/tokens.ts),
+and every value is in [`src/theme/tokens.css`](../src/theme/tokens.css). The full list is in the
+[token reference](#token-reference) at the end of this page.
 
-| Group       | Examples                                                                                                                                                                 |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Color       | `--uir-primary` (and the other six tones, each with `-hover`, `-active`, `-contrast`, `-soft`, `-on-soft`, `-wash`), `--uir-surface`, `--uir-border`, `--uir-text-muted` |
-| Typography  | `--uir-font-family`, `--uir-font-size`, `--uir-line-height`                                                                                                              |
-| Space/shape | `--uir-space`, `--uir-radius-{sm,md,lg,xl,pill}`, `--uir-shape`, `--uir-border-width`, `--uir-shadow-{xs…xl}`                                                            |
-| Controls    | `--uir-control-height-{sm,md,lg}`, `--uir-control-radius`, `--uir-control-font-weight`                                                                                   |
-| Motion      | `--uir-duration-fast`, `--uir-duration`, `--uir-duration-slow`, `--uir-easing`                                                                                           |
-| Layers      | `--uir-z-index-overlay`                                                                                                                                                  |
-| Focus       | `--uir-focus-ring-width`, `--uir-focus-ring-offset`, `--uir-focus-ring-color`                                                                                            |
+**Renaming or removing a token is a breaking change.** A test asserts that every token in `TOKENS`
+is defined in `tokens.css`.
 
-**Renaming or removing a token is a breaking change.** A test asserts that every
-token in `TOKENS` is defined in `tokens.css`.
+### No literals outside `tokens.css`
+
+`tokens.css` is the only stylesheet that holds design values. Component stylesheets read them:
+colours, lengths, durations, easing curves, font weights, line heights, z-indices and opacities all
+come from a `--uir-*` token, either directly or through a component variable that falls back to one
+(`var(--uir-switch-duration, var(--uir-duration-quick))`). `npm run lint:css`, which runs in
+`build` and `verify`, fails on anything else.
+
+What the rule allows without a token: `0`, `1em` (the current text size), percentages, viewport
+units, `fr`, angles, unitless multipliers in `calc()`, keywords such as `currentcolor` and
+`transparent`, system colours for forced colours, `0`/`1` for opacity, and media queries (a custom
+property cannot appear in one). A literal that really is intrinsic geometry, such as the proportions
+of a tick drawn in CSS, takes a reason on the line above:
+
+```css
+/* uir-allow-literal: the tick's arms are proportions of the marker's text */
+block-size: 0.45em;
+```
 
 ## Motion and reduced motion
 
@@ -251,3 +264,291 @@ specificity games or `!important`.
 - **Use logical properties.** The library lint fails on `margin-left` and
   `text-align: right` so RTL works without a second stylesheet. Do the same in your
   overrides.
+
+## Token reference
+
+Every global token, its purpose and its default in the light scheme. Generated from
+[`src/theme/tokens.css`](../src/theme/tokens.css); the dark and high-contrast blocks there override
+the colour and elevation tokens. Each is in the typed `TOKENS` map and settable through `createTheme`.
+
+### Tone colours
+
+Seven tones (`primary`, `secondary`, `success`, `warning`, `danger`, `info`, `neutral`), each with
+the same eleven roles. Defaults shown for `primary`.
+
+| Token                      | Purpose                           | Default (`primary`) |
+| -------------------------- | --------------------------------- | ------------------- |
+| `--uir-<tone>`             | Solid fill                        | `#4f46e5`           |
+| `--uir-<tone>-hover`       | Solid fill on hover               | `#4338ca`           |
+| `--uir-<tone>-active`      | Solid fill when pressed           | `#3730a3`           |
+| `--uir-<tone>-contrast`    | Text on the solid fill            | `#ffffff`           |
+| `--uir-<tone>-border`      | Tone border, 3:1 against the page | `#6366f1`           |
+| `--uir-<tone>-soft`        | Pale tonal fill (`soft` variant)  | `#eef2ff`           |
+| `--uir-<tone>-on-soft`     | Text on the soft fill             | `#3730a3`           |
+| `--uir-<tone>-wash`        | Hover wash for ghost and outline  | `#e0e7ff`           |
+| `--uir-<tone>-wash-active` | Pressed wash                      | `#c7d2fe`           |
+| `--uir-<tone>-on-wash`     | Text on a wash                    | `#312e81`           |
+| `--uir-<tone>-text`        | Tone-coloured text on the page    | `#4338ca`           |
+
+### Surfaces and text
+
+| Token                  | Purpose                        | Default             |
+| ---------------------- | ------------------------------ | ------------------- |
+| `--uir-background`     | Page background                | `#ffffff`           |
+| `--uir-surface`        | Default component surface      | `#fafafa`           |
+| `--uir-surface-raised` | Cards, popups, raised controls | `#ffffff`           |
+| `--uir-surface-sunken` | Wells, tracks, inset areas     | `#f4f4f5`           |
+| `--uir-backdrop`       | Scrim behind modal overlays    | `rgb(9 9 11 / 48%)` |
+| `--uir-border`         | Hairline borders and dividers  | `#e4e4e7`           |
+| `--uir-border-strong`  | Field borders, 3:1 boundaries  | `#8a8a94`           |
+| `--uir-text`           | Body text                      | `#18181b`           |
+| `--uir-text-muted`     | Secondary text, placeholders   | `#5c5c66`           |
+| `--uir-text-disabled`  | Disabled text                  | `#a1a1aa`           |
+
+### Shape
+
+| Token                | Purpose                                                                   | Default                              |
+| -------------------- | ------------------------------------------------------------------------- | ------------------------------------ |
+| `--uir-shape`        | Multiplier for every radius step except pill (0 square, 2 twice as round) | `1`                                  |
+| `--uir-radius-none`  | No rounding                                                               | `0`                                  |
+| `--uir-radius-3xs`   | Hairline glyph ends                                                       | `calc(0.0625rem * var(--uir-shape))` |
+| `--uir-radius-2xs`   | Thin bars and indicators                                                  | `calc(0.125rem * var(--uir-shape))`  |
+| `--uir-radius-xs`    | Small marks and tags                                                      | `calc(0.25rem * var(--uir-shape))`   |
+| `--uir-radius-sm`    | Small controls                                                            | `calc(0.375rem * var(--uir-shape))`  |
+| `--uir-radius-md`    | Controls (default control radius)                                         | `calc(0.5rem * var(--uir-shape))`    |
+| `--uir-radius-lg`    | Surfaces: cards, popups, dialogs                                          | `calc(0.75rem * var(--uir-shape))`   |
+| `--uir-radius-xl`    | Large surfaces and sheets                                                 | `calc(1rem * var(--uir-shape))`      |
+| `--uir-radius-pill`  | Fully rounded shapes                                                      | `9999px`                             |
+| `--uir-radius`       | Alias kept for older themes                                               | `var(--uir-radius-md)`               |
+| `--uir-radius-small` | Alias kept for older themes                                               | `var(--uir-radius-sm)`               |
+| `--uir-radius-large` | Alias kept for older themes                                               | `var(--uir-radius-lg)`               |
+
+### Borders and strokes
+
+| Token                       | Purpose                                              | Default |
+| --------------------------- | ---------------------------------------------------- | ------- |
+| `--uir-border-width`        | Hairline borders, dividers, outlines                 | `1px`   |
+| `--uir-border-width-medium` | Small control outlines: checkbox, radio, step marker | `1.5px` |
+| `--uir-border-width-thick`  | Emphasis edges and indicators                        | `2px`   |
+| `--uir-border-width-heavy`  | Tone bars on an edge                                 | `3px`   |
+| `--uir-border-style`        | Border style                                         | `solid` |
+| `--uir-stroke-width`        | Strokes of glyphs drawn in CSS                       | `1.5px` |
+| `--uir-stroke-width-thick`  | Bold glyph strokes: ticks, chevrons                  | `2px`   |
+
+### Elevation
+
+| Token                 | Purpose                                                  | Default                                                                 |
+| --------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `--uir-shadow-none`   | No elevation                                             | `none`                                                                  |
+| `--uir-shadow-xs`     | Elevation step (stronger in dark, none in high contrast) | `0 1px 2px rgb(9 9 11 / 5%)`                                            |
+| `--uir-shadow-sm`     | Elevation step (stronger in dark, none in high contrast) | `0 1px 2px rgb(9 9 11 / 6%), 0 1px 3px rgb(9 9 11 / 8%)`                |
+| `--uir-shadow-md`     | Elevation step (stronger in dark, none in high contrast) | `0 2px 4px -1px rgb(9 9 11 / 6%), 0 6px 16px -4px rgb(9 9 11 / 12%)`    |
+| `--uir-shadow-lg`     | Elevation step (stronger in dark, none in high contrast) | `0 4px 8px -2px rgb(9 9 11 / 6%), 0 16px 32px -8px rgb(9 9 11 / 18%)`   |
+| `--uir-shadow-xl`     | Elevation step (stronger in dark, none in high contrast) | `0 8px 16px -4px rgb(9 9 11 / 8%), 0 32px 64px -16px rgb(9 9 11 / 28%)` |
+| `--uir-shadow-handle` | A switch handle lifted off its track                     | `0 1px 2px rgb(0 0 0 / 18%), 0 1px 3px rgb(0 0 0 / 10%)`                |
+| `--uir-shadow-thumb`  | A slider thumb lifted off its rail                       | `0 1px 2px rgb(0 0 0 / 16%), 0 1px 3px rgb(0 0 0 / 10%)`                |
+| `--uir-shadow-inset`  | A recessed track                                         | `inset 0 1px 2px rgb(0 0 0 / 8%)`                                       |
+| `--uir-shadow`        | Alias kept for older themes                              | `var(--uir-shadow-sm)`                                                  |
+| `--uir-shadow-large`  | Alias kept for older themes                              | `var(--uir-shadow-lg)`                                                  |
+
+### Typography
+
+| Token                          | Purpose                                            | Default                                                                               |
+| ------------------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `--uir-font-family`            | Body font                                          | `"Inter", system-ui, -apple-system, "Segoe UI", roboto, helvetica, arial, sans-serif` |
+| `--uir-font-family-heading`    | Heading font                                       | `var(--uir-font-family)`                                                              |
+| `--uir-font-family-mono`       | Code and tabular figures                           | `ui-monospace, sfmono-regular, "SF Mono", menlo, consolas, monospace`                 |
+| `--uir-font-size-xs`           | Type scale step                                    | `0.75rem`                                                                             |
+| `--uir-font-size-sm`           | Type scale step                                    | `0.875rem`                                                                            |
+| `--uir-font-size-md`           | Type scale step                                    | `1rem`                                                                                |
+| `--uir-font-size-lg`           | Type scale step                                    | `1.125rem`                                                                            |
+| `--uir-font-size-xl`           | Type scale step                                    | `1.25rem`                                                                             |
+| `--uir-font-size-2xl`          | Type scale step                                    | `1.5rem`                                                                              |
+| `--uir-font-size-3xl`          | Type scale step                                    | `2rem`                                                                                |
+| `--uir-font-size`              | Body text size (follows density and scheme)        | `1rem`                                                                                |
+| `--uir-line-height`            | Body leading (follows density and scheme)          | `1.5`                                                                                 |
+| `--uir-line-height-tight`      | Controls and labels                                | `1.25`                                                                                |
+| `--uir-font-weight-regular`    | Weight step                                        | `400`                                                                                 |
+| `--uir-font-weight-medium`     | Weight step                                        | `500`                                                                                 |
+| `--uir-font-weight-semibold`   | Weight step                                        | `600`                                                                                 |
+| `--uir-font-weight-bold`       | Weight step                                        | `700`                                                                                 |
+| `--uir-font-weight`            | Body weight                                        | `var(--uir-font-weight-regular)`                                                      |
+| `--uir-letter-spacing`         | Body tracking                                      | `normal`                                                                              |
+| `--uir-letter-spacing-tight`   | Large titles                                       | `-0.01em`                                                                             |
+| `--uir-letter-spacing-wide`    | Small labels and initials                          | `0.02em`                                                                              |
+| `--uir-letter-spacing-caps`    | Uppercase overlines                                | `0.08em`                                                                              |
+| `--uir-heading-letter-spacing` | Body tracking                                      | `-0.011em`                                                                            |
+| `--uir-line-height-none`       | No extra leading: icons, badges, single-line marks | `1`                                                                                   |
+| `--uir-line-height-snug`       | Compact multi-line text: tooltips                  | `1.35`                                                                                |
+| `--uir-heading-1-font-size`    | Body text size (follows density and scheme)        | `var(--uir-font-size-3xl)`                                                            |
+| `--uir-heading-1-font-weight`  | Body weight                                        | `var(--uir-font-weight-bold)`                                                         |
+| `--uir-heading-1-line-height`  | Body leading (follows density and scheme)          | `1.2`                                                                                 |
+| `--uir-heading-2-font-size`    | Body text size (follows density and scheme)        | `var(--uir-font-size-2xl)`                                                            |
+| `--uir-heading-2-font-weight`  | Body weight                                        | `var(--uir-font-weight-semibold)`                                                     |
+| `--uir-heading-2-line-height`  | Body leading (follows density and scheme)          | `1.25`                                                                                |
+| `--uir-heading-3-font-size`    | Body text size (follows density and scheme)        | `var(--uir-font-size-xl)`                                                             |
+| `--uir-heading-3-font-weight`  | Body weight                                        | `var(--uir-font-weight-semibold)`                                                     |
+| `--uir-heading-3-line-height`  | Body leading (follows density and scheme)          | `1.3`                                                                                 |
+| `--uir-heading-4-font-size`    | Body text size (follows density and scheme)        | `var(--uir-font-size-md)`                                                             |
+| `--uir-heading-4-font-weight`  | Body weight                                        | `var(--uir-font-weight-semibold)`                                                     |
+| `--uir-heading-4-line-height`  | Body leading (follows density and scheme)          | `1.4`                                                                                 |
+| `--uir-heading-5-font-size`    | Body text size (follows density and scheme)        | `var(--uir-font-size-sm)`                                                             |
+| `--uir-heading-5-font-weight`  | Body weight                                        | `var(--uir-font-weight-semibold)`                                                     |
+| `--uir-heading-5-line-height`  | Body leading (follows density and scheme)          | `1.45`                                                                                |
+| `--uir-heading-6-font-size`    | Body text size (follows density and scheme)        | `0.8125rem`                                                                           |
+| `--uir-heading-6-font-weight`  | Body weight                                        | `var(--uir-font-weight-semibold)`                                                     |
+| `--uir-heading-6-line-height`  | Body leading (follows density and scheme)          | `1.5`                                                                                 |
+| `--uir-overline-font-size`     | Body text size (follows density and scheme)        | `var(--uir-font-size-xs)`                                                             |
+| `--uir-overline-font-weight`   | Body weight                                        | `var(--uir-font-weight-semibold)`                                                     |
+| `--uir-overline-line-height`   | Body leading (follows density and scheme)          | `1.4`                                                                                 |
+| `--uir-underline-thickness`    | Link underline thickness                           | `1px`                                                                                 |
+| `--uir-underline-offset`       | Link underline offset                              | `0.15em`                                                                              |
+| `--uir-underline-offset-hover` | Link underline offset on hover                     | `0.22em`                                                                              |
+| `--uir-measure-narrow`         | Short text: tooltips                               | `32ch`                                                                                |
+| `--uir-measure`                | Readable paragraph width                           | `45ch`                                                                                |
+| `--uir-measure-wide`           | Longest comfortable line                           | `75ch`                                                                                |
+| `--uir-glyph-size-xs`          | Glyph drawn inline with text, in em                | `0.5em`                                                                               |
+| `--uir-glyph-size-sm`          | Glyph drawn inline with text, in em                | `0.625em`                                                                             |
+| `--uir-glyph-size-md`          | Glyph drawn inline with text, in em                | `0.75em`                                                                              |
+| `--uir-glyph-size-lg`          | Glyph drawn inline with text, in em                | `1.25em`                                                                              |
+| `--uir-glyph-gap`              | Space between text and an inline glyph             | `0.25em`                                                                              |
+| `--uir-icon-baseline-offset`   | Drops an inline SVG onto the text baseline         | `-0.125em`                                                                            |
+
+### Space
+
+| Token                | Purpose                                        | Default               |
+| -------------------- | ---------------------------------------------- | --------------------- |
+| `--uir-spacing-unit` | Multiplier behind numeric spacing props        | `0.5rem`              |
+| `--uir-space-1`      | Fixed length step (named in px at a 16px root) | `0.0625rem`           |
+| `--uir-space-2`      | Fixed length step (named in px at a 16px root) | `0.125rem`            |
+| `--uir-space-3`      | Fixed length step (named in px at a 16px root) | `0.1875rem`           |
+| `--uir-space-4`      | Fixed length step (named in px at a 16px root) | `0.25rem`             |
+| `--uir-space-5`      | Fixed length step (named in px at a 16px root) | `0.3125rem`           |
+| `--uir-space-6`      | Fixed length step (named in px at a 16px root) | `0.375rem`            |
+| `--uir-space-7`      | Fixed length step (named in px at a 16px root) | `0.4375rem`           |
+| `--uir-space-8`      | Fixed length step (named in px at a 16px root) | `0.5rem`              |
+| `--uir-space-10`     | Fixed length step (named in px at a 16px root) | `0.625rem`            |
+| `--uir-space-12`     | Fixed length step (named in px at a 16px root) | `0.75rem`             |
+| `--uir-space-14`     | Fixed length step (named in px at a 16px root) | `0.875rem`            |
+| `--uir-space-16`     | Fixed length step (named in px at a 16px root) | `1rem`                |
+| `--uir-space-18`     | Fixed length step (named in px at a 16px root) | `1.125rem`            |
+| `--uir-space-20`     | Fixed length step (named in px at a 16px root) | `1.25rem`             |
+| `--uir-space-22`     | Fixed length step (named in px at a 16px root) | `1.375rem`            |
+| `--uir-space-24`     | Fixed length step (named in px at a 16px root) | `1.5rem`              |
+| `--uir-space-28`     | Fixed length step (named in px at a 16px root) | `1.75rem`             |
+| `--uir-space-32`     | Fixed length step (named in px at a 16px root) | `2rem`                |
+| `--uir-space-36`     | Fixed length step (named in px at a 16px root) | `2.25rem`             |
+| `--uir-space-40`     | Fixed length step (named in px at a 16px root) | `2.5rem`              |
+| `--uir-space-44`     | Fixed length step (named in px at a 16px root) | `2.75rem`             |
+| `--uir-space-48`     | Fixed length step (named in px at a 16px root) | `3rem`                |
+| `--uir-space-56`     | Fixed length step (named in px at a 16px root) | `3.5rem`              |
+| `--uir-space-64`     | Fixed length step (named in px at a 16px root) | `4rem`                |
+| `--uir-space-xs`     | Named alias of a fixed step                    | `var(--uir-space-4)`  |
+| `--uir-space-sm`     | Named alias of a fixed step                    | `var(--uir-space-6)`  |
+| `--uir-space`        | Default rhythm (follows density)               | `var(--uir-space-8)`  |
+| `--uir-space-md`     | Named alias of a fixed step                    | `var(--uir-space-12)` |
+| `--uir-space-lg`     | Named alias of a fixed step                    | `var(--uir-space-16)` |
+| `--uir-space-xl`     | Named alias of a fixed step                    | `var(--uir-space-24)` |
+| `--uir-space-2xl`    | Named alias of a fixed step                    | `var(--uir-space-32)` |
+
+### Sizes and layout
+
+| Token                 | Purpose                                                     | Default                    |
+| --------------------- | ----------------------------------------------------------- | -------------------------- |
+| `--uir-size-2xs`      | Panel dimension                                             | `6rem`                     |
+| `--uir-size-xs`       | Panel dimension                                             | `12rem`                    |
+| `--uir-size-sm`       | Panel dimension                                             | `18rem`                    |
+| `--uir-size-md`       | Panel dimension                                             | `20rem`                    |
+| `--uir-size-lg`       | Panel dimension                                             | `24rem`                    |
+| `--uir-size-xl`       | Panel dimension                                             | `28rem`                    |
+| `--uir-size-2xl`      | Panel dimension                                             | `32rem`                    |
+| `--uir-size-3xl`      | Panel dimension                                             | `44rem`                    |
+| `--uir-breakpoint-sm` | Layout breakpoint (use in sizes; queries repeat the number) | `600px`                    |
+| `--uir-breakpoint-md` | Layout breakpoint (use in sizes; queries repeat the number) | `900px`                    |
+| `--uir-breakpoint-lg` | Layout breakpoint (use in sizes; queries repeat the number) | `1200px`                   |
+| `--uir-breakpoint-xl` | Layout breakpoint (use in sizes; queries repeat the number) | `1536px`                   |
+| `--uir-container-xs`  | Container width (Dialog maxWidth)                           | `444px`                    |
+| `--uir-container-sm`  | Container width (Dialog maxWidth)                           | `var(--uir-breakpoint-sm)` |
+| `--uir-container-md`  | Container width (Dialog maxWidth)                           | `var(--uir-breakpoint-md)` |
+| `--uir-container-lg`  | Container width (Dialog maxWidth)                           | `var(--uir-breakpoint-lg)` |
+| `--uir-container-xl`  | Container width (Dialog maxWidth)                           | `var(--uir-breakpoint-xl)` |
+
+### Motion
+
+| Token                      | Purpose                             | Default                          |
+| -------------------------- | ----------------------------------- | -------------------------------- |
+| `--uir-duration-fast`      | Hover and colour changes            | `100ms`                          |
+| `--uir-duration-quick`     | Toggles                             | `140ms`                          |
+| `--uir-duration`           | Default transition                  | `160ms`                          |
+| `--uir-duration-slow`      | Expanding and entering              | `240ms`                          |
+| `--uir-duration-spin-fast` | Button busy spinner                 | `700ms`                          |
+| `--uir-duration-spin`      | Spinner rotation                    | `800ms`                          |
+| `--uir-duration-loop`      | Shimmer and indeterminate bars      | `1.4s`                           |
+| `--uir-duration-loop-slow` | Looping motion under reduced motion | `2.4s`                           |
+| `--uir-easing`             | Default curve                       | `cubic-bezier(0.2, 0, 0.2, 1)`   |
+| `--uir-easing-out`         | Direct response to a click          | `cubic-bezier(0.2, 0.8, 0.2, 1)` |
+| `--uir-easing-emphasized`  | Entering overlays                   | `cubic-bezier(0.3, 0, 0, 1)`     |
+
+### Focus and halos
+
+| Token                           | Purpose                                          | Default                                                   |
+| ------------------------------- | ------------------------------------------------ | --------------------------------------------------------- |
+| `--uir-focus-ring-width`        | Keyboard focus ring width (3px in high contrast) | `2px`                                                     |
+| `--uir-focus-ring-offset`       | Gap between control and ring                     | `2px`                                                     |
+| `--uir-focus-ring-offset-tight` | Ring inside a tight cell or a line of text       | `1px`                                                     |
+| `--uir-focus-ring-style`        | Ring style                                       | `solid`                                                   |
+| `--uir-focus-halo-width`        | Field halo on pointer focus                      | `var(--uir-halo-width-sm)`                                |
+| `--uir-halo-width-sm`           | Soft ring step                                   | `3px`                                                     |
+| `--uir-halo-width-md`           | Soft ring step                                   | `4px`                                                     |
+| `--uir-halo-width-lg`           | Soft ring step                                   | `5px`                                                     |
+| `--uir-focus-ring-color`        | Ring colour                                      | `color-mix(in srgb, var(--uir-primary) 70%, transparent)` |
+
+### Layers
+
+| Token                   | Purpose                          | Default |
+| ----------------------- | -------------------------------- | ------- |
+| `--uir-z-index-raised`  | A part above its siblings        | `1`     |
+| `--uir-z-index-focus`   | A focused part above raised ones | `2`     |
+| `--uir-z-index-overlay` | Dialogs, drawers, popovers       | `1000`  |
+| `--uir-z-index-toast`   | Snackbars                        | `1400`  |
+| `--uir-z-index-tooltip` | Tooltips, above everything       | `1500`  |
+
+### Opacity
+
+| Token                    | Purpose           | Default |
+| ------------------------ | ----------------- | ------- |
+| `--uir-disabled-opacity` | Disabled controls | `0.45`  |
+| `--uir-opacity-50`       | Opacity step      | `0.5`   |
+| `--uir-opacity-60`       | Opacity step      | `0.6`   |
+| `--uir-opacity-80`       | Opacity step      | `0.8`   |
+| `--uir-opacity-85`       | Opacity step      | `0.85`  |
+
+### Controls
+
+| Token                          | Purpose                              | Default                         |
+| ------------------------------ | ------------------------------------ | ------------------------------- |
+| `--uir-control-handle`         | Switch handle and slider thumb fill  | `#ffffff`                       |
+| `--uir-control-height-sm`      | Control height per size              | `1.75rem`                       |
+| `--uir-control-height-md`      | Control height per size              | `2.25rem`                       |
+| `--uir-control-height-lg`      | Control height per size              | `2.75rem`                       |
+| `--uir-control-min-width`      | Control minimum width                | `3rem`                          |
+| `--uir-control-pad-inline-sm`  | Control inline padding per size      | `0.75rem`                       |
+| `--uir-control-pad-inline-md`  | Control inline padding per size      | `0.875rem`                      |
+| `--uir-control-pad-inline-lg`  | Control inline padding per size      | `1.125rem`                      |
+| `--uir-control-pad-block-sm`   | Control block padding per size       | `0.25rem`                       |
+| `--uir-control-pad-block-md`   | Control block padding per size       | `0.375rem`                      |
+| `--uir-control-pad-block-lg`   | Control block padding per size       | `0.5rem`                        |
+| `--uir-control-radius`         | Alias kept for older themes          | `var(--uir-radius-md)`          |
+| `--uir-control-border-width`   | Hairline borders, dividers, outlines | `var(--uir-border-width)`       |
+| `--uir-control-gap`            | Icon-to-label gap                    | `0.5rem`                        |
+| `--uir-control-font-family`    | Body font                            | `var(--uir-font-family)`        |
+| `--uir-control-font-size-xs`   | Type scale step                      | `0.75rem`                       |
+| `--uir-control-font-size-sm`   | Type scale step                      | `0.8125rem`                     |
+| `--uir-control-font-size-md`   | Type scale step                      | `0.875rem`                      |
+| `--uir-control-font-size-lg`   | Type scale step                      | `1rem`                          |
+| `--uir-control-font-weight`    | Body weight                          | `var(--uir-font-weight-medium)` |
+| `--uir-control-letter-spacing` | Body tracking                        | `normal`                        |
+| `--uir-control-text-transform` | `uppercase` for all-caps labels      | `none`                          |
+| `--uir-icon-size-sm`           | Panel dimension                      | `1rem`                          |
+| `--uir-icon-size-md`           | Panel dimension                      | `1.125rem`                      |
+| `--uir-icon-size-lg`           | Panel dimension                      | `1.375rem`                      |

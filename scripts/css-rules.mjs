@@ -250,3 +250,121 @@ export function checkCss(source, file, options = {}) {
 
   return found;
 }
+
+/* ======================================================================== *
+ * Hard-coded design values.
+ * ======================================================================== */
+
+/**
+ * Marker that allows a literal on one declaration. It must give a reason:
+ * `/* uir-allow-literal: optical centring of the glyph *\/`. Put it on the declaration's
+ * own line or on the line directly above it.
+ */
+export const ALLOW_LITERAL_MARKER = "uir-allow-literal";
+
+/** Named colours that would bypass the palette. System colours stay allowed for forced colours. */
+const NAMED_COLOR =
+  /(?<![\w-])(white|black|red|green|blue|yellow|orange|purple|pink|gray|grey|silver|navy|teal|maroon|olive|lime|aqua|fuchsia)(?![\w-])/i;
+
+/** Properties whose bare numbers are design values, not geometry. */
+const NUMERIC_PROPERTIES = new Set(["font-weight", "line-height", "z-index", "opacity"]);
+
+/**
+ * Find the hard-coded design values in one declaration value.
+ *
+ * Allowed: `0`, `1em` (the current text size, which is geometry rather than a choice),
+ * percentages, viewport units, `fr`, angles, unitless multipliers inside `calc()`, keywords,
+ * system colours, and `0`/`1` for opacity. Everything else must come from a token: a value
+ * inside a `var()` fallback counts, because a fallback is what renders by default.
+ *
+ * @param {string} property lower-case property or custom property name
+ * @param {string} value the value, strings and `url()` already removed
+ * @returns {string[]} a description of each literal found
+ */
+export function findLiterals(property, value) {
+  /** @type {string[]} */
+  const found = [];
+
+  if (/#[0-9a-f]{3,8}\b/i.test(value)) found.push("hex colour");
+  if (/\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i.test(value)) found.push("colour function");
+  if (NAMED_COLOR.test(value)) found.push("named colour");
+
+  for (const match of value.matchAll(/(?<![\w.#-])-?(\d*\.?\d+)(px|rem|em|ch|ex|pt)\b/gi)) {
+    const amount = Number.parseFloat(match[1] ?? "0");
+    if (amount === 0) continue;
+    if (match[2]?.toLowerCase() === "em" && amount === 1) continue;
+    found.push(`length \`${match[0]}\``);
+  }
+
+  for (const match of value.matchAll(/(?<![\w.#-])(\d*\.?\d+)(ms|s)\b/gi)) {
+    if (Number.parseFloat(match[1] ?? "0") !== 0) found.push(`duration \`${match[0]}\``);
+  }
+
+  if (/cubic-bezier\(/i.test(value)) found.push("easing curve");
+
+  if (NUMERIC_PROPERTIES.has(property)) {
+    const bare = value.replace(/var\([^()]*\)/g, " ");
+    for (const match of bare.matchAll(/(?<![\w.#-])-?(\d*\.?\d+)(?![\w.%])/g)) {
+      const amount = Number.parseFloat(match[1] ?? "0");
+      if (property === "opacity" && (amount === 0 || amount === 1)) continue;
+      if (property === "z-index" && amount === 0) continue;
+      found.push(`${property} \`${match[0].trim()}\``);
+    }
+  }
+  if (property === "font-weight" && /(?<![\w-])(bold|bolder|lighter)(?![\w-])/i.test(value)) {
+    found.push("font-weight keyword");
+  }
+
+  return found;
+}
+
+/**
+ * Report hard-coded design values in a component stylesheet.
+ *
+ * `src/theme/tokens.css` is where literal values live and is not passed here. Media and
+ * container queries are skipped, because a custom property cannot be used in a query.
+ *
+ * @param {string} source
+ * @param {string} file path used in messages
+ * @returns {CssViolation[]}
+ */
+export function checkLiterals(source, file) {
+  /** @type {CssViolation[]} */
+  const found = [];
+  const original = source.split("\n");
+  const code = stripBlockComments(source);
+  const lineAt = (index) => code.slice(0, index).split("\n").length;
+
+  const declaration = /(?<=[{;])\s*(-{0,2}[a-zA-Z_][\w-]*)\s*:\s*([^;{}]*)(?=[;}])/g;
+  let match;
+  while ((match = declaration.exec(code)) !== null) {
+    const property = (match[1] ?? "").toLowerCase();
+    const raw = match[2] ?? "";
+    const start = lineAt(match.index + match[0].indexOf(match[1] ?? ""));
+    const end = lineAt(match.index + match[0].length);
+
+    const allowed = original
+      .slice(Math.max(0, start - 2), end)
+      // A reason is required: at least one character that is not the comment's own `*/`.
+      .some((line) => new RegExp(`${ALLOW_LITERAL_MARKER}:\\s*[^\\s*]`).test(line));
+    if (allowed) continue;
+
+    const value = raw
+      .replace(/url\([^)]*\)/g, "")
+      .replace(/"[^"]*"/g, '""')
+      .replace(/'[^']*'/g, "''");
+
+    for (const what of findLiterals(property, value)) {
+      found.push(
+        new CssViolation(
+          file,
+          start,
+          `hard-coded ${what} in \`${property}\`; use a \`--uir-*\` token (see docs/theming.md), or add \`/* ${ALLOW_LITERAL_MARKER}: <reason> */\``,
+          (original[start - 1] ?? "").trim()
+        )
+      );
+    }
+  }
+
+  return found;
+}

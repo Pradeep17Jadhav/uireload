@@ -142,18 +142,18 @@
    * rule below needs to say nothing about them.
    */
   .uir-chip__remove-glyph {
-    block-size: 0.625em;
+    block-size: var(--uir-glyph-size-sm);
     display: block;
-    inline-size: 0.625em;
+    inline-size: var(--uir-glyph-size-sm);
     position: relative;
   }
 
   .uir-chip__remove-glyph::before,
   .uir-chip__remove-glyph::after {
-    border-block-start: 1.5px solid currentcolor;
+    border-block-start: var(--uir-stroke-width) solid currentcolor;
     content: "";
     inline-size: 100%;
-    inset-block-start: calc(50% - 0.75px);
+    inset-block-start: calc(50% - calc(var(--uir-stroke-width) / 2));
     inset-inline-start: 0;
     position: absolute;
     transform: rotate(45deg);

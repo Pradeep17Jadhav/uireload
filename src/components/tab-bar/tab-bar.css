@@ -21,7 +21,7 @@
   .uir-tab-bar {
     --uir-tab-pad-inline: var(--uir-control-pad-inline-md);
     --uir-tab-pad-block: var(--uir-control-pad-block-md);
-    --uir-tab-indicator-size: 2px;
+    --uir-tab-indicator-size: var(--uir-border-width-thick);
     /*
      * The selected tab's fill, and its text on that fill.
      *
@@ -63,7 +63,7 @@
   .uir-tab-bar__strip {
     border-block-end: var(--uir-control-border-width) solid var(--uir-tab-bar-border);
     display: flex;
-    gap: 0.25rem;
+    gap: var(--uir-space-4);
     min-inline-size: 0;
     position: relative;
   }
@@ -109,15 +109,15 @@
    */
   .uir-tab-bar__tab::after {
     background-color: var(--uir-tab-indicator, transparent);
-    border-radius: 2px;
+    border-radius: var(--uir-radius-2xs);
     content: "";
-    inset-inline: 0.5rem;
+    inset-inline: var(--uir-space-8);
     position: absolute;
   }
 
   .uir-tab-bar__tab[data-selected]::after {
     block-size: var(--uir-tab-indicator-size);
-    inset-block-end: -1px;
+    inset-block-end: calc(var(--uir-border-width) * -1);
   }
 
   .uir-tab-bar[data-orientation="vertical"] .uir-tab-bar__tab[data-selected]::after {
@@ -171,9 +171,9 @@
     font-size: var(--uir-font-size-xs);
     font-variant-numeric: tabular-nums;
     font-weight: var(--uir-font-weight-medium);
-    line-height: 1.25rem;
-    min-inline-size: 1.25rem;
-    padding-inline: 0.375rem;
+    line-height: var(--uir-space-20);
+    min-inline-size: var(--uir-space-20);
+    padding-inline: var(--uir-space-6);
     text-align: center;
   }
 
@@ -282,7 +282,7 @@
     font-size: var(--uir-font-size-sm);
     line-height: var(--uir-line-height);
     overflow-x: auto;
-    padding-block-start: 1rem;
+    padding-block-start: var(--uir-space-16);
   }
 
   .uir-tab-bar__panel:focus-visible {

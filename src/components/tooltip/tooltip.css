@@ -50,10 +50,10 @@
      * A tooltip is at most two or three lines, and body leading makes a short block of text look like
      * it is set in a different document from the page it is describing.
      */
-    line-height: 1.35;
-    max-inline-size: 32ch;
-    padding-block: 0.3125rem;
-    padding-inline: 0.625rem;
+    line-height: var(--uir-line-height-snug);
+    max-inline-size: var(--uir-measure-narrow);
+    padding-block: var(--uir-space-5);
+    padding-inline: var(--uir-space-10);
     /*
      * Above everything, because a tooltip that renders behind the thing it describes is worse than no
      * tooltip: it is a tooltip the user cannot read and no way to know why.
@@ -78,34 +78,34 @@
   .uir-tooltip[data-arrow]::before {
     background-color: inherit;
     pointer-events: none;
-    block-size: 0.5rem;
+    block-size: var(--uir-space-8);
     content: "";
-    inline-size: 0.5rem;
+    inline-size: var(--uir-space-8);
     position: absolute;
     transform: rotate(45deg);
   }
 
   .uir-tooltip[data-arrow][data-placement="top"]::before {
-    inset-block-end: -0.25rem;
-    inset-inline-start: calc(var(--uir-tooltip-arrow-start, 50%) - 0.25rem);
+    inset-block-end: calc(var(--uir-space-4) * -1);
+    inset-inline-start: calc(var(--uir-tooltip-arrow-start, 50%) - var(--uir-space-4));
   }
 
   .uir-tooltip[data-arrow][data-placement="bottom"]::before {
-    inset-block-start: -0.25rem;
-    inset-inline-start: calc(var(--uir-tooltip-arrow-start, 50%) - 0.25rem);
+    inset-block-start: calc(var(--uir-space-4) * -1);
+    inset-inline-start: calc(var(--uir-tooltip-arrow-start, 50%) - var(--uir-space-4));
   }
 
   .uir-tooltip[data-arrow][data-placement="start"]::before,
   .uir-tooltip[data-arrow][data-placement="end"]::before {
-    inset-block-start: calc(var(--uir-tooltip-arrow-start, 50%) - 0.25rem);
+    inset-block-start: calc(var(--uir-tooltip-arrow-start, 50%) - var(--uir-space-4));
   }
 
   .uir-tooltip[data-arrow][data-placement="start"]::before {
-    inset-inline-end: -0.25rem;
+    inset-inline-end: calc(var(--uir-space-4) * -1);
   }
 
   .uir-tooltip[data-arrow][data-placement="end"]::before {
-    inset-inline-start: -0.25rem;
+    inset-inline-start: calc(var(--uir-space-4) * -1);
   }
 
   /*

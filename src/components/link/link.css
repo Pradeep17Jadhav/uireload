@@ -70,8 +70,8 @@
   .uir-link[data-underline="always"] {
     text-decoration: underline;
     text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
+    text-decoration-thickness: var(--uir-underline-thickness);
+    text-underline-offset: var(--uir-underline-offset-hover);
     transition: text-decoration-color var(--uir-duration-fast) var(--uir-easing);
   }
 
@@ -92,13 +92,13 @@
   @media (hover: hover) {
     .uir-link[data-underline="hover"]:hover {
       text-decoration: underline;
-      text-underline-offset: 0.15em;
+      text-underline-offset: var(--uir-underline-offset);
     }
   }
 
   .uir-link[data-underline="hover"]:focus-visible {
     text-decoration: underline;
-    text-underline-offset: 0.15em;
+    text-underline-offset: var(--uir-underline-offset);
   }
 
   /* ---- Tone ---------------------------------------------------------- */
@@ -126,20 +126,20 @@
    */
   .uir-link__end-icon {
     display: inline;
-    margin-inline-start: 0.25em;
+    margin-inline-start: var(--uir-glyph-gap);
     vertical-align: text-bottom;
   }
 
   .uir-link__external {
     display: inline-block;
-    margin-inline-start: 0.25em;
+    margin-inline-start: var(--uir-glyph-gap);
     vertical-align: text-bottom;
     /*
      * A square whose size follows the text, so the arrow is in proportion at every size tier rather
      * than being one glyph and three sizes of it.
      */
-    inline-size: 0.5em;
-    block-size: 0.5em;
+    inline-size: var(--uir-glyph-size-xs);
+    block-size: var(--uir-glyph-size-xs);
   }
 
   /*
@@ -149,8 +149,8 @@
    * including forced-colours, where the forced rule below needs to say nothing about it.
    */
   .uir-link__external::after {
-    border-block-start: 1.5px solid currentcolor;
-    border-inline-end: 1.5px solid currentcolor;
+    border-block-start: var(--uir-stroke-width) solid currentcolor;
+    border-inline-end: var(--uir-stroke-width) solid currentcolor;
     content: "";
     display: block;
     block-size: 100%;
@@ -176,9 +176,9 @@
    */
   .uir-link:focus-visible {
     outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
-    outline-offset: 1px;
+    outline-offset: var(--uir-focus-ring-offset-tight);
     /* A ring needs a contrasting edge to sit against, which the page background may not be. */
-    border-radius: 2px;
+    border-radius: var(--uir-radius-2xs);
   }
 
   /*

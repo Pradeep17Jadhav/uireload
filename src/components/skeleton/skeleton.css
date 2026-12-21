@@ -23,7 +23,7 @@
   /* ---- Root ---------------------------------------------------------- */
 
   .uir-skeleton {
-    --uir-skeleton-line-height: 1rem;
+    --uir-skeleton-line-height: var(--uir-space-16);
     --uir-skeleton-radius: var(--uir-radius-md);
     /*
      * The placeholder's own colours.
@@ -37,11 +37,11 @@
      */
     --uir-skeleton-fill: var(--uir-neutral-wash);
     --uir-skeleton-sheen: color-mix(in srgb, var(--uir-text) 7%, var(--uir-skeleton-fill));
-    --uir-skeleton-duration: 1.4s;
+    --uir-skeleton-duration: var(--uir-duration-loop);
     /*
      * The block a `rounded` or `circular` shape takes when given neither `width` nor `height`.
      */
-    --uir-skeleton-shape-size: 2.5rem;
+    --uir-skeleton-shape-size: var(--uir-space-40);
 
     /*
      * The sheen is the fill nudged toward the text colour, so it is a faint band in both schemes.
@@ -98,7 +98,7 @@
      */
     aspect-ratio: 1;
     block-size: auto;
-    inline-size: var(--uir-skeleton-shape-size, 2.5rem);
+    inline-size: var(--uir-skeleton-shape-size, var(--uir-space-40));
   }
 
   .uir-skeleton[data-variant="rounded"] .uir-skeleton__shape {
@@ -181,7 +181,7 @@
   @media (prefers-reduced-motion: reduce) {
     .uir-skeleton__bar::after,
     .uir-skeleton__shape::after {
-      animation-duration: 2.4s;
+      animation-duration: var(--uir-duration-loop-slow);
     }
   }
 

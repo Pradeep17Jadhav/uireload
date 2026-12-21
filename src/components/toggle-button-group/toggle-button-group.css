@@ -47,7 +47,7 @@
    */
   .uir-toggle-button-group > [data-pressed] {
     position: relative;
-    z-index: 1;
+    z-index: var(--uir-z-index-raised);
   }
 
   .uir-toggle-button-group[data-orientation="horizontal"] {
@@ -120,7 +120,7 @@
     /* Nothing to add; the outline is already outside the border box. This rule exists
        to document the invariant and to catch a future `overflow: hidden` ancestor. */
     position: relative;
-    z-index: 1;
+    z-index: var(--uir-z-index-raised);
   }
 
   /*
@@ -135,19 +135,19 @@
     background-color: var(--uir-toggle-group-track, var(--uir-surface-sunken));
     border: var(--uir-control-border-width) solid var(--uir-border);
     border-radius: var(--uir-toggle-group-radius, var(--uir-radius-md));
-    gap: 0.125rem;
-    padding: 0.1875rem;
+    gap: var(--uir-space-2);
+    padding: var(--uir-space-3);
   }
 
   .uir-toggle-button-group > .uir-toggle-button.uir-button {
     background-color: transparent;
     block-size: auto;
     border-color: transparent;
-    border-radius: calc(var(--uir-toggle-group-radius, var(--uir-radius-md)) - 0.1875rem);
+    border-radius: calc(var(--uir-toggle-group-radius, var(--uir-radius-md)) - var(--uir-space-3));
     box-shadow: none;
     color: var(--uir-text-muted);
     margin: 0;
-    min-block-size: calc(var(--uir-control-height-md) - 0.5rem);
+    min-block-size: calc(var(--uir-control-height-md) - var(--uir-space-8));
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -164,7 +164,7 @@
     border-color: transparent;
     box-shadow:
       var(--uir-shadow-sm),
-      0 0 0 1px color-mix(in srgb, var(--uir-border) 70%, transparent);
+      0 0 0 var(--uir-border-width) color-mix(in srgb, var(--uir-border) 70%, transparent);
     color: var(--uir-button-tint, var(--uir-text));
   }
 
@@ -184,7 +184,7 @@
 
   /* Keyboard focus: the ring sits inside the segment, so the track never clips it. */
   .uir-toggle-button-group > .uir-toggle-button.uir-button:focus-visible {
-    outline-offset: -2px;
-    z-index: 2;
+    outline-offset: calc(var(--uir-focus-ring-width) * -1);
+    z-index: var(--uir-z-index-focus);
   }
 }

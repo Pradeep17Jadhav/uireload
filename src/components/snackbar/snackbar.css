@@ -21,7 +21,7 @@
 
   .uir-snackbar {
     --uir-snackbar-gap: var(--uir-control-gap);
-    --uir-snackbar-pad: 0.75rem 1rem;
+    --uir-snackbar-pad: var(--uir-space-12) var(--uir-space-16);
 
     align-items: center;
     background-color: var(--uir-snackbar-fill);
@@ -41,7 +41,7 @@
      * the shadow is gone.
      */
     line-height: var(--uir-line-height);
-    max-inline-size: min(28rem, calc(100vw - 2 * var(--uir-space)));
+    max-inline-size: min(var(--uir-size-xl), calc(100vw - 2 * var(--uir-space)));
     padding: var(--uir-snackbar-pad);
     position: fixed;
     z-index: var(--uir-z-index-overlay);
@@ -64,7 +64,7 @@
   @keyframes uir-snackbar-in {
     from {
       opacity: 0;
-      translate: 0 0.75rem;
+      translate: 0 var(--uir-space-12);
     }
   }
 
@@ -140,7 +140,7 @@
     );
     --uir-snackbar-border: color-mix(in srgb, var(--uir-tone-border) 35%, var(--uir-border));
 
-    border-inline-start: 3px solid var(--uir-tone-border);
+    border-inline-start: var(--uir-border-width-heavy) solid var(--uir-tone-border);
   }
 
   /* ---- Glyph --------------------------------------------------------- */
@@ -150,9 +150,9 @@
    * on the fixed dark surface, because every tone's border step is a mid-tone.
    */
   .uir-snackbar__glyph {
-    block-size: 1.25em;
+    block-size: var(--uir-glyph-size-lg);
     color: var(--uir-snackbar-accent);
-    inline-size: 1.25em;
+    inline-size: var(--uir-glyph-size-lg);
   }
 
   .uir-snackbar__icon {
@@ -160,8 +160,8 @@
     display: inline-flex;
     flex-shrink: 0;
     justify-content: center;
-    block-size: 1.25em;
-    inline-size: 1.25em;
+    block-size: var(--uir-glyph-size-lg);
+    inline-size: var(--uir-glyph-size-lg);
   }
 
   /* ---- Message and action -------------------------------------------- */
@@ -203,8 +203,8 @@
   .uir-snackbar .uir-snackbar__close.uir-button {
     border-color: transparent;
     color: color-mix(in srgb, var(--uir-snackbar-text) 65%, transparent);
-    margin-block: -0.25rem;
-    margin-inline-end: -0.375rem;
+    margin-block: calc(var(--uir-space-4) * -1);
+    margin-inline-end: calc(var(--uir-space-6) * -1);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -234,19 +234,19 @@
    * snackbar's own surface.
    */
   .uir-snackbar__close-glyph {
-    block-size: 0.75em;
+    block-size: var(--uir-glyph-size-md);
     display: block;
-    inline-size: 0.75em;
+    inline-size: var(--uir-glyph-size-md);
     position: relative;
   }
 
   .uir-snackbar__close-glyph::before,
   .uir-snackbar__close-glyph::after {
-    border-block-start: 1.5px solid currentcolor;
+    border-block-start: var(--uir-stroke-width) solid currentcolor;
     content: "";
     display: block;
     inline-size: 100%;
-    inset-block-start: calc(50% - 0.75px);
+    inset-block-start: calc(50% - calc(var(--uir-stroke-width) / 2));
     inset-inline-start: 0;
     position: absolute;
     transform-origin: center;
@@ -305,7 +305,7 @@
     }
 
     .uir-snackbar:not([data-tone="neutral"]) {
-      border-width: 2px;
+      border-width: var(--uir-border-width-thick);
     }
 
     .uir-snackbar__glyph {

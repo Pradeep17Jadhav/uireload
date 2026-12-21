@@ -17,7 +17,7 @@
   /* ---- Root ---------------------------------------------------------- */
 
   .uir-tile {
-    --uir-tile-pad: 1.25rem;
+    --uir-tile-pad: var(--uir-space-20);
     --uir-tile-radius: var(--uir-radius-lg);
     --uir-tile-shadow: var(--uir-shadow-xs);
 
@@ -45,11 +45,11 @@
   }
 
   .uir-tile[data-padding="sm"] {
-    --uir-tile-pad: 0.75rem;
+    --uir-tile-pad: var(--uir-space-12);
   }
 
   .uir-tile[data-padding="lg"] {
-    --uir-tile-pad: 1.75rem;
+    --uir-tile-pad: var(--uir-space-28);
   }
 
   /*
@@ -196,7 +196,7 @@
     --uir-tile-border: var(--uir-border);
     --uir-tile-divider: var(--uir-border);
     --uir-tile-hover: var(--uir-neutral-wash);
-    --uir-tile-edge-width: 3px;
+    --uir-tile-edge-width: var(--uir-border-width-heavy);
   }
   .uir-tile:not([data-tone="neutral"]) {
     --uir-tile-edge: var(--uir-tone-border);
@@ -216,7 +216,7 @@
     border-start-end-radius: var(--uir-tile-edge-width);
     content: "";
     inline-size: var(--uir-tile-edge-width);
-    inset-block: 0.875rem;
+    inset-block: var(--uir-space-14);
     inset-inline-start: calc(-1 * var(--uir-control-border-width));
     position: absolute;
   }
@@ -286,7 +286,7 @@
   .uir-tile[data-loading] .uir-tile__body {
     background-color: var(--uir-tile-hover);
     /* A fixed height, because a skeleton with the real content's height is not a skeleton. */
-    min-block-size: 4rem;
+    min-block-size: var(--uir-space-64);
   }
 
   /* ---- Reduced motion ------------------------------------------------ */
@@ -318,7 +318,7 @@
 
     .uir-tile[data-elevation="raised"],
     .uir-tile[data-elevation="floating"] {
-      border-width: 2px;
+      border-width: var(--uir-border-width-thick);
     }
 
     .uir-tile[data-interactive]:focus-visible {

@@ -51,7 +51,7 @@
     display: flex;
     gap: calc(var(--uir-control-gap) * 0.5);
     min-block-size: var(--uir-control-height-md);
-    padding-inline: var(--uir-control-pad-inline-md) 0.25rem;
+    padding-inline: var(--uir-control-pad-inline-md) var(--uir-space-4);
     transition:
       border-color var(--uir-duration) var(--uir-easing),
       box-shadow var(--uir-duration) var(--uir-easing);
@@ -59,12 +59,12 @@
 
   .uir-date-field[data-size="sm"] .uir-date-field__control {
     min-block-size: var(--uir-control-height-sm);
-    padding-inline: var(--uir-control-pad-inline-sm) 0.125rem;
+    padding-inline: var(--uir-control-pad-inline-sm) var(--uir-space-2);
   }
 
   .uir-date-field[data-size="lg"] .uir-date-field__control {
     min-block-size: var(--uir-control-height-lg);
-    padding-inline: var(--uir-control-pad-inline-lg) 0.375rem;
+    padding-inline: var(--uir-control-pad-inline-lg) var(--uir-space-6);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -78,7 +78,7 @@
 
   .uir-date-field__control:focus-within {
     border-color: var(--uir-date-field-ring, var(--uir-primary));
-    box-shadow: 0 0 0 3px
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
       color-mix(in srgb, var(--uir-date-field-ring, var(--uir-primary)) 22%, transparent);
   }
 
@@ -88,7 +88,8 @@
 
   .uir-date-field[data-invalid] .uir-date-field__control:focus-within {
     border-color: var(--uir-danger);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--uir-danger) 22%, transparent);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--uir-danger) 22%, transparent);
   }
 
   .uir-date-field[data-disabled] {
@@ -130,22 +131,22 @@
   .uir-date-field__button {
     align-items: center;
     background: transparent;
-    block-size: 1.75rem;
+    block-size: var(--uir-space-28);
     border: 0;
     border-radius: var(--uir-radius-pill);
     color: var(--uir-text-muted);
     cursor: pointer;
     display: inline-flex;
     flex-shrink: 0;
-    inline-size: 1.75rem;
+    inline-size: var(--uir-space-28);
     justify-content: center;
     padding: 0;
   }
 
   .uir-date-field__button svg {
-    block-size: 1.125rem;
+    block-size: var(--uir-space-18);
     fill: none;
-    inline-size: 1.125rem;
+    inline-size: var(--uir-space-18);
     stroke: currentColor;
     stroke-linecap: round;
     stroke-linejoin: round;

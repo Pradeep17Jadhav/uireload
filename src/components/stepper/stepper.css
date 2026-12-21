@@ -23,7 +23,7 @@
   /* ---- Root ---------------------------------------------------------- */
 
   .uir-stepper {
-    --uir-stepper-marker: 2rem;
+    --uir-stepper-marker: var(--uir-space-32);
     --uir-stepper-gap: var(--uir-space);
 
     color: var(--uir-text);
@@ -94,8 +94,8 @@
    */
   .uir-stepper__item:not(:first-child)::before {
     background-color: var(--uir-stepper-connector);
-    block-size: 2px;
-    border-radius: 1px;
+    block-size: var(--uir-border-width-thick);
+    border-radius: var(--uir-radius-3xs);
     content: "";
     inset-block-start: calc(var(--uir-stepper-marker) / 2);
     /*
@@ -142,7 +142,7 @@
   /* Centred markers: the line runs from the previous step's centre to this one's. */
   .uir-stepper[data-label-placement="block-start"] .uir-stepper__item:not(:first-child)::before,
   .uir-stepper[data-label-placement="block-end"] .uir-stepper__item:not(:first-child)::before {
-    inset-block-start: calc(var(--uir-stepper-marker) / 2 - 1px);
+    inset-block-start: calc(var(--uir-stepper-marker) / 2 - var(--uir-border-width-thick) / 2);
     inset-inline-end: 50%;
     inset-inline-start: calc(-50% - var(--uir-stepper-gap));
   }
@@ -157,7 +157,9 @@
    * is expressed rather than tuned to one label.
    */
   .uir-stepper[data-label-placement="block-start"] .uir-stepper__item:not(:first-child)::before {
-    inset-block-start: calc(100% - var(--uir-stepper-marker) / 2 - 1px);
+    inset-block-start: calc(
+      100% - var(--uir-stepper-marker) / 2 - var(--uir-border-width-thick) / 2
+    );
   }
 
   /*
@@ -172,9 +174,9 @@
  * a horizontal strip defaults to for exactly this reason.
  */
   .uir-stepper[data-label-placement="inline-end"] .uir-stepper__item:not(:first-child)::before {
-    inset-block-start: calc(var(--uir-stepper-marker) / 2 - 1px);
-    inset-inline-end: calc(100% + 0.5rem);
-    inset-inline-start: calc(-1 * var(--uir-stepper-gap) + 0.5rem);
+    inset-block-start: calc(var(--uir-stepper-marker) / 2 - var(--uir-border-width-thick) / 2);
+    inset-inline-end: calc(100% + var(--uir-space-8));
+    inset-inline-start: calc(-1 * var(--uir-stepper-gap) + var(--uir-space-8));
   }
 
   /*
@@ -192,11 +194,11 @@
   /* Vertical: each step draws the line down to the next marker, so a tall step stretches it. */
   .uir-stepper[data-orientation="vertical"] .uir-stepper__item:not(:last-child)::after {
     background-color: var(--uir-stepper-connector);
-    border-radius: 1px;
+    border-radius: var(--uir-radius-3xs);
     content: "";
-    inline-size: 2px;
-    inset-block: calc(var(--uir-stepper-marker) + 0.25rem) -1.25rem;
-    inset-inline-start: calc(var(--uir-stepper-marker) / 2 - 1px);
+    inline-size: var(--uir-border-width-thick);
+    inset-block: calc(var(--uir-stepper-marker) + var(--uir-space-4)) calc(var(--uir-space-20) * -1);
+    inset-inline-start: calc(var(--uir-stepper-marker) / 2 - var(--uir-border-width-thick) / 2);
     position: absolute;
   }
 
@@ -327,7 +329,7 @@
     align-items: center;
     background-color: var(--uir-stepper-marker-fill);
     block-size: var(--uir-stepper-marker);
-    border: 1.5px solid var(--uir-stepper-marker-border);
+    border: var(--uir-border-width-medium) solid var(--uir-stepper-marker-border);
     border-radius: 50%;
     color: var(--uir-stepper-marker-text);
     display: inline-flex;
@@ -337,13 +339,13 @@
     font-weight: var(--uir-font-weight-semibold);
     inline-size: var(--uir-stepper-marker);
     justify-content: center;
-    line-height: 1;
+    line-height: var(--uir-line-height-none);
     position: relative;
     transition:
       background-color var(--uir-duration) var(--uir-easing),
       border-color var(--uir-duration) var(--uir-easing),
       box-shadow var(--uir-duration) var(--uir-easing);
-    z-index: 1;
+    z-index: var(--uir-z-index-raised);
   }
 
   /*
@@ -360,8 +362,8 @@
 
   .uir-stepper__marker[data-state="current"] {
     background-color: var(--uir-surface-raised);
-    border: 2px solid var(--uir-primary);
-    box-shadow: 0 0 0 4px var(--uir-primary-soft);
+    border: var(--uir-border-width-thick) solid var(--uir-primary);
+    box-shadow: 0 0 0 var(--uir-halo-width-md) var(--uir-primary-soft);
     color: var(--uir-primary-text);
   }
 
@@ -388,16 +390,20 @@
    * nothing else, so it is correct in every scheme and in forced colours without a rule.
    */
   .uir-stepper__tick {
+    /* uir-allow-literal: the tick's arms and nudge are proportions of the marker's text, drawn to sit optically centred */
     block-size: 0.45em;
-    border-block-end: 2px solid currentcolor;
-    border-inline-end: 2px solid currentcolor;
+    border-block-end: var(--uir-stroke-width-thick) solid currentcolor;
+    border-inline-end: var(--uir-stroke-width-thick) solid currentcolor;
     display: block;
+    /* uir-allow-literal: see the tick's block size above */
     inline-size: 0.25em;
+    /* uir-allow-literal: see the tick's block size above */
     transform: rotate(45deg) translate(-0.05em, -0.1em);
   }
 
   /* Logical borders swap sides in RTL, so the tick turns the other way to stay a tick. */
   [dir="rtl"] .uir-stepper__tick {
+    /* uir-allow-literal: the mirrored nudge of the tick above */
     transform: rotate(-45deg) translate(0.05em, -0.1em);
   }
 
@@ -407,7 +413,7 @@
     display: flex;
     /* `min-inline-size: 0` so a long label truncates rather than overflowing its grid column. */
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--uir-space-2);
     min-inline-size: 0;
   }
 
@@ -444,13 +450,13 @@
    */
   .uir-stepper__optional {
     background-color: transparent;
-    border: 1px dashed currentcolor;
+    border: var(--uir-border-width) dashed currentcolor;
     border-radius: 50%;
     color: var(--uir-text-muted);
     display: inline-block;
-    block-size: 0.5rem;
-    inline-size: 0.5rem;
-    margin-inline-start: 0.375rem;
+    block-size: var(--uir-space-8);
+    inline-size: var(--uir-space-8);
+    margin-inline-start: var(--uir-space-6);
     vertical-align: baseline;
   }
 
@@ -465,7 +471,7 @@
     font-size: var(--uir-control-font-size-xs);
     grid-column: 1 / -1;
     line-height: var(--uir-line-height);
-    margin-block-start: 0.25rem;
+    margin-block-start: var(--uir-space-4);
   }
 
   /* ---- Content ------------------------------------------------------- */
@@ -484,9 +490,9 @@
    * The announcement is for a user who cannot see which one is filled.
    */
   .uir-stepper__status {
-    block-size: 1px;
+    block-size: var(--uir-space-1);
     clip-path: inset(50%);
-    inline-size: 1px;
+    inline-size: var(--uir-space-1);
     overflow: hidden;
     position: absolute;
     white-space: nowrap;
@@ -514,7 +520,7 @@
   .uir-stepper__step--actionable:focus-visible {
     border-radius: var(--uir-control-radius);
     outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
-    outline-offset: 2px;
+    outline-offset: var(--uir-focus-ring-offset);
   }
 
   .uir-stepper[data-disabled] {
@@ -580,7 +586,7 @@
   }
 
   .uir-stepper[data-orientation="vertical"] .uir-stepper__strip {
-    row-gap: 1.5rem;
+    row-gap: var(--uir-space-24);
   }
 
   /*
@@ -603,7 +609,7 @@
     .uir-stepper__item {
     column-gap: 0;
     flex: 1 1 auto;
-    grid-template-columns: minmax(1.5rem, 1fr) auto;
+    grid-template-columns: minmax(var(--uir-space-24), 1fr) auto;
   }
 
   .uir-stepper[data-orientation="horizontal"][data-label-placement="inline-end"]
@@ -624,8 +630,8 @@
     grid-column: 1;
     grid-row: 1;
     inset: auto;
-    margin-block-start: calc(var(--uir-stepper-marker) / 2 - 1px);
-    margin-inline: 0.75rem;
+    margin-block-start: calc(var(--uir-stepper-marker) / 2 - var(--uir-border-width-thick) / 2);
+    margin-inline: var(--uir-space-12);
     position: static;
   }
 
@@ -638,6 +644,6 @@
   }
 
   .uir-stepper[data-label-placement="inline-end"] .uir-stepper__step {
-    gap: 0.625rem;
+    gap: var(--uir-space-10);
   }
 }

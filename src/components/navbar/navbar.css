@@ -37,18 +37,18 @@
     --uir-navbar-muted: var(--uir-text-muted);
     --uir-navbar-accent: var(--uir-primary);
     --uir-navbar-accent-wash: var(--uir-primary-soft);
-    --uir-navbar-gap: 1.5rem;
-    --uir-navbar-item-padding-block: 0.375rem;
-    --uir-navbar-item-padding-inline: 0.75rem;
+    --uir-navbar-gap: var(--uir-space-24);
+    --uir-navbar-item-padding-block: var(--uir-space-6);
+    --uir-navbar-item-padding-inline: var(--uir-space-12);
     --uir-navbar-font-size: var(--uir-control-font-size-md);
     --uir-navbar-min-block: var(--uir-control-height-md);
-    --_bar: var(--uir-navbar-height, 3.5rem);
+    --_bar: var(--uir-navbar-height, var(--uir-space-56));
 
     align-items: center;
     /* Frosted glass is opt-in: set --uir-navbar-backdrop-filter (e.g. blur(12px)) and a translucent --uir-navbar-surface. Off by default for GPU cost. */
     backdrop-filter: var(--uir-navbar-backdrop-filter, none);
     background-color: var(--uir-navbar-surface);
-    border-block-end: 1px solid var(--uir-navbar-border);
+    border-block-end: var(--uir-border-width) solid var(--uir-navbar-border);
     color: var(--uir-navbar-text);
     display: flex;
     font-family: var(--uir-font-family);
@@ -56,25 +56,25 @@
     gap: var(--uir-navbar-gap);
     line-height: var(--uir-line-height);
     min-block-size: var(--_bar);
-    padding-inline: 1.25rem;
+    padding-inline: var(--uir-space-20);
     position: relative;
     z-index: var(--uir-z-sticky, 10);
   }
 
   .uir-navbar[data-size="sm"] {
-    --uir-navbar-item-padding-block: 0.25rem;
-    --uir-navbar-item-padding-inline: 0.625rem;
+    --uir-navbar-item-padding-block: var(--uir-space-4);
+    --uir-navbar-item-padding-inline: var(--uir-space-10);
     --uir-navbar-font-size: var(--uir-control-font-size-sm);
     --uir-navbar-min-block: var(--uir-control-height-sm);
-    --_bar: var(--uir-navbar-height, 3rem);
+    --_bar: var(--uir-navbar-height, var(--uir-space-48));
   }
 
   .uir-navbar[data-size="lg"] {
-    --uir-navbar-item-padding-block: 0.5rem;
-    --uir-navbar-item-padding-inline: 0.875rem;
+    --uir-navbar-item-padding-block: var(--uir-space-8);
+    --uir-navbar-item-padding-inline: var(--uir-space-14);
     --uir-navbar-font-size: var(--uir-control-font-size-lg);
     --uir-navbar-min-block: var(--uir-control-height-lg);
-    --_bar: var(--uir-navbar-height, 4rem);
+    --_bar: var(--uir-navbar-height, var(--uir-space-64));
   }
 
   .uir-navbar[data-position="sticky"] {
@@ -94,10 +94,10 @@
     align-items: center;
     display: flex;
     flex-shrink: 0;
-    font-size: calc(var(--uir-navbar-font-size) + 0.0625rem);
+    font-size: calc(var(--uir-navbar-font-size) + var(--uir-space-1));
     font-weight: var(--uir-font-weight-semibold);
-    gap: 0.5rem;
-    letter-spacing: -0.01em;
+    gap: var(--uir-space-8);
+    letter-spacing: var(--uir-letter-spacing-tight);
     min-inline-size: 0;
   }
 
@@ -105,7 +105,7 @@
     align-items: center;
     display: flex;
     flex-shrink: 0;
-    gap: 0.5rem;
+    gap: var(--uir-space-8);
     margin-inline-start: auto;
   }
 
@@ -115,7 +115,7 @@
     align-items: stretch;
     align-self: stretch;
     display: flex;
-    gap: 0.25rem;
+    gap: var(--uir-space-4);
     list-style: none;
     margin: 0;
     min-inline-size: 0;
@@ -139,7 +139,7 @@
     display: inline-flex;
     font: inherit;
     font-weight: var(--uir-font-weight-medium);
-    gap: 0.5rem;
+    gap: var(--uir-space-8);
     min-block-size: var(--uir-navbar-min-block);
     padding-block: var(--uir-navbar-item-padding-block);
     padding-inline: var(--uir-navbar-item-padding-inline);
@@ -174,10 +174,10 @@
   /* The current page's indicator: a short tone bar on the bar's bottom edge. */
   .uir-navbar__item:has(> [data-current])::after {
     background-color: var(--uir-navbar-indicator, var(--uir-navbar-accent));
-    block-size: 2px;
-    border-radius: 2px 2px 0 0;
+    block-size: var(--uir-border-width-thick);
+    border-radius: var(--uir-radius-2xs) var(--uir-radius-2xs) 0 0;
     content: "";
-    inset-block-end: -1px;
+    inset-block-end: calc(var(--uir-border-width) * -1);
     inset-inline: var(--uir-navbar-item-padding-inline);
     pointer-events: none;
     position: absolute;
@@ -197,7 +197,7 @@
     display: inline-flex;
     flex-shrink: 0;
     grid-area: icon;
-    opacity: 0.85;
+    opacity: var(--uir-opacity-85);
   }
 
   .uir-navbar__icon > * {
@@ -238,11 +238,11 @@
     background-color: var(--uir-surface);
     block-size: 100%;
     border-block-end: 0;
-    border-inline-end: 1px solid var(--uir-navbar-border);
+    border-inline-end: var(--uir-border-width) solid var(--uir-navbar-border);
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--uir-space-16);
     min-block-size: 0;
-    padding: 1rem 0.75rem;
+    padding: var(--uir-space-16) var(--uir-space-12);
   }
 
   .uir-navbar[data-orientation="vertical"] .uir-navbar__brand {
@@ -252,7 +252,7 @@
   .uir-navbar[data-orientation="vertical"] .uir-navbar__list {
     align-self: auto;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: var(--uir-space-2);
   }
 
   .uir-navbar[data-orientation="vertical"] .uir-navbar__item {
@@ -269,16 +269,16 @@
       "icon desc";
     grid-template-columns: auto minmax(0, 1fr);
     inline-size: 100%;
-    row-gap: 0.125rem;
+    row-gap: var(--uir-space-2);
     white-space: normal;
   }
 
   .uir-navbar[data-orientation="vertical"] .uir-navbar__link:has(.uir-navbar__icon) {
-    column-gap: 0.625rem;
+    column-gap: var(--uir-space-10);
   }
 
   .uir-navbar[data-orientation="vertical"] .uir-navbar__link:has(.uir-navbar__description) {
-    padding-block: 0.5rem;
+    padding-block: var(--uir-space-8);
   }
 
   .uir-navbar[data-orientation="vertical"] .uir-navbar__link[data-current] {
@@ -288,10 +288,10 @@
 
   .uir-navbar[data-orientation="vertical"] .uir-navbar__item:has(> [data-current])::after {
     block-size: auto;
-    border-radius: 0 2px 2px 0;
-    inline-size: 3px;
-    inset-block: 0.5rem;
-    inset-inline: -0.75rem auto;
+    border-radius: 0 var(--uir-radius-2xs) var(--uir-radius-2xs) 0;
+    inline-size: var(--uir-border-width-heavy);
+    inset-block: var(--uir-space-8);
+    inset-inline: calc(var(--uir-space-12) * -1) auto;
   }
 
   .uir-navbar[data-orientation="vertical"] .uir-navbar__actions {

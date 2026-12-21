@@ -122,3 +122,115 @@ describe("contrastRatio", () => {
     expect(contrastRatio("var(--x)", "#fff")).toBeNull();
   });
 });
+
+describe("createTheme: every token scale", () => {
+  it("writes each scale to the token it names", () => {
+    const { vars } = createTheme({
+      radius: { "3xs": 1, "2xs": 2, xs: 4 },
+      border: { medium: 1.5, thick: 2, heavy: 3 },
+      stroke: { width: 1.5, thick: 2 },
+      shadows: { handle: "0 1px 2px black", thumb: "none", inset: "none" },
+      typography: {
+        letterSpacings: { tight: "-0.02em", caps: "0.1em" },
+        lineHeights: { none: 1, snug: 1.3 },
+        headings: {
+          1: { fontSize: "2.5rem", fontWeight: 800, lineHeight: 1.1 },
+          overline: { fontSize: 11 },
+        },
+        underline: { thickness: 2, offset: "0.2em", offsetHover: "0.3em" },
+        measures: { default: "60ch", wide: "80ch" },
+        glyphs: { lg: "1.5em", gap: "0.3em" },
+      },
+      space: { 8: "0.5rem", md: 12 },
+      sizes: { xs: "14rem" },
+      containers: { sm: 640 },
+      zIndex: { raised: 2, overlay: 2000 },
+      opacity: { disabled: 0.5, 60: 0.65 },
+      halo: { sm: 4 },
+      controls: { paddingBlock: { md: 6 }, iconSize: { md: 20 }, gap: 6 },
+      motion: { durationQuick: 120, durationSpin: "1s", durationLoop: 1500, easingOut: "ease-out" },
+      focusRing: { offsetTight: 0 },
+    });
+
+    expect(vars).toMatchObject({
+      "--uir-radius-3xs": "1px",
+      "--uir-radius-2xs": "2px",
+      "--uir-radius-xs": "4px",
+      "--uir-border-width-medium": "1.5px",
+      "--uir-border-width-thick": "2px",
+      "--uir-border-width-heavy": "3px",
+      "--uir-stroke-width": "1.5px",
+      "--uir-stroke-width-thick": "2px",
+      "--uir-shadow-handle": "0 1px 2px black",
+      "--uir-letter-spacing-tight": "-0.02em",
+      "--uir-letter-spacing-caps": "0.1em",
+      "--uir-line-height-none": "1",
+      "--uir-line-height-snug": "1.3",
+      "--uir-heading-1-font-size": "2.5rem",
+      "--uir-heading-1-font-weight": "800",
+      "--uir-heading-1-line-height": "1.1",
+      "--uir-overline-font-size": "11px",
+      "--uir-underline-thickness": "2px",
+      "--uir-underline-offset": "0.2em",
+      "--uir-underline-offset-hover": "0.3em",
+      "--uir-measure": "60ch",
+      "--uir-measure-wide": "80ch",
+      "--uir-glyph-size-lg": "1.5em",
+      "--uir-glyph-gap": "0.3em",
+      "--uir-space-8": "0.5rem",
+      "--uir-space-md": "12px",
+      "--uir-size-xs": "14rem",
+      "--uir-container-sm": "640px",
+      "--uir-z-index-raised": "2",
+      "--uir-z-index-overlay": "2000",
+      "--uir-disabled-opacity": "0.5",
+      "--uir-opacity-60": "0.65",
+      "--uir-halo-width-sm": "4px",
+      "--uir-control-pad-block-md": "6px",
+      "--uir-icon-size-md": "20px",
+      "--uir-control-gap": "6px",
+      "--uir-duration-quick": "120ms",
+      "--uir-duration-spin": "1s",
+      "--uir-duration-loop": "1500ms",
+      "--uir-easing-out": "ease-out",
+      "--uir-focus-ring-offset-tight": "0px",
+    });
+  });
+
+  it("only writes tokens that tokens.css declares", async () => {
+    const { readFileSync } = await import("node:fs");
+    const declared = new Set(
+      readFileSync("src/theme/tokens.css", "utf8").match(/--uir-[a-z0-9-]+(?=\s*:)/g) ?? []
+    );
+    const { vars } = createTheme({
+      radius: { "3xs": 1 },
+      border: { medium: 1, thick: 1, heavy: 1 },
+      stroke: { width: 1, thick: 1 },
+      typography: {
+        letterSpacings: { tight: "0", wide: "0", caps: "0" },
+        lineHeights: { none: 1, tight: 1, snug: 1 },
+        headings: { 6: { fontSize: 1, fontWeight: 1, lineHeight: 1 }, overline: { fontSize: 1 } },
+        underline: { thickness: 1, offset: "0", offsetHover: "0" },
+        measures: { narrow: "1ch", default: "1ch", wide: "1ch" },
+        glyphs: { xs: "1em", sm: "1em", md: "1em", lg: "1em", gap: "1em" },
+      },
+      space: { 1: 1, 64: 1 },
+      sizes: { "2xs": 1, "3xl": 1 },
+      containers: { xs: 1, xl: 1 },
+      zIndex: { raised: 1, focus: 1, overlay: 1, toast: 1, tooltip: 1 },
+      opacity: { disabled: 1, 50: 1, 60: 1, 80: 1, 85: 1 },
+      halo: { sm: 1, md: 1, lg: 1 },
+      motion: {
+        durationQuick: 1,
+        durationSpin: 1,
+        durationSpinFast: 1,
+        durationLoop: 1,
+        durationLoopSlow: 1,
+        easingOut: "x",
+        easingEmphasized: "x",
+      },
+      focusRing: { offsetTight: 1 },
+    });
+    expect(Object.keys(vars).filter((name) => !declared.has(name))).toEqual([]);
+  });
+});

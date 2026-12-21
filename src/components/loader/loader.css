@@ -17,7 +17,7 @@
   /* ---- Root ---------------------------------------------------------- */
 
   .uir-loader {
-    --uir-loader-height: 0.375rem;
+    --uir-loader-height: var(--uir-space-6);
     --uir-loader-fill: var(--uir-primary);
     --uir-loader-track: var(--uir-neutral-wash);
 
@@ -29,20 +29,20 @@
      * — and so the bar's height is the bar's height, whatever the text does.
      */
     align-items: center;
-    column-gap: 0.75rem;
+    column-gap: var(--uir-space-12);
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: var(--uir-space-xs);
     inline-size: 100%;
   }
 
   .uir-loader[data-size="sm"] {
-    --uir-loader-height: 0.25rem;
+    --uir-loader-height: var(--uir-space-4);
   }
 
   /* No `md` rule: the root's own value *is* `md`. */
 
   .uir-loader[data-size="lg"] {
-    --uir-loader-height: 0.75rem;
+    --uir-loader-height: var(--uir-space-12);
   }
 
   /* ---- Tone ---------------------------------------------------------- */
@@ -87,7 +87,7 @@
     block-size: 100%;
     border-radius: inherit;
     inline-size: var(--uir-loader-percent);
-    transition: inline-size var(--uir-duration-slow, 300ms) var(--uir-easing);
+    transition: inline-size var(--uir-duration-slow) var(--uir-easing);
     /*
      * The fill grows from the inline start, which is what makes it mirror in RTL and
      * in a vertical writing mode without a second rule.
@@ -107,7 +107,7 @@
    * the track never reflows.
    */
   .uir-loader:not([data-determinate]) .uir-loader__fill {
-    animation: uir-loader-slide 1.4s var(--uir-easing) infinite;
+    animation: uir-loader-slide var(--uir-duration-loop) var(--uir-easing) infinite;
     inline-size: 33.333%;
   }
 
@@ -178,7 +178,7 @@
   @media (forced-colors: active) {
     .uir-loader__track {
       background-color: Canvas;
-      border: 1px solid CanvasText;
+      border: var(--uir-border-width) solid CanvasText;
     }
 
     .uir-loader__fill {

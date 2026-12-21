@@ -29,7 +29,7 @@
     --uir-accordion-surface: var(--uir-surface-raised);
     --uir-accordion-tone-text: var(--uir-text);
     --uir-accordion-tone-accent: var(--uir-primary);
-    --_pad: var(--uir-accordion-padding, 1rem);
+    --_pad: var(--uir-accordion-padding, var(--uir-space-16));
 
     display: grid;
     font-family: var(--uir-font-family);
@@ -38,16 +38,16 @@
   }
 
   .uir-accordion[data-size="sm"] {
-    --_pad: var(--uir-accordion-padding, 0.75rem);
+    --_pad: var(--uir-accordion-padding, var(--uir-space-12));
   }
 
   .uir-accordion[data-size="lg"] {
-    --_pad: var(--uir-accordion-padding, 1.25rem);
+    --_pad: var(--uir-accordion-padding, var(--uir-space-20));
   }
 
   .uir-accordion[data-variant="outlined"] {
     background-color: var(--uir-accordion-surface);
-    border: 1px solid var(--uir-accordion-border);
+    border: var(--uir-border-width) solid var(--uir-accordion-border);
     border-radius: var(--uir-accordion-radius, var(--uir-radius-lg));
     box-shadow: var(--uir-shadow-xs);
     overflow: hidden;
@@ -64,7 +64,7 @@
 
   .uir-accordion__item:not(:first-child)::before {
     background-color: var(--uir-accordion-border);
-    block-size: 1px;
+    block-size: var(--uir-border-width);
     content: "";
     inset-block-start: 0;
     inset-inline: 0;
@@ -79,7 +79,7 @@
   /* ---- Trigger ----------------------------------------------------------- */
 
   .uir-accordion__trigger {
-    --uir-accordion-trigger-height: 3rem;
+    --uir-accordion-trigger-height: var(--uir-space-48);
 
     align-items: center;
     background-color: transparent;
@@ -90,12 +90,12 @@
     font-family: inherit;
     font-size: var(--uir-control-font-size-md);
     font-weight: var(--uir-font-weight-medium);
-    gap: 0.75rem;
+    gap: var(--uir-space-12);
     inline-size: 100%;
     justify-content: space-between;
     line-height: var(--uir-line-height);
     min-block-size: var(--uir-accordion-trigger-height);
-    padding-block: 0.75rem;
+    padding-block: var(--uir-space-12);
     padding-inline: var(--_pad);
     text-align: start;
     transition:
@@ -104,17 +104,17 @@
   }
 
   .uir-accordion[data-size="sm"] .uir-accordion__trigger {
-    --uir-accordion-trigger-height: 2.5rem;
+    --uir-accordion-trigger-height: var(--uir-space-40);
 
     font-size: var(--uir-control-font-size-sm);
-    padding-block: 0.5rem;
+    padding-block: var(--uir-space-8);
   }
 
   .uir-accordion[data-size="lg"] .uir-accordion__trigger {
-    --uir-accordion-trigger-height: 3.5rem;
+    --uir-accordion-trigger-height: var(--uir-space-56);
 
     font-size: var(--uir-control-font-size-lg);
-    padding-block: 1rem;
+    padding-block: var(--uir-space-16);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -150,15 +150,15 @@
 
   /* A drawn chevron: down when closed, up when open. */
   .uir-accordion__icon {
-    block-size: 0.4375rem;
-    border-block-end: 1.5px solid currentcolor;
-    border-inline-end: 1.5px solid currentcolor;
+    block-size: var(--uir-space-7);
+    border-block-end: var(--uir-stroke-width) solid currentcolor;
+    border-inline-end: var(--uir-stroke-width) solid currentcolor;
     color: var(--uir-text-muted);
     display: block;
     flex-shrink: 0;
-    inline-size: 0.4375rem;
-    margin-block-start: -0.25rem;
-    margin-inline-end: 0.25rem;
+    inline-size: var(--uir-space-7);
+    margin-block-start: calc(var(--uir-space-4) * -1);
+    margin-inline-end: var(--uir-space-4);
     rotate: 45deg;
     transition:
       rotate var(--uir-duration) var(--uir-easing-emphasized),
@@ -166,7 +166,7 @@
   }
 
   .uir-accordion__item[data-expanded] .uir-accordion__icon {
-    margin-block-start: 0.25rem;
+    margin-block-start: var(--uir-space-4);
     rotate: 225deg;
   }
 
@@ -188,18 +188,18 @@
     color: var(--uir-text-muted);
     font-size: var(--uir-font-size-sm);
     line-height: var(--uir-line-height);
-    padding-block: 0 1rem;
+    padding-block: 0 var(--uir-space-16);
     padding-inline: var(--_pad);
   }
 
   .uir-accordion[data-size="sm"] .uir-accordion__panel {
     font-size: var(--uir-control-font-size-sm);
-    padding-block-end: 0.75rem;
+    padding-block-end: var(--uir-space-12);
   }
 
   .uir-accordion[data-size="lg"] .uir-accordion__panel {
     font-size: var(--uir-font-size-md);
-    padding-block-end: 1.25rem;
+    padding-block-end: var(--uir-space-20);
   }
 
   .uir-accordion__panel[hidden] {

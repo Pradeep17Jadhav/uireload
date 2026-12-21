@@ -93,12 +93,12 @@
     color: var(--uir-alert-glyph);
     display: inline-flex;
     flex-shrink: 0;
-    font-size: 1.25em;
+    font-size: var(--uir-glyph-size-lg);
     justify-content: center;
   }
 
   .uir-alert[data-has-title] .uir-alert__icon {
-    font-size: 1.25rem;
+    font-size: var(--uir-font-size-xl);
   }
 
   .uir-alert__glyph {
@@ -150,18 +150,18 @@
     align-items: center;
     appearance: none;
     background-color: transparent;
-    block-size: 1.75rem;
+    block-size: var(--uir-space-28);
     border: 0;
     border-radius: var(--uir-radius-sm);
     color: inherit;
     cursor: pointer;
     display: inline-flex;
     flex-shrink: 0;
-    inline-size: 1.75rem;
+    inline-size: var(--uir-space-28);
     justify-content: center;
     margin-block: calc(var(--uir-space-xs) * -1);
     margin-inline-end: calc(var(--uir-space-sm) * -1);
-    opacity: 0.8;
+    opacity: var(--uir-opacity-80);
     padding: 0;
     position: relative;
   }
@@ -191,9 +191,10 @@
   .uir-alert__dismiss-glyph,
   .uir-alert__dismiss-glyph::after {
     background-color: currentcolor;
+    /* uir-allow-literal: matches the 1.75 stroke of the icon set, so the close mark reads as one of its glyphs */
     block-size: 1.75px;
-    border-radius: 1px;
-    inline-size: 0.875rem;
+    border-radius: var(--uir-radius-3xs);
+    inline-size: var(--uir-space-14);
     position: absolute;
     transform: rotate(45deg);
   }

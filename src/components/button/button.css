@@ -247,9 +247,9 @@
 
   /* A minimal indeterminate ring, the size of the icon slot it replaces. */
   .uir-button__spinner {
-    animation: uir-button-spin 700ms linear infinite;
+    animation: uir-button-spin var(--uir-duration-spin-fast) linear infinite;
     block-size: var(--uir-icon-size-md);
-    border: 2px solid currentcolor;
+    border: var(--uir-stroke-width-thick) solid currentcolor;
     border-block-start-color: transparent;
     border-radius: 50%;
     box-sizing: border-box;
@@ -274,7 +274,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .uir-button__spinner {
-      animation-duration: 2.4s;
+      animation-duration: var(--uir-duration-loop-slow);
     }
   }
 

@@ -63,7 +63,7 @@
   }
 
   .uir-avatar[data-size="xs"] {
-    --uir-avatar-size: 1.25rem;
+    --uir-avatar-size: var(--uir-space-20);
   }
 
   .uir-avatar[data-size="sm"] {
@@ -91,7 +91,7 @@
      * The step is deliberately close to `md`'s 1.5x over `sm`, so the top of the ladder has the same
      * rhythm as the middle of it.
      */
-    --uir-avatar-size: 4rem;
+    --uir-avatar-size: var(--uir-space-64);
   }
 
   .uir-avatar[data-variant="rounded"] {
@@ -124,8 +124,8 @@
     font-weight: var(--uir-control-font-weight);
     inline-size: 100%;
     justify-content: center;
-    letter-spacing: 0.02em;
-    line-height: 1;
+    letter-spacing: var(--uir-letter-spacing-wide);
+    line-height: var(--uir-line-height-none);
     /*
      * `object-fit: cover` rather than `contain`: an avatar is a circle, and `contain` letterboxes a
      * non-square image inside it with the fill colour showing as bars.
@@ -171,9 +171,9 @@
   .uir-avatar__glyph {
     block-size: 60%;
     border-radius: 50% 50% 45% 45%;
-    border-block-start: 2px solid currentcolor;
-    border-inline-start: 2px solid currentcolor;
-    border-inline-end: 2px solid currentcolor;
+    border-block-start: var(--uir-stroke-width-thick) solid currentcolor;
+    border-inline-start: var(--uir-stroke-width-thick) solid currentcolor;
+    border-inline-end: var(--uir-stroke-width-thick) solid currentcolor;
     display: block;
     inline-size: 60%;
     position: relative;
@@ -207,9 +207,10 @@
     font-weight: var(--uir-control-font-weight);
     inset-block-end: 0;
     inset-inline-end: 0;
-    line-height: 1;
+    line-height: var(--uir-line-height-none);
     min-block-size: 25%;
     min-inline-size: 25%;
+    /* uir-allow-literal: a tenth of the badge's own text size keeps a one-digit count round at any avatar size */
     padding: 0.1em;
     position: absolute;
   }

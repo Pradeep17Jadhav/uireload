@@ -29,9 +29,13 @@ const DIST = "dist";
  * index: 4 -> 6 in 0.4.0. The barrel gained createTheme (a typed theme -> CSS variables
  * compiler with colour derivation), the default-props provider and the media-query
  * hooks: 4.4 kB ESM / 5.1 kB CJS. Every one of them tree-shakes away when unused.
+ *
+ * index: 6 -> 7 in 0.4.0. `TOKENS` gained the 112 tokens of the complete scale (length, size,
+ * stroke, heading, motion, layer and opacity steps), and `createTheme` the keys that set them:
+ * 6.1 kB ESM / 7.0 kB CJS. Both still tree-shake away when unused.
  */
 const BUDGETS = {
-  index: 6,
+  index: 7,
   "components/*": 5,
   "icons/*": 1,
 };

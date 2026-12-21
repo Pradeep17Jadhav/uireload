@@ -8,7 +8,7 @@
   .uir-collapse {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows var(--uir-collapse-duration, var(--uir-duration-slow, 250ms))
+    transition: grid-template-rows var(--uir-collapse-duration, var(--uir-duration-slow))
       var(--uir-easing);
   }
 
@@ -40,7 +40,7 @@
   /* Collapsed content is hidden once the track is closed, so it is not painted or found. */
   .uir-collapse:not([data-open]) .uir-collapse__inner {
     visibility: hidden;
-    transition: visibility 0s linear var(--uir-collapse-duration, var(--uir-duration-slow, 250ms));
+    transition: visibility 0s linear var(--uir-collapse-duration, var(--uir-duration-slow));
   }
 
   /* A partly visible collapse (`collapsedSize`) keeps its visible part painted. */

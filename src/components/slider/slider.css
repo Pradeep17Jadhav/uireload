@@ -31,8 +31,8 @@
   /* ---- Root ---------------------------------------------------------- */
 
   .uir-slider {
-    --uir-slider-track-size: 0.375rem;
-    --uir-slider-thumb-size: 1.125rem;
+    --uir-slider-track-size: var(--uir-space-6);
+    --uir-slider-thumb-size: var(--uir-space-18);
 
     /*
      * Colours.
@@ -48,7 +48,7 @@
     /* The value bubble is inverted for the same reason a tooltip's is: it must promise contrast. */
     --uir-slider-bubble: var(--uir-neutral);
     --uir-slider-bubble-text: var(--uir-neutral-contrast);
-    --uir-slider-thumb-shadow: 0 1px 2px rgb(0 0 0 / 16%), 0 1px 3px rgb(0 0 0 / 10%);
+    --uir-slider-thumb-shadow: var(--uir-shadow-thumb);
 
     display: grid;
     font-family: var(--uir-font-family);
@@ -59,13 +59,13 @@
   }
 
   .uir-slider[data-size="sm"] {
-    --uir-slider-track-size: 0.25rem;
-    --uir-slider-thumb-size: 0.875rem;
+    --uir-slider-track-size: var(--uir-space-4);
+    --uir-slider-thumb-size: var(--uir-space-14);
   }
 
   .uir-slider[data-size="lg"] {
-    --uir-slider-track-size: 0.5rem;
-    --uir-slider-thumb-size: 1.375rem;
+    --uir-slider-track-size: var(--uir-space-8);
+    --uir-slider-thumb-size: var(--uir-space-22);
   }
 
   /*
@@ -76,7 +76,7 @@
    * `margin-inline-start: auto`.
    */
   .uir-slider__header {
-    column-gap: 0.75rem;
+    column-gap: var(--uir-space-12);
     align-items: baseline;
     display: grid;
     grid-template-columns: 1fr auto;
@@ -195,8 +195,8 @@
    * would state the same number twice.
    */
   .uir-slider__thumb {
-    background-color: #ffffff;
-    border: 2px solid var(--uir-slider-accent);
+    background-color: var(--uir-control-handle);
+    border: var(--uir-border-width-thick) solid var(--uir-slider-accent);
     border-radius: 50%;
     block-size: var(--uir-slider-thumb-size);
     box-shadow: var(--uir-slider-thumb-shadow);
@@ -222,7 +222,7 @@
     .uir-slider:not([data-disabled]) .uir-slider__rail:hover .uir-slider__thumb {
       box-shadow:
         var(--uir-slider-thumb-shadow),
-        0 0 0 5px color-mix(in srgb, var(--uir-slider-accent) 16%, transparent);
+        0 0 0 var(--uir-halo-width-lg) color-mix(in srgb, var(--uir-slider-accent) 16%, transparent);
     }
   }
 
@@ -263,7 +263,7 @@
    * top is the one a pointer is about to grab. The later thumb wins the stacking order.
    */
   .uir-slider[data-range] .uir-slider__thumb:nth-of-type(2) {
-    z-index: 1;
+    z-index: var(--uir-z-index-raised);
   }
 
   /* ---- The real controls --------------------------------------------- */
@@ -311,7 +311,7 @@
     margin: 0;
     opacity: 0;
     position: absolute;
-    z-index: 1;
+    z-index: var(--uir-z-index-raised);
 
     /*
      * The rail is the pointer target, and this is what makes that true.
@@ -365,7 +365,7 @@
   .uir-slider:has(.uir-slider__input:focus-visible) .uir-slider__thumb {
     box-shadow:
       var(--uir-slider-thumb-shadow),
-      0 0 0 5px color-mix(in srgb, var(--uir-slider-ring) 28%, transparent);
+      0 0 0 var(--uir-halo-width-lg) color-mix(in srgb, var(--uir-slider-ring) 28%, transparent);
   }
 
   /* ---- Marks --------------------------------------------------------- */
@@ -375,7 +375,7 @@
    * any measurement. It is `aria-hidden` for the same reason the rail is.
    */
   .uir-slider__marks {
-    block-size: 1.25rem;
+    block-size: var(--uir-space-20);
     margin-block-start: calc(var(--uir-control-gap) * -1);
     position: relative;
   }
@@ -397,10 +397,10 @@
    */
   .uir-slider__mark::before {
     background-color: var(--uir-slider-fill-strong);
-    block-size: 0.25rem;
-    border-radius: 1px;
+    block-size: var(--uir-space-4);
+    border-radius: var(--uir-radius-3xs);
     content: "";
-    inline-size: 1px;
+    inline-size: var(--uir-border-width);
     inset-block-start: 0;
     inset-inline-start: calc(var(--uir-slider-at) * 100%);
     position: absolute;
@@ -408,7 +408,7 @@
 
   .uir-slider__mark-label {
     display: block;
-    inset-block-start: 0.25rem;
+    inset-block-start: var(--uir-space-4);
     inset-inline-start: calc(var(--uir-slider-at) * 100%);
     position: absolute;
     transform: translateX(-50%);
@@ -449,7 +449,7 @@
   }
 
   .uir-slider[data-value-label="on"]:not([data-orientation="vertical"]) .uir-slider__header {
-    margin-block-end: 1.5rem;
+    margin-block-end: var(--uir-space-24);
   }
 
   /* ---- The value bubble ---------------------------------------------- */
@@ -491,10 +491,10 @@
     font-variant-numeric: tabular-nums;
     inset-inline-start: calc(var(--uir-slider-at) * 100%);
     font-weight: var(--uir-font-weight-medium);
-    inset-block-end: 0.5rem;
+    inset-block-end: var(--uir-space-8);
     line-height: var(--uir-line-height-tight);
-    padding-block: 0.25rem;
-    padding-inline: 0.5rem;
+    padding-block: var(--uir-space-4);
+    padding-inline: var(--uir-space-8);
     position: absolute;
     transform: translateX(-50%);
     transition:
@@ -506,7 +506,7 @@
   /* `auto`: the bubble shows while the pointer is over the rail, during a drag, and on keyboard focus. */
   .uir-slider[data-value-label="auto"] .uir-slider__value-label {
     opacity: 0;
-    translate: 0 0.25rem;
+    translate: 0 var(--uir-space-4);
   }
 
   .uir-slider[data-value-label="auto"]:not([data-disabled])
@@ -598,7 +598,7 @@
    * A vertical slider's length is a real design decision, not something to derive from its contents.
    */
   .uir-slider[data-orientation="vertical"] .uir-slider__rail {
-    block-size: 12rem;
+    block-size: var(--uir-size-xs);
     inline-size: var(--uir-slider-thumb-size);
   }
 

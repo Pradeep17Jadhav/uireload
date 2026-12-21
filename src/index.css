@@ -29,8 +29,8 @@
      * arbitrary focusable elements is declared here.
      */
     --uir-outline-color: var(--uir-focus-ring-color);
-    --uir-outline-width: 2px;
-    --uir-outline-offset: 2px;
+    --uir-outline-width: var(--uir-focus-ring-width);
+    --uir-outline-offset: var(--uir-focus-ring-offset);
 
     /*
      * Components opt into this so a single `color-scheme` change makes native form
@@ -198,7 +198,7 @@
     flex: none;
     inline-size: 1em;
     block-size: 1em;
-    vertical-align: -0.125em;
+    vertical-align: var(--uir-icon-baseline-offset);
     user-select: none;
     -webkit-user-drag: none;
   }
@@ -232,12 +232,12 @@
    * because that removes it from the accessibility tree.
    */
   .uir-visually-hidden:not(:focus):not(:active) {
-    block-size: 1px;
+    block-size: var(--uir-space-1);
     border: 0;
     clip: rect(0 0 0 0);
     clip-path: inset(50%);
-    inline-size: 1px;
-    margin: -1px;
+    inline-size: var(--uir-space-1);
+    margin: calc(var(--uir-space-1) * -1);
     overflow: hidden;
     padding: 0;
     position: absolute;

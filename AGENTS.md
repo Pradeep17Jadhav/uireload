@@ -217,37 +217,131 @@ The mapping between the two paradigms, one line each:
 
 ---
 
-## 5. The order of work for a new component
+## 5. Playbooks
 
-Do these in order. The reference step comes first on purpose: it is cheaper to
-discard a design you have not written down yet.
+Four playbooks: adding a component, changing one, adding icons, and the theme checklist every
+stylesheet is held to. Each step names the file or command that does it. `DEVELOPMENT.md` has the
+same workflow for people; this section is the version for agents and does not skip steps.
 
-1. **Identify the APG pattern.** The WAI-ARIA APG is the specification, not a
-   suggestion. Note the required role, states, properties, and keyboard behaviour.
-2. **Read the MUI counterpart.** Note the prop surface, its decomposition, the
-   variants and their defaults, and the slots.
-3. **Read the UI5 counterpart.** Note the documented behaviour, the `@csspart` list,
-   the event names, the enum values, and the accessibility notes.
-4. **Write down the reconciled design** — props, states, keyboard table, slots,
-   defaults — and mark anything neither library covered.
-5. **Copy the template** and implement:
+### 5.1 Adding a component
+
+1. **Find the pattern.** Identify the WAI-ARIA APG pattern: required role, states, properties and
+   keyboard behaviour. The APG is the specification, not a suggestion.
+2. **Read both references** (sections 1 to 4): the MUI counterpart for the prop surface, defaults
+   and slots, and the UI5 counterpart for behaviour, `@csspart`s, events and enum values. Write down
+   the reconciled design (props, states, keyboard table, parts, defaults) and mark anything neither
+   covers. Record the provenance in `docs/references.md` only.
+3. **Copy the template.**
 
    ```bash
    cp -r src/components/_template src/components/thing
-   # rename every `example` occurrence to `thing`
+   # rename every `example` / `Example` occurrence to `thing` / `Thing`
    npm run sync:exports
-   npm run verify
    ```
 
-6. **Document** props, the keyboard support, and the CSS contract (parts, `data-*`
-   attributes, component variables, `classNames` keys) in the component `README.md`.
-   Reference citations from steps 2 and 3 go in `docs/references.md`, never in the
-   README (see section 6, item 9).
-7. **Look at it.** Screenshot every changed story in light and dark (and RTL where
-   direction matters) and check the images before calling the work done.
+4. **Types first** (`thing.types.ts`): own props with JSDoc and `@default` for each; `tone?: Tone`,
+   `variant?: Variant` and `size?: Size` from `src/foundations.ts` where the component has them
+   (never a local union); a `ThingPart` union naming every styled element;
+   `classNames?: PartClassNames<ThingPart>`, plus `slotProps` where a part takes props; `as` if the
+   component can render as a link or another element.
+5. **Markup** (`thing.tsx`): `uir-thing` on the root and `uir-thing__<part>` on each part, merged
+   with `classNames`; every visual state as a `data-*` attribute (`data-size`, `data-variant`,
+   `data-tone`, `data-disabled`, `data-open`, `data-active`, ...), never a modifier class; user-visible
+   strings from `src/i18n/base-messages.ts` under a `thing.*` namespace; no DOM reads during render.
+6. **Stylesheet** (`thing.css`): wrapped in `@layer uireload.components`, logical properties only,
+   and every value from a token, following the theme checklist in 5.4. Expose the values a consumer
+   will want to change as component variables read with a global fallback and never declared:
+   `var(--uir-thing-radius, var(--uir-control-radius))`. Tone comes from `--uir-tone*` (set per
+   `data-tone`), so all seven tones work without seven rule blocks. Add `@media (forced-colors:
+active)` rules wherever colour carries meaning, and make motion collapse under reduced motion
+   (duration tokens do this for you).
+7. **Schemes and direction:** check the CSS works in `light`, `dark` and `high-contrast`, under both
+   densities and in `dir="rtl"`; a chevron or slide that points one way needs an RTL rule.
+8. **Tests** (`thing.test.tsx`): rendering, every prop, keyboard paths, controlled and uncontrolled
+   state, ARIA, RTL, and `classNames` reaching each part. The suites in `tests/` run axe, SSR,
+   contrast and target-size checks over it automatically.
+9. **Stories** (`thing.stories.tsx`): one per state that matters (every variant, tone and size,
+   disabled, invalid, loading, open), importing from `uireload/components/thing`.
+10. **README** (`README.md` beside it): props table matching the types, parts and `classNames` keys,
+    `data-*` attributes, component variables, keyboard, accessibility notes and gaps. No reference
+    library names.
+11. **Look at it.** Screenshot every story in light and dark (and RTL where direction matters) and
+    check the images. Fix what is wrong before going on.
+12. **Finish:** `npm run sync:exports`, `npm run verify`, a CHANGELOG entry under `[Unreleased]`
+    (`Added`), and the component in the README component tables.
 
-The full authoring rules are in `src/components/README.md`; the enforcement matrix
-is in `CONTRIBUTING.md`.
+### 5.2 Changing an existing component
+
+1. **Read before editing:** the component's README, its types and its tests. The README is the
+   contract; if the change contradicts it, the change is a decision, not a fix.
+2. **Classify the change** before writing it:
+
+   | Change                                                                                                                                                                                                    | Release                            |
+   | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+   | Bug fix that restores documented behaviour                                                                                                                                                                | patch                              |
+   | New optional prop, new part, new `data-*` attribute, new component variable, new token                                                                                                                    | minor                              |
+   | Changed default, renamed or removed prop, part, `data-*` attribute, class, component variable or token, changed message key, changed keyboard behaviour, a markup change that breaks the documented parts | major (breaking)                   |
+   | Visual change with the same API                                                                                                                                                                           | minor, called out in the CHANGELOG |
+
+3. **Keep the conventions while you are there:** a hard-coded value you touch becomes a token
+   (`npm run lint:css` will insist), a modifier class becomes a `data-*` attribute, and a missing part
+   class or `classNames` key gets added.
+4. **Test the change first:** a failing test that reproduces the bug or pins the new behaviour, then
+   the fix. Never loosen an existing assertion to make a change pass; if one is wrong, say why in the
+   commit.
+5. **Update everything that describes it:** README (props, defaults, parts, variables, keyboard),
+   JSDoc `@default`s, stories, and a CHANGELOG entry (`Fixed`, `Changed`, or `Breaking` with a
+   migration note).
+6. **Look at it** in light and dark (and RTL where direction matters), then `npm run verify`.
+
+### 5.3 Adding icons
+
+1. **Check it is missing:** search the lookup table in `src/icons/README.md` for the familiar name;
+   most requests are an existing glyph under another name, which only needs a new alias.
+2. **Draw it** in the right `scripts/icons/glyphs/*.mjs` file with the helpers in
+   `scripts/icons/lib.mjs` (`circle`, `rect`, `line`, `poly`, `arc`, ...). The grid is 24 units with a
+   2-unit margin, at the set's one stroke weight (1.75). Wrap each piece in its role (`S` solid body,
+   `L` line, `K`/`KF` knockouts, `O`, `F`, `G`; see `GlyphRole` in `src/icons/_create-icon.tsx`).
+   Original path data only: never copy another icon set's paths.
+3. **Name it** in PascalCase, with no `Filled`/`Outlined` suffix (the build adds it): a glyph with a
+   solid body ships as a `Filled` and `Outlined` pair, a line-only glyph ships once with a bare
+   name. List every familiar name it answers to as an alias; each alias may belong to one glyph only.
+4. **Generate:** `node scripts/icons/build.mjs` validates names, aliases and coordinates, then writes
+   the modules, `src/icons/_set.ts` and the lookup table. Review both forms on a contact sheet with
+   `node scripts/icons/build.mjs --sheet-only --sheet sheet.html`.
+5. **Categorise:** if no pattern in `CATEGORIES` in `src/icons/icons.stories.tsx` matches the new
+   name, it lands in "Places and life"; extend the right category's pattern instead.
+6. **Finish:** `npm run sync:exports`, then `npm run verify`. `src/icons/icons.test.tsx` checks every
+   module stays inside its viewport and paints only `currentColor`;
+   `tests/package-structure.test.ts` checks the Filled/Outlined pairing. Add a CHANGELOG entry.
+
+### 5.4 Theme consistency checklist
+
+A new component looks native when it uses the same tokens as the rest. Use this table instead of
+picking values; if a value you need is not here, add a token to `src/theme/tokens.css` (with a
+`TOKENS` entry and `createTheme` support) rather than writing a literal. The full list with defaults
+is the token reference in `docs/theming.md`.
+
+| Dimension            | Use                                                                                                                                                                                                                        |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Control height       | `--uir-control-height-{sm,md,lg}` per `data-size`; never below 24px                                                                                                                                                        |
+| Control padding, gap | `--uir-control-pad-inline-*`, `--uir-control-pad-block-*`, `--uir-control-gap`                                                                                                                                             |
+| Other spacing        | `--uir-space-N` (fixed: `--uir-space-4` is 4px, `--uir-space-8` 8px, ...); `--uir-space` only for rhythm that should follow density                                                                                        |
+| Radius               | Controls `--uir-control-radius`; surfaces `--uir-radius-lg`; small marks `--uir-radius-xs`/`-2xs`; round `--uir-radius-pill`; never a raw `border-radius`                                                                  |
+| Borders              | `--uir-border-width` hairlines in `--uir-border`; `--uir-border-strong` for field outlines; `-medium`, `-thick`, `-heavy` for small controls, emphasis and tone bars                                                       |
+| Glyphs drawn in CSS  | `--uir-stroke-width`, `--uir-stroke-width-thick`, sized with `--uir-glyph-size-*` (em) or `--uir-icon-size-*`                                                                                                              |
+| Surfaces and text    | `--uir-surface`, `--uir-surface-raised`, `--uir-surface-sunken`; `--uir-text`, `--uir-text-muted`, `--uir-text-disabled`                                                                                                   |
+| Tone                 | `--uir-tone`, `--uir-tone-soft`, `--uir-tone-border`, ... set per `data-tone`; never a tone's hex                                                                                                                          |
+| Elevation            | `--uir-shadow-xs` to `-xl` (popups `-lg`, dialogs `-xl`); `-handle`, `-thumb`, `-inset` for controls                                                                                                                       |
+| Typography           | `--uir-font-family`; sizes `--uir-font-size-*` or `--uir-control-font-size-*`; weights `--uir-font-weight-*` or `--uir-control-font-weight`; `--uir-line-height-*`; `--uir-letter-spacing-*`; headings `--uir-heading-N-*` |
+| Focus                | The global `:focus-visible` ring (`--uir-focus-ring-*`); `--uir-focus-halo-width` for a field's pointer-focus halo; never a custom ring colour                                                                             |
+| Motion               | `--uir-duration-fast` (hover), `-quick` (toggles), `--uir-duration` (default), `-slow` (expand, enter); `--uir-easing`, `-out`, `-emphasized`. Animate `transform`/`opacity`.                                              |
+| Layers               | `--uir-z-index-raised`/`-focus` inside a component; `--uir-z-index-overlay`, `-toast`, `-tooltip` for portals                                                                                                              |
+| Opacity              | `--uir-disabled-opacity` for disabled; `--uir-opacity-N` otherwise                                                                                                                                                         |
+| Panels               | `--uir-size-*` for menu, popover, drawer and dialog dimensions; `--uir-container-*` for page-width containers; `--uir-measure*` for text width                                                                             |
+
+States follow `docs/foundations.md` section 5: hover gated on `(hover: hover) and (pointer: fine)`,
+focus on `:focus-visible`, disabled with `--uir-disabled-opacity` and `pointer-events` left intact.
 
 ## 6. Definition of done
 
@@ -265,21 +359,23 @@ The standard list from `CONTRIBUTING.md`, all enforced in CI:
 7. `axe` reports zero violations.
 8. The stylesheet is wrapped in `@layer uireload.components` and contains no physical
    direction properties.
-9. **The UI has been looked at.** Every changed story was screenshotted in the light and
-   dark schemes (and RTL when layout, motion or glyph direction is involved) and the images
-   were checked. Passing tests are not a visual review: clipped descenders, off-centre
-   ticks and a popup narrower than its field all passed every test in 0.4.0 before a
-   screenshot caught them. A headless browser (Playwright) is fine for this, as a
-   development tool only, never a runtime dependency.
+9. **No hard-coded design values.** Every colour, length, duration, easing, weight, line height,
+   z-index and opacity comes from a token (section 5.4); `npm run lint:css` enforces it.
+10. **The UI has been looked at.** Every changed story was screenshotted in the light and
+    dark schemes (and RTL when layout, motion or glyph direction is involved) and the images
+    were checked. Passing tests are not a visual review: clipped descenders, off-centre
+    ticks and a popup narrower than its field all passed every test in 0.4.0 before a
+    screenshot caught them. A headless browser (Playwright) is fine for this, as a
+    development tool only, never a runtime dependency.
 
 Additionally, because of the rule in section 1:
 
-10. The component's provenance is recorded in **`docs/references.md`**, not in
+11. The component's provenance is recorded in **`docs/references.md`**, not in
     the component's `README.md` or in any source comment. `docs/references.md`
     names the counterpart component consulted in **each** reference library and
     cites the file and symbol behind each non-obvious API choice.
 
-11. **Nothing published may name a reference library.** `dist/**`, `README.md`,
+12. **Nothing published may name a reference library.** `dist/**`, `README.md`,
     `CHANGELOG.md` and every source comment reachable from them — including the
     JSDoc that becomes the published `.d.ts`, the CSS that becomes
     `dist/index.css`, and the `sourcesContent` of every published source map —

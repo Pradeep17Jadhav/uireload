@@ -43,6 +43,7 @@ These are checked in CI, not left to review:
 | CSS class names prefixed `uir-`                  | `npm run lint:css` (runs in `build`) |
 | Logical CSS properties only                      | `npm run lint:css` (runs in `build`) |
 | No asymmetric `box-shadow` x-offsets             | `npm run lint:css` (runs in `build`) |
+| No hard-coded design values outside `tokens.css` | `npm run lint:css` (runs in `build`) |
 | No `!important` (one documented exception)       | `tests/conventions.test.ts`          |
 | Every token in `TOKENS` defined in CSS           | `tests/conventions.test.ts`          |
 | No runtime style injection                       | `tests/conventions.test.ts`          |

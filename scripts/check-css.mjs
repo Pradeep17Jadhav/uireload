@@ -19,7 +19,8 @@
  *
  * ## Scope
  *
- * Only CSS under `src`, and only rules we can enforce mechanically. Judgement calls
+ * Only CSS under `src`, and only rules we can enforce mechanically. Hard-coded design values are
+ * checked everywhere except `src/theme/tokens.css`, which is where they are defined. Judgement calls
  * (is this shadow *really* asymmetric in a way that matters?) stay with review, and
  * every finding can be suppressed inline.
  */
@@ -28,7 +29,16 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 import process from "node:process";
 
-import { CLASS_PREFIX, DISABLE_MARKER, checkCss } from "./css-rules.mjs";
+import {
+  ALLOW_LITERAL_MARKER,
+  CLASS_PREFIX,
+  DISABLE_MARKER,
+  checkCss,
+  checkLiterals,
+} from "./css-rules.mjs";
+
+/** The one stylesheet that defines literal values; every other stylesheet reads them. */
+const TOKEN_SOURCE = "src/theme/tokens.css";
 
 const SRC = "src";
 
@@ -52,7 +62,9 @@ let checked = 0;
 for (const file of cssFiles(SRC)) {
   const rel = relative(process.cwd(), file).replace(/\\/g, "/");
   checked += 1;
-  violations.push(...checkCss(readFileSync(file, "utf8"), rel));
+  const source = readFileSync(file, "utf8");
+  violations.push(...checkCss(source, rel));
+  if (rel !== TOKEN_SOURCE) violations.push(...checkLiterals(source, rel));
 }
 
 if (violations.length > 0) {
@@ -65,13 +77,15 @@ if (violations.length > 0) {
   }
 
   console.error(
-    `Two rules are enforced: class selectors must start with \`${CLASS_PREFIX}\`, and\n` +
-      `direction-dependent CSS must use logical properties.\n` +
-      `Add \`${DISABLE_MARKER}\` on the offending line if a violation is intentional.\n`
+    `Three rules are enforced: class selectors must start with \`${CLASS_PREFIX}\`,\n` +
+      `direction-dependent CSS must use logical properties, and design values (colours, lengths,\n` +
+      `durations, easings, weights, line heights, z-indices, opacities) come from \`--uir-*\` tokens.\n` +
+      `Add \`${DISABLE_MARKER}\` on the offending line if a direction or namespace violation is intentional,\n` +
+      `or \`/* ${ALLOW_LITERAL_MARKER}: <reason> */\` on or above a declaration that must keep a literal.\n`
   );
   process.exit(1);
 }
 
 console.log(
-  `CSS lint passed: ${checked} file(s), no unnamespaced classes, no physical direction properties.`
+  `CSS lint passed: ${checked} file(s), no unnamespaced classes, no physical direction properties, no hard-coded design values.`
 );

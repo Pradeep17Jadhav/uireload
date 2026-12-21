@@ -66,13 +66,16 @@ npm run sync:exports
 npm run storybook
 ```
 
-Then:
+Then follow the step-by-step playbook in [`AGENTS.md`](./AGENTS.md) section 5.1 (section 5.2 for
+changing a component, 5.3 for icons). In short:
 
 1. Check the API against the reference libraries, as [`AGENTS.md`](./AGENTS.md) describes.
 2. Write the types first: own props, a `ThingPart` union for every styled part, and
    `classNames?: PartClassNames<ThingPart>`.
 3. Style with tokens only, in `@layer uireload.components`, with logical properties. Expose
-   state as `data-*` attributes and name every part `uir-thing__part`.
+   state as `data-*` attributes and name every part `uir-thing__part`. `npm run lint:css` rejects
+   any hard-coded colour, length, duration, easing, weight, line height, z-index or opacity; the
+   theme checklist in `AGENTS.md` section 5.4 says which token to use for each.
 4. Write the README: props, parts, CSS variables, `data-*` attributes, keyboard,
    accessibility and gaps.
 5. Write tests for rendering, keyboard, controlled and uncontrolled use, and RTL. Write stories
@@ -148,6 +151,12 @@ development tool only, never a runtime dependency.
 3. The command bumps the version, dates the changelog, runs `verify`, commits, tags
    `v<version>` and pushes. Pushing the tag triggers `.github/workflows/release.yml`, which
    re-runs the checks and publishes with provenance.
+
+For a public scoped package:
+
+```bash
+npm publish --access public
+```
 
 Release checklist:
 

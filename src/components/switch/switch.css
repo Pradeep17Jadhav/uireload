@@ -22,9 +22,9 @@
   }
 
   .uir-switch {
-    --_w: var(--uir-switch-width, 2.25rem);
-    --_h: var(--uir-switch-height, 1.25rem);
-    --_inset: var(--uir-switch-inset, 2px);
+    --_w: var(--uir-switch-width, var(--uir-space-36));
+    --_h: var(--uir-switch-height, var(--uir-space-20));
+    --_inset: var(--uir-switch-inset, var(--uir-space-2));
     --_handle: calc(var(--_h) - var(--_inset) * 2);
     --_off: var(
       --uir-switch-track,
@@ -35,7 +35,7 @@
     --uir-switch-track-height: var(--uir-control-height-sm);
 
     align-items: flex-start;
-    column-gap: var(--uir-switch-gap, 0.625rem);
+    column-gap: var(--uir-switch-gap, var(--uir-space-10));
     display: inline-flex;
     font-family: var(--uir-font-family);
     font-size: var(--uir-control-font-size-md);
@@ -47,19 +47,21 @@
 
   .uir-switch[data-size="sm"] {
     --uir-switch-track-height: var(--uir-control-height-sm);
+    /* uir-allow-literal: the small track keeps the default track's 30:17 proportion, off the 2px grid by design */
     --_w: var(--uir-switch-width, 1.875rem);
+    /* uir-allow-literal: see the width above */
     --_h: var(--uir-switch-height, 1.0625rem);
 
-    column-gap: var(--uir-switch-gap, 0.5rem);
+    column-gap: var(--uir-switch-gap, var(--uir-space-8));
     font-size: var(--uir-control-font-size-sm);
   }
 
   .uir-switch[data-size="lg"] {
     --uir-switch-track-height: var(--uir-control-height-lg);
-    --_w: var(--uir-switch-width, 2.75rem);
-    --_h: var(--uir-switch-height, 1.5rem);
+    --_w: var(--uir-switch-width, var(--uir-space-44));
+    --_h: var(--uir-switch-height, var(--uir-space-24));
 
-    column-gap: var(--uir-switch-gap, 0.75rem);
+    column-gap: var(--uir-switch-gap, var(--uir-space-12));
     font-size: var(--uir-control-font-size-lg);
   }
 
@@ -80,7 +82,7 @@
     margin: 0;
     opacity: 0;
     position: absolute;
-    z-index: 1;
+    z-index: var(--uir-z-index-raised);
   }
 
   .uir-switch[data-label-position="start"] .uir-switch__input {
@@ -96,23 +98,21 @@
     background-color: var(--_off);
     block-size: var(--_h);
     border-radius: var(--uir-radius-pill);
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
+    box-shadow: var(--uir-shadow-inset);
     display: inline-flex;
     flex-shrink: 0;
     inline-size: var(--_w);
     margin-block-start: calc((1lh - var(--_h)) / 2);
     padding-inline: var(--_inset);
-    transition: background-color var(--uir-switch-duration, 140ms)
-      var(--uir-switch-easing, cubic-bezier(0.2, 0.8, 0.2, 1));
+    transition: background-color var(--uir-switch-duration, var(--uir-duration-quick))
+      var(--uir-switch-easing, var(--uir-easing-out));
   }
 
   .uir-switch__handle {
-    background-color: var(--uir-switch-handle, #ffffff);
+    background-color: var(--uir-switch-handle, var(--uir-control-handle));
     block-size: var(--_handle);
     border-radius: 50%;
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 18%),
-      0 1px 3px rgb(0 0 0 / 10%);
+    box-shadow: var(--uir-shadow-handle);
     inline-size: var(--_handle);
     /*
      * Fast out of the gate: an ease that starts at speed and settles, over 140ms. The first draft
@@ -123,8 +123,8 @@
      * long as the pointer was down) and then shrink and slide on release, which read as "grow, pause,
      * move". Only `transform` animates now, so the handle travels in a single continuous motion.
      */
-    transition: transform var(--uir-switch-duration, 140ms)
-      var(--uir-switch-easing, cubic-bezier(0.2, 0.8, 0.2, 1));
+    transition: transform var(--uir-switch-duration, var(--uir-duration-quick))
+      var(--uir-switch-easing, var(--uir-easing-out));
   }
 
   .uir-switch[data-checked] .uir-switch__track {
@@ -187,7 +187,7 @@
   @media (forced-colors: active) {
     .uir-switch__track {
       background-color: Canvas;
-      border: 1px solid CanvasText;
+      border: var(--uir-border-width) solid CanvasText;
     }
 
     .uir-switch__handle {

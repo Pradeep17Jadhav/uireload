@@ -13,7 +13,7 @@
 
   .uir-form-field[data-layout="inline"] {
     align-items: center;
-    grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr);
+    grid-template-columns: minmax(var(--uir-size-2xs), max-content) minmax(0, 1fr);
     column-gap: var(--uir-space);
   }
 

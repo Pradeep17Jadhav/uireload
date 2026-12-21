@@ -183,6 +183,9 @@
    */
   --uir-shape: 1;
   --uir-radius-none: 0;
+  --uir-radius-3xs: calc(0.0625rem * var(--uir-shape));
+  --uir-radius-2xs: calc(0.125rem * var(--uir-shape));
+  --uir-radius-xs: calc(0.25rem * var(--uir-shape));
   --uir-radius-sm: calc(0.375rem * var(--uir-shape));
   --uir-radius-md: calc(0.5rem * var(--uir-shape));
   --uir-radius-lg: calc(0.75rem * var(--uir-shape));
@@ -195,7 +198,16 @@
 
   /* ---- Border ---------------------------------------------------------- */
   --uir-border-width: 1px;
+  /* Control outlines that must read at small sizes: checkbox, radio, step marker. */
+  --uir-border-width-medium: 1.5px;
+  /* Emphasis edges: a selected outline, a spinner ring, a current-page indicator. */
+  --uir-border-width-thick: 2px;
+  /* Tone bars on an inline or block edge: snackbar, tile, dialog, vertical nav. */
+  --uir-border-width-heavy: 3px;
   --uir-border-style: solid;
+  /* Glyphs drawn in CSS (chevrons, ticks, close marks) use these as their stroke. */
+  --uir-stroke-width: 1.5px;
+  --uir-stroke-width-thick: 2px;
 
   /* ---- Elevation ------------------------------------------------------- */
   /* Every layer has a zero x-offset, so a shadow casts the same way in both directions. */
@@ -205,6 +217,11 @@
   --uir-shadow-md: 0 2px 4px -1px rgb(9 9 11 / 6%), 0 6px 16px -4px rgb(9 9 11 / 12%);
   --uir-shadow-lg: 0 4px 8px -2px rgb(9 9 11 / 6%), 0 16px 32px -8px rgb(9 9 11 / 18%);
   --uir-shadow-xl: 0 8px 16px -4px rgb(9 9 11 / 8%), 0 32px 64px -16px rgb(9 9 11 / 28%);
+  /* A white handle or thumb lifted off its track; the same in every scheme. */
+  --uir-shadow-handle: 0 1px 2px rgb(0 0 0 / 18%), 0 1px 3px rgb(0 0 0 / 10%);
+  /* A track recessed into the surface. */
+  --uir-shadow-thumb: 0 1px 2px rgb(0 0 0 / 16%), 0 1px 3px rgb(0 0 0 / 10%);
+  --uir-shadow-inset: inset 0 1px 2px rgb(0 0 0 / 8%);
   --uir-shadow: var(--uir-shadow-sm);
   --uir-shadow-large: var(--uir-shadow-lg);
 
@@ -229,7 +246,60 @@
   --uir-font-weight-bold: 700;
   --uir-font-weight: var(--uir-font-weight-regular);
   --uir-letter-spacing: normal;
+  --uir-letter-spacing-tight: -0.01em;
+  --uir-letter-spacing-wide: 0.02em;
+  /* Small capitals: overlines and uppercase labels. */
+  --uir-letter-spacing-caps: 0.08em;
   --uir-heading-letter-spacing: -0.011em;
+  --uir-line-height-none: 1;
+  --uir-line-height-snug: 1.35;
+
+  /*
+   * Headings: one size, weight and leading per level. The leading tightens as the size grows,
+   * and the weight goes 700 then 600 and stays there (see `Text`).
+   */
+  --uir-heading-1-font-size: var(--uir-font-size-3xl);
+  --uir-heading-1-font-weight: var(--uir-font-weight-bold);
+  --uir-heading-1-line-height: 1.2;
+  --uir-heading-2-font-size: var(--uir-font-size-2xl);
+  --uir-heading-2-font-weight: var(--uir-font-weight-semibold);
+  --uir-heading-2-line-height: 1.25;
+  --uir-heading-3-font-size: var(--uir-font-size-xl);
+  --uir-heading-3-font-weight: var(--uir-font-weight-semibold);
+  --uir-heading-3-line-height: 1.3;
+  --uir-heading-4-font-size: var(--uir-font-size-md);
+  --uir-heading-4-font-weight: var(--uir-font-weight-semibold);
+  --uir-heading-4-line-height: 1.4;
+  --uir-heading-5-font-size: var(--uir-font-size-sm);
+  --uir-heading-5-font-weight: var(--uir-font-weight-semibold);
+  --uir-heading-5-line-height: 1.45;
+  --uir-heading-6-font-size: 0.8125rem;
+  --uir-heading-6-font-weight: var(--uir-font-weight-semibold);
+  --uir-heading-6-line-height: 1.5;
+  --uir-overline-font-size: var(--uir-font-size-xs);
+  --uir-overline-font-weight: var(--uir-font-weight-semibold);
+  --uir-overline-line-height: 1.4;
+
+  /* Text decoration. */
+  --uir-underline-thickness: 1px;
+  --uir-underline-offset: 0.15em;
+  --uir-underline-offset-hover: 0.22em;
+
+  /* Comfortable line lengths for running text. */
+  --uir-measure-narrow: 32ch;
+  --uir-measure: 45ch;
+  --uir-measure-wide: 75ch;
+
+  /*
+   * Glyphs drawn inline with text, sized in `em` so they scale with the text beside them.
+   */
+  --uir-glyph-size-xs: 0.5em;
+  --uir-glyph-size-sm: 0.625em;
+  --uir-glyph-size-md: 0.75em;
+  --uir-glyph-size-lg: 1.25em;
+  --uir-glyph-gap: 0.25em;
+  /* Drops an inline SVG icon onto the text baseline. */
+  --uir-icon-baseline-offset: -0.125em;
 
   /* ---- Space ----------------------------------------------------------- */
   /*
@@ -237,23 +307,93 @@
    * is two units). Eight pixels by default, the most common layout grid.
    */
   --uir-spacing-unit: 0.5rem;
-  --uir-space-xs: 0.25rem;
-  --uir-space-sm: 0.375rem;
-  --uir-space: 0.5rem;
-  --uir-space-md: 0.75rem;
-  --uir-space-lg: 1rem;
-  --uir-space-xl: 1.5rem;
-  --uir-space-2xl: 2rem;
+
+  /*
+   * The length scale. Each step is named for its size in pixels at the default 16px root, and
+   * stays fixed under density (only `--uir-space` follows `data-uir-density`). Use it for
+   * padding, gaps, offsets and small fixed sizes; nothing in a component stylesheet should be a
+   * raw length.
+   */
+  --uir-space-1: 0.0625rem;
+  --uir-space-2: 0.125rem;
+  --uir-space-3: 0.1875rem;
+  --uir-space-4: 0.25rem;
+  --uir-space-5: 0.3125rem;
+  --uir-space-6: 0.375rem;
+  --uir-space-7: 0.4375rem;
+  --uir-space-8: 0.5rem;
+  --uir-space-10: 0.625rem;
+  --uir-space-12: 0.75rem;
+  --uir-space-14: 0.875rem;
+  --uir-space-16: 1rem;
+  --uir-space-18: 1.125rem;
+  --uir-space-20: 1.25rem;
+  --uir-space-22: 1.375rem;
+  --uir-space-24: 1.5rem;
+  --uir-space-28: 1.75rem;
+  --uir-space-32: 2rem;
+  --uir-space-36: 2.25rem;
+  --uir-space-40: 2.5rem;
+  --uir-space-44: 2.75rem;
+  --uir-space-48: 3rem;
+  --uir-space-56: 3.5rem;
+  --uir-space-64: 4rem;
+
+  /* Named steps, kept for themes and components that use them. */
+  --uir-space-xs: var(--uir-space-4);
+  --uir-space-sm: var(--uir-space-6);
+  --uir-space: var(--uir-space-8);
+  --uir-space-md: var(--uir-space-12);
+  --uir-space-lg: var(--uir-space-16);
+  --uir-space-xl: var(--uir-space-24);
+  --uir-space-2xl: var(--uir-space-32);
+
+  /* Panel dimensions: menus, popovers, drawers, dialogs, toasts. */
+  --uir-size-2xs: 6rem;
+  --uir-size-xs: 12rem;
+  --uir-size-sm: 18rem;
+  --uir-size-md: 20rem;
+  --uir-size-lg: 24rem;
+  --uir-size-xl: 28rem;
+  --uir-size-2xl: 32rem;
+  --uir-size-3xl: 44rem;
+
+  /*
+   * Layout breakpoints, as in `BREAKPOINTS`, and the container widths built on them. A custom
+   * property cannot appear in a media query, so queries repeat these numbers; use the tokens for
+   * sizes.
+   */
+  --uir-breakpoint-sm: 600px;
+  --uir-breakpoint-md: 900px;
+  --uir-breakpoint-lg: 1200px;
+  --uir-breakpoint-xl: 1536px;
+  --uir-container-xs: 444px;
+  --uir-container-sm: var(--uir-breakpoint-sm);
+  --uir-container-md: var(--uir-breakpoint-md);
+  --uir-container-lg: var(--uir-breakpoint-lg);
+  --uir-container-xl: var(--uir-breakpoint-xl);
 
   /* ---- Motion ---------------------------------------------------------- */
   /* Duration tokens collapse under `prefers-reduced-motion`, at the bottom of this file. */
   --uir-duration-fast: 100ms;
+  /* Toggles: fast enough that the change reads as the click itself. */
+  --uir-duration-quick: 140ms;
   --uir-duration: 160ms;
   --uir-duration-slow: 240ms;
+  /* Repeating motion (spinners, shimmer, indeterminate bars); slowed per component under reduced motion. */
+  --uir-duration-spin-fast: 700ms;
+  --uir-duration-spin: 800ms;
+  --uir-duration-loop: 1.4s;
+  --uir-duration-loop-slow: 2.4s;
   --uir-easing: cubic-bezier(0.2, 0, 0.2, 1);
+  /* Starts at speed and settles: for a direct response to a click. */
+  --uir-easing-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --uir-easing-emphasized: cubic-bezier(0.3, 0, 0, 1);
 
   /* ---- Layers ---------------------------------------------------------- */
+  /* Local stacking inside a component: a part above its siblings, and focus above that. */
+  --uir-z-index-raised: 1;
+  --uir-z-index-focus: 2;
   --uir-z-index-overlay: 1000;
   --uir-z-index-toast: 1400;
   --uir-z-index-tooltip: 1500;
@@ -306,7 +446,15 @@
    */
   --uir-focus-ring-width: 2px;
   --uir-focus-ring-offset: 2px;
+  /* For a ring that must stay inside a tight cell or a line of text. */
+  --uir-focus-ring-offset-tight: 1px;
   --uir-focus-ring-style: solid;
+  /* The soft tone halo a field shows on pointer focus. */
+  --uir-focus-halo-width: var(--uir-halo-width-sm);
+  /* Soft rings around a control: a field's focus halo, a current step, a hovered thumb. */
+  --uir-halo-width-sm: 3px;
+  --uir-halo-width-md: 4px;
+  --uir-halo-width-lg: 5px;
   --uir-focus-ring-color: color-mix(in srgb, var(--uir-primary) 70%, transparent);
 
   /*
@@ -314,6 +462,12 @@
    * explain why a control is disabled. Inactive components are exempt from SC 1.4.3.
    */
   --uir-disabled-opacity: 0.45;
+
+  /* Opacity steps, named by percent. */
+  --uir-opacity-50: 0.5;
+  --uir-opacity-60: 0.6;
+  --uir-opacity-80: 0.8;
+  --uir-opacity-85: 0.85;
 }
 
 /*
@@ -331,7 +485,7 @@
   --uir-surface-raised: #18181b;
   --uir-surface-sunken: #050506;
   --uir-backdrop: rgb(0 0 0 / 60%);
-  --uir-control-handle: #fafafa;
+  --uir-control-handle: #ffffff;
 
   --uir-border: #27272a;
   --uir-border-strong: #71717a;
@@ -577,7 +731,7 @@
     --uir-surface-raised: #18181b;
     --uir-surface-sunken: #050506;
     --uir-backdrop: rgb(0 0 0 / 60%);
-    --uir-control-handle: #fafafa;
+    --uir-control-handle: #ffffff;
 
     --uir-border: #27272a;
     --uir-border-strong: #71717a;
@@ -684,6 +838,7 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --uir-duration-fast: 0.01ms;
+    --uir-duration-quick: 0.01ms;
     --uir-duration: 0.01ms;
     --uir-duration-slow: 0.01ms;
   }

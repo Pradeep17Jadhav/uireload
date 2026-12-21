@@ -64,20 +64,64 @@ export interface ThemeSchemeConfig {
   text?: string | undefined;
   textMuted?: string | undefined;
   textDisabled?: string | undefined;
-  shadows?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", string>> | undefined;
+  shadows?:
+    | Partial<Record<"xs" | "sm" | "md" | "lg" | "xl" | "handle" | "thumb" | "inset", string>>
+    | undefined;
   focusRingColor?: string | undefined;
   /** Raw custom properties, written last. The escape hatch for anything not modelled here. */
   vars?: Record<`--${string}`, string | number> | undefined;
 }
 
-export type RadiusScale = Partial<Record<"sm" | "md" | "lg" | "xl", ThemeLength>>;
+export type RadiusScale = Partial<
+  Record<"3xs" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl", ThemeLength>
+>;
+
+/** Steps of the fixed length scale, named for their size in pixels at a 16px root. */
+export type SpaceStep =
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
+  | 8
+  | 10
+  | 12
+  | 14
+  | 16
+  | 18
+  | 20
+  | 22
+  | 24
+  | 28
+  | 32
+  | 36
+  | 40
+  | 44
+  | 48
+  | 56
+  | 64;
+
+type Scale<K extends string | number> = Partial<Record<K, ThemeLength>> | undefined;
 
 export interface ThemeConfig extends ThemeSchemeConfig {
   /** Multiplies the whole radius scale: `0` square, `1` default, `2` twice as round. */
   shape?: number | undefined;
   /** The radius scale, or one length for every step. */
   radius?: ThemeLength | RadiusScale | undefined;
-  border?: { width?: ThemeLength | undefined; style?: string | undefined } | undefined;
+  border?:
+    | {
+        width?: ThemeLength | undefined;
+        /** Small control outlines (checkbox, radio, step marker). */
+        medium?: ThemeLength | undefined;
+        thick?: ThemeLength | undefined;
+        heavy?: ThemeLength | undefined;
+        style?: string | undefined;
+      }
+    | undefined;
+  /** Strokes of glyphs drawn in CSS: chevrons, ticks, close marks. */
+  stroke?: { width?: ThemeLength | undefined; thick?: ThemeLength | undefined } | undefined;
   fonts?: { body?: string | undefined; heading?: string | undefined; mono?: string | undefined };
   typography?:
     | {
@@ -86,17 +130,54 @@ export interface ThemeConfig extends ThemeSchemeConfig {
         lineHeight?: number | string | undefined;
         weights?: Partial<Record<"regular" | "medium" | "semibold" | "bold", number>>;
         letterSpacing?: string | undefined;
+        letterSpacings?: Partial<Record<"tight" | "wide" | "caps", string>> | undefined;
         headingLetterSpacing?: string | undefined;
+        lineHeights?: Partial<Record<"none" | "tight" | "snug", number | string>> | undefined;
+        /** Per heading level, and the overline. */
+        headings?:
+          | Partial<
+              Record<
+                1 | 2 | 3 | 4 | 5 | 6 | "overline",
+                {
+                  fontSize?: ThemeLength | undefined;
+                  fontWeight?: number | undefined;
+                  lineHeight?: number | string | undefined;
+                }
+              >
+            >
+          | undefined;
+        underline?:
+          | {
+              thickness?: ThemeLength | undefined;
+              offset?: string | undefined;
+              offsetHover?: string | undefined;
+            }
+          | undefined;
+        /** Line lengths for running text, e.g. `"65ch"`. */
+        measures?: Partial<Record<"narrow" | "default" | "wide", string>> | undefined;
+        /** Inline glyph sizes, in `em` so they follow the text. */
+        glyphs?: Partial<Record<"xs" | "sm" | "md" | "lg" | "gap", string>> | undefined;
       }
     | undefined;
   /** The multiplier behind numeric `spacing` props. A number is pixels. */
   spacing?: ThemeLength | undefined;
-  space?: Partial<Record<"xs" | "sm" | "md" | "lg" | "xl" | "2xl", ThemeLength>> | undefined;
+  /** The named steps (`xs` to `2xl`) or any step of the fixed length scale (`{ 8: "0.5rem" }`). */
+  space?: Scale<"xs" | "sm" | "md" | "lg" | "xl" | "2xl" | SpaceStep>;
+  /** Panel dimensions: menus, popovers, drawers, dialogs, toasts. */
+  sizes?: Scale<"2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl">;
+  /** Container widths, used by `Dialog maxWidth`. */
+  containers?: Scale<"xs" | "sm" | "md" | "lg" | "xl">;
+  zIndex?:
+    Partial<Record<"raised" | "focus" | "overlay" | "toast" | "tooltip", number>> | undefined;
+  opacity?: Partial<Record<"disabled" | 50 | 60 | 80 | 85, number>> | undefined;
   controls?:
     | {
         height?: Partial<Record<Size, ThemeLength>> | undefined;
         fontSize?: Partial<Record<Size, ThemeLength>> | undefined;
         paddingInline?: Partial<Record<Size, ThemeLength>> | undefined;
+        paddingBlock?: Partial<Record<Size, ThemeLength>> | undefined;
+        iconSize?: Partial<Record<Size, ThemeLength>> | undefined;
+        gap?: ThemeLength | undefined;
         radius?: ThemeLength | undefined;
         fontWeight?: number | undefined;
         letterSpacing?: string | undefined;
@@ -109,17 +190,27 @@ export interface ThemeConfig extends ThemeSchemeConfig {
         duration?: number | string | undefined;
         durationFast?: number | string | undefined;
         durationSlow?: number | string | undefined;
+        durationQuick?: number | string | undefined;
+        durationSpin?: number | string | undefined;
+        durationSpinFast?: number | string | undefined;
+        durationLoop?: number | string | undefined;
+        durationLoopSlow?: number | string | undefined;
         easing?: string | undefined;
+        easingOut?: string | undefined;
+        easingEmphasized?: string | undefined;
       }
     | undefined;
   focusRing?:
     | {
         width?: ThemeLength | undefined;
         offset?: ThemeLength | undefined;
+        offsetTight?: ThemeLength | undefined;
         style?: string | undefined;
         color?: string | undefined;
       }
     | undefined;
+  /** Soft rings: a field's focus halo (`sm`), a current step (`md`), a hovered thumb (`lg`). */
+  halo?: Scale<"sm" | "md" | "lg">;
   /**
    * Component tokens: `{ button: { radius: 999 } }` writes `--uir-button-radius: 999px`.
    * Keys are the component's kebab-case name and the token suffix its README lists.
@@ -313,8 +404,14 @@ export function createTheme(config: ThemeConfig = {}): Theme {
     }
   }
 
-  if (config.border?.width !== undefined) set("--uir-border-width", px(config.border.width));
-  set("--uir-border-style", config.border?.style);
+  const border = config.border;
+  if (border?.width !== undefined) set("--uir-border-width", px(border.width));
+  if (border?.medium !== undefined) set("--uir-border-width-medium", px(border.medium));
+  if (border?.thick !== undefined) set("--uir-border-width-thick", px(border.thick));
+  if (border?.heavy !== undefined) set("--uir-border-width-heavy", px(border.heavy));
+  set("--uir-border-style", border?.style);
+  if (config.stroke?.width !== undefined) set("--uir-stroke-width", px(config.stroke.width));
+  if (config.stroke?.thick !== undefined) set("--uir-stroke-width-thick", px(config.stroke.thick));
 
   set("--uir-font-family", config.fonts?.body);
   set("--uir-font-family-heading", config.fonts?.heading);
@@ -330,11 +427,53 @@ export function createTheme(config: ThemeConfig = {}): Theme {
     set(`--uir-font-weight-${weight}`, String(value));
   }
   set("--uir-letter-spacing", type?.letterSpacing);
+  for (const [step, value] of Object.entries(type?.letterSpacings ?? {})) {
+    set(`--uir-letter-spacing-${step}`, value);
+  }
   set("--uir-heading-letter-spacing", type?.headingLetterSpacing);
+  for (const [step, value] of Object.entries(type?.lineHeights ?? {})) {
+    set(`--uir-line-height-${step}`, String(value));
+  }
+  for (const [level, heading] of Object.entries(type?.headings ?? {})) {
+    const prefix = level === "overline" ? "--uir-overline" : `--uir-heading-${level}`;
+    if (heading?.fontSize !== undefined)
+      set(`${prefix}-font-size` as `--${string}`, px(heading.fontSize));
+    if (heading?.fontWeight !== undefined) {
+      set(`${prefix}-font-weight` as `--${string}`, String(heading.fontWeight));
+    }
+    if (heading?.lineHeight !== undefined) {
+      set(`${prefix}-line-height` as `--${string}`, String(heading.lineHeight));
+    }
+  }
+  const underline = type?.underline;
+  if (underline?.thickness !== undefined) set("--uir-underline-thickness", px(underline.thickness));
+  set("--uir-underline-offset", underline?.offset);
+  set("--uir-underline-offset-hover", underline?.offsetHover);
+  for (const [step, value] of Object.entries(type?.measures ?? {})) {
+    set(step === "default" ? "--uir-measure" : `--uir-measure-${step}`, value);
+  }
+  for (const [step, value] of Object.entries(type?.glyphs ?? {})) {
+    set(step === "gap" ? "--uir-glyph-gap" : `--uir-glyph-size-${step}`, value);
+  }
 
   if (config.spacing !== undefined) set("--uir-spacing-unit", px(config.spacing));
   for (const [step, value] of Object.entries(config.space ?? {})) {
-    set(`--uir-space-${step}`, px(value));
+    if (value !== undefined) set(`--uir-space-${step}`, px(value));
+  }
+  for (const [step, value] of Object.entries(config.sizes ?? {})) {
+    if (value !== undefined) set(`--uir-size-${step}`, px(value));
+  }
+  for (const [step, value] of Object.entries(config.containers ?? {})) {
+    if (value !== undefined) set(`--uir-container-${step}`, px(value));
+  }
+  for (const [layer, value] of Object.entries(config.zIndex ?? {})) {
+    set(`--uir-z-index-${layer}`, String(value));
+  }
+  for (const [step, value] of Object.entries(config.opacity ?? {})) {
+    set(step === "disabled" ? "--uir-disabled-opacity" : `--uir-opacity-${step}`, String(value));
+  }
+  for (const [step, value] of Object.entries(config.halo ?? {})) {
+    if (value !== undefined) set(`--uir-halo-width-${step}`, px(value));
   }
 
   const controls = config.controls;
@@ -347,6 +486,13 @@ export function createTheme(config: ThemeConfig = {}): Theme {
   for (const [size, value] of Object.entries(controls?.paddingInline ?? {})) {
     set(`--uir-control-pad-inline-${size}`, px(value));
   }
+  for (const [size, value] of Object.entries(controls?.paddingBlock ?? {})) {
+    set(`--uir-control-pad-block-${size}`, px(value));
+  }
+  for (const [size, value] of Object.entries(controls?.iconSize ?? {})) {
+    set(`--uir-icon-size-${size}`, px(value));
+  }
+  if (controls?.gap !== undefined) set("--uir-control-gap", px(controls.gap));
   if (controls?.radius !== undefined) set("--uir-control-radius", px(controls.radius));
   if (controls?.fontWeight !== undefined) {
     set("--uir-control-font-weight", String(controls.fontWeight));
@@ -358,11 +504,23 @@ export function createTheme(config: ThemeConfig = {}): Theme {
   if (motion?.duration !== undefined) set("--uir-duration", ms(motion.duration));
   if (motion?.durationFast !== undefined) set("--uir-duration-fast", ms(motion.durationFast));
   if (motion?.durationSlow !== undefined) set("--uir-duration-slow", ms(motion.durationSlow));
+  if (motion?.durationQuick !== undefined) set("--uir-duration-quick", ms(motion.durationQuick));
+  if (motion?.durationSpin !== undefined) set("--uir-duration-spin", ms(motion.durationSpin));
+  if (motion?.durationSpinFast !== undefined) {
+    set("--uir-duration-spin-fast", ms(motion.durationSpinFast));
+  }
+  if (motion?.durationLoop !== undefined) set("--uir-duration-loop", ms(motion.durationLoop));
+  if (motion?.durationLoopSlow !== undefined) {
+    set("--uir-duration-loop-slow", ms(motion.durationLoopSlow));
+  }
   set("--uir-easing", motion?.easing);
+  set("--uir-easing-out", motion?.easingOut);
+  set("--uir-easing-emphasized", motion?.easingEmphasized);
 
   const ring = config.focusRing;
   if (ring?.width !== undefined) set("--uir-focus-ring-width", px(ring.width));
   if (ring?.offset !== undefined) set("--uir-focus-ring-offset", px(ring.offset));
+  if (ring?.offsetTight !== undefined) set("--uir-focus-ring-offset-tight", px(ring.offsetTight));
   set("--uir-focus-ring-style", ring?.style);
   set("--uir-focus-ring-color", ring?.color);
 

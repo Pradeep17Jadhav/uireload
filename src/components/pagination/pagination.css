@@ -65,7 +65,7 @@
     justify-content: center;
     margin: 0;
     min-inline-size: var(--uir-pagination-size);
-    padding: 0 0.375rem;
+    padding: 0 var(--uir-space-6);
     transition: background-color var(--uir-duration-fast) var(--uir-easing);
   }
 
@@ -107,9 +107,9 @@
    */
   .uir-pagination__chevron {
     background-color: currentcolor;
-    block-size: 1rem;
+    block-size: var(--uir-space-16);
     display: block;
-    inline-size: 1rem;
+    inline-size: var(--uir-space-16);
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3.5 5.5 8l4.5 4.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
       center / 100% 100% no-repeat;
   }
@@ -158,10 +158,10 @@
    * The announcement is for a user who cannot see which one.
    */
   .uir-pagination__status {
-    block-size: 1px;
+    block-size: var(--uir-space-1);
     clip-path: inset(50%);
     flex-basis: 100%;
-    inline-size: 1px;
+    inline-size: var(--uir-space-1);
     overflow: hidden;
     position: absolute;
     white-space: nowrap;
@@ -205,7 +205,7 @@
   .uir-pagination__control:focus-visible,
   .uir-pagination__page:focus-visible {
     outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
-    outline-offset: 1px;
+    outline-offset: var(--uir-focus-ring-offset-tight);
   }
 
   /* ---- Reduced motion ------------------------------------------------ */

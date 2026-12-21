@@ -59,6 +59,34 @@ and appearance:
 
 ### Added
 
+- **A complete token scale for every design dimension**, and no literals outside it. New tokens:
+  - the fixed length scale `--uir-space-1` to `--uir-space-64` (named in px at a 16px root, not
+    affected by density; `--uir-space-xs` to `-2xl` now alias it);
+  - panel sizes `--uir-size-2xs` to `-3xl`, `--uir-container-*` and `--uir-breakpoint-*`;
+  - `--uir-radius-3xs`/`-2xs`/`-xs`, `--uir-border-width-medium`/`-thick`/`-heavy`,
+    `--uir-stroke-width`/`-thick`;
+  - `--uir-shadow-handle`/`-thumb`/`-inset`;
+  - typography: `--uir-letter-spacing-tight`/`-wide`/`-caps`, `--uir-line-height-none`/`-snug`,
+    `--uir-heading-{1..6}-font-size`/`-font-weight`/`-line-height`, `--uir-overline-*`,
+    `--uir-underline-*`, `--uir-measure*`, `--uir-glyph-size-*`, `--uir-glyph-gap`,
+    `--uir-icon-baseline-offset`;
+  - motion: `--uir-duration-quick`, `--uir-duration-spin`/`-spin-fast`, `--uir-duration-loop`/
+    `-loop-slow`, `--uir-easing-out`;
+  - `--uir-focus-ring-offset-tight`, `--uir-focus-halo-width`, `--uir-halo-width-sm`/`-md`/`-lg`;
+  - `--uir-z-index-raised`/`-focus` and `--uir-opacity-50`/`-60`/`-80`/`-85`.
+
+  Every default equals the literal it replaced, so nothing renders differently in the light and dark
+  schemes. All of them are in `TOKENS`, settable through `createTheme` (new `stroke`, `sizes`,
+  `containers`, `zIndex`, `opacity` and `halo` keys, and new fields under `border`, `typography`,
+  `controls`, `motion` and `focusRing`), and listed with purpose and default in
+  [`docs/theming.md`](./docs/theming.md#token-reference).
+- **`npm run lint:css` rejects hard-coded design values** in every stylesheet except
+  `src/theme/tokens.css`: colours, lengths, durations, easing curves, font weights, line heights,
+  z-indices and opacities, including literals inside `var()` fallbacks. A literal that is genuinely
+  intrinsic geometry takes `/* uir-allow-literal: <reason> */`; eight declarations do (the drawn
+  stepper tick, the avatar badge padding, the alert close mark, the small switch track).
+- **Agent playbooks** in `AGENTS.md`: adding a component, changing one (with what counts as
+  breaking), adding icons, and a theme consistency checklist naming the token for each dimension.
 - **The 0.4.0 design.** Highlights, component by component:
   - Form controls: Checkbox, RadioGroup and Switch redrawn (drawn tick and dash, ring
     with a centre dot, a track that reads in both schemes); Textbox, Select, Combobox and
@@ -204,6 +232,11 @@ and appearance:
 
 ### Changed
 
+- **Component stylesheets read tokens only.** 544 hard-coded values across 37 stylesheets were
+  replaced by tokens of the same value. Two deliberate differences: focus outlines that were fixed at
+  2px now follow `--uir-focus-ring-width`, so they are 3px in the high-contrast scheme like every
+  other focus ring; and `Switch` and `Slider` now draw their handle with `--uir-control-handle`
+  (which nothing read before), whose dark value is `#ffffff` to match what they drew.
 - **Backdrop blur is opt-in.** `Dialog`, `Drawer` and `Navbar` no longer blur what is
   behind them, because a backdrop filter repaints on every frame and costs GPU. Set
   `--uir-backdrop-filter` (Dialog, Drawer) or `--uir-navbar-backdrop-filter` (Navbar), for

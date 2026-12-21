@@ -89,25 +89,25 @@ type-checked, linted and tested in CI, so it cannot rot.
 
 ## Conventions
 
-| Concern       | Convention                                                                                                                                                     |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Styling       | A single CSS file per component, plain CSS and custom properties, wrapped in `@layer uireload.components`.                                                     |
-| CSS imports   | Never imported from JavaScript. Asserted by `tests/conventions.test.ts`.                                                                                       |
-| Naming        | Classes are `uir-<component>`, `uir-<component>__<part>`, `uir-<component>--<variant>`. Never global.                                                          |
-| State styling | Visual state via `data-*` attributes (`data-open`, `data-disabled`, `data-active`), not via class names.                                                       |
-| Parts         | Every styled element has a `uir-<component>__<part>` class and a key in the `<Name>Part` union; `classNames?: PartClassNames<NamePart>` adds classes per part. |
-| Tokens        | Component variables are read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared. No hardcoded size, padding, margin or font size.          |
-| Tones         | `tone` takes the seven `TONES` and `variant` the four `VARIANTS` from `src/foundations.ts`; never a local list.                                                |
-| `as`          | Components that can be links or layout wrappers take `as` (Box, Button, Grid, IconButton, Link, List, Stack, Table, Text, Tile).                               |
-| Direction     | Logical properties only (`margin-inline-start`, `inset-inline-end`). Enforced by `npm run lint:css`.                                                           |
-| Refs          | Forwarded to the root element for single-element components. Document the element type.                                                                        |
-| Styling props | `className` and `style` on the root. No `sx`.                                                                                                                  |
-| Controlled    | Any open/closed or checked state accepts `value` + `defaultValue` + `onChange` via `useControllableState`.                                                     |
-| Handlers      | Consumer handler runs first; `preventDefault()` opts out of internal behaviour.                                                                                |
-| i18n          | All user-visible strings live in `src/i18n/base-messages.ts` under a `<component>.*` namespace.                                                                |
-| Accessibility | WAI-ARIA APG pattern is followed, keyboard support is complete, and tests assert roles and keyboard paths.                                                     |
-| SSR           | No DOM reads during render. Effects use `useIsomorphicLayoutEffect`.                                                                                           |
-| Exports       | Run `npm run sync:exports` after creating the folder.                                                                                                          |
+| Concern       | Convention                                                                                                                                                                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Styling       | A single CSS file per component, plain CSS and custom properties, wrapped in `@layer uireload.components`.                                                                                                                                                             |
+| CSS imports   | Never imported from JavaScript. Asserted by `tests/conventions.test.ts`.                                                                                                                                                                                               |
+| Naming        | Classes are `uir-<component>`, `uir-<component>__<part>`, `uir-<component>--<variant>`. Never global.                                                                                                                                                                  |
+| State styling | Visual state via `data-*` attributes (`data-open`, `data-disabled`, `data-active`), not via class names.                                                                                                                                                               |
+| Parts         | Every styled element has a `uir-<component>__<part>` class and a key in the `<Name>Part` union; `classNames?: PartClassNames<NamePart>` adds classes per part.                                                                                                         |
+| Tokens        | Every design value comes from a `--uir-*` token; `npm run lint:css` rejects literals outside `src/theme/tokens.css`. Component variables are read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared. Which token to use: `AGENTS.md` section 5.4. |
+| Tones         | `tone` takes the seven `TONES` and `variant` the four `VARIANTS` from `src/foundations.ts`; never a local list.                                                                                                                                                        |
+| `as`          | Components that can be links or layout wrappers take `as` (Box, Button, Grid, IconButton, Link, List, Stack, Table, Text, Tile).                                                                                                                                       |
+| Direction     | Logical properties only (`margin-inline-start`, `inset-inline-end`). Enforced by `npm run lint:css`.                                                                                                                                                                   |
+| Refs          | Forwarded to the root element for single-element components. Document the element type.                                                                                                                                                                                |
+| Styling props | `className` and `style` on the root. No `sx`.                                                                                                                                                                                                                          |
+| Controlled    | Any open/closed or checked state accepts `value` + `defaultValue` + `onChange` via `useControllableState`.                                                                                                                                                             |
+| Handlers      | Consumer handler runs first; `preventDefault()` opts out of internal behaviour.                                                                                                                                                                                        |
+| i18n          | All user-visible strings live in `src/i18n/base-messages.ts` under a `<component>.*` namespace.                                                                                                                                                                        |
+| Accessibility | WAI-ARIA APG pattern is followed, keyboard support is complete, and tests assert roles and keyboard paths.                                                                                                                                                             |
+| SSR           | No DOM reads during render. Effects use `useIsomorphicLayoutEffect`.                                                                                                                                                                                                   |
+| Exports       | Run `npm run sync:exports` after creating the folder.                                                                                                                                                                                                                  |
 
 ## Definition of done for a component
 
