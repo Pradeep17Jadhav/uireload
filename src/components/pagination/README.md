@@ -75,8 +75,11 @@ so a template is the only form a translator can work with.
 First and last are **always** present. Dropping either end would put the end of the collection two
 clicks away and out of sight, which is the thing a page-number row exists to prevent.
 
-`siblingCount="auto"` is one page either side. Below five pages there is nothing to compress, so every
-page shows.
+`siblingCount="auto"` is one page either side. The row is a fixed width of `2 × siblings + 5` slots
+(seven for `auto`), so it does not jump as the user pages through it: near either end the window
+slides rather than shrinking (`1 2 3 4 5 … 20`, `1 … 9 10 11 … 20`, `1 … 16 17 18 19 20`). A gap
+never hides a single page; that page is shown instead. A collection that fits in the row shows every
+page.
 
 The gap is a `<span aria-hidden="true">…</span>`. It is not focusable, and announcing "ellipsis"
 announces a piece of CSS — a screen reader user gets the page count from the status region instead.

@@ -254,6 +254,11 @@ scheme rather than an inverted one.
   buttons (zero start border, negative margin) still applied inside the segmented track.
 - **`Checkbox` tick sat off-centre**, more so at larger sizes. The tick is now a centred
   mask, and the mixed dash sits on the exact centre line.
+- **`Pagination` piled up ellipses while paging** ("1 … … 2 … 20"). Both gaps shared one
+  React key, so stale gap nodes survived page changes. Each gap now has its own key, and the
+  window is a fixed width (`2 × siblings + 5` slots) that slides at the ends. A gap never stands
+  in for a single page: that page is shown instead. Exhaustive tests cover every page for 1, 2,
+  5, 7, 10 and 20 pages with every `siblingCount`.
 - **`Pagination` first and last icons** were larger, heavier and off-centre next to the
   previous and next chevrons. All four are now drawn on one grid with one stroke weight.
 - **`Slider` range mode:**

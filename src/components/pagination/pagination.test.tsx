@@ -308,3 +308,30 @@ describe("Pagination: direction and scheme", () => {
     }
   });
 });
+
+describe("the rendered row across page changes", () => {
+  /*
+   * Regression: both ellipses used to share one React key, so paging through a collection left
+   * stale gaps in the DOM ("1 … … 2 … 20"). Re-rendering in place, page by page, is what exposed it.
+   */
+  it("never accumulates ellipses or drops numbers while paging through 20 pages", () => {
+    const { container, rerender } = render(<Pagination pageCount={20} page={0} />);
+    const sequence = (): string =>
+      [...container.querySelectorAll(".uir-pagination__page, .uir-pagination__gap")]
+        .map((node) => (node.classList.contains("uir-pagination__gap") ? "…" : node.textContent))
+        .join(" ");
+
+    const order = [
+      ...Array.from({ length: 20 }, (_, i) => i),
+      ...Array.from({ length: 20 }, (_, i) => 19 - i),
+    ];
+    for (const page of order) {
+      rerender(<Pagination pageCount={20} page={page} />);
+      const row = sequence();
+      expect(row, `page ${page + 1}`).not.toMatch(/… …/);
+      expect(row.split(" ").length, `page ${page + 1}: ${row}`).toBe(7);
+      expect(row, `page ${page + 1}`).toMatch(/^1 /);
+      expect(row, `page ${page + 1}`).toMatch(/ 20$/);
+    }
+  });
+});

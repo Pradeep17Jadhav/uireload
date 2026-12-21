@@ -21,10 +21,7 @@ import { formatMessage, resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { PaginationProps } from "./pagination.types";
 
-/** A gap in the sequence, rendered as an ellipsis and not focusable. */
-const ELLIPSIS = "ellipsis" as const;
-
-type Slot = number | typeof ELLIPSIS;
+import { GAP_END, GAP_START, paginationRange } from "./range";
 
 export const Pagination = forwardRef<HTMLElement, PaginationProps>(
   function Pagination(inProps, ref) {
@@ -84,34 +81,10 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
      * `all` is an explicit opt-out rather than a size-based guess: the point at which a row of numbers
      * stops fitting is a question about the container, which this component cannot measure.
      */
-    const slots = useMemo<Slot[]>(() => {
-      if (siblingCount === "all" || last < 5) {
-        return Array.from({ length: last + 1 }, (_, index) => index);
-      }
-
-      const siblings = siblingCount === "auto" ? 1 : siblingCount;
-      const window = new Set<number>([0, last, current]);
-
-      for (let offset = 1; offset <= siblings; offset += 1) {
-        window.add(current - offset);
-        window.add(current + offset);
-      }
-
-      const sorted = [...window]
-        .filter((value) => value >= 0 && value <= last)
-        .sort((a, b) => a - b);
-
-      const out: Slot[] = [];
-      let previous = -1;
-
-      for (const value of sorted) {
-        if (previous !== -1 && value - previous > 1) out.push(ELLIPSIS);
-        out.push(value);
-        previous = value;
-      }
-
-      return out;
-    }, [current, last, siblingCount]);
+    const slots = useMemo(
+      () => paginationRange(current, last, siblingCount),
+      [current, last, siblingCount]
+    );
 
     /*
      * A single page has nothing to paginate.
@@ -177,7 +150,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         ) : null}
 
         {slots.map((slot) =>
-          slot === ELLIPSIS ? (
+          slot === GAP_START || slot === GAP_END ? (
             /*
              * The gap.
              *
@@ -185,7 +158,11 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
              * visual compression of a range, and announcing "ellipsis" is announcing a piece of CSS.
              */
             <span
-              key="gap"
+              /*
+               * Each gap has its own key. Both used to share `key="gap"`, and React then reused stale
+               * gap nodes across page changes, so ellipses piled up ("1 … … 2 … 20").
+               */
+              key={slot}
               className={cx("uir-pagination__gap", classNames?.["gap"])}
               aria-hidden="true"
             >
