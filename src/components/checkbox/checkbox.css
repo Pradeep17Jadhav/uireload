@@ -101,19 +101,22 @@
       transform var(--uir-duration) var(--uir-easing-emphasized);
   }
 
+  /*
+   * The tick is a mask over `currentcolor`, centred in the box at every size. 0.3.0 rotated an
+   * L-shaped border, whose bounding box is not its visual centre, so the tick sat off-centre and
+   * drifted further at larger sizes. The mask is the same glyph in LTR and RTL: a tick is a symbol,
+   * not a direction.
+   */
   .uir-checkbox[data-checked] .uir-checkbox__box::after {
-    block-size: calc(var(--_size) * 0.5);
-    border-block-end: 2px solid currentcolor;
-    border-inline-end: 2px solid currentcolor;
-    inline-size: calc(var(--_size) * 0.28);
-    margin-block-start: calc(var(--_size) * -0.1);
+    background-color: currentcolor;
+    block-size: 100%;
+    inline-size: 100%;
+    inset: 0;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.75 8.25l2.75 2.75 5.75-6' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
     opacity: 1;
-    transform: rotate(45deg);
-  }
-
-  /* The tick leans the same way in both directions: it is a symbol, not a direction. */
-  [dir="rtl"] .uir-checkbox[data-checked] .uir-checkbox__box::after {
-    transform: rotate(-45deg);
+    position: absolute;
+    transform: none;
   }
 
   .uir-checkbox[data-indeterminate] .uir-checkbox__box::after {
@@ -123,6 +126,10 @@
     inline-size: calc(var(--_size) * 0.5);
     opacity: 1;
     transform: none;
+    /* Even pixel geometry keeps the 2px bar on the box's exact centre line. */
+    position: absolute;
+    inset-block-start: calc(50% - 1px);
+    inset-inline-start: 25%;
   }
 
   .uir-checkbox[data-checked] .uir-checkbox__box,

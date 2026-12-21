@@ -170,6 +170,17 @@ Component-local tokens: `--uir-drawer-size`, `--uir-drawer-fill`, `--uir-drawer-
 `--uir-drawer-pad`, `--uir-drawer-close-hover`, `--uir-drawer-close-active`, and for sheets
 `--uir-drawer-sheet-radius` and `--uir-drawer-sheet-max-height` (read, never declared).
 
+### Backdrop blur is opt-in
+
+The backdrop is a flat scrim by default. A backdrop filter repaints everything behind it on every
+frame, which costs GPU on every page. To blur anyway, set the token:
+
+```css
+:root {
+  --uir-backdrop-filter: blur(4px);
+}
+```
+
 ## Bottom sheets
 
 A `block-end` drawer is a bottom sheet: it gets a grab handle, rounded top corners and a

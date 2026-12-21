@@ -161,6 +161,7 @@
   .uir-toggle-button-group
     > .uir-toggle-button.uir-button[data-pressed]:not([data-disabled]):hover {
     background-color: var(--uir-toggle-group-thumb, var(--uir-surface-raised));
+    border-color: transparent;
     box-shadow:
       var(--uir-shadow-sm),
       0 0 0 1px color-mix(in srgb, var(--uir-border) 70%, transparent);
@@ -169,5 +170,21 @@
 
   .uir-toggle-button-group > .uir-toggle-button.uir-button[data-tone="neutral"][data-pressed] {
     color: var(--uir-text);
+  }
+
+  /*
+   * No seam inside the segmented track. The bordered-group seam above (a zero start border and a
+   * one-border negative margin) is right for buttons that touch, but segments are spaced by the
+   * track's gap, so it only clipped the start edge of the pressed segment's ring and border.
+   */
+  .uir-toggle-button-group[data-orientation] > .uir-toggle-button.uir-button:not(:first-child) {
+    border-width: var(--uir-control-border-width);
+    margin: 0;
+  }
+
+  /* Keyboard focus: the ring sits inside the segment, so the track never clips it. */
+  .uir-toggle-button-group > .uir-toggle-button.uir-button:focus-visible {
+    outline-offset: -2px;
+    z-index: 2;
   }
 }

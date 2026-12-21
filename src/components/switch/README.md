@@ -76,6 +76,12 @@ ignores Enter, so that is the behaviour here.
 - **`classes` / `slots` / `slotProps`.** Rejected architecture (`AGENTS.md` §4). State is
   `data-*`; the four parts are fixed class names.
 
+### Motion
+
+The handle and track animate over `--uir-switch-duration` (140ms), on an ease that starts at
+speed (`--uir-switch-easing`), so the switch answers the click at once. Reduced motion turns
+the transition off.
+
 ## Keyboard
 
 | Key     | Behaviour                                                      |

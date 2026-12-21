@@ -102,7 +102,8 @@
     inline-size: var(--_w);
     margin-block-start: calc((1lh - var(--_h)) / 2);
     padding-inline: var(--_inset);
-    transition: background-color var(--uir-duration) var(--uir-easing);
+    transition: background-color var(--uir-switch-duration, 140ms)
+      var(--uir-switch-easing, cubic-bezier(0.2, 0.8, 0.2, 1));
   }
 
   .uir-switch__handle {
@@ -113,9 +114,15 @@
       0 1px 2px rgb(0 0 0 / 18%),
       0 1px 3px rgb(0 0 0 / 10%);
     inline-size: var(--_handle);
+    /*
+     * Fast out of the gate: an ease that starts at speed and settles, over 140ms. The first draft
+     * used the slow emphasized curve, whose flat start read as a delay after the click.
+     */
     transition:
-      transform var(--uir-duration-slow) var(--uir-easing-emphasized),
-      inline-size var(--uir-duration) var(--uir-easing);
+      transform var(--uir-switch-duration, 140ms)
+        var(--uir-switch-easing, cubic-bezier(0.2, 0.8, 0.2, 1)),
+      inline-size var(--uir-switch-duration, 140ms)
+        var(--uir-switch-easing, cubic-bezier(0.2, 0.8, 0.2, 1));
   }
 
   .uir-switch[data-checked] .uir-switch__track {

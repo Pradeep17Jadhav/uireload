@@ -203,11 +203,14 @@ export function Slider(inProps: SliderProps) {
    * `normal` for a single thumb would make the attribute lie about the prop it came from.
    */
   const midpoint = bipolar ? 0.5 : fraction(thumbs[0]?.value ?? min, min, max);
-  const far = bipolar
-    ? Math.max(...thumbs.map((thumb) => thumb.at), 0.5)
-    : Math.max(...thumbs.map((thumb) => thumb.at), 0);
-
-  const start = bipolar ? Math.min(midpoint, far) : 0;
+  const ats = thumbs.map((thumb) => thumb.at);
+  /*
+   * The filled stretch. One thumb: from the track's start to the thumb. Two thumbs: between them.
+   * 0.4.0 before this fix filled a range from the start of the track to the far thumb, so a
+   * 25–75 range drew as 0–75.
+   */
+  const far = bipolar ? Math.max(...ats, 0.5) : Math.max(...ats, 0);
+  const start = bipolar ? Math.min(midpoint, far) : thumbCount > 1 ? Math.min(...ats) : 0;
 
   /* ---- Change plumbing ----------------------------------------------- */
 
@@ -393,7 +396,12 @@ export function Slider(inProps: SliderProps) {
     const position = vertical ? box.bottom - event.clientY : event.clientX - box.left;
 
     const fraction = fractionFromPointer(
-      { length: vertical ? box.height : box.width, thumb: vertical ? box.width : box.height },
+      /*
+       * `thumb: 0`: the stylesheet centres each thumb on `at * 100%` of the full rail, so the value
+       * maps across the whole length. Passing the thumb's size inset the mapping by half a thumb at
+       * each end, and a press landed a few percent away from where the thumb was then drawn.
+       */
+      { length: vertical ? box.height : box.width, thumb: 0 },
       position
     );
 
@@ -417,7 +425,21 @@ export function Slider(inProps: SliderProps) {
    * (`pointer-events: none`, in the stylesheet), and the nearest-thumb rule is applied here where the
    * whole rail is one target. The inputs stay focusable and keep the platform keyboard and the form.
    */
-  const nearestThumb = (value: number): number => nearestThumbIndex(values, value);
+  const nearestThumb = (value: number): number => {
+    const index = nearestThumbIndex(values, value);
+    /*
+     * Coincident thumbs: the nearest-thumb rule ties to the lower one, which cannot move up past its
+     * twin. So a press above a stacked pair takes the highest thumb at that value instead, and the
+     * pair can always be pulled apart in either direction.
+     */
+    const at = values[index] as number;
+    if (value > at) {
+      let last = index;
+      while (last + 1 < values.length && values[last + 1] === at) last += 1;
+      return last;
+    }
+    return index;
+  };
 
   /**
    * Begin a gesture.

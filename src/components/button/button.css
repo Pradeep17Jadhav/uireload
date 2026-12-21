@@ -38,7 +38,12 @@
     gap: var(--uir-button-gap, var(--uir-control-gap));
     justify-content: center;
     letter-spacing: var(--uir-button-letter-spacing, var(--uir-control-letter-spacing));
-    line-height: 1;
+    /*
+     * Not 1: the label clips its overflow for the ellipsis, and a 1em line box cut off the
+     * descenders of g, j, p, q and y. The button's height is fixed, so the taller line box only
+     * gives the glyphs room.
+     */
+    line-height: var(--uir-line-height-tight, 1.25);
     /* Labels must not wrap: a two-line control breaks every row alignment below it. */
     max-inline-size: 100%;
     min-inline-size: var(--uir-control-min-width);
@@ -277,6 +282,7 @@
 
   .uir-button__label {
     /* The label absorbs the ellipsis; the flex container does not shrink. */
+    line-height: var(--uir-line-height-tight, 1.25);
     overflow: hidden;
     text-overflow: ellipsis;
   }

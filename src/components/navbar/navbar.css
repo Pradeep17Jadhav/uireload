@@ -31,7 +31,7 @@
   }
 
   .uir-navbar {
-    --uir-navbar-surface: color-mix(in srgb, var(--uir-background) 88%, transparent);
+    --uir-navbar-surface: var(--uir-background);
     --uir-navbar-border: var(--uir-border);
     --uir-navbar-text: var(--uir-text);
     --uir-navbar-muted: var(--uir-text-muted);
@@ -45,7 +45,8 @@
     --_bar: var(--uir-navbar-height, 3.5rem);
 
     align-items: center;
-    backdrop-filter: saturate(180%) blur(12px);
+    /* Frosted glass is opt-in: set --uir-navbar-backdrop-filter (e.g. blur(12px)) and a translucent --uir-navbar-surface. Off by default for GPU cost. */
+    backdrop-filter: var(--uir-navbar-backdrop-filter, none);
     background-color: var(--uir-navbar-surface);
     border-block-end: 1px solid var(--uir-navbar-border);
     color: var(--uir-navbar-text);

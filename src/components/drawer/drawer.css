@@ -32,7 +32,8 @@
    */
   .uir-drawer__backdrop {
     animation: uir-drawer-fade var(--uir-duration) var(--uir-easing);
-    backdrop-filter: blur(2px);
+    /* Blur is opt-in, as on Dialog: set --uir-backdrop-filter, e.g. blur(4px). */
+    backdrop-filter: var(--uir-backdrop-filter, none);
     background-color: var(--uir-drawer-backdrop);
     inset: 0;
     position: fixed;

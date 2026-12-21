@@ -142,6 +142,17 @@ a viewport-centred dialog has nothing to measure against. Flex centring was reje
 the viewport and pushes the header off the top, so a long dialog ends up with no title and no way to
 scroll to it.
 
+### Backdrop blur is opt-in
+
+The backdrop is a flat scrim by default. A backdrop filter repaints everything behind it on every
+frame, which costs GPU on every page. To blur anyway, set the token:
+
+```css
+:root {
+  --uir-backdrop-filter: blur(4px);
+}
+```
+
 ## Parts
 
 `DialogTitle`, `DialogContent` and `DialogActions` compose a dialog the way MUI-shaped code does:

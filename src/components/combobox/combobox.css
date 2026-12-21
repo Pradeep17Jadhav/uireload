@@ -77,10 +77,20 @@
     }
   }
 
+  /*
+   * Focus, matched to Textbox and Select: the focus-ring colour on the border with a soft halo for
+   * any focus, plus the library's offset outline for keyboard focus. The first 0.4.0 draft used the
+   * primary colour here, a shade off the other two fields, and drew no keyboard outline.
+   */
   .uir-combobox__control:focus-within {
-    border-color: var(--uir-combobox-ring, var(--uir-primary));
+    border-color: var(--uir-combobox-ring, var(--uir-focus-ring-color));
     box-shadow: 0 0 0 3px
-      color-mix(in srgb, var(--uir-combobox-ring, var(--uir-primary)) 22%, transparent);
+      color-mix(in srgb, var(--uir-combobox-ring, var(--uir-focus-ring-color)) 22%, transparent);
+  }
+
+  .uir-combobox__control:has(.uir-combobox__input:focus-visible) {
+    outline: var(--uir-focus-ring-width) solid var(--uir-combobox-ring, var(--uir-focus-ring-color));
+    outline-offset: var(--uir-focus-ring-offset);
   }
 
   .uir-combobox[data-invalid] .uir-combobox__control {

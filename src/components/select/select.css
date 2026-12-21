@@ -232,7 +232,8 @@
     }
   }
 
-  .uir-select:not([data-disabled]) .uir-select__trigger[aria-expanded="true"] {
+  .uir-select:not([data-disabled]) .uir-select__trigger[aria-expanded="true"],
+  .uir-select:not([data-disabled]) .uir-select__trigger:focus-visible {
     border-color: var(--uir-select-ring);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--uir-select-ring) 22%, transparent);
   }

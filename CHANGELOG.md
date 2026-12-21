@@ -164,6 +164,20 @@ scheme rather than an inverted one.
 
 ### Changed
 
+- **Backdrop blur is opt-in.** `Dialog`, `Drawer` and `Navbar` no longer blur what is
+  behind them, because a backdrop filter repaints on every frame and costs GPU. Set
+  `--uir-backdrop-filter` (Dialog, Drawer) or `--uir-navbar-backdrop-filter` (Navbar), for
+  example to `blur(4px)`, to turn it back on.
+- **`Snackbar` follows the colour scheme.** It uses the raised surface, light in light mode
+  and dark in dark mode, instead of a fixed near-black body. For the inverse toast, set
+  `--uir-snackbar-surface` and `--uir-snackbar-surface-text`.
+- **`Switch` toggles faster:** 140ms with an ease that starts at speed. The old slow curve
+  read as a delay after the click. Tune it with `--uir-switch-duration` and
+  `--uir-switch-easing`. Reduced motion still turns the motion off.
+- **The icon gallery in Storybook is split into nine category stories** (trading and charts,
+  finance, navigation, actions, status, files, communication, media, places), shown as 32px
+  tiles. The single gallery mounted every icon at every size and froze the tab.
+
 - **Breaking: icon names.** Line-only marks now have bare names (`Add`, `Close`,
   `Search`, …), and some shapes were renamed to the name people search for. Every
   removed name and its replacement (`*` stands for `Filled` / `Outlined`):
@@ -233,6 +247,26 @@ scheme rather than an inverted one.
   `date.invalid` with a `{format}` placeholder.
 
 ### Fixed
+
+- **`Button` labels clipped descenders** (g, j, p, q, y) at every size, because the line box
+  was exactly 1em and the label clips its overflow for the ellipsis.
+- **`ToggleButtonGroup` cropped the pressed segment's start edge.** The seam rule for touching
+  buttons (zero start border, negative margin) still applied inside the segmented track.
+- **`Checkbox` tick sat off-centre**, more so at larger sizes. The tick is now a centred
+  mask, and the mixed dash sits on the exact centre line.
+- **`Pagination` first and last icons** were larger, heavier and off-centre next to the
+  previous and next chevrons. All four are now drawn on one grid with one stroke weight.
+- **`Slider` range mode:**
+  - The fill ran from the start of the track instead of between the two thumbs.
+  - A click landed a few percent away from where the thumb was then drawn.
+  - The outer half of a thumb at either end could not be grabbed.
+  - Two stacked thumbs could not be pulled apart upward.
+- **`Stepper` with labels beside the markers:** connectors sat in a fixed gap just before
+  the next marker, leaving a hole after short labels. They now run from each label to the
+  next marker, evenly, and each label's first line is centred on its marker.
+- **`Combobox` focus** used the primary colour and drew no keyboard outline. `Combobox`,
+  `Select` and `Textbox` now share one focus treatment: the ring colour on the border, a
+  soft halo, and the offset outline for keyboard focus.
 
 - **`Menu` always opened at the top-left corner of the page.** It measured its position
   but never applied it; the surface now sits against its trigger.

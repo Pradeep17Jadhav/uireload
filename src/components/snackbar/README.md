@@ -90,15 +90,20 @@ It is a convenience on a message with no controls and a hazard on one with them:
 message carrying a button throws away what the user was reaching for. There is a close control for the
 case where dismissing is wanted.
 
-## A dark, opaque surface for every tone
+## A raised surface that follows the scheme
 
-A message appears over whatever the user is doing, so its own background has to work over an arbitrary
-one. A tinted fill cannot promise contrast against unknown content; a dark opaque surface can promise
-it against everything. The tone is carried by the glyph and the border, not the fill.
+The toast uses the scheme's raised surface: light in light mode, dark in dark mode. It is opaque,
+bordered and carries the largest shadow, so it separates from whatever it covers by elevation. The tone
+is carried by the glyph, not the fill.
 
-`--uir-snackbar-surface` is deliberately **not** a scheme token — it is the same in light and dark,
-because a message that changes colour with the theme is a message that changes contrast with whatever
-it covers.
+For an inverse toast (dark on a light page), set both tokens on `.uir-snackbar` or a parent:
+
+```css
+.uir-snackbar {
+  --uir-snackbar-surface: #18181b;
+  --uir-snackbar-surface-text: #fafafa;
+}
+```
 
 ## Portalled
 

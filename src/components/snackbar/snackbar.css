@@ -111,39 +111,23 @@
   /* ---- Tone ---------------------------------------------------------- */
 
   /*
-   * A dark surface for every tone, deliberately.
+   * A raised surface that follows the scheme: light in light mode, dark in dark mode.
    *
-   * A message appears over whatever the user is doing, so its own background has to work over an
-   * arbitrary one. A tinted fill cannot promise contrast against unknown content; a dark, opaque
-   * surface can promise it against everything, and that is what a transient message needs. The tone is
-   * carried by the glyph and the border rather than by the fill.
+   * 0.3.0 and the first 0.4.0 draft pinned the toast to near-black in both schemes, which read as a
+   * foreign object on a light page. The surface is now the scheme's raised surface with a border and
+   * a large shadow, so it separates from whatever it covers by elevation rather than by inversion.
+   * The tone is carried by the glyph and an inline-start accent, not by the fill. A product that wants
+   * the inverse toast sets `--uir-snackbar-surface` and `--uir-snackbar-surface-text`.
    */
-  .uir-snackbar[data-tone="neutral"] {
-    --uir-snackbar-fill: var(--uir-snackbar-surface);
-    --uir-snackbar-text: var(--uir-snackbar-surface-text);
-    --uir-snackbar-border: rgb(255 255 255 / 10%);
+  .uir-snackbar {
+    --uir-snackbar-fill: var(--uir-snackbar-surface, var(--uir-surface-raised));
+    --uir-snackbar-text: var(--uir-snackbar-surface-text, var(--uir-text));
+    --uir-snackbar-border: var(--uir-border);
     --uir-snackbar-accent: transparent;
   }
 
   .uir-snackbar:not([data-tone="neutral"]) {
-    --uir-snackbar-border: rgb(255 255 255 / 10%);
     --uir-snackbar-accent: var(--uir-tone-border);
-  }
-
-  /*
-   * The surface roles, declared once on the root.
-   *
-   * `--uir-snackbar-surface` is deliberately not a scheme token: it is the same in light and dark,
-   * because a message that changes colour with the theme is a message that changes contrast with
-   * whatever it covers. It is declared on the component so a consumer can override it for a brand.
-   */
-  .uir-snackbar {
-    --uir-snackbar-surface: #18181b;
-    --uir-snackbar-surface-text: #fafafa;
-    --uir-snackbar-fill: var(--uir-snackbar-surface);
-    --uir-snackbar-text: var(--uir-snackbar-surface-text);
-    --uir-snackbar-border: rgb(255 255 255 / 10%);
-    --uir-snackbar-accent: transparent;
   }
 
   /* ---- Glyph --------------------------------------------------------- */
@@ -202,24 +186,24 @@
     flex-shrink: 0;
   }
 
-  /* The toast surface is always dark, so the control's tint comes from it, not from the page. */
+  /* The control's tint comes from the toast's own text colour, so it reads in either scheme. */
   .uir-snackbar .uir-snackbar__close.uir-button {
     border-color: transparent;
-    color: rgb(255 255 255 / 70%);
+    color: color-mix(in srgb, var(--uir-snackbar-text) 65%, transparent);
     margin-block: -0.25rem;
     margin-inline-end: -0.375rem;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .uir-snackbar .uir-snackbar__close.uir-button:not([data-disabled]):hover {
-      background-color: rgb(255 255 255 / 10%);
-      color: #fff;
+      background-color: color-mix(in srgb, var(--uir-snackbar-text) 8%, transparent);
+      color: var(--uir-snackbar-text);
     }
   }
 
   .uir-snackbar .uir-snackbar__close.uir-button:not([data-disabled]):active {
-    background-color: rgb(255 255 255 / 16%);
-    color: #fff;
+    background-color: color-mix(in srgb, var(--uir-snackbar-text) 14%, transparent);
+    color: var(--uir-snackbar-text);
   }
 
   /*

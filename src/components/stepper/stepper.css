@@ -583,9 +583,58 @@
     row-gap: 1.5rem;
   }
 
+  /*
+   * Horizontal, label beside its marker: a flex row in which each connector is a real column.
+   *
+   * The first draft kept the equal-column grid and drew each connector in the 3rem gap before the
+   * next marker, so a short label left a wide hole after it and the line hugged the following
+   * marker. Here every step after the first is `[connector][marker + label]`: the step is as wide as
+   * its content and the connector takes the rest, so the lines run from the end of one label to the
+   * next marker, and every line gets the same share of the spare width.
+   */
   .uir-stepper[data-orientation="horizontal"][data-label-placement="inline-end"]
     .uir-stepper__strip {
-    --uir-stepper-gap: 3rem;
+    align-items: flex-start;
+    display: flex;
+    gap: 0;
+  }
+
+  .uir-stepper[data-orientation="horizontal"][data-label-placement="inline-end"]
+    .uir-stepper__item {
+    column-gap: 0;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(1.5rem, 1fr) auto;
+  }
+
+  .uir-stepper[data-orientation="horizontal"][data-label-placement="inline-end"]
+    .uir-stepper__item:first-child {
+    flex: 0 0 auto;
+    grid-template-columns: auto;
+  }
+
+  .uir-stepper[data-orientation="horizontal"][data-label-placement="inline-end"]
+    .uir-stepper__item:not(:first-child)
+    > * {
+    grid-column: 2;
+  }
+
+  .uir-stepper[data-orientation="horizontal"][data-label-placement="inline-end"]
+    .uir-stepper__item:not(:first-child)::before {
+    align-self: start;
+    grid-column: 1;
+    grid-row: 1;
+    inset: auto;
+    margin-block-start: calc(var(--uir-stepper-marker) / 2 - 1px);
+    margin-inline: 0.75rem;
+    position: static;
+  }
+
+  /*
+   * Beside the marker, the label's first line is centred on the marker, so a step with no
+   * description lines up with one that has one.
+   */
+  .uir-stepper[data-label-placement="inline-end"] .uir-stepper__text {
+    padding-block-start: max(0px, calc((var(--uir-stepper-marker) - 1lh) / 2));
   }
 
   .uir-stepper[data-label-placement="inline-end"] .uir-stepper__step {

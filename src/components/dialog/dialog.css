@@ -25,7 +25,8 @@
 
   .uir-dialog__backdrop {
     animation: uir-dialog-fade var(--uir-duration) var(--uir-easing);
-    backdrop-filter: blur(4px);
+    /* Blur is opt-in (it costs GPU on every frame behind the dialog): set --uir-backdrop-filter, e.g. blur(4px). */
+    backdrop-filter: var(--uir-backdrop-filter, none);
     background-color: var(--uir-backdrop);
     inset: 0;
     position: fixed;

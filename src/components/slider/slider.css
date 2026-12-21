@@ -126,6 +126,23 @@
   }
 
   /*
+   * The hit area overhangs the rail by half a thumb at each end, because a thumb at the minimum
+   * or maximum is centred on the rail's edge and half of it lies outside the box. Without this, the
+   * outer half of an end thumb could not be grabbed. A pseudo-element hit-tests as the rail itself.
+   */
+  .uir-slider__rail::after {
+    content: "";
+    inset-block: 0;
+    inset-inline: calc(var(--uir-slider-thumb-size) / -2);
+    position: absolute;
+  }
+
+  .uir-slider[data-orientation="vertical"] .uir-slider__rail::after {
+    inset-block: calc(var(--uir-slider-thumb-size) / -2);
+    inset-inline: 0;
+  }
+
+  /*
    * The unfilled line.
    *
    * A pseudo-element rather than the rail's own background, because the rail has to be the thumb's

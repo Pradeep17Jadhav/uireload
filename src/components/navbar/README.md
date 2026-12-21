@@ -118,6 +118,18 @@ single most important thing on the bar.
 `description` is only rendered in a vertical bar — a horizontal one has no room for it — so the prop's effect
 depends on `orientation`.
 
+### Frosted glass is opt-in
+
+The bar is opaque by default, with no backdrop filter, because a filter repaints the content
+scrolling beneath it on every frame. To get the translucent look, set both tokens:
+
+```css
+.uir-navbar {
+  --uir-navbar-surface: color-mix(in srgb, var(--uir-background) 85%, transparent);
+  --uir-navbar-backdrop-filter: saturate(180%) blur(12px);
+}
+```
+
 ## Accessibility
 
 - `<nav>` with an accessible name.

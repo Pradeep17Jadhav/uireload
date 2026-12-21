@@ -99,106 +99,35 @@
   /*
    * The edge controls' glyphs: one chevron for previous and next, two for first and last.
    *
-   * Each chevron is a box with a top and an inline-start border, rotated — so nothing is imported
-   * and there is no request. The rotation points it: -45 degrees is `<`, 135 is `>`.
-   *
-   * `position: relative` on the glyph itself is what makes the two-chevron cases possible at all.
-   * The previous version drew the second chevron as a `::after` bar with `position: absolute` and
-   * no positioned ancestor, so it was laid out against the page rather than the control and appeared
-   * as a stray line somewhere off in the row.
+   * Each glyph is a mask over `currentcolor`, drawn on one 16px grid with one stroke weight, so
+   * the single and double chevrons match in size and weight. 0.3.0 rotated bordered boxes, and the
+   * doubled pair came out larger, heavier and off-centre next to the single ones. Next and last
+   * are prev and first mirrored, and the whole set mirrors again in RTL, where "previous" points
+   * right.
    */
   .uir-pagination__chevron {
-    block-size: 0.5em;
+    background-color: currentcolor;
+    block-size: 1rem;
     display: block;
-    inline-size: 0.5em;
-    position: relative;
+    inline-size: 1rem;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M10 3.5 5.5 8l4.5 4.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
   }
 
-  /*
-   * The chevrons.
-   *
-   * Both pseudo-elements carry a chevron and the glyph itself carries none, so `first` and `last` are
-   * two identical shapes side by side — `<<` and `>>` — rather than a chevron with a bar beside it,
-   * which is a different symbol and reads as "|<`.
-   *
-   * Positioning is by `inset-inline-start`, so the second chevron sits beside the first in either
-   * reading direction with no second rule.
-   */
-  .uir-pagination__chevron::before,
-  .uir-pagination__chevron::after {
-    border-block-start: 1.5px solid currentcolor;
-    border-inline-start: 1.5px solid currentcolor;
-    content: "";
-    display: block;
-    block-size: 100%;
-    inline-size: 100%;
-    position: absolute;
+  .uir-pagination__chevron:is([data-direction="first"], [data-direction="last"]) {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3.5 3.5 8 8 12.5M12.5 3.5 8 8l4.5 4.5' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
-  /* Previous and next: a single chevron, so the glyph is one chevron wide. */
-  .uir-pagination__chevron[data-direction="prev"],
-  .uir-pagination__chevron[data-direction="next"]::before {
-    inset-inline-start: 0;
+  .uir-pagination__chevron:is([data-direction="next"], [data-direction="last"]) {
+    transform: scaleX(-1);
   }
 
-  .uir-pagination__chevron[data-direction="prev"]::after,
-  .uir-pagination__chevron[data-direction="next"]::after {
-    display: none;
+  [dir="rtl"] .uir-pagination__chevron:is([data-direction="prev"], [data-direction="first"]) {
+    transform: scaleX(-1);
   }
 
-  /* First and last: two chevrons, so the glyph is twice as wide. */
-  .uir-pagination__chevron[data-direction="first"],
-  .uir-pagination__chevron[data-direction="last"] {
-    inline-size: 1em;
-  }
-
-  .uir-pagination__chevron[data-direction="first"]::after,
-  .uir-pagination__chevron[data-direction="last"]::after {
-    inset-inline-start: 0.5em;
-  }
-
-  /*
-   * Which way each set points.
-   *
-   * The rotation is the only thing that differs, and it is on the pseudo-elements rather than on the
-   * glyph so both chevrons of a first or last rotate together.
-   */
-  .uir-pagination__chevron[data-direction="prev"]::before,
-  .uir-pagination__chevron[data-direction="first"]::before,
-  .uir-pagination__chevron[data-direction="first"]::after {
-    transform: rotate(-45deg);
-  }
-
-  .uir-pagination__chevron[data-direction="next"]::before,
-  .uir-pagination__chevron[data-direction="last"]::before,
-  .uir-pagination__chevron[data-direction="last"]::after {
-    transform: rotate(135deg);
-  }
-
-  /*
-   * RTL.
-   *
-   * `previous` and `next` are named for the reading order, not for a direction, so in RTL every one of
-   * these has to point the other way: `next` is to the left, not the right. One `scaleX` on the glyph
-   * mirrors both of its chevrons at once — which is why the rotation lives on the pseudo-elements and
-   * not on the glyph, since a transform on the glyph would be overwritten here and the chevrons would
-   * stop pointing anywhere.
-   */
-  /*
-   * RTL. The chevron's borders are logical and already swap sides, so mirroring the element as
-   * well (0.3.0) flipped it twice and drew the arrows pointing up and down. Turning the rotation
-   * the other way is the whole fix: prev and first point right, next and last point left.
-   */
-  [dir="rtl"] .uir-pagination__chevron[data-direction="prev"]::before,
-  [dir="rtl"] .uir-pagination__chevron[data-direction="first"]::before,
-  [dir="rtl"] .uir-pagination__chevron[data-direction="first"]::after {
-    transform: rotate(45deg);
-  }
-
-  [dir="rtl"] .uir-pagination__chevron[data-direction="next"]::before,
-  [dir="rtl"] .uir-pagination__chevron[data-direction="last"]::before,
-  [dir="rtl"] .uir-pagination__chevron[data-direction="last"]::after {
-    transform: rotate(-135deg);
+  [dir="rtl"] .uir-pagination__chevron:is([data-direction="next"], [data-direction="last"]) {
+    transform: none;
   }
 
   /* ---- Gap ----------------------------------------------------------- */
