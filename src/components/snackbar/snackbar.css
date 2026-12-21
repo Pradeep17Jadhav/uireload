@@ -126,8 +126,21 @@
     --uir-snackbar-accent: transparent;
   }
 
+  /*
+   * A toned toast shows its tone in the body too, matching Alert's soft fill: a light tint of the
+   * surface, a tone-tinted border, and a solid accent bar on the inline-start edge. The tint is mixed
+   * into the opaque surface, so the toast stays opaque over whatever it covers. Neutral stays plain.
+   */
   .uir-snackbar:not([data-tone="neutral"]) {
     --uir-snackbar-accent: var(--uir-tone-border);
+    --uir-snackbar-fill: color-mix(
+      in srgb,
+      var(--uir-tone) 7%,
+      var(--uir-snackbar-surface, var(--uir-surface-raised))
+    );
+    --uir-snackbar-border: color-mix(in srgb, var(--uir-tone-border) 35%, var(--uir-border));
+
+    border-inline-start: 3px solid var(--uir-tone-border);
   }
 
   /* ---- Glyph --------------------------------------------------------- */

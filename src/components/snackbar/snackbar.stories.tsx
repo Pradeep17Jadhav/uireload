@@ -71,7 +71,23 @@ type Story = StoryObj<typeof meta>;
  * same moment as its text has nothing to observe, so the message is frequently dropped entirely. The
  * region has to exist first.
  */
-export const Default: Story = {};
+export const Default: Story = {
+  /*
+   * Open on load, with a button to show it again once closed. The bare `{}` rendered a closed
+   * snackbar with no trigger, so the canvas was blank.
+   */
+  render: function DefaultStory(args) {
+    const [open, setOpen] = useState(true);
+    return (
+      <div style={{ minHeight: "12rem", padding: "1rem" }}>
+        <Button variant="outline" onClick={() => setOpen(true)}>
+          Show snackbar
+        </Button>
+        <Snackbar {...args} open={open} onClose={() => setOpen(false)} />
+      </div>
+    );
+  },
+};
 
 /** Open, with an action. */
 export const WithAction: Story = {
@@ -94,8 +110,8 @@ export const AutoDismiss: Story = {
 };
 
 /**
- * Every tone, stacked up the end edge. The glyph is the only thing that changes: the surface stays
- * dark and opaque. A snackbar is fixed to the viewport, so each one is offset with `style` here;
+ * Every tone, stacked up the end edge. The tone shows in the glyph, a soft tint of the surface
+ * and an accent bar on the inline-start edge. A snackbar is fixed to the viewport, so each one is offset with `style` here;
  * an app shows one at a time.
  */
 export const Tones: Story = {

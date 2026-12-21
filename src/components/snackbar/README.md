@@ -94,7 +94,8 @@ case where dismissing is wanted.
 
 The toast uses the scheme's raised surface: light in light mode, dark in dark mode. It is opaque,
 bordered and carries the largest shadow, so it separates from whatever it covers by elevation. The tone
-is carried by the glyph, not the fill.
+is carried by the glyph, a soft tint of the fill, a tinted border and an accent bar on the inline-start
+edge. Neutral has none of these.
 
 For an inverse toast (dark on a light page), set both tokens on `.uir-snackbar` or a parent:
 

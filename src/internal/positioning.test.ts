@@ -124,9 +124,10 @@ describe("computeOverlayPosition: the requested placement", () => {
       direction: "rtl",
     });
 
-    // The anchor's inline-start is its right edge in RTL, so 420 is the answer here and 400
-    // would mean the surface hangs off the wrong side of its trigger.
-    expect(result.left).toBe(420);
+    // The anchor's inline-start is its right edge (420) in RTL, so the surface's right edge goes
+    // there: left = 420 - 200. A left of 420 would hang the whole surface past the trigger.
+    expect(result.left).toBe(220);
+    expect(result.left + 200).toBe(420);
   });
 });
 

@@ -137,6 +137,17 @@ In `forced-colors`, the arrow is hidden rather than left in place. The OS replac
 and cannot recolour a transparent border, so a recoloured arrow would point at a colour that no
 longer exists.
 
+### Stretched popups and scrollbars
+
+With `align="stretch"` the surface is never narrower than its anchor. The component writes the
+anchor's width to `--uir-popover-anchor-width`, and `[data-align="stretch"]` uses it as the
+minimum. Content that needs more room still widens the surface. In RTL the surface's right edge
+lines up with the anchor's right edge. `Select` and `Combobox` use this, so their lists are
+exactly as wide as their fields.
+
+Everything that scrolls inside a popover gets a thin scrollbar in the theme's text colour
+(`scrollbar-width: thin`, `scrollbar-color`) instead of the platform's arrowed default.
+
 ## Accessibility
 
 - `role="dialog"` is emitted for every popover, modal or not. A non-modal surface is still a

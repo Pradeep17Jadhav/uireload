@@ -168,6 +168,8 @@ scheme rather than an inverted one.
   behind them, because a backdrop filter repaints on every frame and costs GPU. Set
   `--uir-backdrop-filter` (Dialog, Drawer) or `--uir-navbar-backdrop-filter` (Navbar), for
   example to `blur(4px)`, to turn it back on.
+- **Toned `Snackbar`s show the tone in the body:** a soft tint of the surface, a tinted border
+  and an accent bar on the inline-start edge, like `Alert`'s soft fill. Neutral stays plain.
 - **`Snackbar` follows the colour scheme.** It uses the raised surface, light in light mode
   and dark in dark mode, instead of a fixed near-black body. For the inverse toast, set
   `--uir-snackbar-surface` and `--uir-snackbar-surface-text`.
@@ -254,6 +256,16 @@ scheme rather than an inverted one.
   buttons (zero start border, negative margin) still applied inside the segmented track.
 - **`Checkbox` tick sat off-centre**, more so at larger sizes. The tick is now a centred
   mask, and the mixed dash sits on the exact centre line.
+- **`Combobox` and `Select` lists were narrower than their fields.** A stretched `Popover` is now
+  at least as wide as its anchor (`--uir-popover-anchor-width`). In RTL, a stretched popup also
+  hung off past its trigger, because its left edge was placed on the anchor's right edge. It now
+  lines up under the field.
+- **Popups showed the platform's arrowed scrollbar.** Listboxes, menus and calendars inside a
+  `Popover` now use a thin, theme-coloured scrollbar.
+- **`Switch` stuttered:** the handle widened on press, waited while the pointer was down, then
+  shrank and slid. The press stretch is gone, and only `transform` animates, in one motion.
+- **The `Snackbar` Default story was blank** (closed, with no trigger). It now opens on load and
+  has a button to show it again.
 - **`Pagination` piled up ellipses while paging** ("1 … … 2 … 20"). Both gaps shared one
   React key, so stale gap nodes survived page changes. Each gap now has its own key, and the
   window is a fixed width (`2 × siblings + 5` slots) that slides at the ends. A gap never stands

@@ -194,8 +194,13 @@ export function computeOverlayPosition({
        * physical right edge in RTL. That is what makes a stretched dropdown in an RTL
        * layout line up under its trigger rather than off to the wrong side of it.
        */
-      const anchorInlineStart = direction === "rtl" ? anchorRect.right : anchorRect.left;
-      return { top, left: anchorInlineStart };
+      /*
+       * `left` is a physical coordinate, so in RTL the surface's *right* edge goes on the anchor's
+       * right edge: `right - width`. This used to return `anchorRect.right` itself, which put the
+       * surface's left edge there, hanging off past the trigger until the viewport clamp pulled it
+       * partly back.
+       */
+      return { top, left: direction === "rtl" ? anchorRect.right - surfaceWidth : anchorRect.left };
     }
 
     const left = side === "right" ? anchorRect.right + gap : anchorRect.left - surfaceWidth - gap;

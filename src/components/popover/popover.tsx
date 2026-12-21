@@ -238,10 +238,22 @@ export function Popover(inProps: PopoverProps) {
      * is the best available answer.
      */
     const element = asElement(anchorNode);
+    const anchorRect = anchorNode.getBoundingClientRect();
+
+    /*
+     * A stretched surface (a dropdown under its field) is never narrower than its anchor. The
+     * anchor's width is handed to the stylesheet as `--uir-popover-anchor-width`, which
+     * `[data-align="stretch"]` uses as its minimum, and it is set before the surface is measured so
+     * the position is computed for the width the surface will actually have. Content wider than the
+     * anchor still widens the surface.
+     */
+    if (align === "stretch") {
+      surface.style.setProperty("--uir-popover-anchor-width", `${anchorRect.width}px`);
+    }
 
     setPosition(
       computeOverlayPosition({
-        anchorRect: anchorNode.getBoundingClientRect(),
+        anchorRect,
         surfaceWidth: surface.offsetWidth,
         surfaceHeight: surface.offsetHeight,
         viewportWidth: view.innerWidth,

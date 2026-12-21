@@ -118,11 +118,13 @@
      * Fast out of the gate: an ease that starts at speed and settles, over 140ms. The first draft
      * used the slow emphasized curve, whose flat start read as a delay after the click.
      */
-    transition:
-      transform var(--uir-switch-duration, 140ms)
-        var(--uir-switch-easing, cubic-bezier(0.2, 0.8, 0.2, 1)),
-      inline-size var(--uir-switch-duration, 140ms)
-        var(--uir-switch-easing, cubic-bezier(0.2, 0.8, 0.2, 1));
+    /*
+     * One property, one curve. The handle used to stretch on `:active` (a width change held for as
+     * long as the pointer was down) and then shrink and slide on release, which read as "grow, pause,
+     * move". Only `transform` animates now, so the handle travels in a single continuous motion.
+     */
+    transition: transform var(--uir-switch-duration, 140ms)
+      var(--uir-switch-easing, cubic-bezier(0.2, 0.8, 0.2, 1));
   }
 
   .uir-switch[data-checked] .uir-switch__track {
@@ -159,29 +161,6 @@
     .uir-switch[data-checked]:not([data-disabled]):hover .uir-switch__track {
       background-color: var(--uir-tone-hover);
     }
-  }
-
-  /* A press stretches the handle a little toward its destination. */
-  .uir-switch:not([data-disabled])
-    .uir-switch__input:active
-    + .uir-switch__track
-    .uir-switch__handle {
-    inline-size: calc(var(--_handle) * 1.2);
-  }
-
-  .uir-switch[data-checked]:not([data-disabled])
-    .uir-switch__input:active
-    + .uir-switch__track
-    .uir-switch__handle {
-    transform: translateX(calc(var(--_w) - var(--_h) - var(--_handle) * 0.2));
-  }
-
-  [dir="rtl"]
-    .uir-switch[data-checked]:not([data-disabled])
-    .uir-switch__input:active
-    + .uir-switch__track
-    .uir-switch__handle {
-    transform: translateX(calc(var(--_h) - var(--_w) + var(--_handle) * 0.2));
   }
 
   .uir-switch__input:focus-visible + .uir-switch__track {

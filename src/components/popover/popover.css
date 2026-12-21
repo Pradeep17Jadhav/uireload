@@ -51,6 +51,22 @@
     z-index: var(--uir-z-index-overlay);
   }
 
+  /*
+   * A thin, theme-coloured scrollbar for everything that scrolls inside a popup (listboxes,
+   * menus, calendars). The platform default, with its arrow buttons, looked out of place on a
+   * rounded surface. `scrollbar-color` is honoured by Chromium 121+, Firefox and Safari 18.2+.
+   */
+  .uir-popover,
+  .uir-popover * {
+    scrollbar-color: color-mix(in srgb, var(--uir-text) 22%, transparent) transparent;
+    scrollbar-width: thin;
+  }
+
+  /* Stretched under its anchor: at least as wide as the anchor (set by the component). */
+  .uir-popover[data-align="stretch"] {
+    min-inline-size: var(--uir-popover-anchor-width, 0px);
+  }
+
   /* A short fade and rise on open; the transform lives on `translate`/`scale` so placement keeps its own. */
   @keyframes uir-popover-in {
     from {
