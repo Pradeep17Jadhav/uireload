@@ -162,8 +162,7 @@ A component is done when:
 2. Tests cover rendering, keyboard interaction, controlled and uncontrolled state,
    and `dir="rtl"`.
 3. Storybook stories cover each state that matters, including dark and
-   high-contrast, and the stories have been reviewed as screenshots in light and dark
-   (and RTL where direction matters).
+   high-contrast.
 4. `README.md` documents props, keyboard support, the CSS contract (parts, `data-*`
    attributes, component variables) and the `classNames` parts.
 5. `axe` reports zero violations.

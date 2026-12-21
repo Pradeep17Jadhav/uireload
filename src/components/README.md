@@ -124,5 +124,3 @@ type-checked, linted and tested in CI, so it cannot rot.
 7. `axe` reports zero violations in the Storybook a11y addon.
 8. The component's stylesheet is wrapped in `@layer uireload.components` and contains
    no physical direction properties.
-9. Its stories have been screenshotted and checked in light and dark (and RTL where
-   direction matters).

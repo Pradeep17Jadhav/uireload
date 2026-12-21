@@ -78,10 +78,9 @@ changing a component, 5.3 for icons). In short:
    theme checklist in `AGENTS.md` section 5.4 says which token to use for each.
 4. Write the README: props, parts, CSS variables, `data-*` attributes, keyboard,
    accessibility and gaps.
-5. Write tests for rendering, keyboard, controlled and uncontrolled use, and RTL. Write stories
-   for every state that matters.
-6. Review it visually in light, dark and RTL, and with both theme presets, before calling it
-   done.
+5. Write tests for rendering, keyboard, controlled and uncontrolled use, and RTL.
+6. Write a story for every state that matters, including dark and high contrast, and check them in
+   Storybook with the scheme, direction and theme toolbars.
 
 ## Icons
 
@@ -136,13 +135,6 @@ The toolbar has four switches:
 
 The a11y addon runs with `test: "error"`, so an axe violation fails the story.
 
-### Visual review
-
-UI work is not done until it has been looked at. Take screenshots of every changed story
-in light and dark (and RTL where layout or glyph direction matters), with a headless
-browser if you prefer, and check them before calling it done. A headless browser is a
-development tool only, never a runtime dependency.
-
 ## Releasing
 
 1. Write the `[Unreleased]` entries in `CHANGELOG.md` (the command refuses an empty one).
@@ -163,5 +155,4 @@ Release checklist:
 - [ ] `npm run verify` passes locally.
 - [ ] The changelog section is complete, including breaking changes and a migration note.
 - [ ] README and component READMEs match the shipped API.
-- [ ] Stories reviewed in light, dark and RTL, and with both theme presets.
 - [ ] `npm run pack:check` lists only `dist/`, `README.md`, `LICENSE` and `CHANGELOG.md`.

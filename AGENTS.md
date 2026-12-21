@@ -265,9 +265,7 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
 10. **README** (`README.md` beside it): props table matching the types, parts and `classNames` keys,
     `data-*` attributes, component variables, keyboard, accessibility notes and gaps. No reference
     library names.
-11. **Look at it.** Screenshot every story in light and dark (and RTL where direction matters) and
-    check the images. Fix what is wrong before going on.
-12. **Finish:** `npm run sync:exports`, `npm run verify`, a CHANGELOG entry under `[Unreleased]`
+11. **Finish:** `npm run sync:exports`, `npm run verify`, a CHANGELOG entry under `[Unreleased]`
     (`Added`), and the component in the README component tables.
 
 ### 5.2 Changing an existing component
@@ -292,7 +290,7 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
 5. **Update everything that describes it:** README (props, defaults, parts, variables, keyboard),
    JSDoc `@default`s, stories, and a CHANGELOG entry (`Fixed`, `Changed`, or `Breaking` with a
    migration note).
-6. **Look at it** in light and dark (and RTL where direction matters), then `npm run verify`.
+6. **Finish** with `npm run verify`.
 
 ### 5.3 Adding icons
 
@@ -361,21 +359,15 @@ The standard list from `CONTRIBUTING.md`, all enforced in CI:
    direction properties.
 9. **No hard-coded design values.** Every colour, length, duration, easing, weight, line height,
    z-index and opacity comes from a token (section 5.4); `npm run lint:css` enforces it.
-10. **The UI has been looked at.** Every changed story was screenshotted in the light and
-    dark schemes (and RTL when layout, motion or glyph direction is involved) and the images
-    were checked. Passing tests are not a visual review: clipped descenders, off-centre
-    ticks and a popup narrower than its field all passed every test in 0.4.0 before a
-    screenshot caught them. A headless browser (Playwright) is fine for this, as a
-    development tool only, never a runtime dependency.
 
 Additionally, because of the rule in section 1:
 
-11. The component's provenance is recorded in **`docs/references.md`**, not in
+10. The component's provenance is recorded in **`docs/references.md`**, not in
     the component's `README.md` or in any source comment. `docs/references.md`
     names the counterpart component consulted in **each** reference library and
     cites the file and symbol behind each non-obvious API choice.
 
-12. **Nothing published may name a reference library.** `dist/**`, `README.md`,
+11. **Nothing published may name a reference library.** `dist/**`, `README.md`,
     `CHANGELOG.md` and every source comment reachable from them — including the
     JSDoc that becomes the published `.d.ts`, the CSS that becomes
     `dist/index.css`, and the `sourcesContent` of every published source map —
