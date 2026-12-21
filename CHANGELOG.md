@@ -264,6 +264,13 @@ scheme rather than an inverted one.
   `Popover` now use a thin, theme-coloured scrollbar.
 - **`Switch` stuttered:** the handle widened on press, waited while the pointer was down, then
   shrank and slid. The press stretch is gone, and only `transform` animates, in one motion.
+- **`Snackbar` never timed out under a re-rendering parent.** Its timer depended on the
+  `onClose` callback's identity, so every render with an inline `onClose` restarted the full
+  countdown. The callbacks are now read through a ref, and the timer survives unrelated
+  re-renders.
+- **The `Snackbar` AutoDismiss story never closed.** It fixed `open: true` as an arg, so the
+  timeout's `onClose` changed nothing, and its 1000ms was silently floored to 5000ms. It now owns
+  its open state, closes after 5 seconds, pauses on hover and has a "Show again" button.
 - **The `Snackbar` Default story was blank** (closed, with no trigger). It now opens on load and
   has a button to show it again.
 - **`Pagination` piled up ellipses while paging** ("1 … … 2 … 20"). Both gaps shared one

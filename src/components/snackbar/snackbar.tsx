@@ -123,11 +123,24 @@ export function Snackbar(inProps: SnackbarProps) {
    */
   const [paused, setPaused] = useState(false);
 
+  /*
+   * The latest callbacks, read at call time.
+   *
+   * `requestClose` used to list `onClose`, `onDismiss` and `openProp` as dependencies, and the timer
+   * effect depends on it through `start`. A parent passing an inline `onClose` therefore gave it a new
+   * identity on every render, the effect re-ran, and the countdown restarted from the full duration:
+   * a snackbar whose owner re-rendered more often than the duration never timed out. Reading the
+   * callbacks through a ref keeps `requestClose`, `start` and the effect stable.
+   */
+  const latest = useRef({ onClose, onDismiss, openProp, setOpen });
+  latest.current = { onClose, onDismiss, openProp, setOpen };
+
   const requestClose = useCallback(
     (reason: SnackbarCloseReason) => {
       if (closed.current) return;
       closed.current = true;
       clear();
+      const { onClose, onDismiss, openProp, setOpen } = latest.current;
 
       /*
        * Both callbacks, both always.
@@ -146,7 +159,7 @@ export function Snackbar(inProps: SnackbarProps) {
        */
       onDismiss?.(reason);
     },
-    [clear, onClose, onDismiss, openProp, setOpen]
+    [clear]
   );
 
   /**

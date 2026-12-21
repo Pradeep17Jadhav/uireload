@@ -101,12 +101,56 @@ export const WithAction: Story = {
 /**
  * The timer, running.
  *
- * The one story that keeps a real duration, because "it closes itself after a while" is behaviour a
- * user needs to see and cannot see anywhere else. Re-open it from the canvas controls to watch it
- * again.
+ * Opens on load and closes itself after five seconds, the shortest duration the component allows.
+ * Hovering or focusing the message pauses the countdown; leaving resumes it with the time that was
+ * left. "Show again" re-opens it with a fresh countdown.
+ *
+ * This story used to pass `open: true` as a fixed arg with `duration: 1000`. The timer fired
+ * `onClose("timeout")`, but nothing set `open` back to false, so the message never closed; and 1000
+ * was silently floored to 5000 anyway.
  */
 export const AutoDismiss: Story = {
-  args: { open: true, duration: 1000 },
+  args: { duration: 5000 },
+  render: function AutoDismissStory(args) {
+    const [open, setOpen] = useState(true);
+    const [last, setLast] = useState<SnackbarCloseReason | null>(null);
+    return (
+      <div
+        style={{
+          minHeight: "12rem",
+          padding: "1rem",
+          display: "grid",
+          gap: "0.75rem",
+          justifyItems: "start",
+        }}
+      >
+        <Button
+          variant="outline"
+          onClick={() => {
+            setLast(null);
+            setOpen(true);
+          }}
+        >
+          Show again
+        </Button>
+        <span style={{ fontSize: "0.875rem", opacity: 0.7 }}>
+          {open
+            ? "Open: closes itself after 5 seconds (hover to pause)."
+            : `Closed (reason: ${last ?? "none"}).`}
+        </span>
+        <Snackbar
+          {...args}
+          open={open}
+          onClose={(reason) => {
+            setLast(reason);
+            setOpen(false);
+          }}
+        >
+          Changes saved. This message closes itself.
+        </Snackbar>
+      </div>
+    );
+  },
 };
 
 /**

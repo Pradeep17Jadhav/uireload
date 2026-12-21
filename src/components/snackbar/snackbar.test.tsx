@@ -146,6 +146,66 @@ describe("Snackbar: the timer", () => {
     expect(onClose).toHaveBeenCalledWith("timeout");
   });
 
+  it("keeps counting through unrelated re-renders with a new onClose each time", () => {
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <Snackbar
+        open
+        duration={5000}
+        onClose={(reason) => {
+          onClose(reason);
+        }}
+      >
+        Saved
+      </Snackbar>
+    );
+
+    // A parent re-rendering every second with a fresh inline callback must not restart the clock.
+    for (let second = 1; second <= 4; second += 1) {
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      rerender(
+        <Snackbar
+          open
+          duration={5000}
+          onClose={(reason) => {
+            onClose(reason);
+          }}
+        >
+          Saved {second}
+        </Snackbar>
+      );
+    }
+    expect(onClose).not.toHaveBeenCalled();
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledWith("timeout");
+  });
+
+  it("closes a controlled snackbar whose owner sets open to false on timeout", () => {
+    function Owner() {
+      const [open, setOpen] = useState(true);
+      return (
+        <Snackbar open={open} duration={5000} onClose={() => setOpen(false)}>
+          Saved
+        </Snackbar>
+      );
+    }
+    render(<Owner />);
+    const root = (): Element | null => document.querySelector(".uir-snackbar");
+    expect(root()).toHaveAttribute("data-open");
+
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    // Closed: the element may stay mounted for its exit, but it is no longer open.
+    expect(root()?.hasAttribute("data-open") ?? false).toBe(false);
+  });
+
   it("floors the duration at five seconds", () => {
     const onClose = vi.fn();
     render(
