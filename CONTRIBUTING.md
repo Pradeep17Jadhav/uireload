@@ -1,5 +1,8 @@
 # Contributing
 
+The day-to-day workflow (scripts, Storybook, the icon generator, test suites and the release
+checklist) is in [`DEVELOPMENT.md`](./DEVELOPMENT.md). This file is the rules.
+
 ## Setup
 
 ```bash
@@ -19,7 +22,9 @@ npm run sync:exports
 npm run storybook
 ```
 
-Then work through the definition of done in `src/components/README.md`.
+Then work through the definition of done in `src/components/README.md`. Every styled part
+gets a `uir-thing__part` class and an entry in a `ThingPart` union for `classNames`; every
+visual state is a documented `data-*` attribute.
 
 `npm run sync:exports` adds the `"./components/thing"` entry to `package.json`.
 Forgetting it fails `npm run check:pkg` and
@@ -32,7 +37,7 @@ These are checked in CI, not left to review:
 | Rule                                             | Enforced by                          |
 | ------------------------------------------------ | ------------------------------------ |
 | No runtime dependencies                          | `tests/package-structure.test.ts`    |
-| `sideEffects: false`                             | `tests/package-structure.test.ts`    |
+| `sideEffects: ["*.css"]`                         | `tests/package-structure.test.ts`    |
 | One export entry per component                   | `scripts/sync-exports.mjs --check`   |
 | `types` before `default`, separate ESM/CJS types | `publint`, `attw`                    |
 | CSS class names prefixed `uir-`                  | `npm run lint:css` (runs in `build`) |
@@ -53,20 +58,13 @@ These are checked in CI, not left to review:
 | Bundle size budget                               | `npm run size`                       |
 | Every message key namespaced and documented      | `src/i18n/catalog.test.ts`           |
 
-## Adding a component
+## Design references
 
-The four shipped components (`button`, `icon-button`, `toggle-button`,
-`toggle-button-group`) are the reference implementations. Read
-`docs/foundations.md` first — it is the consistency contract they all implement, and
-the token layer in `src/theme/tokens.css` is what makes it structural rather than
-aspirational.
-
-## Adding a component
-
-The four shipped components (`button`, `icon-button`, `toggle-button`,
-`toggle-button-group`) are the reference implementations. Read
-`docs/foundations.md` first: it is the consistency contract they all implement, and
-the `--uir-control-*` token layer is what makes it structural rather than aspirational.
+Read `docs/foundations.md` before styling anything: it is the consistency contract every
+component implements, and the `--uir-*` token layer in `src/theme/tokens.css` is what makes it
+structural rather than aspirational. `button`, `textbox` and `select` are good reference
+implementations of the 0.4.0 conventions: parts, `classNames`, component variables and
+`data-*` state.
 
 ## Releasing
 
@@ -163,8 +161,10 @@ A component is done when:
 2. Tests cover rendering, keyboard interaction, controlled and uncontrolled state,
    and `dir="rtl"`.
 3. Storybook stories cover each state that matters, including dark and
-   high-contrast.
-4. `README.md` documents props, keyboard support, and the CSS contract.
+   high-contrast, and the stories have been reviewed as screenshots in light and dark
+   (and RTL where direction matters).
+4. `README.md` documents props, keyboard support, the CSS contract (parts, `data-*`
+   attributes, component variables) and the `classNames` parts.
 5. `axe` reports zero violations.
 6. No new runtime dependency.
 7. Under its size budget.

@@ -12,30 +12,30 @@ Keyboard and dismissal follow the WAI-ARIA APG Dialog pattern, implemented by `u
 
 ## Props
 
-| Prop                     | Type                                              | Default     | Notes                                            |
-| ------------------------ | ------------------------------------------------- | ----------- | ------------------------------------------------ |
-| `anchor`                 | `FocusTarget`                                     | required    | Ref, node, or thunk. Also a virtual rect.        |
-| `open`                   | `boolean`                                         | —           | Controlled. Nothing renders when false.          |
-| `defaultOpen`            | `boolean`                                         | `false`     | Uncontrolled.                                    |
-| `onOpenChange`           | `(open: boolean) => void`                         | —           | Every intended change.                           |
-| `placement`              | `"top" \| "bottom" \| "start" \| "end"`           | `"bottom"`  | Logical. Flips when it would overflow.           |
-| `align`                  | `"center" \| "stretch" \| "start" \| "end"`       | `"center"`  | Cross-axis only. `start`/`end` mirror in RTL.    |
-| `offset`                 | `number`                                          | `8`         | Anchor edge to surface edge, in pixels.          |
-| `viewportPadding`        | `number`                                          | `8`         | Minimum gap to a viewport edge.                  |
-| `modal`                  | `boolean`                                         | `false`     | Focus, trap, scroll lock, backdrop.              |
-| `closeOnOutsidePress`    | `boolean`                                         | `true`      |                                                  |
-| `closeOnEscape`          | `boolean`                                         | `true`      |                                                  |
-| `closeOnAnchorOutOfView` | `boolean`                                         | `true`      | Closes when the anchor scrolls away.             |
-| `autoFocus`              | `boolean`                                         | `true`      | Modal only.                                      |
-| `restoreFocus`           | `boolean`                                         | `true`      | Modal only.                                      |
-| `label`                  | `string`                                          | —           | `aria-label` when there is no `title`.           |
-| `title`                  | `ReactNode`                                       | —           | Visible heading; `aria-labelledby` points at it. |
-| `tone`                   | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"` | Surface border.                                  |
-| `header` / `footer`      | `ReactNode`                                       | —           | UI5's `@csspart` regions.                        |
-| `arrow`                  | `boolean`                                         | `false`     | `aria-hidden`.                                   |
-| `onClose`                | `(reason: "escape" \| "outside-press") => void`   | —           | Fires on every close, controlled or not.         |
-| `className`              | `string`                                          | —           | Merged onto the surface.                         |
-| `ref`                    | `Ref<HTMLDivElement>`                             | —           | The surface.                                     |
+| Prop                     | Type                                            | Default     | Notes                                            |
+| ------------------------ | ----------------------------------------------- | ----------- | ------------------------------------------------ |
+| `anchor`                 | `FocusTarget`                                   | required    | Ref, node, or thunk. Also a virtual rect.        |
+| `open`                   | `boolean`                                       | —           | Controlled. Nothing renders when false.          |
+| `defaultOpen`            | `boolean`                                       | `false`     | Uncontrolled.                                    |
+| `onOpenChange`           | `(open: boolean) => void`                       | —           | Every intended change.                           |
+| `placement`              | `"top" \| "bottom" \| "start" \| "end"`         | `"bottom"`  | Logical. Flips when it would overflow.           |
+| `align`                  | `"center" \| "stretch" \| "start" \| "end"`     | `"center"`  | Cross-axis only. `start`/`end` mirror in RTL.    |
+| `offset`                 | `number`                                        | `8`         | Anchor edge to surface edge, in pixels.          |
+| `viewportPadding`        | `number`                                        | `8`         | Minimum gap to a viewport edge.                  |
+| `modal`                  | `boolean`                                       | `false`     | Focus, trap, scroll lock, backdrop.              |
+| `closeOnOutsidePress`    | `boolean`                                       | `true`      |                                                  |
+| `closeOnEscape`          | `boolean`                                       | `true`      |                                                  |
+| `closeOnAnchorOutOfView` | `boolean`                                       | `true`      | Closes when the anchor scrolls away.             |
+| `autoFocus`              | `boolean`                                       | `true`      | Modal only.                                      |
+| `restoreFocus`           | `boolean`                                       | `true`      | Modal only.                                      |
+| `label`                  | `string`                                        | —           | `aria-label` when there is no `title`.           |
+| `title`                  | `ReactNode`                                     | —           | Visible heading; `aria-labelledby` points at it. |
+| `tone`                   | `Tone`                                          | `"neutral"` | Surface border.                                  |
+| `header` / `footer`      | `ReactNode`                                     | —           | UI5's `@csspart` regions.                        |
+| `arrow`                  | `boolean`                                       | `false`     | `aria-hidden`.                                   |
+| `onClose`                | `(reason: "escape" \| "outside-press") => void` | —           | Fires on every close, controlled or not.         |
+| `className`              | `string`                                        | —           | Merged onto the surface.                         |
+| `ref`                    | `Ref<HTMLDivElement>`                           | —           | The surface.                                     |
 
 ## Reconciled design
 
@@ -123,8 +123,9 @@ State attributes: `data-placement` (the _resolved_ placement, so a consumer can 
 `data-modal`, `data-shifted`, `data-unpositioned`, `data-tone`, `data-align`.
 
 Position comes from inline `style` written by the algorithm, not from CSS. Component-local
-tokens: `--uir-popover-arrow-size`, `--uir-popover-arrow-offset`, `--uir-popover-border`,
-`--uir-popover-ring`.
+tokens: `--uir-popover-arrow-size`, `--uir-popover-border`, `--uir-popover-ring`, and, read with
+fallbacks, `--uir-popover-radius` and `--uir-popover-shadow`. With `align="stretch"` the component sets
+`--uir-popover-anchor-width` on the surface, so the popup is never narrower than its anchor.
 
 ### Why the arrow is two borders meeting at a point
 

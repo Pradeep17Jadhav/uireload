@@ -10,22 +10,22 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop           | Type                                | Default     | Notes                                      |
-| -------------- | ----------------------------------- | ----------- | ------------------------------------------ |
-| `children`     | `ReactNode`                         | —           | The message.                               |
-| `tone`         | `Tone`                              | `"neutral"` | `danger` derives `role="alert"`.           |
-| `variant`      | `"subtle" \| "outlined" \| "solid"` | `"subtle"`  |                                            |
-| `title`        | `ReactNode`                         | —           | A real heading.                            |
-| `titleLevel`   | `"h2" \| "h3" \| "h4"`              | `"h3"`      |                                            |
-| `icon`         | `ReactNode`                         | —           | `aria-hidden`. Replaces the built-in mark. |
-| `action`       | `ReactNode`                         | —           | Inside the alert, not beside it.           |
-| `urgency`      | `"polite" \| "assertive"`           | derived     | See below.                                 |
-| `role`         | `"status" \| "alert"`               | derived     | See below.                                 |
-| `dismissible`  | `boolean`                           | `false`     |                                            |
-| `dismissLabel` | `string`                            | `"Close"`   |                                            |
-| `onDismiss`    | `() => void`                        | —           | Reports; the alert **stays**.              |
-| `className`    | `string`                            | —           |                                            |
-| `ref`          | `Ref<HTMLDivElement>`               | —           |                                            |
+| Prop           | Type                              | Default   | Notes                                      |
+| -------------- | --------------------------------- | --------- | ------------------------------------------ |
+| `children`     | `ReactNode`                       | —         | The message.                               |
+| `tone`         | `Tone`                            | `"info"`  | `danger` derives `role="alert"`.           |
+| `variant`      | `"soft" \| "outlined" \| "solid"` | `"soft"`  |                                            |
+| `title`        | `ReactNode`                       | —         | A real heading.                            |
+| `titleLevel`   | `"h2" \| "h3" \| "h4"`            | `"h3"`    |                                            |
+| `icon`         | `ReactNode`                       | —         | `aria-hidden`. Replaces the built-in mark. |
+| `action`       | `ReactNode`                       | —         | Inside the alert, not beside it.           |
+| `urgency`      | `"polite" \| "assertive"`         | derived   | See below.                                 |
+| `role`         | `"status" \| "alert"`             | derived   | See below.                                 |
+| `dismissible`  | `boolean`                         | `false`   |                                            |
+| `dismissLabel` | `string`                          | `"Close"` |                                            |
+| `onDismiss`    | `() => void`                      | —         | Reports; the alert **stays**.              |
+| `className`    | `string`                          | —         |                                            |
+| `ref`          | `Ref<HTMLDivElement>`             | —         |                                            |
 
 ## Role and urgency are the same fact stated twice
 
@@ -48,7 +48,7 @@ Two props remain, because the derivation has two legitimate exceptions, and a co
 contradicts the derivation **warns in development** and names the case:
 
 - `urgency="polite"` on a `danger` tone — a form that re-announces on every keystroke.
-- `role="alert"` on a `positive` tone — a genuinely urgent success, rare but real.
+- `role="alert"` on a `success` tone — a genuinely urgent success, rare but real.
 
 `role="alert"` + `urgency="assertive"` is the consistent form and warns about nothing.
 
@@ -102,19 +102,19 @@ Inside, the two are one thing to a screen reader moving through the page.
 
 ## Reconciled design
 
-| Decision          | Choice              | Why                                                                |
-| ----------------- | ------------------- | ------------------------------------------------------------------ |
-| Role              | derived from `tone` | Reaching for `tone` should get the right announcement.             |
-| `danger`          | `role="alert"`      | The only tone that justifies interrupting.                         |
-| Other tones       | `role="status"`     | Interrupting a screen reader to say "saved" is absurd.             |
-| `aria-atomic`     | always              | Otherwise a replacement is announced with no context.              |
-| Self-dismissal    | never               | An alert is information the user needs to still have.              |
-| Dismiss ordering  | consumer first      | `preventDefault()` must run before the dismissal to mean anything. |
-| Title             | a real heading      | Otherwise it is not in the heading list.                           |
-| Title level       | `h3` default        | An alert should not outrank its section.                           |
-| Action placement  | inside the alert    | A button met before its subject is a button with no context.       |
-| Glyph             | `aria-hidden`       | A mark beside text that says the same thing is decoration.         |
-| No `warning` tone | absent              | A tone must change what the user should _do_; `accent` covers it.  |
+| Decision         | Choice              | Why                                                                |
+| ---------------- | ------------------- | ------------------------------------------------------------------ |
+| Role             | derived from `tone` | Reaching for `tone` should get the right announcement.             |
+| `danger`         | `role="alert"`      | The only tone that justifies interrupting.                         |
+| Other tones      | `role="status"`     | Interrupting a screen reader to say "saved" is absurd.             |
+| `aria-atomic`    | always              | Otherwise a replacement is announced with no context.              |
+| Self-dismissal   | never               | An alert is information the user needs to still have.              |
+| Dismiss ordering | consumer first      | `preventDefault()` must run before the dismissal to mean anything. |
+| Title            | a real heading      | Otherwise it is not in the heading list.                           |
+| Title level      | `h3` default        | An alert should not outrank its section.                           |
+| Action placement | inside the alert    | A button met before its subject is a button with no context.       |
+| Glyph            | `aria-hidden`       | A mark beside text that says the same thing is decoration.         |
+| `warning` tone   | kept (0.4.0)        | Added with the seven-tone palette; it draws a triangle glyph.      |
 
 ## Keyboard
 
@@ -143,8 +143,7 @@ past it.
 .uir-alert__dismiss-glyph  the cross, drawn from two borders
 ```
 
-Component-local tokens: `--uir-alert-fill`, `--uir-alert-border`, `--uir-alert-text`,
-`--uir-alert-icon`, `--uir-alert-radius`, `--uir-alert-gutter`.
+Component tokens. Declared per tone and variant: `--uir-alert-fill`, `--uir-alert-border`, `--uir-alert-text`, `--uir-alert-glyph`. Read with fallbacks, set at any scope: `--uir-alert-radius`, `--uir-alert-border-width`, `--uir-alert-gap`, `--uir-alert-padding-block`, `--uir-alert-padding-inline`, `--uir-alert-font-size`, `--uir-alert-title`.
 
 The glyphs are drawn from rotated borders rather than imported SVGs, so they are `currentColor` in
 every scheme and in forced colours with nothing to keep in step. Tone is carried by an edge bar as well

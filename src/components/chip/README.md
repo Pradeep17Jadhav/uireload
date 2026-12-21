@@ -9,20 +9,20 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop          | Type                                              | Default     | Notes                                    |
-| ------------- | ------------------------------------------------- | ----------- | ---------------------------------------- |
-| `children`    | `ReactNode`                                       | —           | The label.                               |
-| `intent`      | `"none" \| "button" \| "remove"`                  | `"none"`    | Decides the rendered element. See below. |
-| `tone`        | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"` | A wash, not a solid fill.                |
-| `size`        | `"sm" \| "md" \| "lg"`                            | `"md"`      |                                          |
-| `variant`     | `"filled" \| "outlined"`                          | `"filled"`  |                                          |
-| `icon`        | `ReactNode`                                       | —           | Decorative; `aria-hidden`.               |
-| `removeLabel` | `string`                                          | built       | The remove button's accessible name.     |
-| `onRemove`    | `() => void`                                      | —           | Required for the cross to render.        |
-| `disabled`    | `boolean`                                         | `false`     | Native `disabled` where interactive.     |
-| `buttonLabel` | `string`                                          | —           | Accessible name for rich button content. |
-| `className`   | `string`                                          | —           | Merged onto the root.                    |
-| `ref`         | `Ref<HTMLElement>`                                | —           | The button, when there is one.           |
+| Prop          | Type                             | Default     | Notes                                    |
+| ------------- | -------------------------------- | ----------- | ---------------------------------------- |
+| `children`    | `ReactNode`                      | —           | The label.                               |
+| `intent`      | `"none" \| "button" \| "remove"` | `"none"`    | Decides the rendered element. See below. |
+| `tone`        | `Tone`                           | `"neutral"` | A wash, not a solid fill.                |
+| `size`        | `"sm" \| "md" \| "lg"`           | `"md"`      |                                          |
+| `variant`     | `"filled" \| "outlined"`         | `"filled"`  |                                          |
+| `icon`        | `ReactNode`                      | —           | Decorative; `aria-hidden`.               |
+| `removeLabel` | `string`                         | built       | The remove button's accessible name.     |
+| `onRemove`    | `() => void`                     | —           | Required for the cross to render.        |
+| `disabled`    | `boolean`                        | `false`     | Native `disabled` where interactive.     |
+| `buttonLabel` | `string`                         | —           | Accessible name for rich button content. |
+| `className`   | `string`                         | —           | Merged onto the root.                    |
+| `ref`         | `Ref<HTMLElement>`               | —           | The button, when there is one.           |
 
 ## `intent` is the whole component
 

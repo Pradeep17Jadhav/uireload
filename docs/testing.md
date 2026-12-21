@@ -33,7 +33,7 @@ rules that are easy to violate and expensive to notice late:
 | Assertion                              | Requirement it protects         |
 | -------------------------------------- | ------------------------------- |
 | No runtime dependencies                | "Lightweight"                   |
-| `sideEffects: false`                   | Tree shaking                    |
+| `sideEffects: ["*.css"]`               | Tree shaking                    |
 | One export entry per component         | Independent consumption         |
 | `types` before `default`, dual ESM/CJS | Correct types for CJS consumers |
 | CSS classes prefixed `uir-`            | CSS isolation                   |

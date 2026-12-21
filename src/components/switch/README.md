@@ -13,20 +13,20 @@ Keyboard and semantics follow the WAI-ARIA APG Switch pattern, which a native
 
 ## Props
 
-| Prop              | Type                                              | Default     | Notes                                    |
-| ----------------- | ------------------------------------------------- | ----------- | ---------------------------------------- |
-| `label`           | `ReactNode`                                       | —           | Visible `<label for>`. Needs an `id`.    |
-| `checked`         | `boolean`                                         | —           | Controlled state.                        |
-| `defaultChecked`  | `boolean`                                         | `false`     | Uncontrolled initial state.              |
-| `onCheckedChange` | `(checked: boolean) => void`                      | —           | Every change.                            |
-| `disabled`        | `boolean`                                         | `false`     | Native `disabled`.                       |
-| `readOnly`        | `never`                                           | —           | Not implemented. See the gap below.      |
-| `required`        | `boolean`                                         | `false`     | Native `required` + a hidden "Required". |
-| `size`            | `"sm" \| "md" \| "lg"`                            | `"md"`      | `docs/foundations.md` §2.                |
-| `tone`            | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"` | The colour of the track when on.         |
-| `labelPosition`   | `"end" \| "start"`                                | `"end"`     | Logical, so it mirrors in RTL.           |
-| `ref`             | `Ref<HTMLInputElement>`                           | —           | The `<input>`.                           |
-| `className`       | `string`                                          | —           | Always merged onto the **root**.         |
+| Prop              | Type                         | Default     | Notes                                    |
+| ----------------- | ---------------------------- | ----------- | ---------------------------------------- |
+| `label`           | `ReactNode`                  | —           | Visible `<label for>`. Needs an `id`.    |
+| `checked`         | `boolean`                    | —           | Controlled state.                        |
+| `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled initial state.              |
+| `onCheckedChange` | `(checked: boolean) => void` | —           | Every change.                            |
+| `disabled`        | `boolean`                    | `false`     | Native `disabled`.                       |
+| `readOnly`        | `never`                      | —           | Not implemented. See the gap below.      |
+| `required`        | `boolean`                    | `false`     | Native `required` + a hidden "Required". |
+| `size`            | `"sm" \| "md" \| "lg"`       | `"md"`      | `docs/foundations.md` §2.                |
+| `tone`            | `Tone`                       | `"primary"` | The colour of the track when on.         |
+| `labelPosition`   | `"end" \| "start"`           | `"end"`     | Logical, so it mirrors in RTL.           |
+| `ref`             | `Ref<HTMLInputElement>`      | —           | The `<input>`.                           |
+| `className`       | `string`                     | —           | Always merged onto the **root**.         |
 
 Native `InputHTMLAttributes` are forwarded to the `<input>`, so `name`, `form`, `value` and
 every `on*` handler behave as on a bare checkbox.
@@ -146,10 +146,7 @@ Use `disabled`, or the controlled-and-declined pattern above. Recorded here and 
 State attributes on the root: `data-size`, `data-tone`, `data-checked`, `data-disabled`,
 `data-required`, `data-label-position`.
 
-Component-local tokens: `--uir-switch-track-width`, `--uir-switch-track-height`,
-`--uir-switch-handle-size`, `--uir-switch-track`, `--uir-switch-track-border`,
-`--uir-switch-track-checked`, `--uir-switch-track-border-checked`,
-`--uir-switch-track-active`, `--uir-switch-track-checked-active`.
+Component tokens, read with fallbacks: `--uir-switch-width`, `--uir-switch-height`, `--uir-switch-handle`, `--uir-switch-inset`, `--uir-switch-track-checked`, `--uir-switch-gap`, `--uir-switch-label-color`, and for motion `--uir-switch-duration` (140ms) and `--uir-switch-easing`. `--uir-switch-track-height` is derived internally.
 
 ### The invisible input
 

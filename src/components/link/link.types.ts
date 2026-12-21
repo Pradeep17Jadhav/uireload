@@ -75,7 +75,7 @@ export interface LinkOwnProps {
   /**
    * Type scale, for a link that has to match its surroundings rather than the default body text.
    *
-   * @default "body"
+   * @default "md"
    */
   size?: "sm" | "md" | "lg" | undefined;
 

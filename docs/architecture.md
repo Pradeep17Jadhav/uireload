@@ -72,12 +72,18 @@ A single `.d.ts` makes `require()` consumers silently load ESM-shaped types.
 `attw` fails the build when this regresses, and it reports across all four
 resolution profiles (`node10`, `node16` from CJS, `node16` from ESM, `bundler`).
 
-### `sideEffects: false`
+### `sideEffects: ["*.css"]`
 
-Required for tree shaking to work at all. It is only safe because the package
-never imports CSS for its side effects in JS and never registers a global handler
-at module scope. `tests/conventions.test.ts` enforces the CSS half; the barrel
-enforces the other half by containing only re-exports.
+Required for tree shaking to work at all: every JavaScript module is side-effect
+free. That is only true because the package never imports CSS from JS and never
+registers a global handler at module scope. `tests/conventions.test.ts` enforces the
+CSS half; the barrel enforces the other half by containing only re-exports.
+
+The stylesheet is the one exception, and it is listed. Up to 0.3.0 the field was
+`false`, which also covered `uireload/styles.css`. A consumer imports that file for
+nothing but its side effect, and webpack-family bundlers may drop such an import from a
+production build when the package says it has no side effects. Listing `*.css` keeps
+the stylesheet and changes nothing for the JS.
 
 ### Build ordering, and why it is not cosmetic
 
@@ -122,7 +128,7 @@ existing build pipelines.
 
 The trade-off, stated plainly: no automatic dark mode, no per-prop style overrides,
 and component CSS ships even if the component is never imported. The mitigation is
-`sideEffects: false` plus a ~3 kB gzipped stylesheet.
+side-effect-free JS modules plus one small stylesheet.
 
 ### Why opt-in rather than auto-injected
 
@@ -159,7 +165,7 @@ Two rules follow from this and are enforced:
   rules jump the declared layer order and would beat consumer overrides. The bundler
   fails the build rather than emitting them.
 - **A component's TypeScript must not import its own stylesheet.** That would make
-  `sideEffects: false` untrue and duplicate the rules in every consumer bundle.
+  the JS modules' side-effect-free declaration untrue and duplicate the rules in every consumer bundle.
   `tests/conventions.test.ts` asserts it.
 
 ### Why not CSS Modules
@@ -431,7 +437,7 @@ Vitest + Testing Library, tests colocated with the code they cover.
 
 `tests/conventions.test.ts` and `tests/package-structure.test.ts` are
 architecture tests. They encode rules that are easy to violate and expensive to
-notice late: no runtime dependencies, `sideEffects: false`, namespaced CSS, no
+notice late: no runtime dependencies, `sideEffects` limited to `*.css`, namespaced CSS, no
 physical direction properties, every token defined, no cross-component imports,
 no `src/internal` leaking into the public entry, no CSS imported from JavaScript.
 

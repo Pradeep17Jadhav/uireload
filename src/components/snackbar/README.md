@@ -9,25 +9,25 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                    | Type                                              | Default        | Notes                                 |
-| ----------------------- | ------------------------------------------------- | -------------- | ------------------------------------- |
-| `children`              | `ReactNode`                                       | —              | The message.                          |
-| `open`                  | `boolean`                                         | —              | Controlled.                           |
-| `defaultOpen`           | `boolean`                                         | `false`        | Uncontrolled, mount only.             |
-| `onClose`               | `(reason: SnackbarCloseReason) => void`           | —              | The **request**.                      |
-| `onDismiss`             | `(reason: SnackbarCloseReason) => void`           | —              | The **fact**. Fires for every close.  |
-| `duration`              | `number \| null`                                  | `7000`         | Floored at 5000. `null` never closes. |
-| `placement`             | `"top-\|bottom-" + "start\|center\|end"`          | `"bottom-end"` | Logical.                              |
-| `tone`                  | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"`    | Glyph and border only.                |
-| `showClose`             | `boolean`                                         | `true`         |                                       |
-| `closeLabel`            | `string`                                          | `"Close"`      |                                       |
-| `dismissOnClickOutside` | `boolean`                                         | `false`        |                                       |
-| `pauseOnHover`          | `boolean`                                         | `true`         | Also pauses on focus.                 |
-| `live`                  | `"off" \| "polite" \| "assertive"`                | `"polite"`     |                                       |
-| `action`                | `ReactNode`                                       | —              |                                       |
-| `icon`                  | `ReactNode`                                       | —              | Decorative.                           |
-| `className`             | `string`                                          | —              |                                       |
-| `ref`                   | `Ref<HTMLDivElement>`                             | —              | The live region.                      |
+| Prop                    | Type                                     | Default        | Notes                                 |
+| ----------------------- | ---------------------------------------- | -------------- | ------------------------------------- |
+| `children`              | `ReactNode`                              | —              | The message.                          |
+| `open`                  | `boolean`                                | —              | Controlled.                           |
+| `defaultOpen`           | `boolean`                                | `false`        | Uncontrolled, mount only.             |
+| `onClose`               | `(reason: SnackbarCloseReason) => void`  | —              | The **request**.                      |
+| `onDismiss`             | `(reason: SnackbarCloseReason) => void`  | —              | The **fact**. Fires for every close.  |
+| `duration`              | `number \| null`                         | `7000`         | Floored at 5000. `null` never closes. |
+| `placement`             | `"top-\|bottom-" + "start\|center\|end"` | `"bottom-end"` | Logical.                              |
+| `tone`                  | `Tone`                                   | `"neutral"`    | Glyph and border only.                |
+| `showClose`             | `boolean`                                | `true`         |                                       |
+| `closeLabel`            | `string`                                 | `"Close"`      |                                       |
+| `dismissOnClickOutside` | `boolean`                                | `false`        |                                       |
+| `pauseOnHover`          | `boolean`                                | `true`         | Also pauses on focus.                 |
+| `live`                  | `"off" \| "polite" \| "assertive"`       | `"polite"`     |                                       |
+| `action`                | `ReactNode`                              | —              |                                       |
+| `icon`                  | `ReactNode`                              | —              | Decorative.                           |
+| `className`             | `string`                                 | —              |                                       |
+| `ref`                   | `Ref<HTMLDivElement>`                    | —              | The live region.                      |
 
 ## Two things carry the whole design
 
@@ -153,7 +153,7 @@ message is a property of the page, not of the subtree that happened to trigger i
 
 Component-local tokens: `--uir-snackbar-surface`, `--uir-snackbar-surface-text`,
 `--uir-snackbar-fill`, `--uir-snackbar-text`, `--uir-snackbar-border`, `--uir-snackbar-accent`,
-`--uir-snackbar-close-hover`, `--uir-snackbar-close-active`, `--uir-snackbar-pad`,
+`--uir-snackbar-pad`,
 `--uir-snackbar-gap`.
 
 `[data-placement^="top-"]` / `[data-placement$="-start"]` attribute selectors rather than nine `inset`

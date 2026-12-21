@@ -18,7 +18,7 @@ is recorded in `docs/references.md`, which is not published.
 | `showValue`  | `boolean`              | `false`     | Render the number beside the bar.                     |
 | `valueLabel` | `string`               | —           | A description of the step. Becomes `aria-valuetext`.  |
 | `size`       | `"sm" \| "md" \| "lg"` | `"md"`      | Bar height.                                           |
-| `tone`       | `Tone`                 | `"accent"`  |                                                       |
+| `tone`       | `Tone`                 | `"primary"` |                                                       |
 | `className`  | `string`               | —           |                                                       |
 | `ref`        | `Ref<HTMLDivElement>`  | —           |                                                       |
 

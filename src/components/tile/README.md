@@ -21,7 +21,7 @@ choice — is recorded in `docs/references.md`, which is not published.
 | `rel`         | `string`                                             | —            | With `href`. Never defaulted.           |
 | `header`      | `ReactNode`                                          | —            |                                         |
 | `footer`      | `ReactNode`                                          | —            |                                         |
-| `tone`        | `"neutral" \| "accent" \| "positive" \| "danger"`    | `"neutral"`  | The block-start edge bar.               |
+| `tone`        | `Tone`                                               | `"neutral"`  | The block-start edge bar.               |
 | `padding`     | `"none" \| "sm" \| "md" \| "lg"`                     | `"md"`       |                                         |
 | `maxHeight`   | `number \| string`                                   | —            | Bound for an internally-scrolling body. |
 | `loading`     | `boolean`                                            | `false`      | Skeleton; `aria-busy`.                  |

@@ -17,6 +17,13 @@ else.
 So the provenance lives here, and the shipped code carries only the _reasoning_, which is useful to
 everyone and mentions nobody.
 
+## Superseded entries
+
+Entries were written as each component was designed. Where one argues for "the library-wide
+four" tones (`neutral`, `accent`, `positive`, `danger`), 0.4.0 has since replaced them with
+seven (`primary`, `secondary`, `success`, `warning`, `danger`, `info`, `neutral`); see
+`docs/foundations.md` section 4. The provenance below is kept as it was decided.
+
 ## How to read the shipped comments
 
 A published comment explains **why a decision was made**, stated in terms of the widget, the ARIA

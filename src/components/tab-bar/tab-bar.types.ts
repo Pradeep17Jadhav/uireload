@@ -113,7 +113,7 @@ export interface TabBarOwnProps {
   /**
    * Which edge the selection indicator sits on.
    *
-   * @default "block-end"
+   * @default "auto"
    *
    * Automatic by default and named in logical terms, so a `vertical` bar puts it on the inline-end
    * edge — the indicator has to be on the edge the tabs advance toward, and that edge is not the same

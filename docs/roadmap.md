@@ -5,13 +5,23 @@ be revisited. Everything here is deliberately conditional: a design system's
 architecture should be re-examined when evidence contradicts it, not when a
 quarter passes.
 
-## Now: 0.4.0, a full replacement kit
+## Done: 0.4.0, a full replacement kit
 
 0.4.0 has 43 components and 644 icon modules, enough to move the two applications it was
 measured against (one trading dashboard, one personal-finance site) off a general-purpose
 kit entirely: forms with field wiring, a combobox, dates on native `Date`, overlays with
-parts, tables, lists, a responsive grid, and a typed theme. Coverage thresholds were raised
-to 85/90/85/85 (lines, functions, branches, statements).
+parts, tables, lists, a responsive grid, and a typed theme. It also redrew every component
+on a new design, added `classNames` for every part, and raised coverage thresholds to
+85/90/85/85 (lines, functions, branches, statements).
+
+## Now: migrate the two applications
+
+| Step                               | Done when                                                                                                         |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Publish 0.4.0                      | `npm run release:minor` from `main` after merging `feat/v0.4.0`.                                                  |
+| Migrate the trading dashboard      | Its old component kit and icon packages are removed from `package.json`, using the `trading` preset as its theme. |
+| Migrate the personal-finance site  | The same, with the `money` preset.                                                                                |
+| Feed back what the migrations need | Every workaround written in an application becomes an issue here, then a fix or a documented gap.                 |
 
 ## Next
 
@@ -33,8 +43,7 @@ Each of these has a trigger, not a date.
 | Plural forms                                            | The first component that needs them. Use `Intl.PluralRules` then.                                                                                                                                                                                                                                                                                                                                         |
 | i18n extraction tooling                                 | The key count makes manual extraction painful. `BASE_MESSAGES` means extraction is optional, not required.                                                                                                                                                                                                                                                                                                |
 | Monorepo packages                                       | Components need independent release cadences, or publishing is slow enough to matter.                                                                                                                                                                                                                                                                                                                     |
-| `aria-live` politeness                                  | The first component that announces state.                                                                                                                                                                                                                                                                                                                                                                 |
-| Visual regression                                       | A specific class of regression is escaping review.                                                                                                                                                                                                                                                                                                                                                        |
+| Automated visual regression                             | A specific class of regression is escaping review. Until then, UI changes are reviewed as light and dark screenshots by hand.                                                                                                                                                                                                                                                                             |
 | Automated AT testing                                    | A testing vendor or budget becomes available.                                                                                                                                                                                                                                                                                                                                                             |
 | Context instead of child cloning in `ToggleButtonGroup` | The group rebuilds each child, so it needs each child's `value` prop. A child that is a _component_ or a fragment hides it, and the group collapses to one empty button. It now logs an error, but the constraint is real. Revisit when a second group component needs the same behaviour: a context plus member registration removes the constraint, and the registration cost is amortised across both. |
 | Per-subtree light and dark simultaneously               | Auto dark mode is decided on `:root`, so a `light` pin below the root cannot undo it. Plain CSS cannot express this. Revisit only if a real consumer needs it, and then likely with an explicit opt-out attribute rather than `:has()`.                                                                                                                                                                   |

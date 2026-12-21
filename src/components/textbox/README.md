@@ -203,28 +203,25 @@ use alike, so there is no second copy of the input's value to fall out of step w
 
 ### The label never moves the field
 
-The label is absolutely positioned in **both** states — resting and floated — so it is never in flow. The
-root reserves the space above the control with a static `padding-block-start`, which does not change between
-the two states. The field therefore cannot reflow when the label lifts, at any size.
+The label is absolutely positioned in **both** states, resting and floated, so it is never in flow and
+the field cannot reflow when it moves. The space it floats into is reserved statically:
 
-Resting, the label sits at `translate: 0 var(--uir-textbox-label-rest)`, which is the control's own block
-padding — exactly where the input's line box begins. That is why the label and the value share a baseline
-rather than merely looking roughly aligned.
+- `outlined` pads the root's block start by half the floated label's line box, which is exactly how far
+  the floated label pokes above the border.
+- `filled` and `regular` pad the input's block start by a fixed label band (`--uir-control-font-size-xs`
+  times its line height, plus a hairline), so the value sits under the floated label.
 
-Floated, `--uir-textbox-label-lift` is **half the floated label's own line box**, derived from
-`--uir-control-font-size-xs` and `--uir-line-height`. That is what places the label's centre on the
-control's top edge, and deriving it means a change to either token moves the label with it instead of
-leaving a magic number that no longer points at the edge.
+Resting, the label is centred in the box (`inset-block-start: 50%; translate: 0 -50%`), which is where
+the placeholder would be drawn; a multiline field rests it on the first line instead. Floated, it shrinks
+to `--uir-control-font-size-xs` and moves onto the top border (`outlined`) or to the top of the box
+(`filled`, `regular`). Both moves are transitions on position and size, and stop under reduced motion.
 
 ### The notch, and only for `outlined`
 
-`outlined`'s label straddles the control's top border, so it needs an opaque background to paint that border
-out — `--uir-textbox-label-bg`, set per variant to that variant's own surface. `filled` and `regular` float
-to the same place but have no horizontal border to clear, so their labels carry no painted background.
-
-The `outlined` control is made opaque (`--uir-surface`) for the same reason. A transparent control would
-leave the border showing through the label's glyphs, and a transparent label would let the border cut
-straight through the text.
+`outlined`'s floated label straddles the control's top border, so it paints the border out with its own
+background and a little inline padding: `--uir-textbox-notch-bg`, falling back to `--uir-textbox-bg` and
+then the page background. Set it when the field sits on a raised or tinted surface. `filled` and
+`regular` float inside the box and paint no background.
 
 ### The label clears a start adornment
 
@@ -332,11 +329,11 @@ State attributes on the root: `data-size`, `data-variant`, `data-tone`, `data-in
 `data-disabled`, `data-readonly`, `data-full-width`, `data-multiline`, `data-populated`,
 `data-has-start-adornment`.
 
-Component-local tokens, per `docs/foundations.md` §11 step 7 (only this component uses
-them): `--uir-textbox-height`, `--uir-textbox-border`, `--uir-textbox-border-hover`,
-`--uir-textbox-ring`, `--uir-textbox-helper`, `--uir-textbox-fill`, and for the floating
-label `--uir-textbox-label-lift`, `--uir-textbox-label-rest`, `--uir-textbox-label-inline`,
-`--uir-textbox-label-bg`, `--uir-textbox-notch-pad`.
+Component tokens. Declared on the root and re-pointed by tone and `invalid`:
+`--uir-textbox-border`, `--uir-textbox-border-hover`, `--uir-textbox-ring`, `--uir-textbox-helper`,
+`--uir-textbox-fill`. Read with fallbacks and never declared, so set them at any scope:
+`--uir-textbox-radius`, `--uir-textbox-bg`, `--uir-textbox-notch-bg`, `--uir-textbox-label-color`,
+`--uir-textbox-halo` (the pointer-focus halo).
 
 Every other dimension comes from `--uir-control-*`. There are no hardcoded sizes in
 `textbox.css`.

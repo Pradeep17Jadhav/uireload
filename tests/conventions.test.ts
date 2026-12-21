@@ -149,7 +149,7 @@ describe("component CSS", () => {
 
   it("never imports a stylesheet from JavaScript", () => {
     // Importing CSS from JS would duplicate the rules in every consumer bundle and
-    // make `sideEffects: false` a lie, breaking tree shaking.
+    // make the JS modules' side-effect-free declaration a lie, breaking tree shaking.
     //
     // Stories are exempt: Storybook has no build step to assemble the published
     // stylesheet, so a story imports its own. Stories are never published, so the rule

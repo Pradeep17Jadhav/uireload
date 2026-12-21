@@ -167,7 +167,7 @@ Escape is handled on the panel rather than on `document`, so a consumer's own `o
 ```
 
 Component-local tokens: `--uir-drawer-size`, `--uir-drawer-fill`, `--uir-drawer-backdrop`,
-`--uir-drawer-pad`, `--uir-drawer-close-hover`, `--uir-drawer-close-active`, and for sheets
+`--uir-drawer-pad`, and for sheets
 `--uir-drawer-sheet-radius` and `--uir-drawer-sheet-max-height` (read, never declared).
 
 ### Backdrop blur is opt-in

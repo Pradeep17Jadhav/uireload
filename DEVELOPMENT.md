@@ -1,0 +1,158 @@
+# Development guide
+
+How to work on UIReload itself. For using the package, see [`README.md`](./README.md). For the
+rules a change must meet, see [`CONTRIBUTING.md`](./CONTRIBUTING.md). For why the library is
+built the way it is, see [`docs/architecture.md`](./docs/architecture.md).
+
+## Setup
+
+Node `>=20.11` and npm.
+
+```bash
+npm install
+npm run verify   # everything CI runs; it must pass before a change is done
+npm run storybook
+```
+
+## Repository layout
+
+```
+src/
+  index.ts             public API barrel (re-exports only)
+  types.ts             shared public types (PartClassNames, PartSlotProps, …)
+  foundations.ts       VARIANTS, TONES, SIZES, BREAKPOINTS, control token names
+  index.css            base and utility layers, assembled into styles.css
+  config.tsx           UIReloadConfigProvider and default props
+  hooks.ts             useMediaQuery, useBreakpoint, usePrefersDark, usePrefersReducedMotion
+  theme/               tokens.css (the token contract), tokens.ts, createTheme
+  i18n/                message catalog and interpolation
+  internal/            private utilities: focus, positioning, state, slots, RTL
+  icons/               one generated module per icon, _set.ts, README
+  components/
+    <name>/            tsx, types, css, README, tests, stories: one folder per component
+    _template/         authoring template, excluded from the build and from Storybook
+tests/                 architecture, packaging, SSR, accessibility and convention suites
+scripts/               build, export-map, CSS lint, size, release and icon generators
+.storybook/            Storybook config, theme presets and toolbars
+docs/                  architecture, foundations, theming, i18n, RTL, accessibility, testing
+```
+
+## Scripts
+
+| Script                                                      | What it does                                                                                                                |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `npm run verify`                                            | Format check, ESLint, CSS lint, typecheck, build, tests, size budget, `check:pkg` and `pack:check`, in that order.          |
+| `npm run build`                                             | Cleans `dist/`, runs the CSS lint, builds ESM and CJS with tsup, then assembles `dist/index.css`.                           |
+| `npm run build:js` / `build:css`                            | Just the JS, or just the stylesheet. Storybook only needs `build:css`.                                                      |
+| `npm run storybook`                                         | Builds the CSS, then serves Storybook on port 8999.                                                                         |
+| `npm test` / `test:watch` / `test:coverage`                 | Vitest once, in watch mode, or with v8 coverage.                                                                            |
+| `npm run lint` / `lint:css` / `typecheck` / `format`        | The individual gates. `format` writes; `format:check` only checks.                                                          |
+| `npm run sync:exports`                                      | Regenerates the `package.json` export map from `src/components` and `src/icons`. `sync:exports:check` fails if it is stale. |
+| `npm run size`                                              | Reports gzipped sizes and fails over the budget.                                                                            |
+| `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                     |
+| `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                      |
+
+**The build needs an 8 GB heap.** Type declarations for 644 icon entry points and 43
+components exhaust Node's default heap, so `build` and `build:js` run tsup with
+`--max-old-space-size=8192`. On a machine with less memory, close other processes or build
+the JS on CI.
+
+## Adding a component
+
+```bash
+cp -r src/components/_template src/components/thing
+# rename every `example` / `Example` occurrence to `thing` / `Thing`
+npm run sync:exports
+npm run storybook
+```
+
+Then:
+
+1. Check the API against the reference libraries, as [`AGENTS.md`](./AGENTS.md) describes.
+2. Write the types first: own props, a `ThingPart` union for every styled part, and
+   `classNames?: PartClassNames<ThingPart>`.
+3. Style with tokens only, in `@layer uireload.components`, with logical properties. Expose
+   state as `data-*` attributes and name every part `uir-thing__part`.
+4. Write the README: props, parts, CSS variables, `data-*` attributes, keyboard,
+   accessibility and gaps.
+5. Write tests for rendering, keyboard, controlled and uncontrolled use, and RTL. Write stories
+   for every state that matters.
+6. Review it visually in light, dark and RTL, and with both theme presets, before calling it
+   done.
+
+## Icons
+
+Icons are generated. Never edit `src/icons/*.tsx` by hand.
+
+1. Add or edit a glyph in `scripts/icons/glyphs/*.mjs`. Each glyph is a name, its parts on
+   the 24-unit grid, and optional aliases.
+2. Run `node scripts/icons/build.mjs`. It writes the modules, `src/icons/_set.ts` and the name
+   table in `src/icons/README.md`. Add `--sheet out.html` for a contact sheet to review.
+3. Run `npm run sync:exports` so the new modules get export entries.
+
+A glyph with any solid body ships as a `Filled` and `Outlined` pair; a line-only glyph ships
+once, with no suffix. Original path data only: do not copy another icon set's paths.
+
+## Tests
+
+| Suite                                              | Enforces                                                                                                             |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `src/components/*/*.test.tsx`                      | Each component's behaviour: rendering, keyboard, state, ARIA, RTL.                                                   |
+| `tests/conventions.test.ts`                        | CSS and token architecture: tokens defined, no `!important`, no CSS imported from JS, no runtime style injection.    |
+| `tests/source-hygiene.test.ts`                     | Every component variable declared is used, and every variable read without a fallback is declared.                   |
+| `tests/package-structure.test.ts`                  | No runtime dependencies, `sideEffects`, one export per component, no cross-component imports, no internals exported. |
+| `tests/published-package.test.ts`                  | The built package resolves from ESM, CJS, node16 and bundler resolution.                                             |
+| `tests/published-content.test.ts`                  | Shipped files name no reference library and carry no original source in source maps.                                 |
+| `tests/ssr.test.tsx`                               | Server rendering and hydration without mismatches.                                                                   |
+| `tests/accessibility.test.tsx`                     | axe over every component.                                                                                            |
+| `tests/contrast.test.ts`, `theme-tokens.test.ts`   | Contrast of every tone in every scheme; the token contract.                                                          |
+| `tests/target-size.test.ts`                        | 24px minimum pointer targets.                                                                                        |
+| `tests/*-foundation.test.ts`, `group-seam.test.ts` | Button, IconButton and Textbox styling contracts; grouped-button seams.                                              |
+| `tests/class-names.test.tsx`                       | `classNames` reaches every part.                                                                                     |
+| `tests/stories.test.ts`, `markdown.test.ts`        | Story and template hygiene; Markdown tables are well formed.                                                         |
+| `scripts/*.test.ts`                                | The export map generator, the CSS lint rules and the release script.                                                 |
+
+**Coverage thresholds:** lines 85, functions 90, branches 85, statements 85 (the suite
+reaches about 88.5 / 94.6 / 89.1 / 88.5). Raise them as coverage rises; never lower them to
+land a change.
+
+## Storybook
+
+Stories live beside their components and import through the published specifier
+(`uireload/components/<name>`), so a broken export map shows up here. Storybook injects
+the assembled `dist/index.css`; after editing a stylesheet, run `npm run build:css` and reload.
+
+The toolbar has four switches:
+
+- **Theme:** the UIReload default, `trading` (violet and teal, 16px radius, pill buttons)
+  and `money` (green, 14px radius, pill buttons, weight 650). The two presets reproduce the
+  looks of the two applications UIReload replaces its old kit in.
+- **Direction:** LTR or RTL.
+- **Scheme:** light, dark or high contrast.
+- **Density:** comfortable (the default) or compact.
+
+The a11y addon runs with `test: "error"`, so an axe violation fails the story.
+
+### Visual review
+
+UI work is not done until it has been looked at. Take screenshots of every changed story
+in light and dark (and RTL where layout or glyph direction matters), with a headless
+browser if you prefer, and check them before calling it done. A headless browser is a
+development tool only, never a runtime dependency.
+
+## Releasing
+
+1. Write the `[Unreleased]` entries in `CHANGELOG.md` (the command refuses an empty one).
+2. On `main` with a clean tree, run `npm run release:minor` (or `patch` / `major`). Use
+   `-- --dry-run` to see the plan first.
+3. The command bumps the version, dates the changelog, runs `verify`, commits, tags
+   `v<version>` and pushes. Pushing the tag triggers `.github/workflows/release.yml`, which
+   re-runs the checks and publishes with provenance.
+
+Release checklist:
+
+- [ ] `npm run verify` passes locally.
+- [ ] The changelog section is complete, including breaking changes and a migration note.
+- [ ] README and component READMEs match the shipped API.
+- [ ] Stories reviewed in light, dark and RTL, and with both theme presets.
+- [ ] `npm run pack:check` lists only `dist/`, `README.md`, `LICENSE` and `CHANGELOG.md`.

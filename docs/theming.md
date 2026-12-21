@@ -99,6 +99,24 @@ them at any scope. Each component's README lists its tokens, its `uir-<component
 classes, and its `data-*` state attributes; `classNames` and `slotProps` add classes and
 props to the parts from React.
 
+```tsx
+<Select classNames={{ trigger: "region-trigger", popup: "region-popup" }} />
+```
+
+## Opt-in effects
+
+Some effects cost more than they give by default, so they are off until you set a token:
+
+| Effect                        | Token                                                   | Example                     |
+| ----------------------------- | ------------------------------------------------------- | --------------------------- |
+| Blur behind Dialog and Drawer | `--uir-backdrop-filter`                                 | `blur(4px)`                 |
+| Frosted Navbar                | `--uir-navbar-backdrop-filter`, `--uir-navbar-surface`  | `saturate(180%) blur(12px)` |
+| Inverse (dark) Snackbar       | `--uir-snackbar-surface`, `--uir-snackbar-surface-text` | `#18181b`, `#fafafa`        |
+| Switch speed                  | `--uir-switch-duration`, `--uir-switch-easing`          | `100ms`                     |
+
+A backdrop filter repaints everything behind it on every frame, which is why blur is not the
+default.
+
 ## Why styling has no provider
 
 The full argument is in [`docs/architecture.md`](../docs/architecture.md). The
@@ -184,9 +202,9 @@ The typed contract, exported as `TOKENS`, is in
 | Typography  | `--uir-font-family`, `--uir-font-size`, `--uir-line-height`                                                                                                              |
 | Space/shape | `--uir-space`, `--uir-radius-{sm,md,lg,xl,pill}`, `--uir-shape`, `--uir-border-width`, `--uir-shadow-{xs…xl}`                                                            |
 | Controls    | `--uir-control-height-{sm,md,lg}`, `--uir-control-radius`, `--uir-control-font-weight`                                                                                   |
-| Motion      | `--uir-duration`, `--uir-easing`                                                                                                                                         |
+| Motion      | `--uir-duration-fast`, `--uir-duration`, `--uir-duration-slow`, `--uir-easing`                                                                                           |
 | Layers      | `--uir-z-index-overlay`                                                                                                                                                  |
-| Focus       | `--uir-focus-ring-width`, `--uir-outline-color`, `--uir-outline-width`                                                                                                   |
+| Focus       | `--uir-focus-ring-width`, `--uir-focus-ring-offset`, `--uir-focus-ring-color`                                                                                            |
 
 **Renaming or removing a token is a breaking change.** A test asserts that every
 token in `TOKENS` is defined in `tokens.css`.

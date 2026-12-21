@@ -53,7 +53,7 @@ export interface TileOwnProps {
    * surface is the target. It is one tab stop, not one per child, because a button containing buttons
    * is invalid HTML.
    *
-   * @default false
+   * @default false (true when `href` is set)
    */
   interactive?: boolean | undefined;
 

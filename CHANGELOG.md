@@ -10,13 +10,52 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ## [0.4.0] - 2026-12-20
 
 0.4.0 is the release that lets an application move off a general-purpose component kit
-entirely. It is a breaking release: the icon set is redrawn and partly renamed (table
-below), a few component defaults changed, and theming moved to typed CSS variables.
+entirely: 43 components (12 new), 644 icon modules, typed theming and seven tones. It is a
+breaking release: two tones and their tokens are renamed, the icon set is redrawn and partly
+renamed, and the whole library has a new look. See
+[Migrating from 0.3.0](#migrating-from-030) below.
 
 It is also a visual redesign. Every component was redrawn from scratch on a new palette:
 indigo primary, teal secondary, zinc neutrals, layered shadows, 8px radius on controls and
-12px on surfaces, 150 to 250ms motion that stops under reduced motion, and a designed dark
+12px on surfaces, 140 to 250ms motion that stops under reduced motion, and a designed dark
 scheme rather than an inverted one.
+
+### Migrating from 0.3.0
+
+No component lost a prop, and every 0.3.0 component keeps its API. What breaks is names
+and appearance:
+
+1. **Tones.** `tone="accent"` is now `tone="primary"` and `tone="positive"` is now
+   `tone="success"`. `neutral` and `danger` are unchanged. `secondary`, `warning` and `info`
+   are new. TypeScript reports every stale tone.
+2. **Tokens.** Rename these if you set or read them:
+
+   | 0.3.0                                       | 0.4.0                                         |
+   | ------------------------------------------- | --------------------------------------------- |
+   | `--uir-accent`, `--uir-accent-*`            | `--uir-primary`, `--uir-primary-*`            |
+   | `--uir-accent-subtle`, `--uir-danger-subtle`, `--uir-success-subtle` | `--uir-<tone>-soft` |
+   | `--uir-neutral-fill`, `-fill-hover`, `-fill-active` | `--uir-neutral-soft`, `--uir-neutral-hover`, `--uir-neutral-active` |
+
+   Every tone now has the same roles: base, `-hover`, `-active`, `-contrast`, `-border`,
+   `-soft`, `-on-soft`, `-wash`, `-wash-active`, `-on-wash` and `-text`.
+3. **Icons.** Some icons were renamed, and line-only icons lost their `Filled` / `Outlined`
+   suffix. The table under **Changed** maps every old name.
+4. **Appearance.** Every component was redrawn. Visual snapshot tests need new baselines,
+   and CSS that overrode 0.3.0 internals by element structure should move to the
+   documented `uir-<component>__<part>` classes, `data-*` attributes, component
+   variables or `classNames`.
+5. **Backdrop blur** is off by default. Set `--uir-backdrop-filter: blur(4px)` to keep it on
+   Dialog and Drawer.
+6. **Bundlers.** `sideEffects` is now `["*.css"]` rather than `false`, so
+   `import "uireload/styles.css"` can no longer be dropped from a production build. No
+   action needed.
+
+### Removed
+
+- Tones `accent` and `positive`, and their tokens (`--uir-accent*`, `--uir-*-subtle`,
+  `--uir-neutral-fill*`). See the migration table above.
+- Icons that were renamed (see the table under **Changed**) and `BlurOff`, which has no
+  replacement.
 
 ### Added
 
@@ -26,10 +65,11 @@ scheme rather than an inverted one.
     DateField share one field treatment with a tone halo on pointer focus and the outline
     ring on keyboard focus; Slider has a white thumb with a halo and a value bubble.
   - Overlays: Dialog, Drawer, Popover, Menu, Select and Combobox popups are rounded,
-    layered and animated, with a blurred backdrop. Dialog becomes a bottom sheet on a
-    phone. Snackbar is a dark toast in both schemes. Tooltip is smaller and denser.
-  - Navigation: Navbar is a translucent bar with pill links and a tone bar under the
-    current page (a sidebar when vertical); TabBar uses an underline indicator;
+    layered and animated over an opaque scrim (blur is opt-in). Dialog becomes a bottom
+    sheet on a phone. Snackbar is a raised toast that follows the scheme, tinted by its
+    tone. Tooltip is smaller and denser.
+  - Navigation: Navbar is an opaque bar (frosted glass is opt-in) with pill links and a
+    tone bar under the current page (a sidebar when vertical); TabBar uses an underline indicator;
     Pagination uses quiet ghost pages; Stepper draws connected markers with a halo on the
     current step; Accordion is a raised card with a turning chevron.
   - Display: Button (outline sits on the raised surface with a hairline and shadow),
@@ -250,6 +290,12 @@ scheme rather than an inverted one.
 
 ### Fixed
 
+- **`import "uireload/styles.css"` could be dropped from production builds.** `package.json`
+  declared `"sideEffects": false`, which tells a bundler that every file, the stylesheet included,
+  can be removed when nothing is imported from it. It is now `["*.css"]`.
+- **Type hints showed wrong defaults** for `Link` `size` (`"md"`, not `"body"`), `TabBar`
+  `indicatorPosition` (`"auto"`), `Tile` `interactive` (true when `href` is set) and `Alert`
+  `role` (derived from `tone`). Behaviour was already correct; only the JSDoc was wrong.
 - **`Button` labels clipped descenders** (g, j, p, q, y) at every size, because the line box
   was exactly 1em and the label clips its overflow for the ellipsis.
 - **`ToggleButtonGroup` cropped the pressed segment's start edge.** The seam rule for touching

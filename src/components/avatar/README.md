@@ -157,8 +157,7 @@ of twenty should not cost twenty tab presses.
 .uir-avatar__badge       the decorative overlay; aria-hidden
 ```
 
-Component-local tokens: `--uir-avatar-radius`, `--uir-avatar-fill`, `--uir-avatar-text`,
-`--uir-avatar-initials-size`.
+Component tokens: `--uir-avatar-size`, `--uir-avatar-fill`, `--uir-avatar-text`, `--uir-avatar-border`, `--uir-avatar-hover`, `--uir-avatar-badge-fill`, `--uir-avatar-badge-text`. The corner radius follows `variant` (`circular` or `rounded`).
 
 Every child is `overflow: hidden` inside a round or rounded box, so the same four children work for
 both variants with no per-variant child rules.

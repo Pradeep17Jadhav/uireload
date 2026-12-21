@@ -9,24 +9,24 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop            | Type                                              | Default      | Notes                                    |
-| --------------- | ------------------------------------------------- | ------------ | ---------------------------------------- |
-| `label`         | `ReactNode`                                       | —            | Visible `<legend>`. Needs an `id`.       |
-| `options`       | `readonly RadioOption[]`                          | —            | Required.                                |
-| `value`         | `string \| null`                                  | —            | Controlled. `null` means nothing chosen. |
-| `defaultValue`  | `string \| null`                                  | `null`       | Uncontrolled, read at mount only.        |
-| `onValueChange` | `(value: string \| null) => void`                 | —            | Reports `null` when cleared.             |
-| `labelId`       | `string`                                          | —            | Names the group when `label` is absent.  |
-| `orientation`   | `"horizontal" \| "vertical"`                      | `"vertical"` | Also selects the arrow axis.             |
-| `size`          | `"sm" \| "md" \| "lg"`                            | `"md"`       | Applied to every option.                 |
-| `tone`          | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"`  | Selected dot only.                       |
-| `disabled`      | `boolean`                                         | `false`      | Native attribute on every option.        |
-| `required`      | `boolean`                                         | `false`      | Native `required` on every option.       |
-| `clearable`     | `boolean`                                         | `false`      | See below — opt-in on purpose.           |
-| `name`          | `string`                                          | derived      | Form submission. Defaults from `id`.     |
-| `helperText`    | `ReactNode`                                       | —            | Announced via `aria-describedby`.        |
-| `className`     | `string`                                          | —            | Merged onto the root.                    |
-| `ref`           | `Ref<HTMLFieldSetElement>`                        | —            | The `<fieldset>`.                        |
+| Prop            | Type                              | Default      | Notes                                    |
+| --------------- | --------------------------------- | ------------ | ---------------------------------------- |
+| `label`         | `ReactNode`                       | —            | Visible `<legend>`. Needs an `id`.       |
+| `options`       | `readonly RadioOption[]`          | —            | Required.                                |
+| `value`         | `string \| null`                  | —            | Controlled. `null` means nothing chosen. |
+| `defaultValue`  | `string \| null`                  | `null`       | Uncontrolled, read at mount only.        |
+| `onValueChange` | `(value: string \| null) => void` | —            | Reports `null` when cleared.             |
+| `labelId`       | `string`                          | —            | Names the group when `label` is absent.  |
+| `orientation`   | `"horizontal" \| "vertical"`      | `"vertical"` | Also selects the arrow axis.             |
+| `size`          | `"sm" \| "md" \| "lg"`            | `"md"`       | Applied to every option.                 |
+| `tone`          | `Tone`                            | `"primary"`  | Selected dot only.                       |
+| `disabled`      | `boolean`                         | `false`      | Native attribute on every option.        |
+| `required`      | `boolean`                         | `false`      | Native `required` on every option.       |
+| `clearable`     | `boolean`                         | `false`      | See below — opt-in on purpose.           |
+| `name`          | `string`                          | derived      | Form submission. Defaults from `id`.     |
+| `helperText`    | `ReactNode`                       | —            | Announced via `aria-describedby`.        |
+| `className`     | `string`                          | —            | Merged onto the root.                    |
+| `ref`           | `Ref<HTMLFieldSetElement>`        | —            | The `<fieldset>`.                        |
 
 ### `RadioOption`
 
@@ -142,8 +142,7 @@ Both arrow axes are accepted regardless of `orientation` — see above.
 .uir-radio-group__helper               the announced description
 ```
 
-Component-local tokens: `--uir-radio-dot`, `--uir-radio-mark`, `--uir-radio-border`,
-`--uir-radio-fill`, `--uir-radio-on-fill`, `--uir-radio-ring`, `--uir-radio-hover`.
+Component tokens, read with fallbacks and never declared: `--uir-radio-size`, `--uir-radio-bg`, `--uir-radio-border`, `--uir-radio-border-hover`, `--uir-radio-checked`, `--uir-radio-gap`, `--uir-radio-option-gap`, `--uir-radio-label-color`, `--uir-radio-legend-color`.
 
 The dot is `aria-hidden`: the input's own checkedness states the value, and announcing both would
 say the same thing twice.

@@ -10,22 +10,22 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop              | Type                                              | Default     | Notes                                 |
-| ----------------- | ------------------------------------------------- | ----------- | ------------------------------------- |
-| `label`           | `ReactNode`                                       | —           | Visible `<label for>`. Needs an `id`. |
-| `checked`         | `boolean`                                         | —           | Controlled.                           |
-| `defaultChecked`  | `boolean`                                         | `false`     | Uncontrolled, read at mount only.     |
-| `onCheckedChange` | `(checked: boolean) => void`                      | —           | Reports the new state, not an event.  |
-| `indeterminate`   | `boolean`                                         | `false`     | Never reachable by interaction.       |
-| `disabled`        | `boolean`                                         | `false`     | Native attribute.                     |
-| `required`        | `boolean`                                         | `false`     | Hidden "Required" on the label.       |
-| `tone`            | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"` | Checked state only.                   |
-| `size`            | `"sm" \| "md" \| "lg"`                            | `"md"`      |                                       |
-| `labelPosition`   | `"start" \| "end"`                                | `"end"`     | Logical, so it mirrors in RTL.        |
-| `value` / `name`  | `string`                                          | —           | Form submission.                      |
-| `helperText`      | `ReactNode`                                       | —           | Announced via `aria-describedby`.     |
-| `className`       | `string`                                          | —           | Merged onto the root.                 |
-| `ref`             | `Ref<HTMLInputElement>`                           | —           | The input.                            |
+| Prop              | Type                         | Default     | Notes                                 |
+| ----------------- | ---------------------------- | ----------- | ------------------------------------- |
+| `label`           | `ReactNode`                  | —           | Visible `<label for>`. Needs an `id`. |
+| `checked`         | `boolean`                    | —           | Controlled.                           |
+| `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled, read at mount only.     |
+| `onCheckedChange` | `(checked: boolean) => void` | —           | Reports the new state, not an event.  |
+| `indeterminate`   | `boolean`                    | `false`     | Never reachable by interaction.       |
+| `disabled`        | `boolean`                    | `false`     | Native attribute.                     |
+| `required`        | `boolean`                    | `false`     | Hidden "Required" on the label.       |
+| `tone`            | `Tone`                       | `"primary"` | Checked state only.                   |
+| `size`            | `"sm" \| "md" \| "lg"`       | `"md"`      |                                       |
+| `labelPosition`   | `"start" \| "end"`           | `"end"`     | Logical, so it mirrors in RTL.        |
+| `value` / `name`  | `string`                     | —           | Form submission.                      |
+| `helperText`      | `ReactNode`                  | —           | Announced via `aria-describedby`.     |
+| `className`       | `string`                     | —           | Merged onto the root.                 |
+| `ref`             | `Ref<HTMLInputElement>`      | —           | The input.                            |
 
 **There is no `readOnly` prop.** It is typed `readOnly?: never`, so passing it is a compile error
 rather than a prop that is silently accepted. The reasoning is long and is repeated in
@@ -62,12 +62,10 @@ are checked" — which is the reason it exists and the reason no interaction can
 
 ### The off state is tone-neutral
 
-`--uir-checkbox-border` and `--uir-checkbox-fill` resolve to the same value in all four tones; tone
-is carried by the **checked** state. A red box on a checkbox the user has _not_ ticked paints a
-warning where there is nothing to warn about.
-
-The same shape appears in `switch.css`, and both are commented in place, because four tone blocks
-with two identical pairs read as copy-paste omissions.
+The unchecked box uses the same border and background (`--uir-checkbox-border`,
+`--uir-checkbox-bg`) in every tone; tone is carried by the **checked** state only. A red box on a
+checkbox the user has _not_ ticked paints a warning where there is nothing to warn about. `Switch`
+and `RadioGroup` follow the same rule.
 
 ## Reconciled design
 
@@ -105,8 +103,7 @@ Clicking the label toggles, because it is a real `<label for>`.
 .uir-checkbox__helper          the announced description, on its own line
 ```
 
-Component-local tokens: `--uir-checkbox-box`, `--uir-checkbox-tick`, `--uir-checkbox-border`,
-`--uir-checkbox-fill`, `--uir-checkbox-on-fill`, `--uir-checkbox-ring`, `--uir-checkbox-hover`.
+Component tokens, read with fallbacks and never declared, so set them at any scope: `--uir-checkbox-size`, `--uir-checkbox-radius`, `--uir-checkbox-bg`, `--uir-checkbox-border`, `--uir-checkbox-border-hover`, `--uir-checkbox-checked`, `--uir-checkbox-on-checked`, `--uir-checkbox-gap`, `--uir-checkbox-label-color`. The tick is a mask painted in `--uir-checkbox-on-checked`.
 
 The box is `aria-hidden`: the input's own checkedness states the value, and announcing both would
 say the same thing twice.

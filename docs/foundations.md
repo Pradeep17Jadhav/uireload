@@ -42,24 +42,24 @@ to make differently (`solid` + `danger` is a destructive primary action; `ghost`
 Three tiers. `--uir-control-height-*`, `--uir-control-pad-inline-*`,
 `--uir-control-font-size-*`, `--uir-icon-size-*`.
 
-| Size | Height    | Min width | Font size  | Padding (inline) | Icon      | Typical use                       |
-| ---- | --------- | --------- | ---------- | ---------------- | --------- | --------------------------------- |
-| `sm` | `1.5rem`  | `3rem`    | `0.875rem` | `0.5rem`         | `1rem`    | Dense toolbars, table row actions |
-| `md` | `2.25rem` | `3rem`    | `1rem`     | `0.75rem`        | `1.25rem` | **Default.** Everything else.     |
-| `lg` | `2.75rem` | `3rem`    | `1.125rem` | `1rem`           | `1.5rem`  | Marketing surfaces, touch-first   |
+| Size | Height    | Min width | Font size   | Padding (inline) | Icon       | Typical use                       |
+| ---- | --------- | --------- | ----------- | ---------------- | ---------- | --------------------------------- |
+| `sm` | `1.75rem` | `3rem`    | `0.8125rem` | `0.75rem`        | `1rem`     | Dense toolbars, table row actions |
+| `md` | `2.25rem` | `3rem`    | `0.875rem`  | `0.875rem`       | `1.125rem` | **Default.** Everything else.     |
+| `lg` | `2.75rem` | `3rem`    | `1rem`      | `1.125rem`       | `1.375rem` | Marketing surfaces, touch-first   |
 
-**Provenance.** `md` at `2.25rem` and `sm` at `1.5rem` are the two published control heights,
-read from the parameter bundle of a widely-used enterprise design system. That source has two
-tiers; a third is added because a three-tier scale is genuinely more useful and enterprise apps
-need a dense mode.
+**Provenance.** `md` at `2.25rem` is the published control height of a widely-used enterprise
+design system. 0.4.0 raised `sm` from `1.5rem` to `1.75rem` and tightened the type ladder
+(`0.8125` / `0.875` / `1rem`) for the denser, quieter look of the redesign; `sm` still clears
+the 24px target minimum with room to spare.
 
 **Naming.** `sm` / `md` / `lg`, rather than the longer `small` / `medium` / `large`. `Size` was
 fixed in `src/types.ts` before any component existed, and changing it later would be a
 breaking change across the whole library.
 
-**Target size.** All three heights are at least `1.5rem` (24px), satisfying WCAG 2.2
-SC 2.5.8 Target Size (Minimum). A 30px `small` tier is comfortable but leaves no room for a
-24px dense row, which is what `sm` is for.
+**Target size.** Every control height must be at least `1.5rem` (24px), which is
+WCAG 2.2 SC 2.5.8 Target Size (Minimum). The smallest tier, `sm`, is `1.75rem` (28px), so the
+ladder clears the rule with room to spare while still fitting a dense table row.
 
 **Minimum width** is `3rem` for all sizes, raised from the `2rem` / `2.25rem` found in
 comparable systems. It was raised because a fixed minimum should not
@@ -101,11 +101,15 @@ to get wrong, not loud.
   page**. This matters most for `tone="neutral"`, which has no colour to fill with and
   therefore needs its own surface ramp:
 
-  | Token                       | Light     | Dark      | High contrast |
-  | --------------------------- | --------- | --------- | ------------- |
-  | `--uir-neutral-fill`        | `#f1f5f9` | `#1e293b` | `#1f2937`     |
-  | `--uir-neutral-fill-hover`  | `#e2e8f0` | `#334155` | `#374151`     |
-  | `--uir-neutral-fill-active` | `#cbd5e1` | `#475569` | `#4b5563`     |
+  | Token                  | Light     | Dark      | High contrast |
+  | ---------------------- | --------- | --------- | ------------- |
+  | `--uir-neutral`        | `#18181b` | `#ededef` | `#000000`     |
+  | `--uir-neutral-hover`  | `#27272a` | `#ffffff` | `#1f2937`     |
+  | `--uir-neutral-active` | `#09090b` | `#d4d4d8` | `#374151`     |
+
+  In 0.4.0 the neutral `solid` is the inverse of the page (near-black on light, near-white on
+  dark), like every other tone's solid fill; the pale `--uir-neutral-soft` belongs to the
+  `soft` variant.
 
   `--uir-surface-raised` is **not** a control fill. It is `#ffffff` in the light scheme,
   and filling a `solid` neutral button with it produced a button pixel-identical to
@@ -236,13 +240,19 @@ than a silent omission.
 
 ## 6. Shape, typography, truncation
 
-| Concern     | Token                        | Value      | Note                                                  |
-| ----------- | ---------------------------- | ---------- | ----------------------------------------------------- |
-| Radius      | `--uir-control-radius`       | `0.375rem` | Matches the published control corner radius.          |
-| Border      | `--uir-control-border-width` | `1px`      | Matches the published control border width.           |
-| Icon gap    | `--uir-control-gap`          | `0.375rem` | Matches the published icon-to-label margin.           |
-| Font weight | `--uir-control-font-weight`  | `500`      | The closest widely available weight to Semibold.      |
-| Truncation  | `text-overflow: ellipsis`    | -          | `white-space:nowrap; overflow:hidden; text-overflow`. |
+| Concern     | Token                        | Value                        | Note                                                    |
+| ----------- | ---------------------------- | ---------------------------- | ------------------------------------------------------- |
+| Radius      | `--uir-control-radius`       | `--uir-radius-md` (`0.5rem`) | 8px on controls; surfaces use `--uir-radius-lg` (12px). |
+| Border      | `--uir-control-border-width` | `1px`                        | Matches the published control border width.             |
+| Icon gap    | `--uir-control-gap`          | `0.5rem`                     | Icon-to-label spacing.                                  |
+| Font weight | `--uir-control-font-weight`  | `500`                        | The closest widely available weight to Semibold.        |
+
+**Scales.** Radius: `--uir-radius-sm` 6px, `-md` 8px, `-lg` 12px, `-xl` 16px and `-pill`,
+all multiplied by `--uir-shape`. Shadows: `--uir-shadow-xs` to `-xl`, layered (a tight contact
+shadow plus a soft ambient one), stronger in dark and removed in high contrast. Motion:
+`--uir-duration-fast` 100ms, `--uir-duration` 160ms and `--uir-duration-slow` 240ms, all
+collapsed to near zero under `prefers-reduced-motion`.
+| Truncation | `text-overflow: ellipsis` | - | `white-space:nowrap; overflow:hidden; text-overflow`. |
 
 ### Body text and headings
 

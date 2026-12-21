@@ -9,30 +9,30 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                | Type                                              | Default        | Notes                                        |
-| ------------------- | ------------------------------------------------- | -------------- | -------------------------------------------- |
-| `label`             | `string`                                          | —              | **Required.** See below.                     |
-| `value`             | `readonly number[]`                               | —              | Always an array. Controlled.                 |
-| `defaultValue`      | `readonly number[]`                               | `[min]`        | Uncontrolled, read at mount only.            |
-| `onValueChange`     | `(value: number[]) => void`                       | —              | Every change, including each step of a drag. |
-| `onValueCommit`     | `(value: number[]) => void`                       | —              | Once settled.                                |
-| `min` / `max`       | `number`                                          | `0` / `100`    |                                              |
-| `step`              | `number \| null`                                  | `1`            | `null` is continuous.                        |
-| `marks`             | `readonly SliderMark[]`                           | —              |                                              |
-| `showLabels`        | `boolean`                                         | `true`         | Marks without their labels.                  |
-| `getAriaValueText`  | `(value, index) => string`                        | —              | Announced and displayed value text.          |
-| `valueLabelDisplay` | `"auto" \| "on" \| "off"`                         | `"off"`        | The bubble. Off by default — see below.      |
-| `orientation`       | `"horizontal" \| "vertical"`                      | `"horizontal"` |                                              |
-| `track`             | `"normal" \| "inverted"`                          | `"normal"`     | Bipolar fill.                                |
-| `disabled`          | `boolean`                                         | `false`        |                                              |
-| `tone`              | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"`    |                                              |
-| `size`              | `"sm" \| "md" \| "lg"`                            | `"md"`         |                                              |
-| `snapToStep`        | `boolean`                                         | `true`         |                                              |
-| `hideValueText`     | `boolean`                                         | `false`        | Hide the readout beside the label.           |
-| `name`              | `string`                                          | —              | Form submission.                             |
-| `helperText`        | `ReactNode`                                       | —              | Announced via `aria-describedby`.            |
-| `className`         | `string`                                          | —              |                                              |
-| `ref`               | `Ref<HTMLInputElement>`                           | —              | The first thumb.                             |
+| Prop                | Type                         | Default        | Notes                                        |
+| ------------------- | ---------------------------- | -------------- | -------------------------------------------- |
+| `label`             | `string`                     | —              | **Required.** See below.                     |
+| `value`             | `readonly number[]`          | —              | Always an array. Controlled.                 |
+| `defaultValue`      | `readonly number[]`          | `[min]`        | Uncontrolled, read at mount only.            |
+| `onValueChange`     | `(value: number[]) => void`  | —              | Every change, including each step of a drag. |
+| `onValueCommit`     | `(value: number[]) => void`  | —              | Once settled.                                |
+| `min` / `max`       | `number`                     | `0` / `100`    |                                              |
+| `step`              | `number \| null`             | `1`            | `null` is continuous.                        |
+| `marks`             | `readonly SliderMark[]`      | —              |                                              |
+| `showLabels`        | `boolean`                    | `true`         | Marks without their labels.                  |
+| `getAriaValueText`  | `(value, index) => string`   | —              | Announced and displayed value text.          |
+| `valueLabelDisplay` | `"auto" \| "on" \| "off"`    | `"off"`        | The bubble. Off by default — see below.      |
+| `orientation`       | `"horizontal" \| "vertical"` | `"horizontal"` |                                              |
+| `track`             | `"normal" \| "inverted"`     | `"normal"`     | Bipolar fill.                                |
+| `disabled`          | `boolean`                    | `false`        |                                              |
+| `tone`              | `Tone`                       | `"primary"`    |                                              |
+| `size`              | `"sm" \| "md" \| "lg"`       | `"md"`         |                                              |
+| `snapToStep`        | `boolean`                    | `true`         |                                              |
+| `hideValueText`     | `boolean`                    | `false`        | Hide the readout beside the label.           |
+| `name`              | `string`                     | —              | Form submission.                             |
+| `helperText`        | `ReactNode`                  | —              | Announced via `aria-describedby`.            |
+| `className`         | `string`                     | —              |                                              |
+| `ref`               | `Ref<HTMLInputElement>`      | —              | The first thumb.                             |
 
 ### `SliderMark`
 

@@ -13,30 +13,30 @@ Keyboard and focus follow the WAI-ARIA APG Dialog pattern, implemented by `useFo
 
 ## Props
 
-| Prop                   | Type                                              | Default     | Notes                                                        |
-| ---------------------- | ------------------------------------------------- | ----------- | ------------------------------------------------------------ |
-| `open`                 | `boolean`                                         | —           | Controlled. Nothing renders when false.                      |
-| `defaultOpen`          | `boolean`                                         | `false`     | Uncontrolled.                                                |
-| `onOpenChange`         | `(open: boolean) => void`                         | —           | Every intended change.                                       |
-| `onClose`              | `(reason: "escape" \| "backdrop-press") => void`  | —           | Fires on every dismissal request.                            |
-| `urgency`              | `"normal" \| "alert"`                             | `"normal"`  | `alert` takes `role="alertdialog"`.                          |
-| `title`                | `ReactNode`                                       | —           | Visible heading; `aria-labelledby` points at it.             |
-| `label`                | `string`                                          | —           | `aria-label` when there is no `title`.                       |
-| `tone`                 | `"neutral" \| "accent" \| "positive" \| "danger"` | `"neutral"` | Visual intent. Separate from `urgency`.                      |
-| `size`                 | `"sm" \| "md" \| "lg"`                            | `"md"`      | Maximum width.                                               |
-| `maxWidth`             | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| false`   | —           | Breakpoint caps (444/600/900/1200/1536px); overrides `size`. |
-| `fullWidth`            | `boolean`                                         | `false`     | Fill the cap instead of shrinking to content.                |
-| `fullScreen`           | `boolean`                                         | `false`     | Cover the viewport; no radius.                               |
-| `scroll`               | `"paper" \| "body"`                               | `"paper"`   | Scroll the content, or the whole overlay.                    |
-| `initialFocus`         | `"auto" \| "container"`                           | `"auto"`    | Where focus lands on open.                                   |
-| `restoreFocus`         | `boolean`                                         | `true`      |                                                              |
-| `closeOnEscape`        | `boolean`                                         | `true`      |                                                              |
-| `closeOnBackdropPress` | `boolean`                                         | `true`      |                                                              |
-| `header` / `footer`    | `ReactNode`                                       | —           | UI5's `@csspart` regions.                                    |
-| `showCloseButton`      | `boolean`                                         | `false`     | Labelled from the i18n catalog.                              |
-| `closeButtonLabel`     | `string`                                          | i18n        | Overrides the catalog string.                                |
-| `className`            | `string`                                          | —           | Merged onto the surface.                                     |
-| `ref`                  | `Ref<HTMLDivElement>`                             | —           | The surface.                                                 |
+| Prop                   | Type                                             | Default     | Notes                                                        |
+| ---------------------- | ------------------------------------------------ | ----------- | ------------------------------------------------------------ |
+| `open`                 | `boolean`                                        | —           | Controlled. Nothing renders when false.                      |
+| `defaultOpen`          | `boolean`                                        | `false`     | Uncontrolled.                                                |
+| `onOpenChange`         | `(open: boolean) => void`                        | —           | Every intended change.                                       |
+| `onClose`              | `(reason: "escape" \| "backdrop-press") => void` | —           | Fires on every dismissal request.                            |
+| `urgency`              | `"normal" \| "alert"`                            | `"normal"`  | `alert` takes `role="alertdialog"`.                          |
+| `title`                | `ReactNode`                                      | —           | Visible heading; `aria-labelledby` points at it.             |
+| `label`                | `string`                                         | —           | `aria-label` when there is no `title`.                       |
+| `tone`                 | `Tone`                                           | `"neutral"` | Visual intent. Separate from `urgency`.                      |
+| `size`                 | `"sm" \| "md" \| "lg"`                           | `"md"`      | Maximum width.                                               |
+| `maxWidth`             | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| false`  | —           | Breakpoint caps (444/600/900/1200/1536px); overrides `size`. |
+| `fullWidth`            | `boolean`                                        | `false`     | Fill the cap instead of shrinking to content.                |
+| `fullScreen`           | `boolean`                                        | `false`     | Cover the viewport; no radius.                               |
+| `scroll`               | `"paper" \| "body"`                              | `"paper"`   | Scroll the content, or the whole overlay.                    |
+| `initialFocus`         | `"auto" \| "container"`                          | `"auto"`    | Where focus lands on open.                                   |
+| `restoreFocus`         | `boolean`                                        | `true`      |                                                              |
+| `closeOnEscape`        | `boolean`                                        | `true`      |                                                              |
+| `closeOnBackdropPress` | `boolean`                                        | `true`      |                                                              |
+| `header` / `footer`    | `ReactNode`                                      | —           | UI5's `@csspart` regions.                                    |
+| `showCloseButton`      | `boolean`                                        | `false`     | Labelled from the i18n catalog.                              |
+| `closeButtonLabel`     | `string`                                         | i18n        | Overrides the catalog string.                                |
+| `className`            | `string`                                         | —           | Merged onto the surface.                                     |
+| `ref`                  | `Ref<HTMLDivElement>`                            | —           | The surface.                                                 |
 
 There is **no `modal` prop**. A dialog is modal by definition, and MUI making `aria-modal`
 configurable is a contradiction rather than a feature.

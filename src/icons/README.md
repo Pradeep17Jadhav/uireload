@@ -28,6 +28,15 @@ a glyph with a solid body ships as a pair, and a glyph with none ships once, bec
 "filled" chevron is the same chevron. `tests/package-structure.test.ts` enforces both
 halves.
 
+## Browsing the set
+
+Storybook shows the set as nine category shelves under **Icons/Gallery**, so no page mounts
+all 644 modules at once: Trading and charts, Finance and commerce, Arrows and navigation,
+Actions and editing, Status and feedback, Files and data, Communication and people, Media
+and devices, and Places and life. The Sizes, AccessibleNames, Large and Schemes stories show
+the size ladder, labelling, a large preview and every colour scheme. Categories are a
+browsing aid only; every icon is imported the same way, from `uireload/icons/<Name>`.
+
 ## One drawing, two forms
 
 The set is drawn once, in `scripts/icons/glyphs/*.mjs`, and generated into these modules
@@ -171,6 +180,16 @@ showing both forms of every glyph side by side, which is how the set is reviewed
 
 Most icon sets share a vocabulary. This table maps the names you may already be using to
 the module that draws the same idea here. Several familiar names can land on one glyph.
+
+Look a name up without its style suffix: `SearchRounded`, `SearchOutlined`, `SearchSharp` and
+`SearchTwoTone` are all `Search` here. Then pick the form: the `Filled` module for a solid or
+rounded icon, `Outlined` for an outlined one, and the bare name when the table gives only one.
+Every icon imported by the two applications UIReload was built to replace is in the table.
+
+```tsx
+// before: import AccountBalanceWalletOutlined from "<other kit>/AccountBalanceWalletOutlined";
+import WalletOutlined from "uireload/icons/WalletOutlined";
+```
 
 <!-- names:start -->
 

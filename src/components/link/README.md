@@ -9,20 +9,20 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop        | Type                                              | Default    | Notes                              |
-| ----------- | ------------------------------------------------- | ---------- | ---------------------------------- |
-| `children`  | `ReactNode`                                       | —          |                                    |
-| `href`      | `string`                                          | —          | Optional. Omitting it is a state.  |
-| `target`    | `string`                                          | —          | Passed through.                    |
-| `rel`       | `string`                                          | —          | Never defaulted. See below.        |
-| `underline` | `"inline" \| "hover" \| "always" \| "none"`       | `"inline"` |                                    |
-| `tone`      | `"neutral" \| "accent" \| "positive" \| "danger"` | `"accent"` |                                    |
-| `size`      | `"sm" \| "md" \| "lg"`                            | `"md"`     |                                    |
-| `external`  | `boolean`                                         | `false`    | Draws the leaves-this-page marker. |
-| `endIcon`   | `ReactNode`                                       | —          | Decorative.                        |
-| `disabled`  | `boolean`                                         | `false`    | Keeps the tab stop. See below.     |
-| `className` | `string`                                          | —          |                                    |
-| `ref`       | `Ref<HTMLAnchorElement>`                          | —          |                                    |
+| Prop        | Type                                        | Default     | Notes                              |
+| ----------- | ------------------------------------------- | ----------- | ---------------------------------- |
+| `children`  | `ReactNode`                                 | —           |                                    |
+| `href`      | `string`                                    | —           | Optional. Omitting it is a state.  |
+| `target`    | `string`                                    | —           | Passed through.                    |
+| `rel`       | `string`                                    | —           | Never defaulted. See below.        |
+| `underline` | `"inline" \| "hover" \| "always" \| "none"` | `"inline"`  |                                    |
+| `tone`      | `Tone`                                      | `"primary"` |                                    |
+| `size`      | `"sm" \| "md" \| "lg"`                      | `"md"`      |                                    |
+| `external`  | `boolean`                                   | `false`     | Draws the leaves-this-page marker. |
+| `endIcon`   | `ReactNode`                                 | —           | Decorative.                        |
+| `disabled`  | `boolean`                                   | `false`     | Keeps the tab stop. See below.     |
+| `className` | `string`                                    | —           |                                    |
+| `ref`       | `Ref<HTMLAnchorElement>`                    | —           |                                    |
 
 ## `href` is optional, and that is a supported state
 
@@ -79,7 +79,7 @@ inconsistency to fix.
 | Element      | always `<a>`                    | Role, activation, context menu, middle-click are the platform's.         |
 | `href`       | optional                        | A not-yet-routed link must not be announced as a link.                   |
 | `rel`        | warned about, never defaulted   | `noreferrer` strips the referrer; that is not the component's decision.  |
-| Default tone | `accent`                        | A link that does not look like a link is not a link.                     |
+| Default tone | `primary`                       | A link that does not look like a link is not a link.                     |
 | `hover` mode | underlines on focus as well     | Otherwise a keyboard user cannot see it.                                 |
 | Disabled     | keeps `href`, stops the click   | Removing the `href` would take the tab stop and the role with it.        |
 | Visited      | left to the platform            | A page cannot override it, and trying loses the affordance.              |

@@ -31,7 +31,7 @@ export interface AlertOwnProps {
   /**
    * What the alert is about.
    *
-   * @default "alert"
+   * @default derived: "alert" for `tone="danger"`, "status" otherwise
    *
    * `alert` for `urgency="assertive"`, `status` for `polite`.
    *

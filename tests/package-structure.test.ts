@@ -93,10 +93,13 @@ describe("package manifest", () => {
     expect(pkg.dependencies ?? {}).not.toHaveProperty("react");
   });
 
-  it("declares sideEffects: false so bundlers can tree-shake", () => {
-    // Our CSS is copied as separate files and never imported for its side effects
-    // by JS, so the whole package is side-effect free.
-    expect(pkg.sideEffects).toBe(false);
+  it("declares only its stylesheet as a side effect, so bundlers can tree-shake the JS", () => {
+    // No JavaScript module has side effects. The stylesheet does: a consumer imports
+    // `uireload/styles.css` for nothing but its side effect, and with `sideEffects: false`
+    // webpack-family bundlers are allowed to drop that import from a production build,
+    // leaving the app unstyled. Listing `*.css` keeps the import and leaves every JS
+    // module tree-shakeable.
+    expect(pkg.sideEffects).toEqual(["*.css"]);
   });
 
   it("exposes the root entry with separate ESM and CJS types", () => {

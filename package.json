@@ -1,21 +1,29 @@
 {
   "name": "uireload",
   "version": "0.4.0",
-  "description": "Small, composable, accessible React primitives with zero-runtime styling, consumer-owned theming and first-class RTL/i18n support.",
+  "description": "Accessible, themeable React components and icons with no runtime dependencies: 43 components, 644 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",
-    "components",
+    "react-components",
+    "component-library",
+    "ui",
     "design-system",
-    "headless",
     "accessible",
     "a11y",
+    "wai-aria",
+    "dark-mode",
+    "theming",
+    "css-variables",
+    "icons",
     "rtl",
     "i18n",
-    "typescript",
-    "css-variables"
+    "ssr",
+    "typescript"
   ],
   "license": "MIT",
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "files": [
     "dist",
     "README.md",
