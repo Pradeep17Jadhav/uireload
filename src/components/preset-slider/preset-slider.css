@@ -1,0 +1,39 @@
+/* PresetSlider. The number goes under the slider when there is no room beside it. */
+@layer uireload.components {
+  .uir-preset-slider {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-10);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-preset-slider__main {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8) var(--uir-space-20);
+  }
+
+  .uir-preset-slider__main > .uir-preset-slider__slider {
+    flex: 1 1 var(--uir-size-xs);
+    min-inline-size: 0;
+  }
+
+  .uir-preset-slider__main > .uir-preset-slider__input {
+    flex: none;
+    inline-size: var(--uir-preset-slider-input-width, var(--uir-size-2xs));
+    min-inline-size: 0;
+  }
+
+  .uir-preset-slider__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-6);
+  }
+  /* A mark besides the fill, which the high contrast scheme does not have. */
+  .uir-preset-slider__presets > [aria-pressed="true"] {
+    box-shadow: inset 0 0 0 var(--uir-border-width) var(--uir-tone-border);
+  }
+}

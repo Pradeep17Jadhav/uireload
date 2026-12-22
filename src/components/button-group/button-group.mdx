@@ -1,0 +1,91 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ButtonGroupStories from "./button-group.stories";
+
+<Meta of={ButtonGroupStories} />
+
+# ButtonGroup
+
+```tsx
+import { ButtonGroup } from "uireload/components/button-group";
+```
+
+Related buttons joined into one unit.
+
+## Usage
+
+```tsx
+<ButtonGroup label="Export" variant="outline">
+  <Button>PDF</Button>
+  <Button>CSV</Button>
+  <Button>Print</Button>
+</ButtonGroup>
+```
+
+- It takes `Button`, `IconButton` and `ToggleButton`.
+- `variant`, `tone`, `size` and `disabled` on the group reach every button. A button's own props win.
+- `attached={false}` keeps a small gap between the buttons and lets them wrap.
+- `orientation="vertical"` stacks them. `fullWidth` gives every button the same width.
+- To choose a value, use `ToggleButtonGroup`. For one action with alternatives, use `SplitButton`. For many actions, use `Toolbar`.
+
+## Examples
+
+### Default
+
+Three actions in one shape.
+
+<Canvas of={ButtonGroupStories.Default} />
+
+### Variants
+
+Set the look once, on the group. Filled looks get a thin line between the buttons.
+
+<Canvas of={ButtonGroupStories.Variants} />
+
+### Icons
+
+Icon buttons join in the same way. Give each one a name.
+
+<Canvas of={ButtonGroupStories.Icons} />
+
+### Vertical
+
+Stacked, for a narrow column.
+
+<Canvas of={ButtonGroupStories.Vertical} />
+
+### Apart and full width
+
+`attached={false}` keeps the buttons apart and lets them wrap. `fullWidth` shares the width evenly.
+
+<Canvas of={ButtonGroupStories.ApartAndFullWidth} />
+
+### Disabled
+
+Disabled as a whole.
+
+<Canvas of={ButtonGroupStories.Disabled} />
+
+## Props
+
+<ArgTypes of={ButtonGroupStories} />
+
+`className`, `style`, `ref` and native attributes reach the root.
+
+## Keyboard
+
+- Every button is a tab stop of its own, and keeps its keys.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-button-group`
+
+State is exposed as `data-attached`, `data-full-width`, `data-orientation`.
+
+Set these on the component or any ancestor: `--uir-button-group-gap`, `--uir-button-group-radius`.
+
+## Accessibility
+
+- The root is a `group`. Give it a `label` that says what the buttons have in common.
+- The button with the focus is drawn above its neighbours, so that its ring is whole.

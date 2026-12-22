@@ -1,0 +1,67 @@
+/* ExpandableText. The size and colour of the text come from around it. */
+@layer uireload.components {
+  .uir-expandable-text {
+    box-sizing: border-box;
+    min-inline-size: 0;
+  }
+
+  .uir-expandable-text__content {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-expandable-text:not([data-expanded]) .uir-expandable-text__content {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    -webkit-line-clamp: var(--uir-expandable-text-lines);
+    line-clamp: var(--uir-expandable-text-lines);
+    overflow: hidden;
+  }
+
+  .uir-expandable-text[data-fade]:not([data-expanded]) .uir-expandable-text__content {
+    display: block;
+    max-block-size: calc(var(--uir-expandable-text-lines) * 1lh);
+    /* uir-allow-literal: a mask reads opacity, not colour. */
+    mask-image: linear-gradient(to bottom, black calc(100% - 2lh), transparent);
+  }
+
+  .uir-expandable-text__toggle {
+    appearance: none;
+    background: none;
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-expandable-text-toggle, var(--uir-primary-text));
+    cursor: pointer;
+    display: inline-block;
+    font: inherit;
+    font-weight: var(--uir-font-weight-medium);
+    margin-block-start: var(--uir-space-4);
+    min-block-size: var(--uir-space-24);
+    padding: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-expandable-text__toggle:hover {
+      text-decoration: underline;
+      text-underline-offset: var(--uir-underline-offset);
+    }
+  }
+
+  .uir-expandable-text__toggle:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  /* Paper has no button. */
+  @media print {
+    .uir-expandable-text:not([data-expanded]) .uir-expandable-text__content {
+      display: block;
+      mask-image: none;
+      overflow: visible;
+    }
+
+    .uir-expandable-text__toggle {
+      display: none;
+    }
+  }
+}

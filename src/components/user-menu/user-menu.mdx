@@ -1,0 +1,96 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as UserMenuStories from "./user-menu.stories";
+
+<Meta of={UserMenuStories} />
+
+# UserMenu
+
+```tsx
+import { UserMenu } from "uireload/components/user-menu";
+```
+
+The signed-in user's picture, which opens their account links and "Sign out".
+
+A secondary component, built on `Avatar`, `Button`, `List`, `Popover` and `Text`.
+
+## Usage
+
+```tsx
+<UserMenu
+  user={{ name: "Asha Rao", detail: "asha@example.com", src: "/asha.jpg" }}
+  items={[
+    { id: "profile", label: "Your profile", href: "/profile" },
+    { id: "billing", label: "Billing", href: "/billing" },
+  ]}
+  onSignOut={signOut}
+/>
+```
+
+- `items` are links with `href`, or actions with `onSelect`. `onAction` reports the `id` of each, and `"sign-out"` for the last row.
+- "Sign out" is there only when `onSignOut` is set.
+- `children` go above it, for a `ThemeSwitch` or a list of workspaces.
+- `showName` puts the name beside the picture.
+- `linkComponent` takes your router's link.
+- For actions on something else than the account, use `Menu`.
+
+## Examples
+
+### Default
+
+The picture alone, for the end of a top bar.
+
+<Canvas of={UserMenuStories.Default} />
+
+### With name and content
+
+With the name in view, a control of your own in the panel, and small print.
+
+<Canvas of={UserMenuStories.WithNameAndContent} />
+
+### Sizes
+
+The three sizes.
+
+<Canvas of={UserMenuStories.Sizes} />
+
+## Props
+
+<ArgTypes of={UserMenuStories} />
+
+`className`, `style`, `ref` and native attributes reach the button. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Enter` or `Space` opens the panel and moves the focus into it. `Tab` goes through the rows.
+- `Escape` closes it and goes back to the picture. So does choosing a row.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-user-menu`
+- `.uir-user-menu__row`
+- `.uir-user-menu__item`
+- `.uir-user-menu__avatar`
+- `.uir-user-menu__name`
+- `.uir-user-menu__panel`
+- `.uir-user-menu__header`
+- `.uir-user-menu__who`
+- `.uir-user-menu__header-name`
+- `.uir-user-menu__detail`
+- `.uir-user-menu__list`
+- `.uir-user-menu__content`
+- `.uir-user-menu__sign-out`
+- `.uir-user-menu__footer`
+
+`classNames` has a key for each of these parts: `root`, `avatar`, `name`, `panel`, `header`, `header-name`, `detail`, `list`, `item`, `content`, `footer`.
+
+State is exposed as `data-group`, `data-named`, `data-size`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-user-menu-radius`, `--uir-user-menu-width`.
+
+## Accessibility
+
+- The button is named "Account: Asha Rao". The panel is a dialog that does not block the page.
+- The rows are lists of links and buttons and not a `menu`, because the panel can hold other controls.
+- Without a picture, the initials stand in. They are not read out.

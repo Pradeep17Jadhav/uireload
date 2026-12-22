@@ -1,0 +1,82 @@
+/* UserMenu. */
+@layer uireload.components {
+  .uir-user-menu.uir-button {
+    border-radius: var(--uir-user-menu-radius, var(--uir-radius-pill));
+    gap: var(--uir-space-8);
+    max-inline-size: 100%;
+  }
+
+  .uir-user-menu.uir-button:not([data-named]) {
+    aspect-ratio: 1;
+    padding-inline: 0;
+  }
+
+  .uir-user-menu.uir-button[data-named] {
+    padding-inline: var(--uir-space-4) var(--uir-space-10);
+  }
+
+  /* The slot for an icon is as small as one. */
+  .uir-user-menu.uir-button .uir-button__icon:has(.uir-avatar) {
+    block-size: auto;
+    inline-size: auto;
+  }
+
+  .uir-user-menu__panel.uir-popover {
+    inline-size: var(--uir-user-menu-width, var(--uir-size-sm));
+  }
+
+  .uir-user-menu__panel .uir-popover__content {
+    padding: 0;
+  }
+
+  .uir-user-menu__header {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-12);
+    padding: var(--uir-space-16);
+  }
+
+  .uir-user-menu__who {
+    min-inline-size: 0;
+  }
+
+  .uir-user-menu__panel .uir-user-menu__header-name.uir-text {
+    font-size: var(--uir-font-size-sm);
+    font-weight: var(--uir-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .uir-user-menu__panel .uir-user-menu__detail.uir-text {
+    font-size: var(--uir-font-size-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .uir-user-menu__panel .uir-user-menu__list.uir-list,
+  .uir-user-menu__content {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+  }
+
+  .uir-user-menu__content {
+    padding: var(--uir-space-12) var(--uir-space-16);
+  }
+
+  .uir-user-menu__panel .uir-user-menu__row[data-group] {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    margin-block-start: var(--uir-space-6);
+    padding-block-start: var(--uir-space-6);
+  }
+
+  .uir-user-menu__item.uir-list__button[data-tone] {
+    color: var(--uir-tone-text);
+  }
+
+  .uir-user-menu__sign-out:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .uir-user-menu__panel .uir-user-menu__footer.uir-text {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    font-size: var(--uir-font-size-xs);
+    padding: var(--uir-space-10) var(--uir-space-16);
+  }
+}

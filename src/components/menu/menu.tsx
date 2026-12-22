@@ -32,12 +32,15 @@ import {
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
   composeHandlers,
   composeRefs,
   computeOverlayPosition,
   cx,
+  glyph,
+  idPart,
   Portal,
   portalDirection,
   readDirection,
@@ -46,6 +49,7 @@ import {
   useIsomorphicLayoutEffect,
   useRepositionOnChange,
   useRovingFocus,
+  useSafeId,
   type PositionedOverlay,
   useDefaultProps,
 } from "../../internal";
@@ -65,8 +69,23 @@ import type { MenuEntry, MenuInitialFocus, MenuItem, MenuProps } from "./menu.ty
  */
 const ITEM_SELECTOR = '[role^="menuitem"]';
 
+const hasSubmenu = (item: MenuItem): item is MenuItem & { items: readonly MenuEntry[] } =>
+  item.items !== undefined && item.items.length > 0;
+
 const isSeparator = (entry: MenuEntry): entry is Extract<MenuEntry, { type: "separator" }> =>
   "type" in entry && entry.type === "separator";
+
+/** How long the pointer rests on a row before its submenu opens, and off it before that closes. */
+const OPEN_DELAY = 120;
+const CLOSE_DELAY = 240;
+
+/** What a submenu knows about the menu it belongs to. */
+interface SubmenuLink {
+  /** Whether focus moves in. It stays on the row when hovering opened the submenu. */
+  focus: boolean;
+  /** Closes every level, after an action or Tab. */
+  closeAll: () => void;
+}
 
 /**
  * A dropdown list of actions, with keyboard navigation and type-to-find.
@@ -76,8 +95,8 @@ const isSeparator = (entry: MenuEntry): entry is Extract<MenuEntry, { type: "sep
  * **Use instead:** `Select` to choose a value for a form, `Navbar` for site navigation,
  * `Popover` for other content.
  *
- * **Note:** Items are data in `items`. It has no trigger of its own: pass a ref to `anchor`, and
- * put `aria-haspopup` and `aria-expanded` on the button.
+ * **Note:** Items are data in `items`, and an item with `items` of its own opens a submenu. The menu has no
+ * trigger of its own: pass a ref to `anchor`, and put `aria-haspopup` and `aria-expanded` on the button.
  *
  * @example
  * ```tsx
@@ -111,7 +130,18 @@ const isSeparator = (entry: MenuEntry): entry is Extract<MenuEntry, { type: "sep
  * ```
  */
 export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps, ref) {
+  return <MenuLevel {...useDefaultProps("Menu", inProps)} ref={ref} />;
+});
+
+/** One menu surface: the menu itself, or a submenu when `submenu` is set. */
+const MenuLevel = forwardRef<
+  HTMLDivElement,
+  MenuProps & {
+    submenu?: SubmenuLink | undefined;
+  }
+>(function MenuSurface(props, ref) {
   const {
+    submenu,
     items,
     anchor,
     anchorPosition = null,
@@ -130,13 +160,14 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
     style,
     onKeyDown,
     ...rest
-  } = useDefaultProps("Menu", inProps);
+  } = props;
   const [open, setOpen] = useControllableState<boolean>({
     value: openProp,
     defaultValue: defaultOpen,
     onChange: onOpenChange,
   });
 
+  const isSubmenu = submenu !== undefined;
   const surfaceRef = useRef<HTMLDivElement | null>(null);
   const anchorRef = useRef<Element | null>(null);
   const [position, setPosition] = useState<PositionedOverlay | null>(null);
@@ -197,7 +228,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
        * inline edge to the anchor's - is what `placement` already decides, since `start` and `end` are logical
        * sides rather than alignments. `stretch` is for a fill-width surface, which a menu of commands never is.
        */
-      align: anchorPosition === null ? "center" : "start",
+      align: anchorPosition === null && !isSubmenu ? "center" : "start",
       direction: readDirection(element ?? surface),
     });
 
@@ -230,7 +261,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
         ? current
         : next
     );
-  }, [anchorPosition, offset, placement]);
+  }, [anchorPosition, isSubmenu, offset, placement]);
 
   /*
    * Whether the surface node exists yet.
@@ -268,7 +299,10 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
 
   /* ---- Focus management ----------------------------------------------- */
 
-  const itemEntries = useMemo(() => items.filter((entry) => !isSeparator(entry)), [items]);
+  const itemEntries = useMemo(
+    () => items.filter((entry): entry is MenuItem => !isSeparator(entry)),
+    [items]
+  );
 
   const { getItemProps, handleKeyDown } = useRovingFocus({
     orientation: "vertical",
@@ -304,12 +338,15 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
    */
   const focusedBefore = useRef<Element | null>(null);
 
+  /* A submenu opened by hovering leaves focus on its row, until the keyboard asks for more. */
+  const takesFocus = submenu?.focus ?? true;
+
   useEffect(() => {
-    if (!open || !hasSurface) return;
+    if (!open || !hasSurface || !takesFocus) return;
     focusedBefore.current = surfaceRef.current?.ownerDocument.activeElement ?? null;
     focusItem(initialFocus);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, hasSurface]);
+  }, [open, hasSurface, takesFocus]);
 
   /* ---- Dismissal ------------------------------------------------------ */
 
@@ -359,7 +396,8 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
    */
   useEffect(() => {
     const element = anchorRef.current;
-    if (element === null) return;
+    // The row that opens a submenu already renders both.
+    if (element === null || isSubmenu) return;
 
     const previousExpanded = element.getAttribute("aria-expanded");
     const previousHasPopup = element.getAttribute("aria-haspopup");
@@ -374,7 +412,48 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
       if (previousHasPopup === null) element.removeAttribute("aria-haspopup");
       else element.setAttribute("aria-haspopup", previousHasPopup);
     };
-  }, [open]);
+  }, [isSubmenu, open]);
+
+  /* ---- Submenus ------------------------------------------------------- */
+
+  /** The row whose submenu is open. The element is kept because it is what the submenu sits beside. */
+  const [child, setChild] = useState<{ id: string; row: Element; focus: boolean } | null>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const stopHover = useCallback(() => clearTimeout(hoverTimer.current), []);
+  useEffect(() => stopHover, [stopHover]);
+  useEffect(() => {
+    if (open) return;
+    stopHover();
+    setChild(null);
+  }, [open, stopHover]);
+
+  const openChild = (id: string, row: Element, focus: boolean): void => {
+    stopHover();
+    setChild({ id, row, focus });
+  };
+
+  const hoverRow = (event: ReactPointerEvent<HTMLElement>, item: MenuItem): void => {
+    // A finger has no hover: it opens the submenu with the click that follows.
+    if (event.pointerType === "touch") return;
+    const row = event.currentTarget;
+    stopHover();
+    if (hasSubmenu(item) && item.disabled !== true) {
+      if (child?.id === item.id) return;
+      hoverTimer.current = setTimeout(
+        () => setChild({ id: item.id, row, focus: false }),
+        OPEN_DELAY
+      );
+    } else if (child !== null) {
+      // Not at once: the way to the submenu often crosses the corner of the next row.
+      hoverTimer.current = setTimeout(() => setChild(null), CLOSE_DELAY);
+    }
+  };
+
+  const closeAll = submenu?.closeAll;
+  const closeEverything = useCallback(() => {
+    close();
+    closeAll?.();
+  }, [close, closeAll]);
 
   /* ---- Activation ----------------------------------------------------- */
 
@@ -392,9 +471,11 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
        * checkable roles, because someone adjusting three switches expects to adjust three switches and
        * not to be thrown out of the menu after each one.
        */
-      if (item.closeOnSelect ?? (item.role === undefined || item.role === "menuitem")) close();
+      if (item.closeOnSelect ?? (item.role === undefined || item.role === "menuitem")) {
+        closeEverything();
+      }
     },
-    [close, onAction]
+    [closeEverything, onAction]
   );
 
   /* ---- Typeahead ------------------------------------------------------ */
@@ -472,18 +553,34 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
      * Tab means anywhere else on the page.
      */
     if (event.key === "Tab") {
-      close();
+      closeEverything();
+      return;
+    }
+
+    const focusedRow = (event.target as HTMLElement).closest<HTMLElement>(ITEM_SELECTOR);
+    const rowEntry = itemEntries.find((candidate) => candidate.id === focusedRow?.dataset.menuId);
+
+    /* The arrow that points at a submenu opens it, and the other one goes back. */
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      const towards =
+        (event.key === "ArrowRight") === (readDirection(event.currentTarget) !== "rtl");
+      if (!towards && isSubmenu) {
+        event.preventDefault();
+        close();
+      } else if (towards && focusedRow !== null && rowEntry !== undefined) {
+        if (!hasSubmenu(rowEntry) || rowEntry.disabled === true) return;
+        event.preventDefault();
+        openChild(rowEntry.id, focusedRow, true);
+      }
       return;
     }
 
     if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
-      const focused = document.activeElement as HTMLElement | null;
-      const entry = itemEntries.find((candidate) => candidate.id === focused?.dataset.menuId);
-
-      if (entry !== undefined && !isSeparator(entry)) {
+      if (rowEntry !== undefined && focusedRow !== null) {
         // Space on a row scrolls the page unless it is prevented; Enter and Space are the activation keys.
         event.preventDefault();
-        activate(entry);
+        if (!hasSubmenu(rowEntry)) activate(rowEntry);
+        else if (rowEntry.disabled !== true) openChild(rowEntry.id, focusedRow, true);
         return;
       }
     }
@@ -506,6 +603,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
      */
   };
 
+  const baseId = useSafeId("uir-menu");
   const accessibleName = label ?? resolveMessage(undefined, BASE_MESSAGES, "common.menu");
 
   /*
@@ -515,6 +613,8 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
   if (!open) return null;
 
   let rowIndex = 0;
+  const childEntry = itemEntries.find((entry) => entry.id === child?.id);
+  const labelId = (id: string): string => `${baseId}-${idPart(id)}`;
 
   return (
     <Portal>
@@ -557,7 +657,9 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
             );
           }
 
-          const checkable = entry.role !== undefined && entry.role !== "menuitem";
+          const parent = hasSubmenu(entry);
+          const expanded = parent && child?.id === entry.id;
+          const checkable = !parent && entry.role !== undefined && entry.role !== "menuitem";
           const checked = checkable && entry.checked === true;
           const current = rowIndex;
           rowIndex += 1;
@@ -593,7 +695,15 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
                * one it is, which the DOM cannot otherwise express.
                */
               data-menu-id={entry.id}
-              role={entry.role ?? "menuitem"}
+              role={checkable ? entry.role : "menuitem"}
+              aria-haspopup={parent ? "menu" : undefined}
+              aria-expanded={parent ? expanded : undefined}
+              data-open={expanded ? "" : undefined}
+              onPointerEnter={(event) => hoverRow(event, entry)}
+              onFocus={() => {
+                // The arrow keys moved on, so the submenu of the row before is no longer wanted.
+                if (child !== null && child.id !== entry.id) setChild(null);
+              }}
               /*
                * `aria-checked` is **required** on `menuitemcheckbox` and `menuitemradio`, so it is emitted for
                * them unconditionally - defaulting to `"false"` rather than being omitted when the caller
@@ -612,7 +722,8 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
                   event.preventDefault();
                   return;
                 }
-                activate(entry);
+                if (parent) openChild(entry.id, event.currentTarget, true);
+                else activate(entry);
               }}
             >
               {entry.icon !== undefined ? (
@@ -621,7 +732,12 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
                 </span>
               ) : null}
 
-              <span className={cx("uir-menu__label", classNames?.["label"])}>{entry.label}</span>
+              <span
+                id={parent ? labelId(entry.id) : undefined}
+                className={cx("uir-menu__label", classNames?.["label"])}
+              >
+                {entry.label}
+              </span>
 
               {entry.description !== undefined ? (
                 <span className={cx("uir-menu__description", classNames?.["description"])}>
@@ -636,10 +752,41 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
               {checked ? (
                 <span className={cx("uir-menu__check", classNames?.["check"])} aria-hidden="true" />
               ) : null}
+
+              {parent ? (
+                <span
+                  className={cx("uir-menu__chevron", classNames?.["chevron"])}
+                  aria-hidden="true"
+                >
+                  {glyph("chevron-end")}
+                </span>
+              ) : null}
             </div>
           );
         })}
       </div>
+
+      {child !== null && childEntry !== undefined && hasSubmenu(childEntry) ? (
+        <MenuLevel
+          key={child.id}
+          items={childEntry.items}
+          anchor={child.row}
+          open
+          onOpenChange={(next) => {
+            if (!next) setChild(null);
+          }}
+          onAction={onAction}
+          placement="end"
+          offset={2}
+          closeOnEscape={closeOnEscape}
+          closeOnOutsidePress={closeOnOutsidePress}
+          aria-labelledby={labelId(child.id)}
+          classNames={classNames}
+          className={className}
+          onPointerEnter={stopHover}
+          submenu={{ focus: child.focus, closeAll: closeEverything }}
+        />
+      ) : null}
     </Portal>
   );
 });

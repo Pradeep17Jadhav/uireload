@@ -1,0 +1,98 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TimeFieldStories from "./time-field.stories";
+
+<Meta of={TimeFieldStories} />
+
+# TimeField
+
+```tsx
+import { TimeField } from "uireload/components/time-field";
+```
+
+A time that can be typed or picked, on a 12 or 24-hour clock.
+
+## Usage
+
+```tsx
+<TimeField label="Starts at" value={start} onValueChange={setStart} min="08:00" max="18:00" />
+```
+
+- The value is `"HH:mm"`, or `"HH:mm:ss"` with `seconds`, always on a 24-hour clock. `null` is empty.
+- It is reported while typing, as soon as the text is a whole time that is allowed.
+- Short forms are understood: "9", "930", "9:30 pm".
+- `hour12` shows AM and PM. Without it the clock follows `locale`, and is a 24-hour one without either.
+- `minuteStep` is for the picker. Any minute can be typed.
+- `openTo` is where the picker starts while the field is empty.
+- For a day and a time, use `DateTimeField`. For a length of time, use `NumberField`.
+
+## Examples
+
+### Default
+
+Type a time in any common form, such as `930` or `9.30`, or pick one.
+
+<Canvas of={TimeFieldStories.Default} />
+
+### Twelve hours
+
+`hour12` shows AM and PM. With a `locale` the clock follows the language.
+
+<Canvas of={TimeFieldStories.TwelveHours} />
+
+### Limits
+
+`min` and `max` limit what can be typed or picked.
+
+<Canvas of={TimeFieldStories.Limits} />
+
+### Seconds
+
+`seconds` adds a third column, for logs and races.
+
+<Canvas of={TimeFieldStories.Seconds} />
+
+### Sizes and states
+
+The three sizes, and a field that is wrong, read-only or disabled.
+
+<Canvas of={TimeFieldStories.SizesAndStates} />
+
+## Props
+
+<ArgTypes of={TimeFieldStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Alt+ArrowDown` opens the picker, and so does the button.
+- `Enter` in the field takes what was typed, and submits the form.
+- In the picker, `ArrowUp` and `ArrowDown` choose, `ArrowLeft` and `ArrowRight` change column, and `Home` and `End` go to the ends.
+- `Enter` in the picker keeps the time and goes back to the field. `Escape` closes it.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-time-field`
+- `.uir-time-field__time`
+- `.uir-time-field__label`
+- `.uir-time-field__required`
+- `.uir-time-field__control`
+- `.uir-time-field__input`
+- `.uir-time-field__button`
+- `.uir-time-field__helper`
+- `.uir-time-field__popup`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `button`, `helper`, `popup`, `time`.
+
+State is exposed as `data-disabled`, `data-full-width`, `data-invalid`, `data-open`, `data-size`.
+
+Set these on the component or any ancestor: `--uir-time-field-border`, `--uir-time-field-border-hover`, `--uir-time-field-fill`, `--uir-time-field-radius`, `--uir-time-field-ring`.
+
+## Accessibility
+
+- Each column of the picker is a `listbox` with one tab stop, named "Hours", "Minutes" and so on.
+- The whole time is read out when it changes in the picker.
+- A time that cannot be read, or is not allowed, is explained in words under the field.
+- Inside a `FormField` it takes the label, the error and the required mark from it.

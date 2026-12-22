@@ -1,0 +1,94 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as KeyValueListStories from "./key-value-list.stories";
+
+<Meta of={KeyValueListStories} />
+
+# KeyValueList
+
+```tsx
+import { KeyValueList } from "uireload/components/key-value-list";
+```
+
+Lines of label and value, such as an order summary or the details of an account.
+
+A secondary component, built on `Text`.
+
+## Usage
+
+```tsx
+<KeyValueList
+  items={[
+    { label: "Subtotal", value: "$120.00" },
+    { label: "Discount", value: "-$20.00", tone: "success" },
+  ]}
+  total={{ label: "Total", value: "$100.00" }}
+/>
+```
+
+- `layout="between"` puts the values at the far end, for amounts. `columns` lines them up beside the labels, for details. `stacked` puts each under its label.
+- `columns` puts two or three lines beside each other when there is room.
+- `total` is a last line that stands out.
+- `action` holds a small control after a value, such as a copy button.
+- A value that is empty shows `emptyValue`, a dash.
+- Format amounts and dates yourself and pass them as text.
+- For many things with the same facts, use `DataTable`.
+
+## Examples
+
+### Default
+
+An order summary, with the amounts lined up at the far end.
+
+<Canvas of={KeyValueListStories.Default} />
+
+### Details
+
+`layout="columns"` starts every value at the same place, for the details of one thing.
+
+<Canvas of={KeyValueListStories.Details} />
+
+### Stacked
+
+`layout="stacked"` in columns, for a wide panel.
+
+<Canvas of={KeyValueListStories.Stacked} />
+
+### Sizes
+
+The three sizes.
+
+<Canvas of={KeyValueListStories.Sizes} />
+
+## Props
+
+<ArgTypes of={KeyValueListStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None of its own. Controls in `action` keep theirs.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-key-value-list`
+- `.uir-key-value-list__item`
+- `.uir-key-value-list__label`
+- `.uir-key-value-list__icon`
+- `.uir-key-value-list__description`
+- `.uir-key-value-list__value`
+- `.uir-key-value-list__action`
+
+`classNames` has a key for each of these parts: `root`, `item`, `label`, `icon`, `description`, `value`, `action`, `total`.
+
+State is exposed as `data-columns`, `data-dividers`, `data-layout`, `data-size`, `data-tone`, `data-total`.
+
+Set these on the component or any ancestor: `--uir-key-value-list-divider`, `--uir-key-value-list-gap`, `--uir-key-value-list-item-min`, `--uir-key-value-list-label`, `--uir-key-value-list-label-width`, `--uir-key-value-list-pad`, `--uir-key-value-list-value`.
+
+## Accessibility
+
+- It is a `dl`, so a screen reader reads each value with its label.
+- Name a control in `action` after its line: "Copy account number".
+- `tone` colours the value. Say the same in the text, such as with a minus sign.

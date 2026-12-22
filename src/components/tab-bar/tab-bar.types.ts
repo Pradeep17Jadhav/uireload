@@ -7,7 +7,7 @@ import type { PartClassNames } from "../../types";
  */
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Tone } from "../../foundations";
+import type { Size, Tone } from "../../foundations";
 
 /** One tab. */
 export interface TabItem {
@@ -108,6 +108,22 @@ export interface TabBarOwnProps {
    * @default "horizontal"
    */
   orientation?: "horizontal" | "vertical" | undefined;
+
+  /**
+   * The look of the strip.
+   *
+   * `underline` draws a line under the selected tab. `pill` puts the tabs in a tinted track and raises the
+   * selected one, for switching a small area such as a card. `indicatorPosition` has no effect on it.
+   *
+   * @default "underline"
+   */
+  variant?: "underline" | "pill" | undefined;
+
+  /** Height and text size of the tabs. @default "md" */
+  size?: Size | undefined;
+
+  /** Shares the width of the strip evenly between the tabs. @default false */
+  fullWidth?: boolean | undefined;
 
   /**
    * Which edge the selection indicator sits on.

@@ -48,8 +48,9 @@ export {
   type TrackOrientation,
 } from "./track";
 export { partProps, type PartClassNames, type PartSlotProps } from "./slots";
-export { useDefaultProps, getDefaultsContext, type DefaultsMap } from "./defaults";
+export { useDefaultProps, getDefaultsContext, MemberDefaults, type DefaultsMap } from "./defaults";
 export { statusGlyph } from "./status-icon";
+export { isThenable } from "./thenable";
 export { glyph, type GlyphName } from "./glyphs";
 export { isRenderable } from "./renderable";
 export { translator, type Translate } from "./translate";
@@ -77,3 +78,4 @@ export {
   weekStartFor,
 } from "./date";
 export { CalendarPanel, type CalendarPanelProps, type CalendarView } from "./calendar-panel";
+export { formatTime, fromISOTime, parseTime, toISOTime, usesHour12, type TimeFormat } from "./time";

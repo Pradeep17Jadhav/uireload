@@ -1,0 +1,190 @@
+/*
+ * Tree. Focus is on the item, and its ring is drawn around the row, because the item also holds
+ * everything inside it.
+ */
+@layer uireload.components {
+  .uir-tree {
+    --_tree-height: var(--uir-space-32);
+    --_tree-font: var(--uir-control-font-size-md);
+    --_tree-toggle: var(--uir-space-20);
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    font-family: var(--uir-font-family);
+    font-size: var(--_tree-font);
+    inline-size: 100%;
+    line-height: var(--uir-line-height-snug);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .uir-tree[data-size="sm"] {
+    --_tree-height: var(--uir-space-28);
+    --_tree-font: var(--uir-control-font-size-sm);
+  }
+
+  .uir-tree[data-size="lg"] {
+    --_tree-height: var(--uir-space-40);
+    --_tree-font: var(--uir-control-font-size-lg);
+    --_tree-toggle: var(--uir-space-24);
+  }
+
+  .uir-tree__item {
+    display: block;
+    margin: 0;
+    outline: none;
+    padding: 0;
+  }
+
+  .uir-tree__row {
+    align-items: center;
+    border-radius: var(--uir-tree-radius, var(--uir-radius-sm));
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    gap: var(--uir-space-6);
+    min-block-size: var(--uir-tree-row-height, var(--_tree-height));
+    padding-block: var(--uir-space-2);
+    padding-inline: var(--uir-space-4) var(--uir-space-8);
+    transition: background-color var(--uir-duration-fast) var(--uir-easing);
+    user-select: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-tree__row:not([data-disabled], [data-selected]):hover {
+      background-color: var(--uir-tree-hover, var(--uir-neutral-soft));
+    }
+  }
+
+  .uir-tree__row[data-selected] {
+    background-color: var(--uir-tree-selected, var(--uir-tone-wash));
+    color: var(--uir-tree-on-selected, var(--uir-tone-on-wash));
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-tree__row[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-tree__item:focus-visible > .uir-tree__row {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: calc(var(--uir-focus-ring-width) * -1);
+  }
+
+  .uir-tree__toggle {
+    align-items: center;
+    block-size: var(--uir-space-24);
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-sm);
+    inline-size: var(--_tree-toggle);
+    justify-content: center;
+  }
+
+  .uir-tree__toggle > svg {
+    transition: rotate var(--uir-duration-quick) var(--uir-easing);
+  }
+
+  .uir-tree__toggle:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .uir-tree__toggle[data-open] > svg {
+    rotate: 90deg;
+  }
+
+  .uir-tree__row[data-selected] :is(.uir-tree__toggle, .uir-tree__icon) {
+    color: inherit;
+  }
+
+  .uir-tree__checkbox {
+    align-items: center;
+    background-color: var(--uir-surface-raised);
+    block-size: var(--uir-space-18);
+    border: var(--uir-border-width-medium) solid var(--uir-border-strong);
+    border-radius: var(--uir-radius-xs);
+    box-sizing: border-box;
+    color: var(--uir-tone-contrast);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-font-size-xs);
+    inline-size: var(--uir-space-18);
+    justify-content: center;
+  }
+
+  .uir-tree__checkbox:not([data-state="unchecked"]) {
+    background-color: var(--uir-tone);
+    border-color: var(--uir-tone);
+  }
+
+  .uir-tree__icon {
+    color: var(--uir-tree-icon, var(--uir-text-muted));
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+  }
+
+  .uir-tree__label {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-tree__end-content {
+    align-items: center;
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-tree__group {
+    list-style: none;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--uir-tree-indent, var(--uir-space-20)) 0;
+    position: relative;
+  }
+
+  .uir-tree[data-guides] .uir-tree__group::before {
+    background-color: var(--uir-tree-guide, var(--uir-border));
+    content: "";
+    inline-size: var(--uir-border-width);
+    inset-block: 0;
+    inset-inline-start: calc(var(--uir-space-4) + var(--_tree-toggle) / 2);
+    position: absolute;
+  }
+
+  .uir-tree__loading {
+    align-items: center;
+    color: var(--uir-text-muted);
+    display: flex;
+    gap: var(--uir-space-8);
+    min-block-size: var(--uir-tree-row-height, var(--_tree-height));
+    padding-inline-start: calc(var(--uir-tree-indent, var(--uir-space-20)) + var(--_tree-toggle));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-tree__row,
+    .uir-tree__toggle > svg {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-tree__row[data-selected] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    .uir-tree__checkbox:not([data-state="unchecked"]) {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

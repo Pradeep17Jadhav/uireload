@@ -1,7 +1,7 @@
 {
   "name": "uireload",
-  "version": "0.6.0",
-  "description": "Accessible, themeable React components and icons with no runtime dependencies: 66 components, 668 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
+  "version": "0.7.0",
+  "description": "Accessible, themeable React components and icons with no runtime dependencies: 95 components, 668 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",
     "react-components",
@@ -89,6 +89,16 @@
         "default": "./dist/components/alert/index.cjs"
       }
     },
+    "./components/app-shell": {
+      "import": {
+        "types": "./dist/components/app-shell/index.d.ts",
+        "default": "./dist/components/app-shell/index.js"
+      },
+      "require": {
+        "types": "./dist/components/app-shell/index.d.cts",
+        "default": "./dist/components/app-shell/index.cjs"
+      }
+    },
     "./components/avatar": {
       "import": {
         "types": "./dist/components/avatar/index.d.ts",
@@ -99,6 +109,16 @@
         "default": "./dist/components/avatar/index.cjs"
       }
     },
+    "./components/avatar-group": {
+      "import": {
+        "types": "./dist/components/avatar-group/index.d.ts",
+        "default": "./dist/components/avatar-group/index.js"
+      },
+      "require": {
+        "types": "./dist/components/avatar-group/index.d.cts",
+        "default": "./dist/components/avatar-group/index.cjs"
+      }
+    },
     "./components/badge": {
       "import": {
         "types": "./dist/components/badge/index.d.ts",
@@ -107,6 +127,16 @@
       "require": {
         "types": "./dist/components/badge/index.d.cts",
         "default": "./dist/components/badge/index.cjs"
+      }
+    },
+    "./components/bottom-nav": {
+      "import": {
+        "types": "./dist/components/bottom-nav/index.d.ts",
+        "default": "./dist/components/bottom-nav/index.js"
+      },
+      "require": {
+        "types": "./dist/components/bottom-nav/index.d.cts",
+        "default": "./dist/components/bottom-nav/index.cjs"
       }
     },
     "./components/box": {
@@ -129,6 +159,16 @@
         "default": "./dist/components/breadcrumbs/index.cjs"
       }
     },
+    "./components/breakdown-bar": {
+      "import": {
+        "types": "./dist/components/breakdown-bar/index.d.ts",
+        "default": "./dist/components/breakdown-bar/index.js"
+      },
+      "require": {
+        "types": "./dist/components/breakdown-bar/index.d.cts",
+        "default": "./dist/components/breakdown-bar/index.cjs"
+      }
+    },
     "./components/button": {
       "import": {
         "types": "./dist/components/button/index.d.ts",
@@ -137,6 +177,16 @@
       "require": {
         "types": "./dist/components/button/index.d.cts",
         "default": "./dist/components/button/index.cjs"
+      }
+    },
+    "./components/button-group": {
+      "import": {
+        "types": "./dist/components/button-group/index.d.ts",
+        "default": "./dist/components/button-group/index.js"
+      },
+      "require": {
+        "types": "./dist/components/button-group/index.d.cts",
+        "default": "./dist/components/button-group/index.cjs"
       }
     },
     "./components/calendar": {
@@ -157,6 +207,26 @@
       "require": {
         "types": "./dist/components/call-to-action/index.d.cts",
         "default": "./dist/components/call-to-action/index.cjs"
+      }
+    },
+    "./components/callout": {
+      "import": {
+        "types": "./dist/components/callout/index.d.ts",
+        "default": "./dist/components/callout/index.js"
+      },
+      "require": {
+        "types": "./dist/components/callout/index.d.cts",
+        "default": "./dist/components/callout/index.cjs"
+      }
+    },
+    "./components/carousel": {
+      "import": {
+        "types": "./dist/components/carousel/index.d.ts",
+        "default": "./dist/components/carousel/index.js"
+      },
+      "require": {
+        "types": "./dist/components/carousel/index.d.cts",
+        "default": "./dist/components/carousel/index.cjs"
       }
     },
     "./components/check-list": {
@@ -197,6 +267,16 @@
       "require": {
         "types": "./dist/components/collapse/index.d.cts",
         "default": "./dist/components/collapse/index.cjs"
+      }
+    },
+    "./components/color-picker": {
+      "import": {
+        "types": "./dist/components/color-picker/index.d.ts",
+        "default": "./dist/components/color-picker/index.js"
+      },
+      "require": {
+        "types": "./dist/components/color-picker/index.d.cts",
+        "default": "./dist/components/color-picker/index.cjs"
       }
     },
     "./components/combobox": {
@@ -259,6 +339,16 @@
         "default": "./dist/components/date-range-field/index.cjs"
       }
     },
+    "./components/date-time-field": {
+      "import": {
+        "types": "./dist/components/date-time-field/index.d.ts",
+        "default": "./dist/components/date-time-field/index.js"
+      },
+      "require": {
+        "types": "./dist/components/date-time-field/index.d.cts",
+        "default": "./dist/components/date-time-field/index.cjs"
+      }
+    },
     "./components/dialog": {
       "import": {
         "types": "./dist/components/dialog/index.d.ts",
@@ -297,6 +387,16 @@
       "require": {
         "types": "./dist/components/empty-state/index.d.cts",
         "default": "./dist/components/empty-state/index.cjs"
+      }
+    },
+    "./components/expandable-text": {
+      "import": {
+        "types": "./dist/components/expandable-text/index.d.ts",
+        "default": "./dist/components/expandable-text/index.js"
+      },
+      "require": {
+        "types": "./dist/components/expandable-text/index.d.cts",
+        "default": "./dist/components/expandable-text/index.cjs"
       }
     },
     "./components/feature-list": {
@@ -369,6 +469,16 @@
         "default": "./dist/components/icon-button/index.cjs"
       }
     },
+    "./components/key-value-list": {
+      "import": {
+        "types": "./dist/components/key-value-list/index.d.ts",
+        "default": "./dist/components/key-value-list/index.js"
+      },
+      "require": {
+        "types": "./dist/components/key-value-list/index.d.cts",
+        "default": "./dist/components/key-value-list/index.cjs"
+      }
+    },
     "./components/link": {
       "import": {
         "types": "./dist/components/link/index.d.ts",
@@ -397,6 +507,16 @@
       "require": {
         "types": "./dist/components/loader/index.d.cts",
         "default": "./dist/components/loader/index.cjs"
+      }
+    },
+    "./components/media-feature": {
+      "import": {
+        "types": "./dist/components/media-feature/index.d.ts",
+        "default": "./dist/components/media-feature/index.js"
+      },
+      "require": {
+        "types": "./dist/components/media-feature/index.d.cts",
+        "default": "./dist/components/media-feature/index.cjs"
       }
     },
     "./components/menu": {
@@ -449,6 +569,16 @@
         "default": "./dist/components/navbar/index.cjs"
       }
     },
+    "./components/notification-list": {
+      "import": {
+        "types": "./dist/components/notification-list/index.d.ts",
+        "default": "./dist/components/notification-list/index.js"
+      },
+      "require": {
+        "types": "./dist/components/notification-list/index.d.cts",
+        "default": "./dist/components/notification-list/index.cjs"
+      }
+    },
     "./components/number-field": {
       "import": {
         "types": "./dist/components/number-field/index.d.ts",
@@ -467,6 +597,16 @@
       "require": {
         "types": "./dist/components/page-footer/index.d.cts",
         "default": "./dist/components/page-footer/index.cjs"
+      }
+    },
+    "./components/page-header": {
+      "import": {
+        "types": "./dist/components/page-header/index.d.ts",
+        "default": "./dist/components/page-header/index.js"
+      },
+      "require": {
+        "types": "./dist/components/page-header/index.d.cts",
+        "default": "./dist/components/page-header/index.cjs"
       }
     },
     "./components/pagination": {
@@ -489,6 +629,36 @@
         "default": "./dist/components/popover/index.cjs"
       }
     },
+    "./components/preset-slider": {
+      "import": {
+        "types": "./dist/components/preset-slider/index.d.ts",
+        "default": "./dist/components/preset-slider/index.js"
+      },
+      "require": {
+        "types": "./dist/components/preset-slider/index.d.cts",
+        "default": "./dist/components/preset-slider/index.cjs"
+      }
+    },
+    "./components/pricing-card": {
+      "import": {
+        "types": "./dist/components/pricing-card/index.d.ts",
+        "default": "./dist/components/pricing-card/index.js"
+      },
+      "require": {
+        "types": "./dist/components/pricing-card/index.d.cts",
+        "default": "./dist/components/pricing-card/index.cjs"
+      }
+    },
+    "./components/progress-ring": {
+      "import": {
+        "types": "./dist/components/progress-ring/index.d.ts",
+        "default": "./dist/components/progress-ring/index.js"
+      },
+      "require": {
+        "types": "./dist/components/progress-ring/index.d.cts",
+        "default": "./dist/components/progress-ring/index.cjs"
+      }
+    },
     "./components/radio-group": {
       "import": {
         "types": "./dist/components/radio-group/index.d.ts",
@@ -497,6 +667,16 @@
       "require": {
         "types": "./dist/components/radio-group/index.d.cts",
         "default": "./dist/components/radio-group/index.cjs"
+      }
+    },
+    "./components/rating": {
+      "import": {
+        "types": "./dist/components/rating/index.d.ts",
+        "default": "./dist/components/rating/index.js"
+      },
+      "require": {
+        "types": "./dist/components/rating/index.d.cts",
+        "default": "./dist/components/rating/index.cjs"
       }
     },
     "./components/search-field": {
@@ -527,6 +707,16 @@
       "require": {
         "types": "./dist/components/select/index.d.cts",
         "default": "./dist/components/select/index.cjs"
+      }
+    },
+    "./components/setting-row": {
+      "import": {
+        "types": "./dist/components/setting-row/index.d.ts",
+        "default": "./dist/components/setting-row/index.js"
+      },
+      "require": {
+        "types": "./dist/components/setting-row/index.d.cts",
+        "default": "./dist/components/setting-row/index.cjs"
       }
     },
     "./components/side-nav": {
@@ -577,6 +767,26 @@
       "require": {
         "types": "./dist/components/spinner/index.d.cts",
         "default": "./dist/components/spinner/index.cjs"
+      }
+    },
+    "./components/split-button": {
+      "import": {
+        "types": "./dist/components/split-button/index.d.ts",
+        "default": "./dist/components/split-button/index.js"
+      },
+      "require": {
+        "types": "./dist/components/split-button/index.d.cts",
+        "default": "./dist/components/split-button/index.cjs"
+      }
+    },
+    "./components/splitter": {
+      "import": {
+        "types": "./dist/components/splitter/index.d.ts",
+        "default": "./dist/components/splitter/index.js"
+      },
+      "require": {
+        "types": "./dist/components/splitter/index.d.cts",
+        "default": "./dist/components/splitter/index.cjs"
       }
     },
     "./components/stack": {
@@ -649,6 +859,16 @@
         "default": "./dist/components/table/index.cjs"
       }
     },
+    "./components/table-of-contents": {
+      "import": {
+        "types": "./dist/components/table-of-contents/index.d.ts",
+        "default": "./dist/components/table-of-contents/index.js"
+      },
+      "require": {
+        "types": "./dist/components/table-of-contents/index.d.cts",
+        "default": "./dist/components/table-of-contents/index.cjs"
+      }
+    },
     "./components/text": {
       "import": {
         "types": "./dist/components/text/index.d.ts",
@@ -669,6 +889,16 @@
         "default": "./dist/components/textbox/index.cjs"
       }
     },
+    "./components/theme-switch": {
+      "import": {
+        "types": "./dist/components/theme-switch/index.d.ts",
+        "default": "./dist/components/theme-switch/index.js"
+      },
+      "require": {
+        "types": "./dist/components/theme-switch/index.d.cts",
+        "default": "./dist/components/theme-switch/index.cjs"
+      }
+    },
     "./components/tile": {
       "import": {
         "types": "./dist/components/tile/index.d.ts",
@@ -677,6 +907,26 @@
       "require": {
         "types": "./dist/components/tile/index.d.cts",
         "default": "./dist/components/tile/index.cjs"
+      }
+    },
+    "./components/time-field": {
+      "import": {
+        "types": "./dist/components/time-field/index.d.ts",
+        "default": "./dist/components/time-field/index.js"
+      },
+      "require": {
+        "types": "./dist/components/time-field/index.d.cts",
+        "default": "./dist/components/time-field/index.cjs"
+      }
+    },
+    "./components/timeline": {
+      "import": {
+        "types": "./dist/components/timeline/index.d.ts",
+        "default": "./dist/components/timeline/index.js"
+      },
+      "require": {
+        "types": "./dist/components/timeline/index.d.cts",
+        "default": "./dist/components/timeline/index.cjs"
       }
     },
     "./components/toaster": {
@@ -709,6 +959,16 @@
         "default": "./dist/components/toggle-button-group/index.cjs"
       }
     },
+    "./components/toolbar": {
+      "import": {
+        "types": "./dist/components/toolbar/index.d.ts",
+        "default": "./dist/components/toolbar/index.js"
+      },
+      "require": {
+        "types": "./dist/components/toolbar/index.d.cts",
+        "default": "./dist/components/toolbar/index.cjs"
+      }
+    },
     "./components/tooltip": {
       "import": {
         "types": "./dist/components/tooltip/index.d.ts",
@@ -717,6 +977,36 @@
       "require": {
         "types": "./dist/components/tooltip/index.d.cts",
         "default": "./dist/components/tooltip/index.cjs"
+      }
+    },
+    "./components/tree": {
+      "import": {
+        "types": "./dist/components/tree/index.d.ts",
+        "default": "./dist/components/tree/index.js"
+      },
+      "require": {
+        "types": "./dist/components/tree/index.d.cts",
+        "default": "./dist/components/tree/index.cjs"
+      }
+    },
+    "./components/user-menu": {
+      "import": {
+        "types": "./dist/components/user-menu/index.d.ts",
+        "default": "./dist/components/user-menu/index.js"
+      },
+      "require": {
+        "types": "./dist/components/user-menu/index.d.cts",
+        "default": "./dist/components/user-menu/index.cjs"
+      }
+    },
+    "./components/wizard": {
+      "import": {
+        "types": "./dist/components/wizard/index.d.ts",
+        "default": "./dist/components/wizard/index.js"
+      },
+      "require": {
+        "types": "./dist/components/wizard/index.d.cts",
+        "default": "./dist/components/wizard/index.cjs"
       }
     },
     "./icons/*": {
@@ -744,11 +1034,20 @@
       "components/alert": [
         "./dist/components/alert/index.d.ts"
       ],
+      "components/app-shell": [
+        "./dist/components/app-shell/index.d.ts"
+      ],
       "components/avatar": [
         "./dist/components/avatar/index.d.ts"
       ],
+      "components/avatar-group": [
+        "./dist/components/avatar-group/index.d.ts"
+      ],
       "components/badge": [
         "./dist/components/badge/index.d.ts"
+      ],
+      "components/bottom-nav": [
+        "./dist/components/bottom-nav/index.d.ts"
       ],
       "components/box": [
         "./dist/components/box/index.d.ts"
@@ -756,14 +1055,26 @@
       "components/breadcrumbs": [
         "./dist/components/breadcrumbs/index.d.ts"
       ],
+      "components/breakdown-bar": [
+        "./dist/components/breakdown-bar/index.d.ts"
+      ],
       "components/button": [
         "./dist/components/button/index.d.ts"
+      ],
+      "components/button-group": [
+        "./dist/components/button-group/index.d.ts"
       ],
       "components/calendar": [
         "./dist/components/calendar/index.d.ts"
       ],
       "components/call-to-action": [
         "./dist/components/call-to-action/index.d.ts"
+      ],
+      "components/callout": [
+        "./dist/components/callout/index.d.ts"
+      ],
+      "components/carousel": [
+        "./dist/components/carousel/index.d.ts"
       ],
       "components/check-list": [
         "./dist/components/check-list/index.d.ts"
@@ -776,6 +1087,9 @@
       ],
       "components/collapse": [
         "./dist/components/collapse/index.d.ts"
+      ],
+      "components/color-picker": [
+        "./dist/components/color-picker/index.d.ts"
       ],
       "components/combobox": [
         "./dist/components/combobox/index.d.ts"
@@ -795,6 +1109,9 @@
       "components/date-range-field": [
         "./dist/components/date-range-field/index.d.ts"
       ],
+      "components/date-time-field": [
+        "./dist/components/date-time-field/index.d.ts"
+      ],
       "components/dialog": [
         "./dist/components/dialog/index.d.ts"
       ],
@@ -806,6 +1123,9 @@
       ],
       "components/empty-state": [
         "./dist/components/empty-state/index.d.ts"
+      ],
+      "components/expandable-text": [
+        "./dist/components/expandable-text/index.d.ts"
       ],
       "components/feature-list": [
         "./dist/components/feature-list/index.d.ts"
@@ -828,6 +1148,9 @@
       "components/icon-button": [
         "./dist/components/icon-button/index.d.ts"
       ],
+      "components/key-value-list": [
+        "./dist/components/key-value-list/index.d.ts"
+      ],
       "components/link": [
         "./dist/components/link/index.d.ts"
       ],
@@ -836,6 +1159,9 @@
       ],
       "components/loader": [
         "./dist/components/loader/index.d.ts"
+      ],
+      "components/media-feature": [
+        "./dist/components/media-feature/index.d.ts"
       ],
       "components/menu": [
         "./dist/components/menu/index.d.ts"
@@ -852,11 +1178,17 @@
       "components/navbar": [
         "./dist/components/navbar/index.d.ts"
       ],
+      "components/notification-list": [
+        "./dist/components/notification-list/index.d.ts"
+      ],
       "components/number-field": [
         "./dist/components/number-field/index.d.ts"
       ],
       "components/page-footer": [
         "./dist/components/page-footer/index.d.ts"
+      ],
+      "components/page-header": [
+        "./dist/components/page-header/index.d.ts"
       ],
       "components/pagination": [
         "./dist/components/pagination/index.d.ts"
@@ -864,8 +1196,20 @@
       "components/popover": [
         "./dist/components/popover/index.d.ts"
       ],
+      "components/preset-slider": [
+        "./dist/components/preset-slider/index.d.ts"
+      ],
+      "components/pricing-card": [
+        "./dist/components/pricing-card/index.d.ts"
+      ],
+      "components/progress-ring": [
+        "./dist/components/progress-ring/index.d.ts"
+      ],
       "components/radio-group": [
         "./dist/components/radio-group/index.d.ts"
+      ],
+      "components/rating": [
+        "./dist/components/rating/index.d.ts"
       ],
       "components/search-field": [
         "./dist/components/search-field/index.d.ts"
@@ -875,6 +1219,9 @@
       ],
       "components/select": [
         "./dist/components/select/index.d.ts"
+      ],
+      "components/setting-row": [
+        "./dist/components/setting-row/index.d.ts"
       ],
       "components/side-nav": [
         "./dist/components/side-nav/index.d.ts"
@@ -890,6 +1237,12 @@
       ],
       "components/spinner": [
         "./dist/components/spinner/index.d.ts"
+      ],
+      "components/split-button": [
+        "./dist/components/split-button/index.d.ts"
+      ],
+      "components/splitter": [
+        "./dist/components/splitter/index.d.ts"
       ],
       "components/stack": [
         "./dist/components/stack/index.d.ts"
@@ -912,14 +1265,26 @@
       "components/table": [
         "./dist/components/table/index.d.ts"
       ],
+      "components/table-of-contents": [
+        "./dist/components/table-of-contents/index.d.ts"
+      ],
       "components/text": [
         "./dist/components/text/index.d.ts"
       ],
       "components/textbox": [
         "./dist/components/textbox/index.d.ts"
       ],
+      "components/theme-switch": [
+        "./dist/components/theme-switch/index.d.ts"
+      ],
       "components/tile": [
         "./dist/components/tile/index.d.ts"
+      ],
+      "components/time-field": [
+        "./dist/components/time-field/index.d.ts"
+      ],
+      "components/timeline": [
+        "./dist/components/timeline/index.d.ts"
       ],
       "components/toaster": [
         "./dist/components/toaster/index.d.ts"
@@ -930,8 +1295,20 @@
       "components/toggle-button-group": [
         "./dist/components/toggle-button-group/index.d.ts"
       ],
+      "components/toolbar": [
+        "./dist/components/toolbar/index.d.ts"
+      ],
       "components/tooltip": [
         "./dist/components/tooltip/index.d.ts"
+      ],
+      "components/tree": [
+        "./dist/components/tree/index.d.ts"
+      ],
+      "components/user-menu": [
+        "./dist/components/user-menu/index.d.ts"
+      ],
+      "components/wizard": [
+        "./dist/components/wizard/index.d.ts"
       ],
       "icons/AISparkleFilled": [
         "./dist/icons/AISparkleFilled.d.ts"
@@ -2962,11 +3339,11 @@
   },
   "scripts": {
     "clean": "rimraf dist coverage storybook-static .consumer-test",
-    "build": "npm run clean:dist && npm run lint:css && node --max-old-space-size=8192 node_modules/tsup/dist/cli-default.js && node scripts/bundle-css.mjs && npm run build:docs",
+    "build": "npm run clean:dist && npm run lint:css && tsup && node scripts/icon-types.mjs && node scripts/bundle-css.mjs && npm run build:docs",
     "clean:dist": "rimraf dist",
     "build:css": "node scripts/bundle-css.mjs",
     "build:docs": "node scripts/build-agent-docs.mjs",
-    "build:js": "node --max-old-space-size=8192 node_modules/tsup/dist/cli-default.js",
+    "build:js": "tsup && node scripts/icon-types.mjs",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

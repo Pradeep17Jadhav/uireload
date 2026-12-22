@@ -1,0 +1,81 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TableOfContentsStories from "./table-of-contents.stories";
+
+<Meta of={TableOfContentsStories} />
+
+# TableOfContents
+
+```tsx
+import { TableOfContents } from "uireload/components/table-of-contents";
+```
+
+Links to the headings of a long page, with the one in view marked.
+
+A secondary component, built on `Link`, `List` and `Text`.
+
+## Usage
+
+```tsx
+const article = useRef<HTMLElement>(null);
+
+<TableOfContents content={article} sticky />;
+<article ref={article}>...</article>;
+```
+
+- Pass `items`, or a ref to the text as `content`. Its headings that have an `id` are then listed, and again when the text changes.
+- `selector` picks the headings. `h2` and `h3` by default.
+- With a fixed top bar, set `scroll-margin-top` on the headings, and `offset` to its height and a little more.
+- `onActiveChange` reports the heading people have come to.
+- It shows nothing when there are no headings.
+- For the pages of a site, use `SideNav`.
+
+## Examples
+
+### Default
+
+Headings as data, in two levels.
+
+<Canvas of={TableOfContentsStories.Default} />
+
+### From content
+
+`content` reads the headings from the page. Scroll the text to see the mark move.
+
+<Canvas of={TableOfContentsStories.FromContent} />
+
+### Sizes
+
+The three sizes, without the line.
+
+<Canvas of={TableOfContentsStories.Sizes} />
+
+## Props
+
+<ArgTypes of={TableOfContentsStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` goes through the links, and `Enter` goes to a heading.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-table-of-contents`
+- `.uir-table-of-contents__title`
+- `.uir-table-of-contents__list`
+- `.uir-table-of-contents__item`
+- `.uir-table-of-contents__link`
+
+`classNames` has a key for each of these parts: `root`, `title`, `list`, `item`, `link`.
+
+State is exposed as `data-level`, `data-line`, `data-size`, `data-sticky`.
+
+Set these on the component or any ancestor: `--uir-table-of-contents-current`, `--uir-table-of-contents-line`, `--uir-table-of-contents-mark`, `--uir-table-of-contents-max-height`, `--uir-table-of-contents-offset`, `--uir-table-of-contents-text`.
+
+## Accessibility
+
+- The root is a `nav` named by its title, "On this page". `hideTitle` keeps the name.
+- The link of the current heading has `aria-current="location"`, and a line as well as a colour.

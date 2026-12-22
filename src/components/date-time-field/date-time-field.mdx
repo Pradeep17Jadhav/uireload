@@ -1,0 +1,93 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as DateTimeFieldStories from "./date-time-field.stories";
+
+<Meta of={DateTimeFieldStories} />
+
+# DateTimeField
+
+```tsx
+import { DateTimeField } from "uireload/components/date-time-field";
+```
+
+A day and a time in one field, with a calendar and a clock in its popup.
+
+## Usage
+
+```tsx
+<DateTimeField label="Publish on" value={moment} onValueChange={setMoment} min="2026-01-01" />
+```
+
+- The value is `"YYYY-MM-DDTHH:mm"`, with seconds when `seconds` is set. `null` is empty.
+- It has no time zone. Add one where you save it.
+- `format` is how the date is written, as in `DateField`. The time follows it, on the clock of `hour12` or `locale`.
+- `min` and `max` take a moment, or a date alone for the whole of that day.
+- `defaultTime` is the time a day gets when it is picked while the field is empty.
+- `shouldDisableDate` turns off single days, such as weekends.
+- For a day, use `DateField`. For a time, use `TimeField`. For a start and an end, use `DateRangeField`.
+
+## Examples
+
+### Default
+
+Type both parts, or open the calendar with the clock beside it.
+
+<Canvas of={DateTimeFieldStories.Default} />
+
+### Formats
+
+`format` sets the date, and `hour12` the clock.
+
+<Canvas of={DateTimeFieldStories.Formats} />
+
+### Limits
+
+A limit can have a time. Here the first day starts at 10:00, and Sundays are off.
+
+<Canvas of={DateTimeFieldStories.Limits} />
+
+### Sizes and states
+
+The three sizes, and a field that is wrong or disabled.
+
+<Canvas of={DateTimeFieldStories.SizesAndStates} />
+
+## Props
+
+<ArgTypes of={DateTimeFieldStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Alt+ArrowDown` opens the popup, and so does the button.
+- In the calendar the arrow keys move by day and week, and `PageUp` and `PageDown` by month. `Enter` picks the day.
+- `Tab` goes from the calendar to the columns of the time, which work as in `TimeField`.
+- `Escape` closes the popup.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-date-time-field`
+- `.uir-date-time-field__picker`
+- `.uir-date-time-field__time`
+- `.uir-date-time-field__footer`
+- `.uir-date-time-field__label`
+- `.uir-date-time-field__required`
+- `.uir-date-time-field__control`
+- `.uir-date-time-field__input`
+- `.uir-date-time-field__button`
+- `.uir-date-time-field__helper`
+- `.uir-date-time-field__popup`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `button`, `helper`, `popup`, `picker`, `calendar`, `time`, `footer`.
+
+State is exposed as `data-disabled`, `data-full-width`, `data-invalid`, `data-open`, `data-size`.
+
+Set these on the component or any ancestor: `--uir-date-time-field-border`, `--uir-date-time-field-border-hover`, `--uir-date-time-field-fill`, `--uir-date-time-field-radius`, `--uir-date-time-field-ring`.
+
+## Accessibility
+
+- The popup is a dialog with a name. The calendar is a `grid`, and each column of the time a `listbox`.
+- Text that cannot be read, or a moment that is not allowed, is explained in words under the field.
+- Inside a `FormField` it takes the label, the error and the required mark from it.

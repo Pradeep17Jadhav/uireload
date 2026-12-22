@@ -75,9 +75,22 @@ describe("mistakes made before", () => {
 
   it("sets the font family wherever a primary component sets a font size", () => {
     // A secondary component takes its text from primaries, which `secondary-components.test.ts` checks.
-    const secondary = ["call-to-action", "check-list", "confirm-dialog", "feature-list"];
+    const secondary = [
+      "call-to-action",
+      "check-list",
+      "confirm-dialog",
+      "feature-list",
+      "timeline",
+      "user-menu",
+    ];
     expect(
       breaking(({ css }) => /font-size\s*:/.test(css) && !/font-family\s*:|font\s*:/.test(css))
     ).toEqual(secondary);
+  });
+
+  it("has shadow tokens that can stand in a list of shadows", () => {
+    // `none` in a list makes the whole declaration invalid, so the ring around a selected tab was lost.
+    const tokens = readFileSync(join(process.cwd(), "src/theme/tokens.css"), "utf8");
+    expect(tokens.match(/--uir-shadow-(?:xs|sm|md|lg|xl):\s*none/g)).toBeNull();
   });
 });

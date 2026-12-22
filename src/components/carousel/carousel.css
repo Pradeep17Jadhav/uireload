@@ -1,0 +1,211 @@
+/* Carousel. */
+@layer uireload.components {
+  .uir-carousel {
+    --_gap: var(--uir-carousel-gap, var(--uir-space-16));
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-12);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-carousel__frame {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-8);
+    min-inline-size: 0;
+    position: relative;
+  }
+
+  .uir-carousel__viewport {
+    border-radius: var(--uir-carousel-radius, var(--uir-radius-lg));
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--_gap);
+    min-inline-size: 0;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: none;
+  }
+
+  .uir-carousel__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .uir-carousel__viewport:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  /*
+   * An equal share of the row, with the gaps between them taken off. A smallest width wins over the share,
+   * and the row over both, so a slide is never wider than what can be seen.
+   */
+  .uir-carousel__slide {
+    box-sizing: border-box;
+    flex: 0 0
+      min(
+        100%,
+        max(
+          var(--uir-carousel-min-slide, 0px),
+          (100% - (var(--uir-carousel-per-view) - 1) * var(--_gap)) / var(--uir-carousel-per-view)
+        )
+      );
+    min-inline-size: 0;
+    scroll-snap-align: start;
+  }
+
+  .uir-carousel__slide > img {
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+  }
+
+  .uir-carousel__arrow,
+  .uir-carousel__play {
+    align-items: center;
+    appearance: none;
+    background-color: var(--uir-carousel-button-fill, var(--uir-surface-raised));
+    block-size: var(--uir-carousel-button-size, var(--uir-space-40));
+    border: var(--uir-border-width) solid var(--uir-carousel-button-border, var(--uir-border));
+    border-radius: var(--uir-radius-pill);
+    box-shadow: var(--uir-shadow-sm);
+    box-sizing: border-box;
+    color: var(--uir-carousel-button-text, var(--uir-text));
+    cursor: pointer;
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+    inline-size: var(--uir-carousel-button-size, var(--uir-space-40));
+    justify-content: center;
+    padding: 0;
+    transition: background-color var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  .uir-carousel[data-arrows="inside"] .uir-carousel__arrow {
+    inset-block-start: 50%;
+    position: absolute;
+    translate: 0 -50%;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  .uir-carousel[data-arrows="inside"] .uir-carousel__previous {
+    inset-inline-start: var(--uir-space-12);
+  }
+
+  .uir-carousel[data-arrows="inside"] .uir-carousel__next {
+    inset-inline-end: var(--uir-space-12);
+  }
+
+  .uir-carousel__previous:dir(ltr) svg,
+  .uir-carousel__next:dir(rtl) svg {
+    transform: scaleX(-1);
+  }
+
+  .uir-carousel__arrow[aria-disabled] {
+    color: var(--uir-text-disabled, var(--uir-text-muted));
+    cursor: not-allowed;
+  }
+
+  .uir-carousel__arrow[aria-disabled] svg {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-carousel__arrow:not([aria-disabled]):hover,
+    .uir-carousel__play:hover {
+      background-color: var(--uir-carousel-button-hover, var(--uir-surface));
+    }
+  }
+
+  .uir-carousel :is(.uir-carousel__arrow, .uir-carousel__play, .uir-carousel__dot):focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-carousel__controls {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-8);
+    justify-content: center;
+  }
+
+  .uir-carousel__play {
+    block-size: var(--uir-space-28);
+    box-shadow: none;
+    font-size: var(--uir-icon-size-sm);
+    inline-size: var(--uir-space-28);
+  }
+
+  .uir-carousel__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* The button is large enough to press. The dot in it is drawn smaller. */
+  .uir-carousel__dot {
+    align-items: center;
+    appearance: none;
+    background: none;
+    block-size: var(--uir-space-24);
+    border: 0;
+    border-radius: var(--uir-radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    margin: 0;
+    min-inline-size: var(--uir-space-24);
+    padding: 0;
+  }
+
+  .uir-carousel__dot::before {
+    background-color: var(--uir-carousel-dot, var(--uir-border-strong));
+    block-size: var(--uir-space-8);
+    border-radius: var(--uir-radius-pill);
+    content: "";
+    inline-size: var(--uir-space-8);
+    transition:
+      background-color var(--uir-duration) var(--uir-easing),
+      inline-size var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-carousel__dot[aria-current]::before {
+    background-color: var(--uir-carousel-dot-current, var(--uir-primary));
+    inline-size: var(--uir-space-20);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-carousel__arrow,
+    .uir-carousel__play,
+    .uir-carousel__dot::before {
+      transition-duration: 0ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-carousel__dot::before {
+      background-color: CanvasText;
+    }
+
+    .uir-carousel__dot[aria-current]::before {
+      background-color: Highlight;
+    }
+  }
+
+  @media print {
+    .uir-carousel__viewport {
+      flex-wrap: wrap;
+      overflow: visible;
+    }
+
+    .uir-carousel :is(.uir-carousel__arrow, .uir-carousel__controls) {
+      display: none;
+    }
+  }
+}

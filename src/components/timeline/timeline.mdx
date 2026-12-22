@@ -1,0 +1,99 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TimelineStories from "./timeline.stories";
+
+<Meta of={TimelineStories} />
+
+# Timeline
+
+```tsx
+import { Timeline } from "uireload/components/timeline";
+```
+
+Events in order, each with a marker, a time and what happened.
+
+A secondary component, built on `Avatar`, `List` and `Text`.
+
+## Usage
+
+```tsx
+<Timeline
+  label="Order history"
+  items={[
+    { title: "Delivered", time: "Today, 14:30", dateTime: "2026-03-15T14:30", state: "current" },
+    { title: "Shipped", time: "Yesterday", dateTime: "2026-03-14" },
+    { title: "Ordered", time: "12 March", dateTime: "2026-03-12" },
+  ]}
+/>
+```
+
+- Items are shown in the order you give them.
+- `time` is what people read, and `dateTime` the same moment for machines.
+- `state` rings the marker of the current event, and leaves that of an upcoming one empty.
+- `icon` goes in the marker, and `marker` replaces it, such as with an `Avatar`.
+- `layout="split"` puts the time before the line, and `alternate` goes from side to side. Both look like `start` in a narrow place.
+- `content` takes anything: a list of changes, a picture, buttons.
+- For the steps of a task in progress, use `Stepper`. For messages to act on, use `NotificationList`.
+
+## Examples
+
+### Default
+
+What has happened, what is happening and what comes next.
+
+<Canvas of={TimelineStories.Default} />
+
+### Versions
+
+A version history: a number beside each title, and the changes under it.
+
+<Canvas of={TimelineStories.Versions} />
+
+### Alternate
+
+`layout="alternate"` goes from side to side when there is width for it.
+
+<Canvas of={TimelineStories.Alternate} />
+
+### Dots and markers
+
+Plain dots in small type, and faces in place of markers.
+
+<Canvas of={TimelineStories.DotsAndMarkers} />
+
+## Props
+
+<ArgTypes of={TimelineStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None of its own.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-timeline`
+- `.uir-timeline__time`
+- `.uir-timeline__item`
+- `.uir-timeline__rail`
+- `.uir-timeline__marker`
+- `.uir-timeline__copy`
+- `.uir-timeline__heading`
+- `.uir-timeline__title`
+- `.uir-timeline__description`
+- `.uir-timeline__content`
+
+`classNames` has a key for each of these parts: `root`, `item`, `rail`, `marker`, `copy`, `heading`, `title`, `time`, `description`, `content`.
+
+State is exposed as `data-dot`, `data-layout`, `data-size`, `data-state`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-timeline-gap`, `--uir-timeline-halo`, `--uir-timeline-line`, `--uir-timeline-marker-size`, `--uir-timeline-time-width`.
+
+## Accessibility
+
+- It is an ordered list, named by `label`.
+- The current event has `aria-current="step"`, and an upcoming one says so in words.
+- The markers are hidden from screen readers. Say in the title what an icon or a colour means.
+- Titles are not headings. Set `titleAs` if they belong to the page's outline.

@@ -17,7 +17,7 @@
  */
 
 import { createContext, useContext } from "react";
-import type { Context } from "react";
+import type { Context, ReactElement, ReactNode } from "react";
 
 /** Default props keyed by component name (`"Button"`, `"Select"`, …). */
 export type DefaultsMap = Readonly<Record<string, Readonly<Record<string, unknown>> | undefined>>;
@@ -54,4 +54,29 @@ export function useDefaultProps<P extends object>(name: string, props: P): P {
     if (value !== undefined) merged[key] = value;
   }
   return merged as P;
+}
+
+/**
+ * Gives the components named in `names` the same defaults, for everything inside.
+ *
+ * A group uses it to style its members. It goes on top of the app's own defaults, only for the props that
+ * are set, and a member's own props still win.
+ */
+export function MemberDefaults({
+  names,
+  props,
+  children,
+}: {
+  names: readonly string[];
+  props: Readonly<Record<string, unknown>>;
+  children: ReactNode;
+}): ReactElement {
+  const Defaults = getDefaultsContext();
+  const outer = useContext(Defaults);
+  const set = Object.fromEntries(Object.entries(props).filter(([, value]) => value !== undefined));
+  const value = {
+    ...outer,
+    ...Object.fromEntries(names.map((name) => [name, { ...outer[name], ...set }])),
+  };
+  return <Defaults.Provider value={value}>{children}</Defaults.Provider>;
 }

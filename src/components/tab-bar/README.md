@@ -9,21 +9,24 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                | Type                                                     | Default          | Notes                          |
-| ------------------- | -------------------------------------------------------- | ---------------- | ------------------------------ |
-| `label`             | `string`                                                 | —                | Accessible name for the bar.   |
-| `items`             | `readonly TabItem[]`                                     | —                | Required.                      |
-| `value`             | `string`                                                 | —                | Controlled. Not `null`.        |
-| `defaultValue`      | `string`                                                 | first selectable | Uncontrolled, mount only.      |
-| `onValueChange`     | `(value: string) => void`                                | —                |                                |
-| `lazy`              | `boolean`                                                | `false`          | Unmount the unselected panels. |
-| `orientation`       | `"horizontal" \| "vertical"`                             | `"horizontal"`   | Also selects the arrow axis.   |
-| `indicatorPosition` | `"auto" \| "block-end" \| "block-start" \| "inline-end"` | `"auto"`         |                                |
-| `scrollable`        | `boolean`                                                | `true`           |                                |
-| `activation`        | `"automatic" \| "automatic-activation" \| "manual"`      | `"automatic"`    | See below.                     |
-| `disabled`          | `boolean`                                                | `false`          |                                |
-| `className`         | `string`                                                 | —                |                                |
-| `ref`               | `Ref<HTMLDivElement>`                                    | —                | The `tablist`.                 |
+| Prop                | Type                                                     | Default          | Notes                                           |
+| ------------------- | -------------------------------------------------------- | ---------------- | ----------------------------------------------- |
+| `label`             | `string`                                                 | —                | Accessible name for the bar.                    |
+| `items`             | `readonly TabItem[]`                                     | —                | Required.                                       |
+| `value`             | `string`                                                 | —                | Controlled. Not `null`.                         |
+| `defaultValue`      | `string`                                                 | first selectable | Uncontrolled, mount only.                       |
+| `onValueChange`     | `(value: string) => void`                                | —                |                                                 |
+| `lazy`              | `boolean`                                                | `false`          | Unmount the unselected panels.                  |
+| `orientation`       | `"horizontal" \| "vertical"`                             | `"horizontal"`   | Also selects the arrow axis.                    |
+| `variant`           | `"underline" \| "pill"`                                  | `"underline"`    | `pill` raises the chosen tab in a tinted track. |
+| `size`              | `"sm" \| "md" \| "lg"`                                   | `"md"`           | Height and text size of the tabs.               |
+| `fullWidth`         | `boolean`                                                | `false`          | Shares the width between the tabs.              |
+| `indicatorPosition` | `"auto" \| "block-end" \| "block-start" \| "inline-end"` | `"auto"`         |                                                 |
+| `scrollable`        | `boolean`                                                | `true`           |                                                 |
+| `activation`        | `"automatic" \| "automatic-activation" \| "manual"`      | `"automatic"`    | See below.                                      |
+| `disabled`          | `boolean`                                                | `false`          |                                                 |
+| `className`         | `string`                                                 | —                |                                                 |
+| `ref`               | `Ref<HTMLDivElement>`                                    | —                | The `tablist`.                                  |
 
 ### `TabItem`
 
@@ -36,6 +39,14 @@ choice — is recorded in `docs/references.md`, which is not published.
 | `tone`      | `Tone`      | Per tab, not per bar.                     |
 | `textValue` | `string`    | When `label` is not plain text.           |
 | `panel`     | `ReactNode` | The panel this tab reveals.               |
+
+## Two looks
+
+`underline` marks the chosen tab with a line, and suits the sections of a page. `pill` puts the tabs in a tinted
+track and raises the chosen one, which suits a small area such as a card or a chart. The roles and the keys are
+the same. `indicatorPosition` does nothing on `pill`, which has no line.
+
+To choose a value without panels, use `ToggleButtonGroup`, which looks like `pill`.
 
 ## Manual activation is the default
 
@@ -142,7 +153,7 @@ with the tab _missing_ lies about what the section contains.
 
 ```
 .uir-tab-bar           the root; data-orientation, data-scrollable, data-indicator,
-                       data-tone, data-disabled
+                       data-variant, data-size, data-full-width, data-tone, data-disabled
 .uir-tab-bar__strip    role="tablist"; the scroll container
 .uir-tab-bar__tab      role="tab"; data-selected, data-focused, data-tone
 .uir-tab-bar__label    the tab's text; truncated
@@ -152,7 +163,7 @@ with the tab _missing_ lies about what the section contains.
 
 Component-local tokens: `--uir-tab-pad-inline`, `--uir-tab-pad-block`, `--uir-tab-indicator-size`,
 `--uir-tab-bar-border`, `--uir-tab-indicator`, `--uir-tab-text`, `--uir-tab-badge-fill`,
-`--uir-tab-badge-text`.
+`--uir-tab-badge-text`. For `pill`: `--uir-tab-bar-track`, `--uir-tab-bar-thumb`, `--uir-tab-bar-radius`.
 
 The selection indicator is a `::after` on the tab rather than a separate element, so it is always
 exactly as wide as the tab it marks and needs no measuring in JavaScript.

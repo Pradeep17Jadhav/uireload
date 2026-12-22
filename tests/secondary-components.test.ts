@@ -5,18 +5,33 @@ import { describe, expect, it } from "vitest";
 /** Components built from other components. They add layout, and take every design value from a token. */
 const SECONDARY = [
   "action-card",
+  "app-shell",
+  "breakdown-bar",
   "call-to-action",
+  "callout",
   "check-list",
   "confirm-dialog",
   "data-table",
   "empty-state",
   "feature-list",
   "filter-bar",
+  "key-value-list",
+  "media-feature",
   "metric-panel",
+  "notification-list",
   "page-footer",
+  "page-header",
+  "preset-slider",
+  "pricing-card",
   "section-header",
+  "setting-row",
   "stat-group",
   "step-cards",
+  "table-of-contents",
+  "theme-switch",
+  "timeline",
+  "user-menu",
+  "wizard",
 ];
 
 const read = (name: string, extension: string) =>

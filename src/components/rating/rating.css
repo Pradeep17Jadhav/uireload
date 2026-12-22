@@ -1,0 +1,108 @@
+/*
+ * Rating. Each star is an empty one with a full one on top, cut off at its share. The stars touch, with
+ * their gap as padding, so that a pointer is always on one of them.
+ */
+@layer uireload.components {
+  .uir-rating {
+    --_rating: var(--uir-icon-size-lg);
+
+    align-items: center;
+    box-sizing: border-box;
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-sm);
+    gap: var(--uir-space-6);
+    line-height: var(--uir-line-height-tight);
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  .uir-rating[data-size="sm"] {
+    --_rating: var(--uir-icon-size-sm);
+
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-rating[data-size="lg"] {
+    --_rating: var(--uir-space-32);
+
+    font-size: var(--uir-font-size-md);
+  }
+
+  .uir-rating__control {
+    border-radius: var(--uir-radius-sm);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-rating-size, var(--_rating));
+    outline: none;
+  }
+
+  .uir-rating__control[role="slider"] {
+    cursor: pointer;
+    min-block-size: var(--uir-space-24);
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .uir-rating__control:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-rating[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-rating[data-disabled] .uir-rating__control {
+    cursor: not-allowed;
+  }
+
+  .uir-rating__item {
+    align-items: center;
+    display: inline-flex;
+    padding-inline: var(--uir-rating-gap, var(--uir-space-1));
+    position: relative;
+  }
+
+  .uir-rating__empty {
+    color: var(--uir-rating-empty, var(--uir-border-strong));
+    display: inline-flex;
+  }
+
+  .uir-rating__filled {
+    align-items: center;
+    color: var(--uir-rating-filled, var(--uir-tone));
+    display: inline-flex;
+    inset-block: 0;
+    inset-inline-start: var(--uir-rating-gap, var(--uir-space-1));
+    max-inline-size: calc(100% - 2 * var(--uir-rating-gap, var(--uir-space-1)));
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .uir-rating__filled > * {
+    flex: none;
+  }
+
+  .uir-rating__filled:not([data-own]) svg {
+    fill: currentColor;
+  }
+
+  .uir-rating__value {
+    color: var(--uir-text);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  @media (forced-colors: active) {
+    .uir-rating__empty {
+      color: CanvasText;
+    }
+
+    .uir-rating__filled {
+      color: Highlight;
+    }
+  }
+}

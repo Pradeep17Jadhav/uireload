@@ -1,0 +1,74 @@
+import type { Meta, StoryObj } from "@storybook/react";
+
+import { TimeField } from "uireload/components/time-field";
+
+const row = { alignItems: "start", display: "flex", flexWrap: "wrap", gap: "1rem" } as const;
+
+const meta = {
+  title: "Components/TimeField",
+  component: TimeField,
+  args: { label: "Starts at", defaultValue: "09:30" },
+  argTypes: {
+    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    minuteStep: { control: { type: "number", min: 1, max: 30 } },
+  },
+} satisfies Meta<typeof TimeField>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** Type a time in any common form, such as `930` or `9.30`, or pick one. */
+export const Default: Story = {};
+
+/** `hour12` shows AM and PM. With a `locale` the clock follows the language. */
+export const TwelveHours: Story = {
+  render: (args) => (
+    <div style={row}>
+      <TimeField {...args} label="12 hours" hour12 locale="en-US" />
+      <TimeField {...args} label="German" locale="de-DE" />
+      <TimeField {...args} label="Korean" locale="ko-KR" />
+    </div>
+  ),
+};
+
+/** `min` and `max` limit what can be typed or picked. */
+export const Limits: Story = {
+  args: {
+    label: "Delivery",
+    defaultValue: null,
+    min: "08:00",
+    max: "18:00",
+    minuteStep: 15,
+    openTo: "12:00",
+    helperText: "Between 08:00 and 18:00",
+  },
+};
+
+/** `seconds` adds a third column, for logs and races. */
+export const Seconds: Story = {
+  args: { label: "Finished", defaultValue: "02:14:09", seconds: true },
+};
+
+/** The three sizes, and a field that is wrong, read-only or disabled. */
+export const SizesAndStates: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <div style={row}>
+        <TimeField {...args} label="Small" size="sm" />
+        <TimeField {...args} label="Medium" />
+        <TimeField {...args} label="Large" size="lg" />
+      </div>
+      <div style={row}>
+        <TimeField {...args} label="Invalid" invalid helperText="The office is closed" />
+        <TimeField {...args} label="Read-only" readOnly />
+        <TimeField {...args} label="Disabled" disabled />
+      </div>
+    </div>
+  ),
+};
+
+/** Right to left in the high contrast scheme. */
+export const HighContrastRtl: Story = {
+  args: { required: true },
+  globals: { scheme: "high-contrast", direction: "rtl" },
+};

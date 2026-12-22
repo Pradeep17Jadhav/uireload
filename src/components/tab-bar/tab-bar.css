@@ -308,6 +308,68 @@
    * selected. `forced-color-adjust: none` plus `Highlight` puts it back — `Highlight` is what a selected
    * item is in every one of these themes.
    */
+  /* ---- Sizes and width ------------------------------------------------- */
+
+  .uir-tab-bar[data-size="sm"] {
+    --uir-tab-pad-inline: var(--uir-control-pad-inline-sm);
+    --uir-tab-pad-block: var(--uir-control-pad-block-sm);
+  }
+
+  .uir-tab-bar[data-size="lg"] {
+    --uir-tab-pad-inline: var(--uir-control-pad-inline-lg);
+    --uir-tab-pad-block: var(--uir-control-pad-block-lg);
+  }
+
+  .uir-tab-bar[data-size="sm"] .uir-tab-bar__tab {
+    font-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-tab-bar[data-size="lg"] .uir-tab-bar__tab {
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  .uir-tab-bar[data-full-width] .uir-tab-bar__tab {
+    flex: 1 0 auto;
+    justify-content: center;
+  }
+
+  /* ---- Pill ------------------------------------------------------------ */
+
+  /* The same track and thumb as ToggleButtonGroup, because both switch between a few choices. */
+  .uir-tab-bar[data-variant="pill"] .uir-tab-bar__strip {
+    background-color: var(--uir-tab-bar-track, var(--uir-surface-sunken));
+    border: var(--uir-control-border-width) solid var(--uir-tab-bar-border);
+    border-radius: var(--uir-tab-bar-radius, var(--uir-radius-md));
+    gap: var(--uir-space-2);
+    justify-self: start;
+    max-inline-size: 100%;
+    padding: var(--uir-space-3);
+  }
+
+  .uir-tab-bar[data-variant="pill"][data-full-width] .uir-tab-bar__strip {
+    justify-self: stretch;
+  }
+
+  .uir-tab-bar[data-variant="pill"] .uir-tab-bar__tab {
+    border-radius: calc(var(--uir-tab-bar-radius, var(--uir-radius-md)) - var(--uir-space-3));
+    padding-block: calc(var(--uir-tab-pad-block) - var(--uir-space-3));
+  }
+
+  .uir-tab-bar[data-variant="pill"] .uir-tab-bar__tab::after {
+    content: none;
+  }
+
+  .uir-tab-bar[data-variant="pill"] .uir-tab-bar__tab:not([data-selected]) {
+    background-color: transparent;
+  }
+
+  .uir-tab-bar[data-variant="pill"] .uir-tab-bar__tab[data-selected] {
+    background-color: var(--uir-tab-bar-thumb, var(--uir-surface-raised));
+    box-shadow:
+      var(--uir-shadow-sm),
+      0 0 0 var(--uir-border-width) color-mix(in srgb, var(--uir-border) 70%, transparent);
+  }
+
   @media (forced-colors: active) {
     .uir-tab-bar__strip {
       border-color: CanvasText;

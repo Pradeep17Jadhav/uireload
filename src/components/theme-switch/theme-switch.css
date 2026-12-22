@@ -1,0 +1,7 @@
+/* ThemeSwitch. The controls bring their own look. This makes an option without text square. */
+@layer uireload.components {
+  .uir-theme-switch .uir-theme-switch__option.uir-button[aria-label] {
+    min-inline-size: var(--uir-theme-switch-option-size, var(--uir-space-32));
+    padding-inline: var(--uir-space-6);
+  }
+}

@@ -1,0 +1,96 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ToolbarStories from "./toolbar.stories";
+
+<Meta of={ToolbarStories} />
+
+# Toolbar
+
+```tsx
+import { Toolbar } from "uireload/components/toolbar";
+```
+
+A row of actions with arrow-key movement, where what does not fit moves into a menu.
+
+## Usage
+
+```tsx
+<Toolbar
+  label="File"
+  items={[
+    { id: "copy", label: "Copy", icon: <CopyOutlined /> },
+    { type: "separator" },
+    { id: "delete", label: "Delete", icon: <DeleteOutlined />, tone: "danger" },
+  ]}
+  onAction={run}
+/>
+```
+
+- Items are actions, separators, spacers that push the rest to the far end, and controls of your own (`type: "custom"`).
+- An action with an icon shows only that, and its `label` is its name and tooltip. `showLabel` writes it out.
+- `pressed` makes an action a switch. You keep the state. `items` make it open a menu.
+- Actions that do not fit move into a menu at the end, the last first. `overflow="never"` keeps one in view and `"always"` puts it in the menu. With `collapse={false}` the row wraps.
+- `frame` gives it a border or a fill.
+- For two to five buttons, use `ButtonGroup`. For links to pages, use `Navbar`.
+
+## Examples
+
+### Default
+
+Actions with text, one of them with a menu, and the main one at the far end.
+
+<Canvas of={ToolbarStories.Default} />
+
+### Switches
+
+Icons alone, with switches that stay on. Each icon takes its name from `label`.
+
+<Canvas of={ToolbarStories.Switches} />
+
+### Collapses
+
+What does not fit moves into a menu. Drag the corner to try it.
+
+<Canvas of={ToolbarStories.Collapses} />
+
+### Wraps
+
+`collapse={false}` lets the actions wrap instead.
+
+<Canvas of={ToolbarStories.Wraps} />
+
+## Props
+
+<ArgTypes of={ToolbarStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- The toolbar is one tab stop. `ArrowLeft` and `ArrowRight` move through it and around its ends, and `Home` and `End` go to the first and last.
+- `Enter` or `Space` runs the action. `ArrowDown` opens a menu.
+- A control of your own keeps its own keys and its place in the tab order.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-toolbar`
+- `.uir-toolbar__item`
+- `.uir-toolbar__slot`
+- `.uir-toolbar__custom`
+- `.uir-toolbar__spacer`
+- `.uir-toolbar__separator`
+- `.uir-toolbar__more`
+
+`classNames` has a key for each of these parts: `root`, `item`, `separator`, `spacer`, `custom`, `more`, `menu`.
+
+State is exposed as `data-collapse`, `data-frame`, `data-size`.
+
+Set these on the component or any ancestor: `--uir-toolbar-border`, `--uir-toolbar-fill`, `--uir-toolbar-gap`, `--uir-toolbar-pad`, `--uir-toolbar-radius`, `--uir-toolbar-separator`.
+
+## Accessibility
+
+- The root is a `toolbar`. Give it a `label`.
+- Disabled actions can still be reached, so that a screen reader finds them.
+- An action that is a switch has `aria-pressed`. In the menu it is a checkbox item.
+- A line with nothing on one side of it is left out.

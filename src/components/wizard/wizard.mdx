@@ -1,0 +1,107 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as WizardStories from "./wizard.stories";
+
+<Meta of={WizardStories} />
+
+# Wizard
+
+```tsx
+import { Wizard } from "uireload/components/wizard";
+```
+
+A task in steps, with the content of one step, a check before the next, and the buttons to move.
+
+A secondary component, built on `Alert`, `Button`, `Stepper` and `Text`.
+
+## Usage
+
+```tsx
+<Wizard
+  label="Create a workspace"
+  steps={[
+    {
+      id: "name",
+      label: "Name",
+      content: <NameFields />,
+      validate: () => name !== "" || "Give it a name",
+    },
+    { id: "review", label: "Review", content: <Summary /> },
+  ]}
+  onComplete={create}
+/>
+```
+
+- `validate` runs before the wizard goes on. Return `false` to stay, a text to stay and show it, or a promise for either.
+- `onComplete` runs after the last step. While its promise is pending the buttons wait, and a rejection shows `errorText`.
+- Steps that were visited stay in the page, hidden, so what was typed is kept and a form can read it.
+- `optional` adds "Skip". `disabled` leaves a step out.
+- `navigation="free"` lets people press any step. Going forward is still checked.
+- `orientation="vertical"` puts the steps beside the content when there is room.
+- `footerStart` holds a button such as "Save as draft".
+- To only show where people are, use `Stepper`.
+
+## Examples
+
+### Default
+
+Three steps. The first cannot be left empty, and the last button waits for the server.
+
+<Canvas of={WizardStories.Default} />
+
+### Vertical
+
+`orientation="vertical"` puts the steps beside the content, and `onCancel` adds a way out.
+
+<Canvas of={WizardStories.Vertical} />
+
+### Free with optional
+
+`navigation="free"` lets people press any step. An optional step has a "Skip" button.
+
+<Canvas of={WizardStories.FreeWithOptional} />
+
+### With error
+
+An error that came back from the server.
+
+<Canvas of={WizardStories.WithError} />
+
+## Props
+
+<ArgTypes of={WizardStories} />
+
+`className`, `style`, `ref` and native attributes reach the form. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Enter` in a field goes to the next step, as it submits a form.
+- With `navigation="free"`, the steps are buttons in the tab order.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-wizard`
+- `.uir-wizard__layout`
+- `.uir-wizard__steps`
+- `.uir-wizard__body`
+- `.uir-wizard__panel`
+- `.uir-wizard__heading`
+- `.uir-wizard__title`
+- `.uir-wizard__description`
+- `.uir-wizard__content`
+- `.uir-wizard__error`
+- `.uir-wizard__footer`
+- `.uir-wizard__actions`
+
+`classNames` has a key for each of these parts: `root`, `steps`, `panel`, `heading`, `title`, `description`, `content`, `error`, `footer`, `actions`.
+
+State is exposed as `data-orientation`.
+
+Set these on the component or any ancestor: `--uir-wizard-border`, `--uir-wizard-gap`, `--uir-wizard-steps-width`, `--uir-wizard-title-size`.
+
+## Accessibility
+
+- The focus moves to the name of the new step, so a screen reader reads where it is.
+- The error is an alert above the buttons, and is read out at once.
+- The root is a `form` named by `label`.

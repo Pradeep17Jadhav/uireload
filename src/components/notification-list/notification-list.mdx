@@ -1,0 +1,109 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as NotificationListStories from "./notification-list.stories";
+
+<Meta of={NotificationListStories} />
+
+# NotificationList
+
+```tsx
+import { NotificationList } from "uireload/components/notification-list";
+```
+
+A list of notifications: what happened, when, and whether it was read.
+
+A secondary component, built on `Avatar`, `Badge`, `Button`, `EmptyState`, `IconButton`, `List`, `Skeleton` and `Text`.
+
+## Usage
+
+```tsx
+<NotificationList
+  items={[
+    { id: "1", title: "Invoice 1042 was paid", time: "5 minutes ago", unread: true },
+    { id: "2", title: "Your export is ready", time: "Yesterday", href: "/exports/7" },
+  ]}
+  onRead={markAsRead}
+  onReadAll={markAllAsRead}
+  onDismiss={remove}
+/>
+```
+
+- The list does not change `items`. Do that in `onRead`, `onReadAll` and `onDismiss`.
+- Each callback also adds its button. Leave one out and its button is not there.
+- An item is a link with `href`, and a button with `onSelect`. Pressing an unread one also calls `onRead`.
+- `actions` hold buttons under the text, such as "Accept" and "Decline".
+- `group` puts a heading where the group changes: "Today", "Earlier".
+- `maxHeight` scrolls the list, for one in a `Popover`.
+- For a message that goes away, use `Toaster`.
+
+## Examples
+
+### Default
+
+Read and unread, in groups, with something to do for one of them.
+
+<Canvas of={NotificationListStories.Default} />
+
+### Interactive
+
+With the buttons that change the list. Dismiss a few, or mark them as read.
+
+<Canvas of={NotificationListStories.Interactive} />
+
+### Scrolling
+
+`maxHeight` makes the list scroll between the heading and the footer.
+
+<Canvas of={NotificationListStories.Scrolling} />
+
+### Loading and empty
+
+Loading, and with nothing in it.
+
+<Canvas of={NotificationListStories.LoadingAndEmpty} />
+
+## Props
+
+<ArgTypes of={NotificationListStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` goes through the items and their buttons.
+- After an item is marked as read or removed, the focus stays at the same place in the list.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-notification-list`
+- `.uir-notification-list__item`
+- `.uir-notification-list__media`
+- `.uir-notification-list__copy`
+- `.uir-notification-list__item-title`
+- `.uir-notification-list__description`
+- `.uir-notification-list__time`
+- `.uir-notification-list__row`
+- `.uir-notification-list__main`
+- `.uir-notification-list__tools`
+- `.uir-notification-list__actions`
+- `.uir-notification-list__header`
+- `.uir-notification-list__title`
+- `.uir-notification-list__header-actions`
+- `.uir-notification-list__loading`
+- `.uir-notification-list__list`
+- `.uir-notification-list__group`
+- `.uir-notification-list__footer`
+
+`classNames` has a key for each of these parts: `root`, `header`, `title`, `list`, `group`, `item`, `media`, `copy`, `item-title`, `description`, `time`, `actions`, `footer`.
+
+State is exposed as `data-scroll`, `data-unread`.
+
+Set these on the component or any ancestor: `--uir-notification-list-inset`, `--uir-notification-list-mark`, `--uir-notification-list-max-height`, `--uir-notification-list-unread`.
+
+## Accessibility
+
+- The root is a region named by the title. The number of unread items is read with it.
+- An unread item says so in words, and has a dot as well as a tint.
+- The buttons to mark and remove are described by the title of their item.
+- New items are not announced. Send a `toast` for one that cannot wait.

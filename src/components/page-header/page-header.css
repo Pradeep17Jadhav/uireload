@@ -1,0 +1,115 @@
+/* PageHeader. The actions wrap under the title by themselves, whatever the width they are given. */
+@layer uireload.components {
+  .uir-page-header {
+    --_title-size: var(--uir-font-size-2xl);
+    --_pad: var(--uir-space-20);
+
+    background-color: var(--uir-page-header-fill, transparent);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-10);
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--uir-page-header-pad, var(--_pad));
+  }
+
+  .uir-page-header[data-size="sm"] {
+    --_title-size: var(--uir-font-size-lg);
+    --_pad: var(--uir-space-12);
+  }
+
+  .uir-page-header[data-size="lg"] {
+    --_title-size: var(--uir-font-size-3xl);
+    --_pad: var(--uir-space-32);
+  }
+
+  .uir-page-header[data-divider] {
+    border-block-end: var(--uir-border-width) solid var(--uir-page-header-border, var(--uir-border));
+  }
+
+  .uir-page-header[data-sticky] {
+    background-color: var(--uir-page-header-fill, var(--uir-background));
+    inset-block-start: var(--uir-page-header-offset, 0);
+    position: sticky;
+    z-index: var(--uir-z-index-focus);
+  }
+
+  .uir-page-header__main {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-12);
+  }
+
+  .uir-page-header__back,
+  .uir-page-header__media {
+    flex: none;
+  }
+
+  /* The arrow points back: to the start of the line, in either direction. */
+  .uir-page-header__back:dir(ltr) svg {
+    transform: scaleX(-1);
+  }
+
+  .uir-page-header__copy {
+    display: flex;
+    flex: 1 1 var(--uir-size-xs);
+    flex-direction: column;
+    gap: var(--uir-space-4);
+    min-inline-size: 0;
+  }
+
+  .uir-page-header__heading {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4) var(--uir-space-12);
+    min-block-size: var(--uir-control-height-md);
+  }
+
+  .uir-page-header .uir-page-header__title.uir-text {
+    font-family: var(--uir-font-family-heading);
+    font-size: var(--uir-page-header-title-size, var(--_title-size));
+    font-weight: var(--uir-font-weight-bold);
+    letter-spacing: var(--uir-heading-letter-spacing);
+    line-height: var(--uir-line-height-tight);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-page-header__status {
+    align-items: center;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-6);
+  }
+
+  .uir-page-header .uir-page-header__description.uir-text {
+    font-size: var(--uir-font-size-sm);
+    max-inline-size: var(--uir-page-header-measure, var(--uir-measure-wide));
+    text-wrap: pretty;
+  }
+
+  .uir-page-header .uir-page-header__meta.uir-text {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--uir-font-size-xs);
+    gap: var(--uir-space-4) var(--uir-space-12);
+  }
+
+  .uir-page-header__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    max-inline-size: 100%;
+  }
+
+  .uir-page-header__content {
+    min-inline-size: 0;
+  }
+}

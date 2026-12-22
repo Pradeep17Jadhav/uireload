@@ -31,7 +31,7 @@ recorded in `docs/references.md`, which is not published.
 | `className`           | `string`                        | —          |                                                                               |
 | `ref`                 | `Ref<HTMLDivElement>`           | —          |                                                                               |
 
-`MenuItem` is `{ id, label, role?, checked?, disabled?, icon?, description?, closeOnSelect?, onSelect? }`.
+`MenuItem` is `{ id, label, role?, checked?, disabled?, icon?, description?, closeOnSelect?, items?, onSelect? }`.
 A separator is `{ type: "separator" }`.
 
 ## The trigger is the consumer's button, and the menu completes it
@@ -67,6 +67,8 @@ copy-paste to get wrong. Do **not** set them yourself as well — the menu owns 
 | `ArrowDown` / `ArrowUp`    | Next / previous row, wrapping.         |
 | `Home` / `End`             | First / last row.                      |
 | Any printable character    | Move to the next row starting with it. |
+| `ArrowRight`               | Open the submenu of the focused row.   |
+| `ArrowLeft`                | Close the submenu, back to its row.    |
 | `Escape`                   | Close and return focus to the trigger. |
 | `Tab`                      | **Close**, then move on.               |
 | `Ctrl`/`Cmd`/`Alt` + Arrow | **Nothing.** Declined, see below.      |
@@ -75,9 +77,21 @@ copy-paste to get wrong. Do **not** set them yourself as well — the menu owns 
 and Tab leaves. Letting Tab walk the rows would put the user in a list they then have to Tab _out_ of one row
 at a time, which is not what Tab means anywhere else.
 
-**Modified arrows are declined.** `Ctrl`/`Cmd` + Arrow is the conventional "open the submenu" chord and
-`Alt` + Arrow is a browser navigation chord, so treating either as "next row" would steal a shortcut the page
-may legitimately own. The shared roving-focus helper stays generic; each component decides.
+`ArrowRight` and `ArrowLeft` swap in a right-to-left page, where submenus open to the left.
+
+**Modified arrows are declined.** `Alt` + Arrow is a browser navigation chord and `Ctrl`/`Cmd` + Arrow may be
+the page's own, so treating either as "next row" would steal a shortcut. The shared roving-focus helper stays generic; each component decides.
+
+## Submenus
+
+An item with `items` of its own opens a menu beside its row, on hover, on a press, on `Enter` or on the arrow
+key that points at it. `onAction` reports the rows of every level, so each `id` has to be unique in all of them.
+Choosing a row closes every level.
+
+The pointer may cross other rows on its way to the submenu: the open one stays for a moment. On a narrow screen
+the submenu moves over its parent when there is no room beside it.
+
+One level of submenu is easy to follow. With two, a dialog or a page is nearly always better.
 
 ## Checkable items do not close the menu
 
@@ -140,11 +154,12 @@ characters cycle — typing `s` three times over "Save / Share / Sign out" reach
 ```
 .uir-menu               the surface; role=menu, data-placement
 .uir-menu__item         one row; role=menuitem*, data-checked, data-disabled,
-                        data-menu-id
+                        data-open, data-menu-id
 .uir-menu__icon         leading adornment; aria-hidden
 .uir-menu__label        the label
 .uir-menu__description   secondary text
 .uir-menu__check        the tick; CSS-drawn, aria-hidden
+.uir-menu__chevron      the arrow of a row with a submenu; aria-hidden
 .uir-menu__separator    role=separator, no tab stop
 ```
 
@@ -166,6 +181,7 @@ The tick and the check column are CSS-drawn from two borders, so both mirror in 
 - `aria-haspopup="menu"` and `aria-expanded` written onto the anchor.
 - Item roles `menuitem`, `menuitemcheckbox`, `menuitemradio`, with `aria-checked` where required and
   `aria-disabled` where disabled.
+- A row with a submenu has `aria-haspopup="menu"` and `aria-expanded`, and the submenu is named after it.
 - Separators are `role="separator"` with no tab stop; a focusable divider is a row the user can land on and
   cannot use.
 - Nothing renders at all when closed. A menu left in the DOM is still reachable by Tab in some assistive
@@ -177,14 +193,8 @@ The tick and the check column are CSS-drawn from two borders, so both mirror in 
 
 ## Gaps
 
-- **Submenus.** Not implemented. A parent item would need `aria-haspopup` and `aria-expanded` of its own plus a
-  second surface, and the pattern's Right/Left Arrow behaviour only makes sense for a menubar or a submenu —
-  the Menubar pattern describes menus opened from a menu button as not acting on Right Arrow at all. Submenus
-  are recorded here rather than half-built.
 - **A menubar.** `role="menubar"` is a different widget with a different keyboard contract: Tab moves _into_
   it, and Left/Right move between its items. Not this component.
-- **Typeahead across submenus.** Only the open menu's rows are searched, which is what the single-level
-  pattern describes.
 - **A `menu`-level focus failure mode.** There is no re-focus retry if the surface is replaced mid-open; the
   menu re-focuses on the next open.
 
@@ -197,6 +207,7 @@ of it, so the library's own rules still apply and yours win by coming later or b
 | ---------------- | ------------------------ |
 | `root`           | `.uir-menu`              |
 | `check`          | `.uir-menu__check`       |
+| `chevron`        | `.uir-menu__chevron`     |
 | `description`    | `.uir-menu__description` |
 | `icon`           | `.uir-menu__icon`        |
 | `item`           | `.uir-menu__item`        |

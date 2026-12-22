@@ -1,0 +1,138 @@
+/* KeyValueList. */
+@layer uireload.components {
+  .uir-key-value-list {
+    --_font-size: var(--uir-font-size-sm);
+    --_pad: var(--uir-space-6);
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    column-gap: var(--uir-key-value-list-gap, var(--uir-space-32));
+    container-type: inline-size;
+    display: grid;
+    font-family: var(--uir-font-family);
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: 100%;
+    margin: 0;
+  }
+
+  .uir-key-value-list[data-size="sm"] {
+    --_font-size: var(--uir-font-size-xs);
+    --_pad: var(--uir-space-4);
+  }
+
+  .uir-key-value-list[data-size="lg"] {
+    --_font-size: var(--uir-font-size-md);
+    --_pad: var(--uir-space-10);
+  }
+
+  .uir-key-value-list[data-columns="2"] {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--uir-key-value-list-item-min, var(--uir-size-xs))), 1fr)
+    );
+  }
+
+  .uir-key-value-list[data-columns="3"] {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--uir-key-value-list-item-min, var(--uir-size-2xs))), 1fr)
+    );
+  }
+
+  .uir-key-value-list__item {
+    align-items: baseline;
+    display: flex;
+    gap: var(--uir-space-2) var(--uir-space-16);
+    justify-content: space-between;
+    min-inline-size: 0;
+    padding-block: var(--uir-key-value-list-pad, var(--_pad));
+  }
+
+  .uir-key-value-list[data-dividers] .uir-key-value-list__item:not([data-total], :last-child) {
+    border-block-end: var(--uir-border-width) solid
+      var(--uir-key-value-list-divider, var(--uir-border));
+  }
+
+  .uir-key-value-list[data-layout="columns"] .uir-key-value-list__item {
+    display: grid;
+    grid-template-columns: var(--uir-key-value-list-label-width, 2fr) 3fr;
+  }
+
+  .uir-key-value-list[data-layout="stacked"] .uir-key-value-list__item {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .uir-key-value-list .uir-key-value-list__label.uir-text {
+    align-items: baseline;
+    color: var(--uir-key-value-list-label, var(--uir-text-muted));
+    display: flex;
+    font-size: var(--_font-size);
+    gap: var(--uir-space-8);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Out of the baseline, which is the text's, so that the value lines up with the label. */
+  .uir-key-value-list__icon {
+    align-items: center;
+    align-self: flex-start;
+    block-size: calc(1em * var(--uir-line-height));
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-sm);
+  }
+
+  .uir-key-value-list__description {
+    display: block;
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-key-value-list .uir-key-value-list__value.uir-text {
+    align-items: baseline;
+    color: var(--uir-key-value-list-value, var(--uir-text));
+    display: flex;
+    font-size: var(--_font-size);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
+    gap: var(--uir-space-8);
+    margin: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-key-value-list__item[data-tone] .uir-key-value-list__value.uir-text {
+    color: var(--uir-tone-text);
+  }
+
+  .uir-key-value-list[data-layout="between"] .uir-key-value-list__value.uir-text {
+    text-align: end;
+  }
+
+  .uir-key-value-list__action {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .uir-key-value-list__item[data-total] {
+    border-block-start: var(--uir-border-width) solid
+      var(--uir-key-value-list-divider, var(--uir-border));
+    grid-column: 1 / -1;
+    margin-block-start: var(--_pad);
+    padding-block-start: var(--uir-space-12);
+  }
+
+  .uir-key-value-list__item[data-total]
+    :is(.uir-key-value-list__label, .uir-key-value-list__value).uir-text {
+    color: var(--uir-text);
+    font-size: var(--uir-font-size-md);
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  /* Two columns of text need room. Without it the value goes under its label. */
+  @container (max-width: 20rem) {
+    .uir-key-value-list[data-layout="columns"] .uir-key-value-list__item {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

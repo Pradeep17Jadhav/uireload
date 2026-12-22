@@ -1,0 +1,148 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+import { FormField } from "uireload/components/form-field";
+import { TimeField } from "uireload/components/time-field";
+
+const open = async () => {
+  await userEvent.click(screen.getByRole("button", { name: "Choose time" }));
+  return screen.findByRole("dialog", { name: "Choose time" });
+};
+
+describe("TimeField", () => {
+  it("shows its value on either clock and sends the 24-hour one", () => {
+    const { container, rerender } = render(<TimeField label="At" value="14:05" name="at" />);
+    expect(screen.getByLabelText("At")).toHaveValue("14:05");
+    rerender(<TimeField label="At" value="14:05" name="at" hour12 locale="en-US" />);
+    expect(screen.getByLabelText("At")).toHaveValue("2:05 PM");
+    rerender(<TimeField label="At" value="14:05" name="at" locale="en-US" />);
+    expect(screen.getByLabelText("At")).toHaveValue("2:05 PM");
+    expect(container.querySelector<HTMLInputElement>("input[type=hidden]")?.value).toBe("14:05");
+  });
+
+  it("reports a typed time once it is whole, and only once", async () => {
+    const onValueChange = vi.fn();
+    render(<TimeField label="At" onValueChange={onValueChange} />);
+    const input = screen.getByLabelText("At");
+    await userEvent.type(input, "9:45");
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith("09:45");
+    await userEvent.tab();
+    expect(onValueChange).toHaveBeenCalledOnce();
+    expect(input).toHaveValue("09:45");
+  });
+
+  it("clears to null", async () => {
+    const onValueChange = vi.fn();
+    render(<TimeField label="At" defaultValue="10:00" onValueChange={onValueChange} />);
+    await userEvent.clear(screen.getByLabelText("At"));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+  });
+
+  it("says what is wrong after leaving, not while typing", async () => {
+    const onValueChange = vi.fn();
+    render(<TimeField label="At" min="09:00" max="17:00" onValueChange={onValueChange} />);
+    const input = screen.getByLabelText("At");
+    await userEvent.type(input, "7:30");
+    expect(input).not.toHaveAttribute("aria-invalid");
+    await userEvent.tab();
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAccessibleDescription("Choose a time between 09:00 and 17:00");
+    await userEvent.clear(input);
+    await userEvent.type(input, "soon{Enter}");
+    expect(input).toHaveAccessibleDescription("Enter a time such as 14:30");
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("follows a value that changes from outside while typing", async () => {
+    const { rerender } = render(<TimeField label="At" value="10:00" />);
+    await userEvent.type(screen.getByLabelText("At"), "x");
+    rerender(<TimeField label="At" value="11:00" />);
+    expect(screen.getByLabelText("At")).toHaveValue("11:00");
+  });
+
+  it("picks from columns with the mouse, and stays open for the next column", async () => {
+    const onValueChange = vi.fn();
+    render(<TimeField label="At" minuteStep={15} onValueChange={onValueChange} />);
+    const dialog = await open();
+    await userEvent.click(
+      within(within(dialog).getByRole("listbox", { name: "Hours" })).getByText("16")
+    );
+    expect(onValueChange).toHaveBeenLastCalledWith("16:00");
+    const minutes = within(dialog).getByRole("listbox", { name: "Minutes" });
+    expect(within(minutes).getAllByRole("option")).toHaveLength(4);
+    await userEvent.click(within(minutes).getByText("45"));
+    expect(onValueChange).toHaveBeenLastCalledWith("16:45");
+    expect(screen.getByLabelText("At")).toHaveValue("16:45");
+  });
+
+  it("works with the keyboard alone, and mirrors the columns in right-to-left", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <TimeField
+        label="At"
+        defaultValue="09:00"
+        hour12
+        locale="en-US"
+        onValueChange={onValueChange}
+      />
+    );
+    await user.click(screen.getByLabelText("At"));
+    await user.keyboard("{Alt>}{ArrowDown}{/Alt}");
+    const dialog = await screen.findByRole("dialog");
+    const selected = (name: string) =>
+      within(within(dialog).getByRole("listbox", { name })).getByRole("option", { selected: true });
+    expect(selected("Hours")).toHaveFocus();
+    await user.keyboard("{ArrowDown}{ArrowRight}{ArrowUp}{ArrowRight}{ArrowDown}");
+    expect(onValueChange.mock.calls.map(([time]) => time as string)).toEqual([
+      "10:00",
+      "10:55",
+      "22:55",
+    ]);
+    expect(selected("AM or PM")).toHaveFocus();
+    dialog.dir = "rtl";
+    await user.keyboard("{ArrowRight}");
+    expect(selected("Minutes")).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByLabelText("At")).toHaveFocus();
+    expect(screen.getByLabelText("At")).toHaveValue("10:55 PM");
+  });
+
+  it("keeps the picker inside the limits", async () => {
+    const onValueChange = vi.fn();
+    render(<TimeField label="At" min="09:20" max="17:10" onValueChange={onValueChange} />);
+    const dialog = await open();
+    const hours = within(dialog).getByRole("listbox", { name: "Hours" });
+    expect(within(hours).getByText("08")).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(within(hours).getByText("08"));
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.click(within(hours).getByText("09"));
+    expect(onValueChange).toHaveBeenLastCalledWith("09:20");
+    await userEvent.click(within(hours).getByText("17"));
+    expect(onValueChange).toHaveBeenLastCalledWith("17:10");
+  });
+
+  it("does not open or change while it is read-only or disabled", async () => {
+    const { rerender } = render(<TimeField label="At" readOnly />);
+    await userEvent.click(screen.getByLabelText("At"));
+    fireEvent.keyDown(screen.getByLabelText("At"), { key: "ArrowDown", altKey: true });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    rerender(<TimeField label="At" disabled />);
+    expect(screen.getByRole("button")).toBeDisabled();
+  });
+
+  it("reads the FormField around it, and its own props win", () => {
+    render(
+      <FormField label="Opens" helperText="Local time" required invalid>
+        <TimeField disabled />
+      </FormField>
+    );
+    const input = screen.getByRole("textbox", { name: /Opens/ });
+    expect(input).toHaveAccessibleDescription("Local time");
+    expect(input).toBeRequired();
+    expect(input).toBeDisabled();
+    expect(input).toHaveAttribute("aria-invalid", "true");
+  });
+});

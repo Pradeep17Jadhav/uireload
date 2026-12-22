@@ -1,0 +1,75 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ExpandableTextStories from "./expandable-text.stories";
+
+<Meta of={ExpandableTextStories} />
+
+# ExpandableText
+
+```tsx
+import { ExpandableText } from "uireload/components/expandable-text";
+```
+
+Text that is cut off after a few lines, with "Show more" to read the rest.
+
+## Usage
+
+```tsx
+<ExpandableText lines={2}>{review.text}</ExpandableText>
+```
+
+- The button is there only when the text does not fit, and it is measured again when the width changes.
+- `fade` fades the last line in place of the dots.
+- `hideLess` takes the button away once everything is shown.
+- `as="p"` makes the text a paragraph. By default it is a `div`, which can hold several.
+- When the rest is on another page, use `Text` with `lines`. For content that is hidden as a whole, use `Collapse`.
+
+## Examples
+
+### Default
+
+Three lines, and a button for the rest.
+
+<Canvas of={ExpandableTextStories.Default} />
+
+### Fade
+
+`fade` in place of dots, after two lines, with a text of its own on the button.
+
+<Canvas of={ExpandableTextStories.Fade} />
+
+### Short
+
+Text that fits gets no button.
+
+<Canvas of={ExpandableTextStories.Short} />
+
+## Props
+
+<ArgTypes of={ExpandableTextStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` goes to the button, and `Enter` or `Space` presses it.
+- Moving the focus to a link in the hidden part shows all of the text.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-expandable-text`
+- `.uir-expandable-text__content`
+- `.uir-expandable-text__toggle`
+
+`classNames` has a key for each of these parts: `root`, `content`, `toggle`.
+
+State is exposed as `data-expanded`, `data-fade`.
+
+Set these on the component or any ancestor: `--uir-expandable-text-lines`, `--uir-expandable-text-toggle`.
+
+## Accessibility
+
+- All of the text is in the page, so a screen reader and a search in the page find it.
+- The button has `aria-expanded`.
+- With `hideLess` the focus moves to the text when the button goes.

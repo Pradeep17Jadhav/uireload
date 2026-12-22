@@ -1,0 +1,85 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as MediaFeatureStories from "./media-feature.stories";
+
+<Meta of={MediaFeatureStories} />
+
+# MediaFeature
+
+```tsx
+import { MediaFeature } from "uireload/components/media-feature";
+```
+
+Features with a picture beside the text, from side to side.
+
+A secondary component, built on `CheckList` and `Text`.
+
+## Usage
+
+```tsx
+<MediaFeature
+  items={[
+    {
+      title: "See where the money goes",
+      description: "Every payment is sorted for you.",
+      points: ["By category", "By month"],
+      media: <img src="/spending.png" alt="A chart of spending by category" />,
+    },
+  ]}
+/>
+```
+
+- `media` takes a picture, a video or a live example.
+- `mediaSide` puts it on one side, or changes with each row.
+- `points` are a `CheckList`, and `actions` hold a button or a link.
+- In a narrow place the picture goes under its text.
+- For many short points with an icon, use `FeatureList`.
+
+## Examples
+
+### Default
+
+The pictures change sides with each row.
+
+<Canvas of={MediaFeatureStories.Default} />
+
+### One side
+
+`mediaSide="start"` keeps them on one side, and `size="sm"` suits a page inside an app.
+
+<Canvas of={MediaFeatureStories.OneSide} />
+
+## Props
+
+<ArgTypes of={MediaFeatureStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None of its own.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-media-feature`
+- `.uir-media-feature__row`
+- `.uir-media-feature__copy`
+- `.uir-media-feature__eyebrow`
+- `.uir-media-feature__title`
+- `.uir-media-feature__description`
+- `.uir-media-feature__points`
+- `.uir-media-feature__actions`
+- `.uir-media-feature__media`
+
+`classNames` has a key for each of these parts: `root`, `row`, `media`, `copy`, `eyebrow`, `title`, `description`, `points`, `actions`.
+
+State is exposed as `data-align`, `data-media`, `data-size`.
+
+Set these on the component or any ancestor: `--uir-media-feature-column-gap`, `--uir-media-feature-eyebrow`, `--uir-media-feature-gap`, `--uir-media-feature-radius`, `--uir-media-feature-title-size`.
+
+## Accessibility
+
+- The text comes first in the page, also when the picture is before it on the screen.
+- Give a picture an `alt`, or an empty one if it only decorates.
+- The titles are `h3`. Set `titleAs` to the rank the page needs.

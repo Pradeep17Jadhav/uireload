@@ -1,0 +1,173 @@
+/*
+ * AppShell. A grid as tall as the frame, where only the page, the sidebar and the aside scroll.
+ *
+ * The sidebar is hidden, and its button shown, under the width named in `data-collapse-below`. A media
+ * query cannot read a variable, so there is one block for each.
+ */
+@layer uireload.components {
+  .uir-app-shell {
+    background-color: var(--uir-app-shell-fill, var(--uir-background));
+    block-size: var(--uir-app-shell-height, 100%);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: grid;
+    font-family: var(--uir-font-family);
+    grid-template-areas:
+      "header header header"
+      "sidebar main aside"
+      "sidebar footer aside";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    inline-size: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .uir-app-shell[data-span="sidebar"] {
+    grid-template-areas:
+      "sidebar header header"
+      "sidebar main aside"
+      "sidebar footer aside";
+  }
+
+  .uir-app-shell__skip-link:focus {
+    background-color: var(--uir-surface-raised);
+    border-radius: var(--uir-radius-md);
+    box-shadow: var(--uir-shadow-lg);
+    inset-block-start: var(--uir-space-8);
+    inset-inline-start: var(--uir-space-8);
+    padding: var(--uir-space-8) var(--uir-space-12);
+    position: absolute;
+    z-index: var(--uir-z-index-overlay);
+  }
+
+  .uir-app-shell__header {
+    align-items: center;
+    background-color: var(--uir-app-shell-header-fill, var(--uir-surface));
+    border-block-end: var(--uir-border-width) solid var(--uir-app-shell-border, var(--uir-border));
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--uir-space-8);
+    grid-area: header;
+    min-block-size: var(--uir-app-shell-header-height, var(--uir-space-56));
+    min-inline-size: 0;
+    padding-block: var(--uir-space-8);
+    padding-inline: var(--uir-space-16);
+  }
+
+  .uir-app-shell__header-content {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--uir-space-12);
+    min-inline-size: 0;
+  }
+
+  .uir-app-shell__sidebar {
+    display: flex;
+    grid-area: sidebar;
+    min-block-size: 0;
+    overflow: hidden auto;
+  }
+
+  .uir-app-shell__main {
+    grid-area: main;
+    min-inline-size: 0;
+    outline: none;
+    overflow: auto;
+  }
+
+  .uir-app-shell[data-padded] .uir-app-shell__main {
+    padding: var(--uir-app-shell-pad, var(--uir-space-24));
+  }
+
+  .uir-app-shell__aside {
+    border-inline-start: var(--uir-border-width) solid
+      var(--uir-app-shell-border, var(--uir-border));
+    box-sizing: border-box;
+    grid-area: aside;
+    inline-size: var(--uir-app-shell-aside-width, var(--uir-size-sm));
+    overflow: hidden auto;
+    padding: var(--uir-space-16);
+  }
+
+  .uir-app-shell__footer {
+    background-color: var(--uir-app-shell-header-fill, var(--uir-surface));
+    border-block-start: var(--uir-border-width) solid var(--uir-app-shell-border, var(--uir-border));
+    grid-area: footer;
+    min-inline-size: 0;
+    padding-block: var(--uir-space-8);
+    padding-inline: var(--uir-space-16);
+  }
+
+  .uir-app-shell .uir-app-shell__nav-toggle.uir-button {
+    display: none;
+  }
+
+  /* The sidebar brings its own space, and fills the drawer. */
+  .uir-app-shell__drawer .uir-drawer__body {
+    padding: 0;
+  }
+
+  .uir-app-shell__drawer .uir-side-nav {
+    border-inline-end: 0;
+    inline-size: 100%;
+  }
+
+  @media (max-width: 599.98px) {
+    .uir-app-shell[data-collapse-below="sm"] :is(.uir-app-shell__sidebar, .uir-app-shell__aside) {
+      display: none;
+    }
+
+    .uir-app-shell[data-collapse-below="sm"] .uir-app-shell__nav-toggle.uir-button {
+      display: inline-flex;
+    }
+
+    .uir-app-shell[data-padded] .uir-app-shell__main {
+      padding: var(--uir-app-shell-pad, var(--uir-space-16));
+    }
+  }
+
+  @media (max-width: 899.98px) {
+    .uir-app-shell[data-collapse-below="md"] :is(.uir-app-shell__sidebar, .uir-app-shell__aside) {
+      display: none;
+    }
+
+    .uir-app-shell[data-collapse-below="md"] .uir-app-shell__nav-toggle.uir-button {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    .uir-app-shell[data-collapse-below="lg"] :is(.uir-app-shell__sidebar, .uir-app-shell__aside) {
+      display: none;
+    }
+
+    .uir-app-shell[data-collapse-below="lg"] .uir-app-shell__nav-toggle.uir-button {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 1535.98px) {
+    .uir-app-shell[data-collapse-below="xl"] :is(.uir-app-shell__sidebar, .uir-app-shell__aside) {
+      display: none;
+    }
+
+    .uir-app-shell[data-collapse-below="xl"] .uir-app-shell__nav-toggle.uir-button {
+      display: inline-flex;
+    }
+  }
+
+  /* On paper the page is as long as it needs to be. */
+  @media print {
+    .uir-app-shell {
+      block-size: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .uir-app-shell :is(.uir-app-shell__sidebar, .uir-app-shell__header) {
+      display: none;
+    }
+  }
+}

@@ -633,3 +633,122 @@ describe("Menu: staying open", () => {
     expect(onSelect).toHaveBeenCalledTimes(2);
   });
 });
+
+describe("Menu submenus", () => {
+  const nested = [
+    { id: "rename", label: "Rename" },
+    {
+      id: "move",
+      label: "Move to",
+      items: [
+        { id: "inbox", label: "Inbox" },
+        {
+          id: "archive",
+          label: "Archive",
+          items: [{ id: "2026", label: "This year" }],
+        },
+      ],
+    },
+    { id: "locked", label: "Locked", disabled: true, items: [{ id: "never", label: "Never" }] },
+  ];
+
+  function Files({
+    onAction,
+    onOpenChange,
+  }: {
+    onAction?: (id: string) => void;
+    onOpenChange?: (open: boolean) => void;
+  }) {
+    const anchor = useRef<HTMLButtonElement>(null);
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <button ref={anchor} onClick={() => setOpen(true)}>
+          File
+        </button>
+        <Menu
+          label="File"
+          anchor={anchor}
+          open={open}
+          onOpenChange={(next) => {
+            setOpen(next);
+            onOpenChange?.(next);
+          }}
+          items={nested}
+          onAction={onAction}
+        />
+      </>
+    );
+  }
+  const openFile = async () => {
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "File" }));
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Rename" })).toHaveFocus());
+    return user;
+  };
+
+  it("opens towards the submenu and goes back with the arrows, and mirrors them", async () => {
+    render(<Files />);
+    const user = await openFile();
+    await user.keyboard("{ArrowDown}");
+    const move = screen.getByRole("menuitem", { name: "Move to" });
+    expect(move).toHaveAttribute("aria-haspopup", "menu");
+    expect(move).toHaveAttribute("aria-expanded", "false");
+    await user.keyboard("{ArrowRight}");
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Inbox" })).toHaveFocus());
+    expect(move).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("menu", { name: "Move to" })).toBeInTheDocument();
+    await user.keyboard("{ArrowLeft}");
+    expect(move).toHaveFocus();
+    expect(move).toHaveAttribute("aria-expanded", "false");
+
+    screen.getByRole("menu", { name: "File" }).dir = "rtl";
+    await user.keyboard("{ArrowRight}");
+    expect(screen.queryByRole("menu", { name: "Move to" })).toBeNull();
+    await user.keyboard("{ArrowLeft}");
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Inbox" })).toHaveFocus());
+  });
+
+  it("closes one level with Escape, and every level after an action", async () => {
+    const onAction = vi.fn();
+    const onOpenChange = vi.fn();
+    render(<Files onAction={onAction} onOpenChange={onOpenChange} />);
+    const user = await openFile();
+    await user.keyboard("m{Enter}");
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Inbox" })).toHaveFocus());
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("menuitem", { name: "Move to" })).toHaveFocus();
+    await user.keyboard("{ArrowRight}");
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "Inbox" })).toHaveFocus());
+    await user.keyboard("{ArrowDown}{ArrowRight}");
+    await waitFor(() => expect(screen.getByRole("menuitem", { name: "This year" })).toHaveFocus());
+    expect(onAction).not.toHaveBeenCalled();
+    await user.keyboard("{Enter}");
+    expect(onAction).toHaveBeenCalledExactlyOnceWith("2026");
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+    expect(screen.getByRole("button", { name: "File" })).toHaveFocus();
+  });
+
+  it("opens on hover without taking focus, and on click with it", async () => {
+    render(<Files />);
+    const user = await openFile();
+    await user.hover(screen.getByRole("menuitem", { name: "Move to" }));
+    expect(await screen.findByRole("menuitem", { name: "Inbox" })).not.toHaveFocus();
+    await user.click(screen.getByRole("menuitem", { name: "Move to" }));
+    expect(screen.getByRole("menuitem", { name: "Inbox" })).toHaveFocus();
+    await user.click(screen.getByRole("menuitem", { name: "Inbox" }));
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("closes everything on a press outside, and leaves a disabled row closed", async () => {
+    render(<Files />);
+    const user = await openFile();
+    await user.click(screen.getByRole("menuitem", { name: "Locked" }));
+    expect(screen.getAllByRole("menu")).toHaveLength(1);
+    await user.click(screen.getByRole("menuitem", { name: "Move to" }));
+    expect(screen.getAllByRole("menu")).toHaveLength(2);
+    await user.click(document.body);
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+});

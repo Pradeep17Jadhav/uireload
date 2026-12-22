@@ -156,6 +156,23 @@
     translate: 0 calc(var(--uir-space-1) * -1);
   }
 
+  .uir-menu__chevron {
+    color: var(--uir-menu-muted);
+    display: inline-flex;
+    font-size: var(--uir-icon-size-sm);
+    grid-area: check;
+    margin-inline: var(--uir-space-8) calc(var(--uir-space-4) * -1);
+  }
+
+  .uir-menu__chevron:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  /* The row stays lit while its submenu is open, so the path back is clear. */
+  .uir-menu__item[data-open] {
+    background-color: var(--uir-menu-hover, var(--uir-neutral-soft));
+  }
+
   .uir-menu__separator {
     background-color: var(--uir-menu-border);
     block-size: var(--uir-border-width);
@@ -181,6 +198,7 @@
     }
 
     .uir-menu__item[data-checked],
+    .uir-menu__item[data-open],
     .uir-menu__item:focus-visible {
       background-color: Highlight;
       color: HighlightText;

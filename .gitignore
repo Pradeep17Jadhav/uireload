@@ -18,6 +18,7 @@ yarn-error.log*
 # Build output
 node_modules/
 dist/
+.declarations/
 coverage/
 storybook-static/
 .consumer-test/

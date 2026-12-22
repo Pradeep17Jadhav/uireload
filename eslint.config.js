@@ -5,7 +5,7 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["dist", "coverage", "storybook-static", "node_modules", "**/*.d.ts"],
+    ignores: ["dist", ".declarations", "coverage", "storybook-static", "node_modules", "**/*.d.ts"],
   },
 
   js.configs.recommended,

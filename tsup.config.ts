@@ -1,9 +1,10 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig } from "tsup";
 
 const COMPONENTS_DIR = "src/components";
 const ICONS_DIR = "src/icons";
+const DECLARATIONS_DIR = ".declarations";
 
 /**
  * Every `src/components/<name>/index.ts` becomes its own public entry point so that
@@ -74,6 +75,32 @@ function directoryNames(dir: string): string[] {
   }
 }
 
+/**
+ * What declarations are made for, by output path.
+ *
+ * tsup's declaration step loads the whole project again for every folder that an entry is in. With a folder for
+ * each component that ran past 8 GB. So each entry is a one-line file, and they are all in one folder.
+ *
+ * One icon is enough. They all have the same type, and `scripts/icon-types.mjs` writes the rest from it.
+ */
+function declarationEntries(): Record<string, string> {
+  rmSync(DECLARATIONS_DIR, { recursive: true, force: true });
+  mkdirSync(DECLARATIONS_DIR, { recursive: true });
+  const add = (source: string, defaultExport = false): [string, string] => {
+    const output = source.replace(/^src\//, "").replace(/\.tsx?$/, "");
+    const file = `${DECLARATIONS_DIR}/${output.replace(/\//g, "__")}.ts`;
+    const from = JSON.stringify(`../${source.replace(/\.tsx?$/, "")}`);
+    writeFileSync(file, `export ${defaultExport ? "{ default }" : "*"} from ${from};\n`);
+    return [output, file];
+  };
+  return Object.fromEntries([
+    add("src/index.ts"),
+    add("src/color-scheme-script.ts"),
+    ...componentEntries().map((source) => add(source)),
+    add(`${ICONS_DIR}/Add.tsx`, true),
+  ]);
+}
+
 export default defineConfig({
   /*
    * Entry points:
@@ -98,7 +125,7 @@ export default defineConfig({
   format: ["esm", "cjs"],
   target: "es2020",
   platform: "neutral",
-  dts: true,
+  dts: { entry: declarationEntries() },
   sourcemap: true,
   clean: true,
   // ESM code splitting keeps shared internals (e.g. `internal/*`) in one chunk so

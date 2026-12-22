@@ -1,0 +1,18 @@
+/* SplitButton. The group joins the halves. This makes the arrow narrower than a square button. */
+@layer uireload.components {
+  .uir-split-button[data-full-width] > .uir-split-button__toggle {
+    flex: none;
+  }
+
+  .uir-split-button > .uir-split-button__toggle.uir-icon-button {
+    inline-size: var(--uir-split-button-toggle-size, var(--uir-space-32));
+  }
+
+  .uir-split-button__toggle svg {
+    transition: rotate var(--uir-duration-quick) var(--uir-easing);
+  }
+
+  .uir-split-button[data-open] .uir-split-button__toggle svg {
+    rotate: 180deg;
+  }
+}

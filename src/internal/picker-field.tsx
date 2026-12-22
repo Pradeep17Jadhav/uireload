@@ -1,0 +1,281 @@
+/**
+ * A text field with a button that opens a picker: the frame of `TimeField` and `DateTimeField`.
+ *
+ * The text is the source of truth while typing. A value is reported once the text is whole and allowed,
+ * and the text is written again when the field is left.
+ */
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type InputHTMLAttributes,
+  type KeyboardEvent,
+  type ReactElement,
+  type ReactNode,
+  type Ref,
+  type RefObject,
+} from "react";
+import type { Size } from "../foundations";
+import type { PartClassNames, PartSlotProps } from "../types";
+import { cx } from "./classnames";
+import { composeRefs } from "./compose-refs";
+import { useFieldContext, useSafeId } from "./field";
+import { glyph, type GlyphName } from "./glyphs";
+import { isRenderable } from "./renderable";
+import { partProps } from "./slots";
+import type { Translate } from "./translate";
+import { useControllableState } from "./use-controllable-state";
+
+export type PickerFieldPart =
+  "root" | "label" | "control" | "input" | "button" | "helper" | "popup" | "time";
+
+/** What a component hands to its `Popover`. */
+export interface PickerSurfaceProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  anchor: RefObject<HTMLDivElement | null>;
+  className: string;
+  label: string;
+  children: ReactNode;
+}
+
+export interface PickerFieldProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "value" | "defaultValue" | "onChange" | "size" | "type" | "children"
+> {
+  /** The block class of the component: `uir-time-field`. */
+  base: string;
+  value: string | null | undefined;
+  defaultValue: string | null;
+  onChange: ((value: string | null) => void) | undefined;
+  /** The value as text. */
+  display: (value: string | null) => string;
+  /** Typed text to an allowed value. `whole` holds back text that is not finished yet. */
+  parse: (text: string, whole: boolean) => string | null;
+  /** What is wrong with text that `parse` turned down. */
+  problem: (text: string) => ReactNode;
+  label: ReactNode;
+  helperText: ReactNode;
+  invalid: boolean | undefined;
+  size: Size;
+  fullWidth: boolean;
+  classNames: PartClassNames<PickerFieldPart> | undefined;
+  slotProps: PartSlotProps<PickerFieldPart> | undefined;
+  buttonLabel: string;
+  icon: GlyphName;
+  t: Translate;
+  /** The picker. `pick` sets a value and leaves it open, and `close` puts focus back in the field. */
+  children: (picker: {
+    value: string | null;
+    pick: (value: string) => void;
+    close: () => void;
+  }) => ReactNode;
+  /** Draws the surface. This folder does not import components, so the component passes it. */
+  surface: (props: PickerSurfaceProps) => ReactElement;
+  inputRef: Ref<HTMLInputElement>;
+}
+
+export function PickerField({
+  base,
+  value: valueProp,
+  defaultValue,
+  onChange,
+  display,
+  parse,
+  problem,
+  label,
+  helperText,
+  invalid: invalidProp,
+  size,
+  fullWidth,
+  classNames,
+  slotProps,
+  buttonLabel,
+  icon,
+  t,
+  children,
+  surface,
+  inputRef,
+  className,
+  style,
+  id: idProp,
+  name,
+  required: requiredProp,
+  disabled: disabledProp,
+  readOnly = false,
+  onBlur,
+  onKeyDown,
+  ...rest
+}: PickerFieldProps): ReactElement {
+  const field = useFieldContext();
+  const generated = useSafeId("uir-picker");
+  const id = idProp ?? field?.id ?? generated;
+  const required = requiredProp ?? field?.required ?? false;
+  const disabled = disabledProp ?? field?.disabled ?? false;
+
+  const [value, setValue] = useControllableState<string | null>({
+    value: valueProp === "" ? null : valueProp,
+    defaultValue: defaultValue === "" ? null : defaultValue,
+    onChange,
+  });
+  /** What is being typed, or `null` when the field shows its value. */
+  const [draft, setDraft] = useState<string | null>(null);
+  const [badText, setBadText] = useState(false);
+  const [open, setOpen] = useState(false);
+  const controlRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLInputElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const report = (next: string | null): void => {
+    reported.current = next;
+    if (next !== value) setValue(next);
+  };
+  /* A value that came from outside replaces what is being typed. One that this field reported does not. */
+  const reported = useRef(value);
+  useEffect(() => {
+    if (value === reported.current) return;
+    reported.current = value;
+    setDraft(null);
+    setBadText(false);
+  }, [value]);
+
+  const commit = (): void => {
+    if (draft === null) return;
+    if (draft.trim() === "") {
+      report(null);
+      setDraft(null);
+      return;
+    }
+    const next = parse(draft, false);
+    if (next === null) {
+      setBadText(true);
+      return;
+    }
+    report(next);
+    setDraft(null);
+  };
+
+  const type = (text: string): void => {
+    setDraft(text);
+    setBadText(false);
+    const next = text.trim() === "" ? null : parse(text, true);
+    if (next !== null || text.trim() === "") report(next);
+  };
+
+  const pick = (next: string): void => {
+    report(next);
+    setDraft(null);
+    setBadText(false);
+  };
+
+  const close = (): void => {
+    setOpen(false);
+    fieldRef.current?.focus({ preventScroll: true });
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
+    onKeyDown?.(event);
+    if (event.defaultPrevented || event.nativeEvent.isComposing) return;
+    if (event.key === "ArrowDown" && event.altKey && !disabled && !readOnly) {
+      event.preventDefault();
+      setOpen(true);
+    } else if (event.key === "Enter") {
+      commit();
+    }
+  };
+
+  const invalid = (invalidProp ?? field?.invalid ?? false) || badText;
+  const helper = badText ? problem(draft ?? "") : helperText;
+  const hasHelper = isRenderable(helper);
+  const helperId = hasHelper ? `${id}-helper` : field?.helperId;
+  const showPopup = open && !disabled && !readOnly;
+
+  return (
+    <div
+      {...partProps("root", base, classNames, slotProps, className)}
+      style={{ ...slotProps?.root?.style, ...style }}
+      data-size={size}
+      data-open={showPopup ? "" : undefined}
+      data-invalid={invalid ? "" : undefined}
+      data-disabled={disabled ? "" : undefined}
+      data-full-width={fullWidth ? "" : undefined}
+    >
+      {isRenderable(label) ? (
+        <label {...partProps("label", `${base}__label`, classNames, slotProps)} htmlFor={id}>
+          {label}
+          {required ? (
+            <>
+              <span aria-hidden="true" className={`${base}__required`}>
+                {" *"}
+              </span>
+              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
+            </>
+          ) : null}
+        </label>
+      ) : null}
+
+      <div {...partProps("control", `${base}__control`, classNames, slotProps)} ref={controlRef}>
+        <input
+          autoComplete="off"
+          {...slotProps?.input}
+          {...rest}
+          ref={composeRefs(fieldRef, inputRef)}
+          id={id}
+          className={cx(`${base}__input`, classNames?.input, slotProps?.input?.className)}
+          type="text"
+          value={draft ?? display(value)}
+          required={required}
+          disabled={disabled}
+          readOnly={readOnly}
+          aria-invalid={invalid ? true : rest["aria-invalid"]}
+          aria-describedby={rest["aria-describedby"] ?? helperId}
+          onChange={(event) => type(event.target.value)}
+          onBlur={(event) => {
+            onBlur?.(event);
+            commit();
+          }}
+          onKeyDown={handleKeyDown}
+        />
+        <button
+          {...partProps("button", `${base}__button`, classNames, slotProps)}
+          ref={buttonRef}
+          type="button"
+          aria-label={buttonLabel}
+          aria-haspopup="dialog"
+          aria-expanded={showPopup}
+          disabled={disabled || readOnly}
+          onClick={() => setOpen((current) => !current)}
+        >
+          {glyph(icon)}
+        </button>
+      </div>
+
+      {hasHelper ? (
+        <div
+          {...partProps("helper", `${base}__helper`, classNames, slotProps)}
+          id={helperId}
+          aria-live={badText ? "polite" : undefined}
+        >
+          {helper}
+        </div>
+      ) : null}
+
+      {name === undefined ? null : (
+        <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />
+      )}
+
+      {surface({
+        open: showPopup,
+        onOpenChange: (next) => {
+          setOpen(next);
+          if (!next) buttonRef.current?.focus({ preventScroll: true });
+        },
+        anchor: controlRef,
+        className: cx(`${base}__popup`, classNames?.popup, slotProps?.popup?.className),
+        label: buttonLabel,
+        children: children({ value, pick, close }),
+      })}
+    </div>
+  );
+}

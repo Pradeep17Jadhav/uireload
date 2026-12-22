@@ -56,10 +56,10 @@ dist/docs/             generated docs for AI coding agents; never edited by hand
 | `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                     |
 | `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                      |
 
-**The build needs an 8 GB heap.** Type declarations for 668 icon entry points and 66
-components exhaust Node's default heap, so `build` and `build:js` run tsup with
-`--max-old-space-size=8192`. On a machine with less memory, close other processes or build
-the JS on CI.
+**Declarations are made from one-line files.** The declaration step of tsup loads the project again for every
+folder that an entry is in, which ran past 8 GB with 95 components. `tsup.config.ts` puts its entries in one
+folder, and `scripts/icon-types.mjs` writes the types of the 668 icons from the one that was made. The whole
+build takes about half a minute.
 
 ## Adding a component
 

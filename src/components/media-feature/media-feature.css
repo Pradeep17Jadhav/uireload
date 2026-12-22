@@ -1,0 +1,99 @@
+/* MediaFeature. Two columns when the rows have the width for it, whatever the screen has. */
+@layer uireload.components {
+  .uir-media-feature {
+    --_title-size: var(--uir-font-size-2xl);
+    --_description-size: var(--uir-font-size-md);
+    --_gap: var(--uir-space-64);
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-media-feature-gap, var(--_gap));
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-media-feature[data-size="sm"] {
+    --_title-size: var(--uir-font-size-xl);
+    --_description-size: var(--uir-font-size-sm);
+    --_gap: var(--uir-space-40);
+  }
+
+  .uir-media-feature[data-size="lg"] {
+    --_title-size: var(--uir-font-size-3xl);
+    --_description-size: var(--uir-font-size-lg);
+    --_gap: calc(var(--uir-space-48) + var(--uir-space-48));
+  }
+
+  .uir-media-feature__row {
+    align-items: center;
+    display: grid;
+    gap: var(--uir-space-24) var(--uir-media-feature-column-gap, var(--uir-space-48));
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uir-media-feature[data-align="start"] .uir-media-feature__row {
+    align-items: start;
+  }
+
+  .uir-media-feature__copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-12);
+    min-inline-size: 0;
+  }
+
+  .uir-media-feature .uir-media-feature__eyebrow.uir-text {
+    color: var(--uir-media-feature-eyebrow, var(--uir-primary-text));
+    font-size: var(--uir-font-size-sm);
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  .uir-media-feature .uir-media-feature__title.uir-text {
+    font-family: var(--uir-font-family-heading);
+    font-size: var(--uir-media-feature-title-size, var(--_title-size));
+    font-weight: var(--uir-font-weight-bold);
+    letter-spacing: var(--uir-heading-letter-spacing);
+    line-height: var(--uir-line-height-tight);
+    text-wrap: balance;
+  }
+
+  .uir-media-feature .uir-media-feature__description.uir-text {
+    font-size: var(--_description-size);
+    max-inline-size: var(--uir-measure-wide);
+    text-wrap: pretty;
+  }
+
+  .uir-media-feature__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-12);
+    margin-block-start: var(--uir-space-4);
+  }
+
+  .uir-media-feature__media {
+    border-radius: var(--uir-media-feature-radius, var(--uir-radius-lg));
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .uir-media-feature__media > :is(img, video, picture) {
+    block-size: auto;
+    display: block;
+    inline-size: 100%;
+  }
+
+  @container (min-width: 45rem) {
+    .uir-media-feature__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .uir-media-feature__row[data-media="start"] .uir-media-feature__media {
+      order: -1;
+    }
+  }
+}

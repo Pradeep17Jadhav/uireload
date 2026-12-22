@@ -1,0 +1,63 @@
+/* AvatarGroup. The ring around each avatar is the colour of the surface behind it, so they look cut out. */
+@layer uireload.components {
+  .uir-avatar-group {
+    /* As much as leaves two initials in view. */
+    --_overlap: var(--uir-space-6);
+
+    align-items: center;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-wrap: wrap;
+    font-family: var(--uir-font-family);
+    isolation: isolate;
+    max-inline-size: 100%;
+    /* The first avatar is pulled back like the others, and this puts it where it belongs. */
+    padding-inline-start: var(--uir-avatar-group-overlap, var(--_overlap));
+    row-gap: var(--uir-space-4);
+    vertical-align: middle;
+  }
+
+  .uir-avatar-group[data-overlap="loose"] {
+    --_overlap: var(--uir-space-3);
+  }
+
+  .uir-avatar-group[data-overlap="tight"] {
+    --_overlap: var(--uir-space-12);
+  }
+
+  .uir-avatar-group[data-overlap="none"] {
+    column-gap: var(--uir-space-6);
+    padding-inline-start: 0;
+  }
+
+  .uir-avatar-group__item {
+    border-radius: 50%;
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-inline-start: calc(var(--uir-avatar-group-overlap, var(--_overlap)) * -1);
+    position: relative;
+  }
+
+  .uir-avatar-group[data-overlap="none"] .uir-avatar-group__item {
+    margin-inline-start: 0;
+  }
+
+  .uir-avatar-group:not([data-overlap="none"]) .uir-avatar-group__item > .uir-avatar {
+    box-shadow: 0 0 0 var(--uir-border-width-thick)
+      var(--uir-avatar-group-ring, var(--uir-background));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-avatar-group__item:has([data-interactive]:hover) {
+      z-index: var(--uir-z-index-focus);
+    }
+  }
+
+  .uir-avatar-group__item:has(:focus-visible) {
+    z-index: var(--uir-z-index-focus);
+  }
+
+  .uir-avatar-group__more {
+    font-variant-numeric: tabular-nums;
+  }
+}

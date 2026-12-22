@@ -70,7 +70,15 @@ export interface MenuItem {
    */
   closeOnSelect?: boolean | undefined;
 
-  /** Called when this item is activated, before `onAction`. */
+  /**
+   * Opens a menu of its own beside this row, instead of running an action.
+   *
+   * It opens on hover, click, Enter or the arrow key that points at it. `role`, `checked` and
+   * `closeOnSelect` do nothing on a row like this.
+   */
+  items?: readonly MenuEntry[] | undefined;
+
+  /** Called when this item is activated, before `onAction`. Not called for a row that opens a menu. */
   onSelect?: (() => void) | undefined;
 }
 
@@ -93,7 +101,8 @@ export type MenuPlacement = OverlayPlacement;
 export type MenuInitialFocus = "first" | "last";
 
 /** Inner parts of a menu, for `classNames`: each takes a class next to the stable `uir-menu__<part>` one. */
-export type MenuPart = "root" | "check" | "description" | "icon" | "item" | "label" | "separator";
+export type MenuPart =
+  "root" | "check" | "chevron" | "description" | "icon" | "item" | "label" | "separator";
 
 export interface MenuOwnProps {
   /** The rows to render, in order. Interleave {@link MenuSeparator}s freely. */
@@ -142,7 +151,7 @@ export interface MenuOwnProps {
    */
   label?: string | undefined;
 
-  /** Reported when an item is activated. */
+  /** Reported when an item is activated, at any level. */
   onAction?: ((id: string) => void) | undefined;
 
   /**

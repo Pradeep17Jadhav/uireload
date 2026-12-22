@@ -1,0 +1,163 @@
+/* NotificationList. */
+@layer uireload.components {
+  .uir-notification-list {
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    inline-size: 100%;
+    min-inline-size: 0;
+    outline: none;
+  }
+
+  .uir-notification-list[data-scroll] {
+    max-block-size: var(--uir-notification-list-max-height);
+  }
+
+  .uir-notification-list__header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    padding: var(--uir-space-8) var(--uir-notification-list-inset, var(--uir-space-12));
+  }
+
+  .uir-notification-list__header-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4);
+    margin-inline-start: auto;
+  }
+
+  .uir-notification-list .uir-notification-list__title.uir-text {
+    font-size: var(--uir-font-size-md);
+  }
+
+  .uir-notification-list .uir-notification-list__list.uir-list {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  .uir-notification-list[data-scroll] .uir-notification-list__list.uir-list {
+    overflow: hidden auto;
+  }
+
+  .uir-notification-list .uir-notification-list__item.uir-list__item {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .uir-notification-list__item:not(:last-child) {
+    border-block-end: var(--uir-border-width) solid var(--uir-border);
+  }
+
+  .uir-notification-list__item[data-unread] {
+    background-color: var(--uir-notification-list-unread, var(--uir-primary-soft));
+  }
+
+  /* A bar as well as the wash, so that it does not rest on a pale colour. */
+  .uir-notification-list__item[data-unread]::before {
+    background-color: var(--uir-notification-list-mark, var(--uir-primary));
+    content: "";
+    inline-size: var(--uir-border-width-thick);
+    inset-block: 0;
+    inset-inline-start: 0;
+    position: absolute;
+  }
+
+  .uir-notification-list__row {
+    align-items: flex-start;
+    display: flex;
+    min-inline-size: 0;
+  }
+
+  .uir-notification-list .uir-notification-list__main {
+    align-items: flex-start;
+    border-radius: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--uir-space-12);
+    min-inline-size: 0;
+    padding: var(--uir-space-12) var(--uir-notification-list-inset, var(--uir-space-12));
+  }
+
+  .uir-notification-list__media {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .uir-notification-list__copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--uir-space-2);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-notification-list .uir-notification-list__item-title.uir-text {
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-notification-list__item[data-unread] .uir-notification-list__item-title.uir-text {
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  .uir-notification-list .uir-notification-list__description.uir-text {
+    font-size: var(--uir-font-size-sm);
+    text-wrap: pretty;
+  }
+
+  .uir-notification-list .uir-notification-list__time.uir-text {
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-notification-list__tools {
+    display: flex;
+    flex: none;
+    padding-block-start: var(--uir-space-8);
+    padding-inline-end: var(--uir-space-8);
+  }
+
+  .uir-notification-list__tools:empty {
+    display: none;
+  }
+
+  .uir-notification-list__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    padding-block-end: var(--uir-space-12);
+    padding-inline: var(--uir-notification-list-inset, var(--uir-space-12));
+  }
+
+  /* Under the text, not under the picture. */
+  .uir-notification-list__item:has(.uir-notification-list__media) .uir-notification-list__actions {
+    padding-inline-start: calc(
+      var(--uir-notification-list-inset, var(--uir-space-12)) + var(--uir-space-28) +
+        var(--uir-space-12)
+    );
+  }
+
+  .uir-notification-list__loading {
+    display: grid;
+    gap: var(--uir-space-20);
+    padding: var(--uir-space-12) var(--uir-notification-list-inset, var(--uir-space-12));
+  }
+
+  .uir-notification-list__footer {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    padding: var(--uir-space-8) var(--uir-notification-list-inset, var(--uir-space-12));
+  }
+
+  @media (forced-colors: active) {
+    .uir-notification-list__item[data-unread]::before {
+      background-color: Highlight;
+    }
+  }
+}

@@ -1,0 +1,89 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SettingRowStories from "./setting-row.stories";
+
+<Meta of={SettingRowStories} />
+
+# SettingRow
+
+```tsx
+import { SettingRow } from "uireload/components/setting-row";
+```
+
+A label and a description, with a control at the end of the line.
+
+A secondary component, built on `FormField`.
+
+## Usage
+
+```tsx
+<SettingRow label="Weekly summary" description="An email every Monday morning">
+  <Switch checked={weekly} onCheckedChange={setWeekly} />
+</SettingRow>
+```
+
+- The control inside takes its name, description, `required` and `disabled` from the row. Do not label it again.
+- It works with every control that works in a `FormField`. A `Button` needs a text that makes sense by itself.
+- `layout="stacked"` puts a wide control under the text. An inline row stacks by itself when there is no room.
+- `error` says what is wrong, and marks the control as invalid.
+- `badge` sits beside the label, for "New" or "Beta".
+- In a form that is filled in and sent, use `FormField`.
+
+## Examples
+
+### Default
+
+A name, what it does, and a switch.
+
+<Canvas of={SettingRowStories.Default} />
+
+### Page
+
+A settings page, with different controls. The line under the last row is left out.
+
+<Canvas of={SettingRowStories.Page} />
+
+### Stacked
+
+`layout="stacked"` gives a wide control its own line.
+
+<Canvas of={SettingRowStories.Stacked} />
+
+### States
+
+With an error, and disabled.
+
+<Canvas of={SettingRowStories.States} />
+
+## Props
+
+<ArgTypes of={SettingRowStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None of its own. The control keeps its keys, and pressing the label moves to it.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-setting-row`
+- `.uir-setting-row__icon`
+- `.uir-setting-row__copy`
+- `.uir-setting-row__heading`
+- `.uir-setting-row__label`
+- `.uir-setting-row__description`
+- `.uir-setting-row__error`
+- `.uir-setting-row__control`
+
+`classNames` has a key for each of these parts: `root`, `icon`, `copy`, `label`, `description`, `error`, `control`.
+
+State is exposed as `data-disabled`, `data-divider`, `data-invalid`, `data-layout`, `data-size`.
+
+Set these on the component or any ancestor: `--uir-setting-row-copy-min`, `--uir-setting-row-divider`, `--uir-setting-row-icon`, `--uir-setting-row-measure`, `--uir-setting-row-pad`.
+
+## Accessibility
+
+- The label is a `label` for the control. The description and the error are read after its name.
+- A disabled row greys out its text along with the control.

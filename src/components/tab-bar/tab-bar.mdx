@@ -48,6 +48,8 @@ By default every panel stays mounted and unselected panels carry `hidden`. Set `
 An item without a `panel` renders as a tab only and gets no `aria-controls`. In that case, render your own panel with `role="tabpanel"`, `aria-labelledby` pointing at the tab's `id` and `tabIndex={0}`.
 
 - `orientation` is `horizontal` (the default) or `vertical`, and also selects the arrow-key axis.
+- `variant` is `underline` (the default), for the sections of a page, or `pill`, for switching a small area such as a card. `pill` has no line, so `indicatorPosition` does nothing on it.
+- `size` is `sm`, `md` or `lg`. `fullWidth` shares the width between the tabs.
 - `indicatorPosition` is `auto` (the default), `block-end`, `block-start` or `inline-end`. `auto` places the indicator on `block-end` for a horizontal bar and `inline-end` for a vertical one.
 - `scrollable` defaults to `true`, so a strip that overflows scrolls rather than wrapping or clipping tabs.
 - A disabled tab stays rendered and visible and is skipped by the arrow keys and `Home` / `End`. Setting `disabled` on the bar removes every tab from the tab order.
@@ -60,6 +62,18 @@ An item without a `panel` renders as a tab only and gets no `aria-controls`. In 
 Switch between views of the same thing without leaving the page. One tab is always chosen.
 
 <Canvas of={TabBarStories.Default} />
+
+### Pill
+
+`variant="pill"` raises the chosen tab in a tinted track. Use it to switch a small area, such as a chart in a card.
+
+<Canvas of={TabBarStories.Pill} />
+
+### Sizes and full width
+
+Three sizes, and `fullWidth` to share the width between the tabs, such as on a phone.
+
+<Canvas of={TabBarStories.Sizes} />
 
 ### Manual activation
 
@@ -133,11 +147,11 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `badge` — `.uir-tab-bar__badge` — the count, inside the label.
 - `panel` — `.uir-tab-bar__panel` — the `role="tabpanel"`, hidden when not selected.
 
-State is exposed on the root as `data-orientation`, `data-scrollable`, `data-indicator`, `data-tone` and `data-disabled`. Each tab exposes `data-selected`, `data-focused` and `data-tone`.
+State is exposed on the root as `data-orientation`, `data-scrollable`, `data-indicator`, `data-variant`, `data-size`, `data-full-width`, `data-tone` and `data-disabled`. Each tab exposes `data-selected`, `data-focused` and `data-tone`.
 
 ```text
 .uir-tab-bar           the root; data-orientation, data-scrollable, data-indicator,
-                       data-tone, data-disabled
+                       data-variant, data-size, data-full-width, data-tone, data-disabled
 .uir-tab-bar__strip    role="tablist"; the scroll container
 .uir-tab-bar__tab      role="tab"; data-selected, data-focused, data-tone
 .uir-tab-bar__label    the tab's text, truncated
@@ -155,6 +169,7 @@ Component tokens can be set on any ancestor or on one tab bar:
 - `--uir-tab-text` — tab text colour.
 - `--uir-tab-badge-fill` — badge background.
 - `--uir-tab-badge-text` — badge text.
+- `--uir-tab-bar-track`, `--uir-tab-bar-thumb`, `--uir-tab-bar-radius` — the track, the chosen tab and the corners of `pill`.
 
 The selection indicator is an `::after` pseudo-element on the tab rather than a separate element, so it is always exactly as wide as the tab it marks and needs no measurement in JavaScript. `data-focused` is styled alongside `:focus-visible`, so a focused tab that is not selected stays visibly distinct under manual activation.
 

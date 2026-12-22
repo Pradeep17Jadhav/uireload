@@ -1,0 +1,90 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as PresetSliderStories from "./preset-slider.stories";
+
+<Meta of={PresetSliderStories} />
+
+# PresetSlider
+
+```tsx
+import { PresetSlider } from "uireload/components/preset-slider";
+```
+
+One number to drag, type or pick from a few ready values.
+
+A secondary component, built on `Button`, `NumberField` and `Slider`.
+
+## Usage
+
+```tsx
+<PresetSlider
+  label="Loan amount"
+  value={amount}
+  onValueChange={setAmount}
+  min={1000}
+  max={50000}
+  step={500}
+  presets={[5000, 10000, 25000]}
+  format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+/>
+```
+
+- The slider, the field and the presets share one value.
+- `onValueChange` reports every change, also while the thumb is dragged. `onValueCommit` waits until it is let go. Use that one to load something.
+- `presets` are numbers, or numbers with a `label` such as "Popular".
+- `showInput={false}` leaves out the field.
+- `format` and `locale` write the number, as in `NumberField`.
+- It brings its own label, so it needs no `FormField`.
+
+## Examples
+
+### Default
+
+Drag, type, or press one of the ready amounts.
+
+<Canvas of={PresetSliderStories.Default} />
+
+### Named presets
+
+Names on the presets, a unit after the number, and help under the slider.
+
+<Canvas of={PresetSliderStories.NamedPresets} />
+
+### Sizes and states
+
+Without the field, in small and large, and disabled.
+
+<Canvas of={PresetSliderStories.SizesAndStates} />
+
+## Props
+
+<ArgTypes of={PresetSliderStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- The keys of the slider are those of `Slider`, and the keys of the field those of `NumberField`.
+- Each preset is a tab stop, and `Enter` or `Space` chooses it.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-preset-slider`
+- `.uir-preset-slider__main`
+- `.uir-preset-slider__slider`
+- `.uir-preset-slider__input`
+- `.uir-preset-slider__presets`
+- `.uir-preset-slider__preset`
+
+`classNames` has a key for each of these parts: `root`, `main`, `slider`, `input`, `presets`, `preset`.
+
+State is exposed as `data-size`.
+
+Set these on the component or any ancestor: `--uir-preset-slider-input-width`.
+
+## Accessibility
+
+- The slider and the field are both named by `label`.
+- The presets are a group. The chosen one has `aria-pressed`.
+- The slider reads the formatted value.

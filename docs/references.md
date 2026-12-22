@@ -374,6 +374,9 @@ is a different component.
 | `forcedTabIndex`       | `@ui5/webcomponents/dist/Tab.d.ts` - the roving tabindex, as an implementation detail                               |
 | Overflow into a menu   | `@ui5/webcomponents/dist/Tab.d.ts` - `getElementInOverflow`, `forcedStyleInOverflow`, `posinset`, `setsize`         |
 
+`variant="pill"`, `size` and `fullWidth` came in 0.7.0. `@mui/material/Tabs/Tabs.d.ts` - `variant="fullWidth"` is the only one of the three
+in a reference. The pill look is that of our own `ToggleButtonGroup`.
+
 Rejected: `TabSeparator` (`@ui5/webcomponents/dist/TabSeparator.d.ts`) — a non-interactive divider
 between groups of tabs, which is a layout element and not a tab; it can be a consumer's own element
 between two `TabBar`s. Drag-to-reorder (`@ui5/webcomponents/dist/TabContainer.d.ts` - `move-over`,
@@ -528,10 +531,8 @@ Focus is managed with roving tabindex rather than `aria-activedescendant`. The p
 roving is chosen because it puts real DOM focus on the row and because the same helper already backs the
 library's other composite widgets.
 
-Submenus are recorded as a gap in the component README rather than implemented. The pattern's Right Arrow
-behaviour for submenus is only meaningful from a menubar, and it explicitly states that a menu opened from a
-menu button does nothing on Right Arrow when the focused item has no submenu — so a single-level menu has no
-use for most of the submenu keyboard contract.
+Submenus came in 0.7.0: `@ui5/webcomponents/dist/MenuItem.d.ts` - `items`, `endContent` for the shape, and the APG Menu pattern for the
+keys (Right Arrow opens, Left Arrow closes). Opening on hover with a short pause is common to both libraries.
 
 ### Accordion - `src/components/accordion/`
 
@@ -1074,6 +1075,125 @@ Library A has none. The upload itself, with an `AbortSignal`, is our own.
 
 Rejected: `role="tree"`, which library B uses. A list of links with disclosure buttons keeps the keys people know from every other page.
 
+### ProgressRing - `src/components/progress-ring/`
+
+| Choice                 | Source                                                                                                                 |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Value, size, thickness | `@mui/material/CircularProgress/CircularProgress.d.ts` - `value`, `min`, `max`, `size`, `thickness`, `enableTrackSlot` |
+
+Library B has none. The gauge, the middle and the words for the value are our own. A ring with no value is `Spinner`.
+
+### ButtonGroup - `src/components/button-group/`
+
+| Choice                        | Source                                                                                                            |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Props shared with the buttons | `@mui/material/ButtonGroup/ButtonGroup.d.ts` - `variant`, `size`, `color`, `disabled`, `orientation`, `fullWidth` |
+
+`attached={false}` is our own.
+
+### AvatarGroup - `src/components/avatar-group/`
+
+| Choice             | Source                                                                                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------- |
+| Limit and count    | `@mui/material/AvatarGroup/AvatarGroup.d.ts` - `max`, `total`, `renderSurplus`, `spacing`, `variant` |
+| Pressing the count | `@ui5/webcomponents/dist/AvatarGroup.d.ts` - `overflow` event, `overflowButton`                      |
+
+`stacking` is our own.
+
+### SplitButton - `src/components/split-button/`
+
+| Choice               | Source                                                                                                |
+| -------------------- | ----------------------------------------------------------------------------------------------------- |
+| Two halves, one look | `@ui5/webcomponents/dist/SplitButton.d.ts` - `design`, `disabled`, `activeArrowButton`, `arrow-click` |
+| Keys                 | WAI-ARIA APG, menu button                                                                             |
+
+Library B makes it one tab stop with keys of its own. Ours is two buttons, which need no explaining.
+
+### TimeField - `src/components/time-field/`
+
+| Choice                 | Source                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| Value and format apart | `@ui5/webcomponents/dist/TimePicker.d.ts` - `value`, `valueFormat`, `displayFormat`, `open` |
+| Columns                | WAI-ARIA APG, listbox                                                                       |
+
+Library A has none in its core package. Rejected: a clock face, which is slow with a keyboard and hard to read out.
+
+### DateTimeField - `src/components/date-time-field/`
+
+| Choice               | Source                                                                                                      |
+| -------------------- | ----------------------------------------------------------------------------------------------------------- |
+| One field, one popup | `@ui5/webcomponents/dist/DateTimePicker.d.ts`, on `DatePicker.d.ts` - `minDate`, `maxDate`, `formatPattern` |
+
+### Tree - `src/components/tree/`
+
+| Choice            | Source                                                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| Selection, toggle | `@ui5/webcomponents/dist/Tree.d.ts` - `selectionMode`, `item-toggle`, `noDataText`                         |
+| Item shape        | `@ui5/webcomponents/dist/TreeItem.d.ts` - `text`, `additionalText`, `icon`; base `expanded`, `hasChildren` |
+| Keys and roles    | WAI-ARIA APG, tree view                                                                                    |
+
+Checking a folder with its contents is our own.
+
+### Toolbar - `src/components/toolbar/`
+
+| Choice     | Source                                                                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Overflow   | `@ui5/webcomponents/dist/ToolbarButton.d.ts` - `overflowPriority`; `@ui5/webcomponents/dist/Toolbar.d.ts` - `overflowButtonAccessibleName`, `items` |
+| Arrow keys | WAI-ARIA APG, toolbar                                                                                                                               |
+
+`Toolbar` of library A is a layout box and has no keys.
+
+### Rating - `src/components/rating/`
+
+| Choice                  | Source                                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Value, precision, hover | `@mui/material/Rating/Rating.d.ts` - `precision`, `max`, `readOnly`, `onChangeActive`, `getLabelText`, `emptyIcon` |
+| One slider              | `@ui5/webcomponents/dist/RatingIndicator.d.ts` - `value`, `max`, `readonly`; keys; WAI-ARIA APG, rating slider     |
+
+Rejected: radio buttons, one for each step, which library A uses. Ten of them for half stars is a lot to go through.
+
+### ExpandableText - `src/components/expandable-text/`
+
+| Choice   | Source                                                                          |
+| -------- | ------------------------------------------------------------------------------- |
+| In place | `@ui5/webcomponents/dist/ExpandableText.d.ts` - `maxCharacters`, `overflowMode` |
+
+Rejected: counting characters. Lines are what people see, and the text stays whole in the page.
+
+### BottomNav - `src/components/bottom-nav/`
+
+| Choice          | Source                                                                                                                                                                            |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Items and names | `@mui/material/BottomNavigation/BottomNavigation.d.ts` - `showLabels`, `value`; `@mui/material/BottomNavigationAction/BottomNavigationAction.d.ts` - `icon`, `label`, `showLabel` |
+
+It is a `nav` with links, and marks the page with `aria-current`.
+
+### Splitter - `src/components/splitter/`
+
+| Choice         | Source                        |
+| -------------- | ----------------------------- |
+| Roles and keys | WAI-ARIA APG, window splitter |
+
+Neither library has one in the installed packages. Closing a panel with Enter is part of the pattern.
+
+### Carousel - `src/components/carousel/`
+
+| Choice              | Source                                                                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Pages, arrows, dots | `@ui5/webcomponents/dist/Carousel.d.ts` - `cyclic`, `itemsPerPage`, `hideNavigationArrows`, `hidePageIndicator`, `pageIndicatorType` |
+| Names, pause        | WAI-ARIA APG, carousel                                                                                                               |
+
+Moving is the browser's own scrolling and snapping, not a transform.
+
+### ColorPicker - `src/components/color-picker/`
+
+| Choice                | Source                                                                          |
+| --------------------- | ------------------------------------------------------------------------------- |
+| Area, hue, alpha, hex | `@ui5/webcomponents/dist/ColorPicker.d.ts` - `value`, `simplified`              |
+| Swatches              | `@ui5/webcomponents/dist/ColorPalettePopover.d.ts` - `colors`, `showMoreColors` |
+
+Library A has none. The area is one `slider` that reads both values.
+
 ## Secondary components
 
 Built from primary components, so most behaviour is already covered above. These entries cover the API of the
@@ -1186,6 +1306,92 @@ No illustrations are shipped: `icon` or your own `media`.
 | Initial focus  | `@ui5/webcomponents/dist/Popup.d.ts` - `initialFocus`; WAI-ARIA APG, alert dialog: the least destructive action |
 
 The promise, the failure text and the typed word are our own.
+
+### KeyValueList - `src/components/key-value-list/`
+
+| Choice             | Source                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| Label beside value | `@ui5/webcomponents/dist/Form.d.ts` - `accessibleMode="Display"`, `labelSpan`, `layout` |
+
+A `dl`, with a total of our own.
+
+### PageHeader - `src/components/page-header/`
+
+| Choice | Source                                                                                                                        |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Slots  | `@ui5/webcomponents-fiori/dist/DynamicPageTitle.d.ts` - `heading`, `subheading`, `breadcrumbs`, `actionsBar`, `navigationBar` |
+
+Rejected: a header that shrinks while scrolling. It moves the page under the reader.
+
+### AppShell - `src/components/app-shell/`
+
+| Choice               | Source                                                                                  |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| Frame and collapsing | `@ui5/webcomponents-fiori/dist/NavigationLayout.d.ts` - `mode`, `header`, `sideContent` |
+
+The drawer, the skip link and `aside` are our own.
+
+### SettingRow - `src/components/setting-row/`
+
+| Choice       | Source         |
+| ------------ | -------------- |
+| Label wiring | As `FormField` |
+
+Neither library has it.
+
+### ThemeSwitch - `src/components/theme-switch/`
+
+| Choice | Source                                       |
+| ------ | -------------------------------------------- |
+| Parts  | `ToggleButtonGroup`, `Menu` and `IconButton` |
+
+Neither library has it. The logic is `useColorScheme`.
+
+### Timeline - `src/components/timeline/`
+
+| Choice  | Source                                                                                           |
+| ------- | ------------------------------------------------------------------------------------------------ |
+| Items   | `@ui5/webcomponents-fiori/dist/TimelineItem.d.ts` - `titleText`, `subtitleText`, `icon`, `state` |
+| Layouts | `@ui5/webcomponents-fiori/dist/Timeline.d.ts` - `layout`                                         |
+
+`split`, `alternate` and `upcoming` are our own.
+
+### UserMenu - `src/components/user-menu/`
+
+| Choice | Source                                                                                              |
+| ------ | --------------------------------------------------------------------------------------------------- |
+| Slots  | `@ui5/webcomponents-fiori/dist/UserMenu.d.ts` - `menuItems`, `accounts`, `footer`, `sign-out-click` |
+
+Switching accounts is left to `children`.
+
+### Wizard - `src/components/wizard/`
+
+| Choice | Source                                                                                                                                                                               |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Steps  | `@ui5/webcomponents-fiori/dist/Wizard.d.ts` - `contentLayout="SingleStep"`, `step-change`; `@ui5/webcomponents-fiori/dist/WizardStep.d.ts` - `titleText`, `subtitleText`, `disabled` |
+
+The checks and the promise are our own. Rejected: all steps on one scrolling page.
+
+### NotificationList - `src/components/notification-list/`
+
+| Choice | Source                                                                                                                |
+| ------ | --------------------------------------------------------------------------------------------------------------------- |
+| Items  | `@ui5/webcomponents-fiori/dist/NotificationListItem.d.ts` - `showClose`, `avatar`, `importance`, `footnotes`, `state` |
+| Events | `@ui5/webcomponents-fiori/dist/NotificationList.d.ts` - `item-click`, `item-close`, `noDataText`                      |
+
+### Callout, BreakdownBar, PresetSlider, PricingCard, TableOfContents - `src/components/callout/`, `breakdown-bar/`, `preset-slider/`, `pricing-card/`, `table-of-contents/`
+
+| Choice    | Source                                              |
+| --------- | --------------------------------------------------- |
+| All of it | Our own, from the needs in `docs/new-components.md` |
+
+Neither library has them. The ARIA is that of the parts they are built from.
+
+### MediaFeature - `src/components/media-feature/`
+
+| Choice    | Source                                                                                                         |
+| --------- | -------------------------------------------------------------------------------------------------------------- |
+| All of it | Our own. `@ui5/webcomponents-fiori/dist/MediaGallery.d.ts` was read and is something else: it browses pictures |
 
 ## Versions
 

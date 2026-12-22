@@ -26,18 +26,25 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
   own state. Never both.
 - **Callbacks receive the value, not an event:**
   - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`,
-    `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`
+    `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`,
+    `TimeField`, `DateTimeField`, `Rating`, `ColorPicker`, `PresetSlider`, `ThemeSwitch`
   - `onChange`: `Select`, `Combobox`, `DateField`, `MonthPicker`, `Calendar`
   - `onCheckedChange`: `Checkbox`, `Switch`
-  - `onOpenChange`: `Dialog`, `ConfirmDialog`, `Popover`, `Menu`, `Tooltip`
+  - `onOpenChange`: `Dialog`, `ConfirmDialog`, `Popover`, `Menu`, `Tooltip`,
+    `SplitButton`, `UserMenu`
   - `DataTable` has one per state: `onSortChange`, `onSelectedChange`, `onPageChange`, `onExpandedChange`
+  - `Tree` has `onSelectedChange` and `onExpandedChange`, `Splitter` has `onSizesChange`, `Carousel` has
+    `onIndexChange` and `Wizard` has `onStepChange`
   - `onClose`, with the reason: `Drawer`, `Snackbar`
   - On `Textbox`, `Checkbox` and `Switch`, `onChange` is still the native event.
-- **Counting starts at 0:** `Pagination` and `DataTable` `page`, and `Stepper` `active`.
-- **Dates are strings:** `"2026-03-15"`, or `"2026-03"` for months. Never `Date` objects.
+- **Counting starts at 0:** `Pagination` and `DataTable` `page`, `Stepper` and `Wizard` `active`, and
+  `Carousel` `index`.
+- **Dates are strings:** `"2026-03-15"`, or `"2026-03"` for months. Never `Date` objects. Times are
+  `"14:30"`, and a moment is `"2026-03-15T14:30"`.
 - **Lists of things are data:** `Select`, `RadioGroup`, `Menu`, `TabBar`, `Accordion`, `Navbar`,
-  `SideNav`, `Breadcrumbs`, `MultiCombobox`, `DataTable` and `Stepper` take an `options`, `items`, `steps` or
-  `rows` array, not child elements.
+  `SideNav`, `Breadcrumbs`, `MultiCombobox`, `DataTable`, `Tree`, `Toolbar`,
+  `Splitter`, `Wizard`, `Timeline` and `Stepper` take an `options`, `items`, `steps`, `panels`
+  or `rows` array, not child elements.
 - **Errors on fields:** set `invalid` and put the message in `helperText`.
 - **Toasts:** render `<Toaster />` once at the root, then call `toast("Saved")` from anywhere.
 - **Overlays have no trigger:** keep `open` in state and render your own button.

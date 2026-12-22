@@ -555,4 +555,16 @@ describe("TabBar: reachability", () => {
     rerender(<TabBar label="Sections" items={ITEMS} />);
     expect(tab(0)).toHaveAttribute("aria-selected", "true");
   });
+
+  it("takes a look, a size and the full width", () => {
+    const { container, rerender } = render(<TabBar label="Sections" items={ITEMS} />);
+    const root = container.firstElementChild;
+    expect(root).toHaveAttribute("data-variant", "underline");
+    expect(root).toHaveAttribute("data-size", "md");
+    rerender(<TabBar label="Sections" items={ITEMS} variant="pill" size="sm" fullWidth />);
+    expect(root).toHaveAttribute("data-variant", "pill");
+    expect(root).toHaveAttribute("data-size", "sm");
+    expect(root).toHaveAttribute("data-full-width");
+    expect(tab(0)).toHaveAttribute("aria-selected", "true");
+  });
 });

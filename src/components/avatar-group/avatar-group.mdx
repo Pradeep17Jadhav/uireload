@@ -1,0 +1,85 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as AvatarGroupStories from "./avatar-group.stories";
+
+<Meta of={AvatarGroupStories} />
+
+# AvatarGroup
+
+```tsx
+import { AvatarGroup } from "uireload/components/avatar-group";
+```
+
+A row of overlapping avatars that ends in "+3".
+
+## Usage
+
+```tsx
+<AvatarGroup label="Reviewers" max={3}>
+  <Avatar alt="Asha Rao" initials="AR" />
+  <Avatar alt="Ben Cole" initials="BC" />
+  <Avatar alt="Chen Wu" initials="CW" />
+  <Avatar alt="Dina Roy" initials="DR" />
+</AvatarGroup>
+```
+
+- `max` is how many avatars are drawn. The rest are counted at the end.
+- `total` is for a long list of which only the first few were loaded: the count is worked out from it.
+- `size` and `variant` reach every avatar that does not set its own.
+- `onMoreClick` makes the count a button, for a dialog or a popover with everyone in it.
+- `renderMore` draws the count your own way.
+- When the names have to be read, use a `List`.
+
+## Examples
+
+### Default
+
+Four people, and a count of the rest.
+
+<Canvas of={AvatarGroupStories.Default} />
+
+### Sizes
+
+The group sets the size of every avatar in it.
+
+<Canvas of={AvatarGroupStories.Sizes} />
+
+### Shapes and overlap
+
+Rounded shapes, and `overlap="none"` for a plain row.
+
+<Canvas of={AvatarGroupStories.ShapesAndOverlap} />
+
+### More button
+
+`total` counts people you did not load, and `onMoreClick` makes the count a button.
+
+<Canvas of={AvatarGroupStories.MoreButton} />
+
+## Props
+
+<ArgTypes of={AvatarGroupStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- With `onMoreClick`, the count is a tab stop, and `Enter` or `Space` presses it.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-avatar-group`
+- `.uir-avatar-group__item`
+- `.uir-avatar-group__more`
+
+`classNames` has a key for each of these parts: `root`, `item`, `more`.
+
+State is exposed as `data-overlap`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-avatar-group-overlap`, `--uir-avatar-group-ring`.
+
+## Accessibility
+
+- The root is a `group`. Give it a `label`, and each `Avatar` an `alt` with the person's name.
+- The count is read as "3 more" and not as "+3".

@@ -1,0 +1,92 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SplitterStories from "./splitter.stories";
+
+<Meta of={SplitterStories} />
+
+# Splitter
+
+```tsx
+import { Splitter } from "uireload/components/splitter";
+```
+
+Panels side by side or on top of each other, with handles to change their sizes.
+
+## Usage
+
+```tsx
+<Splitter
+  style={{ blockSize: "20rem" }}
+  panels={[
+    {
+      id: "files",
+      label: "Files",
+      defaultSize: 30,
+      minSize: 15,
+      collapsible: true,
+      content: <Files />,
+    },
+    { id: "editor", label: "Editor", content: <Editor /> },
+  ]}
+/>
+```
+
+- Sizes are in percent of the splitter. Panels without a `defaultSize` share the rest.
+- Give it a height. The panels scroll by themselves.
+- `onSizesChange` reports every step of a drag. `onSizesCommit` reports once at the end, and is the place to save the sizes.
+- `collapsible` lets a panel close when it is dragged past half of its smallest size.
+- A double press on a handle goes back to the sizes it started with.
+- Put a splitter in a panel for a layout in both directions.
+- For a sidebar with navigation, use `AppShell`.
+
+## Examples
+
+### Default
+
+Drag the handle, or use the arrow keys on it. Enter closes the first panel, a double press resets.
+
+<Canvas of={SplitterStories.Default} />
+
+### Nested
+
+One splitter inside another, for three areas.
+
+<Canvas of={SplitterStories.Nested} />
+
+### Plain and disabled
+
+Three panels without grips, and one that cannot be moved.
+
+<Canvas of={SplitterStories.PlainAndDisabled} />
+
+## Props
+
+<ArgTypes of={SplitterStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- Each handle is a tab stop. The arrow keys that run along the splitter move it by `step`.
+- `Home` and `End` make the panel before it as small or as large as it can be.
+- `Enter` closes a panel that may close, and opens it to the size it had.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-splitter`
+- `.uir-splitter__panel`
+- `.uir-splitter__handle`
+- `.uir-splitter__grip`
+
+`classNames` has a key for each of these parts: `root`, `panel`, `handle`, `grip`.
+
+State is exposed as `data-active`, `data-collapsed`, `data-disabled`, `data-dragging`, `data-orientation`.
+
+Set these on the component or any ancestor: `--uir-splitter-active`, `--uir-splitter-grip`, `--uir-splitter-handle-size`, `--uir-splitter-line`.
+
+## Accessibility
+
+- A handle is a `separator` with the size of the panel before it, named after that panel: "Resize Files".
+- A closed panel is out of the tab order and hidden from screen readers.
+- The handle is wider than the line it draws, so it is easy to hit.

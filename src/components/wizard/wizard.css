@@ -1,0 +1,76 @@
+/* Wizard. */
+@layer uireload.components {
+  .uir-wizard {
+    box-sizing: border-box;
+    color: var(--uir-text);
+    container-type: inline-size;
+    font-family: var(--uir-font-family);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-wizard__layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-wizard-gap, var(--uir-space-32));
+  }
+
+  .uir-wizard__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--uir-space-24);
+    min-inline-size: 0;
+  }
+
+  .uir-wizard__panel:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-20);
+    min-inline-size: 0;
+  }
+
+  /* It is focused by the wizard, not by Tab, and only to be read out. */
+  .uir-wizard__heading {
+    outline: none;
+  }
+
+  .uir-wizard__heading .uir-wizard__title.uir-text {
+    font-size: var(--uir-wizard-title-size, var(--uir-font-size-lg));
+  }
+
+  .uir-wizard__heading .uir-wizard__description.uir-text {
+    font-size: var(--uir-font-size-sm);
+    margin-block-start: var(--uir-space-4);
+    max-inline-size: var(--uir-measure-wide);
+    text-wrap: pretty;
+  }
+
+  .uir-wizard__footer {
+    align-items: center;
+    border-block-start: var(--uir-border-width) solid var(--uir-wizard-border, var(--uir-border));
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    padding-block-start: var(--uir-space-16);
+  }
+
+  .uir-wizard__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    margin-inline-start: auto;
+  }
+
+  @container (min-width: 45rem) {
+    .uir-wizard[data-orientation="vertical"] .uir-wizard__layout {
+      align-items: flex-start;
+      flex-direction: row;
+    }
+
+    .uir-wizard[data-orientation="vertical"] .uir-wizard__steps {
+      flex: none;
+      inline-size: var(--uir-wizard-steps-width, var(--uir-size-xs));
+    }
+  }
+}

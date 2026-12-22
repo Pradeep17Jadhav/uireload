@@ -22,14 +22,15 @@
 - **Slots/parts styling:** many components expose `classNames` and/or `slotProps` keyed by part names (e.g. Button parts: `root,label,startIcon,endIcon,loading`). Stable classes follow `uir-<component>` / `uir-<component>__<part>`; state uses `data-*` attributes.
 - **Polymorphic rendering:** components that can render as another element/component accept `as` (e.g. Button, Link, Text, Box, Grid, Stack, Table, Tile, IconButton, List). Native attributes of the chosen element are forwarded.
 - **Controlled/uncontrolled:** pass a value and its callback, or a `default...` prop, never both. Callback names differ:
-  - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`
+  - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`, `TimeField`, `DateTimeField`, `Rating`, `ColorPicker`, `PresetSlider`, `ThemeSwitch`
   - `onChange` (receives the value): `Select`, `Combobox`, `DateField`, `MonthPicker`, `Calendar`
   - `onCheckedChange`: `Checkbox`, `Switch`
   - `DataTable` has one per state: `onSortChange`, `onSelectedChange`, `onPageChange`, `onExpandedChange`
-  - `onOpenChange`: `Dialog`, `ConfirmDialog`, `Popover`, `Menu`, `Tooltip`; `onClose`: `Drawer`, `Snackbar`
+  - `Tree`: `onSelectedChange`, `onExpandedChange`; `Splitter`: `onSizesChange`; `Carousel`: `onIndexChange`; `Wizard`: `onStepChange`
+  - `onOpenChange`: `Dialog`, `ConfirmDialog`, `Popover`, `Menu`, `Tooltip`, `SplitButton`, `UserMenu`; `onClose`: `Drawer`, `Snackbar`
   - On `Textbox`, `Checkbox` and `Switch`, `onChange` is the native event, not the value.
 - **Labels:** `label` and `helperText` are connected to the control without an `id`. Your own `id` wins.
-- **Forms:** `Textbox`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `DateField`, `MonthPicker`, `Combobox` integrate with labels/form semantics; use `FormField`/`Label`/`HelperText` when composing custom fields.
+- **Forms:** `Textbox`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`, `TimeField`, `DateTimeField`, `Rating`, `ColorPicker`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `DateField`, `MonthPicker`, `Combobox` integrate with labels/form semantics; use `FormField`/`Label`/`HelperText` when composing custom fields.
 - **Accessibility:** components follow WAI-ARIA APG patterns where applicable. Prefer semantic props (`label`, `aria-*`, `title` for icon-only actions) over visual-only usage.
 
 ## Quick import patterns
@@ -53,6 +54,9 @@ import Add from "uireload/icons/Add";
 - `IconButton`: icon-only action button; requires `aria-label`.
 - `ToggleButton`: pressed/not-pressed button (two-state).
 - `ToggleButtonGroup`: grouped toggle buttons; single or multiple selection.
+- `ButtonGroup`: joins `Button`s, `IconButton`s or `ToggleButton`s; its `variant/tone/size` reach each of them.
+- `SplitButton`: main action (`onClick`) plus a menu of alternatives (`items`, `onAction`).
+- `Toolbar`: actions as data with arrow-key movement; what does not fit moves into a menu.
 - `Link`: real anchor (`<a>`) with tone/underline/external-link handling.
 
 ### Forms / inputs
@@ -68,10 +72,14 @@ import Add from "uireload/icons/Add";
 - `RadioGroup`: choose exactly one option from a small set.
 - `Switch`: immediate on/off setting (not a submit-later form checkbox).
 - `Slider`: pick numeric value/range by pointer or keyboard; supports marks/steps/range.
+- `Rating`: stars to give or show (`readOnly`) a score; `precision={0.5}` for halves; value is `number | null`.
+- `ColorPicker`: hex colours from an area, swatches or text; `onValueCommit` is the one to save on.
 - `FormField`, `Label`, `HelperText`: compose accessible label/description/error wiring for controls.
 
 ### Dates (native Date/Intl, no date library)
 - `DateField`: typed date input with calendar popup; ISO string values.
+- `TimeField`: `"HH:mm"` value whatever clock is shown (`hour12`).
+- `DateTimeField`: `"YYYY-MM-DDTHH:mm"` value, with no time zone.
 - `Calendar`: inline calendar/month grid for day/month selection.
 - `MonthPicker`: month+year picker (month granularity).
 
@@ -79,7 +87,7 @@ import Add from "uireload/icons/Add";
 - `Dialog` (+ `DialogTitle`, `DialogContent`, `DialogActions`): modal interruption/confirmation/form; focus trap + scroll lock. Use `urgency="alert"` only for urgent destructive confirmations (alertdialog semantics).
 - `Drawer`: edge panel (modal or non-modal depending on props).
 - `Popover`: anchored positioned surface for supplementary content/small forms.
-- `Menu`: action menu (`role="menu"`) for commands, not value selection.
+- `Menu`: action menu (`role="menu"`) for commands, not value selection. An item with `items` opens a submenu.
 - `Tooltip`: short hover/focus description (not interactive content).
 - `Snackbar`: transient viewport message in live region.
 - `Toaster` + `toast()`: messages sent from anywhere in code; stacked, queued, can follow a promise. Render `<Toaster />` once.
@@ -88,18 +96,23 @@ import Add from "uireload/icons/Add";
 - `Text`: typography roles/headings/body/truncation/clamping.
 - `Alert`: persistent status message (tone/variant, dismissible).
 - `Avatar`: image/initials/icon with fallback.
+- `AvatarGroup`: overlapping avatars; `max` counts the rest in a "+3".
 - `Chip`: compact label/tag; selectable/removable/clickable depending on props.
 - `Badge`: count, word or dot, alone or on the corner of `children`.
 - `Divider`: visual/semantic separator.
 - `Skeleton`: loading placeholder shaped like content.
 - `Spinner`: indeterminate busy indicator (unknown duration/progress).
 - `Loader`: determinate or indeterminate progress bar (measurable work when value known).
+- `ProgressRing`: the same as a ring or a gauge, with the value in the middle.
+- `ExpandableText`: text cut after some `lines`, with "Show more".
+- `Carousel`: each child is a slide; `slidesPerView`, `loop`, `autoPlay`.
 - `Tile`: raised/grouping surface.
 - `Icon`: SVG wrapper; `createIcon` for custom glyph components.
 
 ### Data / lists / tables
 - `Table` (+ `TableHead`, `TableBody`, `TableFoot`, `TableRow`, `TableCell`, `TableContainer`, `TableSortLabel`): styled native table; sticky/sort patterns as supported.
 - `List` (+ `ListItem`, `ListItemButton`, `ListItemIcon`, `ListItemText`, `ListSubheader`): plain/interactive/selectable lists.
+- `Tree`: nested `items` to expand and select, one or several; loads on demand.
 
 ### Layout
 - `Grid`: responsive 12-column grid (`container`/item props as typed).
@@ -107,12 +120,14 @@ import Add from "uireload/icons/Add";
 - `Container`: centered max-width page content.
 - `Box`: small layout/style shorthands (`p/m/gap/display/...`); escape hatch is `style`/class, no runtime style engine.
 - `Collapse`: animated show/hide.
+- `Splitter`: `panels` with handles between them; sizes in percent.
 
 ### Navigation
 - `Navbar`: navigation landmark/app bar.
 - `SideNav`: app sidebar with groups, nested items and an icon-only mode.
+- `BottomNav`: three to five destinations at the bottom of a phone screen.
 - `Breadcrumbs`: path to the current page; `maxItems` (or `"auto"`) collapses the middle.
-- `TabBar`: tabs (`role="tablist"`) with APG keyboard behavior.
+- `TabBar`: tabs (`role="tablist"`) with APG keyboard behavior. `variant="pill"` for a small area.
 - `Pagination`: page navigation with current-page announcement.
 - `Stepper`: progress sequence.
 - `Accordion`: expandable sections (single or multiple).
@@ -131,6 +146,21 @@ import Add from "uireload/icons/Add";
 - `DataTable`: `columns` + `rows` with sorting, selection, pages, row details, loading and empty states; client or server side.
 - `EmptyState`: what is missing, why, and an action.
 - `ConfirmDialog`: confirm/cancel question; a promise from `onConfirm` keeps it busy.
+- `AppShell`: top bar, `nav` (props of `SideNav`) and page; the sidebar becomes a drawer below `collapseBelow`.
+- `PageHeader`: page title (`h1`) with breadcrumbs, status, actions.
+- `KeyValueList`: `items` of label and value, with a `total`.
+- `SettingRow`: label and description for the one control inside; no `FormField` needed.
+- `ThemeSwitch`: light, dark, system; changes the page and saves the choice.
+- `Timeline`: events with a marker, time and content.
+- `UserMenu`: avatar button with account links and "Sign out".
+- `Wizard`: steps with content, `validate` before the next, and `onComplete`; it is a `form`.
+- `NotificationList`: notifications with unread state; you change `items` in the callbacks.
+- `Callout`: tip or warning in prose.
+- `BreakdownBar`: parts of a whole as one bar with a legend.
+- `PresetSlider`: slider, number field and presets with one value.
+- `PricingCard`: a plan: price, features, button.
+- `TableOfContents`: links to headings, current one marked; `items` or a `content` ref.
+- `MediaFeature`: rows of text beside a picture.
 
 ### Icons
 - 600+ icons as individual modules: `import Search from "uireload/icons/Search";`
@@ -148,6 +178,9 @@ import Add from "uireload/icons/Add";
 - Use `Select` for choosing from known options; `Combobox` when user can type/filter/search; `Menu` for actions.
 - Use `Switch` for immediate effect; `Checkbox` for form-submitted choice.
 - Use `Spinner` for unknown progress; `Loader` for measurable/known progress.
+- Use `ButtonGroup` for actions, `ToggleButtonGroup` for a value, `SplitButton` for one action with alternatives.
+- Use `AppShell` for the frame of an app; `SideNav`, `BottomNav` and `Navbar` are its parts.
+- Use `Alert` for something that has just happened, `Callout` for a note in prose.
 - Use `Table` for your own layout and `DataTable` for records to sort, select and page through.
 - Use `Toaster` for messages sent from code, `Snackbar` for one you place and control, `Alert` for one that stays.
 - Use `ConfirmDialog` for a yes/no question; `Dialog` for modal blocking tasks; `Drawer` for edge panel; `Popover` for anchored non-modal surface.

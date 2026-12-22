@@ -241,12 +241,19 @@ describe("CSS data attributes", () => {
    * a missing variable is not an error — it is a smaller rendering. Tests cannot see it, lint cannot
    * see it, and the only symptom is a component that is not there.
    *
-   * Three tokens are legitimately declared at runtime rather than in source, as inline custom
+   * A few tokens are legitimately declared at runtime rather than in source, as inline custom
    * properties on the elements that use them, so they are listed rather than allowed by a pattern.
    * Adding to that list is a decision to write one in this file and explain it here; the default is
    * that a token must exist in source.
    */
-  const RUNTIME_PROPS = new Set(["--uir-slider-at", "--uir-slider-from", "--uir-slider-to"]);
+  const RUNTIME_PROPS = new Set([
+    "--uir-carousel-per-view",
+    "--uir-expandable-text-lines",
+    "--uir-notification-list-max-height",
+    "--uir-slider-at",
+    "--uir-slider-from",
+    "--uir-slider-to",
+  ]);
 
   it("declares every custom property its stylesheets read", () => {
     const declared = new Set<string>();

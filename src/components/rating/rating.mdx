@@ -1,0 +1,94 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as RatingStories from "./rating.stories";
+
+<Meta of={RatingStories} />
+
+# Rating
+
+```tsx
+import { Rating } from "uireload/components/rating";
+```
+
+A row of stars that shows a rating, or lets people give one.
+
+## Usage
+
+```tsx
+<Rating label="How was the delivery?" value={stars} onValueChange={setStars} />
+```
+
+- Set `readOnly` to show a score. Any fraction is drawn as it is.
+- `precision={0.5}` lets people give half stars.
+- Pressing the chosen star again clears the rating, unless `clearable` is off.
+- `showValue` writes the number after the stars, and `children` go after that: "(128)".
+- `getValueText` gives the values names: "Poor", "Good", "Excellent".
+- `icon` and `emptyIcon` replace the star.
+- For a longer scale, use `Slider`. When each choice has a name of its own, use `RadioGroup`.
+
+## Examples
+
+### Default
+
+Press a star, or use the arrow keys. Press the same star again to clear it.
+
+<Canvas of={RatingStories.Default} />
+
+### Read only
+
+`readOnly` shows a score. Any fraction is drawn as it is.
+
+<Canvas of={RatingStories.ReadOnly} />
+
+### Half stars and words
+
+`precision={0.5}` gives half stars, and `getValueText` puts the value in words.
+
+<Canvas of={RatingStories.HalfStarsAndWords} />
+
+### Icons and sizes
+
+Another icon and colour, more of them, and the three sizes.
+
+<Canvas of={RatingStories.IconsAndSizes} />
+
+### In a field
+
+In a `FormField`, which names it and says what is wrong.
+
+<Canvas of={RatingStories.InAField} />
+
+## Props
+
+<ArgTypes of={RatingStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- It is one tab stop. `ArrowRight` and `ArrowUp` add a step, `ArrowLeft` and `ArrowDown` take one away. Left and right swap in a right-to-left page.
+- `Home` clears the rating and `End` gives the highest.
+- A digit gives that many stars.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-rating`
+- `.uir-rating__item`
+- `.uir-rating__empty`
+- `.uir-rating__filled`
+- `.uir-rating__control`
+- `.uir-rating__value`
+
+`classNames` has a key for each of these parts: `root`, `control`, `item`, `empty`, `filled`, `value`.
+
+State is exposed as `data-disabled`, `data-filled`, `data-own`, `data-read-only`, `data-size`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-rating-empty`, `--uir-rating-filled`, `--uir-rating-gap`, `--uir-rating-size`.
+
+## Accessibility
+
+- It is a `slider`, and reads the value as "4 out of 5".
+- With `readOnly` it is an image with the same words, and not a tab stop.
+- The empty stars are outlines, so the rating does not depend on colour.
+- Inside a `FormField` it takes the label, the error and `disabled` from it.

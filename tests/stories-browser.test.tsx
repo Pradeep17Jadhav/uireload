@@ -47,9 +47,11 @@ describe("in a browser", () => {
     "%s %s",
     async (component, name, story) => {
       const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
-      const host = document.createElement("main");
+      const html = renderToString(story.element());
+      // A page has one `main`, and `AppShell` brings its own.
+      const host = document.createElement(html.includes("<main") ? "div" : "main");
       document.body.append(host);
-      host.innerHTML = renderToString(story.element());
+      host.innerHTML = html;
 
       let root: Root | undefined;
       await act(async () => {

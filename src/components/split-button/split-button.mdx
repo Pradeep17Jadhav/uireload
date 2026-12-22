@@ -1,0 +1,93 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SplitButtonStories from "./split-button.stories";
+
+<Meta of={SplitButtonStories} />
+
+# SplitButton
+
+```tsx
+import { SplitButton } from "uireload/components/split-button";
+```
+
+A main action with a menu of alternatives beside it.
+
+## Usage
+
+```tsx
+<SplitButton
+  variant="solid"
+  tone="primary"
+  onClick={save}
+  items={[
+    { id: "draft", label: "Save as draft" },
+    { id: "close", label: "Save and close" },
+  ]}
+  onAction={(id) => saveAs(id)}
+>
+  Save
+</SplitButton>
+```
+
+- `onClick` is the main action. `items` and `onAction` are the menu's, and work as in `Menu`, with icons, groups and submenus.
+- Put the choice that is right most of the time on the button, and not again in the menu.
+- `loading` shows that the main action is running and keeps both halves from being pressed. `menuDisabled` turns off the arrow alone.
+- `open`, `defaultOpen` and `onOpenChange` control the menu.
+- When no choice is the usual one, use a `Button` that opens a `Menu`.
+
+## Examples
+
+### Default
+
+Press the text to save, or the arrow for another way to do it.
+
+<Canvas of={SplitButtonStories.Default} />
+
+### Variants
+
+The same four looks as `Button`.
+
+<Canvas of={SplitButtonStories.Variants} />
+
+### Sizes
+
+Three sizes, with an icon.
+
+<Canvas of={SplitButtonStories.Sizes} />
+
+### Loading and disabled
+
+Loading locks both halves. `menuDisabled` locks only the arrow.
+
+<Canvas of={SplitButtonStories.LoadingAndDisabled} />
+
+## Props
+
+<ArgTypes of={SplitButtonStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the main button. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- Both halves are tab stops. `Enter` or `Space` presses them.
+- `ArrowDown` and `ArrowUp` on the arrow open the menu at its first or last item.
+- `Alt+ArrowDown` opens it from the main button too.
+- In the menu the keys are those of `Menu`, and `Escape` goes back to the arrow.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-split-button`
+- `.uir-split-button__button`
+- `.uir-split-button__toggle`
+
+`classNames` has a key for each of these parts: `root`, `button`, `toggle`, `menu`.
+
+State is exposed as `data-open`.
+
+Set these on the component or any ancestor: `--uir-split-button-toggle-size`.
+
+## Accessibility
+
+- The arrow is named "More options". Set `menuLabel` to say what the options are: "More ways to save".
+- The arrow has `aria-haspopup="menu"` and `aria-expanded`.

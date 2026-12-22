@@ -1,0 +1,107 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ColorPickerStories from "./color-picker.stories";
+
+<Meta of={ColorPickerStories} />
+
+# ColorPicker
+
+```tsx
+import { ColorPicker } from "uireload/components/color-picker";
+```
+
+Lets people choose a colour: on an area, from swatches, or by typing its hex code.
+
+## Usage
+
+```tsx
+<ColorPicker
+  label="Brand color"
+  value={color}
+  onValueChange={setColor}
+  swatches={["#4f46e5", "#0f766e", "#b91c1c"]}
+/>
+```
+
+- The value is hex text, `#rrggbb`. With `alpha` a see-through colour is `#rrggbbaa`. `null` is none.
+- `onValueChange` reports every step of a drag, and `onValueCommit` the colour it ends on.
+- `swatches` are hex texts, or `{ value, label }` with a name that is read out.
+- `swatchesOnly` offers those and nothing else. `inline` shows the panel in the page.
+- `clearable` adds a button that goes back to none.
+- Short and long hex are understood, with or without the `#`.
+- When each choice also has a meaning, use `Select` or `RadioGroup`.
+
+## Examples
+
+### Default
+
+A field that opens the panel. Drag, type a code, or press a swatch.
+
+<Canvas of={ColorPickerStories.Default} />
+
+### Inline
+
+`inline` puts the panel in the page. `alpha` adds a bar for how see-through the colour is.
+
+<Canvas of={ColorPickerStories.Inline} />
+
+### Swatches only
+
+`swatchesOnly` for a fixed set of colours.
+
+<Canvas of={ColorPickerStories.SwatchesOnly} />
+
+### Sizes and states
+
+Three sizes, empty, wrong and disabled.
+
+<Canvas of={ColorPickerStories.SizesAndStates} />
+
+## Props
+
+<ArgTypes of={ColorPickerStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- On the area, `ArrowLeft` and `ArrowRight` change the saturation, `ArrowUp` and `ArrowDown` the brightness. `Shift` makes the step ten times larger.
+- `Home` and `End` go to no and full saturation, `PageUp` and `PageDown` to full and no brightness.
+- The hue and the transparency are sliders of the browser.
+- `Enter` in the text takes the code. `Escape` closes the panel.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-color-picker`
+- `.uir-color-picker__label`
+- `.uir-color-picker__required`
+- `.uir-color-picker__trigger`
+- `.uir-color-picker__preview`
+- `.uir-color-picker__value`
+- `.uir-color-picker__chevron`
+- `.uir-color-picker__helper`
+- `.uir-color-picker__popup`
+- `.uir-color-picker__bar`
+- `.uir-color-picker__panel`
+- `.uir-color-picker__area`
+- `.uir-color-picker__thumb`
+- `.uir-color-picker__row`
+- `.uir-color-picker__input`
+- `.uir-color-picker__eyedropper`
+- `.uir-color-picker__swatches`
+- `.uir-color-picker__swatch`
+- `.uir-color-picker__clear`
+
+`classNames` has a key for each of these parts: `root`, `label`, `trigger`, `preview`, `value`, `helper`, `popup`, `panel`, `area`, `thumb`, `hue`, `alpha`, `input`, `eyedropper`, `swatches`, `swatch`.
+
+State is exposed as `data-disabled`, `data-empty`, `data-inline`, `data-invalid`, `data-large`, `data-light`, `data-size`.
+
+Set these on the component or any ancestor: `--uir-color-picker-area-height`, `--uir-color-picker-border`, `--uir-color-picker-border-hover`, `--uir-color-picker-fill`, `--uir-color-picker-radius`, `--uir-color-picker-ring`, `--uir-color-picker-swatch-radius`, `--uir-color-picker-swatch-size`, `--uir-color-picker-width`.
+
+## Accessibility
+
+- The button reads its label and the hex code of the colour.
+- The area is a `slider` that reads both of its values.
+- A swatch is read by its `label`, or by its code. The chosen one has a tick as well as `aria-pressed`.
+- Inside a `FormField` it takes the label, the error and `disabled` from it.

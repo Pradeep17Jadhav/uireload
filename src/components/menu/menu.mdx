@@ -20,7 +20,7 @@ A `role="menu"` of **actions**. Use a menu when the choices are commands rather 
 
 `items` is an array of `MenuItem` and `MenuSeparator` entries:
 
-- `MenuItem` — an object with `id`, `label`, optional `role`, `checked`, `disabled`, `icon`, `description`, `closeOnSelect` and `onSelect`.
+- `MenuItem` — an object with `id`, `label`, optional `role`, `checked`, `disabled`, `icon`, `description`, `closeOnSelect`, `items` and `onSelect`.
 - `MenuSeparator` — `{ type: "separator" }`, with an optional `id` for keying.
 
 `label` is a `ReactNode` and is also the text that typeahead matches against. `icon` is a decorative leading adornment, and `description` renders secondary text beside or below the label.
@@ -55,7 +55,11 @@ The trigger is your own button. The pattern requires `aria-haspopup="menu"` and 
 
 Nothing renders while the menu is closed, and the open surface is portalled to `document.body`, so it escapes any `overflow: hidden` or stacking context between it and its trigger. Focus moves into the menu on open using roving tabindex.
 
-Submenus and a menubar are not part of this component: `Menu` is a single-level menu of actions.
+### Submenus
+
+An item with `items` of its own opens a menu beside its row, on hover, on a press, on `Enter` or on the arrow key that points at it. `onAction` reports the rows of every level, so keep each `id` unique. One level is easy to follow; with two, a dialog is nearly always better.
+
+A menubar is not part of this component.
 
 ## Examples
 
@@ -95,6 +99,12 @@ Separators put related actions together. Three or four groups are easier to scan
 
 <Canvas of={MenuStories.WithIconsAndDescriptions} />
 
+### With submenus
+
+A row with `items` opens a menu of its own. Use it for a choice that belongs to one action, such as where to move a file.
+
+<Canvas of={MenuStories.WithSubmenus} />
+
 ### Placements
 
 The menu opens on the side you ask for, and moves to the opposite side when there is no room.
@@ -123,6 +133,7 @@ Right-click in the box to open the menu where the pointer is. Offer the same act
 - `ArrowDown` / `ArrowUp` — next / previous row, wrapping.
 - `Home` / `End` — first / last row.
 - Any printable character — move to the next row starting with it.
+- `ArrowRight` — open the submenu of the focused row. `ArrowLeft` closes it. They swap in RTL.
 - `Escape` — close and return focus to the trigger.
 - `Tab` — close, then move on.
 - `Ctrl` / `Cmd` / `Alt` + Arrow — nothing; modified arrows are declined so browser and page shortcuts are not stolen.
@@ -139,20 +150,22 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `label` — `.uir-menu__label` — the label.
 - `description` — `.uir-menu__description` — secondary text.
 - `check` — `.uir-menu__check` — the tick, CSS-drawn and `aria-hidden`.
+- `chevron` — `.uir-menu__chevron` — the arrow of a row with a submenu, `aria-hidden`.
 - `separator` — `.uir-menu__separator` — `role="separator"`, no tab stop.
 
 ```text
 .uir-menu               the surface; role=menu, data-placement
 .uir-menu__item         one row; role=menuitem*, data-checked, data-disabled,
-                        data-menu-id
+                        data-open, data-menu-id
 .uir-menu__icon         leading adornment; aria-hidden
 .uir-menu__label        the label
 .uir-menu__description  secondary text
 .uir-menu__check        the tick; CSS-drawn, aria-hidden
+.uir-menu__chevron      the arrow of a row with a submenu; aria-hidden
 .uir-menu__separator    role=separator, no tab stop
 ```
 
-State attributes are `data-placement` on the surface, and `data-checked`, `data-disabled` and `data-menu-id` on each row.
+State attributes are `data-placement` on the surface, and `data-checked`, `data-disabled`, `data-open` and `data-menu-id` on each row.
 
 Component-local tokens:
 
@@ -170,6 +183,7 @@ The surface uses `position: fixed` in CSS, with only `top` and `left` applied in
 - `role="menu"` with an accessible name via `aria-label`, defaulting to `"Menu"`.
 - `aria-haspopup="menu"` and `aria-expanded` are written onto the anchor and restored when the menu unmounts.
 - Item roles are `menuitem`, `menuitemcheckbox` and `menuitemradio`, with `aria-checked` always present for the checkable roles (defaulting to `"false"`) and `aria-disabled` where disabled. A plain `menuitem` carries no checked state.
+- A row with a submenu has `aria-haspopup="menu"` and `aria-expanded`, and the submenu is named after it.
 - Separators are `role="separator"` with no tab stop.
 - Nothing renders when the menu is closed, so no `role="menu"` is left in the tree and nothing can be reached by `Tab`.
 - The menu is portalled to `document.body`, so it escapes `overflow: hidden` and stacking contexts.

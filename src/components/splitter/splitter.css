@@ -1,0 +1,143 @@
+/*
+ * Splitter. Panels grow in proportion to their sizes from nothing, so the numbers need no unit. The line of
+ * a handle is thin, and the area around it that can be grabbed is not.
+ */
+@layer uireload.components {
+  .uir-splitter {
+    block-size: 100%;
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    inline-size: 100%;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .uir-splitter[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+
+  .uir-splitter__panel {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: auto;
+  }
+
+  .uir-splitter__panel[data-collapsed] {
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  .uir-splitter__handle {
+    --_grab: var(--uir-splitter-handle-size, var(--uir-space-8));
+
+    align-items: center;
+    cursor: col-resize;
+    display: flex;
+    flex: none;
+    inline-size: var(--_grab);
+    justify-content: center;
+    outline: none;
+    position: relative;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .uir-splitter[data-orientation="vertical"] > .uir-splitter__handle {
+    block-size: var(--_grab);
+    cursor: row-resize;
+    inline-size: auto;
+  }
+
+  .uir-splitter__handle::before {
+    background-color: var(--uir-splitter-line, var(--uir-border));
+    content: "";
+    inline-size: var(--uir-border-width);
+    inset-block: 0;
+    position: absolute;
+    transition: background-color var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  .uir-splitter[data-orientation="vertical"] > .uir-splitter__handle::before {
+    block-size: var(--uir-border-width);
+    inline-size: auto;
+    inset-block: auto;
+    inset-inline: 0;
+  }
+
+  /* Fingers need more than the eye does. */
+  .uir-splitter__handle::after {
+    content: "";
+    inset-block: 0;
+    inset-inline: calc((var(--uir-space-24) - var(--_grab)) / -2);
+    position: absolute;
+  }
+
+  .uir-splitter[data-orientation="vertical"] > .uir-splitter__handle::after {
+    inset-block: calc((var(--uir-space-24) - var(--_grab)) / -2);
+    inset-inline: 0;
+  }
+
+  .uir-splitter__grip {
+    background-color: var(--uir-splitter-grip, var(--uir-border-strong));
+    block-size: var(--uir-space-24);
+    border-radius: var(--uir-radius-pill);
+    inline-size: var(--uir-space-4);
+    position: relative;
+    transition: background-color var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  .uir-splitter[data-orientation="vertical"] > .uir-splitter__handle > .uir-splitter__grip {
+    block-size: var(--uir-space-4);
+    inline-size: var(--uir-space-24);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-splitter:not([data-disabled]) > .uir-splitter__handle:hover::before,
+    .uir-splitter:not([data-disabled]) > .uir-splitter__handle:hover > .uir-splitter__grip {
+      background-color: var(--uir-splitter-active, var(--uir-primary));
+    }
+  }
+
+  .uir-splitter__handle:is([data-active], :focus-visible)::before,
+  .uir-splitter__handle:is([data-active], :focus-visible) > .uir-splitter__grip {
+    background-color: var(--uir-splitter-active, var(--uir-primary));
+  }
+
+  .uir-splitter__handle:focus-visible {
+    border-radius: var(--uir-radius-sm);
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: 0;
+    z-index: var(--uir-z-index-focus);
+  }
+
+  .uir-splitter[data-disabled] > .uir-splitter__handle {
+    cursor: auto;
+  }
+
+  /* A frame in a panel would swallow the pointer in the middle of a drag. */
+  .uir-splitter[data-dragging] > .uir-splitter__panel {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-splitter__handle::before,
+    .uir-splitter__grip {
+      transition-duration: 0ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-splitter__handle::before,
+    .uir-splitter__grip {
+      background-color: CanvasText;
+    }
+
+    .uir-splitter__handle:is([data-active], :focus-visible)::before {
+      background-color: Highlight;
+    }
+  }
+}

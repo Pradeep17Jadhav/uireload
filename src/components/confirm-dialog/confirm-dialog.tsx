@@ -7,6 +7,7 @@ import { forwardRef, useEffect, useRef, useState } from "react";
 import {
   cx,
   isRenderable,
+  isThenable,
   statusGlyph,
   translator,
   useControllableState,
@@ -20,11 +21,6 @@ import { Dialog } from "../dialog";
 import { Text } from "../text";
 import { Textbox } from "../textbox";
 import type { ConfirmDialogCancelReason, ConfirmDialogProps } from "./confirm-dialog.types";
-
-/** Anything with a `then`: a promise from another realm or library is not an `instanceof Promise`. */
-function isThenable(value: unknown): value is PromiseLike<unknown> {
-  return typeof (value as { then?: unknown } | null | undefined)?.then === "function";
-}
 
 /**
  * A ready-made question before a step that matters, with a confirm and a cancel button.

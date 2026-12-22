@@ -1,0 +1,102 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as PageHeaderStories from "./page-header.stories";
+
+<Meta of={PageHeaderStories} />
+
+# PageHeader
+
+```tsx
+import { PageHeader } from "uireload/components/page-header";
+```
+
+The title of a page, with the path to it, its status and its actions.
+
+A secondary component, built on `Breadcrumbs`, `IconButton` and `Text`.
+
+## Usage
+
+```tsx
+<PageHeader
+  breadcrumbs={[
+    { id: "orders", label: "Orders", href: "/orders" },
+    { id: "1042", label: "Order 1042" },
+  ]}
+  title="Order 1042"
+  status={<Chip tone="success">Paid</Chip>}
+  description="Placed on 15 March by Asha Rao"
+  actions={<Button variant="solid">Refund</Button>}
+/>
+```
+
+- `breadcrumbs` or `back` lead out of the page. One of them is enough.
+- `status` sits beside the title. `description` and `meta` go under it.
+- `actions` go under the title when there is no room beside it.
+- `children` go under everything, for a `TabBar`.
+- `sticky` keeps it in view while the page scrolls.
+- `linkComponent` takes your router's link.
+- For a part of a page, use `SectionHeader`.
+
+## Examples
+
+### Default
+
+The path, the title with its status, and what can be done.
+
+<Canvas of={PageHeaderStories.Default} />
+
+### With back
+
+An arrow back in place of the path, for a page that opens from a list.
+
+<Canvas of={PageHeaderStories.WithBack} />
+
+### Profile
+
+A picture, small facts and tabs, for the page of a person or a project.
+
+<Canvas of={PageHeaderStories.Profile} />
+
+### Sizes
+
+The three sizes.
+
+<Canvas of={PageHeaderStories.Sizes} />
+
+## Props
+
+<ArgTypes of={PageHeaderStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None of its own. The links and the actions are in the order they are seen.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-page-header`
+- `.uir-page-header__breadcrumbs`
+- `.uir-page-header__main`
+- `.uir-page-header__back`
+- `.uir-page-header__media`
+- `.uir-page-header__copy`
+- `.uir-page-header__heading`
+- `.uir-page-header__title`
+- `.uir-page-header__status`
+- `.uir-page-header__description`
+- `.uir-page-header__meta`
+- `.uir-page-header__actions`
+- `.uir-page-header__content`
+
+`classNames` has a key for each of these parts: `root`, `breadcrumbs`, `main`, `back`, `media`, `copy`, `heading`, `title`, `status`, `description`, `meta`, `actions`, `content`.
+
+State is exposed as `data-divider`, `data-size`, `data-sticky`.
+
+Set these on the component or any ancestor: `--uir-page-header-border`, `--uir-page-header-fill`, `--uir-page-header-measure`, `--uir-page-header-offset`, `--uir-page-header-pad`, `--uir-page-header-title-size`.
+
+## Accessibility
+
+- The title is an `h1`. Set `titleAs` if the page has one already.
+- The breadcrumbs are a `nav`. The arrow is named by `back.label`: "Back to orders".

@@ -1,0 +1,108 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TreeStories from "./tree.stories";
+
+<Meta of={TreeStories} />
+
+# Tree
+
+```tsx
+import { Tree } from "uireload/components/tree";
+```
+
+Nested items that expand, for folders, categories and organisations.
+
+## Usage
+
+```tsx
+<Tree
+  label="Folders"
+  defaultExpanded={["work"]}
+  items={[
+    { id: "work", label: "Work", items: [{ id: "invoices", label: "Invoices" }] },
+    { id: "home", label: "Home" },
+  ]}
+  onSelectedChange={(ids) => open(ids)}
+/>
+```
+
+- Items are nested through their own `items`. Every `id` is used once in the whole tree.
+- `selectionMode="multiple"` draws a box in front of each item. A folder is checked with its contents, unless `cascade` is off.
+- To load on demand, set `hasItems` on an item, listen to `onExpandedChange`, and set `loading` on it until its `items` are there.
+- `onItemAction` opens an item for use, on `Enter` or a double click. Without it, those open and close the branch.
+- `expandOnClick` lets a press anywhere on the row open it. `guides` draws lines down the branches.
+- `endContent` holds a count, or a small button that works by itself.
+- For the pages of an app, use `SideNav`. For actions, use a `Menu` with submenus.
+
+## Examples
+
+### Default
+
+Folders and files, with one item selected at a time.
+
+<Canvas of={TreeStories.Default} />
+
+### Multiple
+
+`selectionMode="multiple"` adds boxes. A folder follows what is in it.
+
+<Canvas of={TreeStories.Multiple} />
+
+### Sizes and guides
+
+Three sizes. `guides` draws a line down from each open folder.
+
+<Canvas of={TreeStories.SizesAndGuides} />
+
+### Loading
+
+`hasItems` shows the arrow before the items are there, and `loading` while they are on their way.
+
+<Canvas of={TreeStories.Loading} />
+
+### Empty
+
+Something for a tree with no items.
+
+<Canvas of={TreeStories.Empty} />
+
+## Props
+
+<ArgTypes of={TreeStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- The tree is one tab stop. `ArrowDown` and `ArrowUp` move through the open items, and `Home` and `End` go to the first and last.
+- `ArrowRight` opens an item, or goes into it. `ArrowLeft` closes it, or goes to its parent. They swap in a right-to-left page.
+- `Space` selects. `Enter` selects and opens the item for use.
+- `*` opens every item beside this one.
+- Typing the first letters moves to the item that starts with them.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-tree`
+- `.uir-tree__label`
+- `.uir-tree__item`
+- `.uir-tree__row`
+- `.uir-tree__toggle`
+- `.uir-tree__checkbox`
+- `.uir-tree__icon`
+- `.uir-tree__end-content`
+- `.uir-tree__group`
+- `.uir-tree__loading`
+
+`classNames` has a key for each of these parts: `root`, `item`, `row`, `toggle`, `checkbox`, `icon`, `label`, `end-content`, `group`, `loading`.
+
+State is exposed as `data-disabled`, `data-empty`, `data-guides`, `data-open`, `data-selected`, `data-selection-mode`, `data-size`, `data-state`, `data-tone`, `data-tree-id`.
+
+Set these on the component or any ancestor: `--uir-tree-guide`, `--uir-tree-hover`, `--uir-tree-icon`, `--uir-tree-indent`, `--uir-tree-on-selected`, `--uir-tree-radius`, `--uir-tree-row-height`, `--uir-tree-selected`.
+
+## Accessibility
+
+- It is a `tree` with `treeitem`s, and says the level, whether an item is open, and whether it is selected or checked.
+- A folder with some of its contents checked is `mixed`.
+- Disabled items can be reached but not selected, so that people know they are there.
+- When a branch closes around the focus, the focus goes to the item that closed.

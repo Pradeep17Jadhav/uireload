@@ -44,6 +44,9 @@ const meta = {
       control: "inline-radio",
       options: ["auto", "block-end", "block-start", "inline-end"],
     },
+    variant: { control: "inline-radio", options: ["underline", "pill"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    fullWidth: { control: "boolean" },
     lazy: { control: "boolean" },
     scrollable: { control: "boolean" },
     disabled: { control: "boolean" },
@@ -69,6 +72,24 @@ type Story = StoryObj<typeof meta>;
  * Tab stop, and each panel associated in both directions.
  */
 export const Default: Story = {};
+
+/** `pill` raises the chosen tab in a tinted track, for switching a small area such as a card. */
+export const Pill: Story = {
+  args: { variant: "pill" },
+};
+
+/** Three sizes in both looks, and `fullWidth` to share the width. */
+export const Sizes: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "var(--uir-space-24)", padding: "var(--uir-space-32)" }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <TabBar key={size} {...args} variant="pill" size={size} label={`Pill, ${size}`} />
+      ))}
+      <TabBar {...args} fullWidth label="Underline, full width" />
+      <TabBar {...args} variant="pill" fullWidth label="Pill, full width" />
+    </div>
+  ),
+};
 
 /**
  * Manual activation.

@@ -1,0 +1,87 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as BottomNavStories from "./bottom-nav.stories";
+
+<Meta of={BottomNavStories} />
+
+# BottomNav
+
+```tsx
+import { BottomNav } from "uireload/components/bottom-nav";
+```
+
+A bar at the bottom of the screen with the three to five main places of an app.
+
+## Usage
+
+```tsx
+<BottomNav
+  current="home"
+  items={[
+    { id: "home", label: "Home", icon: <HomeOutlined />, href: "/" },
+    { id: "search", label: "Search", icon: <Search />, href: "/search" },
+    { id: "you", label: "You", icon: <PersonOutlined />, href: "/you" },
+  ]}
+/>
+```
+
+- `position="fixed"` covers the end of the page. Leave room for it with padding of the same height.
+- `currentIcon` is shown for the current place, such as the filled version of the icon.
+- `badge` puts a number on the icon, or a dot with `true`. Say what it means in `badgeLabel`: "3 unread".
+- `labels` shows every name, only the current one, or none.
+- `inline` puts the name beside the icon when there is room.
+- `linkComponent` takes your router's link.
+- For a wide screen or more places, use `SideNav`. For parts of one page, use `TabBar`.
+
+## Examples
+
+### Default
+
+Four places, with a number and a dot on two of them.
+
+<Canvas of={BottomNavStories.Default} />
+
+### Labels
+
+Names only for the current place, or for none of them. They are still read out.
+
+<Canvas of={BottomNavStories.Labels} />
+
+### Inline
+
+`inline` puts the icon beside the name, for a phone on its side or a tablet.
+
+<Canvas of={BottomNavStories.Inline} />
+
+## Props
+
+<ArgTypes of={BottomNavStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` goes through the places, and `Enter` follows one.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-bottom-nav`
+- `.uir-bottom-nav__list`
+- `.uir-bottom-nav__item`
+- `.uir-bottom-nav__link`
+- `.uir-bottom-nav__icon`
+- `.uir-bottom-nav__badge`
+- `.uir-bottom-nav__label`
+
+`classNames` has a key for each of these parts: `root`, `list`, `item`, `link`, `icon`, `badge`, `label`.
+
+State is exposed as `data-dot`, `data-inline`, `data-labels`, `data-position`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-bottom-nav-border`, `--uir-bottom-nav-current`, `--uir-bottom-nav-fill`, `--uir-bottom-nav-height`, `--uir-bottom-nav-item-max`, `--uir-bottom-nav-mark`.
+
+## Accessibility
+
+- The root is a `nav` with a list. The current place has `aria-current="page"`.
+- Names that are hidden are still read out.
+- The current place has a mark behind its icon, and not only a colour.

@@ -1,0 +1,96 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as AppShellStories from "./app-shell.stories";
+
+<Meta of={AppShellStories} />
+
+# AppShell
+
+```tsx
+import { AppShell } from "uireload/components/app-shell";
+```
+
+The frame of an app: a top bar, a sidebar and the page.
+
+A secondary component, built on `Drawer`, `IconButton`, `Link` and `SideNav`.
+
+## Usage
+
+```tsx
+<AppShell
+  header={<Logo />}
+  nav={{
+    current: "home",
+    items: [
+      { id: "home", label: "Home", href: "/" },
+      { id: "orders", label: "Orders", href: "/orders" },
+    ],
+  }}
+>
+  <Page />
+</AppShell>
+```
+
+- `nav` takes the props of `SideNav`. For a sidebar of your own, pass `sidebar`: content, or a function that is told whether it is in the drawer.
+- Below `collapseBelow` the sidebar moves into a drawer, with a button for it in the top bar. Going to another page closes it.
+- `span="sidebar"` runs the sidebar up to the top, beside the bar.
+- `aside` is a second column at the far end. `footer` stays in view under the page.
+- The page scrolls inside the frame, which is as high as the screen. `height` changes that, for a frame inside a page.
+- For a website with a few links, use `Navbar`.
+
+## Examples
+
+### Default
+
+A top bar, a sidebar and the page. Make the window narrow to turn the sidebar into a drawer.
+
+<Canvas of={AppShellStories.Default} />
+
+### Sidebar first
+
+`span="sidebar"` runs the sidebar up to the top. An aside and a footer frame the page.
+
+<Canvas of={AppShellStories.SidebarFirst} />
+
+### With drawer
+
+`collapseBelow="xl"` shows the drawer on most screens. Open it with the button in the top bar.
+
+<Canvas of={AppShellStories.WithDrawer} />
+
+## Props
+
+<ArgTypes of={AppShellStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- The first `Tab` shows a link that skips to the page.
+- In the drawer the focus stays inside, and `Escape` closes it and goes back to the button.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-app-shell`
+- `.uir-app-shell__skip-link`
+- `.uir-app-shell__header`
+- `.uir-app-shell__nav-toggle`
+- `.uir-app-shell__header-content`
+- `.uir-app-shell__sidebar`
+- `.uir-app-shell__main`
+- `.uir-app-shell__aside`
+- `.uir-app-shell__footer`
+- `.uir-app-shell__drawer`
+
+`classNames` has a key for each of these parts: `root`, `skip-link`, `header`, `nav-toggle`, `header-content`, `sidebar`, `drawer`, `main`, `aside`, `footer`.
+
+State is exposed as `data-aside`, `data-collapse-below`, `data-padded`, `data-sidebar`, `data-span`.
+
+Set these on the component or any ancestor: `--uir-app-shell-aside-width`, `--uir-app-shell-border`, `--uir-app-shell-fill`, `--uir-app-shell-header-fill`, `--uir-app-shell-header-height`, `--uir-app-shell-height`, `--uir-app-shell-pad`.
+
+## Accessibility
+
+- The parts are a `header`, a `nav`, a `main`, an `aside` and a `footer`, so a screen reader can jump between them.
+- If the page brings its own `main`, set `mainAs="div"`.
+- The skip link moves the focus to the page without changing the address.

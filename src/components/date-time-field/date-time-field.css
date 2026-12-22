@@ -1,0 +1,216 @@
+/*
+ * DateTimeField: the field and the frame of what it opens. The box matches the other date fields.
+ */
+@layer uireload.components {
+  .uir-date-time-field,
+  .uir-date-time-field__control,
+  .uir-date-time-field__input {
+    box-sizing: border-box;
+  }
+
+  .uir-date-time-field {
+    display: inline-flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-6);
+    max-inline-size: 100%;
+    min-inline-size: var(--uir-control-min-width);
+  }
+
+  .uir-date-time-field[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-date-time-field__label {
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-date-time-field__required {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-date-time-field__control {
+    align-items: center;
+    background-color: var(--uir-date-time-field-fill, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid
+      var(
+        --uir-date-time-field-border,
+        color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+      );
+    border-radius: var(--uir-date-time-field-radius, var(--uir-control-radius));
+    box-shadow: var(--uir-shadow-xs);
+    cursor: text;
+    display: flex;
+    gap: calc(var(--uir-control-gap) * 0.5);
+    min-block-size: var(--uir-control-height-md);
+    padding-inline: var(--uir-control-pad-inline-md) var(--uir-space-4);
+    transition:
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-date-time-field[data-size="sm"] .uir-date-time-field__control {
+    min-block-size: var(--uir-control-height-sm);
+    padding-inline: var(--uir-control-pad-inline-sm) var(--uir-space-2);
+  }
+
+  .uir-date-time-field[data-size="lg"] .uir-date-time-field__control {
+    min-block-size: var(--uir-control-height-lg);
+    padding-inline: var(--uir-control-pad-inline-lg) var(--uir-space-6);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-date-time-field:not([data-disabled]) .uir-date-time-field__control:hover {
+      border-color: var(
+        --uir-date-time-field-border-hover,
+        color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
+      );
+    }
+  }
+
+  .uir-date-time-field__control:focus-within {
+    border-color: var(--uir-date-time-field-ring, var(--uir-primary));
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--uir-date-time-field-ring, var(--uir-primary)) 22%, transparent);
+  }
+
+  .uir-date-time-field[data-invalid] .uir-date-time-field__control {
+    border-color: var(--uir-danger);
+  }
+
+  .uir-date-time-field[data-invalid] .uir-date-time-field__control:focus-within {
+    border-color: var(--uir-danger);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--uir-danger) 22%, transparent);
+  }
+
+  .uir-date-time-field[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-date-time-field[data-disabled] .uir-date-time-field__control {
+    cursor: not-allowed;
+  }
+
+  .uir-date-time-field__input {
+    background: transparent;
+    border: 0;
+    color: var(--uir-text);
+    flex: 1 1 auto;
+    font: inherit;
+    font-size: var(--uir-control-font-size-md);
+    font-variant-numeric: tabular-nums;
+    inline-size: 100%;
+    margin: 0;
+    min-inline-size: 0;
+    outline: none;
+    padding: 0;
+  }
+
+  .uir-date-time-field[data-size="sm"] .uir-date-time-field__input {
+    font-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-date-time-field[data-size="lg"] .uir-date-time-field__input {
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  .uir-date-time-field__input::placeholder {
+    color: var(--uir-text-muted);
+    opacity: 1;
+  }
+
+  .uir-date-time-field__button {
+    align-items: center;
+    background: transparent;
+    block-size: var(--uir-space-28);
+    border: 0;
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    inline-size: var(--uir-space-28);
+    justify-content: center;
+    padding: 0;
+  }
+
+  .uir-date-time-field__button svg {
+    block-size: var(--uir-space-18);
+    inline-size: var(--uir-space-18);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-date-time-field__button:not(:disabled):hover {
+      background-color: var(--uir-neutral-wash);
+      color: var(--uir-text);
+    }
+  }
+
+  .uir-date-time-field__helper {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-date-time-field[data-invalid] .uir-date-time-field__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-date-time-field__popup {
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-date-time-field__control {
+      transition-duration: 0ms;
+    }
+  }
+
+  .uir-date-time-field__picker {
+    align-items: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .uir-date-time-field__time {
+    border-inline-start: var(--uir-border-width) solid var(--uir-border);
+    margin-block: var(--uir-space-6);
+  }
+
+  .uir-date-time-field__footer {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    display: flex;
+    gap: var(--uir-space-8);
+    justify-content: space-between;
+    padding: var(--uir-space-8);
+  }
+
+  /* No room for the columns beside the calendar, so they go under it. */
+  @media (max-width: 599.98px) {
+    .uir-date-time-field__time {
+      border-block-start: var(--uir-border-width) solid var(--uir-border);
+      border-inline-start: 0;
+      inline-size: 100%;
+      justify-content: center;
+      margin-block: 0;
+    }
+
+    .uir-date-time-field__time .uir-time-panel__column {
+      block-size: var(--uir-size-2xs);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-date-time-field__control:focus-within {
+      outline: var(--uir-focus-ring-width) solid Highlight;
+    }
+  }
+}

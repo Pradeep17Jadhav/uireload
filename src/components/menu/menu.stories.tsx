@@ -233,6 +233,38 @@ export const WithIconsAndDescriptions: Story = {
   ),
 };
 
+/** A row with `items` opens a menu of its own, on hover, on a press, or with the arrow key. */
+export const WithSubmenus: Story = {
+  render: () => (
+    <MenuDemo
+      label="File"
+      trigger="File"
+      items={[
+        { id: "rename", label: "Rename" },
+        {
+          id: "move",
+          label: "Move to",
+          items: [
+            { id: "move-work", label: "Work" },
+            { id: "move-home", label: "Home" },
+            { id: "move-archive", label: "Archive" },
+          ],
+        },
+        {
+          id: "export",
+          label: "Export as",
+          items: [
+            { id: "pdf", label: "PDF", description: "For printing" },
+            { id: "csv", label: "CSV", description: "For a spreadsheet" },
+          ],
+        },
+        { type: "separator" },
+        { id: "delete", label: "Delete" },
+      ]}
+    />
+  ),
+};
+
 /**
  * Every placement.
  *

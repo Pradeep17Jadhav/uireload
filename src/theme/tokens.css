@@ -698,11 +698,11 @@
   --uir-neutral-on-wash: #000000;
 
   --uir-focus-ring-width: 3px;
-  --uir-shadow-xs: none;
-  --uir-shadow-sm: none;
-  --uir-shadow-md: none;
-  --uir-shadow-lg: none;
-  --uir-shadow-xl: none;
+  --uir-shadow-xs: 0 0 transparent;
+  --uir-shadow-sm: 0 0 transparent;
+  --uir-shadow-md: 0 0 transparent;
+  --uir-shadow-lg: 0 0 transparent;
+  --uir-shadow-xl: 0 0 transparent;
 }
 
 /*
@@ -865,10 +865,10 @@
     --uir-primary-contrast: HighlightText;
     --uir-primary-border: Highlight;
     --uir-focus-ring-color: Highlight;
-    --uir-shadow-xs: none;
-    --uir-shadow-sm: none;
-    --uir-shadow-md: none;
-    --uir-shadow-lg: none;
-    --uir-shadow-xl: none;
+    --uir-shadow-xs: 0 0 transparent;
+    --uir-shadow-sm: 0 0 transparent;
+    --uir-shadow-md: 0 0 transparent;
+    --uir-shadow-lg: 0 0 transparent;
+    --uir-shadow-xl: 0 0 transparent;
   }
 }

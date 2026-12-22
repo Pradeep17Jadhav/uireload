@@ -1,0 +1,100 @@
+/*
+ * ProgressRing. The SVG is turned so that the ring starts at the top, and a gauge at its lower
+ * inline-start corner. It is mirrored in right-to-left, where progress runs the other way.
+ *
+ * `--uir-progress-ring-size` is set inline for a size that has no name.
+ */
+@layer uireload.components {
+  .uir-progress-ring {
+    --_ring: var(--uir-space-64);
+    --_ring-font: var(--uir-font-size-sm);
+
+    align-items: center;
+    block-size: var(--uir-progress-ring-size, var(--_ring));
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: inline-flex;
+    flex-shrink: 0;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-progress-ring-font-size, var(--_ring-font));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+    inline-size: var(--uir-progress-ring-size, var(--_ring));
+    justify-content: center;
+    line-height: var(--uir-line-height-tight);
+    position: relative;
+    vertical-align: middle;
+  }
+
+  .uir-progress-ring[data-size="sm"] {
+    --_ring: var(--uir-space-40);
+    --_ring-font: var(--uir-font-size-xs);
+  }
+
+  .uir-progress-ring[data-size="lg"] {
+    --_ring: var(--uir-size-2xs);
+    --_ring-font: var(--uir-font-size-xl);
+  }
+
+  .uir-progress-ring__ring {
+    block-size: 100%;
+    display: block;
+    inline-size: 100%;
+    inset: 0;
+    position: absolute;
+    rotate: -90deg;
+  }
+
+  .uir-progress-ring[data-shape="gauge"] .uir-progress-ring__ring {
+    rotate: 135deg;
+  }
+
+  .uir-progress-ring__ring:dir(rtl) {
+    transform: scaleY(-1);
+  }
+
+  .uir-progress-ring[data-shape="gauge"] .uir-progress-ring__ring:dir(rtl) {
+    rotate: 45deg;
+  }
+
+  .uir-progress-ring__track {
+    stroke: var(--uir-progress-ring-track, var(--uir-neutral-wash));
+  }
+
+  .uir-progress-ring__fill {
+    stroke: var(--uir-progress-ring-fill, var(--uir-tone));
+    stroke-linecap: round;
+    transition: stroke-dasharray var(--uir-duration-slow) var(--uir-easing-out);
+  }
+
+  .uir-progress-ring[data-shape="gauge"] .uir-progress-ring__track {
+    stroke-linecap: round;
+  }
+
+  .uir-progress-ring__content {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-inline-size: 75%;
+    overflow-wrap: anywhere;
+    position: relative;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-progress-ring__fill {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-progress-ring__track {
+      stroke: GrayText;
+    }
+
+    .uir-progress-ring__fill {
+      stroke: Highlight;
+    }
+  }
+}

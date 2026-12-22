@@ -1,0 +1,98 @@
+/*
+ * ButtonGroup. Neighbours share one border: each button is pulled over the edge of the one before it, and
+ * the one that is hovered, focused or pressed is lifted so that its whole outline shows.
+ */
+@layer uireload.components {
+  .uir-button-group {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--uir-button-group-gap, var(--uir-space-8));
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  .uir-button-group[data-orientation="vertical"] {
+    align-items: stretch;
+    flex-flow: column nowrap;
+  }
+
+  .uir-button-group[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-button-group[data-full-width][data-orientation="horizontal"] > * {
+    flex: 1 1 0;
+  }
+
+  .uir-button-group[data-attached] {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .uir-button-group[data-attached] > * {
+    border-radius: 0;
+    flex-shrink: 1;
+    min-inline-size: 0;
+    position: relative;
+  }
+
+  /* An icon has no text to cut short. */
+  .uir-button-group[data-attached] > .uir-icon-button {
+    flex-shrink: 0;
+  }
+
+  .uir-button-group[data-attached][data-orientation="horizontal"] > :not(:first-child) {
+    margin-inline-start: calc(var(--uir-control-border-width) * -1);
+  }
+
+  .uir-button-group[data-attached][data-orientation="vertical"] > :not(:first-child) {
+    margin-block-start: calc(var(--uir-control-border-width) * -1);
+  }
+
+  .uir-button-group[data-attached] > :first-child {
+    border-start-start-radius: var(--uir-button-group-radius, var(--uir-control-radius));
+  }
+
+  .uir-button-group[data-attached] > :last-child {
+    border-end-end-radius: var(--uir-button-group-radius, var(--uir-control-radius));
+  }
+
+  .uir-button-group[data-attached][data-orientation="horizontal"] > :first-child,
+  .uir-button-group[data-attached][data-orientation="vertical"] > :last-child {
+    border-end-start-radius: var(--uir-button-group-radius, var(--uir-control-radius));
+  }
+
+  .uir-button-group[data-attached][data-orientation="horizontal"] > :last-child,
+  .uir-button-group[data-attached][data-orientation="vertical"] > :first-child {
+    border-start-end-radius: var(--uir-button-group-radius, var(--uir-control-radius));
+  }
+
+  /* Filled buttons have no outline to share, so a line in the text colour keeps them apart. */
+  .uir-button-group[data-attached][data-orientation="horizontal"]
+    > :is([data-variant="solid"], [data-variant="soft"]):not(:first-child, :focus-visible) {
+    border-inline-start-color: color-mix(in srgb, currentcolor 30%, transparent);
+    margin-inline-start: 0;
+  }
+
+  .uir-button-group[data-attached][data-orientation="vertical"]
+    > :is([data-variant="solid"], [data-variant="soft"]):not(:first-child, :focus-visible) {
+    border-block-start-color: color-mix(in srgb, currentcolor 30%, transparent);
+    margin-block-start: 0;
+  }
+
+  .uir-button-group[data-attached] > :is([data-pressed], :active) {
+    z-index: var(--uir-z-index-raised);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-button-group[data-attached] > :hover {
+      z-index: var(--uir-z-index-raised);
+    }
+  }
+
+  .uir-button-group[data-attached] > :focus-visible {
+    z-index: var(--uir-z-index-focus);
+  }
+}

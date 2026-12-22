@@ -1,0 +1,101 @@
+/* Callout. */
+@layer uireload.components {
+  .uir-callout {
+    --_font-size: var(--uir-font-size-sm);
+    --_pad: var(--uir-space-14);
+
+    border: var(--uir-border-width) solid transparent;
+    border-radius: var(--uir-callout-radius, var(--uir-radius-lg));
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    font-family: var(--uir-font-family);
+    font-size: var(--_font-size);
+    gap: var(--uir-space-10);
+    inline-size: 100%;
+    line-height: var(--uir-line-height);
+    min-inline-size: 0;
+    padding: var(--uir-callout-pad, var(--_pad));
+  }
+
+  .uir-callout[data-size="sm"] {
+    --_font-size: var(--uir-font-size-xs);
+    --_pad: var(--uir-space-10);
+  }
+
+  .uir-callout[data-size="lg"] {
+    --_font-size: var(--uir-font-size-md);
+    --_pad: var(--uir-space-20);
+  }
+
+  /* The high contrast scheme has no soft colours, so the border is what is left of the box. */
+  .uir-callout[data-variant="soft"] {
+    background-color: var(--uir-callout-fill, var(--uir-tone-soft));
+    border-color: var(
+      --uir-callout-border,
+      color-mix(in srgb, var(--uir-tone-border), transparent)
+    );
+    color: var(--uir-callout-text, var(--uir-tone-on-soft));
+  }
+
+  .uir-callout[data-variant="outline"] {
+    border-color: var(--uir-callout-border, var(--uir-tone-border));
+  }
+
+  .uir-callout[data-variant="line"] {
+    border-color: transparent;
+    border-inline-start: var(--uir-space-4) solid var(--uir-callout-border, var(--uir-tone));
+    border-radius: 0;
+    padding-block: var(--uir-space-4);
+  }
+
+  .uir-callout__icon {
+    align-items: center;
+    block-size: 1lh;
+    color: var(--uir-callout-icon, var(--uir-tone-text));
+    display: inline-flex;
+    flex: none;
+  }
+
+  .uir-callout[data-variant="soft"] .uir-callout__icon {
+    color: inherit;
+  }
+
+  .uir-callout__icon svg {
+    block-size: var(--uir-icon-size-md);
+    inline-size: var(--uir-icon-size-md);
+  }
+
+  .uir-callout__copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--uir-space-4);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-callout :is(.uir-callout__title, .uir-callout__body).uir-text {
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .uir-callout .uir-callout__title.uir-text {
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  .uir-callout__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    margin-block-start: var(--uir-space-6);
+  }
+
+  @media (forced-colors: active) {
+    .uir-callout {
+      border-color: CanvasText;
+    }
+  }
+}

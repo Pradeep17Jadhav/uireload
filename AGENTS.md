@@ -139,39 +139,54 @@ Most UIReload components have a close analogue in both libraries. Read the analo
 before designing. These are the usual starting points (verify the exact filename
 before relying on it):
 
-| UIReload component           | MUI                                                   | Fiori UI5                                                |
-| ---------------------------- | ----------------------------------------------------- | -------------------------------------------------------- |
-| `button`                     | `material/Button`                                     | `webcomponents/dist/Button.d.ts`                         |
-| `icon-button`                | `material/IconButton`                                 | `webcomponents/dist/Button.d.ts` (`icon`)                |
-| `dialog`                     | `material/Dialog`                                     | `webcomponents/dist/Dialog.d.ts`                         |
-| `select`                     | `material/Select`                                     | `webcomponents/dist/Select.d.ts`                         |
-| `text-input`                 | `material/TextField`                                  | `webcomponents/dist/Input.d.ts`                          |
-| `checkbox`                   | `material/Checkbox`                                   | `webcomponents/dist/CheckBox.d.ts`                       |
-| `radio-group`                | `material/RadioGroup`                                 | `webcomponents/dist/RadioButton.d.ts`                    |
-| `switch`                     | `material/Switch`                                     | `webcomponents/dist/Switch.d.ts`                         |
-| `slider`                     | `material/Slider`                                     | `webcomponents/dist/Slider.d.ts`                         |
-| `card`                       | `material/Card`                                       | `webcomponents/dist/Card.d.ts`                           |
-| `accordion`                  | `material/Accordion`                                  | `webcomponents/dist/Panel.d.ts`                          |
-| `tabs`                       | `material/Tabs`                                       | search `dist/` for `*Tab*.d.ts`                          |
-| `popover` / `menu`           | `material/Popover`, `Menu`                            | `webcomponents/dist/Popover.d.ts`, `Menu.d.ts`           |
-| `tooltip`                    | `material/Tooltip`                                    | `webcomponents/dist/Tooltip.d.ts`                        |
-| `progress`                   | `material/LinearProgress`                             | `webcomponents/dist/ProgressIndicator.d.ts`              |
-| `alert` / `banner`           | `material/Alert`                                      | `webcomponents/dist/MessageStrip.d.ts`                   |
-| `text`                       | `material/Typography`                                 | `webcomponents/dist/Title.d.ts`                          |
-| `icon`                       | `material/SvgIcon`                                    | `webcomponents/dist/Icon.d.ts`                           |
-| `shell` / `app-bar`          | `material/AppBar`, `Toolbar`                          | `webcomponents-fiori/dist/ShellBar.d.ts`                 |
-| `side-nav`                   | `material/ListItemButton`                             | `webcomponents-fiori/dist/SideNavigation.d.ts`           |
-| `breadcrumbs`                | `material/Breadcrumbs`                                | `webcomponents/dist/Breadcrumbs.d.ts`                    |
-| `badge`                      | `material/Badge`                                      | `webcomponents/dist/ButtonBadge.d.ts`                    |
-| `number-field`               | none; `material/InputBase`                            | `webcomponents/dist/StepInput.d.ts`                      |
-| `search-field`               | none; `material/InputBase`                            | `webcomponents-fiori/dist/Search.d.ts`                   |
-| `combobox`, `multi-combobox` | `material/Autocomplete`                               | `webcomponents/dist/ComboBox.d.ts`, `MultiComboBox.d.ts` |
-| `date-range-field`           | none in `material`                                    | `webcomponents/dist/DateRangePicker.d.ts`                |
-| `file-upload`                | none                                                  | `webcomponents/dist/FileUploader.d.ts`                   |
-| `snackbar`, `toaster`        | `material/Snackbar`                                   | `webcomponents/dist/Toast.d.ts`                          |
-| `table`, `data-table`        | `material/Table`, `TableSortLabel`, `TablePagination` | `webcomponents/dist/Table.d.ts`                          |
-| `empty-state`                | none                                                  | `webcomponents-fiori/dist/IllustratedMessage.d.ts`       |
-| `confirm-dialog`             | `material/Dialog`                                     | `webcomponents/dist/Dialog.d.ts`                         |
+| UIReload component               | MUI                                                   | Fiori UI5                                                                 |
+| -------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------- |
+| `button`                         | `material/Button`                                     | `webcomponents/dist/Button.d.ts`                                          |
+| `icon-button`                    | `material/IconButton`                                 | `webcomponents/dist/Button.d.ts` (`icon`)                                 |
+| `dialog`                         | `material/Dialog`                                     | `webcomponents/dist/Dialog.d.ts`                                          |
+| `select`                         | `material/Select`                                     | `webcomponents/dist/Select.d.ts`                                          |
+| `text-input`                     | `material/TextField`                                  | `webcomponents/dist/Input.d.ts`                                           |
+| `checkbox`                       | `material/Checkbox`                                   | `webcomponents/dist/CheckBox.d.ts`                                        |
+| `radio-group`                    | `material/RadioGroup`                                 | `webcomponents/dist/RadioButton.d.ts`                                     |
+| `switch`                         | `material/Switch`                                     | `webcomponents/dist/Switch.d.ts`                                          |
+| `slider`                         | `material/Slider`                                     | `webcomponents/dist/Slider.d.ts`                                          |
+| `card`                           | `material/Card`                                       | `webcomponents/dist/Card.d.ts`                                            |
+| `accordion`                      | `material/Accordion`                                  | `webcomponents/dist/Panel.d.ts`                                           |
+| `tabs`                           | `material/Tabs`                                       | search `dist/` for `*Tab*.d.ts`                                           |
+| `popover` / `menu`               | `material/Popover`, `Menu`                            | `webcomponents/dist/Popover.d.ts`, `Menu.d.ts`                            |
+| `tooltip`                        | `material/Tooltip`                                    | `webcomponents/dist/Tooltip.d.ts`                                         |
+| `progress`                       | `material/LinearProgress`                             | `webcomponents/dist/ProgressIndicator.d.ts`                               |
+| `alert` / `banner`               | `material/Alert`                                      | `webcomponents/dist/MessageStrip.d.ts`                                    |
+| `text`                           | `material/Typography`                                 | `webcomponents/dist/Title.d.ts`                                           |
+| `icon`                           | `material/SvgIcon`                                    | `webcomponents/dist/Icon.d.ts`                                            |
+| `shell` / `app-bar`              | `material/AppBar`, `Toolbar`                          | `webcomponents-fiori/dist/ShellBar.d.ts`                                  |
+| `side-nav`                       | `material/ListItemButton`                             | `webcomponents-fiori/dist/SideNavigation.d.ts`                            |
+| `breadcrumbs`                    | `material/Breadcrumbs`                                | `webcomponents/dist/Breadcrumbs.d.ts`                                     |
+| `badge`                          | `material/Badge`                                      | `webcomponents/dist/ButtonBadge.d.ts`                                     |
+| `number-field`                   | none; `material/InputBase`                            | `webcomponents/dist/StepInput.d.ts`                                       |
+| `search-field`                   | none; `material/InputBase`                            | `webcomponents-fiori/dist/Search.d.ts`                                    |
+| `combobox`, `multi-combobox`     | `material/Autocomplete`                               | `webcomponents/dist/ComboBox.d.ts`, `MultiComboBox.d.ts`                  |
+| `date-range-field`               | none in `material`                                    | `webcomponents/dist/DateRangePicker.d.ts`                                 |
+| `file-upload`                    | none                                                  | `webcomponents/dist/FileUploader.d.ts`                                    |
+| `snackbar`, `toaster`            | `material/Snackbar`                                   | `webcomponents/dist/Toast.d.ts`                                           |
+| `table`, `data-table`            | `material/Table`, `TableSortLabel`, `TablePagination` | `webcomponents/dist/Table.d.ts`                                           |
+| `empty-state`                    | none                                                  | `webcomponents-fiori/dist/IllustratedMessage.d.ts`                        |
+| `confirm-dialog`                 | `material/Dialog`                                     | `webcomponents/dist/Dialog.d.ts`                                          |
+| `button-group`, `split-button`   | `material/ButtonGroup`                                | `webcomponents/dist/SplitButton.d.ts`                                     |
+| `avatar-group`                   | `material/AvatarGroup`                                | `webcomponents/dist/AvatarGroup.d.ts`                                     |
+| `progress-ring`                  | `material/CircularProgress`                           | none                                                                      |
+| `rating`                         | `material/Rating`                                     | `webcomponents/dist/RatingIndicator.d.ts`                                 |
+| `time-field`, `date-time-field`  | none in `material`                                    | `webcomponents/dist/TimePicker.d.ts`, `DateTimePicker.d.ts`               |
+| `color-picker`                   | none                                                  | `webcomponents/dist/ColorPicker.d.ts`, `ColorPalettePopover.d.ts`         |
+| `tree`                           | none in `material`                                    | `webcomponents/dist/Tree.d.ts`, `TreeItem.d.ts`                           |
+| `toolbar`                        | `material/Toolbar` (layout only)                      | `webcomponents/dist/Toolbar.d.ts`, `ToolbarButton.d.ts`                   |
+| `carousel`                       | `material/MobileStepper`                              | `webcomponents/dist/Carousel.d.ts`                                        |
+| `splitter`                       | none                                                  | none                                                                      |
+| `bottom-nav`                     | `material/BottomNavigation`                           | none                                                                      |
+| `expandable-text`                | none                                                  | `webcomponents/dist/ExpandableText.d.ts`                                  |
+| `app-shell`, `page-header`       | `material/AppBar`                                     | `webcomponents-fiori/dist/NavigationLayout.d.ts`, `DynamicPageTitle.d.ts` |
+| `wizard`, `timeline`             | `material/Stepper`                                    | `webcomponents-fiori/dist/Wizard.d.ts`, `Timeline.d.ts`                   |
+| `notification-list`, `user-menu` | none                                                  | `webcomponents-fiori/dist/NotificationList.d.ts`, `UserMenu.d.ts`         |
 
 If a component is not listed, look in `docs/references.md` for what was read for it, then find it in `@mui/material/index.d.ts` and by listing
 the UI5 `dist` folders. Most MUI components are `PascalCase` folders named after the
@@ -410,7 +425,7 @@ next is in `docs/secondary-components.md`.
 
 ### 5.6 Mistakes made before
 
-A review of all 66 components found the same few mistakes again and again. Check a new component against
+A review of the whole library found the same few mistakes again and again. Check a new component against
 every row that applies, and write a test for it. Rows marked **(tested)** fail the build by themselves, in
 `tests/component-guards.test.ts` or the story suites. The rest are yours to check.
 
@@ -460,15 +475,16 @@ every row that applies, and write a test for it. Rows marked **(tested)** fail t
 
 **Styles**
 
-| Do                                                                                                                                                          | Because                                                                                      |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Set `font-family: var(--uir-font-family)` wherever you set a font size. **(tested)**                                                                        | `FormField` labels showed in the page's own font.                                            |
-| Give a part no size or padding while it has `uir-visually-hidden`: use `:not(.uir-visually-hidden)`.                                                        | Component rules win over that class. A hidden label 100% wide made the page scroll sideways. |
-| Decide what happens when the content does not fit: wrap, scroll inside the component, or truncate.                                                          | `Stepper` markers sat on top of the labels.                                                  |
-| Check that a part which appears now and then (an error, a hint, a count) does not move its neighbours.                                                      | An error lifted one `Stepper` marker off the line.                                           |
-| Make a painted cell or cover, such as a pinned column, take the hover and selected colours of what it covers.                                               | The pinned cell stayed plain in a selected row.                                              |
-| Make every size prop reach the element that is drawn, alone and together (`width`, `height`, each `size` and `variant`), and give the shape a default size. | A 64px circular `Skeleton` was drawn at 40px, and a `rounded` one had no height.             |
-| Give each state that is shown by colour a shape, border or `forced-colors` rule as well.                                                                    | A pressed `ToggleButton` could not be read in high contrast.                                 |
+| Do                                                                                                                                                                      | Because                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Set `font-family: var(--uir-font-family)` wherever you set a font size. **(tested)**                                                                                    | `FormField` labels showed in the page's own font.                                                                   |
+| Give a part no size or padding while it has `uir-visually-hidden`: use `:not(.uir-visually-hidden)`.                                                                    | Component rules win over that class. A hidden label 100% wide made the page scroll sideways.                        |
+| Decide what happens when the content does not fit: wrap, scroll inside the component, or truncate.                                                                      | `Stepper` markers sat on top of the labels.                                                                         |
+| Check that a part which appears now and then (an error, a hint, a count) does not move its neighbours.                                                                  | An error lifted one `Stepper` marker off the line.                                                                  |
+| Make a painted cell or cover, such as a pinned column, take the hover and selected colours of what it covers.                                                           | The pinned cell stayed plain in a selected row.                                                                     |
+| Make every size prop reach the element that is drawn, alone and together (`width`, `height`, each `size` and `variant`), and give the shape a default size.             | A 64px circular `Skeleton` was drawn at 40px, and a `rounded` one had no height.                                    |
+| Give each state that is shown by colour a shape, border or `forced-colors` rule as well.                                                                                | A pressed `ToggleButton` could not be read in high contrast.                                                        |
+| Look at the high contrast scheme. Its soft colours are the page colour and its shadows are empty, so a selected or soft part needs a border there. **(tested in part)** | The selected pill of `TabBar` and `ToggleButtonGroup` was gone, because `none` in a list of shadows drops the list. |
 
 ### 5.7 The browser check
 

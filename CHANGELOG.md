@@ -7,11 +7,36 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-22
+
+0.7.0 adds 29 components, which makes 95 in all, and submenus in `Menu`. It also fixes what a review of the whole
+library found. No API was removed or renamed.
+
 ### Added
 
+- **14 primary components:**
+  - `ButtonGroup`: related buttons in one shape, with their look set once.
+  - `SplitButton`: a main action with a menu of alternatives.
+  - `Toolbar`: a row of actions with arrow keys, where what does not fit moves into a menu.
+  - `TimeField` and `DateTimeField`: a time, or a day and a time, typed or picked, on a 12 or 24-hour clock.
+  - `ColorPicker`: an area, swatches, hex codes, and transparency if you want it.
+  - `Rating`: stars to give or show, with halves and other fractions.
+  - `Tree`: nested items to open and select, one or several, loaded on demand.
+  - `AvatarGroup`: overlapping avatars that end in "+3".
+  - `ProgressRing`: progress with a known value, as a ring or a gauge.
+  - `ExpandableText`: long text cut after some lines, with "Show more".
+  - `Carousel`: slides to swipe or step through.
+  - `Splitter`: panels with handles to change their sizes.
+  - `BottomNav`: the main places of an app at the bottom of a phone screen.
+- **15 secondary components:**
+  - For apps: `AppShell`, `PageHeader`, `UserMenu`, `ThemeSwitch`, `SettingRow`, `Wizard` and `NotificationList`.
+  - For data: `KeyValueList`, `Timeline`, `BreakdownBar` and `PresetSlider`.
+  - For sites and articles: `Callout`, `TableOfContents`, `PricingCard` and `MediaFeature`.
+- **`Menu` submenus:** give an item `items` of its own. They open on hover, on a press, or with the arrow keys.
+- **`TabBar`:** `variant="pill"`, `size` and `fullWidth`.
 - **An Icons page in the docs** that lists every icon, with search. Click an icon to copy its import line.
 - **The UIReload logo as an icon:** `UIReloadLogoFilled` and `UIReloadLogoOutlined`, which makes 668 icons.
-- **A short note with every example in the docs**, on all 66 component pages: what it shows and when to use it.
+- **A short note with every example in the docs**, on every component page: what it shows and when to use it.
 
 ### Fixed
 
@@ -25,6 +50,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **`Chip` text contrast.** The green, amber and some custom tones were below 4.5:1 on their own fill.
 - **`Tile`:** the tone bar stood clear of large rounded corners, and `padding="none"` also removed the padding of tiles
   inside it.
+- **`ToggleButtonGroup` in high contrast** shows a border around the selected button, which had none.
 - **`ToggleButtonGroup`** wraps instead of running past the edge of a narrow screen.
 
 A review of every component found and fixed these too.

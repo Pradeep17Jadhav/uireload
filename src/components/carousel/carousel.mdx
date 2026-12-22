@@ -1,0 +1,95 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CarouselStories from "./carousel.stories";
+
+<Meta of={CarouselStories} />
+
+# Carousel
+
+```tsx
+import { Carousel } from "uireload/components/carousel";
+```
+
+Slides that people swipe or step through.
+
+## Usage
+
+```tsx
+<Carousel label="Photos of the room">
+  <img src="/bed.jpg" alt="A double bed by the window" />
+  <img src="/bath.jpg" alt="A bathroom with a tub" />
+  <img src="/view.jpg" alt="The river from the balcony" />
+</Carousel>
+```
+
+- Each child is a slide.
+- `slidesPerView` shows several. `1.2` lets the next one peek in, which says that there is more. `minSlideWidth` shows fewer when they would get too narrow.
+- `arrows` puts the buttons over the slides, beside them, or leaves them out. `dots` can be turned off.
+- `loop` goes from the last slide to the first.
+- `autoPlay` moves on after that many milliseconds and adds a pause button. Use it with care: people read at their own pace.
+- Many people never go past the first slide. Do not put something there that they need.
+
+## Examples
+
+### Default
+
+One slide at a time. Swipe, or use the arrows and dots.
+
+<Canvas of={CarouselStories.Default} />
+
+### Cards
+
+Three cards in view, and fewer where they would get narrower than `minSlideWidth`.
+
+<Canvas of={CarouselStories.Cards} />
+
+### Peek
+
+`slidesPerView={1.2}` lets the next slide peek in, which says that there is more.
+
+<Canvas of={CarouselStories.Peek} />
+
+### Auto play
+
+Moves on by itself, with a button to stop it. It also waits for a pointer or focus.
+
+<Canvas of={CarouselStories.AutoPlay} />
+
+## Props
+
+<ArgTypes of={CarouselStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` goes to the arrows, the slides and the dots.
+- With the focus on the slides, `ArrowLeft` and `ArrowRight` move by one step, and swap in a right-to-left page.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-carousel`
+- `.uir-carousel__arrow`
+- `.uir-carousel__previous`
+- `.uir-carousel__next`
+- `.uir-carousel__frame`
+- `.uir-carousel__viewport`
+- `.uir-carousel__slide`
+- `.uir-carousel__controls`
+- `.uir-carousel__play`
+- `.uir-carousel__dots`
+- `.uir-carousel__dot`
+
+`classNames` has a key for each of these parts: `root`, `frame`, `viewport`, `slide`, `previous`, `next`, `controls`, `dots`, `dot`, `play`.
+
+State is exposed as `data-arrows`, `data-shown`.
+
+Set these on the component or any ancestor: `--uir-carousel-button-border`, `--uir-carousel-button-fill`, `--uir-carousel-button-hover`, `--uir-carousel-button-size`, `--uir-carousel-button-text`, `--uir-carousel-dot`, `--uir-carousel-dot-current`, `--uir-carousel-gap`, `--uir-carousel-min-slide`, `--uir-carousel-per-view`, `--uir-carousel-radius`.
+
+## Accessibility
+
+- It is a region named by `label` and announced as a carousel. Each slide says its place: "2 of 5".
+- Slides out of view are out of the tab order and hidden from screen readers.
+- After a button, the new place is read out. A slide that moves by itself is not announced.
+- It stops moving by itself under the pointer, while the focus is inside, in a hidden tab, and for people who asked for less motion.

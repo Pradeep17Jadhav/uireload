@@ -1,0 +1,186 @@
+/*
+ * Timeline. The rail is a column as wide as a marker, and the line runs down its middle from one marker to
+ * the next. `split` and `alternate` add a column before it.
+ */
+@layer uireload.components {
+  .uir-timeline.uir-list {
+    --_marker: var(--uir-space-28);
+    --_dot: var(--uir-space-12);
+    --_gap: var(--uir-space-24);
+    --_font-size: var(--uir-font-size-sm);
+
+    container-type: inline-size;
+    font-size: var(--_font-size);
+    inline-size: 100%;
+    position: relative;
+  }
+
+  .uir-timeline.uir-list[data-size="sm"] {
+    --_marker: var(--uir-space-20);
+    --_dot: var(--uir-space-8);
+    --_gap: var(--uir-space-16);
+    --_font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-timeline.uir-list[data-size="lg"] {
+    --_marker: var(--uir-space-36);
+    --_dot: var(--uir-space-16);
+    --_gap: var(--uir-space-32);
+    --_font-size: var(--uir-font-size-md);
+  }
+
+  .uir-timeline .uir-timeline__item.uir-list__item {
+    align-items: stretch;
+    column-gap: var(--uir-space-12);
+    display: grid;
+    grid-template-areas: "rail copy";
+    grid-template-columns: var(--_marker) minmax(0, 1fr);
+    padding-block-end: var(--uir-timeline-gap, var(--_gap));
+  }
+
+  .uir-timeline .uir-timeline__item.uir-list__item:last-child {
+    padding-block-end: 0;
+  }
+
+  .uir-timeline__rail {
+    align-items: flex-start;
+    display: flex;
+    grid-area: rail;
+    justify-content: center;
+    position: relative;
+  }
+
+  .uir-timeline__item:not(:last-child) .uir-timeline__rail::after {
+    background-color: var(--uir-timeline-line, var(--uir-border));
+    content: "";
+    inline-size: var(--uir-border-width-thick);
+    inset-block: calc(var(--_marker) + var(--uir-space-2))
+      calc(var(--uir-timeline-gap, var(--_gap)) * -1 + var(--uir-space-2));
+    inset-inline-start: calc(50% - var(--uir-border-width));
+    position: absolute;
+  }
+
+  /* What has not happened yet is reached by a broken line. */
+  .uir-timeline__item:has(+ [data-state="upcoming"]) .uir-timeline__rail::after {
+    background: none;
+    border-inline-start: var(--uir-border-width-thick) dashed
+      var(--uir-timeline-line, var(--uir-border));
+  }
+
+  .uir-timeline .uir-timeline__marker.uir-avatar {
+    --uir-avatar-size: var(--uir-timeline-marker-size, var(--_marker));
+
+    block-size: var(--uir-avatar-size);
+    inline-size: var(--uir-avatar-size);
+  }
+
+  .uir-timeline .uir-timeline__marker.uir-avatar[data-dot] {
+    background-color: var(--uir-tone);
+    block-size: var(--_dot);
+    inline-size: var(--_dot);
+    margin-block-start: calc((var(--_marker) - var(--_dot)) / 2);
+  }
+
+  .uir-timeline__item[data-state="current"] .uir-timeline__marker.uir-avatar {
+    box-shadow: 0 0 0 var(--uir-halo-width-sm) var(--uir-timeline-halo, var(--uir-tone-wash));
+  }
+
+  .uir-timeline__item[data-state="upcoming"] .uir-timeline__marker.uir-avatar {
+    background-color: transparent;
+    border: var(--uir-border-width-thick) solid var(--uir-border-strong);
+    color: var(--uir-text-muted);
+  }
+
+  .uir-timeline__copy {
+    grid-area: copy;
+    min-inline-size: 0;
+    padding-block-start: calc((var(--_marker) - 1lh) / 2);
+  }
+
+  .uir-timeline__heading {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-2) var(--uir-space-8);
+  }
+
+  .uir-timeline .uir-timeline__title.uir-text {
+    font-size: inherit;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-timeline .uir-timeline__time.uir-text {
+    font-size: var(--uir-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .uir-timeline .uir-timeline__description.uir-text {
+    font-size: inherit;
+    text-wrap: pretty;
+  }
+
+  .uir-timeline__content {
+    margin-block-start: var(--uir-space-8);
+  }
+
+  @container (min-width: 30rem) {
+    .uir-timeline[data-layout="split"] .uir-timeline__item.uir-list__item {
+      grid-template-areas: "time rail copy";
+      grid-template-columns:
+        var(--uir-timeline-time-width, var(--uir-size-2xs)) var(--_marker)
+        minmax(0, 1fr);
+    }
+
+    /* The heading and the copy step aside, so that the time can take a column of the item. */
+    .uir-timeline[data-layout="split"] .uir-timeline__heading {
+      padding-inline-start: 0;
+    }
+
+    .uir-timeline[data-layout="split"] .uir-timeline__time.uir-text {
+      grid-area: time;
+      inset-block-start: calc((var(--_marker) - 1lh) / 2);
+      inset-inline-start: 0;
+      line-height: inherit;
+      max-inline-size: var(--uir-timeline-time-width, var(--uir-size-2xs));
+      position: absolute;
+    }
+  }
+
+  @container (min-width: 40rem) {
+    .uir-timeline[data-layout="alternate"] .uir-timeline__item.uir-list__item {
+      grid-template-areas: ". rail copy";
+      grid-template-columns: minmax(0, 1fr) var(--_marker) minmax(0, 1fr);
+    }
+
+    .uir-timeline[data-layout="alternate"] .uir-timeline__item.uir-list__item:nth-child(even) {
+      grid-template-areas: "copy rail .";
+    }
+
+    .uir-timeline[data-layout="alternate"] .uir-timeline__item:nth-child(even) {
+      text-align: end;
+    }
+
+    .uir-timeline[data-layout="alternate"]
+      .uir-timeline__item:nth-child(even)
+      :is(.uir-timeline__title, .uir-timeline__description, .uir-timeline__time).uir-text {
+      text-align: inherit;
+    }
+
+    .uir-timeline[data-layout="alternate"]
+      .uir-timeline__item:nth-child(even)
+      .uir-timeline__heading {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-timeline__item:not(:last-child) .uir-timeline__rail::after {
+      background-color: CanvasText;
+    }
+
+    .uir-timeline .uir-timeline__item:not([data-state="upcoming"]) .uir-timeline__marker[data-dot] {
+      background-color: CanvasText;
+    }
+  }
+}

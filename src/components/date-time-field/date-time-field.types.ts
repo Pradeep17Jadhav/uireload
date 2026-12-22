@@ -1,0 +1,76 @@
+import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
+import type { Size } from "../../foundations";
+import type { Messages } from "../../i18n";
+import type { PartClassNames, PartSlotProps } from "../../types";
+
+/** Inner parts of a date and time field, for `classNames` and `slotProps`. */
+export type DateTimeFieldPart =
+  | "root"
+  | "label"
+  | "control"
+  | "input"
+  | "button"
+  | "helper"
+  | "popup"
+  | "picker"
+  | "calendar"
+  | "time"
+  | "footer";
+
+export interface DateTimeFieldOwnProps {
+  /** The date and time as `"YYYY-MM-DDTHH:mm"`, with `:ss` when `seconds` is set. `null` is empty. */
+  value?: string | null | undefined;
+  /** What to start with, when the field keeps its own value. @default null */
+  defaultValue?: string | null | undefined;
+  /** Called with the new value, or `null` when the field is cleared. Not called for unfinished text. */
+  onValueChange?: ((value: string | null) => void) | undefined;
+  /** How the date is shown and typed: `YYYY`, `MM`, `DD`, `MMM` and so on. @default "DD/MM/YYYY" */
+  format?: string | undefined;
+  /** Shows a 12-hour clock with AM and PM. Follows `locale`, and is off without one. */
+  hour12?: boolean | undefined;
+  /** Adds seconds to the field and its value. @default false */
+  seconds?: boolean | undefined;
+  /** Minutes between two choices in the picker. Any minute can be typed. @default 5 */
+  minuteStep?: number | undefined;
+  /** The earliest moment allowed: `"2026-03-01T09:00"`, or a date alone for the start of that day. */
+  min?: string | undefined;
+  /** The latest moment allowed: `"2026-03-31T18:00"`, or a date alone for the end of that day. */
+  max?: string | undefined;
+  /** The time given to a day that is picked while the field is empty. @default "09:00" */
+  defaultTime?: string | undefined;
+  /** Turns single days off. It gets the date as `"YYYY-MM-DD"`. */
+  shouldDisableDate?: ((date: string) => boolean) | undefined;
+  /** Language of the calendar, of AM and PM, and of the clock when `hour12` is not set. */
+  locale?: string | undefined;
+  /** First day of the week, where 0 is Sunday. Follows `locale` when left out. */
+  weekStartsOn?: number | undefined;
+  /** The field's label. */
+  label?: ReactNode | undefined;
+  /** Help under the field. */
+  helperText?: ReactNode | undefined;
+  /** Shown when the text is not a date and time, or not an allowed one. */
+  invalidText?: ReactNode | undefined;
+  /** Marks the field as wrong. @default false */
+  invalid?: boolean | undefined;
+  /** Height and text size. @default "md" */
+  size?: Size | undefined;
+  /** Fills the width. @default false */
+  fullWidth?: boolean | undefined;
+  /** Name in a form. The value sent is the `"YYYY-MM-DDTHH:mm"` one. */
+  name?: string | undefined;
+  /** Replaces the built-in strings, for translation. */
+  messages?: Messages | undefined;
+  /** Extra class names per inner part. */
+  classNames?: PartClassNames<DateTimeFieldPart> | undefined;
+  /** Native attributes per inner part. */
+  slotProps?: PartSlotProps<DateTimeFieldPart> | undefined;
+  /** Merged onto the root. */
+  className?: string | undefined;
+  /** Inline styles for the root. */
+  style?: CSSProperties | undefined;
+  /** Forwarded to the input, which also takes every native input attribute. */
+  ref?: Ref<HTMLInputElement> | undefined;
+}
+
+export type DateTimeFieldProps = DateTimeFieldOwnProps &
+  Omit<InputHTMLAttributes<HTMLInputElement>, keyof DateTimeFieldOwnProps | "type" | "onChange">;

@@ -1,0 +1,98 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as PricingCardStories from "./pricing-card.stories";
+
+<Meta of={PricingCardStories} />
+
+# PricingCard
+
+```tsx
+import { PricingCard } from "uireload/components/pricing-card";
+```
+
+One plan: its name, its price, what it has and the button to choose it.
+
+A secondary component, built on `CheckList`, `Chip`, `Text` and `Tile`.
+
+## Usage
+
+```tsx
+<PricingCard
+  name="Team"
+  price={24}
+  period="per month"
+  highlighted
+  badge="Most popular"
+  features={["20 people", "Unlimited projects", { label: "Phone support", included: false }]}
+  action={<Button variant="solid">Choose Team</Button>}
+/>
+```
+
+- A number is written in `currency` and `locale`. Anything else is shown as it is: "Custom".
+- `originalPrice` is struck through before the price.
+- A feature with `included: false` is shown as missing, so that the plans can be compared line by line.
+- `highlighted` makes one plan stand out. Highlight one, not two.
+- Put the cards in a `Grid`. They take the same height.
+- To compare many details, use `Table`.
+
+## Examples
+
+### Default
+
+One plan.
+
+<Canvas of={PricingCardStories.Default} />
+
+### Plans
+
+Three plans in a row, with one that stands out and one without a price.
+
+<Canvas of={PricingCardStories.Plans} />
+
+### Currency
+
+Another currency, written the way it is there.
+
+<Canvas of={PricingCardStories.Currency} />
+
+## Props
+
+<ArgTypes of={PricingCardStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None of its own. The button in `action` keeps its keys.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-pricing-card`
+- `.uir-pricing-card__body`
+- `.uir-pricing-card__header`
+- `.uir-pricing-card__name`
+- `.uir-pricing-card__badge`
+- `.uir-pricing-card__description`
+- `.uir-pricing-card__amount`
+- `.uir-pricing-card__original-price`
+- `.uir-pricing-card__price`
+- `.uir-pricing-card__period`
+- `.uir-pricing-card__note`
+- `.uir-pricing-card__action`
+- `.uir-pricing-card__features`
+- `.uir-pricing-card__features-title`
+- `.uir-pricing-card__missing`
+- `.uir-pricing-card__minus`
+
+`classNames` has a key for each of these parts: `root`, `header`, `name`, `badge`, `description`, `price`, `original-price`, `period`, `note`, `action`, `features`, `features-title`.
+
+State is exposed as `data-accent`, `data-highlighted`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-pricing-card-accent`, `--uir-pricing-card-price-size`.
+
+## Accessibility
+
+- The card is an `article` named after the plan, whose name is a heading.
+- The old price is read as "Before:", and a missing feature as "Not included:".
+- Name the plan in the button: "Choose Team".

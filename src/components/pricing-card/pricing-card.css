@@ -1,0 +1,116 @@
+/* PricingCard. */
+@layer uireload.components {
+  .uir-pricing-card__body {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-8);
+    min-inline-size: 0;
+  }
+
+  .uir-pricing-card__header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4) var(--uir-space-8);
+    justify-content: space-between;
+  }
+
+  .uir-pricing-card .uir-pricing-card__name.uir-text {
+    font-size: var(--uir-font-size-lg);
+  }
+
+  .uir-pricing-card .uir-pricing-card__description.uir-text {
+    font-size: var(--uir-font-size-sm);
+    text-wrap: pretty;
+  }
+
+  .uir-pricing-card__amount {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-2) var(--uir-space-8);
+    margin-block-start: var(--uir-space-8);
+  }
+
+  .uir-pricing-card .uir-pricing-card__price.uir-text {
+    font-family: var(--uir-font-family-heading);
+    font-size: var(--uir-pricing-card-price-size, var(--uir-font-size-4xl));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-bold);
+    letter-spacing: var(--uir-heading-letter-spacing);
+    line-height: var(--uir-line-height-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .uir-pricing-card :is(.uir-pricing-card__original-price, .uir-pricing-card__period).uir-text {
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-pricing-card .uir-pricing-card__note.uir-text {
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-pricing-card__action {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-8);
+    margin-block-start: var(--uir-space-12);
+  }
+
+  .uir-pricing-card__features {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-10);
+    margin-block-start: var(--uir-space-12);
+    padding-block-start: var(--uir-space-16);
+  }
+
+  .uir-pricing-card .uir-pricing-card__features-title.uir-text {
+    font-size: var(--uir-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-pricing-card__missing,
+  .uir-pricing-card__minus {
+    color: var(--uir-text-muted);
+  }
+
+  .uir-pricing-card.uir-tile[data-highlighted] {
+    border-color: var(--uir-pricing-card-accent, var(--uir-primary));
+    box-shadow:
+      0 0 0 var(--uir-border-width) var(--uir-pricing-card-accent, var(--uir-primary)),
+      var(--uir-shadow-md);
+  }
+
+  .uir-pricing-card.uir-tile[data-accent="neutral"] {
+    --uir-pricing-card-accent: var(--uir-neutral);
+  }
+
+  .uir-pricing-card.uir-tile[data-accent="secondary"] {
+    --uir-pricing-card-accent: var(--uir-secondary);
+  }
+
+  .uir-pricing-card.uir-tile[data-accent="success"] {
+    --uir-pricing-card-accent: var(--uir-success);
+  }
+
+  .uir-pricing-card.uir-tile[data-accent="warning"] {
+    --uir-pricing-card-accent: var(--uir-warning);
+  }
+
+  .uir-pricing-card.uir-tile[data-accent="danger"] {
+    --uir-pricing-card-accent: var(--uir-danger);
+  }
+
+  .uir-pricing-card.uir-tile[data-accent="info"] {
+    --uir-pricing-card-accent: var(--uir-info);
+  }
+
+  @media (forced-colors: active) {
+    .uir-pricing-card.uir-tile[data-highlighted] {
+      outline: var(--uir-border-width-thick) solid Highlight;
+    }
+  }
+}

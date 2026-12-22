@@ -1,0 +1,84 @@
+/* TableOfContents. The line is the edge of each item, and its mark the edge of the current link. */
+@layer uireload.components {
+  .uir-table-of-contents {
+    --_font-size: var(--uir-font-size-sm);
+    --_indent: var(--uir-space-12);
+
+    box-sizing: border-box;
+    font-family: var(--uir-font-family);
+    min-inline-size: 0;
+  }
+
+  .uir-table-of-contents[data-size="sm"] {
+    --_font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-table-of-contents[data-size="lg"] {
+    --_font-size: var(--uir-font-size-md);
+  }
+
+  .uir-table-of-contents[data-sticky] {
+    align-self: flex-start;
+    inset-block-start: var(--uir-table-of-contents-offset, var(--uir-space-24));
+    max-block-size: var(--uir-table-of-contents-max-height, none);
+    overflow: hidden auto;
+    position: sticky;
+  }
+
+  .uir-table-of-contents .uir-table-of-contents__title.uir-text:not(.uir-visually-hidden) {
+    color: var(--uir-text);
+    font-size: var(--_font-size);
+    font-weight: var(--uir-font-weight-semibold);
+    margin-block-end: var(--uir-space-8);
+  }
+
+  .uir-table-of-contents .uir-table-of-contents__item.uir-list__item {
+    border-inline-start: var(--uir-border-width) solid transparent;
+  }
+
+  .uir-table-of-contents[data-line] .uir-table-of-contents__item.uir-list__item {
+    border-color: var(--uir-table-of-contents-line, var(--uir-border));
+  }
+
+  .uir-table-of-contents .uir-table-of-contents__link.uir-link {
+    border-inline-start: var(--uir-border-width-thick) solid transparent;
+    box-sizing: border-box;
+    color: var(--uir-table-of-contents-text, var(--uir-text-muted));
+    display: block;
+    font-size: var(--_font-size);
+    inline-size: 100%;
+    line-height: var(--uir-line-height-snug);
+    margin-inline-start: calc(var(--uir-border-width) * -1);
+    min-block-size: var(--uir-space-24);
+    overflow-wrap: anywhere;
+    padding-block: var(--uir-space-4);
+    padding-inline: var(--_indent) var(--uir-space-4);
+  }
+
+  .uir-table-of-contents__item[data-level="2"] {
+    --_indent: var(--uir-space-24);
+  }
+
+  .uir-table-of-contents__item[data-level="3"] {
+    --_indent: var(--uir-space-36);
+  }
+
+  .uir-table-of-contents__item[data-level="4"] {
+    --_indent: var(--uir-space-48);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-table-of-contents .uir-table-of-contents__link.uir-link:hover {
+      color: var(--uir-text);
+    }
+  }
+
+  .uir-table-of-contents .uir-table-of-contents__link.uir-link[aria-current] {
+    color: var(--uir-table-of-contents-current, var(--uir-primary-text));
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-table-of-contents[data-line] .uir-table-of-contents__link.uir-link[aria-current] {
+    border-color: var(--uir-table-of-contents-mark, var(--uir-primary));
+  }
+}

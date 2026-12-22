@@ -226,7 +226,7 @@ export { Loader } from "./components/loader";
 export type { LoaderProps, LoaderOwnProps, LoaderSize } from "./components/loader";
 
 export { Avatar, initialsFrom } from "./components/avatar";
-export type { AvatarProps, AvatarOwnProps, AvatarShape } from "./components/avatar";
+export type { AvatarProps, AvatarOwnProps, AvatarShape, AvatarSize } from "./components/avatar";
 
 export { Alert } from "./components/alert";
 export type { AlertProps, AlertOwnProps, AlertUrgency, AlertVariant } from "./components/alert";
@@ -590,3 +590,201 @@ export type {
   ConfirmDialogOwnProps,
   ConfirmDialogPart,
 } from "./components/confirm-dialog";
+
+export { AvatarGroup } from "./components/avatar-group";
+export type {
+  AvatarGroupProps,
+  AvatarGroupOwnProps,
+  AvatarGroupPart,
+} from "./components/avatar-group";
+
+export { ButtonGroup } from "./components/button-group";
+export type { ButtonGroupProps, ButtonGroupOwnProps } from "./components/button-group";
+
+export { DateTimeField } from "./components/date-time-field";
+export type {
+  DateTimeFieldProps,
+  DateTimeFieldOwnProps,
+  DateTimeFieldPart,
+} from "./components/date-time-field";
+
+export { ProgressRing } from "./components/progress-ring";
+export type {
+  ProgressRingProps,
+  ProgressRingOwnProps,
+  ProgressRingPart,
+} from "./components/progress-ring";
+
+export { SplitButton } from "./components/split-button";
+export type {
+  SplitButtonProps,
+  SplitButtonOwnProps,
+  SplitButtonPart,
+} from "./components/split-button";
+
+export { TimeField } from "./components/time-field";
+export type { TimeFieldProps, TimeFieldOwnProps, TimeFieldPart } from "./components/time-field";
+
+export { Toolbar } from "./components/toolbar";
+export type {
+  ToolbarProps,
+  ToolbarOwnProps,
+  ToolbarPart,
+  ToolbarAction,
+  ToolbarCustom,
+  ToolbarEntry,
+  ToolbarSeparator,
+  ToolbarSpacer,
+} from "./components/toolbar";
+
+export { Tree } from "./components/tree";
+export type {
+  TreeProps,
+  TreeOwnProps,
+  TreePart,
+  TreeItem,
+  TreeSelectionMode,
+} from "./components/tree";
+
+export { AppShell } from "./components/app-shell";
+export type { AppShellProps, AppShellOwnProps, AppShellPart } from "./components/app-shell";
+
+export { KeyValueList } from "./components/key-value-list";
+export type {
+  KeyValueListProps,
+  KeyValueListOwnProps,
+  KeyValueListPart,
+  KeyValueItem,
+} from "./components/key-value-list";
+
+export { PageHeader } from "./components/page-header";
+export type {
+  PageHeaderProps,
+  PageHeaderOwnProps,
+  PageHeaderPart,
+  PageHeaderBack,
+} from "./components/page-header";
+
+export { SettingRow } from "./components/setting-row";
+export type { SettingRowProps, SettingRowOwnProps, SettingRowPart } from "./components/setting-row";
+
+export { ThemeSwitch } from "./components/theme-switch";
+export type {
+  ThemeSwitchProps,
+  ThemeSwitchOwnProps,
+  ThemeSwitchPart,
+} from "./components/theme-switch";
+
+export { Timeline } from "./components/timeline";
+export type {
+  TimelineProps,
+  TimelineOwnProps,
+  TimelinePart,
+  TimelineItem,
+} from "./components/timeline";
+
+export { NotificationList } from "./components/notification-list";
+export type {
+  NotificationListProps,
+  NotificationListOwnProps,
+  NotificationListPart,
+  NotificationItem,
+} from "./components/notification-list";
+
+export { UserMenu } from "./components/user-menu";
+export type {
+  UserMenuProps,
+  UserMenuOwnProps,
+  UserMenuPart,
+  UserMenuItem,
+  UserMenuUser,
+} from "./components/user-menu";
+
+export { Wizard } from "./components/wizard";
+export type {
+  WizardProps,
+  WizardOwnProps,
+  WizardPart,
+  WizardCheck,
+  WizardStep,
+} from "./components/wizard";
+
+export { BottomNav } from "./components/bottom-nav";
+export type {
+  BottomNavProps,
+  BottomNavOwnProps,
+  BottomNavPart,
+  BottomNavItem,
+} from "./components/bottom-nav";
+
+export { ExpandableText } from "./components/expandable-text";
+export type {
+  ExpandableTextProps,
+  ExpandableTextOwnProps,
+  ExpandableTextPart,
+} from "./components/expandable-text";
+
+export { Rating } from "./components/rating";
+export type { RatingProps, RatingOwnProps, RatingPart } from "./components/rating";
+
+export { Splitter } from "./components/splitter";
+export type {
+  SplitterProps,
+  SplitterOwnProps,
+  SplitterPart,
+  SplitterPanel,
+} from "./components/splitter";
+
+export { Carousel } from "./components/carousel";
+export type { CarouselProps, CarouselOwnProps, CarouselPart } from "./components/carousel";
+
+export { ColorPicker } from "./components/color-picker";
+export type {
+  ColorPickerProps,
+  ColorPickerOwnProps,
+  ColorPickerPart,
+  ColorSwatch,
+} from "./components/color-picker";
+
+export { BreakdownBar } from "./components/breakdown-bar";
+export type {
+  BreakdownBarProps,
+  BreakdownBarOwnProps,
+  BreakdownBarPart,
+  BreakdownBarItem,
+} from "./components/breakdown-bar";
+
+export { Callout } from "./components/callout";
+export type { CalloutProps, CalloutOwnProps, CalloutPart } from "./components/callout";
+
+export { MediaFeature } from "./components/media-feature";
+export type {
+  MediaFeatureProps,
+  MediaFeatureOwnProps,
+  MediaFeaturePart,
+  MediaFeatureItem,
+} from "./components/media-feature";
+
+export { PresetSlider } from "./components/preset-slider";
+export type {
+  PresetSliderProps,
+  PresetSliderOwnProps,
+  PresetSliderPart,
+  SliderPreset,
+} from "./components/preset-slider";
+
+export { PricingCard } from "./components/pricing-card";
+export type {
+  PricingCardProps,
+  PricingCardOwnProps,
+  PricingCardPart,
+  PricingFeature,
+} from "./components/pricing-card";
+
+export { TableOfContents } from "./components/table-of-contents";
+export type {
+  TableOfContentsProps,
+  TableOfContentsOwnProps,
+  TableOfContentsPart,
+  TableOfContentsItem,
+} from "./components/table-of-contents";

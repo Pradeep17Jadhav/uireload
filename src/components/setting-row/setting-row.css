@@ -1,0 +1,82 @@
+/* SettingRow. The text asks for a readable width, so a wide control wraps under it on a phone. */
+@layer uireload.components {
+  .uir-setting-row {
+    --_pad: var(--uir-space-16);
+
+    align-items: center;
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-10) var(--uir-space-16);
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-block: var(--uir-setting-row-pad, var(--_pad));
+  }
+
+  .uir-setting-row[data-size="sm"] {
+    --_pad: var(--uir-space-10);
+  }
+
+  .uir-setting-row[data-size="lg"] {
+    --_pad: var(--uir-space-24);
+  }
+
+  .uir-setting-row[data-divider]:not(:last-child) {
+    border-block-end: var(--uir-border-width) solid
+      var(--uir-setting-row-divider, var(--uir-border));
+  }
+
+  .uir-setting-row__icon {
+    align-self: flex-start;
+    color: var(--uir-setting-row-icon, var(--uir-text-muted));
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+    margin-block-start: var(--uir-space-2);
+  }
+
+  .uir-setting-row__copy {
+    display: flex;
+    flex: 1 1 var(--uir-setting-row-copy-min, var(--uir-size-2xs));
+    flex-direction: column;
+    gap: var(--uir-space-2);
+    min-inline-size: 0;
+  }
+
+  .uir-setting-row__heading {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4) var(--uir-space-8);
+  }
+
+  .uir-setting-row .uir-setting-row__label.uir-label {
+    font-size: var(--uir-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-setting-row .uir-setting-row__description.uir-helper-text {
+    max-inline-size: var(--uir-setting-row-measure, var(--uir-measure-wide));
+    text-wrap: pretty;
+  }
+
+  .uir-setting-row[data-disabled] :is(.uir-setting-row__icon, .uir-setting-row__description) {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-setting-row__control {
+    align-items: center;
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-setting-row[data-layout="stacked"] .uir-setting-row__control {
+    flex-basis: 100%;
+  }
+}

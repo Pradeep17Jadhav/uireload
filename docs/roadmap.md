@@ -19,6 +19,13 @@ on a new design, added `classNames` for every part, and raised coverage threshol
 0.5.0 has 44 components and 666 icon modules. It fixes system dark mode and adds what a whole page needs around the
 components: a Navbar that collapses, `useColorScheme`, `uireload/baseline.css` and `Container`.
 
+## Done: 0.7.0, the rest of the list
+
+0.7.0 brings the library to 95 components, 67 primary and 28 secondary. It adds the other 29 of the plan in
+[`new-components.md`](./new-components.md): what an app is framed with (`AppShell`, `PageHeader`, `UserMenu`), more
+ways to enter and show data (`TimeField`, `DateTimeField`, `ColorPicker`, `Rating`, `Tree`, `Timeline`), actions in
+groups (`ButtonGroup`, `SplitButton`, `Toolbar`), and submenus in `Menu`.
+
 ## Done: 0.6.0, the everyday components
 
 0.6.0 brings the library to 66 components. It adds the 12 that most products need and the library did not
@@ -60,7 +67,7 @@ Found while building the secondary components and the agent docs, and not fixed 
 
 ## Secondary components
 
-0.6.0 has the first 13. Suggestions for the next ones, with the reason for each, are in
+There are 28 of them. What was built and what was turned down, with the reasons, is in
 [`secondary-components.md`](./secondary-components.md). The full order, primary components included, is in
 [`new-components.md`](./new-components.md).
 

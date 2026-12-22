@@ -1,0 +1,125 @@
+/* BreakdownBar. Each part grows by its share, so the shares need no units. */
+@layer uireload.components {
+  .uir-breakdown-bar {
+    --_bar: var(--uir-space-12);
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-10);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-breakdown-bar[data-size="sm"] {
+    --_bar: var(--uir-space-6);
+  }
+
+  .uir-breakdown-bar[data-size="lg"] {
+    --_bar: var(--uir-space-20);
+  }
+
+  .uir-breakdown-bar__header {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-2) var(--uir-space-12);
+    justify-content: space-between;
+  }
+
+  .uir-breakdown-bar :is(.uir-breakdown-bar__title, .uir-breakdown-bar__summary).uir-text {
+    font-size: var(--uir-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-breakdown-bar .uir-breakdown-bar__summary.uir-text {
+    font-variant-numeric: tabular-nums;
+    margin-inline-start: auto;
+  }
+
+  .uir-breakdown-bar__bar {
+    background-color: var(--uir-breakdown-bar-track, var(--uir-neutral-soft));
+    block-size: var(--uir-breakdown-bar-height, var(--_bar));
+    border-radius: var(--uir-breakdown-bar-radius, var(--uir-radius-pill));
+    display: flex;
+    gap: var(--uir-breakdown-bar-gap, var(--uir-space-2));
+    overflow: hidden;
+  }
+
+  .uir-breakdown-bar__segment,
+  .uir-breakdown-bar__rest {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  /* The smallest part can still be seen. */
+  .uir-breakdown-bar__segment {
+    min-inline-size: var(--uir-space-2);
+  }
+
+  .uir-breakdown-bar__segment,
+  .uir-breakdown-bar__mark {
+    background-color: var(--_part, var(--uir-tone));
+  }
+
+  /* The neutral tone is almost black, which is a lot of weight for what is mostly "Other". */
+  .uir-breakdown-bar
+    :is(.uir-breakdown-bar__segment, .uir-breakdown-bar__mark)[data-tone="neutral"] {
+    background-color: var(--_part, var(--uir-border-strong));
+  }
+
+  .uir-breakdown-bar .uir-breakdown-bar__legend.uir-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-6) var(--uir-space-16);
+  }
+
+  .uir-breakdown-bar .uir-breakdown-bar__legend.uir-list[data-layout="list"] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .uir-breakdown-bar .uir-breakdown-bar__item.uir-list__item {
+    gap: var(--uir-space-6);
+    min-inline-size: 0;
+  }
+
+  .uir-breakdown-bar__mark {
+    block-size: var(--uir-space-8);
+    border-radius: var(--uir-radius-sm);
+    flex: none;
+    inline-size: var(--uir-space-8);
+  }
+
+  .uir-breakdown-bar :is(.uir-breakdown-bar__label, .uir-breakdown-bar__value).uir-text {
+    font-size: var(--uir-font-size-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .uir-breakdown-bar .uir-breakdown-bar__label.uir-text {
+    color: var(--uir-text-muted);
+  }
+
+  .uir-breakdown-bar .uir-breakdown-bar__value.uir-text {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-breakdown-bar__legend[data-layout="list"] .uir-breakdown-bar__value.uir-text {
+    margin-inline-start: auto;
+  }
+
+  /* The colours are the content, and forced ones would make every part the same. */
+  @media (forced-colors: active) {
+    .uir-breakdown-bar__segment,
+    .uir-breakdown-bar__mark {
+      forced-color-adjust: none;
+    }
+
+    .uir-breakdown-bar__bar {
+      outline: var(--uir-border-width) solid CanvasText;
+    }
+  }
+}

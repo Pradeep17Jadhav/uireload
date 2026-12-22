@@ -1,0 +1,254 @@
+/*
+ * TimeField: the field and the columns it opens. The box matches the other date fields.
+ */
+@layer uireload.components {
+  .uir-time-field,
+  .uir-time-field__control,
+  .uir-time-field__input {
+    box-sizing: border-box;
+  }
+
+  .uir-time-field {
+    display: inline-flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-6);
+    max-inline-size: 100%;
+    min-inline-size: var(--uir-control-min-width);
+  }
+
+  .uir-time-field[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-time-field__label {
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-time-field__required {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-time-field__control {
+    align-items: center;
+    background-color: var(--uir-time-field-fill, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid
+      var(
+        --uir-time-field-border,
+        color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+      );
+    border-radius: var(--uir-time-field-radius, var(--uir-control-radius));
+    box-shadow: var(--uir-shadow-xs);
+    cursor: text;
+    display: flex;
+    gap: calc(var(--uir-control-gap) * 0.5);
+    min-block-size: var(--uir-control-height-md);
+    padding-inline: var(--uir-control-pad-inline-md) var(--uir-space-4);
+    transition:
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-time-field[data-size="sm"] .uir-time-field__control {
+    min-block-size: var(--uir-control-height-sm);
+    padding-inline: var(--uir-control-pad-inline-sm) var(--uir-space-2);
+  }
+
+  .uir-time-field[data-size="lg"] .uir-time-field__control {
+    min-block-size: var(--uir-control-height-lg);
+    padding-inline: var(--uir-control-pad-inline-lg) var(--uir-space-6);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-time-field:not([data-disabled]) .uir-time-field__control:hover {
+      border-color: var(
+        --uir-time-field-border-hover,
+        color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
+      );
+    }
+  }
+
+  .uir-time-field__control:focus-within {
+    border-color: var(--uir-time-field-ring, var(--uir-primary));
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--uir-time-field-ring, var(--uir-primary)) 22%, transparent);
+  }
+
+  .uir-time-field[data-invalid] .uir-time-field__control {
+    border-color: var(--uir-danger);
+  }
+
+  .uir-time-field[data-invalid] .uir-time-field__control:focus-within {
+    border-color: var(--uir-danger);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--uir-danger) 22%, transparent);
+  }
+
+  .uir-time-field[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-time-field[data-disabled] .uir-time-field__control {
+    cursor: not-allowed;
+  }
+
+  .uir-time-field__input {
+    background: transparent;
+    border: 0;
+    color: var(--uir-text);
+    flex: 1 1 auto;
+    font: inherit;
+    font-size: var(--uir-control-font-size-md);
+    font-variant-numeric: tabular-nums;
+    inline-size: 100%;
+    margin: 0;
+    min-inline-size: 0;
+    outline: none;
+    padding: 0;
+  }
+
+  .uir-time-field[data-size="sm"] .uir-time-field__input {
+    font-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-time-field[data-size="lg"] .uir-time-field__input {
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  .uir-time-field__input::placeholder {
+    color: var(--uir-text-muted);
+    opacity: 1;
+  }
+
+  .uir-time-field__button {
+    align-items: center;
+    background: transparent;
+    block-size: var(--uir-space-28);
+    border: 0;
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    inline-size: var(--uir-space-28);
+    justify-content: center;
+    padding: 0;
+  }
+
+  .uir-time-field__button svg {
+    block-size: var(--uir-space-18);
+    inline-size: var(--uir-space-18);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-time-field__button:not(:disabled):hover {
+      background-color: var(--uir-neutral-wash);
+      color: var(--uir-text);
+    }
+  }
+
+  .uir-time-field__helper {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-time-field[data-invalid] .uir-time-field__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-time-field__popup {
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-time-field__control {
+      transition-duration: 0ms;
+    }
+  }
+
+  /* The columns that TimeField and DateTimeField open. */
+  .uir-time-panel {
+    box-sizing: border-box;
+    display: flex;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-control-font-size-md);
+    font-variant-numeric: tabular-nums;
+    gap: var(--uir-space-2);
+    padding: var(--uir-space-6);
+  }
+
+  .uir-time-panel__column {
+    block-size: calc(var(--uir-size-xs) + var(--uir-space-32));
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-1);
+    min-inline-size: var(--uir-space-56);
+    overflow: hidden auto;
+    padding: var(--uir-space-2);
+    position: relative;
+    scrollbar-width: thin;
+  }
+
+  .uir-time-panel__column:not(:last-of-type) {
+    border-inline-end: var(--uir-border-width) solid var(--uir-border);
+  }
+
+  .uir-time-panel__option {
+    border-radius: var(--uir-radius-sm);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    cursor: pointer;
+    flex: none;
+    line-height: var(--uir-space-28);
+    min-block-size: var(--uir-space-28);
+    padding-inline: var(--uir-space-10);
+    text-align: center;
+    user-select: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-time-panel__option:not([aria-disabled], [data-selected]):hover {
+      background-color: var(--uir-neutral-soft);
+    }
+  }
+
+  .uir-time-panel__option[data-selected] {
+    background-color: var(--uir-time-panel-selected, var(--uir-primary));
+    color: var(--uir-time-panel-on-selected, var(--uir-primary-contrast));
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  .uir-time-panel__option[aria-disabled] {
+    cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-time-panel__option:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: calc(var(--uir-focus-ring-width) * -1);
+  }
+
+  .uir-time-panel__option[data-selected]:focus-visible {
+    box-shadow: inset 0 0 0 var(--uir-focus-halo-width) var(--uir-surface-raised);
+  }
+
+  @media (forced-colors: active) {
+    .uir-time-field__control:focus-within {
+      outline: var(--uir-focus-ring-width) solid Highlight;
+    }
+
+    .uir-time-panel__option[data-selected] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

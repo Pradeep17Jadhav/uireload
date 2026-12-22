@@ -1,0 +1,93 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as BreakdownBarStories from "./breakdown-bar.stories";
+
+<Meta of={BreakdownBarStories} />
+
+# BreakdownBar
+
+```tsx
+import { BreakdownBar } from "uireload/components/breakdown-bar";
+```
+
+A single bar that shows how a whole is divided, with a name and share for each part.
+
+A secondary component, built on `List` and `Text`.
+
+## Usage
+
+```tsx
+<BreakdownBar
+  label="Spending"
+  items={[
+    { label: "Rent", value: 1200 },
+    { label: "Food", value: 450 },
+    { label: "Travel", value: 350 },
+  ]}
+/>
+```
+
+- The shares are worked out from the sum of the parts. With `total`, what they leave over is drawn as empty.
+- `formatValue` writes the amount in place of the share.
+- The parts take the tones in turn. Give each a `tone` or a `color` when it has the same one elsewhere.
+- `legend="list"` puts one part on each line, `bottom` wraps them, and `none` leaves the bar alone.
+- `summary` sits at the end of the label's line, for the total.
+- Two to six parts fit well. For progress of one thing, use `Loader`.
+
+## Examples
+
+### Default
+
+Each part with its name and share.
+
+<Canvas of={BreakdownBarStories.Default} />
+
+### With total
+
+With a `total`, what is left over stays empty. `formatValue` writes the amounts.
+
+<Canvas of={BreakdownBarStories.WithTotal} />
+
+### Sizes
+
+The three sizes, without a legend. The parts are still read out.
+
+<Canvas of={BreakdownBarStories.Sizes} />
+
+## Props
+
+<ArgTypes of={BreakdownBarStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None. It is not a control.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-breakdown-bar`
+- `.uir-breakdown-bar__header`
+- `.uir-breakdown-bar__title`
+- `.uir-breakdown-bar__summary`
+- `.uir-breakdown-bar__bar`
+- `.uir-breakdown-bar__segment`
+- `.uir-breakdown-bar__rest`
+- `.uir-breakdown-bar__legend`
+- `.uir-breakdown-bar__item`
+- `.uir-breakdown-bar__mark`
+- `.uir-breakdown-bar__label`
+- `.uir-breakdown-bar__value`
+
+`classNames` has a key for each of these parts: `root`, `header`, `bar`, `segment`, `legend`, `item`, `mark`, `label`, `value`.
+
+State is exposed as `data-layout`, `data-size`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-breakdown-bar-gap`, `--uir-breakdown-bar-height`, `--uir-breakdown-bar-radius`, `--uir-breakdown-bar-track`.
+
+## Accessibility
+
+- The names and shares are a list, which a screen reader reads in place of the bar.
+- With `legend="none"` the bar is an image that holds the same words.
+- There is a gap between the parts, so that they can be told apart without colour.

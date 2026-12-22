@@ -1,0 +1,89 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ProgressRingStories from "./progress-ring.stories";
+
+<Meta of={ProgressRingStories} />
+
+# ProgressRing
+
+```tsx
+import { ProgressRing } from "uireload/components/progress-ring";
+```
+
+A ring that fills as a known value grows.
+
+## Usage
+
+```tsx
+<ProgressRing label="Storage used" value={72} showValue />
+```
+
+- `value` counts up to `max`, which is 100. Values outside are drawn at the nearest end.
+- `showValue` writes the percentage in the middle. `valueLabel` puts it in other words: "7 of 10 GB". `children` replace it with an icon or a caption.
+- `shape="gauge"` leaves a gap at the bottom, for a score or a level.
+- `size` takes a named size, a number of pixels or any CSS length. `thickness` follows the diameter.
+- While something loads and there is no value, use `Spinner`. For a bar, use `Loader`.
+
+## Examples
+
+### Default
+
+The value as a share of the ring, with the percentage inside.
+
+<Canvas of={ProgressRingStories.Default} />
+
+### Sizes
+
+Three named sizes, and any other as a number of pixels.
+
+<Canvas of={ProgressRingStories.Sizes} />
+
+### Gauge
+
+`shape="gauge"` leaves the bottom open. `valueLabel` puts the value in your own words.
+
+<Canvas of={ProgressRingStories.Gauge} />
+
+### Tones and thickness
+
+Seven tones and three line widths.
+
+<Canvas of={ProgressRingStories.TonesAndThickness} />
+
+### Own content
+
+Anything small can go in the middle: an icon when it is done, or a number with a caption.
+
+<Canvas of={ProgressRingStories.OwnContent} />
+
+## Props
+
+<ArgTypes of={ProgressRingStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- None. It is not a control.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-progress-ring`
+- `.uir-progress-ring__ring`
+- `.uir-progress-ring__track`
+- `.uir-progress-ring__fill`
+- `.uir-progress-ring__content`
+
+`classNames` has a key for each of these parts: `root`, `ring`, `track`, `fill`, `content`.
+
+State is exposed as `data-shape`, `data-size`, `data-thickness`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-progress-ring-fill`, `--uir-progress-ring-font-size`, `--uir-progress-ring-size`, `--uir-progress-ring-track`.
+
+## Accessibility
+
+- The root is a `progressbar` with the value and its limits. `valueLabel` is its `aria-valuetext`.
+- Give it a `label`. A ring alone does not say what it measures.
+- What is in the middle is hidden from screen readers, because the value is already on the root.
+- In forced colours the ring is drawn in the system's text colour.

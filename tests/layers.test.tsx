@@ -10,7 +10,9 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
+import { ColorPicker } from "uireload/components/color-picker";
 import { Combobox } from "uireload/components/combobox";
+import { DateTimeField } from "uireload/components/date-time-field";
 import { Dialog } from "uireload/components/dialog";
 import { Drawer } from "uireload/components/drawer";
 import { Menu } from "uireload/components/menu";
@@ -18,7 +20,10 @@ import { Popover } from "uireload/components/popover";
 import { SearchField } from "uireload/components/search-field";
 import { Select } from "uireload/components/select";
 import { Slider } from "uireload/components/slider";
+import { SplitButton } from "uireload/components/split-button";
+import { TimeField } from "uireload/components/time-field";
 import { Tooltip } from "uireload/components/tooltip";
+import { UserMenu } from "uireload/components/user-menu";
 
 const OPTIONS = [
   { value: "a", label: "Alpha" },
@@ -92,6 +97,37 @@ describe("Escape closes one surface at a time", () => {
     await user.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
     expect(dialog()).toBeInTheDocument();
+  });
+
+  it.each([
+    ["TimeField", <TimeField label="Starts" />],
+    ["DateTimeField", <DateTimeField label="Starts" />],
+    ["ColorPicker", <ColorPicker label="Brand" />],
+    ["SplitButton", <SplitButton items={[{ id: "draft", label: "Draft" }]}>Save</SplitButton>],
+    [
+      "UserMenu",
+      <UserMenu user={{ name: "Asha Rao" }} items={[{ id: "profile", label: "Profile" }]} />,
+    ],
+  ])("closes the surface of a %s, then the Dialog", async (_, element) => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen title="Settings">
+        {element}
+      </Dialog>
+    );
+    await waitFor(() => expect(dialog()).toBeInTheDocument());
+    const trigger = document.querySelector<HTMLElement>("[aria-haspopup]");
+    if (trigger === null) throw new Error("nothing opens a surface");
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+
+    await user.keyboard("{Escape}");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(dialog()).toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(dialog()).toBeNull());
   });
 
   it("closes a Dialog opened over a Drawer, and keeps the Drawer", async () => {

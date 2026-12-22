@@ -1,9 +1,10 @@
 # New components
 
-The plan for what to add to UIReload next. It compares the 60 names in the MUI list, the 93 in the UI5 list
+The plan for what to add to UIReload, now carried out. It compares the 60 names in the MUI list, the 93 in the UI5 list
 and the suggestions in [`secondary-components.md`](./secondary-components.md) with what is already built.
 
-**41 components to add:** 23 primary and 18 secondary. The 12 must-haves are built.
+**All 41 are built:** 23 primary and 18 secondary. The must-haves came in 0.6.0 and the rest in 0.7.0. The list
+stays as a record of the reasons, and of what was turned down. A new idea goes through the same questions.
 
 - **Order:** most important first, judged by how many apps need it, how much work it saves and whether another
   component needs it. Dashboards and finance sites count a little more, because those are the first users.
@@ -11,7 +12,7 @@ and the suggestions in [`secondary-components.md`](./secondary-components.md) wi
 - **Size** is a rough guess at the work: S is small, M is medium, L is large.
 - **Also called** gives the MUI, UI5 or secondary-list name when it is different.
 
-## To implement
+## The list
 
 ### Must have
 
@@ -33,6 +34,8 @@ Built, and in `CHANGELOG.md` under 0.6.0.
 | 12  | `FileUpload`     | Primary   | Input        | Choose or drop files, with type and size checks, progress and a list to remove from.                                                      | FileUploader, UploadCollection        | L    | –            |
 
 ### Should have
+
+Built, and in `CHANGELOG.md` under 0.7.0.
 
 | #   | Component          | Kind      | Category     | What it is and why                                                                                        | Also called             | Size | Build first   |
 | --- | ------------------ | --------- | ------------ | --------------------------------------------------------------------------------------------------------- | ----------------------- | ---- | ------------- |
@@ -56,6 +59,8 @@ Built, and in `CHANGELOG.md` under 0.6.0.
 
 ### Nice to have
 
+Built, and in `CHANGELOG.md` under 0.7.0.
+
 | #   | Component         | Kind      | Category     | What it is and why                                                                                                    | Also called                       | Size | Build first   |
 | --- | ----------------- | --------- | ------------ | --------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ---- | ------------- |
 | 30  | `Callout`         | Secondary | Feedback     | A tip or note inside an article. `Alert` announces a status, which is wrong for prose.                                | –                                 | S    | –             |
@@ -73,12 +78,12 @@ Built, and in `CHANGELOG.md` under 0.6.0.
 
 ## Improve instead of adding
 
-These gaps are better fixed in a component that exists.
+These gaps were better fixed in a component that exists. Both are done, in 0.7.0.
 
-| Component | Change                                                         |
-| --------- | -------------------------------------------------------------- |
-| `Menu`    | Submenus. Items are one level deep today.                      |
-| `TabBar`  | A pill look, which `secondary-components.md` already asks for. |
+| Component | Change       |
+| --------- | ------------ |
+| `Menu`    | Submenus.    |
+| `TabBar`  | A pill look. |
 
 ## Will not implement
 
@@ -87,7 +92,7 @@ These gaps are better fixed in a component that exists.
 | Floating Action Button, Speed Dial                   | Tied to one design style. A fixed `IconButton`, with a `Menu` if needed, does the same.                                           |
 | Transfer List                                        | Takes a lot of room and works badly on phones. `MultiCombobox` does the job.                                                      |
 | Menubar                                              | A desktop-program pattern that is rare on the web. `Navbar` and `Menu` cover most needs.                                          |
-| Image List, MediaGallery                             | `Grid` lays out pictures, and `Carousel` will cover browsing them.                                                                |
+| Image List, MediaGallery                             | `Grid` lays out pictures, and `Carousel` covers browsing them.                                                                    |
 | Click-Away Listener, Portal, No SSR                  | Helpers, not components. The overlays here already handle outside clicks and layering, and every component renders on the server. |
 | Transitions                                          | `Collapse` covers the common case, and overlays animate themselves in CSS.                                                        |
 | Hero, HeroBanner                                     | `SectionHeader size="lg"` covers most of it.                                                                                      |

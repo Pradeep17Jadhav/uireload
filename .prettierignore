@@ -1,4 +1,5 @@
 dist
+.declarations
 coverage
 storybook-static
 .consumer-test

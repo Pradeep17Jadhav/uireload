@@ -41,7 +41,8 @@ function isRenderable(node: unknown): boolean {
  * **Use instead:** `Navbar` for links to pages, `Stepper` for steps in order,
  * `ToggleButtonGroup` for a filter with no panels.
  *
- * **Note:** Tabs are data in `items`, with the content in each item's `panel`.
+ * **Note:** Tabs are data in `items`, with the content in each item's `panel`. `variant="pill"` suits a small
+ * area such as a card.
  *
  * @example
  * ```tsx
@@ -67,6 +68,9 @@ export function TabBar(inProps: TabBarProps) {
     onValueChange,
     lazy = false,
     orientation = "horizontal",
+    variant = "underline",
+    size = "md",
+    fullWidth = false,
     indicatorPosition = "auto",
     scrollable = true,
     activation = "automatic",
@@ -287,6 +291,9 @@ export function TabBar(inProps: TabBarProps) {
       className={cx("uir-tab-bar", classNames?.root, className)}
       style={style}
       data-orientation={orientation}
+      data-variant={variant}
+      data-size={size}
+      data-full-width={fullWidth ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       data-scrollable={scrollable ? "" : undefined}
       data-indicator={indicatorPosition === "auto" ? "auto" : indicatorPosition}
