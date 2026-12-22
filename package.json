@@ -1,7 +1,7 @@
 {
   "name": "uireload",
-  "version": "0.4.0",
-  "description": "Accessible, themeable React components and icons with no runtime dependencies: 43 components, 644 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
+  "version": "0.5.0",
+  "description": "Accessible, themeable React components and icons with no runtime dependencies: 44 components, 657 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",
     "react-components",
@@ -45,7 +45,18 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./color-scheme-script": {
+      "import": {
+        "types": "./dist/color-scheme-script.d.ts",
+        "default": "./dist/color-scheme-script.js"
+      },
+      "require": {
+        "types": "./dist/color-scheme-script.d.cts",
+        "default": "./dist/color-scheme-script.cjs"
+      }
+    },
     "./styles.css": "./dist/index.css",
+    "./baseline.css": "./dist/baseline.css",
     "./tokens.css": "./dist/theme/tokens.css",
     "./package.json": "./package.json",
     "./components/accordion": {
@@ -146,6 +157,16 @@
       "require": {
         "types": "./dist/components/combobox/index.d.cts",
         "default": "./dist/components/combobox/index.cjs"
+      }
+    },
+    "./components/container": {
+      "import": {
+        "types": "./dist/components/container/index.d.ts",
+        "default": "./dist/components/container/index.js"
+      },
+      "require": {
+        "types": "./dist/components/container/index.d.cts",
+        "default": "./dist/components/container/index.cjs"
       }
     },
     "./components/date-field": {
@@ -523,6 +544,9 @@
       ],
       "components/combobox": [
         "./dist/components/combobox/index.d.ts"
+      ],
+      "components/container": [
+        "./dist/components/container/index.d.ts"
       ],
       "components/date-field": [
         "./dist/components/date-field/index.d.ts"
@@ -1030,6 +1054,9 @@
       ],
       "icons/ChevronsUpDown": [
         "./dist/icons/ChevronsUpDown.d.ts"
+      ],
+      "icons/Chrome": [
+        "./dist/icons/Chrome.d.ts"
       ],
       "icons/CircleFilled": [
         "./dist/icons/CircleFilled.d.ts"
@@ -2138,8 +2165,44 @@
       "icons/SettingsOutlined": [
         "./dist/icons/SettingsOutlined.d.ts"
       ],
+      "icons/ShapeArrow": [
+        "./dist/icons/ShapeArrow.d.ts"
+      ],
+      "icons/ShapeCube": [
+        "./dist/icons/ShapeCube.d.ts"
+      ],
+      "icons/ShapeCylinder": [
+        "./dist/icons/ShapeCylinder.d.ts"
+      ],
+      "icons/ShapeEllipse": [
+        "./dist/icons/ShapeEllipse.d.ts"
+      ],
+      "icons/ShapeHeart": [
+        "./dist/icons/ShapeHeart.d.ts"
+      ],
+      "icons/ShapeHexagon": [
+        "./dist/icons/ShapeHexagon.d.ts"
+      ],
+      "icons/ShapeLine": [
+        "./dist/icons/ShapeLine.d.ts"
+      ],
+      "icons/ShapePentagon": [
+        "./dist/icons/ShapePentagon.d.ts"
+      ],
       "icons/ShapeRectangle": [
         "./dist/icons/ShapeRectangle.d.ts"
+      ],
+      "icons/ShapeRoundedRectangle": [
+        "./dist/icons/ShapeRoundedRectangle.d.ts"
+      ],
+      "icons/ShapeSemicircle": [
+        "./dist/icons/ShapeSemicircle.d.ts"
+      ],
+      "icons/ShapeTriangle": [
+        "./dist/icons/ShapeTriangle.d.ts"
+      ],
+      "icons/ShapeZigzag": [
+        "./dist/icons/ShapeZigzag.d.ts"
       ],
       "icons/ShareFilled": [
         "./dist/icons/ShareFilled.d.ts"
@@ -2554,6 +2617,12 @@
       ],
       "icons/ZoomOut": [
         "./dist/icons/ZoomOut.d.ts"
+      ],
+      "color-scheme-script": [
+        "./dist/color-scheme-script.d.ts"
+      ],
+      "baseline.css": [
+        "./dist/baseline.css"
       ],
       "styles.css": [
         "./dist/index.css"

@@ -31,7 +31,7 @@ halves.
 ## Browsing the set
 
 Storybook shows the set as nine category shelves under **Icons/Gallery**, so no page mounts
-all 644 modules at once: Trading and charts, Finance and commerce, Arrows and navigation,
+all 657 modules at once: Trading and charts, Finance and commerce, Arrows and navigation,
 Actions and editing, Status and feedback, Files and data, Communication and people, Media
 and devices, and Places and life. The Sizes, AccessibleNames, Large and Schemes stories show
 the size ladder, labelling, a large preview and every colour scheme. Categories are a
@@ -265,6 +265,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `BookmarkBorder` | `BookmarkFilled` / `BookmarkOutlined` |
 | `Brightness7` | `SunFilled` / `SunOutlined` |
 | `BrightnessMedium` | `Contrast` |
+| `BrowserChrome` | `Chrome` |
 | `Brush` | `BrushFilled` / `BrushOutlined` |
 | `BugReport` | `BugFilled` / `BugOutlined` |
 | `Build` | `BuildFilled` / `BuildOutlined` |
@@ -292,6 +293,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `CenterFocusStrong` | `CenterFocusFilled` / `CenterFocusOutlined` |
 | `CenterFocusWeak` | `CenterFocusFilled` / `CenterFocusOutlined` |
 | `Chair` | `ChairFilled` / `ChairOutlined` |
+| `ChangeHistory` | `ShapeTriangle` |
 | `Chat` | `ChatFilled` / `ChatOutlined` |
 | `ChatBubble` | `ChatBubbleFilled` / `ChatBubbleOutlined` |
 | `ChatBubbleOutline` | `ChatBubbleFilled` / `ChatBubbleOutlined` |
@@ -306,6 +308,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `ChevronRight` | `ChevronRight` |
 | `ChildCare` | `BabyFilled` / `BabyOutlined` |
 | `ChildFriendly` | `BabyFilled` / `BabyOutlined` |
+| `Chrome` | `Chrome` |
 | `ChromeReaderMode` | `BookOpenFilled` / `BookOpenOutlined` |
 | `Church` | `TempleFilled` / `TempleOutlined` |
 | `Circle` | `CircleFilled` / `CircleOutlined` |
@@ -486,6 +489,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `HealthAndSafety` | `MedicalKitFilled` / `MedicalKitOutlined` |
 | `Help` | `HelpFilled` / `HelpOutlined` |
 | `HelpOutline` | `HelpFilled` / `HelpOutlined` |
+| `Hexagon` | `ShapeHexagon` |
 | `HighlightAlt` | `Select` |
 | `HighlightOff` | `CancelFilled` / `CancelOutlined` |
 | `Hiking` | `HikingFilled` / `HikingOutlined` |
@@ -637,6 +641,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Payment` | `CreditCardFilled` / `CreditCardOutlined` |
 | `Payments` | `BanknotesFilled` / `BanknotesOutlined` |
 | `PedalBike` | `Bicycle` |
+| `Pentagon` | `ShapePentagon` |
 | `People` | `UsersFilled` / `UsersOutlined` |
 | `PeopleAlt` | `UsersFilled` / `UsersOutlined` |
 | `Percent` | `Percent` |

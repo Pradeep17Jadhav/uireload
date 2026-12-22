@@ -42,6 +42,8 @@ export const BASE_MESSAGES = {
    * secondary navigation must pass its own — which is why this is a default rather than a fixed value.
    */
   "common.mainNavigation": "Main",
+  /** The button that opens a collapsed navbar. Its expanded state is announced separately. */
+  "navbar.toggle": "Navigation menu",
 
   /* Paging. `common.of` is the only one with a placeholder, and it is composed rather than
      concatenated so a translator can put the count where their language needs it. */
@@ -88,6 +90,7 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "common.loading": [],
   "common.menu": [],
   "common.mainNavigation": [],
+  "navbar.toggle": [],
   "common.error": [],
   "common.required": [],
   "common.optional": [],

@@ -38,6 +38,15 @@
     text-align: start;
   }
 
+  /* Fills its cell, and gives the spare room to the body so a footer stays on the bottom edge. */
+  .uir-tile[data-full-height] {
+    block-size: 100%;
+  }
+
+  .uir-tile[data-full-height] > .uir-tile__body {
+    flex: 1 0 auto;
+  }
+
   /* ---- Padding ------------------------------------------------------- */
 
   .uir-tile[data-padding="none"] {
@@ -94,8 +103,8 @@
     padding-block: var(--uir-tile-pad);
   }
 
-  .uir-tile[data-has-header] .uir-tile__footer,
-  .uir-tile[data-has-footer] .uir-tile__body {
+  .uir-tile[data-has-header] > .uir-tile__body,
+  .uir-tile[data-has-footer] > .uir-tile__footer {
     border-block-start: var(--uir-control-border-width) solid var(--uir-tile-divider);
   }
 

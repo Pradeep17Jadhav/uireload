@@ -1,5 +1,6 @@
-import { createRef } from "react";
-import { render, screen, within } from "@testing-library/react";
+import { createRef, forwardRef, type ComponentPropsWithoutRef } from "react";
+import { createPortal } from "react-dom";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -417,5 +418,126 @@ describe("Navbar", () => {
     const host = screen.getByRole("navigation").parentElement;
     expect(host).toHaveAttribute("data-uir-scheme", "high-contrast");
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("data-current", "");
+  });
+});
+
+describe("Navbar: collapsing", () => {
+  const collapsible = (
+    <>
+      <Navbar
+        items={[...ITEMS, { id: "off", label: "Off", href: "/off", disabled: true }]}
+        collapseBelow="md"
+        brand={<a href="/brand">Acme</a>}
+        actions={<button type="button">Search</button>}
+      />
+      <a href="/after">After</a>
+    </>
+  );
+  const toggle = (): HTMLElement => screen.getByRole("button", { name: "Navigation menu" });
+
+  it("renders no toggle or panel unless asked, or in a vertical bar", () => {
+    const { container, rerender } = render(<Navbar items={ITEMS} />);
+    expect(container.querySelector(".uir-navbar__toggle, .uir-navbar__panel")).toBeNull();
+
+    rerender(<Navbar items={ITEMS} collapseBelow="md" orientation="vertical" />);
+    expect(container.querySelector(".uir-navbar__toggle, .uir-navbar__panel")).toBeNull();
+    expect(screen.getByRole("navigation")).not.toHaveAttribute("data-collapse-below");
+  });
+
+  it("discloses the items and actions, keeping the brand in the bar", async () => {
+    render(collapsible);
+    const nav = screen.getByRole("navigation");
+    expect(nav).toHaveAttribute("data-collapse-below", "md");
+    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+
+    const panel = document.getElementById(toggle().getAttribute("aria-controls") ?? "");
+    expect(panel).toContainElement(screen.getByRole("list"));
+    expect(panel).toContainElement(screen.getByRole("button", { name: "Search" }));
+    expect(panel).not.toContainElement(screen.getByRole("link", { name: "Acme" }));
+
+    await userEvent.click(toggle());
+    expect(toggle()).toHaveAttribute("aria-expanded", "true");
+    expect(nav).toHaveAttribute("data-expanded", "");
+
+    await userEvent.click(toggle());
+    expect(nav).not.toHaveAttribute("data-expanded");
+  });
+
+  it("closes on Escape and gives focus back to the toggle", async () => {
+    render(collapsible);
+    await userEvent.click(toggle());
+    await userEvent.tab();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveFocus();
+
+    await userEvent.keyboard("{Escape}");
+    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+    expect(toggle()).toHaveFocus();
+  });
+
+  it("closes after a link is used, but not a disabled one or another control", async () => {
+    render(collapsible);
+    await userEvent.click(toggle());
+    await userEvent.click(screen.getByRole("link", { name: "Off" }));
+    await userEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(toggle()).toHaveAttribute("aria-expanded", "true");
+
+    await userEvent.click(screen.getByRole("link", { name: "Projects" }));
+    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("closes when focus or a press lands outside", async () => {
+    render(collapsible);
+    await userEvent.click(toggle());
+    act(() => screen.getByRole("link", { name: "After" }).focus());
+    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+
+    await userEvent.click(toggle());
+    expect(toggle()).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(document.body);
+    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("stays open for a popup that an action renders in a portal", async () => {
+    render(
+      <Navbar
+        items={ITEMS}
+        collapseBelow="sm"
+        toggleLabel="Sections"
+        actions={createPortal(<button type="button">In a portal</button>, document.body)}
+      />
+    );
+    const button = screen.getByRole("button", { name: "Sections" });
+    await userEvent.click(button);
+    await userEvent.click(screen.getByRole("button", { name: "In a portal" }));
+    expect(button).toHaveAttribute("aria-expanded", "true");
+  });
+});
+
+describe("Navbar: linkComponent", () => {
+  it("renders destinations with the router's link, and actions as buttons still", async () => {
+    const RouterLink = forwardRef<HTMLAnchorElement, ComponentPropsWithoutRef<"a">>(
+      function RouterLink(props, ref) {
+        return <a {...props} ref={ref} data-router="" />;
+      }
+    );
+    const onNavigate = vi.fn();
+    render(
+      <Navbar
+        items={[...ITEMS, { id: "out", label: "Sign out", onSelect: () => undefined }]}
+        current="home"
+        linkComponent={RouterLink}
+        classNames={{ link: "mine" }}
+        onNavigate={onNavigate}
+      />
+    );
+    const home = screen.getByRole("link", { name: "Home" });
+    expect(home).toHaveAttribute("data-router", "");
+    expect(home).toHaveAttribute("href", "/");
+    expect(home).toHaveAttribute("aria-current", "page");
+    expect(home).toHaveClass("uir-navbar__link", "mine");
+    expect(screen.getByRole("button", { name: "Sign out" })).not.toHaveAttribute("data-router");
+
+    await userEvent.click(home);
+    expect(onNavigate).toHaveBeenCalledWith("home");
   });
 });

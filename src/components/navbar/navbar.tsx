@@ -25,7 +25,17 @@
  * reader user navigating by list is the fastest route through it.
  */
 
-import { forwardRef, type MouseEventHandler } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ElementType,
+  type KeyboardEvent,
+  type MouseEvent,
+  type MouseEventHandler,
+} from "react";
 import { composeHandlers, cx, useDefaultProps } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
@@ -44,13 +54,74 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     actions,
     size = "md",
     disabled = false,
+    collapseBelow,
+    toggleLabel,
+    linkComponent = "a",
     classNames,
     className,
     style,
     onClick,
+    onKeyDown,
+    onFocusCapture,
+    onPointerDownCapture,
     ...rest
   } = useDefaultProps("Navbar", inProps);
   const accessibleName = label ?? resolveMessage(undefined, BASE_MESSAGES, "common.mainNavigation");
+
+  const collapsible = collapseBelow !== undefined && orientation === "horizontal";
+  const [open, setOpen] = useState(false);
+  const expanded = collapsible && open;
+  const panelId = useId();
+  const insideEvent = useRef<Event | null>(null);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+
+  /*
+   * The open panel covers the page, so leaving it closes it: a press outside, or focus moving on.
+   * Otherwise a keyboard user tabs past the last item into content the panel is hiding.
+   *
+   * "Outside" is decided by React's tree, not the DOM's. A `Menu` in `actions` renders in a portal, and
+   * its events still pass through the bar's capture handlers below, which note them as inside.
+   */
+  useEffect(() => {
+    if (!expanded) return;
+    const leave = (event: Event): void => {
+      if (event !== insideEvent.current) setOpen(false);
+    };
+    document.addEventListener("pointerdown", leave);
+    document.addEventListener("focusin", leave);
+    return () => {
+      document.removeEventListener("pointerdown", leave);
+      document.removeEventListener("focusin", leave);
+    };
+  }, [expanded]);
+
+  /* Closing hides whatever had focus, so focus returns to the button rather than to the body. */
+  const close = (): void => {
+    setOpen(false);
+    toggleRef.current?.focus({ preventScroll: true });
+  };
+
+  const list = (
+    <ul className={cx("uir-navbar__list", classNames?.["list"])}>
+      {items.map((item) => (
+        <NavbarEntry
+          key={item.id}
+          classNames={classNames}
+          item={item}
+          current={current === undefined ? item.current === true : current === item.id}
+          disabled={disabled}
+          linkComponent={linkComponent}
+          onNavigate={onNavigate}
+          onClick={onClick}
+        />
+      ))}
+    </ul>
+  );
+
+  const actionsSlot =
+    actions !== undefined ? (
+      <div className={cx("uir-navbar__actions", classNames?.["actions"])}>{actions}</div>
+    ) : null;
 
   return (
     <nav
@@ -66,28 +137,65 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
       data-orientation={orientation}
       data-position={position}
       data-size={size}
+      data-collapse-below={collapsible ? collapseBelow : undefined}
+      data-expanded={expanded ? "" : undefined}
+      onFocusCapture={(event) => {
+        insideEvent.current = event.nativeEvent;
+        onFocusCapture?.(event);
+      }}
+      onPointerDownCapture={(event) => {
+        insideEvent.current = event.nativeEvent;
+        onPointerDownCapture?.(event);
+      }}
+      onKeyDown={composeHandlers((event: KeyboardEvent<HTMLElement>) => {
+        if (!expanded || event.key !== "Escape") return;
+        event.preventDefault();
+        close();
+      }, onKeyDown)}
     >
       {brand !== undefined ? (
         <div className={cx("uir-navbar__brand", classNames?.["brand"])}>{brand}</div>
       ) : null}
 
-      <ul className={cx("uir-navbar__list", classNames?.["list"])}>
-        {items.map((item) => (
-          <NavbarEntry
-            key={item.id}
-            classNames={classNames}
-            item={item}
-            current={current === undefined ? item.current === true : current === item.id}
-            disabled={disabled}
-            onNavigate={onNavigate}
-            onClick={onClick}
+      {collapsible ? (
+        <>
+          {/*
+            A disclosure button, not a menu button: what it reveals is still a list of links reached
+            with `Tab`. The name stays the same in both states because `aria-expanded` says which.
+          */}
+          <button
+            ref={toggleRef}
+            type="button"
+            className={cx("uir-navbar__toggle", classNames?.["toggle"])}
+            aria-label={toggleLabel ?? resolveMessage(undefined, BASE_MESSAGES, "navbar.toggle")}
+            aria-expanded={expanded}
+            aria-controls={panelId}
+            onClick={() => setOpen(!open)}
           />
-        ))}
-      </ul>
-
-      {actions !== undefined ? (
-        <div className={cx("uir-navbar__actions", classNames?.["actions"])}>{actions}</div>
-      ) : null}
+          {/*
+            Above the breakpoint this wrapper is `display: contents`, so the bar lays out as if it were
+            not there. The click handler only closes the panel after a link or item inside it is used.
+          */}
+          <div
+            id={panelId}
+            role="presentation"
+            className={cx("uir-navbar__panel", classNames?.["panel"])}
+            onClick={(event: MouseEvent<HTMLElement>) => {
+              if (!expanded || !(event.target instanceof Element)) return;
+              const used = event.target.closest("a, button.uir-navbar__link");
+              if (used !== null && used.getAttribute("aria-disabled") !== "true") close();
+            }}
+          >
+            {list}
+            {actionsSlot}
+          </div>
+        </>
+      ) : (
+        <>
+          {list}
+          {actionsSlot}
+        </>
+      )}
     </nav>
   );
 });
@@ -103,6 +211,7 @@ function NavbarEntry({
   item,
   current,
   disabled,
+  linkComponent: LinkElement,
   onNavigate,
   onClick,
   classNames,
@@ -111,6 +220,7 @@ function NavbarEntry({
   item: NavbarItem;
   current: boolean;
   disabled: boolean;
+  linkComponent: ElementType;
   onNavigate: ((id: string) => void) | undefined;
   onClick: MouseEventHandler<HTMLElement> | undefined;
 }) {
@@ -140,7 +250,7 @@ function NavbarEntry({
    * and this is the one place in the component where they do.
    */
   const shared = {
-    className: "uir-navbar__link",
+    className: cx("uir-navbar__link", classNames?.["link"]),
     "aria-current": current ? ("page" as const) : undefined,
     "aria-disabled": isDisabled || undefined,
     "data-current": current ? "" : undefined,
@@ -157,7 +267,7 @@ function NavbarEntry({
   if (item.href !== undefined) {
     return (
       <li className={cx("uir-navbar__item", classNames?.["item"])}>
-        <a
+        <LinkElement
           {...shared}
           /*
            * The `href` stays, even when the item is disabled.
@@ -171,7 +281,7 @@ function NavbarEntry({
            * destination, which to assistive technology is indistinguishable from "there is nowhere to go".
            */
           href={item.href}
-          onClick={composeHandlers((event) => {
+          onClick={composeHandlers((event: MouseEvent<HTMLElement>) => {
             if (!isDisabled) {
               onNavigate?.(item.id);
               return;
@@ -180,7 +290,7 @@ function NavbarEntry({
           }, onClick)}
         >
           {label}
-        </a>
+        </LinkElement>
       </li>
     );
   }
@@ -211,7 +321,7 @@ function NavbarEntry({
 
   return (
     <li className={cx("uir-navbar__item", classNames?.["item"])}>
-      <span {...shared} className="uir-navbar__link uir-navbar__link--static">
+      <span {...shared} className={cx(shared.className, "uir-navbar__link--static")}>
         {label}
       </span>
     </li>

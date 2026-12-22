@@ -6,6 +6,9 @@
  * `toggle-button-group.tsx` for the reasoning.
  */
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -15,6 +18,11 @@ import { renderWithProviders } from "uireload-test";
 
 import { ToggleButton } from "uireload/components/toggle-button";
 import { ToggleButtonGroup } from "uireload/components/toggle-button-group";
+
+const css = readFileSync(
+  join(process.cwd(), "src/components/toggle-button-group/toggle-button-group.css"),
+  "utf8"
+).replace(/\/\*[\s\S]*?\*\//g, "");
 
 const ITEMS = [
   { value: "grid", label: "Grid" },
@@ -647,6 +655,21 @@ describe("ToggleButtonGroup: direction and scheme", () => {
 
       expect(screen.getByRole("radiogroup", { name: "View" }), scheme).toBeInTheDocument();
       unmount();
+    }
+  });
+});
+
+describe("ToggleButtonGroup: size", () => {
+  it("takes a segment's height from its own size, never under the 24px target minimum", () => {
+    expect(css).toMatch(
+      /min-block-size: max\(var\(--uir-space-24\), calc\(var\(--_segment\) - var\(--uir-space-8\)\)\)/
+    );
+    for (const size of ["sm", "lg"]) {
+      expect(css).toMatch(
+        new RegExp(
+          `\\[data-size="${size}"\\] \\{\\s*--_segment: var\\(--uir-control-height-${size}\\)`
+        )
+      );
     }
   });
 });

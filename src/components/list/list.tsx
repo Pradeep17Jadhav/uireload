@@ -21,12 +21,14 @@ export const List = forwardRef<HTMLElement, ListProps>(function List(inProps, re
   const {
     dense = false,
     disablePadding = false,
+    marker = "none",
     subheader,
-    as: Element = "ul",
+    as,
     className,
     children,
     ...rest
   } = useDefaultProps("List", inProps);
+  const Element = as ?? (marker === "decimal" ? "ol" : "ul");
   return (
     <Element
       {...rest}
@@ -34,6 +36,7 @@ export const List = forwardRef<HTMLElement, ListProps>(function List(inProps, re
       className={cx("uir-list", className)}
       data-dense={dense ? "" : undefined}
       data-disable-padding={disablePadding ? "" : undefined}
+      data-marker={marker === "none" ? undefined : marker}
     >
       {subheader}
       {children}

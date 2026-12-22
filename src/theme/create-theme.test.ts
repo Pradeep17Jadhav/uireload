@@ -96,7 +96,7 @@ describe("createTheme", () => {
     expect(css).toContain("--uir-background: #fafafa;");
     expect(css).toContain('[data-uir-scheme="dark"] {');
     expect(css).toContain("@media (prefers-color-scheme: dark)");
-    expect(css).toContain(":root:not([data-uir-scheme])");
+    expect(css).toContain(":root:where(:not([data-uir-scheme]))");
     expect(css).toContain('[data-uir-scheme="high-contrast"] {');
     expect(theme.darkVars["--uir-primary-contrast"]).toBe("#111111");
   });

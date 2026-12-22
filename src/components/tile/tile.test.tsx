@@ -6,6 +6,9 @@
  * the element that means it.
  */
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -315,5 +318,35 @@ describe("Tile: surface options (0.4.0)", () => {
   it("renders the element asked for", () => {
     render(<Tile data-testid="t" as="section" />);
     expect(screen.getByTestId("t").tagName).toBe("SECTION");
+  });
+});
+
+describe("Tile: full height", () => {
+  it("marks the root on every element a tile can be, and is off by default", () => {
+    const { container } = render(
+      <>
+        <Tile>Off</Tile>
+        <Tile fullHeight>Surface</Tile>
+        <Tile fullHeight interactive>
+          Button
+        </Tile>
+        <Tile fullHeight href="/x">
+          Link
+        </Tile>
+      </>
+    );
+    const marked = [...container.querySelectorAll(".uir-tile")].map((tile) =>
+      tile.hasAttribute("data-full-height")
+    );
+    expect(marked).toEqual([false, true, true, true]);
+  });
+});
+
+describe("Tile: dividers", () => {
+  it("draws one below a header and one above a footer, each on its own", () => {
+    const css = readFileSync(join(process.cwd(), "src/components/tile/tile.css"), "utf8");
+    expect(css).toMatch(
+      /\.uir-tile\[data-has-header\] > \.uir-tile__body,\s*\.uir-tile\[data-has-footer\] > \.uir-tile__footer \{\s*border-block-start:/
+    );
   });
 });

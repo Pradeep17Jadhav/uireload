@@ -24,6 +24,7 @@ src/
   index.css            base and utility layers, assembled into styles.css
   config.tsx           UIReloadConfigProvider and default props
   hooks.ts             useMediaQuery, useBreakpoint, usePrefersDark, usePrefersReducedMotion
+  baseline.css         optional page styles, published as uireload/baseline.css
   theme/               tokens.css (the token contract), tokens.ts, createTheme
   i18n/                message catalog and interpolation
   internal/            private utilities: focus, positioning, state, slots, RTL
@@ -52,7 +53,7 @@ docs/                  architecture, foundations, theming, i18n, RTL, accessibil
 | `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                     |
 | `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                      |
 
-**The build needs an 8 GB heap.** Type declarations for 644 icon entry points and 43
+**The build needs an 8 GB heap.** Type declarations for 657 icon entry points and 44
 components exhaust Node's default heap, so `build` and `build:js` run tsup with
 `--max-old-space-size=8192`. On a machine with less memory, close other processes or build
 the JS on CI.

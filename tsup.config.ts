@@ -78,6 +78,7 @@ export default defineConfig({
   /*
    * Entry points:
    *   src/index.ts          the barrel
+   *   src/color-scheme-script.ts  the no-flash script, free of React so a server can import it
    *   src/theme/tokens.css  published standalone as `uireload/tokens.css`
    *   src/components/*      one per public component
    *   src/icons/*           one per public icon
@@ -87,7 +88,13 @@ export default defineConfig({
    * stylesheet. Letting tsup copy it here would produce a second, incomplete
    * `dist/index.css`, and the last writer would win.
    */
-  entry: ["src/index.ts", "src/theme/tokens.css", ...componentEntries(), ...iconEntries()],
+  entry: [
+    "src/index.ts",
+    "src/color-scheme-script.ts",
+    "src/theme/tokens.css",
+    ...componentEntries(),
+    ...iconEntries(),
+  ],
   format: ["esm", "cjs"],
   target: "es2020",
   platform: "neutral",

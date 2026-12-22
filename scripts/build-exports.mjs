@@ -54,7 +54,12 @@ export function conditions(importPath, requirePath) {
 export function buildExports(names, icons = []) {
   const map = {
     ".": conditions("./dist/index.js", "./dist/index.cjs"),
+    "./color-scheme-script": conditions(
+      "./dist/color-scheme-script.js",
+      "./dist/color-scheme-script.cjs"
+    ),
     "./styles.css": "./dist/index.css",
+    "./baseline.css": "./dist/baseline.css",
     "./tokens.css": "./dist/theme/tokens.css",
     "./package.json": "./package.json",
     ...Object.fromEntries(
@@ -105,6 +110,8 @@ export function buildTypesVersions(names, icons = []) {
     map[`icons/${icon}`] = [`./dist/icons/${icon}.d.ts`];
   }
 
+  map["color-scheme-script"] = ["./dist/color-scheme-script.d.ts"];
+  map["baseline.css"] = ["./dist/baseline.css"];
   map["styles.css"] = ["./dist/index.css"];
   map["tokens.css"] = ["./dist/theme/tokens.css"];
 

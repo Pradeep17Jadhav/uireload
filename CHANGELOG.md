@@ -7,14 +7,52 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
+0.5.0 fixes system dark mode and adds page-level pieces: a collapsing Navbar, a theme switch hook, baseline
+styles, `Container` and 13 icons. No API was removed or renamed, but a few components look different: read **Changed**
+before upgrading.
+
 ### Added
 
-- Storybook docs pages (`*.mdx`) for all 43 components, with import snippets, usage
+- **Navbar `collapseBelow`** moves the items and actions behind a menu button below a breakpoint, with a
+  media query rather than JavaScript. `toggleLabel` names the button.
+- **Navbar `linkComponent`** renders items with an `href` through a router's link, for client-side
+  navigation that can still be opened in a new tab. `classNames` gains `link`, `panel` and `toggle`.
+- **`useColorScheme`**, a hook for a theme switch: it saves the choice, applies it, and keeps every switch
+  and tab in step. **`colorSchemeScript`**, also at `uireload/color-scheme-script`, applies it before first
+  paint.
+- **`uireload/baseline.css`**, optional page styles: no body margin, and the theme's background, text colour
+  and font.
+- **`Container`** centres page content and caps its width.
+- **Tile `fullHeight`** makes the tiles in a row match in height.
+- **List `marker`** draws bullets or numbers for a list of plain text.
+- **13 icons**: `Chrome`, and a set of plain outlines for a shape picker: `ShapeLine`, `ShapeArrow`,
+  `ShapeRoundedRectangle`, `ShapeEllipse`, `ShapeTriangle`, `ShapeHeart`, `ShapeZigzag`, `ShapeHexagon`,
+  `ShapePentagon`, `ShapeSemicircle`, `ShapeCube` and `ShapeCylinder`.
+- Storybook docs pages (`*.mdx`) for all 44 components, with import snippets, usage
   guidance, live examples, generated props tables, styling contracts and accessibility
   notes. The Storybook stories glob now includes `src/**/*.mdx`.
 
+### Changed
+
+- An override on `:root` now applies when dark mode comes from the system, as it already did when dark was
+  pinned. If yours was meant for the light theme only, set the dark value too: see
+  [Color schemes](./docs/theming.md#color-schemes).
+- `<Link tone="neutral">` is the text colour, not the primary colour. Use the default tone for the old look.
+- A Navbar too narrow for its content wraps onto more lines instead of drawing the links under the actions.
+- `ToggleButtonGroup` follows `size`: a small group is 32px tall and a large one 44px. Both were 36px.
+
 ### Fixed
 
+- Automatic dark mode left `color-scheme` at `light`, which gave a dark system white scrollbars, light native
+  controls and black text outside components.
+- The high-contrast scheme is a light palette but was marked `color-scheme: dark`, and a light region inside
+  a dark page kept dark native controls.
+- `<Link underline="none">` was still underlined.
+- A Tile with only a footer drew its divider along the top edge instead of above the footer, and one with
+  only a header drew none.
+- The theming guide said a light region inside a dark page could not work. It does.
 - Storybook could fail to build because the theme preset resolved through a path alias
   that compiled JSX with the classic runtime; it now imports the theme module directly.
 - Corrected the documented default `tone` in the `Checkbox`, `RadioGroup`, `Slider` and

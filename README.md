@@ -8,8 +8,8 @@ React.
 
 ## Features
 
-- **43 components:** buttons, forms, dates, dialogs, menus, tables, tabs and more.
-- **644 icons**, each in its own file, so your app only loads the ones you use.
+- **44 components:** buttons, forms, dates, dialogs, menus, tables, tabs and more.
+- **657 icons**, each in its own file, so your app only loads the ones you use.
 - **Light, dark and high-contrast themes**, switched with one attribute.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
@@ -132,12 +132,13 @@ Native `Date` and `Intl`, no date library.
 
 ### Layout
 
-| Component  | What it is                                        |
-| ---------- | ------------------------------------------------- |
-| `Grid`     | A responsive 12-column grid.                      |
-| `Stack`    | A flex row or column with gap and dividers.       |
-| `Box`      | A polymorphic box with spacing and surface props. |
-| `Collapse` | An animated show and hide.                        |
+| Component   | What it is                                        |
+| ----------- | ------------------------------------------------- |
+| `Grid`      | A responsive 12-column grid.                      |
+| `Stack`     | A flex row or column with gap and dividers.       |
+| `Container` | Centres page content and caps its width.          |
+| `Box`       | A polymorphic box with spacing and surface props. |
+| `Collapse`  | An animated show and hide.                        |
 
 ### Navigation
 
@@ -198,6 +199,11 @@ const theme = createTheme({
 
 const css = theme.css(); // add this stylesheet to your app
 ```
+
+For a theme switch that remembers the user's choice, use the `useColorScheme` hook, and
+`colorSchemeScript()` to avoid a flash on load. If your app has no page styles of its own, import
+`uireload/baseline.css` to give the page the theme's background, text color and font. Both are in the
+[theming guide](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/theming.md).
 
 For a tighter or roomier layout, set `data-uir-density="compact"` or `"comfortable"`.
 

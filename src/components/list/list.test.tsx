@@ -70,3 +70,23 @@ describe("List", () => {
     expect(screen.getByRole("button", { name: "Off" })).toBeDisabled();
   });
 });
+
+describe("List markers", () => {
+  it("draws none by default", () => {
+    render(<List />);
+    expect(screen.getByRole("list")).not.toHaveAttribute("data-marker");
+  });
+
+  it("numbers an ordered list, unless told which element to use", () => {
+    const { rerender } = render(<List marker="decimal" />);
+    expect(screen.getByRole("list").tagName).toBe("OL");
+    expect(screen.getByRole("list")).toHaveAttribute("data-marker", "decimal");
+
+    rerender(<List marker="decimal" as="ul" />);
+    expect(screen.getByRole("list").tagName).toBe("UL");
+
+    rerender(<List marker="disc" />);
+    expect(screen.getByRole("list").tagName).toBe("UL");
+    expect(screen.getByRole("list")).toHaveAttribute("data-marker", "disc");
+  });
+});

@@ -85,6 +85,7 @@
    * The cost of this mode is real and is documented in `link.types.ts`: a keyboard user cannot see
    * where the links are until they reach them.
    */
+  .uir-link[data-underline="none"],
   .uir-link[data-underline="hover"] {
     text-decoration: none;
   }
@@ -108,7 +109,8 @@
    * follows the link's own colour rather than being drawn separately.
    */
   .uir-link[data-tone="neutral"] {
-    color: var(--uir-primary);
+    /* Neutral is the text colour: for a link whose context already says it is one. */
+    color: var(--uir-text);
   }
   .uir-link:not([data-tone="neutral"]) {
     color: var(--uir-tone-text);

@@ -35,6 +35,38 @@
     padding-block: var(--uir-space-4);
   }
 
+  /*
+   * Marked lists are prose: body text size, real list markers and no row padding. The item has to
+   * be a `list-item` box again, because a flex container draws no marker.
+   */
+  .uir-list[data-marker] {
+    font-size: var(--uir-font-size);
+    line-height: var(--uir-line-height);
+    padding-inline: var(--uir-space-24) 0;
+  }
+
+  .uir-list[data-marker="disc"] {
+    list-style: disc;
+  }
+
+  .uir-list[data-marker="decimal"] {
+    list-style: decimal;
+  }
+
+  .uir-list[data-marker] > .uir-list__item {
+    display: list-item;
+    padding-block: var(--uir-list-item-pad-block, var(--uir-space-4));
+    padding-inline: var(--uir-list-item-pad-inline, var(--uir-space-4) 0);
+  }
+
+  .uir-list[data-marker][data-dense] > .uir-list__item {
+    padding-block: var(--uir-space-2);
+  }
+
+  .uir-list[data-marker] > .uir-list__item::marker {
+    color: var(--uir-text-muted);
+  }
+
   .uir-list__item[data-disable-padding] {
     padding: 0;
   }

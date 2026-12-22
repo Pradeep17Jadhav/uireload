@@ -6,6 +6,9 @@
  * platform's, and a component that reimplemented any of it would be worse.
  */
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { createRef } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -14,6 +17,11 @@ import { describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "uireload-test";
 
 import { Link } from "uireload/components/link";
+
+const css = readFileSync(join(process.cwd(), "src/components/link/link.css"), "utf8").replace(
+  /\/\*[\s\S]*?\*\//g,
+  ""
+);
 
 describe("Link: rendering", () => {
   it("is a real anchor", () => {
@@ -324,5 +332,16 @@ describe("Link: direction and scheme", () => {
       expect(screen.getByRole("link", { name: "Example" }), scheme).toBeInTheDocument();
       unmount();
     }
+  });
+});
+
+describe("Link: stylesheet", () => {
+  it('draws no underline for underline="none"', () => {
+    // An `<a>` is underlined by the browser, so `none` needs a rule of its own.
+    expect(css).toMatch(/\[data-underline="none"\][^{}]*\{\s*text-decoration: none;/);
+  });
+
+  it("colours a neutral link as text, not as the primary tone", () => {
+    expect(css).toMatch(/\.uir-link\[data-tone="neutral"\] \{\s*color: var\(--uir-text\);/);
   });
 });

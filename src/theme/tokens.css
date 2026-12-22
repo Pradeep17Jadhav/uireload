@@ -36,7 +36,7 @@
 /*
  * `[data-uir-scheme="light"]` is declared alongside `:root` on purpose: light is the base
  * palette, and listing it here makes pinning `light` meaningful wherever it can be. It still
- * cannot beat the auto-dark rule, which lives on `:root:not([data-uir-scheme])` and is applied
+ * cannot beat the auto-dark rule, which lives on `:root:where(:not([data-uir-scheme]))` and is applied
  * after this block. See "Where the scheme attribute goes" in `docs/theming.md`.
  */
 :root,
@@ -723,9 +723,13 @@
  * Only applies when the consumer has not pinned a scheme, so an explicit
  * `[data-uir-scheme]` on the root always wins. Kept in step with the attribute block above
  * by `tests/theme-tokens.test.ts`.
+ *
+ * The condition is wrapped in `:where()` so this block weighs the same as the attribute block
+ * (0,1,0). A consumer's later `:root { --uir-primary: ... }` then applies whether dark is pinned
+ * or inferred, instead of being ignored only for users whose system is dark.
  */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-uir-scheme]) {
+  :root:where(:not([data-uir-scheme])) {
     --uir-background: #09090b;
     --uir-surface: #111113;
     --uir-surface-raised: #18181b;

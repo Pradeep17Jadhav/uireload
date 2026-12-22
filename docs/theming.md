@@ -149,44 +149,114 @@ Auto dark mode only applies when no scheme is pinned:
 
 ```css
 @media (prefers-color-scheme: dark) {
-  :root:not([data-uir-scheme]) {
-    --uir-background: #0b1120;
+  :root:where(:not([data-uir-scheme])) {
+    --uir-background: #09090b;
     /* ... */
   }
 }
 ```
 
+`color-scheme` follows the palette in every case, so native controls, scrollbars and the page canvas match:
+`dark` for the dark palette, pinned or automatic, and `light` for light and high contrast.
+
+An override on `:root` applies in every scheme, because each scheme's block has the same specificity (0,1,0)
+and yours comes later. To change a value in one scheme only, set it for both ways of being dark, or let
+[`createTheme`](#createtheme-a-typed-theme) write the pair:
+
+```css
+[data-uir-scheme="dark"] {
+  --uir-background: #101014;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-uir-scheme])) {
+    --uir-background: #101014;
+  }
+}
+```
+
+## A theme switch
+
+`useColorScheme` keeps the user's choice in `localStorage`, applies it to `<html>`, and keeps every switch and
+every open tab in step. It needs no provider.
+
+```tsx
+import {
+  ToggleButton,
+  ToggleButtonGroup,
+  useColorScheme,
+  type ColorSchemePreference,
+} from "uireload";
+
+function ThemeSwitch() {
+  const { preference, setPreference } = useColorScheme();
+  return (
+    <ToggleButtonGroup
+      label="Color theme"
+      size="sm"
+      value={preference}
+      onValueChange={(next) => next !== null && setPreference(next as ColorSchemePreference)}
+    >
+      <ToggleButton value="system">System</ToggleButton>
+      <ToggleButton value="light">Light</ToggleButton>
+      <ToggleButton value="dark">Dark</ToggleButton>
+    </ToggleButtonGroup>
+  );
+}
+```
+
+`scheme` is the one on screen, with `system` resolved. On the server and while hydrating, `preference` is
+`system`.
+
+To have a saved choice in place at first paint, put `colorSchemeScript()` in `<head>`. It has its own entry
+point with no React in it, so a server component can import it. In Next.js, `suppressHydrationWarning` tells
+React to expect the attribute the script adds:
+
+```tsx
+import { colorSchemeScript } from "uireload/color-scheme-script";
+
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: colorSchemeScript() }} />
+  </head>
+```
+
+Both take `{ storageKey }`; pass the same one to each.
+
+## The page itself
+
+The stylesheet styles components, never `body`. If the application has no page styles of its own, add the
+baseline, which removes the body margin and gives the page the theme's background, text colour and font:
+
+```ts
+import "uireload/styles.css";
+import "uireload/baseline.css";
+```
+
 ## Where the scheme attribute goes
 
-**Put it on `<html>` or `<body>`.** Not on an arbitrary ancestor.
+**Put it on `<html>`** to choose the scheme of the page.
 
 ```html
 <html data-uir-scheme="dark"></html>
 ```
 
-This is not a style preference; it follows from the rule above. Auto dark mode is
-declared on `:root:not([data-uir-scheme])`, which means it is decided at the document
-root. A `data-uir-scheme` set deeper in the tree arrives _after_ those values have
-already been inherited, and cannot undo them.
+Automatic dark mode is decided there, so that is where a pin has to be to replace it for the whole page,
+including the canvas and the page's own scrollbar.
 
-The consequence, stated precisely:
+**Any element can carry it too**, and gets that scheme for everything inside it, whatever the page is using:
+a light preview in a dark page, or a dark code panel in a light one. Each scheme's block declares its tokens on
+the element itself, and a declared value always beats an inherited one.
 
-| Pin                               | Works on a subtree? | Why                                                                                                 |
-| --------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------- |
-| `data-uir-scheme="dark"`          | Yes                 | It only adds overrides.                                                                             |
-| `data-uir-scheme="high-contrast"` | Yes                 | Same.                                                                                               |
-| `data-uir-scheme="light"`         | **No**              | Light is the base palette; a pin on a descendant cannot beat values already inherited from `:root`. |
+Text that names no colour of its own is the one thing that still inherits from outside. Give the region the
+scheme's background and text:
 
-So a page that pins `light` must pin it on `<html>`, otherwise a user whose OS
-prefers dark sees a dark page. `:root:not([data-uir-scheme])` has specificity
-0,2,0, which is why a 0,1,0 `[data-uir-scheme="light"]` rule loses to it.
-
-`[data-uir-scheme="light"]` _is_ declared alongside `:root` so the pin is meaningful
-wherever it can be — see `tests/theme-tokens.test.ts`, which asserts both facts.
-
-If you need genuinely per-subtree light and dark simultaneously, set the tokens
-directly in a scoped rule. Plain CSS cannot express it, and a design system that
-pretends otherwise is worse than one that says so.
+```html
+<section
+  data-uir-scheme="light"
+  style="background: var(--uir-background); color: var(--uir-text)"
+></section>
+```
 
 ## Density
 

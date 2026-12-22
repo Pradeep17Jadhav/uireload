@@ -115,6 +115,7 @@ describe("package manifest", () => {
 
   it("exposes the stylesheet subpaths", () => {
     expect(pkg.exports["./styles.css"]).toBe("./dist/index.css");
+    expect(pkg.exports["./baseline.css"]).toBe("./dist/baseline.css");
     expect(pkg.exports["./tokens.css"]).toBe("./dist/theme/tokens.css");
   });
 

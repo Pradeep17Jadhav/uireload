@@ -64,6 +64,6 @@ const breakpoint = useBreakpoint(); // "xs" | "sm" | "md" | "lg" | "xl"
 const wide = useMediaQuery(up("md")); // BREAKPOINTS: xs 0, sm 600, md 900, lg 1200, xl 1536
 ```
 
-**`as`.** Layout and text components (`Box`, `Stack`, `Grid`, `Text`, `Tile`, `List`, `Table`)
+**`as`.** Layout and text components (`Box`, `Container`, `Stack`, `Grid`, `Text`, `Tile`, `List`, `Table`)
 and `Button`, `IconButton` and `Link` take an `as` prop to render a different element or
 component, such as a router link.

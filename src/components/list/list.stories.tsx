@@ -67,3 +67,21 @@ export const Default: Story = {
     </div>
   ),
 };
+
+/** `marker` turns a list of plain text into prose, with bullets or numbers. */
+export const Markers: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem", maxWidth: "28rem", padding: "2rem" }}>
+      <List marker="disc">
+        <ListItem>Fixed the export button on small screens.</ListItem>
+        <ListItem>
+          Added keyboard shortcuts for every tool, including the ones that open a panel of options.
+        </ListItem>
+      </List>
+      <List marker="decimal">
+        <ListItem>Open the settings page.</ListItem>
+        <ListItem>Choose a theme.</ListItem>
+      </List>
+    </div>
+  ),
+};

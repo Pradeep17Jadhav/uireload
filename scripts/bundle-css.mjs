@@ -16,7 +16,7 @@
  *
  * ## Output
  *
- * One self-contained `dist/index.css`:
+ * `dist/baseline.css`, a copy of `src/baseline.css`, and one self-contained `dist/index.css`:
  *
  *   1. `@layer` order declaration. Must come first, or later layers win over it.
  *   2. `src/theme/tokens.css`
@@ -32,7 +32,14 @@
  * layer stack and beat the declared order.
  */
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -130,6 +137,9 @@ function main() {
 
   mkdirSync(DIST, { recursive: true });
   writeFileSync(join(DIST, "index.css"), output, "utf8");
+
+  /* The optional page baseline is published as it is: one file, no imports, nothing to assemble. */
+  copyFileSync(join(SRC, "baseline.css"), join(DIST, "baseline.css"));
 
   const kib = (Buffer.byteLength(output) / 1024).toFixed(2);
   console.log(

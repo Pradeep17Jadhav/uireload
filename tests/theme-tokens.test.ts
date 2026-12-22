@@ -66,7 +66,7 @@ function declarationsInBlock(header: string): Map<string, string> {
 }
 
 const pinnedDark = declarationsInBlock('[data-uir-scheme="dark"]');
-const autoDark = declarationsInBlock(":root:not([data-uir-scheme])");
+const autoDark = declarationsInBlock(":root:where(:not([data-uir-scheme]))");
 
 describe("dark palette", () => {
   it("declares the same tokens whether dark is pinned or inferred", () => {
@@ -131,9 +131,32 @@ describe("scheme pinning", () => {
     expect(base).toMatch(/^:root,\s*\[data-uir-scheme="light"\]\s*\{/m);
   });
 
-  it("keeps the auto-dark rule at the root so a root pin can override it", () => {
-    // The constraint that makes the Storybook harness set the attribute on `<html>`:
-    // auto-dark is decided on `:root`, so a pin on a descendant arrives too late.
-    expect(tokensCss).toContain(":root:not([data-uir-scheme])");
+  it("keeps the auto-dark rule at the root, at the weight of a pinned scheme", () => {
+    // `:where()` holds the block at 0,1,0, the same as `[data-uir-scheme="dark"]`. At 0,2,0 a
+    // consumer's `:root { --uir-primary: ... }` applied everywhere except on a system set to dark.
+    expect(tokensCss).toContain(":root:where(:not([data-uir-scheme])) {");
+    expect(tokensCss).not.toContain(":root:not([data-uir-scheme])");
+  });
+});
+
+describe("color-scheme", () => {
+  const baseCss = readFileSync(join(root, "src", "index.css"), "utf8").replace(
+    /\/\*[\s\S]*?\*\//g,
+    ""
+  );
+
+  it("turns dark with the auto-dark palette, on the same condition", () => {
+    // Missing, the page got dark components on a light canvas with a white scrollbar.
+    expect(baseCss).toMatch(
+      /@media \(prefers-color-scheme: dark\) \{\s*:root:where\(:not\(\[data-uir-scheme\]\)\) \{\s*color-scheme: dark;/
+    );
+  });
+
+  it("matches the palette of each pinned scheme", () => {
+    expect(baseCss).toMatch(/\n\s*\[data-uir-scheme="dark"\] \{\s*color-scheme: dark;/);
+    // High contrast is black on white, so it is light to the browser.
+    expect(baseCss).toMatch(
+      /\[data-uir-scheme="light"\],\s*\[data-uir-scheme="high-contrast"\] \{\s*color-scheme: light;/
+    );
   });
 });

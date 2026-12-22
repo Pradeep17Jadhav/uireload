@@ -121,12 +121,9 @@ const preview: Preview = {
      * harness would let a component pass RTL tests while still being broken for
      * real RTL pages.
      *
-     * The scheme goes on `<html>`, not on this wrapper. Auto dark mode is declared as
-     * `:root:not([data-uir-scheme])`, so it is decided at the document root; pinning
-     * `light` on a descendant cannot undo values already inherited from `:root`. A
-     * harness that set the attribute here would silently render every story in the
-     * OS scheme, which is exactly the bug this comment exists to prevent. See
-     * `docs/theming.md`.
+     * The scheme goes on `<html>`, not on this wrapper, which is where an application puts it. The
+     * page's canvas and scrollbar take their colours from there, and so does everything a story
+     * renders in a portal outside this wrapper. See `docs/theming.md`.
      */
     (Story, context) => {
       const direction = (context.globals.direction ?? "ltr") as Direction;

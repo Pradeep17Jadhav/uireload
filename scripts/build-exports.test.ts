@@ -61,7 +61,9 @@ describe("buildExports", () => {
 
     expect(Object.keys(exportsMap)).toEqual([
       ".",
+      "./color-scheme-script",
       "./styles.css",
+      "./baseline.css",
       "./tokens.css",
       "./package.json",
     ]);

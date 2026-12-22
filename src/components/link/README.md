@@ -16,7 +16,7 @@ choice — is recorded in `docs/references.md`, which is not published.
 | `target`    | `string`                                    | —           | Passed through.                    |
 | `rel`       | `string`                                    | —           | Never defaulted. See below.        |
 | `underline` | `"inline" \| "hover" \| "always" \| "none"` | `"inline"`  |                                    |
-| `tone`      | `Tone`                                      | `"primary"` |                                    |
+| `tone`      | `Tone`                                      | `"primary"` | `neutral` is the text colour.      |
 | `size`      | `"sm" \| "md" \| "lg"`                      | `"md"`      |                                    |
 | `external`  | `boolean`                                   | `false`     | Draws the leaves-this-page marker. |
 | `endIcon`   | `ReactNode`                                 | —           | Decorative.                        |

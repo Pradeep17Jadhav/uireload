@@ -5,9 +5,19 @@ export interface ListOwnProps {
   dense?: boolean | undefined;
   /** Remove the list's own block padding. */
   disablePadding?: boolean | undefined;
+  /**
+   * Show list markers, for a list of plain text such as release notes.
+   *
+   * `disc` draws bullets. `decimal` numbers the items and renders an `<ol>` unless `as` says
+   * otherwise. Marked items are laid out as text rather than as rows, so leave this off for items
+   * holding icons, buttons or a `secondaryAction`.
+   *
+   * @default "none"
+   */
+  marker?: "none" | "disc" | "decimal" | undefined;
   /** A heading rendered as the first row, e.g. a `ListSubheader`. */
   subheader?: ReactNode | undefined;
-  /** @default "ul" */
+  /** @default "ul", or "ol" with `marker="decimal"` */
   as?: ElementType | undefined;
   children?: ReactNode;
   ref?: Ref<HTMLElement> | undefined;

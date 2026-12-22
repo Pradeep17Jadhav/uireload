@@ -39,6 +39,20 @@ Each item renders the element that matches what it does:
 - `position` is `"static"` (default), `"sticky"` or `"fixed"`. `sticky` keeps its space in the flow; `fixed` removes it, so following content slides underneath and the consumer adds the padding that keeps content clear.
 - `disabled` disables every item. Individual items can also set `disabled`.
 
+### Narrow screens
+
+`collapseBelow` (`"sm"`, `"md"`, `"lg"` or `"xl"`) moves the items and `actions` behind a menu button below that breakpoint, leaving `brand` in the bar. It is a media query, so server-rendered markup is right at every width. `Escape`, following a link, choosing an item or leaving the bar closes the panel. `toggleLabel` names the button and defaults to `"Navigation menu"`. Without `collapseBelow`, a bar too narrow for its content wraps onto more lines.
+
+### Router links
+
+`linkComponent` renders every item that has an `href`, for client-side navigation with a real link. It receives `href`, `className`, `onClick`, ARIA and `data-*` attributes, and must pass them to an `<a>`.
+
+```tsx
+import NextLink from "next/link";
+
+<Navbar items={items} linkComponent={NextLink} collapseBelow="md" />;
+```
+
 ### Disabled items
 
 A disabled link keeps its `href` and gets `aria-disabled="true"`; navigation is stopped in the handler, so the entry stays in the accessibility tree and in the tab sequence. A disabled button uses the native `disabled` attribute and is removed from the tab sequence. The difference is intentional: a button has an attribute that means disabled, and a link does not.
@@ -73,6 +87,10 @@ A disabled link keeps its `href` and gets `aria-disabled="true"`; navigation is 
 
 <Canvas of={NavbarStories.WithBrandAndActions} />
 
+### Collapsible
+
+<Canvas of={NavbarStories.Collapsible} />
+
 ### Positions
 
 <Canvas of={NavbarStories.Positions} />
@@ -88,6 +106,7 @@ A disabled link keeps its `href` and gets `aria-disabled="true"`; navigation is 
 ## Keyboard
 
 - `Tab` / `Shift` + `Tab` — moves through the items in order.
+- `Escape` — closes an open collapsed panel and returns focus to its button.
 - There is no arrow-key navigation. The bar is a list of links, not a toolbar or menubar, so `Tab` behaves as it does on any other list of links on the page.
 
 ## Styling
@@ -101,14 +120,16 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `icon` — `.uir-navbar__icon` — leading adornment, `aria-hidden`.
 - `item` — `.uir-navbar__item` — one `<li>`.
 - `label` — `.uir-navbar__label` — the item label.
+- `link` — `.uir-navbar__link` — the `<a>`, `<button>` or `<span>` for an item; carries `data-current` and `data-disabled`.
 - `list` — `.uir-navbar__list` — the `<ul>`.
+- `panel` — `.uir-navbar__panel` — around the list and actions, with `collapseBelow`.
+- `toggle` — `.uir-navbar__toggle` — the menu button, with `collapseBelow`.
 
 Additional stable classes:
 
-- `.uir-navbar__link` — the `<a>`, `<button>` or `<span>` for an item; carries `data-current` and `data-disabled`.
 - `.uir-navbar__link--static` — modifier for the inert entry with neither `href` nor `onSelect`.
 
-State is exposed as `data-orientation`, `data-position` and `data-size` on the root, and `data-current` and `data-disabled` on each link.
+State is exposed as `data-orientation`, `data-position`, `data-size`, `data-collapse-below` and `data-expanded` on the root, and `data-current` and `data-disabled` on each link.
 
 ```
 .uir-navbar                 the <nav>; data-orientation, data-position, data-size
@@ -138,6 +159,7 @@ Component-local tokens can be set on the bar or on any ancestor:
 - `--uir-navbar-item-padding-inline` — inline padding of an item.
 - `--uir-navbar-font-size` — item font size.
 - `--uir-navbar-min-block` — minimum block size of the bar.
+- `--uir-navbar-panel-surface` — the background of the collapsed panel.
 - `--uir-navbar-backdrop-filter` — opt-in backdrop filter for a translucent bar.
 
 The bar is opaque by default and uses no backdrop filter. To opt into frosted glass, set both the surface and the filter token:

@@ -11,20 +11,23 @@ recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop          | Type                              | Default        | Notes                                        |
-| ------------- | --------------------------------- | -------------- | -------------------------------------------- |
-| `items`       | `readonly NavbarItem[]`           | —              | Required.                                    |
-| `label`       | `string`                          | `"Main"`       | The landmark's name.                         |
-| `current`     | `string`                          | —              | Current item's id. Overrides `item.current`. |
-| `onNavigate`  | `(id: string) => void`            | —              |                                              |
-| `orientation` | `"horizontal" \| "vertical"`      | `"horizontal"` |                                              |
-| `position`    | `"static" \| "sticky" \| "fixed"` | `"static"`     |                                              |
-| `brand`       | `ReactNode`                       | —              | Before the items.                            |
-| `actions`     | `ReactNode`                       | —              | After the items.                             |
-| `size`        | `Size`                            | `"md"`         |                                              |
-| `disabled`    | `boolean`                         | `false`        | All items.                                   |
-| `className`   | `string`                          | —              |                                              |
-| `ref`         | `Ref<HTMLElement>`                | —              |                                              |
+| Prop            | Type                              | Default             | Notes                                                    |
+| --------------- | --------------------------------- | ------------------- | -------------------------------------------------------- |
+| `items`         | `readonly NavbarItem[]`           | —                   | Required.                                                |
+| `label`         | `string`                          | `"Main"`            | The landmark's name.                                     |
+| `current`       | `string`                          | —                   | Current item's id. Overrides `item.current`.             |
+| `onNavigate`    | `(id: string) => void`            | —                   |                                                          |
+| `orientation`   | `"horizontal" \| "vertical"`      | `"horizontal"`      |                                                          |
+| `position`      | `"static" \| "sticky" \| "fixed"` | `"static"`          |                                                          |
+| `brand`         | `ReactNode`                       | —                   | Before the items.                                        |
+| `actions`       | `ReactNode`                       | —                   | After the items.                                         |
+| `size`          | `Size`                            | `"md"`              |                                                          |
+| `disabled`      | `boolean`                         | `false`             | All items.                                               |
+| `collapseBelow` | `"sm" \| "md" \| "lg" \| "xl"`    | —                   | Menu button below this breakpoint. Horizontal bars only. |
+| `toggleLabel`   | `string`                          | `"Navigation menu"` | The menu button's name.                                  |
+| `linkComponent` | `ElementType`                     | `"a"`               | Renders items with an `href`, such as a router's link.   |
+| `className`     | `string`                          | —                   |                                                          |
+| `ref`           | `Ref<HTMLElement>`                | —                   |                                                          |
 
 `NavbarItem` is `{ id, label, href?, onSelect?, current?, disabled?, icon?, description? }`.
 
@@ -57,6 +60,37 @@ route through it for a screen reader user.
 The third case matters: rendered as a link with no `href` it would be a focusable, activatable element that
 does nothing; rendered as a button it would announce a control that performs no action.
 
+## Collapsing on narrow screens
+
+```tsx
+<Navbar items={items} brand="Acme" actions={<SignIn />} collapseBelow="md" />
+```
+
+Below the breakpoint (`sm` 600px, `md` 900px, `lg` 1200px, `xl` 1536px) the items and `actions` move
+into a panel under the bar, opened by a menu button. `brand` stays in the bar.
+
+- The switch is a media query, so server-rendered markup is right at every width and nothing moves on
+  hydration.
+- The button is a disclosure: it carries `aria-expanded` and `aria-controls`, and the panel is still a
+  list of links reached with `Tab`. `toggleLabel` names it.
+- `Escape`, following a link, choosing an item, or moving focus or pressing outside the bar closes it. The
+  first three return focus to the button.
+
+The threshold is yours to pick, because only the page knows how much its bar holds. Without
+`collapseBelow`, a bar too narrow for its content wraps onto more lines rather than overlapping.
+
+## Router links
+
+```tsx
+import NextLink from "next/link";
+
+<Navbar items={items} linkComponent={NextLink} />;
+```
+
+`linkComponent` renders every item that has an `href`, so navigation stays client-side while the item
+remains a real link that opens in a new tab. It must pass its props to an `<a>`. Set it once for the whole
+application with `UIReloadConfigProvider defaults={{ Navbar: { linkComponent: NextLink } }}`.
+
 ## A disabled link keeps its `href`
 
 ```html
@@ -77,7 +111,8 @@ a link does not.
 
 ## Keyboard
 
-`Tab` and `Shift + Tab`, through the links in order. That is the entire contract.
+`Tab` and `Shift + Tab`, through the links in order. That is the entire contract, plus `Escape` to close an
+open collapsed panel.
 
 There is deliberately **no arrow-key navigation**. The authoring practices define no widget pattern for
 navigation, and adding Up/Down would turn a list of links into a toolbar — making `Tab` mean something
@@ -94,8 +129,11 @@ gap to every page that does not need one.
 ## CSS contract
 
 ```
-.uir-navbar            the <nav>; data-orientation, data-position, data-size
+.uir-navbar            the <nav>; data-orientation, data-position, data-size,
+                       data-collapse-below, data-expanded
 .uir-navbar__brand     before the items
+.uir-navbar__toggle    the menu button, with collapseBelow; aria-expanded
+.uir-navbar__panel     around the list and actions, with collapseBelow
 .uir-navbar__list      the <ul>
 .uir-navbar__item      one <li>
 .uir-navbar__link      the <a>, <button> or <span>; data-current, data-disabled
@@ -109,7 +147,8 @@ gap to every page that does not need one.
 Component-local tokens: `--uir-navbar-surface`, `--uir-navbar-border`, `--uir-navbar-text`,
 `--uir-navbar-muted`, `--uir-navbar-accent`, `--uir-navbar-accent-wash`, `--uir-navbar-gap`,
 `--uir-navbar-item-padding-block`, `--uir-navbar-item-padding-inline`, `--uir-navbar-font-size`,
-`--uir-navbar-min-block`.
+`--uir-navbar-min-block`. Read, never declared: `--uir-navbar-panel-surface`, the collapsed panel's
+background, which stays opaque when the bar is made translucent.
 
 **The current item is a filled block plus a weight change, never a colour alone.** A subtle foreground tint is
 the first thing a monochrome print and a high-contrast theme both discard, and "which page am I on" is the
@@ -145,11 +184,10 @@ scrolling beneath it on every frame. To get the translucent look, set both token
 
 - **A menubar.** `role="menubar"` is a different widget: `Tab` moves _into_ it and Left/Right move between its
   items. Not this component, and not a `variant` of it.
-- **A responsive breakpoint.** `ShellBar` collapses into a menu below a width. Deciding where a bar becomes a
-  drawer is a layout decision about the whole page, not about this component, and guessing a threshold would
-  surprise consumers who have already solved it with CSS. Use `orientation` plus a `Menu` in `actions`.
-- **Overflow.** No "more" affordance when the items do not fit. A caller who needs one composes a `Menu`; the
-  truncation policy is theirs.
+- **Overflow.** Items that do not fit wrap, or collapse together with `collapseBelow`. There is no "more"
+  menu that takes them one at a time.
+- **A split of `actions`.** All of them collapse with the items. Put a control that must stay in the bar in
+  `brand`.
 - **A secondary or breadcrumb variant.** A breadcrumb is an ordered path, not a set of destinations, and it
   belongs in a `<nav>` with its own label rather than as a mode of this one.
 

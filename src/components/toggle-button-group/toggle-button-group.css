@@ -147,7 +147,22 @@
     box-shadow: none;
     color: var(--uir-text-muted);
     margin: 0;
-    min-block-size: calc(var(--uir-control-height-md) - var(--uir-space-8));
+    /*
+     * The track adds 8px of padding and border, so a segment is that much shorter than a control of
+     * its size and the group lines up with a button beside it. Floored at 24px, the minimum target
+     * size, which is why a small group stands 32px tall rather than 28px.
+     */
+    min-block-size: max(var(--uir-space-24), calc(var(--_segment) - var(--uir-space-8)));
+
+    --_segment: var(--uir-control-height-md);
+  }
+
+  .uir-toggle-button-group > .uir-toggle-button.uir-button[data-size="sm"] {
+    --_segment: var(--uir-control-height-sm);
+  }
+
+  .uir-toggle-button-group > .uir-toggle-button.uir-button[data-size="lg"] {
+    --_segment: var(--uir-control-height-lg);
   }
 
   @media (hover: hover) and (pointer: fine) {

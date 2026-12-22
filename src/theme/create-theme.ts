@@ -555,7 +555,7 @@ export function createTheme(config: ThemeConfig = {}): Theme {
     out += block(scoped("dark"), darkVars);
     if (root && Object.keys(darkVars).length > 0) {
       out += `@media (prefers-color-scheme: dark) {\n${block(
-        ":root:not([data-uir-scheme])",
+        ":root:where(:not([data-uir-scheme]))",
         darkVars,
         "  "
       )}}\n`;

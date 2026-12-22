@@ -479,6 +479,12 @@ both of this component's most important behaviours are recorded here as this rep
 than as a citation. That is why the landmark name and `aria-current="page"` are documented as the component's
 entire accessibility contract in its README.
 
+Collapsing (`collapseBelow`): `@ui5/webcomponents-fiori/dist/ShellBar.d.ts` moves items that do not fit into
+an overflow popover it measures for itself (`handleOverflowClick`), and `@mui/material/AppBar/AppBar.d.ts`
+leaves it to the application. A named breakpoint sits between them: no measuring, so the server's markup is
+right. The button follows the APG disclosure pattern for navigation. `linkComponent` stands in for
+`component` on the MUI link parts, once for the bar instead of per item.
+
 ### Menu - `src/components/menu/`
 
 | Concern               | Source                                                                                                                            |
@@ -881,6 +887,21 @@ reader the position and the count; the explicit attributes would say it twice.
 | Stack props | `@mui/material/Stack/Stack.d.ts` - `direction`, `spacing`, `divider`, `useFlexGap`   |
 | Box scope   | `@mui/material/Box/Box.d.ts` - `component`; system shorthands reduced to layout ones |
 
+### Container - `src/components/container/`
+
+| Concern | Source                                                                                                                                                                          |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Props   | `@mui/material/Container/Container.d.ts` - `maxWidth` (default `lg`), `disableGutters`, `component`. `fixed` is left out: a width that jumps at each breakpoint has no use here |
+| UI5     | No counterpart in `@ui5/webcomponents/dist`                                                                                                                                     |
+
+### Colour scheme and baseline - `src/color-scheme.ts`, `src/color-scheme-script.ts`, `src/baseline.css`
+
+| Concern         | Source                                                                                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
+| Hook            | `@mui/material/styles/ThemeProviderWithVars.d.ts` - `useColorScheme`, minus the provider                |
+| No-flash script | `@mui/material/InitColorSchemeScript` - a component there; a string here, so any framework can place it |
+| Page baseline   | `@mui/material/CssBaseline` - body margin, background and text colour only                              |
+
 ### Collapse - `src/components/collapse/`
 
 | Concern    | Source                                                                                         |
@@ -895,6 +916,7 @@ reader the position and the count; the explicit attributes would say it twice.
 | Part family      | `@mui/material/List*/*.d.ts` - `ListItem`, `ListItemButton`, `ListItemIcon`, `ListItemText`, `ListSubheader` |
 | Secondary action | `@mui/material/ListItem/ListItem.d.ts` - `secondaryAction`, `disablePadding`, `divider`                      |
 | Item content     | `@ui5/webcomponents/dist/ListItemStandard.d.ts` - `text`, `description`, `icon`                              |
+| Markers          | Neither library has them on a list; the values are the CSS `list-style-type` keywords                        |
 | Group header     | `@ui5/webcomponents/dist/ListItemGroupHeader.d.ts`                                                           |
 
 ### Foundations - `src/foundations.ts`, `src/theme/tokens.css`, `docs/foundations.md`

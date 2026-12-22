@@ -14,11 +14,16 @@ parts, tables, lists, a responsive grid, and a typed theme. It also redrew every
 on a new design, added `classNames` for every part, and raised coverage thresholds to
 85/90/85/85 (lines, functions, branches, statements).
 
+## Done: 0.5.0, page-level pieces
+
+0.5.0 has 44 components and 657 icon modules. It fixes system dark mode and adds what a whole page needs around the
+components: a Navbar that collapses, `useColorScheme`, `uireload/baseline.css` and `Container`.
+
 ## Now: migrate the two applications
 
 | Step                               | Done when                                                                                                         |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Publish 0.4.0                      | `npm run release:minor` from `main` after merging `feat/v0.4.0`.                                                  |
+| Publish 0.5.0                      | The `v0.5.0` tag is pushed from `main` after merging `feat/v0.4.0`.                                               |
 | Migrate the trading dashboard      | Its old component kit and icon packages are removed from `package.json`, using the `trading` preset as its theme. |
 | Migrate the personal-finance site  | The same, with the `money` preset.                                                                                |
 | Feed back what the migrations need | Every workaround written in an application becomes an issue here, then a fix or a documented gap.                 |

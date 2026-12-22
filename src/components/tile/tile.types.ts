@@ -116,6 +116,15 @@ export interface TileOwnProps {
   maxHeight?: number | string | undefined;
 
   /**
+   * Fill the height of the grid or flex cell the tile sits in, so tiles in one row match.
+   *
+   * The body takes the spare room, which keeps a footer on the bottom edge.
+   *
+   * @default false
+   */
+  fullHeight?: boolean | undefined;
+
+  /**
    * Skeleton state.
    *
    * Marks the tile as loading, hides its contents from assistive technology, and lets the CSS draw a

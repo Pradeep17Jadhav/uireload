@@ -66,7 +66,11 @@ export const at = (cx, cy, r, a) => [
   cy + r * Math.sin((a * Math.PI) / 180),
 ];
 
-/** A regular polygon or star. */
+/** A regular polygon, with its first corner at angle `rot`. */
+export const polygon = (sides, cx, cy, r, rot = -90) =>
+  poly(...Array.from({ length: sides }, (_, i) => at(cx, cy, r, rot + (i * 360) / sides)).flat());
+
+/** A star. */
 export const star = (cx, cy, outer, inner, points, rot = -90) => {
   const pts = [];
   for (let i = 0; i < points * 2; i++) {

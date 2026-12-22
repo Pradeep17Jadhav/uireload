@@ -313,3 +313,27 @@ export const HighContrastRtl: Story = {
     </div>
   ),
 };
+
+/** `fullHeight` evens out a row of tiles, and keeps footers on the bottom edge. */
+export const FullHeight: Story = {
+  render: () => (
+    <div
+      style={{
+        display: "grid",
+        gap: "1rem",
+        gridTemplateColumns: "repeat(3, 1fr)",
+        padding: "2rem",
+      }}
+    >
+      <Tile fullHeight footer="Updated today">
+        Short.
+      </Tile>
+      <Tile fullHeight footer="Updated today">
+        A longer description that wraps onto several lines, and sets the height of the whole row.
+      </Tile>
+      <Tile fullHeight footer="Updated today">
+        Short again.
+      </Tile>
+    </div>
+  ),
+};

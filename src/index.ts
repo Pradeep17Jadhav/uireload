@@ -301,6 +301,17 @@ export {
   type UseMediaQueryOptions,
 } from "./hooks";
 
+export {
+  useColorScheme,
+  type ColorSchemePreference,
+  type UseColorSchemeResult,
+} from "./color-scheme";
+export {
+  colorSchemeScript,
+  COLOR_SCHEME_STORAGE_KEY,
+  type ColorSchemeOptions,
+} from "./color-scheme-script";
+
 /* ----------------------------------------------------------------- slots --- */
 /*
  * The shapes of `classNames` and `slotProps`, for wrappers that forward them.
@@ -368,6 +379,9 @@ export type { GridBreakpoint, GridProps, GridSize, GridSpacing, GridSpan } from 
 
 export { Stack } from "./components/stack";
 export type { StackProps } from "./components/stack";
+
+export { Container } from "./components/container";
+export type { ContainerProps, ContainerWidth } from "./components/container";
 
 export { Box } from "./components/box";
 export type { BoxProps, BoxSpace } from "./components/box";

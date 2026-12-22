@@ -13,6 +13,7 @@ import type { CheckboxProps } from "./components/checkbox";
 import type { ChipProps } from "./components/chip";
 import type { CollapseProps } from "./components/collapse";
 import type { ComboboxProps } from "./components/combobox";
+import type { ContainerProps } from "./components/container";
 import type { DateFieldProps } from "./components/date-field";
 import type { DialogProps } from "./components/dialog";
 import type { DialogActionsProps } from "./components/dialog";
@@ -72,6 +73,7 @@ export interface ComponentDefaults {
   Chip?: Partial<ChipProps> | undefined;
   Collapse?: Partial<CollapseProps> | undefined;
   Combobox?: Partial<ComboboxProps> | undefined;
+  Container?: Partial<ContainerProps> | undefined;
   DateField?: Partial<DateFieldProps> | undefined;
   Dialog?: Partial<DialogProps> | undefined;
   DialogActions?: Partial<DialogActionsProps> | undefined;

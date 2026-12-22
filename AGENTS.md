@@ -417,7 +417,7 @@ Additionally, because of the rule in section 1:
 | State              | Visual state is a documented `data-*` attribute (`data-open`, `data-active`, `data-checked`, …), never a modifier class.                                                                                  |
 | Component tokens   | Read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared, so a consumer can set them at any scope. A declared variable must be read in the same file (`tests/source-hygiene.test.ts`). |
 | Hardcoded sizes    | None for size, padding, margin or font size; use tokens (`tests/button-foundation.test.ts`).                                                                                                              |
-| `as`               | Box, Button, Grid, IconButton, Link, List, Stack, Table, Text and Tile render as another element or component (router links).                                                                             |
+| `as`               | Box, Button, Container, Grid, IconButton, Link, List, Stack, Table, Text and Tile render as another element or component (router links).                                                                  |
 | Opt-in costs       | Effects with a GPU or attention cost are off by default behind a token (`--uir-backdrop-filter`, `--uir-navbar-backdrop-filter`).                                                                         |
 | Defaults           | `UIReloadConfigProvider` sets default props only; it is the one provider, and styling never needs it.                                                                                                     |
 

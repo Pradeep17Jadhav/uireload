@@ -25,6 +25,7 @@ The props decide which element is rendered, and that element carries the role, n
 - `header`, `body` and `footer` each own their insets and are separated by hairline borders. `padding` sets the inset: `none`, `sm`, `md` (default) or `lg`.
 - `tone` draws a bar along the block-start edge in any of the seven library tones; `neutral` (the default) hides the bar. The surface fill is never tinted.
 - `maxHeight` — a number (pixels) or CSS length that bounds the body, which scrolls internally beyond it.
+- `fullHeight` (default `false`) fills the grid or flex cell, so tiles in one row match in height and footers line up.
 - `className`, `style` and `ref` reach the interactive element when there is one, and the root otherwise. `classNames` targets inner parts.
 
 ### Elevation, radius and border
@@ -48,6 +49,10 @@ Do not place an interactive control inside an interactive tile. A button inside 
 ### Elevations
 
 <Canvas of={TileStories.Elevations} />
+
+### Full height
+
+<Canvas of={TileStories.FullHeight} />
 
 ### Interactive
 
@@ -103,7 +108,8 @@ The CSS contract is:
 ```css
 .uir-tile             /* the root; data-elevation (… | custom), data-shadow (0–5), data-radius,
                          data-outlined (true | false), data-tone, data-padding, data-interactive,
-                         data-link, data-loading, data-has-header, data-has-footer */
+                         data-link, data-loading, data-full-height, data-has-header,
+                         data-has-footer */
 .uir-tile__header     /* above the body */
 .uir-tile__body       /* the body; aria-hidden while loading */
 .uir-tile__footer     /* below the body */

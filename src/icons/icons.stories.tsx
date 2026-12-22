@@ -44,7 +44,7 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Trading and charts",
     match:
-      /Chart|Analytics|Insights|AutoGraph|QueryStats|Trend|Fib|ParallelChannel|Position|^Ray$|Polyline|Line$|Crosshair|Watchlist|^Target$|Magnet|ShapeRectangle|^Indicator$/,
+      /Chart|Analytics|Insights|AutoGraph|QueryStats|Trend|Fib|ParallelChannel|Position|^Ray$|Polyline|Line$|Crosshair|Watchlist|^Target$|Magnet|^Shape|^Indicator$/,
   },
   {
     title: "Finance and commerce",
@@ -79,7 +79,7 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Media and devices",
     match:
-      /^Play$|^Pause$|^Stop$|^Skip|^Fast|Music|Album|Movie|^Video$|Camera|^Mic|^Mute$|Volume|Headphones|^Tv$|^Cast$|ScreenShare|Computer|Laptop|Smartphone|Devices|Keyboard|Mouse|Battery|Bluetooth|Wifi|^Power$|Bolt|Vibration|Robot|AISparkle/,
+      /^Play$|^Pause$|^Stop$|^Skip|^Fast|Music|Album|Movie|^Video$|Camera|^Mic|^Mute$|Volume|Headphones|^Tv$|^Cast$|ScreenShare|Computer|Laptop|Smartphone|Devices|Keyboard|Mouse|Battery|Bluetooth|Wifi|^Power$|Bolt|Vibration|Robot|AISparkle|^Chrome$/,
   },
 ];
 

@@ -15,6 +15,10 @@
  *   --uir-navbar-font-size, --uir-navbar-min-block
  * Read with a fallback, never declared:
  *   --uir-navbar-height, --uir-navbar-hover, --uir-navbar-indicator
+ *
+ * Collapsing: with `data-collapse-below`, a media query per breakpoint flips a few private
+ * variables and nothing else, so the collapsed look is written once. Above the breakpoint the
+ * panel is `display: contents`, which makes its own box styles inert.
  */
 
 @layer uireload.components {
@@ -26,6 +30,8 @@
   .uir-navbar__label,
   .uir-navbar__description,
   .uir-navbar__brand,
+  .uir-navbar__toggle,
+  .uir-navbar__panel,
   .uir-navbar__actions {
     box-sizing: border-box;
   }
@@ -50,10 +56,12 @@
     background-color: var(--uir-navbar-surface);
     border-block-end: var(--uir-border-width) solid var(--uir-navbar-border);
     color: var(--uir-navbar-text);
+    column-gap: var(--uir-navbar-gap);
     display: flex;
+    /* Too narrow for its content, the bar grows a line instead of drawing regions over each other. */
+    flex-wrap: wrap;
     font-family: var(--uir-font-family);
     font-size: var(--uir-navbar-font-size);
-    gap: var(--uir-navbar-gap);
     line-height: var(--uir-line-height);
     min-block-size: var(--_bar);
     padding-inline: var(--uir-space-20);
@@ -104,9 +112,136 @@
   .uir-navbar__actions {
     align-items: center;
     display: flex;
-    flex-shrink: 0;
+    flex-wrap: wrap;
     gap: var(--uir-space-8);
+    margin-inline-start: var(--_actions-margin, auto);
+    min-inline-size: 0;
+  }
+
+  /* Room above and below when the bar wraps; a single-line bar is taller than this anyway. */
+  .uir-navbar[data-orientation="horizontal"] > :is(.uir-navbar__brand, .uir-navbar__actions) {
+    margin-block: var(--uir-space-4);
+  }
+
+  /* ---- Collapsing ----------------------------------------------------------- */
+
+  .uir-navbar__toggle {
+    align-items: center;
+    background-color: transparent;
+    block-size: var(--uir-navbar-min-block);
+    border: 0;
+    border-radius: var(--uir-radius-md);
+    color: var(--uir-navbar-text);
+    cursor: pointer;
+    display: var(--_toggle, none);
+    flex-shrink: 0;
+    inline-size: var(--uir-navbar-min-block);
+    justify-content: center;
     margin-inline-start: auto;
+    padding: 0;
+    transition: background-color var(--uir-duration) var(--uir-easing);
+  }
+
+  /* Three bars drawn from one box: its two borders, and a gradient line through the middle. */
+  .uir-navbar__toggle::before {
+    background: linear-gradient(currentcolor, currentcolor) center / 100% var(--uir-stroke-width)
+      no-repeat;
+    block-size: var(--uir-space-14);
+    border-block: var(--uir-stroke-width) solid currentcolor;
+    box-sizing: border-box;
+    content: "";
+    inline-size: var(--uir-space-18);
+  }
+
+  .uir-navbar__toggle[aria-expanded="true"] {
+    background-color: var(--uir-neutral-wash);
+  }
+
+  .uir-navbar__toggle:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: 0;
+  }
+
+  .uir-navbar__panel {
+    align-items: stretch;
+    background-color: var(--uir-navbar-panel-surface, var(--uir-background));
+    border-block-end: var(--uir-border-width) solid var(--uir-navbar-border);
+    box-shadow: var(--uir-shadow-lg);
+    display: var(--_panel, contents);
+    flex-direction: column;
+    gap: var(--uir-space-12);
+    inset-block-start: 100%;
+    inset-inline: 0;
+    /* A long menu scrolls inside itself, so a sticky bar's last items stay reachable. */
+    max-block-size: calc(100dvh - var(--_bar));
+    overflow-y: auto;
+    padding-block: var(--uir-space-12);
+    padding-inline: var(--uir-space-20);
+    position: absolute;
+  }
+
+  @media (width < 600px) {
+    .uir-navbar[data-collapse-below="sm"] {
+      --_actions-margin: 0;
+      --_direction: column;
+      --_fill: 100%;
+      --_indicator: none;
+      --_panel: none;
+      --_toggle: inline-flex;
+      --_wash: var(--uir-navbar-accent-wash);
+    }
+
+    .uir-navbar[data-collapse-below="sm"][data-expanded] {
+      --_panel: flex;
+    }
+  }
+
+  @media (width < 900px) {
+    .uir-navbar[data-collapse-below="md"] {
+      --_actions-margin: 0;
+      --_direction: column;
+      --_fill: 100%;
+      --_indicator: none;
+      --_panel: none;
+      --_toggle: inline-flex;
+      --_wash: var(--uir-navbar-accent-wash);
+    }
+
+    .uir-navbar[data-collapse-below="md"][data-expanded] {
+      --_panel: flex;
+    }
+  }
+
+  @media (width < 1200px) {
+    .uir-navbar[data-collapse-below="lg"] {
+      --_actions-margin: 0;
+      --_direction: column;
+      --_fill: 100%;
+      --_indicator: none;
+      --_panel: none;
+      --_toggle: inline-flex;
+      --_wash: var(--uir-navbar-accent-wash);
+    }
+
+    .uir-navbar[data-collapse-below="lg"][data-expanded] {
+      --_panel: flex;
+    }
+  }
+
+  @media (width < 1536px) {
+    .uir-navbar[data-collapse-below="xl"] {
+      --_actions-margin: 0;
+      --_direction: column;
+      --_fill: 100%;
+      --_indicator: none;
+      --_panel: none;
+      --_toggle: inline-flex;
+      --_wash: var(--uir-navbar-accent-wash);
+    }
+
+    .uir-navbar[data-collapse-below="xl"][data-expanded] {
+      --_panel: flex;
+    }
   }
 
   /* ---- Links ---------------------------------------------------------------- */
@@ -115,6 +250,8 @@
     align-items: stretch;
     align-self: stretch;
     display: flex;
+    flex-direction: var(--_direction, row);
+    flex-wrap: wrap;
     gap: var(--uir-space-4);
     list-style: none;
     margin: 0;
@@ -134,12 +271,14 @@
     background-color: transparent;
     border: 0;
     border-radius: var(--uir-radius-md);
+    box-sizing: border-box;
     color: var(--uir-navbar-muted);
     cursor: pointer;
     display: inline-flex;
     font: inherit;
     font-weight: var(--uir-font-weight-medium);
     gap: var(--uir-space-8);
+    inline-size: var(--_fill, auto);
     min-block-size: var(--uir-navbar-min-block);
     padding-block: var(--uir-navbar-item-padding-block);
     padding-inline: var(--uir-navbar-item-padding-inline);
@@ -152,6 +291,10 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .uir-navbar__toggle:hover {
+      background-color: var(--uir-navbar-hover, var(--uir-neutral-soft));
+    }
+
     .uir-navbar__link:not([data-disabled], .uir-navbar__link--static):hover {
       background-color: var(--uir-navbar-hover, var(--uir-neutral-soft));
       color: var(--uir-navbar-text);
@@ -168,6 +311,7 @@
   }
 
   .uir-navbar__link[data-current] {
+    background-color: var(--_wash, transparent);
     color: var(--uir-navbar-text);
   }
 
@@ -177,6 +321,7 @@
     block-size: var(--uir-border-width-thick);
     border-radius: var(--uir-radius-2xs) var(--uir-radius-2xs) 0 0;
     content: "";
+    display: var(--_indicator, block);
     inset-block-end: calc(var(--uir-border-width) * -1);
     inset-inline: var(--uir-navbar-item-padding-inline);
     pointer-events: none;
@@ -240,6 +385,7 @@
     border-block-end: 0;
     border-inline-end: var(--uir-border-width) solid var(--uir-navbar-border);
     flex-direction: column;
+    flex-wrap: nowrap;
     gap: var(--uir-space-16);
     min-block-size: 0;
     padding: var(--uir-space-16) var(--uir-space-12);
@@ -252,6 +398,7 @@
   .uir-navbar[data-orientation="vertical"] .uir-navbar__list {
     align-self: auto;
     flex-direction: column;
+    flex-wrap: nowrap;
     gap: var(--uir-space-2);
   }
 
@@ -301,7 +448,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .uir-navbar__link {
+    .uir-navbar__link,
+    .uir-navbar__toggle {
       transition: none;
     }
   }

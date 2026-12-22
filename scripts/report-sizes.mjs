@@ -33,9 +33,12 @@ const DIST = "dist";
  * index: 6 -> 7 in 0.4.0. `TOKENS` gained the 112 tokens of the complete scale (length, size,
  * stroke, heading, motion, layer and opacity steps), and `createTheme` the keys that set them:
  * 6.1 kB ESM / 7.0 kB CJS. Both still tree-shake away when unused.
+ *
+ * index: 7 -> 8 in 0.5.0. `useColorScheme` and `colorSchemeScript`, the saved theme choice every
+ * application with a theme switch otherwise writes itself. Unused, they tree-shake away.
  */
 const BUDGETS = {
-  index: 7,
+  index: 8,
   "components/*": 5,
   "icons/*": 1,
 };

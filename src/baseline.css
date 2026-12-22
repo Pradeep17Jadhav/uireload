@@ -1,0 +1,25 @@
+/*
+ * UIReload page baseline. Optional: import it once, beside the main stylesheet.
+ *
+ *   import "uireload/styles.css";
+ *   import "uireload/baseline.css";
+ *
+ * The component stylesheet never styles the page itself, so an application that already has its own
+ * page styles is left alone. This file is for the one that does not: it removes the browser's body
+ * margin and gives the page the theme's surface, text colour and font, so text outside a component
+ * matches text inside one in every scheme.
+ *
+ * Zero specificity, in the library's base layer: any rule of your own wins.
+ */
+@layer uireload.tokens, uireload.base, uireload.utilities, uireload.components;
+
+@layer uireload.base {
+  :where(body) {
+    background-color: var(--uir-background);
+    color: var(--uir-text);
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size);
+    line-height: var(--uir-line-height);
+    margin: 0;
+  }
+}

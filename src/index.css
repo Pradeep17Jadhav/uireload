@@ -39,9 +39,30 @@
     color-scheme: light;
   }
 
-  [data-uir-scheme="dark"],
+  /*
+   * `color-scheme` follows the palette, not the attribute's name. High contrast is a white page
+   * with black text, so it is a light scheme to the browser: marked dark, its native controls and
+   * scrollbars would be painted for a black page. Light is listed so a light region inside a dark
+   * page gets light native controls too.
+   */
+  [data-uir-scheme="light"],
   [data-uir-scheme="high-contrast"] {
+    color-scheme: light;
+  }
+
+  [data-uir-scheme="dark"] {
     color-scheme: dark;
+  }
+
+  /*
+   * The auto-dark counterpart of the block above, on the same condition as the auto-dark palette
+   * in `tokens.css`. Without it a page with no pinned scheme gets the dark palette on a light
+   * canvas: dark components, white scrollbars and black inherited text.
+   */
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-uir-scheme])) {
+      color-scheme: dark;
+    }
   }
 
   /*

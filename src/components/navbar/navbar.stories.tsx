@@ -291,3 +291,20 @@ export const HighContrastRtl: Story = {
     </div>
   ),
 };
+
+/**
+ * Collapsing. Below the breakpoint the items and actions move behind a menu button; narrow the
+ * canvas to see it. Escape, choosing a link, or leaving the panel closes it.
+ */
+export const Collapsible: Story = {
+  args: {
+    current: "home",
+    collapseBelow: "md",
+    brand: <strong>Acme</strong>,
+    actions: (
+      <Button size="sm" variant="solid" tone="primary">
+        Sign in
+      </Button>
+    ),
+  },
+};

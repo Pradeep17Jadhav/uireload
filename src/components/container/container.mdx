@@ -1,0 +1,53 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ContainerStories from "./container.stories";
+
+<Meta of={ContainerStories} />
+
+# Container
+
+```tsx
+import { Container } from "uireload/components/container";
+```
+
+Centres page content, caps its width and keeps it off the edges of a narrow screen.
+
+The package also exports the `ContainerProps`, `ContainerOwnProps` and `ContainerWidth` types.
+
+## Usage
+
+- `maxWidth` is `xs` (444px), `sm` (600px), `md` (900px), `lg` (1200px, the default), `xl` (1536px) or `none` for the full width.
+- `disableGutters` (default `false`) removes the inline padding, for content that runs to the edges.
+- `as` renders another element or component (default `div`). Native HTML attributes, `ref`, `className` and `style` reach the rendered element.
+
+```tsx
+<Container as="main" maxWidth="md">
+  <Text variant="h1">Settings</Text>
+</Container>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={ContainerStories.Default} />
+
+### Widths
+
+<Canvas of={ContainerStories.Widths} />
+
+## Props
+
+<ArgTypes of={ContainerStories} />
+
+## Styling
+
+`Container` renders a single stable class, `.uir-container`, and has no `classNames` keys. Use `className` and `style` on the root, or target the state attributes:
+
+- `data-max-width` — the current `maxWidth` value.
+- `data-disable-gutters` — present when `disableGutters` is enabled.
+
+The widths come from the `--uir-container-*` tokens. Set `--uir-container-gutter` to change the inline padding.
+
+## Accessibility
+
+Layout only; the component adds no roles or ARIA attributes. Use `as="main"` where it holds the page's main content.

@@ -27,12 +27,16 @@ Rows of text, icons and actions on native list markup: `List`, `ListItem`, `List
 
 ### List
 
-| Prop             | Type          | Default | Notes                                   |
-| ---------------- | ------------- | ------- | --------------------------------------- |
-| `dense`          | `boolean`     | `false` | Tighter rows.                           |
-| `disablePadding` | `boolean`     | `false` | No block padding on the list.           |
-| `subheader`      | `ReactNode`   | —       | Rendered first, e.g. a `ListSubheader`. |
-| `as`             | `ElementType` | `"ul"`  |                                         |
+| Prop             | Type                            | Default  | Notes                                   |
+| ---------------- | ------------------------------- | -------- | --------------------------------------- |
+| `dense`          | `boolean`                       | `false`  | Tighter rows.                           |
+| `disablePadding` | `boolean`                       | `false`  | No block padding on the list.           |
+| `subheader`      | `ReactNode`                     | —        | Rendered first, e.g. a `ListSubheader`. |
+| `marker`         | `"none" \| "disc" \| "decimal"` | `"none"` | Bullets or numbers, for plain text.     |
+| `as`             | `ElementType`                   | `"ul"`   | `"ol"` with `marker="decimal"`.         |
+
+With a `marker` the list reads as prose: body text size and items laid out as text rather than as rows.
+Use it for release notes or steps, not for items holding icons, buttons or a `secondaryAction`.
 
 ### ListItem
 
@@ -66,7 +70,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-list              data-dense, data-disable-padding
+.uir-list              data-dense, data-disable-padding, data-marker
 .uir-list__item        data-disable-padding, data-divider, data-has-action
 .uir-list__action
 .uir-list__button      data-selected, data-disabled, data-divider

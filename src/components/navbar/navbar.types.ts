@@ -8,8 +8,8 @@ import type { PartClassNames } from "../../types";
  * the published `.d.ts`.
  */
 
-import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Size } from "../../foundations";
+import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
+import type { Breakpoint, Size } from "../../foundations";
 
 /** One destination in the bar. */
 export interface NavbarItem {
@@ -54,7 +54,17 @@ export interface NavbarItem {
 
 /** Inner parts of a navbar, for `classNames`: each takes a class next to the stable `uir-navbar__<part>` one. */
 export type NavbarPart =
-  "root" | "actions" | "brand" | "description" | "icon" | "item" | "label" | "list";
+  | "root"
+  | "actions"
+  | "brand"
+  | "description"
+  | "icon"
+  | "item"
+  | "label"
+  | "link"
+  | "list"
+  | "panel"
+  | "toggle";
 
 export interface NavbarOwnProps {
   /** The destinations, in order. */
@@ -93,6 +103,33 @@ export interface NavbarOwnProps {
    * responsible for the padding that keeps content clear of the bar.
    */
   position?: "static" | "sticky" | "fixed" | undefined;
+
+  /**
+   * Collapse a horizontal bar behind a menu button below this breakpoint: `sm` 600px, `md` 900px,
+   * `lg` 1200px, `xl` 1536px.
+   *
+   * The items and `actions` move into a panel under the bar; `brand` and the button stay. The
+   * switch is a media query, so the server's markup is right at every width. Ignored by a vertical
+   * bar. Without it, a bar too narrow for its content wraps onto more lines.
+   */
+  collapseBelow?: Exclude<Breakpoint, "xs"> | undefined;
+
+  /**
+   * The menu button's accessible name, when `collapseBelow` is set.
+   *
+   * Defaults to the catalogue's "Navigation menu".
+   */
+  toggleLabel?: string | undefined;
+
+  /**
+   * What renders an item that has an `href`: a router's link component, for client-side navigation.
+   *
+   * It receives `href`, `className`, `onClick`, the ARIA and `data-*` attributes and the children,
+   * and must pass them to an `<a>`.
+   *
+   * @default "a"
+   */
+  linkComponent?: ElementType | undefined;
 
   /** Content before the items — a product name, a logo. */
   brand?: ReactNode | undefined;
