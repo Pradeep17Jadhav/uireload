@@ -1,9 +1,10 @@
 /**
- * StatGroup: a strip of short figures, each with a label. Built on `Tile`.
+ * StatGroup: a strip of short figures, each with a label. Built on `Tile` and `Text`.
  */
 
 import { forwardRef } from "react";
 import { cx, isRenderable, useDefaultProps } from "../../internal";
+import { Text } from "../text";
 import { Tile } from "../tile";
 import type { StatGroupProps } from "./stat-group.types";
 
@@ -13,6 +14,26 @@ function defaultColumns(count: number): 1 | 2 | 3 | 4 {
   return count % 4 !== 0 && count % 3 === 0 ? 3 : 4;
 }
 
+/**
+ * A strip of short figures, each with a label.
+ *
+ * **Use when** there are two to eight numbers of equal weight, such as totals above a table.
+ *
+ * **Use instead:** `MetricPanel` for one main figure, `Table` for many values.
+ *
+ * @example
+ * ```tsx
+ * import { StatGroup } from "uireload/components/stat-group";
+ *
+ * <StatGroup
+ *   items={[
+ *     { value: "12", label: "projects" },
+ *     { value: "48", label: "team members" },
+ *     { value: "96%", label: "on schedule" },
+ *   ]}
+ * />;
+ * ```
+ */
 export const StatGroup = forwardRef<HTMLElement, StatGroupProps>(function StatGroup(inProps, ref) {
   const {
     items,
@@ -42,19 +63,25 @@ export const StatGroup = forwardRef<HTMLElement, StatGroupProps>(function StatGr
         {items.map((item, index) => (
           <div key={item.id ?? index} className={cx("uir-stat-group__item", classNames?.item)}>
             {/* The term comes first in the source, as a definition list needs; CSS shows it second. */}
-            <dt className={cx("uir-stat-group__label", classNames?.label)}>{item.label}</dt>
-            <dd className={cx("uir-stat-group__value", classNames?.value)}>
+            <Text as="dt" tone="muted" className={cx("uir-stat-group__label", classNames?.label)}>
+              {item.label}
+            </Text>
+            <Text as="dd" variant="h2" className={cx("uir-stat-group__value", classNames?.value)}>
               {isRenderable(item.icon) ? (
                 <span className={cx("uir-stat-group__icon", classNames?.icon)} aria-hidden="true">
                   {item.icon}
                 </span>
               ) : null}
               {item.value}
-            </dd>
+            </Text>
             {isRenderable(item.description) ? (
-              <dd className={cx("uir-stat-group__description", classNames?.description)}>
+              <Text
+                as="dd"
+                tone="muted"
+                className={cx("uir-stat-group__description", classNames?.description)}
+              >
                 {item.description}
-              </dd>
+              </Text>
             ) : null}
           </div>
         ))}

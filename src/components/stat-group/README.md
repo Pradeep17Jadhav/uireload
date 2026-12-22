@@ -2,14 +2,14 @@
 
 A strip of short figures, each with a label: four numbers under a hero, or the totals above a table.
 
-A secondary component: built on `Tile`.
+A secondary component: built on `Tile` and `Text`.
 
 ```tsx
 <StatGroup
   items={[
-    { value: "18", label: "built-in tools" },
-    { value: "0", label: "accounts required" },
-    { value: "100%", label: "on your computer" },
+    { value: "12", label: "projects" },
+    { value: "0", label: "overdue tasks" },
+    { value: "96%", label: "on schedule" },
   ]}
 />
 ```
@@ -55,5 +55,5 @@ Variables (read, never declared): `--uir-stat-group-divider`, `--uir-stat-group-
 
 ## Accessibility
 
-- The figures are a `<dl>`. Each label comes before its figure in the source, so it is read as "built-in tools, 18", and CSS shows the figure first.
+- The figures are a `<dl>`. Each label comes before its figure in the source, so it is read as "projects, 12", and CSS shows the figure first.
 - Icons are `aria-hidden`. Put anything they say in the label.

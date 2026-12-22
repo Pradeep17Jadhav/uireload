@@ -13,27 +13,35 @@ export type GridSize = GridSpan | Partial<Record<GridBreakpoint, GridSpan>>;
 export type GridSpacing = number | string;
 
 export interface GridOwnProps {
-  /** Lays its children out on the column grid. */
+  /** Lays its children out on the column grid. @default false */
   container?: boolean | undefined;
   /** Columns in this container. @default 12 */
   columns?: number | undefined;
   /** Gap between items, both axes. */
   spacing?: GridSpacing | undefined;
+  /** Gap between rows. Overrides `spacing`. */
   rowSpacing?: GridSpacing | undefined;
+  /** Gap between columns. Overrides `spacing`. */
   columnSpacing?: GridSpacing | undefined;
-  /** @default "row" */
+  /** Which way the children flow. @default "row" */
   direction?: "row" | "row-reverse" | "column" | "column-reverse" | undefined;
-  /** @default "wrap" */
+  /** Whether items continue on a new line. @default "wrap" */
   wrap?: "wrap" | "nowrap" | "wrap-reverse" | undefined;
+  /** CSS `align-items` for the children. */
   alignItems?: CSSProperties["alignItems"] | undefined;
+  /** CSS `justify-content` for the children. */
   justifyContent?: CSSProperties["justifyContent"] | undefined;
   /** This item's span. */
   size?: GridSize | undefined;
   /** Shorthand spans per breakpoint, for migrated code: `xs={12} sm={6}`. `true` means `grow`. */
   xs?: GridSpan | true | undefined;
+  /** Span from 600px up. */
   sm?: GridSpan | true | undefined;
+  /** Span from 900px up. */
   md?: GridSpan | true | undefined;
+  /** Span from 1200px up. */
   lg?: GridSpan | true | undefined;
+  /** Span from 1536px up. */
   xl?: GridSpan | true | undefined;
   /** Accepted and ignored, for migrated code: every child of a container is an item. */
   item?: boolean | undefined;
@@ -41,7 +49,9 @@ export interface GridOwnProps {
   offset?: number | Partial<Record<GridBreakpoint, number>> | undefined;
   /** The element to render. @default "div" */
   as?: ElementType | undefined;
+  /** The content. */
   children?: ReactNode;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLElement> | undefined;
 }
 

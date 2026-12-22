@@ -11,7 +11,7 @@ const meta = {
   component: ActionCard,
   args: {
     title: "Read the setup guide",
-    description: "Install it, pick a shortcut and dictate your first sentence.",
+    description: "Create a project, add tasks and invite the first person.",
     href: "#guide",
     icon: <BoltOutlined />,
   },

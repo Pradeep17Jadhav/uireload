@@ -30,11 +30,11 @@ export interface MenuItem {
   /**
    * Item semantics.
    *
-   * @default "menuitem"
-   *
    * A plain `menuitem` closes the menu when activated. The two checkable roles
    * do not, because toggling one setting and being thrown out of the menu is not
    * what someone adjusting several switches meant.
+   *
+   * @default "menuitem"
    */
   role?: MenuItemRole | undefined;
 
@@ -76,6 +76,7 @@ export interface MenuItem {
 
 /** A divider between groups of items. */
 export interface MenuSeparator {
+  /** Draws a line between items. */
   type: "separator";
 
   /** Optional id, for keying. */
@@ -102,9 +103,7 @@ export interface MenuOwnProps {
    * The element the menu is positioned against, and the node focus returns to
    * on Escape.
    *
-   * Also where the trigger's `aria-haspopup` and `aria-expanded` belong — see
-   * the component README, because a menu button without `aria-expanded` is the
-   * single most common way to get this pattern wrong.
+   * Also where the trigger's `aria-haspopup` and `aria-expanded` belong.
    */
   anchor: Element | RefObject<Element | null> | null;
 
@@ -113,13 +112,22 @@ export interface MenuOwnProps {
    * `clientX` / `clientY`. For context menus and "right-click here" actions. The menu's
    * inline-start top corner goes at the point, flipping and clamping to stay on screen.
    * The anchor may be `null` then; focus returns to it on close only if it is given.
+   *
+   * @default null
    */
-  anchorPosition?: { x: number; y: number } | null | undefined;
+  anchorPosition?:
+    | {
+        /** Distance from the left of the viewport, in pixels. */
+        x: number; /** Distance from the top of the viewport, in pixels. */
+        y: number;
+      }
+    | null
+    | undefined;
 
   /** Controlled open state. `undefined` means uncontrolled. */
   open?: boolean | undefined;
 
-  /** Initial open state when uncontrolled. */
+  /** Initial open state when uncontrolled. @default false */
   defaultOpen?: boolean | undefined;
 
   /** Called with the new open state, controlled or not. */
@@ -140,10 +148,10 @@ export interface MenuOwnProps {
   /**
    * Which item is focused when the menu opens.
    *
-   * @default "first"
-   *
    * `"last"` is what a trigger opened with the Up Arrow key should pass, since
    * that key means "the end of the list".
+   *
+   * @default "first"
    */
   initialFocus?: MenuInitialFocus | undefined;
 

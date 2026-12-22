@@ -10,22 +10,22 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop              | Type                         | Default     | Notes                                 |
-| ----------------- | ---------------------------- | ----------- | ------------------------------------- |
-| `label`           | `ReactNode`                  | —           | Visible `<label for>`. Needs an `id`. |
-| `checked`         | `boolean`                    | —           | Controlled.                           |
-| `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled, read at mount only.     |
-| `onCheckedChange` | `(checked: boolean) => void` | —           | Reports the new state, not an event.  |
-| `indeterminate`   | `boolean`                    | `false`     | Never reachable by interaction.       |
-| `disabled`        | `boolean`                    | `false`     | Native attribute.                     |
-| `required`        | `boolean`                    | `false`     | Hidden "Required" on the label.       |
-| `tone`            | `Tone`                       | `"primary"` | Checked state only.                   |
-| `size`            | `"sm" \| "md" \| "lg"`       | `"md"`      |                                       |
-| `labelPosition`   | `"start" \| "end"`           | `"end"`     | Logical, so it mirrors in RTL.        |
-| `value` / `name`  | `string`                     | —           | Form submission.                      |
-| `helperText`      | `ReactNode`                  | —           | Announced via `aria-describedby`.     |
-| `className`       | `string`                     | —           | Merged onto the root.                 |
-| `ref`             | `Ref<HTMLInputElement>`      | —           | The input.                            |
+| Prop              | Type                         | Default     | Notes                                |
+| ----------------- | ---------------------------- | ----------- | ------------------------------------ |
+| `label`           | `ReactNode`                  | —           | Visible `<label for>`.               |
+| `checked`         | `boolean`                    | —           | Controlled.                          |
+| `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled, read at mount only.    |
+| `onCheckedChange` | `(checked: boolean) => void` | —           | Reports the new state, not an event. |
+| `indeterminate`   | `boolean`                    | `false`     | Never reachable by interaction.      |
+| `disabled`        | `boolean`                    | `false`     | Native attribute.                    |
+| `required`        | `boolean`                    | `false`     | Hidden "Required" on the label.      |
+| `tone`            | `Tone`                       | `"primary"` | Checked state only.                  |
+| `size`            | `"sm" \| "md" \| "lg"`       | `"md"`      |                                      |
+| `labelPosition`   | `"start" \| "end"`           | `"end"`     | Logical, so it mirrors in RTL.       |
+| `value` / `name`  | `string`                     | —           | Form submission.                     |
+| `helperText`      | `ReactNode`                  | —           | Announced via `aria-describedby`.    |
+| `className`       | `string`                     | —           | Merged onto the root.                |
+| `ref`             | `Ref<HTMLInputElement>`      | —           | The input.                           |
 
 **There is no `readOnly` prop.** It is typed `readOnly?: never`, so passing it is a compile error
 rather than a prop that is silently accepted. The reasoning is long and is repeated in

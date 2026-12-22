@@ -11,6 +11,25 @@ function space(value: BoxSpace | undefined): string | undefined {
   return typeof value === "number" ? `calc(var(--uir-space) * ${value})` : value;
 }
 
+/**
+ * A plain element with short props for spacing, size and flexbox.
+ *
+ * **Use when** one element needs a little padding or margin and a class would be too much.
+ *
+ * **Use instead:** `Stack` for a row or column, `Tile` for a visible surface, `Container` for
+ * page width.
+ *
+ * **Note:** Numbers are multiples of `--uir-space`. Anything else goes in `style` or a class.
+ *
+ * @example
+ * ```tsx
+ * import { Box } from "uireload/components/box";
+ *
+ * <Box as="section" p={4} mt={2}>
+ *   Content
+ * </Box>;
+ * ```
+ */
 export const Box = forwardRef<HTMLElement, BoxProps>(function Box(inProps, ref) {
   const {
     as: Element = "div",

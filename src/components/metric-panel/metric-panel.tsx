@@ -1,15 +1,39 @@
 /**
- * MetricPanel: one headline figure, how it changed, and the figures behind it. Built on `Tile` and
- * `Text`.
+ * MetricPanel: one headline figure, how it changed, and the figures behind it. Built on `Tile`,
+ * `Text` and `Chip`.
  */
 
 import { forwardRef } from "react";
 import { BASE_MESSAGES, resolveMessage } from "../../i18n";
 import { cx, glyph, isRenderable, useDefaultProps } from "../../internal";
+import { Chip } from "../chip";
 import { Text } from "../text";
 import { Tile } from "../tile";
 import type { MetricPanelProps } from "./metric-panel.types";
 
+/**
+ * One main figure, how it changed, and the figures behind it.
+ *
+ * **Use when** one number leads a dashboard: a balance, revenue, a score.
+ *
+ * **Use instead:** `StatGroup` for several figures of equal weight.
+ *
+ * **Note:** `trend.direction` picks the arrow and, by default, green for up and red for down.
+ * Set `trend.tone` when up is bad.
+ *
+ * @example
+ * ```tsx
+ * import { MetricPanel } from "uireload/components/metric-panel";
+ *
+ * <MetricPanel
+ *   label="Monthly revenue"
+ *   value="₹15,12,480"
+ *   trend={{ value: "2.4%", direction: "up" }}
+ *   caption="Compared with last month"
+ *   items={[{ label: "Orders", value: "1,204" }]}
+ * />;
+ * ```
+ */
 export const MetricPanel = forwardRef<HTMLElement, MetricPanelProps>(
   function MetricPanel(inProps, ref) {
     const {
@@ -56,27 +80,28 @@ export const MetricPanel = forwardRef<HTMLElement, MetricPanelProps>(
           ) : null}
         </div>
         <div className={cx("uir-metric-panel__figure", classNames?.figure)}>
-          <span className={cx("uir-metric-panel__value", classNames?.value)}>{value}</span>
+          <Text as="div" variant="h1" className={cx("uir-metric-panel__value", classNames?.value)}>
+            {value}
+          </Text>
           {trend === undefined ? null : (
-            <span
+            <Chip
+              size="sm"
+              tone={trendTone}
+              icon={direction === undefined ? undefined : glyph("arrow-up")}
               className={cx("uir-metric-panel__trend", classNames?.trend)}
               data-direction={direction}
-              data-tone={trendTone}
             >
               {direction === undefined ? null : (
-                <>
-                  {glyph("arrow-up", "uir-metric-panel__arrow")}
-                  <span className="uir-visually-hidden">
-                    {resolveMessage(
-                      undefined,
-                      BASE_MESSAGES,
-                      direction === "up" ? "metricPanel.up" : "metricPanel.down"
-                    )}{" "}
-                  </span>
-                </>
+                <span className="uir-visually-hidden">
+                  {resolveMessage(
+                    undefined,
+                    BASE_MESSAGES,
+                    direction === "up" ? "metricPanel.up" : "metricPanel.down"
+                  )}{" "}
+                </span>
               )}
               {trend.value}
-            </span>
+            </Chip>
           )}
         </div>
         {isRenderable(caption) ? (
@@ -94,12 +119,18 @@ export const MetricPanel = forwardRef<HTMLElement, MetricPanelProps>(
                 key={item.id ?? index}
                 className={cx("uir-metric-panel__item", classNames?.item)}
               >
-                <dt className={cx("uir-metric-panel__item-label", classNames?.["item-label"])}>
+                <Text
+                  as="dt"
+                  className={cx("uir-metric-panel__item-label", classNames?.["item-label"])}
+                >
                   {item.label}
-                </dt>
-                <dd className={cx("uir-metric-panel__item-value", classNames?.["item-value"])}>
+                </Text>
+                <Text
+                  as="dd"
+                  className={cx("uir-metric-panel__item-value", classNames?.["item-value"])}
+                >
                   {item.value}
-                </dd>
+                </Text>
               </div>
             ))}
           </dl>

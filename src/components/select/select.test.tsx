@@ -761,13 +761,13 @@ describe("Select: dismissal", () => {
 });
 
 describe("Select: development warnings", () => {
-  it("warns when a label has no id to bind to", () => {
+  it("ties the label to the trigger without an id", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
 
     render(<Select label="Status" options={OPTIONS} />);
 
-    const messages = warn.mock.calls.map((call) => String(call[0]));
-    expect(messages.some((message) => message.includes("without an `id`"))).toBe(true);
+    expect(screen.getByLabelText("Status", { selector: "button" })).toHaveAttribute("id");
+    expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
   });
 

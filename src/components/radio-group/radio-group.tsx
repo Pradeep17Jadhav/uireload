@@ -33,7 +33,7 @@ function selectable(options: readonly RadioOption[]): string[] {
   return options.filter((option) => option.disabled !== true).map((option) => option.value);
 }
 
-/**
+/*
  * A single-choice group.
  *
  * ```html
@@ -48,6 +48,32 @@ function selectable(options: readonly RadioOption[]): string[] {
  *   </div>
  *   <div class="uir-radio-group__helper" id>…</div>
  * </fieldset>
+ * ```
+ */
+
+/**
+ * Choose exactly one from a small set, with every option visible.
+ *
+ * **Use when** two to about six options that are worth comparing side by side.
+ *
+ * **Use instead:** `Select` for longer lists, `Checkbox` when several may be chosen,
+ * `ToggleButtonGroup` to switch a view.
+ *
+ * **Note:** Options are data in `options`, not children.
+ *
+ * @example
+ * ```tsx
+ * import { RadioGroup } from "uireload/components/radio-group";
+ *
+ * <RadioGroup
+ *   label="Delivery"
+ *   defaultValue="standard"
+ *   options={[
+ *     { value: "standard", label: "Standard, 3 to 5 days" },
+ *     { value: "express", label: "Express, next day" },
+ *   ]}
+ *   onValueChange={(value) => console.log(value)}
+ * />;
  * ```
  */
 export function RadioGroup(inProps: RadioGroupProps) {
@@ -343,6 +369,8 @@ interface OptionProps {
   classNames: PartClassNames<RadioGroupPart> | undefined;
 }
 
+const ignoreChange = (): void => undefined;
+
 /**
  * One option.
  *
@@ -382,6 +410,8 @@ function Option({
         name={groupName}
         value={option.value}
         checked={checked}
+        // The group listens for `change` once, above. React warns about a `checked` input with no handler.
+        onChange={ignoreChange}
         disabled={disabled}
         required={required}
         aria-checked={checked}

@@ -24,6 +24,25 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
+/**
+ * The label part of a field, on its own. Renders a real `<label>`.
+ *
+ * **Use when** you lay out a field yourself and need the label apart from the control.
+ *
+ * **Use instead:** `FormField`, which places and links the label for you.
+ *
+ * @example
+ * ```tsx
+ * import { Label } from "uireload/components/form-field";
+ *
+ * <>
+ *   <Label htmlFor="nickname" required>
+ *     Nickname
+ *   </Label>
+ *   <input id="nickname" />
+ * </>;
+ * ```
+ */
 export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(inProps, ref) {
   const field = useFieldContext();
   const {
@@ -61,6 +80,26 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(inP
   );
 });
 
+/**
+ * The helper or error text of a field, on its own.
+ *
+ * **Use when** you lay out a field yourself and need the message apart from the control.
+ *
+ * **Use instead:** the `helperText` prop of `FormField` or of a field, which links the text for
+ * you.
+ *
+ * **Note:** Outside a `FormField`, point the control's `aria-describedby` at its `id`.
+ *
+ * @example
+ * ```tsx
+ * import { HelperText } from "uireload/components/form-field";
+ *
+ * <>
+ *   <input aria-label="Nickname" aria-describedby="nickname-help" />
+ *   <HelperText id="nickname-help">Shown to your team.</HelperText>
+ * </>;
+ * ```
+ */
 export const HelperText = forwardRef<HTMLDivElement, HelperTextProps>(
   function HelperText(inProps, ref) {
     const field = useFieldContext();
@@ -86,6 +125,27 @@ export const HelperText = forwardRef<HTMLDivElement, HelperTextProps>(
   }
 );
 
+/**
+ * Gives any control a label, helper text and an error state, and links them for screen readers.
+ *
+ * **Use when** the control has no `label` prop of its own, such as a native input or a
+ * third-party editor.
+ *
+ * **Use instead:** the `label` and `helperText` props of `Textbox`, `Select`, `Combobox`,
+ * `Checkbox` and `DateField`, which already do this.
+ *
+ * **Note:** Library fields read the ids from it. For any other control, use a function child and
+ * spread what it receives.
+ *
+ * @example
+ * ```tsx
+ * import { FormField } from "uireload/components/form-field";
+ *
+ * <FormField label="Accent color" helperText="Used for buttons and links.">
+ *   {(field) => <input type="color" {...field} />}
+ * </FormField>;
+ * ```
+ */
 export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
   function FormField(inProps, ref) {
     const {

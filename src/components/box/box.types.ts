@@ -11,12 +11,19 @@ export type BoxSpace = number | string;
 export interface BoxOwnProps {
   /** The element to render. @default "div" */
   as?: ElementType | undefined;
+  /** CSS `display`. */
   display?: CSSProperties["display"] | undefined;
+  /** CSS `flex-direction`. Needs `display="flex"`. */
   flexDirection?: CSSProperties["flexDirection"] | undefined;
+  /** CSS `flex-wrap`. */
   flexWrap?: CSSProperties["flexWrap"] | undefined;
+  /** CSS `align-items` for the children. */
   alignItems?: CSSProperties["alignItems"] | undefined;
+  /** CSS `justify-content` for the children. */
   justifyContent?: CSSProperties["justifyContent"] | undefined;
+  /** CSS `flex`, for a box inside a flex container. */
   flex?: CSSProperties["flex"] | undefined;
+  /** Space between children. */
   gap?: BoxSpace | undefined;
   /** Padding, all sides. */
   p?: BoxSpace | undefined;
@@ -38,8 +45,11 @@ export interface BoxOwnProps {
   width?: CSSProperties["inlineSize"] | undefined;
   /** Height. */
   height?: CSSProperties["blockSize"] | undefined;
+  /** Text alignment. Logical, so it mirrors in right-to-left text. */
   textAlign?: "start" | "center" | "end" | undefined;
+  /** The content. */
   children?: ReactNode;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLElement> | undefined;
 }
 

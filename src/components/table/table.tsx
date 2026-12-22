@@ -27,6 +27,29 @@ function logicalAlign(align: TableCellAlign | undefined): "start" | "center" | "
   return align;
 }
 
+/**
+ * The scrolling box around a `Table`.
+ *
+ * **Use when** a table may be wider than the screen, or should scroll inside a `maxHeight`.
+ *
+ * **Note:** Give it a `label`, because a scrolling area can be focused with the keyboard and
+ * needs a name.
+ *
+ * @example
+ * ```tsx
+ * import { Table, TableBody, TableCell, TableContainer, TableRow } from "uireload/components/table";
+ *
+ * <TableContainer label="Orders" maxHeight={320}>
+ *   <Table stickyHeader>
+ *     <TableBody>
+ *       <TableRow>
+ *         <TableCell>Order 1042</TableCell>
+ *       </TableRow>
+ *     </TableBody>
+ *   </Table>
+ * </TableContainer>;
+ * ```
+ */
 export const TableContainer = forwardRef<HTMLDivElement, TableContainerProps>(
   function TableContainer({ maxHeight, label, className, style, ...rest }, ref) {
     const scrolls = maxHeight !== undefined;
@@ -56,6 +79,52 @@ export const TableContainer = forwardRef<HTMLDivElement, TableContainerProps>(
   }
 );
 
+/**
+ * A native table with the library's look.
+ *
+ * **Use when** people compare rows and columns of data.
+ *
+ * **Use instead:** `List` for one column, `Grid` for page layout.
+ *
+ * **Note:** Build it from `TableHead`, `TableBody`, `TableRow` and `TableCell`. It does not sort
+ * or page data itself. Wrap it in `TableContainer` so it scrolls on small screens.
+ *
+ * @example
+ * ```tsx
+ * import {
+ *   Table,
+ *   TableBody,
+ *   TableCell,
+ *   TableContainer,
+ *   TableHead,
+ *   TableRow,
+ * } from "uireload/components/table";
+ *
+ * const rows = [
+ *   { id: "1", name: "Hosting", cost: "₹1,200" },
+ *   { id: "2", name: "Email", cost: "₹400" },
+ * ];
+ *
+ * <TableContainer label="Costs">
+ *   <Table hover>
+ *     <TableHead>
+ *       <TableRow>
+ *         <TableCell>Service</TableCell>
+ *         <TableCell align="end">Cost</TableCell>
+ *       </TableRow>
+ *     </TableHead>
+ *     <TableBody>
+ *       {rows.map((row) => (
+ *         <TableRow key={row.id}>
+ *           <TableCell>{row.name}</TableCell>
+ *           <TableCell align="end">{row.cost}</TableCell>
+ *         </TableRow>
+ *       ))}
+ *     </TableBody>
+ *   </Table>
+ * </TableContainer>;
+ * ```
+ */
 export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(inProps, ref) {
   const {
     size = "md",
@@ -80,6 +149,25 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(inP
   );
 });
 
+/**
+ * The header rows of a `Table`. Renders `<thead>`.
+ *
+ * **Use when** naming the columns. Put it around the header row; each `TableCell` in it becomes
+ * a `<th>`.
+ *
+ * @example
+ * ```tsx
+ * import { Table, TableCell, TableHead, TableRow } from "uireload/components/table";
+ *
+ * <Table>
+ *   <TableHead>
+ *     <TableRow>
+ *       <TableCell>Name</TableCell>
+ *     </TableRow>
+ *   </TableHead>
+ * </Table>;
+ * ```
+ */
 export const TableHead = forwardRef<HTMLTableSectionElement, TableSectionProps>(function TableHead(
   { className, ...rest },
   ref
@@ -91,6 +179,24 @@ export const TableHead = forwardRef<HTMLTableSectionElement, TableSectionProps>(
   );
 });
 
+/**
+ * The data rows of a `Table`. Renders `<tbody>`.
+ *
+ * **Use when** adding the rows of data, after `TableHead`.
+ *
+ * @example
+ * ```tsx
+ * import { Table, TableBody, TableCell, TableRow } from "uireload/components/table";
+ *
+ * <Table>
+ *   <TableBody>
+ *     <TableRow>
+ *       <TableCell>Ada</TableCell>
+ *     </TableRow>
+ *   </TableBody>
+ * </Table>;
+ * ```
+ */
 export const TableBody = forwardRef<HTMLTableSectionElement, TableSectionProps>(function TableBody(
   { className, ...rest },
   ref
@@ -102,6 +208,25 @@ export const TableBody = forwardRef<HTMLTableSectionElement, TableSectionProps>(
   );
 });
 
+/**
+ * The footer rows of a `Table`. Renders `<tfoot>`.
+ *
+ * **Use when** showing totals under the data.
+ *
+ * @example
+ * ```tsx
+ * import { Table, TableCell, TableFoot, TableRow } from "uireload/components/table";
+ *
+ * <Table>
+ *   <TableFoot>
+ *     <TableRow>
+ *       <TableCell>Total</TableCell>
+ *       <TableCell align="end">₹1,600</TableCell>
+ *     </TableRow>
+ *   </TableFoot>
+ * </Table>;
+ * ```
+ */
 export const TableFoot = forwardRef<HTMLTableSectionElement, TableSectionProps>(function TableFoot(
   { className, ...rest },
   ref
@@ -113,6 +238,25 @@ export const TableFoot = forwardRef<HTMLTableSectionElement, TableSectionProps>(
   );
 });
 
+/**
+ * One row of a `Table`. Renders `<tr>`.
+ *
+ * **Use when** adding a row to `TableHead`, `TableBody` or `TableFoot`. Put `TableCell`s inside
+ * it.
+ *
+ * @example
+ * ```tsx
+ * import { Table, TableBody, TableCell, TableRow } from "uireload/components/table";
+ *
+ * <Table>
+ *   <TableBody>
+ *     <TableRow selected>
+ *       <TableCell>Selected order</TableCell>
+ *     </TableRow>
+ *   </TableBody>
+ * </Table>;
+ * ```
+ */
 export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function TableRow(
   { selected = false, className, ...rest },
   ref
@@ -128,6 +272,29 @@ export const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(function 
   );
 });
 
+/**
+ * One cell of a `Table`: a `<th>` inside `TableHead`, a `<td>` elsewhere.
+ *
+ * **Use when** adding a cell to a `TableRow`. Set `align="end"` for numbers.
+ *
+ * **Note:** For a row's own header, use `as="th"` with `scope="row"`.
+ *
+ * @example
+ * ```tsx
+ * import { Table, TableBody, TableCell, TableRow } from "uireload/components/table";
+ *
+ * <Table>
+ *   <TableBody>
+ *     <TableRow>
+ *       <TableCell as="th" scope="row">
+ *         Hosting
+ *       </TableCell>
+ *       <TableCell align="end">₹1,200</TableCell>
+ *     </TableRow>
+ *   </TableBody>
+ * </Table>;
+ * ```
+ */
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
   { align, as, padding = "normal", sortDirection, noWrap = false, numeric, className, ...rest },
   ref
@@ -159,8 +326,45 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(functi
 });
 
 /**
- * A sortable column header's button. Put it inside a header `TableCell` that has
- * `sortDirection`, so `aria-sort` and the visible arrow agree.
+ * The button inside a header cell that sorts its column.
+ *
+ * **Use when** the user can sort the table by that column.
+ *
+ * **Note:** Set the same direction on the cell's `sortDirection`, so screen readers hear it. You
+ * sort the data yourself.
+ *
+ * @example
+ * ```tsx
+ * import { useState } from "react";
+ * import {
+ *   Table,
+ *   TableCell,
+ *   TableHead,
+ *   TableRow,
+ *   TableSortLabel,
+ * } from "uireload/components/table";
+ *
+ * function SortableHeader() {
+ *   const [direction, setDirection] = useState<"asc" | "desc">("asc");
+ *   return (
+ *     <Table>
+ *       <TableHead>
+ *         <TableRow>
+ *           <TableCell sortDirection={direction}>
+ *             <TableSortLabel
+ *               active
+ *               direction={direction}
+ *               onClick={() => setDirection(direction === "asc" ? "desc" : "asc")}
+ *             >
+ *               Name
+ *             </TableSortLabel>
+ *           </TableCell>
+ *         </TableRow>
+ *       </TableHead>
+ *     </Table>
+ *   );
+ * }
+ * ```
  */
 export const TableSortLabel = forwardRef<HTMLButtonElement, TableSortLabelProps>(
   function TableSortLabel(

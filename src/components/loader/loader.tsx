@@ -28,6 +28,22 @@ import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { LoaderProps } from "./loader.types";
 
+/**
+ * A progress bar.
+ *
+ * **Use when** the work can be measured: an upload, an import, storage used.
+ *
+ * **Use instead:** `Spinner` when the length is unknown, `Stepper` for steps the user completes.
+ *
+ * **Note:** Leave `value` out for a bar with no known end. `0` means "not started".
+ *
+ * @example
+ * ```tsx
+ * import { Loader } from "uireload/components/loader";
+ *
+ * <Loader label="Uploading photos" value={40} showValue />;
+ * ```
+ */
 export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(inProps, ref) {
   const {
     classNames,

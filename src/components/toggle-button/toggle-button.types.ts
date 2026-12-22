@@ -55,13 +55,13 @@ export interface ToggleButtonOwnProps {
    */
   pressed?: boolean | undefined;
 
-  /** Initial pressed state when uncontrolled. */
+  /** Initial pressed state when uncontrolled. @default false */
   defaultPressed?: boolean | undefined;
 
   /** Called whenever the component intends to change its pressed state. */
   onPressedChange?: ((pressed: boolean) => void) | undefined;
 
-  /** Not actionable, and out of the tab order. */
+  /** Not actionable, and out of the tab order. @default false */
   disabled?: boolean | undefined;
 
   /**
@@ -82,7 +82,7 @@ export interface ToggleButtonProps
   extends
     ToggleButtonOwnProps,
     Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof ToggleButtonOwnProps> {
-  /** Defaults to `"button"`. */
+  /** Defaults to `"button"`. @default "button" */
   type?: "button" | "submit" | "reset" | undefined;
 
   /**

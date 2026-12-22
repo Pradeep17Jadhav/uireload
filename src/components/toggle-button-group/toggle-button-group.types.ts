@@ -17,7 +17,7 @@ import type { Size, Tone, Variant } from "../../foundations";
  * read at the call site.
  *
  * The two modes are not just different validation: **they render different roles and
- * different keyboard behaviour.** See `README.md`.
+ * different keyboard behaviour.**
  */
 export type SelectionMode = "single" | "multiple";
 
@@ -81,6 +81,7 @@ interface ToggleButtonGroupBaseProps {
 }
 
 interface SingleSelectionProps {
+  /** One member pressed at a time. @default "single" */
   selectionMode?: "single" | undefined;
 
   /** The pressed member's value, or `null` for none. `undefined` means uncontrolled. */
@@ -100,6 +101,7 @@ interface SingleSelectionProps {
 }
 
 interface MultipleSelectionProps {
+  /** Any number of members pressed. */
   selectionMode: "multiple";
 
   /** The pressed members' values. `undefined` means uncontrolled. */

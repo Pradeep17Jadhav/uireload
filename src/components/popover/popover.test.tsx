@@ -461,3 +461,9 @@ describe("Popover: direction and scheme", () => {
     }
   });
 });
+
+it("shows its title and is named by it without an id", () => {
+  render(<Popover open anchor={null} title="Share this page" />);
+  expect(screen.getByRole("dialog", { name: "Share this page" })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Share this page" })).toBeVisible();
+});

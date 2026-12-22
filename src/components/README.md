@@ -46,6 +46,9 @@ round a list of figures. A secondary component:
   The bundle is alphabetical, so those selectors need more specificity than the primary's own.
 - Lets the caller choose heading ranks with `titleAs`. The look never depends on the rank.
 - Lays itself out by its own width, not the screen's, where it can be put in a column.
+- Uses tokens for every design value, with no multiplier or percentage standing in for a missing step. If a
+  step is missing, add a token. Queries repeat a breakpoint number, because a query cannot read a token.
+- Copies nothing: no CSS, wording or names from an application or another library, in code or in examples.
 - Has its stories under `Secondary components/`.
 
 What to build next is in [`docs/secondary-components.md`](../../docs/secondary-components.md).
@@ -88,8 +91,40 @@ Change that line when you copy the folder.
 Every component exports:
 
 - The component, named in `PascalCase` and matching the folder in `kebab-case`.
-- Its props type as `<Name>Props`.
+- Its props type as `<Name>Props`, and every type a caller may need to name: `<Name>Part`, `<Name>OwnProps`,
+  item types and unions.
 - Nothing else. No internal state, no context, no unstyled variants.
+
+`src/index.ts` exports the same names, so a type is never on one entry point and missing from the other.
+
+## Comments for people and agents
+
+The comment above a component's `export` is its documentation: it is the hover text in an editor, and
+`npm run build:docs` turns it into the agent docs in `dist/docs/`. Write it in this shape:
+
+```tsx
+/**
+ * One sentence that says what it is.
+ *
+ * **Use when** the situation it is for.
+ *
+ * **Use instead:** the component people confuse it with, and when that one is right.
+ *
+ * **Note:** anything that is easy to get wrong.
+ *
+ * @example
+ * (a fenced `tsx` block, with its imports, that works when pasted into a file)
+ */
+```
+
+- Put it directly above the `export`. Above anything else, such as a type, it does not reach the package.
+- Notes on markup or on why something is built a certain way go in a plain `/* */` comment.
+- Every prop gets a comment that starts with what it does. `@default` goes last, because text after it becomes
+  part of the default.
+- Do not point to a README or to `docs/`: those files are not in the package.
+
+`tests/agent-docs.test.ts` checks all of this, and compiles every example. It does not render them, so do that
+yourself: an example that logs a warning or leaves out a part has found a bug.
 
 ## The template
 
@@ -108,7 +143,7 @@ type-checked, linted and tested in CI, so it cannot rot.
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Styling       | A single CSS file per component, plain CSS and custom properties, wrapped in `@layer uireload.components`.                                                                                                                                                             |
 | CSS imports   | Never imported from JavaScript. Asserted by `tests/conventions.test.ts`.                                                                                                                                                                                               |
-| Naming        | Classes are `uir-<component>`, `uir-<component>__<part>`, `uir-<component>--<variant>`. Never global.                                                                                                                                                                  |
+| Naming        | Classes are `uir-<component>` and `uir-<component>__<part>`. No modifier classes, and never global.                                                                                                                                                                    |
 | State styling | Visual state via `data-*` attributes (`data-open`, `data-disabled`, `data-active`), not via class names.                                                                                                                                                               |
 | Parts         | Every styled element has a `uir-<component>__<part>` class and a key in the `<Name>Part` union; `classNames?: PartClassNames<NamePart>` adds classes per part.                                                                                                         |
 | Tokens        | Every design value comes from a `--uir-*` token; `npm run lint:css` rejects literals outside `src/theme/tokens.css`. Component variables are read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared. Which token to use: `AGENTS.md` section 5.4. |
@@ -120,6 +155,7 @@ type-checked, linted and tested in CI, so it cannot rot.
 | Controlled    | Any open/closed or checked state accepts `value` + `defaultValue` + `onChange` via `useControllableState`.                                                                                                                                                             |
 | Handlers      | Consumer handler runs first; `preventDefault()` opts out of internal behaviour.                                                                                                                                                                                        |
 | i18n          | All user-visible strings live in `src/i18n/base-messages.ts` under a `<component>.*` namespace.                                                                                                                                                                        |
+| Ids           | A label, title or helper text is connected when no `id` is passed: generate one with `useSafeId`. The caller's `id` wins.                                                                                                                                              |
 | Accessibility | WAI-ARIA APG pattern is followed, keyboard support is complete, and tests assert roles and keyboard paths.                                                                                                                                                             |
 | SSR           | No DOM reads during render. Effects use `useIsomorphicLayoutEffect`.                                                                                                                                                                                                   |
 | Exports       | Run `npm run sync:exports` after creating the folder.                                                                                                                                                                                                                  |
@@ -139,3 +175,5 @@ type-checked, linted and tested in CI, so it cannot rot.
 7. `axe` reports zero violations in the Storybook a11y addon.
 8. The component's stylesheet is wrapped in `@layer uireload.components` and contains
    no physical direction properties.
+9. The comments follow "Comments for people and agents", and the example renders with no warnings.
+10. Nothing is copied from another library, an application or a screenshot.

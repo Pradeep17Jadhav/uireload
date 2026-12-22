@@ -34,10 +34,10 @@ export interface LoaderOwnProps {
   /**
    * The value that means complete.
    *
-   * @default 100
-   *
    * A percentage unless the caller says otherwise, so `value={40}` reads as 40% with
    * no further ceremony.
+   *
+   * @default 100
    */
   max?: number | undefined;
 
@@ -53,11 +53,11 @@ export interface LoaderOwnProps {
   /**
    * Show the numeric value beside the bar.
    *
-   * @default false
-   *
    * Off by default because the bar already shows it, and a number repeated in text
    * is a second thing to read that says the same thing. The *accessible* value is
    * always present regardless; this is about sight only.
+   *
+   * @default false
    */
   showValue?: boolean | undefined;
 

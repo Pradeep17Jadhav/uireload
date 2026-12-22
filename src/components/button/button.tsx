@@ -13,14 +13,6 @@ import type { ElementType, KeyboardEvent, MouseEvent, ReactElement, Ref } from "
 import { cx, composeHandlers, partProps, useDefaultProps } from "../../internal";
 import type { ButtonProps } from "./button.types";
 
-/**
- * A button that triggers an action.
- *
- * Renders a real `<button>` with no wrapper by default, so native form participation,
- * native focus order, native Enter/Space activation and native `:disabled` all apply
- * without this component reimplementing any of them. `as` and `href` render another
- * element; see `ButtonProps`.
- */
 /** The implementation's view of the props: the default element's, with `as` widened. */
 type ButtonImplProps = Omit<ButtonProps, "as"> & { as?: ElementType | undefined };
 
@@ -153,4 +145,24 @@ export type ButtonComponent = (<C extends ElementType = "button">(
   props: ButtonProps<C> & { ref?: Ref<HTMLButtonElement> | Ref<HTMLElement> | undefined }
 ) => ReactElement | null) & { displayName?: string };
 
+/**
+ * A button that triggers an action. Renders a native `<button>`, or an `<a>` when `href` is set.
+ *
+ * **Use when** the user does something: save, submit, open a dialog, delete.
+ *
+ * **Use instead:** `Link` for navigation inside text, `IconButton` when there is only an icon,
+ * `ToggleButton` for an on/off state.
+ *
+ * **Note:** `type` defaults to `"button"`, so set `type="submit"` to submit a form. Use
+ * `variant="solid" tone="primary"` for the one main action on a page.
+ *
+ * @example
+ * ```tsx
+ * import { Button } from "uireload/components/button";
+ *
+ * <Button variant="solid" tone="primary" onClick={() => console.log("saved")}>
+ *   Save changes
+ * </Button>;
+ * ```
+ */
 export const Button = ButtonImpl as unknown as ButtonComponent;

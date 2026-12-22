@@ -65,10 +65,10 @@ export interface TextOwnProps {
   /**
    * Line alignment.
    *
-   * @default "start"
-   *
    * `start` / `end` rather than `left` / `right`, so text aligns to the reading direction rather than
    * to the physical edge. A left-aligned RTL paragraph is not aligned with anything.
+   *
+   * @default "start"
    */
   align?: "start" | "center" | "end" | "justify" | undefined;
 
@@ -77,7 +77,9 @@ export interface TextOwnProps {
    *
    * Opt-in, because truncation loses content and there is no way for a screen reader to know how much
    * was lost — so it needs to be a decision rather than a default. `title` on the element is not set
-   * for you; see the README.
+   * for you.
+   *
+   * @default false
    */
   noWrap?: boolean | undefined;
 
@@ -94,6 +96,8 @@ export interface TextOwnProps {
    * Measured in characters, not pixels: the readability of a line is a function of how many
    * characters it holds, and a pixel cap means a different measure at every font size and in every
    * language. `65ch` is the usual comfortable maximum for body text.
+   *
+   * @default "none"
    */
   measure?: "none" | "short" | "long" | undefined;
 
@@ -101,6 +105,8 @@ export interface TextOwnProps {
    * Overline.
    *
    * Small, spaced, uppercased — the label above a heading or a field group.
+   *
+   * @default false
    */
   overline?: boolean | undefined;
 

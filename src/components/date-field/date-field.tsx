@@ -32,6 +32,28 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
+/**
+ * A date input the user can type into, with a calendar popup.
+ *
+ * **Use when** a form needs one date.
+ *
+ * **Use instead:** `MonthPicker` for a month, `Calendar` when the calendar should always be
+ * visible.
+ *
+ * **Note:** Values are ISO strings (`"2026-03-15"`) or `null`, never `Date` objects. `format`
+ * only changes what is displayed.
+ *
+ * @example
+ * ```tsx
+ * import { DateField } from "uireload/components/date-field";
+ *
+ * <DateField
+ *   label="Start date"
+ *   min="2026-01-01"
+ *   onChange={(date) => console.log(date)} // "2026-03-15", or null when cleared
+ * />;
+ * ```
+ */
 export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
   function DateField(inProps, ref) {
     const field = useFieldContext();

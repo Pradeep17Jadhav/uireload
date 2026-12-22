@@ -17,6 +17,22 @@ import {
 } from "../../internal";
 import type { CalendarProps } from "./calendar.types";
 
+/**
+ * A calendar that is always visible, for picking a day or a month.
+ *
+ * **Use when** the calendar is the main thing on screen, such as booking a slot.
+ *
+ * **Use instead:** `DateField` or `MonthPicker` in a form, which open this calendar in a popup.
+ *
+ * **Note:** Values are ISO strings: `"YYYY-MM-DD"`, or `"YYYY-MM"` with `granularity="month"`.
+ *
+ * @example
+ * ```tsx
+ * import { Calendar } from "uireload/components/calendar";
+ *
+ * <Calendar defaultValue="2026-03-15" onChange={(date) => console.log(date)} />;
+ * ```
+ */
 export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(inProps, ref) {
   const {
     value: valueProp,

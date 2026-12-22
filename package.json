@@ -2800,9 +2800,10 @@
   },
   "scripts": {
     "clean": "rimraf dist coverage storybook-static .consumer-test",
-    "build": "npm run clean:dist && npm run lint:css && node --max-old-space-size=8192 node_modules/tsup/dist/cli-default.js && node scripts/bundle-css.mjs",
+    "build": "npm run clean:dist && npm run lint:css && node --max-old-space-size=8192 node_modules/tsup/dist/cli-default.js && node scripts/bundle-css.mjs && npm run build:docs",
     "clean:dist": "rimraf dist",
     "build:css": "node scripts/bundle-css.mjs",
+    "build:docs": "node scripts/build-agent-docs.mjs",
     "build:js": "node --max-old-space-size=8192 node_modules/tsup/dist/cli-default.js",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",

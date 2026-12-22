@@ -1,4 +1,4 @@
-/* StepCards. */
+/* StepCards. A List laid out as a grid. */
 
 @layer uireload.components {
   .uir-step-cards {
@@ -6,8 +6,6 @@
     /* Resolved here, because each Tile sets its own tone for everything below it. */
     --_tint: var(--uir-step-cards-number-color, var(--uir-tone-text));
 
-    box-sizing: border-box;
-    color: var(--uir-text);
     display: grid;
     gap: var(--uir-step-cards-gap, var(--uir-space-16));
     /*
@@ -21,7 +19,7 @@
         min(
           100%,
           max(
-            var(--uir-step-cards-item-min, calc(var(--uir-size-xs) * 1.25)),
+            var(--uir-step-cards-item-min, var(--uir-column-min)),
             (100% - (var(--_columns) - 1) * var(--uir-step-cards-gap, var(--uir-space-16))) /
               var(--_columns)
           )
@@ -29,9 +27,6 @@
         1fr
       )
     );
-    list-style: none;
-    margin: 0;
-    padding: 0;
   }
 
   .uir-step-cards[data-columns="2"] {
@@ -60,7 +55,7 @@
     margin-block-end: var(--uir-space-10);
   }
 
-  .uir-step-cards__number {
+  .uir-step-cards .uir-step-cards__number.uir-text {
     font-family: var(--uir-font-family-mono);
     font-size: var(--uir-font-size-sm);
     font-weight: var(--uir-font-weight-semibold);

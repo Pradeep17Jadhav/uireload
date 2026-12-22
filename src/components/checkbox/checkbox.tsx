@@ -16,6 +16,7 @@ import {
   useControllableState,
   useIsomorphicLayoutEffect,
   useDefaultProps,
+  useSafeId,
 } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
@@ -34,7 +35,7 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
-/**
+/*
  * A binary form value.
  *
  * Structure, which is also the CSS contract:
@@ -50,11 +51,30 @@ function isRenderable(node: unknown): boolean {
  * The box is `aria-hidden` because the input's own checkedness already states the value, and
  * announcing both would say the same thing twice.
  */
+
+/**
+ * A yes/no value in a form, or one of several independent choices.
+ *
+ * **Use when** the user accepts terms or chooses any number of items. `indeterminate` suits a
+ * "select all" box.
+ *
+ * **Use instead:** `Switch` for a setting that applies at once, `RadioGroup` when only one may
+ * be chosen.
+ *
+ * **Note:** `onCheckedChange` receives the boolean.
+ *
+ * @example
+ * ```tsx
+ * import { Checkbox } from "uireload/components/checkbox";
+ *
+ * <Checkbox label="Send me a copy" name="copy" onCheckedChange={(on) => console.log(on)} />;
+ * ```
+ */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(inProps, ref) {
     const props = useDefaultProps("Checkbox", inProps);
     const {
-      id,
+      id: idProp,
       label,
       checked: checkedProp,
       defaultChecked = false,
@@ -74,6 +94,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       onChange,
       ...rest
     } = props;
+
+    // A label and a description are both tied to the control by id, so there is always one when either is
+    // given. `useSafeId` keeps it usable in a CSS selector.
+    const generatedId = useSafeId("uir-checkbox");
+    const id =
+      idProp ?? (isRenderable(label) || isRenderable(helperText) ? generatedId : undefined);
 
     /*
      * `readOnly` is destructured and dropped; see the long note on it in `checkbox.types.ts`.

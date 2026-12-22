@@ -998,7 +998,7 @@ block itself.
 | Label and figure pair | `@ui5/webcomponents/dist/ListItemStandard.d.ts` - `text`, `additionalText`: a label with its value. Drawn as `<dl>` here, which neither does |
 | Surface               | `@mui/material/Card/Card.d.ts` - a plain surface with no roles; `Tile` here                                                                  |
 
-Neither library has a joined strip of figures. The four-cell layout comes from the applications.
+Neither library has a joined strip of figures. The layout is our own.
 
 ### SectionHeader - `src/components/section-header/`
 
@@ -1061,7 +1061,7 @@ Rejected: wrapping the content in the control. Its name becomes every word on th
 | -------------------- | ----------------------------------------------------------------- |
 | Ends of the last row | `@ui5/webcomponents/dist/Bar.d.ts` - `startContent`, `endContent` |
 
-Neither library has a site footer. The columns come from the applications.
+Neither library has a site footer. The layout is our own.
 
 ### MetricPanel - `src/components/metric-panel/`
 
@@ -1069,7 +1069,7 @@ Neither library has a site footer. The columns come from the applications.
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Header | `@ui5/webcomponents/dist/CardHeader.d.ts` - `titleText`, `additionalText`, `action`; `@mui/material/CardHeader/CardHeader.d.ts` - `title`, `subheader`, `action` |
 
-The trend and the supporting figures come from the applications.
+The trend and the supporting figures are our own.
 
 ## Versions
 

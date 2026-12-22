@@ -25,6 +25,26 @@ function space(value: GridSpacing | undefined): string | undefined {
   return typeof value === "number" ? `calc(var(--uir-space) * ${value})` : value;
 }
 
+/**
+ * A responsive grid of 12 columns.
+ *
+ * **Use when** a page or form lays out differently on phones and desktops.
+ *
+ * **Use instead:** `Stack` for one row or column, `Table` for data.
+ *
+ * **Note:** The parent needs `container`. Each child is a `Grid` whose `size` is a number of
+ * columns, or one per breakpoint.
+ *
+ * @example
+ * ```tsx
+ * import { Grid } from "uireload/components/grid";
+ *
+ * <Grid container spacing={2}>
+ *   <Grid size={{ xs: 12, md: 8 }}>Main</Grid>
+ *   <Grid size={{ xs: 12, md: 4 }}>Sidebar</Grid>
+ * </Grid>;
+ * ```
+ */
 export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(inProps, ref) {
   const {
     container = false,

@@ -73,7 +73,7 @@ export interface DialogOwnProps {
    */
   open?: boolean | undefined;
 
-  /** Initial state when uncontrolled. */
+  /** Initial state when uncontrolled. @default false */
   defaultOpen?: boolean | undefined;
 
   /** Called whenever the component intends to change `open`. */
@@ -140,10 +140,10 @@ export interface DialogOwnProps {
    */
   maxWidth?: DialogMaxWidth | false | undefined;
 
-  /** Take the full width of the cap rather than shrinking to the content. */
+  /** Take the full width of the cap rather than shrinking to the content. @default false */
   fullWidth?: boolean | undefined;
 
-  /** Cover the whole viewport, with no radius and no margin. */
+  /** Cover the whole viewport, with no radius and no margin. @default false */
   fullScreen?: boolean | undefined;
 
   /**
@@ -213,6 +213,8 @@ export interface DialogOwnProps {
    * Rendered inside the header, `aria-hidden` is *not* applied to it — this is a real control, and
    * hiding it from assistive technology would leave a keyboard user with no way out but the footer
    * actions. Give it a label; `aria-label="Close"` is applied only if you supply none.
+   *
+   * @default false
    */
   showCloseButton?: boolean | undefined;
 
@@ -244,6 +246,7 @@ export type DialogProps = DialogOwnProps &
 
 /** `DialogTitle`: the heading, which names the dialog. */
 export type DialogTitleProps = HTMLAttributes<HTMLHeadingElement> & {
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLHeadingElement> | undefined;
 };
 
@@ -251,10 +254,12 @@ export type DialogTitleProps = HTMLAttributes<HTMLHeadingElement> & {
 export type DialogContentProps = HTMLAttributes<HTMLDivElement> & {
   /** Rules above and below the content. */
   dividers?: boolean | undefined;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLDivElement> | undefined;
 };
 
 /** `DialogActions`: the button row. */
 export type DialogActionsProps = HTMLAttributes<HTMLDivElement> & {
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLDivElement> | undefined;
 };

@@ -130,6 +130,8 @@ export interface TileOwnProps {
    * Marks the tile as loading, hides its contents from assistive technology, and lets the CSS draw a
    * placeholder. `aria-busy` rather than a live region: the tile's arrival is what a consumer
    * announces, and a region inside every loading tile is a screen reader talking over itself.
+   *
+   * @default false
    */
   loading?: boolean | undefined;
 

@@ -7,6 +7,22 @@ import { cx, useDefaultProps } from "../../internal";
 import { DateField } from "../date-field";
 import type { MonthPickerProps } from "./month-picker.types";
 
+/**
+ * A month input with a popup grid of months.
+ *
+ * **Use when** a form needs a month and year, such as a statement period.
+ *
+ * **Use instead:** `DateField` for a full date.
+ *
+ * **Note:** Values are `"YYYY-MM"` strings or `null`.
+ *
+ * @example
+ * ```tsx
+ * import { MonthPicker } from "uireload/components/month-picker";
+ *
+ * <MonthPicker label="Statement month" defaultValue="2026-03" onChange={(m) => console.log(m)} />;
+ * ```
+ */
 export const MonthPicker = forwardRef<HTMLInputElement, MonthPickerProps>(
   function MonthPicker(inProps, ref) {
     const props = useDefaultProps("MonthPicker", inProps);

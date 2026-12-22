@@ -21,7 +21,7 @@
   }
 
   .uir-metric-panel.uir-tile[data-size="lg"] {
-    --_value-size: calc(var(--uir-font-size-3xl) * 1.375);
+    --_value-size: var(--uir-font-size-4xl);
     --uir-tile-pad: var(--uir-space-28);
   }
 
@@ -35,17 +35,17 @@
   .uir-metric-panel.uir-tile[data-variant="soft"] {
     --_ink: var(--uir-tone-on-soft);
     --_ink-muted: var(--uir-tone-on-soft);
-    --_line: color-mix(in srgb, var(--uir-tone-on-soft) 20%, transparent);
+    --_line: color-mix(in srgb, var(--uir-tone-on-soft) var(--uir-edge-mix), transparent);
 
     background-color: var(--uir-metric-panel-fill, var(--uir-tone-soft));
     /* A faint edge, because in high contrast the soft fill is the colour of the page. */
-    border-color: color-mix(in srgb, var(--uir-tone-border) 25%, transparent);
+    border-color: color-mix(in srgb, var(--uir-tone-border) var(--uir-edge-mix), transparent);
   }
 
   .uir-metric-panel.uir-tile[data-variant="solid"] {
     --_ink: var(--uir-tone-contrast);
     --_ink-muted: var(--uir-tone-contrast);
-    --_line: color-mix(in srgb, var(--uir-tone-contrast) 30%, transparent);
+    --_line: color-mix(in srgb, var(--uir-tone-contrast) var(--uir-edge-mix), transparent);
 
     background-color: var(--uir-metric-panel-fill, var(--uir-tone));
     border-color: transparent;
@@ -92,7 +92,7 @@
     gap: var(--uir-space-6) var(--uir-space-12);
   }
 
-  .uir-metric-panel__value {
+  .uir-metric-panel .uir-metric-panel__value.uir-text {
     font-family: var(--uir-font-family-heading);
     font-size: var(--uir-metric-panel-value-size, var(--_value-size));
     font-variant-numeric: tabular-nums;
@@ -102,22 +102,14 @@
     overflow-wrap: anywhere;
   }
 
-  .uir-metric-panel__trend {
-    align-items: center;
+  /* The soft pair of the tone, which keeps small text readable on every panel fill. */
+  .uir-metric-panel .uir-metric-panel__trend.uir-chip {
     background-color: var(--uir-tone-soft);
-    border-radius: var(--uir-radius-pill);
     color: var(--uir-tone-on-soft);
-    display: inline-flex;
-    font-size: var(--uir-font-size-sm);
     font-variant-numeric: tabular-nums;
-    font-weight: var(--uir-font-weight-semibold);
-    gap: var(--uir-space-4);
-    line-height: var(--uir-line-height-snug);
-    padding-block: var(--uir-space-2);
-    padding-inline: var(--uir-space-8);
   }
 
-  .uir-metric-panel__trend[data-direction="down"] .uir-metric-panel__arrow {
+  .uir-metric-panel__trend[data-direction="down"] .uir-chip__icon {
     transform: rotate(180deg);
   }
 
@@ -143,18 +135,17 @@
     min-inline-size: 0;
   }
 
-  .uir-metric-panel__item-label {
+  .uir-metric-panel .uir-metric-panel__item-label.uir-text {
     color: var(--_ink-muted);
     font-size: var(--uir-font-size-xs);
     line-height: var(--uir-line-height);
   }
 
-  .uir-metric-panel__item-value {
+  .uir-metric-panel .uir-metric-panel__item-value.uir-text {
     font-size: var(--uir-font-size-md);
     font-variant-numeric: tabular-nums;
     font-weight: var(--uir-font-weight-semibold);
     line-height: var(--uir-line-height-snug);
-    margin: 0;
     overflow-wrap: anywhere;
   }
 
@@ -166,12 +157,6 @@
 
       background-color: Canvas;
       border-color: CanvasText;
-    }
-
-    .uir-metric-panel__trend {
-      background-color: Canvas;
-      border: var(--uir-border-width) solid CanvasText;
-      color: CanvasText;
     }
   }
 }

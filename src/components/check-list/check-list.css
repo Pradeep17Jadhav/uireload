@@ -1,12 +1,10 @@
-/* CheckList. */
+/* CheckList. A List laid out as a grid. */
 
 @layer uireload.components {
   .uir-check-list {
     --_columns: 1;
     --_font-size: var(--uir-font-size-md);
 
-    box-sizing: border-box;
-    color: var(--uir-text);
     display: grid;
     gap: var(--uir-space-10) var(--uir-check-list-gap, var(--uir-space-24));
     /*
@@ -28,9 +26,6 @@
         1fr
       )
     );
-    list-style: none;
-    margin: 0;
-    padding: 0;
   }
 
   .uir-check-list[data-columns="2"] {
@@ -55,7 +50,7 @@
     --_font-size: var(--uir-font-size-lg);
   }
 
-  .uir-check-list__item {
+  .uir-check-list .uir-check-list__item.uir-list__item {
     align-items: flex-start;
     display: flex;
     font-size: var(--_font-size);
@@ -63,7 +58,7 @@
     min-inline-size: 0;
   }
 
-  .uir-check-list[data-orientation="horizontal"] .uir-check-list__item {
+  .uir-check-list[data-orientation="horizontal"] .uir-check-list__item.uir-list__item {
     gap: var(--uir-space-6);
   }
 

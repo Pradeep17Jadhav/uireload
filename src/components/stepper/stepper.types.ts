@@ -82,7 +82,7 @@ export interface StepperOwnProps {
   /** The steps. Order is the order. */
   steps: readonly StepperStep[];
 
-  /** Zero-based index of the current step. */
+  /** Zero-based index of the current step. @default 0 */
   active?: number | undefined;
 
   /**
@@ -96,8 +96,6 @@ export interface StepperOwnProps {
   /**
    * Whether steps ahead of the current one can be entered.
    *
-   * @default "linear"
-   *
    * `linear` is the default: the user moves forward one step at a time, and an **upcoming** step is
    * not a button. Going *back* is still allowed — a wizard you cannot return to in order to fix the
    * address you typed two steps ago is a wizard people abandon.
@@ -108,6 +106,8 @@ export interface StepperOwnProps {
    * Either way the **current** step's header is a `<div>` rather than a button, because activating it
    * would report a move that did not happen. So the strip's tab stops are exactly its reachable
    * steps, and `Tab` never lands on something inert.
+   *
+   * @default "linear"
    */
   navigation?: StepperNavigation | undefined;
 
@@ -121,8 +121,6 @@ export interface StepperOwnProps {
   /**
    * Where a step's label sits relative to its marker.
    *
-   * @default "inline-end"
-   *
    * `inline-end` puts the label beside its marker, which is one pass of the eye along a horizontal
    * strip. `block-start` and `block-end` put it above or below the marker, which is what a narrow
    * column needs: a label beside its marker needs at least the marker's width plus the longest word,
@@ -132,6 +130,8 @@ export interface StepperOwnProps {
    * to the next's, in the gap between two steps; above or below, it runs behind the marker row while
    * the label has a row of its own. That is the bug this prop exists alongside — the connector used to
    * span the full width of each step at marker height, which put a 1px line straight through the text.
+   *
+   * @default "inline-end"
    */
   labelPlacement?: StepperLabelPlacement | undefined;
 
@@ -144,10 +144,10 @@ export interface StepperOwnProps {
   /**
    * Whether the current position is announced.
    *
-   * @default true
-   *
    * A `role="status"` region reading "Step 2 of 4". Advancing through a wizard with no announcement
    * is the experience of pressing next and hearing nothing happen.
+   *
+   * @default true
    */
   announcePosition?: boolean | undefined;
 
@@ -157,7 +157,7 @@ export interface StepperOwnProps {
   /** Accessible name for the whole stepper. */
   label?: string | undefined;
 
-  /** Not actionable. */
+  /** Not actionable. @default false */
   disabled?: boolean | undefined;
 
   /** Merged onto the component root, never onto a header. */

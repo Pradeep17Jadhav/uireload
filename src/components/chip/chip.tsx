@@ -38,6 +38,29 @@ function textOf(children: React.ReactNode): string | undefined {
   return undefined;
 }
 
+/**
+ * A small rounded label for a piece of metadata.
+ *
+ * **Use when** showing a status, category, tag or active filter.
+ *
+ * **Use instead:** `Button` for an action, `ToggleButtonGroup` for choosing options, `Alert` for
+ * a message.
+ *
+ * **Note:** It is plain text by default. Set `intent="remove"` with `onRemove` for a remove
+ * button, or `intent="button"` to make it clickable.
+ *
+ * @example
+ * ```tsx
+ * import { Chip } from "uireload/components/chip";
+ *
+ * <>
+ *   <Chip tone="success">Paid</Chip>
+ *   <Chip intent="remove" removeLabel="Remove Design" onRemove={() => console.log("removed")}>
+ *     Design
+ *   </Chip>
+ * </>;
+ * ```
+ */
 export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, ref) {
   const props = useDefaultProps("Chip", inProps);
   const {

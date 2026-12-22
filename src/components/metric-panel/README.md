@@ -2,7 +2,7 @@
 
 One headline figure, how it has changed, and the figures behind it.
 
-A secondary component: built on `Tile` and `Text`.
+A secondary component: built on `Tile`, `Text` and `Chip`.
 
 ```tsx
 <MetricPanel
@@ -58,7 +58,7 @@ Provenance is in `docs/references.md`.
 .uir-metric-panel__actions
 .uir-metric-panel__figure
 .uir-metric-panel__value
-.uir-metric-panel__trend        data-direction, data-tone
+.uir-metric-panel__trend        data-direction
 .uir-metric-panel__caption
 .uir-metric-panel__content
 .uir-metric-panel__items

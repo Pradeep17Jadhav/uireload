@@ -49,7 +49,7 @@ Use `ListItemButton` for a clickable row.
 
 - `ListItemText` takes `primary` and optional `secondary`. `children` stand in for `primary` when you prefer to pass content directly. `inset` indents the text as if an icon were present, so rows without icons line up with rows that have them.
 - `ListItemIcon` is a decorative, `aria-hidden` icon slot. Put an icon component inside it.
-- `ListSubheader` renders the group heading, is marked presentational, and takes `sticky` to stay at the top of a scrolling list.
+- `ListSubheader` renders the group heading as an item of the list, and takes `sticky` to stay at the top of a scrolling list.
 
 For a selectable list of options, use `Select` or `Combobox` instead: `List` has no roving focus or `listbox` selection model.
 
@@ -104,5 +104,5 @@ Component tokens (read, never declared):
 - Native `<ul>` and `<li>` markup, so the item count is announced by assistive technology.
 - Row actions are real buttons or links with visible focus.
 - The current link carries `aria-current="page"` when `selected` is set.
-- `ListItemIcon` is a decorative, `aria-hidden` icon slot; `ListSubheader` is marked presentational.
+- `ListItemIcon` is a decorative, `aria-hidden` icon slot; `ListSubheader` is a list item, read before the ones it heads.
 - There is no roving focus or `listbox` selection model. For a selectable list of options, use `Select` or `Combobox`.

@@ -7,6 +7,29 @@ import { cx, isRenderable, useDefaultProps } from "../../internal";
 import { Text } from "../text";
 import type { SectionHeaderProps } from "./section-header.types";
 
+/**
+ * The top of a section: small label, heading, description and actions.
+ *
+ * **Use when** a page or section needs more than a bare heading.
+ *
+ * **Use instead:** `Text` for a heading alone, `CallToAction` for a closing banner,
+ * `DialogTitle` in a dialog.
+ *
+ * **Note:** Set `titleAs` to the right heading level; it does not change the size.
+ *
+ * @example
+ * ```tsx
+ * import { Button } from "uireload/components/button";
+ * import { SectionHeader } from "uireload/components/section-header";
+ *
+ * <SectionHeader
+ *   eyebrow="Planning"
+ *   title="Plan the week in one place"
+ *   description="Tasks, dates and owners stay together."
+ *   actions={<Button variant="solid">Create a project</Button>}
+ * />;
+ * ```
+ */
 export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(
   function SectionHeader(inProps, ref) {
     const {

@@ -104,6 +104,30 @@ function fraction(value: number, min: number, max: number): number {
   return span === 0 ? 0 : (value - min) / span;
 }
 
+/**
+ * Choose a number in a range by dragging or with the keyboard. Two values make it a range.
+ *
+ * **Use when** the approximate value matters more than the exact one: volume, a price range.
+ *
+ * **Use instead:** `Textbox` with `type="number"` when the exact number matters.
+ *
+ * **Note:** Values are always arrays: `[40]` for one thumb, `[20, 80]` for two. Use
+ * `onValueCommit` for expensive work, since it runs once at the end of a drag.
+ *
+ * @example
+ * ```tsx
+ * import { Slider } from "uireload/components/slider";
+ *
+ * <Slider
+ *   label="Price range"
+ *   min={0}
+ *   max={500}
+ *   step={10}
+ *   defaultValue={[50, 200]}
+ *   onValueCommit={([from, to]) => console.log(from, to)}
+ * />;
+ * ```
+ */
 export function Slider(inProps: SliderProps) {
   const props = useDefaultProps("Slider", inProps);
   const {

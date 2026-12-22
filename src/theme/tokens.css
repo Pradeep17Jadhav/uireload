@@ -237,6 +237,7 @@
   --uir-font-size-xl: 1.25rem;
   --uir-font-size-2xl: 1.5rem;
   --uir-font-size-3xl: 2rem;
+  --uir-font-size-4xl: 2.75rem;
   --uir-font-size: 1rem;
   --uir-line-height: 1.5;
   --uir-line-height-tight: 1.25;
@@ -357,6 +358,10 @@
   --uir-size-xl: 28rem;
   --uir-size-2xl: 32rem;
   --uir-size-3xl: 44rem;
+  /* The narrowest a column of text gets before a responsive grid drops one. */
+  --uir-column-min: 15rem;
+  /* How much of a tone goes into the faint edge round its soft fill. Read inside `color-mix()`. */
+  --uir-edge-mix: 25%;
 
   /*
    * Layout breakpoints, as in `BREAKPOINTS`, and the container widths built on them. A custom

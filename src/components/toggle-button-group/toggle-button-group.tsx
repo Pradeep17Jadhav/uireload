@@ -57,6 +57,29 @@ interface MemberProps {
   onClick?: ((event: React.MouseEvent<HTMLButtonElement>) => void) | undefined;
 }
 
+/**
+ * A row of `ToggleButton`s that act as one control: choose one, or several with
+ * `selectionMode="multiple"`.
+ *
+ * **Use when** two to five short options change a view: list or grid, day or week.
+ *
+ * **Use instead:** `RadioGroup` in a form, `Select` for longer lists, `TabBar` when each option
+ * shows its own panel.
+ *
+ * **Note:** In single mode, `onValueChange` receives `string | null`. In multiple mode it
+ * receives `string[]`.
+ *
+ * @example
+ * ```tsx
+ * import { ToggleButton } from "uireload/components/toggle-button";
+ * import { ToggleButtonGroup } from "uireload/components/toggle-button-group";
+ *
+ * <ToggleButtonGroup label="View" defaultValue="list" onValueChange={(view) => console.log(view)}>
+ *   <ToggleButton value="list">List</ToggleButton>
+ *   <ToggleButton value="grid">Grid</ToggleButton>
+ * </ToggleButtonGroup>;
+ * ```
+ */
 export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
   const props = useDefaultProps("ToggleButtonGroup", inProps);
   const {

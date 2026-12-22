@@ -23,6 +23,7 @@ import {
   useScrollLock,
   type PositionedOverlay,
   useDefaultProps,
+  useSafeId,
 } from "../../internal";
 
 /*
@@ -107,7 +108,7 @@ function asElement(value: unknown): Element | null {
     : null;
 }
 
-/**
+/*
  * A surface positioned against an anchor.
  *
  * ```html
@@ -125,6 +126,40 @@ function asElement(value: unknown): Element | null {
  * `aria-modal` is what distinguishes the two — it is emitted only when `modal` is set,
  * because `aria-modal="false"` is noise and some assistive technology treats the mere
  * attribute as a claim of modality.
+ */
+
+/**
+ * A floating panel placed beside an element, for content of any kind.
+ *
+ * **Use when** a small form, details or a picker belongs to one control.
+ *
+ * **Use instead:** `Menu` for a list of actions, `Select` for choosing a value, `Tooltip` for a
+ * few words, `Dialog` to block the page.
+ *
+ * **Note:** It has no trigger of its own: pass a ref to `anchor` and keep `open` in state. Name
+ * it with `title` or `label`.
+ *
+ * @example
+ * ```tsx
+ * import { useRef, useState } from "react";
+ * import { Button } from "uireload/components/button";
+ * import { Popover } from "uireload/components/popover";
+ *
+ * function ShareButton() {
+ *   const anchor = useRef<HTMLButtonElement>(null);
+ *   const [open, setOpen] = useState(false);
+ *   return (
+ *     <>
+ *       <Button ref={anchor} aria-expanded={open} onClick={() => setOpen(!open)}>
+ *         Share
+ *       </Button>
+ *       <Popover anchor={anchor} open={open} onOpenChange={setOpen} title="Share this page">
+ *         Anyone with the link can view.
+ *       </Popover>
+ *     </>
+ *   );
+ * }
+ * ```
  */
 export function Popover(inProps: PopoverProps) {
   const props = useDefaultProps("Popover", inProps);
@@ -158,6 +193,8 @@ export function Popover(inProps: PopoverProps) {
     ref,
     ...rest
   } = props;
+
+  const generatedId = useSafeId("uir-popover");
 
   const [open, setOpen] = useControllableState<boolean>({
     value: openProp,
@@ -344,7 +381,7 @@ export function Popover(inProps: PopoverProps) {
    * technology falls back to nothing — which is worse than having no `aria-labelledby` at all,
    * because the `aria-label` is then suppressed in favour of a dangling reference.
    */
-  const titleId = title !== undefined && id !== undefined ? `${id}-title` : undefined;
+  const titleId = title !== undefined ? `${id ?? generatedId}-title` : undefined;
 
   /*
    * The surface's accessible name, and the reason it is resolved here rather than inline.

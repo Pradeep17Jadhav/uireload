@@ -16,28 +16,24 @@ import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 export type TooltipPlacement = "top" | "bottom" | "inline-start" | "inline-end";
 
 export interface TooltipOwnProps {
-  /** The tooltip text. */
+  /**
+   * The thing being described: what the user hovers over or focuses.
+   *
+   * It is wrapped in a `<span tabIndex={0}>`, so plain text can be reached with the keyboard. A control
+   * is already focusable, so wrapping one adds a second tab stop; prefer the control's own name there.
+   */
   children?: ReactNode | undefined;
 
-  /**
-   * The element the tooltip describes.
-   *
-   * Wrapped in a `<span>` with `tabIndex={0}`, because a tooltip must be reachable by keyboard and a
-   * `<span>` around a non-focusable element is the only way to make a non-focusable element
-   * focusable without changing it.
-   *
-   * A tooltip on a control that is *already* focusable adds nothing — the control's own accessible
-   * name should carry the text — and the extra tab stop is a real cost. See the README.
-   */
+  /** The tooltip's text. Without it there is no tooltip. */
   label?: ReactNode | undefined;
 
   /**
    * Where the tooltip sits.
    *
-   * @default "top"
-   *
    * `inline-start` and `inline-end` rather than `left` / `right`, so the tooltip appears on the
    * reading direction's leading or trailing edge and mirrors in RTL without a second prop.
+   *
+   * @default "top"
    */
   placement?: TooltipPlacement | undefined;
 
@@ -46,37 +42,39 @@ export interface TooltipOwnProps {
    *
    * In pixels. A tooltip with no gap looks like it is part of the thing it describes, which defeats
    * the whole point of it being a separate object.
+   *
+   * @default 8
    */
   offset?: number | undefined;
 
   /**
    * How long the pointer must rest before the tooltip appears.
    *
-   * @default 400
-   *
    * Not zero, and that is the component's most consequential default. A tooltip that appears on hover
    * with no delay fires on every pass of the pointer across a toolbar, which is how a tooltip starts
    * feeling like an attack.
+   *
+   * @default 400
    */
   delay?: number | undefined;
 
   /**
    * How long the tooltip stays after the pointer leaves.
    *
-   * @default 200
-   *
    * A grace period, and it is what makes the tooltip usable: moving the pointer onto the tooltip
    * itself — to read it, or to select its text — must not dismiss it.
+   *
+   * @default 200
    */
   hideDelay?: number | undefined;
 
   /**
    * How long a finger must rest on the trigger before the tooltip opens.
    *
-   * @default 700
-   *
    * A tap is an activation on touch screens, so a tooltip that opened on every tap would flash
    * over every button press. A long press is the touch equivalent of hovering.
+   *
+   * @default 700
    */
   touchDelay?: number | undefined;
 
@@ -96,9 +94,7 @@ export interface TooltipOwnProps {
   arrow?: boolean | undefined;
 
   /**
-   * Whether the tooltip is shown at all.
-   *
-   * @default false
+   * Controlled open state. Leave it out and the tooltip opens on hover and focus.
    */
   open?: boolean | undefined;
 
@@ -113,8 +109,6 @@ export interface TooltipOwnProps {
   /**
    * How the tooltip reaches assistive technology.
    *
-   * @default "tooltip"
-   *
    * `tooltip` uses `aria-describedby`, which is correct when the tooltip *supplements* a control's own
    * name. `label` is for the case where the tooltip **is** the name — an icon button with no other
    * text — and uses `aria-label` instead, because a described-by does not replace a missing name.
@@ -122,6 +116,8 @@ export interface TooltipOwnProps {
    * `aria-label` is applied only when `label` is a **string**. A `ReactNode` has no string form and
    * `String(node)` is `"[object Object]"`, which is a worse name than none; supply `aria-label`
    * yourself in that case.
+   *
+   * @default "tooltip"
    */
   describe?: "tooltip" | "label" | undefined;
 

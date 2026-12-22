@@ -10,6 +10,34 @@ import { forwardRef, useEffect, useRef, useState } from "react";
 import { cx, useDefaultProps } from "../../internal";
 import type { CollapseProps } from "./collapse.types";
 
+/**
+ * Shows or hides content with a smooth change of size.
+ *
+ * **Use when** one block opens under a control you built yourself, such as "Show details".
+ *
+ * **Use instead:** `Accordion` for titled sections that open and close.
+ *
+ * **Note:** It has no button of its own: control it with `in`.
+ *
+ * @example
+ * ```tsx
+ * import { useState } from "react";
+ * import { Button } from "uireload/components/button";
+ * import { Collapse } from "uireload/components/collapse";
+ *
+ * function Details() {
+ *   const [open, setOpen] = useState(false);
+ *   return (
+ *     <>
+ *       <Button aria-expanded={open} onClick={() => setOpen(!open)}>
+ *         Show details
+ *       </Button>
+ *       <Collapse in={open}>Order placed on 3 March.</Collapse>
+ *     </>
+ *   );
+ * }
+ * ```
+ */
 export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Collapse(inProps, ref) {
   const {
     in: open,

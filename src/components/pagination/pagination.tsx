@@ -23,6 +23,27 @@ import type { PaginationProps } from "./pagination.types";
 
 import { GAP_END, GAP_START, paginationRange } from "./range";
 
+/**
+ * Page numbers with previous and next buttons.
+ *
+ * **Use when** a long list or table is split into pages.
+ *
+ * **Use instead:** `Stepper` for steps of a task.
+ *
+ * **Note:** `page` counts from 0, so `page={0}` is shown as page 1. Nothing is drawn when
+ * `pageCount` is 0 or 1.
+ *
+ * @example
+ * ```tsx
+ * import { useState } from "react";
+ * import { Pagination } from "uireload/components/pagination";
+ *
+ * function Results() {
+ *   const [page, setPage] = useState(0);
+ *   return <Pagination page={page} pageCount={12} onPageChange={setPage} />;
+ * }
+ * ```
+ */
 export const Pagination = forwardRef<HTMLElement, PaginationProps>(
   function Pagination(inProps, ref) {
     const props = useDefaultProps("Pagination", inProps);

@@ -9,7 +9,7 @@ A binary value that is part of a form the user submits later. Use a checkbox for
 
 ## Usage
 
-A checkbox wraps a single real `<input type="checkbox">`, so form participation, focus order and keyboard interaction come from the platform. Give it an `id` and a `label` so the visible label is bound to the input.
+A checkbox wraps a single real `<input type="checkbox">`, so form participation, focus order and keyboard interaction come from the platform. Give it a `label`, which is bound to the input for you.
 
 - `checked` makes the checkbox controlled; `defaultChecked` sets the initial state when uncontrolled. `onCheckedChange` receives the new boolean state rather than the DOM event.
 - `indeterminate` marks a partially checked state. It is never reachable by interaction and is owned by the consumer, which makes parent/child checklists possible: the parent derives whether some, all or none of its children are checked. When `indeterminate` is set alongside `checked`, the box paints as partially checked.

@@ -25,6 +25,28 @@ import { composeHandlers, cx, useControllableState, useDefaultProps } from "../.
 
 import type { AccordionItem, AccordionProps } from "./accordion.types";
 
+/**
+ * Titled sections that open and close, one at a time or several at once.
+ *
+ * **Use when** content is long and most people need only one part: FAQs, settings groups.
+ *
+ * **Use instead:** `TabBar` to switch between equal views, `Collapse` for a single block.
+ *
+ * **Note:** Sections are data in `items`, with the content in each item's `children`.
+ *
+ * @example
+ * ```tsx
+ * import { Accordion } from "uireload/components/accordion";
+ *
+ * <Accordion
+ *   defaultValue="shipping"
+ *   items={[
+ *     { id: "shipping", title: "Shipping", children: "Orders leave within a day." },
+ *     { id: "returns", title: "Returns", children: "Free for 30 days." },
+ *   ]}
+ * />;
+ * ```
+ */
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
   function Accordion(inProps, ref) {
     const props = useDefaultProps("Accordion", inProps);

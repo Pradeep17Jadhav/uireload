@@ -94,7 +94,7 @@ export interface RadioGroupOwnProps {
    */
   labelId?: string | undefined;
 
-  /** Not actionable as a whole. Individual options can still be disabled on top. */
+  /** Not actionable as a whole. Individual options can still be disabled on top. @default false */
   disabled?: boolean | undefined;
 
   /**
@@ -102,6 +102,8 @@ export interface RadioGroupOwnProps {
    * validation applies.
    *
    * Adds a visually hidden "Required" to the legend.
+   *
+   * @default false
    */
   required?: boolean | undefined;
 
@@ -115,7 +117,7 @@ export interface RadioGroupOwnProps {
    */
   orientation?: "horizontal" | "vertical" | undefined;
 
-  /** Size, applied to every option. */
+  /** Size, applied to every option. @default "md" */
   size?: Size | undefined;
 
   /**

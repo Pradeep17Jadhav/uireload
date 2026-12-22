@@ -20,6 +20,25 @@ function tuningFor(variant: IconVariant | undefined): IconTuning {
   return variant === "outlined" ? LINE_TUNING : FILLED;
 }
 
+/**
+ * Wraps your own SVG content so it sizes and colors like the built-in icons.
+ *
+ * **Use when** one custom drawing is needed in one place.
+ *
+ * **Use instead:** a ready-made icon from `uireload/icons/<Name>`, or `createIcon` for one you
+ * reuse.
+ *
+ * **Note:** It is hidden from screen readers unless it has a `title`.
+ *
+ * @example
+ * ```tsx
+ * import { Icon } from "uireload/components/icon";
+ *
+ * <Icon viewBox="0 0 24 24" size="lg" title="Trend">
+ *   <path d="M4 17l5-5 4 4 7-7" fill="none" stroke="currentColor" strokeWidth={2} />
+ * </Icon>;
+ * ```
+ */
 export const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(inProps, ref) {
   const { children, viewBox, variant = "filled", ...rest } = useDefaultProps("Icon", inProps);
 

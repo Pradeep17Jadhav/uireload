@@ -18,22 +18,22 @@ export interface SkeletonOwnProps {
   /**
    * Shape.
    *
-   * @default "text"
-   *
    * `text` is a single line of prose, `rounded` a block, `circular` a dot. A skeleton shaped like
    * what it replaces is the entire point: a page that jumps when the content arrives is a page that
    * reflows under the reader.
+   *
+   * @default "text"
    */
   variant?: SkeletonVariant | undefined;
 
   /**
    * How many lines.
    *
-   * @default 1
-   *
    * Only meaningful for `variant="text"`, and the only thing that is worth parameterising: one line
    * does not stand in for a paragraph, and a skeleton whose height does not match the content it
    * replaces is a layout shift waiting to happen.
+   *
+   * @default 1
    */
   lines?: number | undefined;
 
@@ -53,24 +53,24 @@ export interface SkeletonOwnProps {
   /**
    * Whether the shimmer moves.
    *
-   * @default true
-   *
    * `prefers-reduced-motion` turns it off regardless, in CSS. It is a prop because a skeleton that is
    * on screen for four seconds as several rows is a distraction with no information in it.
    *
    * The same exception the loading indicator in `button.css` makes, and for the same reason: a stopped
    * skeleton still reads as loading — that is what the shape is for — so the animation is made slower
    * rather than removed.
+   *
+   * @default true
    */
   animate?: boolean | undefined;
 
   /**
    * Announced description of what is loading.
    *
-   * @default "Loading"
-   *
    * `aria-label` on a `role="status"` region. The skeleton itself is `aria-hidden`, because a screen
    * reader announcing a grey rectangle says nothing.
+   *
+   * @default "Loading"
    */
   label?: string | undefined;
 

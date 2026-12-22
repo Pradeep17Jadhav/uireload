@@ -13,7 +13,7 @@ A single-line or multi-line text field with a visible label, an announced descri
 
 ## Usage
 
-Always pass an `id` alongside `label` and `helperText`. `label` renders a real `label` with a matching `for`, and `helperText` is wired through `aria-describedby`; without an `id` the field announces nothing and a development warning is logged.
+`label` renders a real `label` with a matching `for`, and `helperText` is wired through `aria-describedby`. An `id` is generated when you do not pass one.
 
 ### Variants
 
@@ -155,7 +155,7 @@ The focus ring is drawn by the control, offset outwards by `--uir-focus-ring-off
 ## Accessibility
 
 - Renders a real `input` or `textarea`, so constraint validation, IME composition, autofill and password managers work without reimplementation.
-- A visible `label` is a real `label` and a click target. Without an `id` it would announce nothing, so that combination logs a development warning.
+- A visible `label` is a real `label` and a click target.
 - `helperText` is wired to `aria-describedby` automatically. A consumer-supplied `aria-describedby` wins outright rather than being merged.
 - `invalid` produces both `data-invalid` for styling and `aria-invalid` for assistive technology; `helperText` supplies the words, so colour is never the only signal.
 - `required` adds a visually hidden "Required" word inside the label, with the asterisk marked `aria-hidden`.

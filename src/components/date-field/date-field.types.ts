@@ -10,7 +10,7 @@ export type DateFieldView = "day" | "month" | "year";
 export interface DateFieldOwnProps {
   /** Controlled value: `YYYY-MM-DD` (or `YYYY-MM` for months). `null` or `""` is empty. */
   value?: string | null | undefined;
-  /** Uncontrolled initial value. */
+  /** Uncontrolled initial value. @default null */
   defaultValue?: string | null | undefined;
   /**
    * Called with the new ISO value whenever a complete, valid, in-range date is typed or
@@ -38,17 +38,27 @@ export interface DateFieldOwnProps {
   openTo?: DateFieldView | undefined;
   /** Close the popup after a pick. @default true */
   closeOnSelect?: boolean | undefined;
+  /** Visible label above the control. */
   label?: ReactNode | undefined;
+  /** Help or error text under the control, announced with it. */
   helperText?: ReactNode | undefined;
   /** Message for text that is not a date. Defaults to the localised "Enter a date as …". */
   invalidDateText?: ReactNode | undefined;
+  /** The value failed validation: danger colors and `aria-invalid`. Put the reason in `helperText`. @default false */
   invalid?: boolean | undefined;
+  /** Control size. @default "md" */
   size?: Size | undefined;
+  /** Fills the width of the containing block. @default false */
   fullWidth?: boolean | undefined;
+  /** Extra class names per inner part, next to the stable `uir-*__<part>` classes. */
   classNames?: PartClassNames<DateFieldPart> | undefined;
+  /** Native attributes per inner part. */
   slotProps?: PartSlotProps<DateFieldPart> | undefined;
+  /** Merged onto the root element. */
   className?: string | undefined;
+  /** Inline styles for the root element. */
   style?: CSSProperties | undefined;
+  /** Forwarded to the `<input>`. */
   ref?: Ref<HTMLInputElement> | undefined;
 }
 

@@ -64,11 +64,11 @@ export interface LinkOwnProps {
   /**
    * How loud the link is.
    *
-   * @default "primary"
-   *
    * Accent by default because a link that does not look like a link is not a link — but the emphasis
    * and the colour are separate axes, so a `neutral` link is available for the case where the colour
    * would be wrong in context.
+   *
+   * @default "primary"
    */
   tone?: Tone | undefined;
 
@@ -85,6 +85,8 @@ export interface LinkOwnProps {
    * *Text only.* Where a link goes away from this page, saying so is the difference between a link
    * the user chose and a link that surprised them — and it is the difference between a safe guess and
    * a mistake on the way back.
+   *
+   * @default false
    */
   external?: boolean | undefined;
 
@@ -96,7 +98,7 @@ export interface LinkOwnProps {
    */
   endIcon?: ReactNode | undefined;
 
-  /** Not actionable. */
+  /** Not actionable. @default false */
   disabled?: boolean | undefined;
 
   /** Merged onto the component root, never onto the icon. */

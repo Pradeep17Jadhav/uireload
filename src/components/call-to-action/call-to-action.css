@@ -36,7 +36,7 @@
 
     background-color: var(--uir-call-to-action-fill, var(--uir-tone-soft));
     /* A faint edge, because in high contrast the soft fill is the colour of the page. */
-    border-color: color-mix(in srgb, var(--uir-tone-border) 25%, transparent);
+    border-color: color-mix(in srgb, var(--uir-tone-border) var(--uir-edge-mix), transparent);
   }
 
   .uir-call-to-action.uir-tile[data-variant="solid"] {
@@ -53,8 +53,7 @@
     flex-direction: column;
     gap: var(--uir-space-16);
     padding-block: var(--uir-call-to-action-pad-block, var(--_pad));
-    /* Less at the sides on a phone, where the full inset would squeeze the text. */
-    padding-inline: var(--uir-call-to-action-pad-inline, min(var(--_pad), 6vw));
+    padding-inline: var(--uir-call-to-action-pad-inline, var(--uir-space-20));
   }
 
   .uir-call-to-action.uir-tile .uir-section-header__title.uir-text {
@@ -88,7 +87,12 @@
     text-align: center;
   }
 
+  /* The full inset at the sides would squeeze the text on a phone. */
   @media (min-width: 600px) {
+    .uir-call-to-action .uir-call-to-action__body {
+      padding-inline: var(--uir-call-to-action-pad-inline, var(--_pad));
+    }
+
     .uir-call-to-action[data-layout="split"] .uir-section-header {
       align-items: center;
     }

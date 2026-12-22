@@ -66,6 +66,48 @@ const ITEM_SELECTOR = '[role^="menuitem"]';
 const isSeparator = (entry: MenuEntry): entry is Extract<MenuEntry, { type: "separator" }> =>
   "type" in entry && entry.type === "separator";
 
+/**
+ * A dropdown list of actions, with keyboard navigation and type-to-find.
+ *
+ * **Use when** several commands sit behind one button, or on right-click with `anchorPosition`.
+ *
+ * **Use instead:** `Select` to choose a value for a form, `Navbar` for site navigation,
+ * `Popover` for other content.
+ *
+ * **Note:** Items are data in `items`. It has no trigger of its own: pass a ref to `anchor`, and
+ * put `aria-haspopup` and `aria-expanded` on the button.
+ *
+ * @example
+ * ```tsx
+ * import { useRef, useState } from "react";
+ * import { Button } from "uireload/components/button";
+ * import { Menu } from "uireload/components/menu";
+ *
+ * function FileMenu() {
+ *   const anchor = useRef<HTMLButtonElement>(null);
+ *   const [open, setOpen] = useState(false);
+ *   return (
+ *     <>
+ *       <Button ref={anchor} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+ *         File
+ *       </Button>
+ *       <Menu
+ *         label="File"
+ *         anchor={anchor}
+ *         open={open}
+ *         onOpenChange={setOpen}
+ *         items={[
+ *           { id: "rename", label: "Rename" },
+ *           { type: "separator" },
+ *           { id: "delete", label: "Delete" },
+ *         ]}
+ *         onAction={(id) => console.log(id)}
+ *       />
+ *     </>
+ *   );
+ * }
+ * ```
+ */
 export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps, ref) {
   const {
     items,

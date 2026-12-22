@@ -19,7 +19,9 @@ export interface ContainerOwnProps {
   disableGutters?: boolean | undefined;
   /** The element to render, such as `main` or `section`. @default "div" */
   as?: ElementType | undefined;
+  /** The content. */
   children?: ReactNode;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLElement> | undefined;
 }
 

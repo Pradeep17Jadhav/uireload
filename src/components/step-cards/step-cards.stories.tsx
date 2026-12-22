@@ -11,16 +11,16 @@ const meta = {
   args: {
     items: [
       {
-        title: "Download and open",
-        description: "The installer is 90 MB. It asks for no account and no card.",
+        title: "Create a project",
+        description: "Give it a name and a due date. You can change both later.",
       },
       {
-        title: "Pick a shortcut",
-        description: "Hold it to talk, release it to stop. You can change it later.",
+        title: "Add the tasks",
+        description: "Type them in, or import a spreadsheet you already have.",
       },
       {
-        title: "Start talking",
-        description: "The text is typed into whichever app you were using.",
+        title: "Invite the team",
+        description: "Each person sees the tasks that belong to them first.",
       },
     ],
   },
@@ -45,9 +45,9 @@ export const WithIcons: Story = {
   args: {
     tone: "info",
     items: [
-      { title: "Download", description: "One file.", icon: <CloudDownloadOutlined /> },
-      { title: "Set a shortcut", description: "Any two keys.", icon: <KeyboardOutlined /> },
-      { title: "Go", description: "That is all.", icon: <BoltOutlined /> },
+      { title: "Export", description: "One file.", icon: <CloudDownloadOutlined /> },
+      { title: "Edit", description: "In any editor.", icon: <KeyboardOutlined /> },
+      { title: "Import", description: "That is all.", icon: <BoltOutlined /> },
     ],
   },
 };

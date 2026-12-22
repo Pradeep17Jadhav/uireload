@@ -435,6 +435,7 @@ the same eleven roles. Defaults shown for `primary`.
 | `--uir-font-size-xl`           | Type scale step                                    | `1.25rem`                                                                             |
 | `--uir-font-size-2xl`          | Type scale step                                    | `1.5rem`                                                                              |
 | `--uir-font-size-3xl`          | Type scale step                                    | `2rem`                                                                                |
+| `--uir-font-size-4xl`          | Display size, for the top of a page                | `2.75rem`                                                                             |
 | `--uir-font-size`              | Body text size (follows density and scheme)        | `1rem`                                                                                |
 | `--uir-line-height`            | Body leading (follows density and scheme)          | `1.5`                                                                                 |
 | `--uir-line-height-tight`      | Controls and labels                                | `1.25`                                                                                |
@@ -533,6 +534,8 @@ the same eleven roles. Defaults shown for `primary`.
 | `--uir-size-xl`       | Panel dimension                                             | `28rem`                    |
 | `--uir-size-2xl`      | Panel dimension                                             | `32rem`                    |
 | `--uir-size-3xl`      | Panel dimension                                             | `44rem`                    |
+| `--uir-column-min`    | Narrowest text column in a responsive grid                  | `15rem`                    |
+| `--uir-edge-mix`      | Share of a tone in the edge round its soft fill             | `25%`                      |
 | `--uir-breakpoint-sm` | Layout breakpoint (use in sizes; queries repeat the number) | `600px`                    |
 | `--uir-breakpoint-md` | Layout breakpoint (use in sizes; queries repeat the number) | `900px`                    |
 | `--uir-breakpoint-lg` | Layout breakpoint (use in sizes; queries repeat the number) | `1200px`                   |

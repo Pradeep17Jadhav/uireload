@@ -72,8 +72,7 @@
     margin-inline-start: auto;
   }
 
-  .uir-filter-bar__status {
-    color: var(--uir-text-muted);
+  .uir-filter-bar .uir-filter-bar__status.uir-text {
     font-size: var(--uir-font-size-sm);
     font-variant-numeric: tabular-nums;
   }

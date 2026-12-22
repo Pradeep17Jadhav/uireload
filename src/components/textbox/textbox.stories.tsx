@@ -7,11 +7,8 @@
  *
  * Two conventions run through all of it.
  *
- * **Every field has an explicit `id`.** The label's `for` and the description's
- * `aria-describedby` are both references by id, and the component deliberately
- * generates none — so a story without an `id` renders perfectly and announces
- * nothing, which is the worst possible outcome because it is invisible in review.
- * Omitting one here would log a development warning, correctly.
+ * **Every field has an explicit `id`.** It is optional, because the component generates one,
+ * but a fixed id keeps the rendered markup the same on every run.
  *
  * **State is demonstrated, never described.** Every story below renders real
  * components in a real state, because a prop combination that only exists in a
@@ -579,7 +576,7 @@ export const PlaceholderAndLabel: Story = {
  * `style` land on the root, and that is the documented exception.
  *
  * The structure the accessibility guidance asks for, which this component produces
- * on its own once given an `id`:
+ * on its own:
  *
  * ```html
  * <div class="uir-textbox">

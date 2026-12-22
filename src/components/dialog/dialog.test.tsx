@@ -521,6 +521,7 @@ describe("Dialog: direction and scheme", () => {
 
 describe("Dialog: parts, widths and scrolling", () => {
   it("is named by a DialogTitle part and renders parts in place", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     render(
       <Dialog open>
         <DialogTitle>Delete account</DialogTitle>
@@ -536,6 +537,8 @@ describe("Dialog: parts, widths and scrolling", () => {
     expect(dialog.querySelector(".uir-dialog__actions")).toContainElement(
       screen.getByRole("button", { name: "Cancel" })
     );
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 
   it("reports maxWidth, fullWidth, fullScreen and scroll as attributes", () => {

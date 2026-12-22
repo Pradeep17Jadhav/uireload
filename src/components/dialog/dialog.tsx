@@ -61,7 +61,7 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
-/**
+/*
  * A modal surface.
  *
  * ```html
@@ -74,6 +74,47 @@ function isRenderable(node: unknown): boolean {
  *   <div class="uir-dialog__content">…</div>
  *   <div class="uir-dialog__footer">…</div>
  * </div>
+ * ```
+ */
+
+/**
+ * A modal window that blocks the page until it is dealt with.
+ *
+ * **Use when** a decision or short form must be finished first: confirm a delete, rename an
+ * item.
+ *
+ * **Use instead:** `Drawer` for longer side content, `Popover` for content beside a control,
+ * `Alert` or `Snackbar` for a message.
+ *
+ * **Note:** It has no trigger of its own: keep `open` in state. Name it with `DialogTitle`,
+ * `title` or `label`.
+ *
+ * @example
+ * ```tsx
+ * import { useState } from "react";
+ * import { Button } from "uireload/components/button";
+ * import { Dialog, DialogActions, DialogContent, DialogTitle } from "uireload/components/dialog";
+ *
+ * function DeleteAccount() {
+ *   const [open, setOpen] = useState(false);
+ *   return (
+ *     <>
+ *       <Button tone="danger" onClick={() => setOpen(true)}>
+ *         Delete account
+ *       </Button>
+ *       <Dialog open={open} onOpenChange={setOpen}>
+ *         <DialogTitle>Delete your account?</DialogTitle>
+ *         <DialogContent>This cannot be undone.</DialogContent>
+ *         <DialogActions>
+ *           <Button onClick={() => setOpen(false)}>Cancel</Button>
+ *           <Button variant="solid" tone="danger" onClick={() => setOpen(false)}>
+ *             Delete
+ *           </Button>
+ *         </DialogActions>
+ *       </Dialog>
+ *     </>
+ *   );
+ * }
  * ```
  */
 export function Dialog(inProps: DialogProps) {
@@ -178,6 +219,14 @@ export function Dialog(inProps: DialogProps) {
     restoreFocus,
   });
 
+  const hasTitlePart = Children.toArray(children).some(
+    (child) => isValidElement(child) && child.type === DialogTitle
+  );
+  const isNamed =
+    isRenderable(title) ||
+    hasTitlePart ||
+    (label ?? rest["aria-label"] ?? rest["aria-labelledby"]) !== undefined;
+
   /*
    * A dialog with no name is announced as "dialog" and nothing else, which is not enough to tell
    * a user what they have just been interrupted by. Warns in development, never throws, because a
@@ -186,19 +235,16 @@ export function Dialog(inProps: DialogProps) {
    */
   useEffect(() => {
     if (process.env.NODE_ENV === "production" || !open) return;
-    if (isRenderable(title) || label !== undefined) return;
+    if (isNamed) return;
 
     console.warn(
-      "Dialog: no accessible name. Pass `title` (rendered as a visible heading) or `label`. " +
+      "Dialog: no accessible name. Pass a `DialogTitle`, `title` or `label`. " +
         'A `role="dialog"` with no name is announced as "dialog" and nothing else.'
     );
-  }, [label, open, title]);
+  }, [open, isNamed]);
 
   if (!open) return null;
 
-  const hasTitlePart = Children.toArray(children).some(
-    (child) => isValidElement(child) && child.type === DialogTitle
-  );
   const usesParts =
     hasTitlePart ||
     Children.toArray(children).some(
@@ -383,7 +429,24 @@ function Scroller({
   );
 }
 
-/** The dialog's heading. Names the dialog through `aria-labelledby`. */
+/**
+ * The heading of a `Dialog`. It also names the dialog for screen readers.
+ *
+ * **Use when** composing a dialog from parts. It goes first inside `Dialog`.
+ *
+ * **Use instead:** the `title` prop of `Dialog`, which does the same in one line. Use one of
+ * them, not both.
+ *
+ * @example
+ * ```tsx
+ * import { Dialog, DialogContent, DialogTitle } from "uireload/components/dialog";
+ *
+ * <Dialog defaultOpen>
+ *   <DialogTitle>Rename file</DialogTitle>
+ *   <DialogContent>Choose a new name.</DialogContent>
+ * </Dialog>;
+ * ```
+ */
 export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle(
   { className, id, ...rest },
   ref
@@ -399,7 +462,21 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(func
   );
 });
 
-/** The dialog's body. Scrolls when the dialog is taller than the viewport. */
+/**
+ * The body of a `Dialog`. It scrolls when the dialog is taller than the screen.
+ *
+ * **Use when** composing a dialog from parts, between `DialogTitle` and `DialogActions`.
+ *
+ * @example
+ * ```tsx
+ * import { Dialog, DialogContent, DialogTitle } from "uireload/components/dialog";
+ *
+ * <Dialog defaultOpen>
+ *   <DialogTitle>Terms</DialogTitle>
+ *   <DialogContent dividers>Long text that scrolls…</DialogContent>
+ * </Dialog>;
+ * ```
+ */
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(function DialogContent(
   { className, dividers = false, ...rest },
   ref
@@ -414,7 +491,27 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
   );
 });
 
-/** The dialog's button row, aligned to the inline end. */
+/**
+ * The row of buttons at the end of a `Dialog`.
+ *
+ * **Use when** composing a dialog from parts. Put the main action last.
+ *
+ * @example
+ * ```tsx
+ * import { Button } from "uireload/components/button";
+ * import { Dialog, DialogActions, DialogTitle } from "uireload/components/dialog";
+ *
+ * <Dialog defaultOpen>
+ *   <DialogTitle>Discard draft?</DialogTitle>
+ *   <DialogActions>
+ *     <Button>Keep editing</Button>
+ *     <Button variant="solid" tone="danger">
+ *       Discard
+ *     </Button>
+ *   </DialogActions>
+ * </Dialog>;
+ * ```
+ */
 export const DialogActions = forwardRef<HTMLDivElement, DialogActionsProps>(function DialogActions(
   { className, ...rest },
   ref

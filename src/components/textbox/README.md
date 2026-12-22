@@ -18,8 +18,8 @@ The `type` union is the seven values every enterprise input publishes: `Text`, `
 
 | Prop                        | Type                                              | Default     | Notes                                                                       |
 | --------------------------- | ------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |
-| `label`                     | `ReactNode`                                       | —           | Visible `<label for>`. Needs an `id` to do its job.                         |
-| `helperText`                | `ReactNode`                                       | —           | Announced via `aria-describedby`. Needs an `id`.                            |
+| `label`                     | `ReactNode`                                       | —           | Visible `<label for>`.                                                      |
+| `helperText`                | `ReactNode`                                       | —           | Announced via `aria-describedby`.                                           |
 | `invalid`                   | `boolean`                                         | `false`     | `aria-invalid` + the `danger` role set, whatever the tone.                  |
 | `size`                      | `"sm" \| "md" \| "lg"`                            | `"md"`      | `docs/foundations.md` §2.                                                   |
 | `variant`                   | `"simple" \| "outlined" \| "filled" \| "regular"` | `"simple"`  | A field's own ladder. See below.                                            |
@@ -290,11 +290,6 @@ knows the size of.
   `aria-describedby`, and it is not wired here: it needs the error text to be a sibling
   _of the field_ rather than a description, and its support is recent enough that the
   description is the safer default. Recorded as a gap.
-- **Auto-generated `id`.** React's `useId` emits `:` (or `«»`) in its identifiers, either
-  of which breaks `document.querySelector("#" + id)` in consumer code. An explicit `id` is
-  required, and a development warning says so. This is the trade MUI makes; its `id`
-  JSDoc says "use this prop to make `label` and `helperText` accessible for screen
-  readers".
 
 ## Keyboard
 
@@ -382,8 +377,7 @@ The offset is the library-wide `--uir-focus-ring-offset`, the same value `Button
   focus order, IME composition, autofill and the browser's own password manager all work
   without this component implementing them.
 - A visible `label` is a real `<label for>`, so it is also a click target for the field.
-  Without an `id` it would render perfectly and announce nothing, so that combination
-  logs a development warning.
+  They are tied by `id`, which is generated when you do not pass one.
 - `helperText` is wired to `aria-describedby` automatically, and is therefore announced
   rather than merely present. A consumer's own `aria-describedby` wins outright instead of
   being merged, because interleaving two independently authored description lists is a

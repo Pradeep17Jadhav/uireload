@@ -42,6 +42,32 @@ import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 import type { PartClassNames } from "../../types";
 import type { NavbarItem, NavbarPart, NavbarProps } from "./navbar.types";
 
+/**
+ * The main navigation of a site or app: brand, links and actions.
+ *
+ * **Use when** a site or app needs its main links at the top, or at the side with
+ * `orientation="vertical"`.
+ *
+ * **Use instead:** `TabBar` to switch panels on one page, `Menu` for a dropdown of actions.
+ *
+ * **Note:** Items are data in `items`. Set `current` to the active item's `id`, and
+ * `collapseBelow` for a menu button on small screens. Pass a router's link to `linkComponent`.
+ *
+ * @example
+ * ```tsx
+ * import { Navbar } from "uireload/components/navbar";
+ *
+ * <Navbar
+ *   brand="Acme"
+ *   current="home"
+ *   collapseBelow="md"
+ *   items={[
+ *     { id: "home", label: "Home", href: "/" },
+ *     { id: "pricing", label: "Pricing", href: "/pricing" },
+ *   ]}
+ * />;
+ * ```
+ */
 export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inProps, ref) {
   const {
     items,

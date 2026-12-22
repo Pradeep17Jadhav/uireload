@@ -50,6 +50,39 @@ const MIN_DURATION = 5000;
 
 const DEFAULT_DURATION = 7000;
 
+/**
+ * A short message that appears at the edge of the screen and leaves by itself.
+ *
+ * **Use when** confirming something that just happened, often with an undo.
+ *
+ * **Use instead:** `Alert` for a message that must stay, `Dialog` when an answer is needed.
+ *
+ * **Note:** The shortest `duration` is 5000 ms; `null` keeps it open.
+ *
+ * @example
+ * ```tsx
+ * import { useState } from "react";
+ * import { Button } from "uireload/components/button";
+ * import { Snackbar } from "uireload/components/snackbar";
+ *
+ * function Archive() {
+ *   const [open, setOpen] = useState(false);
+ *   return (
+ *     <>
+ *       <Button onClick={() => setOpen(true)}>Archive</Button>
+ *       <Snackbar
+ *         open={open}
+ *         onClose={() => setOpen(false)}
+ *         tone="success"
+ *         action={<Button size="sm">Undo</Button>}
+ *       >
+ *         Conversation archived
+ *       </Snackbar>
+ *     </>
+ *   );
+ * }
+ * ```
+ */
 export function Snackbar(inProps: SnackbarProps) {
   const props = useDefaultProps("Snackbar", inProps);
   const {

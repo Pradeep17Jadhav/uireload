@@ -11,7 +11,7 @@ import type { Size, Tone } from "../../foundations";
 /**
  * Props specific to `Switch`. Everything else comes from the native element.
  *
- * Deliberately absent, with reasons recorded in `README.md`:
+ * Deliberately absent, on purpose:
  *
  * - `color` — `tone` instead; there is no palette to key into.
  * - `icon` / `checkedIcon` — a glyph inside the handle. `role="switch"` with
@@ -40,7 +40,7 @@ export interface SwitchOwnProps {
    * on". A development warning is logged when neither `label` nor an `aria-label` /
    * `aria-labelledby` is present.
    *
-   * Needs an `id` to bind the label's `for`; the same warning covers that case.
+   * It is tied to the control by `id`. One is generated when you do not pass your own.
    */
   label?: ReactNode | undefined;
 
@@ -49,7 +49,7 @@ export interface SwitchOwnProps {
    */
   checked?: boolean | undefined;
 
-  /** Initial state when uncontrolled. */
+  /** Initial state when uncontrolled. @default false */
   defaultChecked?: boolean | undefined;
 
   /**
@@ -65,6 +65,8 @@ export interface SwitchOwnProps {
   /**
    * Not actionable, and out of the tab order. Rendered with the native `disabled`
    * attribute.
+   *
+   * @default false
    */
   disabled?: boolean | undefined;
 
@@ -75,7 +77,7 @@ export interface SwitchOwnProps {
    * here because `readonly` has no effect on a checkbox in the HTML spec, so implementing it means
    * refusing a toggle the browser has already performed — and three separate implementations were
    * measured against React 19, all ending with the control visually checked while announcing
-   * `aria-checked="false"`. The full account is in `switch.tsx` and in `README.md`.
+   * `aria-checked="false"`.
    *
    * Until then, render a disabled switch, or control `checked` and decline to update it.
    */
@@ -84,6 +86,8 @@ export interface SwitchOwnProps {
   /**
    * Rendered with the native `required` attribute, so the browser's own form validation
    * applies. Adds a visually hidden "Required" to the label.
+   *
+   * @default false
    */
   required?: boolean | undefined;
 
@@ -113,6 +117,8 @@ export interface SwitchOwnProps {
    *
    * For layouts that read top-to-bottom, where a trailing label looks detached from its
    * switch. It is a logical direction, not a physical one, so it mirrors in RTL.
+   *
+   * @default "end"
    */
   labelPosition?: "start" | "end" | undefined;
 
@@ -139,7 +145,7 @@ export interface SwitchOwnProps {
  * `form`, `value` and every `on*` handler behave exactly as on a bare checkbox.
  *
  * `className` and `style` are excluded because the library's contract is that they always
- * land on the component root (`src/components/README.md`).
+ * land on the component root.
  */
 export type SwitchProps = SwitchOwnProps &
   Omit<InputHTMLAttributes<HTMLInputElement>, keyof SwitchOwnProps | "className" | "style">;

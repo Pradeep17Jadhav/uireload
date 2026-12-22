@@ -8,6 +8,25 @@ import { SectionHeader } from "../section-header";
 import { Tile } from "../tile";
 import type { CallToActionProps } from "./call-to-action.types";
 
+/**
+ * A banner that asks the reader to take the next step.
+ *
+ * **Use when** a page should end by asking for one thing. Use it once per page.
+ *
+ * **Use instead:** `SectionHeader` to open a section, `Alert` for a message.
+ *
+ * @example
+ * ```tsx
+ * import { Button } from "uireload/components/button";
+ * import { CallToAction } from "uireload/components/call-to-action";
+ *
+ * <CallToAction
+ *   title="Plan your next project with us"
+ *   description="Start with an example."
+ *   actions={<Button variant="solid">Get started</Button>}
+ * />;
+ * ```
+ */
 export const CallToAction = forwardRef<HTMLElement, CallToActionProps>(
   function CallToAction(inProps, ref) {
     const {

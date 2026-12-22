@@ -86,7 +86,7 @@ export interface ChipOwnProps {
    */
   onRemove?: (() => void) | undefined;
 
-  /** Not actionable. The whole chip, including its remove control. */
+  /** Not actionable. The whole chip, including its remove control. @default false */
   disabled?: boolean | undefined;
 
   /**

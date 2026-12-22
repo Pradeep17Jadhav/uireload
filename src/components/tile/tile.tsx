@@ -22,6 +22,26 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
+/**
+ * A bordered surface that groups related content: the library's card.
+ *
+ * **Use when** content needs its own box, with an optional header and footer.
+ *
+ * **Use instead:** `ActionCard` for a card with an icon, title and link, `Box` for spacing
+ * without a surface.
+ *
+ * **Note:** With `href` or `interactive` the whole tile is one link or button, so do not put
+ * other controls inside it.
+ *
+ * @example
+ * ```tsx
+ * import { Tile } from "uireload/components/tile";
+ *
+ * <Tile header="Storage" footer="Resets on 1 April">
+ *   12 GB of 50 GB used
+ * </Tile>;
+ * ```
+ */
 export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, ref) {
   const props = useDefaultProps("Tile", inProps);
   const {

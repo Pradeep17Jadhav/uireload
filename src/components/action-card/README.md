@@ -2,14 +2,14 @@
 
 A card that leads somewhere, or does one thing. The whole card is clickable.
 
-A secondary component: built on `Tile`, `Text` and `Link`.
+A secondary component: built on `Tile`, `Avatar`, `Text` and `Link`.
 
 ```tsx
 <ActionCard
   href="/guide"
   icon={<BoltOutlined />}
   title="Read the setup guide"
-  description="Install it, pick a shortcut and dictate your first sentence."
+  description="Create a project, add tasks and invite the first person."
 />
 ```
 
@@ -60,7 +60,7 @@ Provenance is in `docs/references.md`.
 .uir-action-card__arrow
 ```
 
-Variables (read, never declared): `--uir-action-card-hover-border`, `--uir-action-card-icon-color`, `--uir-action-card-icon-fill`.
+Variables (read, never declared): `--uir-action-card-hover-border`.
 
 ## Keyboard
 

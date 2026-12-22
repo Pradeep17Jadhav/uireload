@@ -36,6 +36,7 @@ tests/                 architecture, packaging, SSR, accessibility and conventio
 scripts/               build, export-map, CSS lint, size, release and icon generators
 .storybook/            Storybook config, theme presets and toolbars
 docs/                  architecture, foundations, theming, i18n, RTL, accessibility, testing
+dist/docs/             generated docs for AI coding agents; never edited by hand
 ```
 
 ## Scripts
@@ -43,8 +44,9 @@ docs/                  architecture, foundations, theming, i18n, RTL, accessibil
 | Script                                                      | What it does                                                                                                                |
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `npm run verify`                                            | Format check, ESLint, CSS lint, typecheck, build, tests, size budget, `check:pkg` and `pack:check`, in that order.          |
-| `npm run build`                                             | Cleans `dist/`, runs the CSS lint, builds ESM and CJS with tsup, then assembles `dist/index.css`.                           |
+| `npm run build`                                             | Cleans `dist/`, runs the CSS lint, builds ESM and CJS with tsup, then assembles `dist/index.css` and the agent docs.        |
 | `npm run build:js` / `build:css`                            | Just the JS, or just the stylesheet. Storybook only needs `build:css`.                                                      |
+| `npm run build:docs`                                        | Writes the agent docs to `dist/docs/` from the built types. Runs at the end of `npm run build`.                             |
 | `npm run storybook`                                         | Builds the CSS, then serves Storybook on port 8999.                                                                         |
 | `npm test` / `test:watch` / `test:coverage`                 | Vitest once, in watch mode, or with v8 coverage.                                                                            |
 | `npm run lint` / `lint:css` / `typecheck` / `format`        | The individual gates. `format` writes; `format:check` only checks.                                                          |
@@ -68,7 +70,7 @@ npm run storybook
 ```
 
 Then follow the step-by-step playbook in [`AGENTS.md`](./AGENTS.md) section 5.1 (section 5.2 for
-changing a component, 5.3 for icons). In short:
+changing a component, 5.3 for icons, 5.5 for a secondary component). In short:
 
 1. Check the API against the reference libraries, as [`AGENTS.md`](./AGENTS.md) describes.
 2. Write the types first: own props, a `ThingPart` union for every styled part, and
@@ -77,10 +79,13 @@ changing a component, 5.3 for icons). In short:
    state as `data-*` attributes and name every part `uir-thing__part`. `npm run lint:css` rejects
    any hard-coded colour, length, duration, easing, weight, line height, z-index or opacity; the
    theme checklist in `AGENTS.md` section 5.4 says which token to use for each.
-4. Write the README: props, parts, CSS variables, `data-*` attributes, keyboard,
+4. Write the comment above the component and on every prop: what it is, when to use it, and an example. It is
+   the hover text in an editor and the source of the agent docs. The shape is in
+   [`src/components/README.md`](./src/components/README.md).
+5. Write the README: props, parts, CSS variables, `data-*` attributes, keyboard,
    accessibility and gaps.
-5. Write tests for rendering, keyboard, controlled and uncontrolled use, and RTL.
-6. Write a story for every state that matters, including dark and high contrast, and check them in
+6. Write tests for rendering, keyboard, controlled and uncontrolled use, and RTL.
+7. Write a story for every state that matters, including dark and high contrast, and check them in
    Storybook with the scheme, direction and theme toolbars.
 
 ## Icons
@@ -98,22 +103,24 @@ once, with no suffix. Draw anything that encloses an area with a solid body, so 
 
 ## Tests
 
-| Suite                                              | Enforces                                                                                                             |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `src/components/*/*.test.tsx`                      | Each component's behaviour: rendering, keyboard, state, ARIA, RTL.                                                   |
-| `tests/conventions.test.ts`                        | CSS and token architecture: tokens defined, no `!important`, no CSS imported from JS, no runtime style injection.    |
-| `tests/source-hygiene.test.ts`                     | Every component variable declared is used, and every variable read without a fallback is declared.                   |
-| `tests/package-structure.test.ts`                  | No runtime dependencies, `sideEffects`, one export per component, no cross-component imports, no internals exported. |
-| `tests/published-package.test.ts`                  | The built package resolves from ESM, CJS, node16 and bundler resolution.                                             |
-| `tests/published-content.test.ts`                  | Shipped files name no reference library and carry no original source in source maps.                                 |
-| `tests/ssr.test.tsx`                               | Server rendering and hydration without mismatches.                                                                   |
-| `tests/accessibility.test.tsx`                     | axe over every component.                                                                                            |
-| `tests/contrast.test.ts`, `theme-tokens.test.ts`   | Contrast of every tone in every scheme; the token contract.                                                          |
-| `tests/target-size.test.ts`                        | 24px minimum pointer targets.                                                                                        |
-| `tests/*-foundation.test.ts`, `group-seam.test.ts` | Button, IconButton and Textbox styling contracts; grouped-button seams.                                              |
-| `tests/class-names.test.tsx`                       | `classNames` reaches every part.                                                                                     |
-| `tests/stories.test.ts`, `markdown.test.ts`        | Story and template hygiene; Markdown tables are well formed.                                                         |
-| `scripts/*.test.ts`                                | The export map generator, the CSS lint rules and the release script.                                                 |
+| Suite                                              | Enforces                                                                                                                     |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/*/*.test.tsx`                      | Each component's behaviour: rendering, keyboard, state, ARIA, RTL.                                                           |
+| `tests/conventions.test.ts`                        | CSS and token architecture: tokens defined, no `!important`, no CSS imported from JS, no runtime style injection.            |
+| `tests/source-hygiene.test.ts`                     | Every component variable declared is used, and every variable read without a fallback is declared.                           |
+| `tests/package-structure.test.ts`                  | No runtime dependencies, `sideEffects`, one export per component, no deep imports between components, no internals exported. |
+| `tests/published-package.test.ts`                  | The built package resolves from ESM, CJS, node16 and bundler resolution.                                                     |
+| `tests/published-content.test.ts`                  | Shipped files name no reference library and carry no original source in source maps.                                         |
+| `tests/agent-docs.test.ts`                         | Every component has a summary, "Use when" and an example that compiles; every prop is described.                             |
+| `tests/secondary-components.test.ts`               | Secondary components use primaries and tokens only.                                                                          |
+| `tests/ssr.test.tsx`                               | Server rendering and hydration without mismatches.                                                                           |
+| `tests/accessibility.test.tsx`                     | axe over every component.                                                                                                    |
+| `tests/contrast.test.ts`, `theme-tokens.test.ts`   | Contrast of every tone in every scheme; the token contract.                                                                  |
+| `tests/target-size.test.ts`                        | 24px minimum pointer targets.                                                                                                |
+| `tests/*-foundation.test.ts`, `group-seam.test.ts` | Button, IconButton and Textbox styling contracts; grouped-button seams.                                                      |
+| `tests/class-names.test.tsx`                       | `classNames` reaches every part.                                                                                             |
+| `tests/stories.test.ts`, `markdown.test.ts`        | Story and template hygiene; Markdown tables are well formed.                                                                 |
+| `scripts/*.test.ts`                                | The export map generator, the CSS lint rules and the release script.                                                         |
 
 **Coverage thresholds:** lines 85, functions 90, branches 85, statements 85 (the suite
 reaches about 88.5 / 94.6 / 89.1 / 88.5). Raise them as coverage rises; never lower them to
@@ -156,4 +163,5 @@ Release checklist:
 - [ ] `npm run verify` passes locally.
 - [ ] The changelog section is complete, including breaking changes and a migration note.
 - [ ] README and component READMEs match the shipped API.
+- [ ] `dist/docs/llms.txt` lists every new component, with a "Use when" that sets it apart from its neighbours.
 - [ ] `npm run pack:check` lists only `dist/`, `README.md`, `LICENSE` and `CHANGELOG.md`.

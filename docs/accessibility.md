@@ -4,6 +4,13 @@ The WAI-ARIA Authoring Practices is the specification for UIReload, not a source
 inspiration. Where APG describes a pattern, the component follows it, including the
 parts that are tedious: the tab stop, the escape key, focus restoration.
 
+## Names work without an `id`
+
+`Textbox`, `Select`, `Checkbox`, `Switch`, `Combobox`, `DateField` and `Popover` connect their label, title and
+helper text when the caller passes no `id`. `useSafeId` generates one, and the caller's own `id` always wins. A
+visible label that is not connected looks right and tells a screen reader nothing, so do not leave it to a
+warning.
+
 ## Shared primitives
 
 Focus management lives in `src/internal/focus.ts`. Re-deriving it per component is

@@ -12,6 +12,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **10 secondary components**, ready-made blocks built from the existing ones: `StatGroup`, `SectionHeader`,
   `FeatureList`, `StepCards`, `ActionCard`, `FilterBar`, `CheckList`, `CallToAction`, `PageFooter` and
   `MetricPanel`. Each has its own entry point, such as `uireload/components/stat-group`.
+- **3 tokens:** `--uir-font-size-4xl`, a display size; `--uir-column-min`, the narrowest text column in a
+  responsive grid; and `--uir-edge-mix`, how much of a tone goes into the edge round its soft fill.
+- **Docs for AI coding agents**, inside the package at `dist/docs/`. `llms.txt` lists every component and when
+  to use it, and links to a page per component. The README has a snippet that points an agent at it.
+- Every component's hover text now says what it is, when to use it, what to use instead, and shows an example
+  that compiles. Every prop has a description, and fixed defaults are listed.
+- The part, own-props and component types that were only on the per-component entry points are exported from
+  `uireload` too, such as `ButtonPart`, `GridOwnProps` and `StepperLabelPlacement`.
 
 ### Changed
 
@@ -20,6 +28,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- `Textbox`, `Select`, `Checkbox` and `Switch` tie their `label` and `helperText` to the control when no `id` is
+  passed. Before, the label showed but did nothing for screen readers or clicks. Your own `id` still wins.
+- `Popover` shows its `title`, and is named by it, when no `id` is passed. Before, the heading was missing.
+- `ListSubheader` keeps its list item role. `role="presentation"` made the list invalid.
+- `Dialog` no longer warns that it has no name when it has a `DialogTitle` or `aria-labelledby`.
+- `RadioGroup` no longer makes React warn about a `checked` input with no `onChange`.
+- The hover text of `Tooltip` described `children` and `label` the wrong way round. `children` is what the
+  tooltip describes and `label` is its text. The behaviour has not changed.
 - `ToggleButtonGroup` dropped everything its buttons were given except `value`, `disabled`, `children`,
   `onClick` and `onKeyDown`. `className`, `style`, `ref`, `aria-label`, `title`, `startIcon` and `data-*` now
   reach the button, so an icon-only button keeps its name.

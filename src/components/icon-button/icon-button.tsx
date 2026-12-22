@@ -82,4 +82,23 @@ export type IconButtonComponent = (<C extends ElementType = "button">(
   props: IconButtonProps<C> & { ref?: Ref<HTMLButtonElement> | Ref<HTMLElement> | undefined }
 ) => ReactElement | null) & { displayName?: string };
 
+/**
+ * A square button whose whole content is one icon.
+ *
+ * **Use when** space is tight and the icon is widely understood: close, edit, more.
+ *
+ * **Use instead:** `Button` with `startIcon` when there is room for a label.
+ *
+ * **Note:** `aria-label` is required in practice. Without it the button has no name.
+ *
+ * @example
+ * ```tsx
+ * import { IconButton } from "uireload/components/icon-button";
+ * import EditOutlined from "uireload/icons/EditOutlined";
+ *
+ * <IconButton aria-label="Edit profile" onClick={() => console.log("edit")}>
+ *   <EditOutlined />
+ * </IconButton>;
+ * ```
+ */
 export const IconButton = IconButtonImpl as unknown as IconButtonComponent;

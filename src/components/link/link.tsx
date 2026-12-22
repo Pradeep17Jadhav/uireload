@@ -26,6 +26,25 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
+/**
+ * A real `<a>` with the library's colors, underline and handling of external links.
+ *
+ * **Use when** the user goes to another page, section or site.
+ *
+ * **Use instead:** `Button` for an action. For navigation that should look like a button, use
+ * `Button` with `href`.
+ *
+ * **Note:** For a client-side router, pass its link component to `as`.
+ *
+ * @example
+ * ```tsx
+ * import { Link } from "uireload/components/link";
+ *
+ * <Link href="https://example.com/status" external>
+ *   Service status
+ * </Link>;
+ * ```
+ */
 export function Link(inProps: LinkProps) {
   const props = useDefaultProps("Link", inProps);
   const {

@@ -11,7 +11,13 @@
  */
 
 import { forwardRef, useEffect, type ChangeEvent } from "react";
-import { composeHandlers, cx, useControllableState, useDefaultProps } from "../../internal";
+import {
+  composeHandlers,
+  cx,
+  useControllableState,
+  useDefaultProps,
+  useSafeId,
+} from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -32,7 +38,7 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
-/**
+/*
  * A binary setting.
  *
  * Structure, which is also the CSS contract:
@@ -50,10 +56,28 @@ function isRenderable(node: unknown): boolean {
  * The track is `aria-hidden` because `aria-checked` on the input already states the
  * position, and announcing both would say the same thing twice.
  */
+
+/**
+ * An on/off setting that takes effect at once.
+ *
+ * **Use when** flipping it changes something immediately, with no save step.
+ *
+ * **Use instead:** `Checkbox` when the value is submitted later with a form, `ToggleButton` in a
+ * toolbar.
+ *
+ * **Note:** `onCheckedChange` receives the boolean.
+ *
+ * @example
+ * ```tsx
+ * import { Switch } from "uireload/components/switch";
+ *
+ * <Switch label="Email notifications" defaultChecked onCheckedChange={(on) => console.log(on)} />;
+ * ```
+ */
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(inProps, ref) {
   const props = useDefaultProps("Switch", inProps);
   const {
-    id,
+    id: idProp,
     label,
     checked: checkedProp,
     defaultChecked = false,
@@ -69,6 +93,11 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     onChange,
     ...rest
   } = props;
+
+  // A label and a description are both tied to the control by id, so there is always one when either is
+  // given. `useSafeId` keeps it usable in a CSS selector.
+  const generatedId = useSafeId("uir-switch");
+  const id = idProp ?? (isRenderable(label) ? generatedId : undefined);
 
   /*
    * `readOnly` is destructured and dropped.

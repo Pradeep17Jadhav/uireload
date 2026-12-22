@@ -9,7 +9,9 @@ export interface FormFieldRenderProps {
   "aria-describedby": string | undefined;
   /** Put on the control as `aria-invalid`. */
   "aria-invalid": true | undefined;
+  /** Whether the field is required. */
   required: boolean;
+  /** Whether the field is disabled. */
   disabled: boolean;
 }
 
@@ -25,22 +27,27 @@ export interface FormFieldOwnProps {
   label?: ReactNode | undefined;
   /** Description, announced through `aria-describedby`. */
   helperText?: ReactNode | undefined;
-  /** Keep the description row's height when there is no `helperText`. */
+  /** Keep the description row's height when there is no `helperText`. @default false */
   reserveHelperSpace?: boolean | undefined;
-  /** The value failed validation: danger description, `aria-invalid` on the control. */
+  /** The value failed validation: danger description, `aria-invalid` on the control. @default false */
   invalid?: boolean | undefined;
-  /** Marks the label and tells the control. */
+  /** Marks the label and tells the control. @default false */
   required?: boolean | undefined;
-  /** Tells the control, and dims the label. */
+  /** Tells the control, and dims the label. @default false */
   disabled?: boolean | undefined;
   /** Label beside the control (`inline`) or above it (`stacked`). @default "stacked" */
   layout?: "stacked" | "inline" | undefined;
   /** The control, or a function given the ids and flags to spread onto a custom control. */
   children?: ReactNode | ((field: FormFieldRenderProps) => ReactNode);
+  /** Extra class names per inner part, next to the stable `uir-*__<part>` classes. */
   classNames?: PartClassNames<FormFieldPart> | undefined;
+  /** Native attributes per inner part. */
   slotProps?: PartSlotProps<FormFieldPart> | undefined;
+  /** Merged onto the root element. */
   className?: string | undefined;
+  /** Inline styles for the root element. */
   style?: CSSProperties | undefined;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLDivElement> | undefined;
 }
 
@@ -50,11 +57,13 @@ export type FormFieldProps = FormFieldOwnProps &
 export interface LabelOwnProps {
   /** The control. Defaults to the enclosing `FormField`'s control. */
   htmlFor?: string | undefined;
-  /** Adds the marker and a visually hidden "required". Defaults from `FormField`. */
+  /** Adds the marker and a visually hidden "required". Defaults from `FormField`. @default false */
   required?: boolean | undefined;
-  /** Dims the label. Defaults from `FormField`. */
+  /** Dims the label. Defaults from `FormField`. @default false */
   disabled?: boolean | undefined;
+  /** The content. */
   children?: ReactNode;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLLabelElement> | undefined;
 }
 
@@ -64,9 +73,11 @@ export type LabelProps = LabelOwnProps &
 export interface HelperTextOwnProps {
   /** Defaults to the enclosing `FormField`'s description id. */
   id?: string | undefined;
-  /** Painted in the danger role, at control weight. Defaults from `FormField`. */
+  /** Painted in the danger role, at control weight. Defaults from `FormField`. @default false */
   invalid?: boolean | undefined;
+  /** The content. */
   children?: ReactNode;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLDivElement> | undefined;
 }
 

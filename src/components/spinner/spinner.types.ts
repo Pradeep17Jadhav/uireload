@@ -21,11 +21,11 @@ export interface SpinnerOwnProps {
   /**
    * Diameter.
    *
-   * @default "md"
-   *
    * The shared `sm | md | lg` vocabulary, so a spinner beside a control can be asked
    * to match it without counting pixels. A number is a diameter in pixels and a
    * string any CSS length, for the places a design calls for an exact size.
+   *
+   * @default "md"
    */
   size?: SpinnerSize | number | (string & {}) | undefined;
 
@@ -46,22 +46,22 @@ export interface SpinnerOwnProps {
   /**
    * Colour.
    *
-   * @default "primary"
-   *
    * `neutral` for a spinner on a surface where a coloured one would read as a
    * status rather than as activity. `inherit` takes the surrounding text colour,
    * for a spinner inside a filled button.
+   *
+   * @default "primary"
    */
   tone?: Tone | "inherit" | undefined;
 
   /**
    * How thick the ring is, relative to its diameter.
    *
-   * @default "md"
-   *
    * `thin` reads as quieter at small diameters, where a thick ring closes into a
    * solid disc; `thick` reads as more deliberate at large ones. A number is the
    * ring's width in pixels.
+   *
+   * @default "md"
    */
   thickness?: "thin" | "md" | "thick" | number | undefined;
 

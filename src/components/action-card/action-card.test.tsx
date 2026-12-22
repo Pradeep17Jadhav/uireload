@@ -27,7 +27,10 @@ describe("ActionCard", () => {
     expect(container.firstElementChild).toHaveClass("uir-action-card", "uir-tile", "mine");
     expect(container.firstElementChild?.tagName).toBe("DIV");
     expect(ref.current).toBe(container.firstElementChild);
-    expect(screen.getByTestId("icon").parentElement).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByTestId("icon").closest(".uir-avatar")).toHaveAttribute(
+      "aria-hidden",
+      "true"
+    );
     expect(container.querySelector(".uir-action-card__arrow")).toHaveAttribute(
       "aria-hidden",
       "true"

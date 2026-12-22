@@ -11,9 +11,10 @@
  * agrees with.
  */
 
-import { forwardRef, useCallback, useEffect, useRef, type ChangeEvent } from "react";
+import { forwardRef, useCallback, useRef, type ChangeEvent } from "react";
 import {
   composeHandlers,
+  useSafeId,
   cx,
   partProps,
   useControllableState,
@@ -75,7 +76,7 @@ function autosize(node: HTMLTextAreaElement, minRows: number, maxRows: number): 
   node.style.overflowY = content > max ? "auto" : "hidden";
 }
 
-/**
+/*
  * A single-line or multi-line text field.
  *
  * Two label layouts, chosen by `variant`, and the difference is where the single
@@ -116,11 +117,36 @@ function autosize(node: HTMLTextAreaElement, minRows: number, maxRows: number): 
  * the text entry area. The focus ring is drawn by the `<input>` itself, offset inwards
  * so it lands inside the border rather than outside it; see `textbox.css`.
  */
+
+/**
+ * A text field with its label, helper text and error state built in. `multiline` makes it a text
+ * area.
+ *
+ * **Use when** the user types free text, a number, an email, a password or a search.
+ *
+ * **Use instead:** `Select` or `Combobox` to pick from known options, `DateField` for a date.
+ *
+ * **Note:** `onValueChange` receives the string; `onChange` is the native event. There is no
+ * `error` prop: set `invalid` and put the message in `helperText`.
+ *
+ * @example
+ * ```tsx
+ * import { Textbox } from "uireload/components/textbox";
+ *
+ * <Textbox
+ *   label="Email"
+ *   type="email"
+ *   required
+ *   helperText="We only use it for receipts."
+ *   onValueChange={(email) => console.log(email)}
+ * />;
+ * ```
+ */
 export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox(inProps, ref) {
   const field = useFieldContext();
   const props = useDefaultProps("Textbox", inProps);
   const {
-    id = field?.id,
+    id: idProp,
     label,
     helperText,
     invalid = field?.invalid ?? false,
@@ -151,6 +177,14 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     onChange,
     ...rest
   } = props;
+
+  // A label and a description are both tied to the control by id, so there is always one when either is
+  // given. `useSafeId` keeps it usable in a CSS selector.
+  const generatedId = useSafeId("uir-textbox");
+  const id =
+    idProp ??
+    field?.id ??
+    (isRenderable(label) || isRenderable(helperText) ? generatedId : undefined);
 
   const [value, setValue] = useControllableState<string>({
     value: valueProp,
@@ -220,38 +254,6 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    * server-side state this component cannot know about.
    */
   const ariaInvalid = invalid ? true : rest["aria-invalid"];
-
-  /*
-   * Both `label` and `helperText` need an `id` to do their job: the label's `for` and
-   * the description's `aria-describedby` are both references by id. Without one the
-   * markup renders correctly and announces nothing, which is the worst outcome,
-   * because it is invisible in review.
-   *
-   * A development warning rather than a thrown error, following `ToggleButtonGroup`: a
-   * consumer who associated the field by wrapping it in their own `<label>`, or with
-   * `aria-label`, has satisfied a requirement this check cannot see.
-   *
-   * No id is generated. React's `useId` emits identifiers containing `:` (or `«»`,
-   * depending on the major version), and either breaks `document.querySelector("#" + id)`
-   * in whatever consumer code reads the field back. Requiring an explicit id keeps the
-   * contract honest. This is a trade every comparable library makes.
-   */
-  useEffect(() => {
-    if (process.env.NODE_ENV === "production" || id !== undefined) return;
-
-    if (hasLabel) {
-      console.warn(
-        "Textbox: `label` was passed without an `id`, so the visible label is not " +
-          "programmatically associated with the field and a screen reader announces the " +
-          "input with no name. Pass an `id` so the label's `for` matches it."
-      );
-    } else if (hasHelper) {
-      console.warn(
-        "Textbox: `helperText` was passed without an `id`, so it is rendered but never " +
-          "announced. Pass an `id` so `aria-describedby` can point at it."
-      );
-    }
-  }, [hasHelper, hasLabel, id]);
 
   const handleChange = (event: ChangeEvent<TextboxElement>): void => {
     setValue(event.target.value);

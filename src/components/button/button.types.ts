@@ -14,7 +14,7 @@ export type ButtonPart = "root" | "label" | "startIcon" | "endIcon" | "loading";
 /**
  * Props specific to `Button`. Everything else comes from the native element.
  *
- * Deliberately absent, with reasons recorded in `README.md`:
+ * Deliberately absent, on purpose:
  *
  * - `color` — replaced by `tone`; there is no palette to key into.
  * - `component` / `asChild` — `as` covers the same need (render a router link, an anchor,
@@ -22,7 +22,7 @@ export type ButtonPart = "root" | "label" | "startIcon" | "endIcon" | "loading";
  * - `loadingPosition` — repositioning the label around the indicator. The busy indicator
  *   is centred instead, which is
  *   what this does.
- * - `loadingDelay` — see `docs/foundations.md` section 5.4.
+ * - `loadingDelay` — delay the `loading` flag in your own state instead.
  * - `disableElevation`, `disableRipple`, `disableFocusRipple` — Material machinery.
  *   Elevation and ripples are not part of this library's surface, and focus rings are
  *   never optional.
@@ -54,6 +54,8 @@ export interface ButtonOwnProps {
    *
    * Rendered with the native `disabled` attribute, so assistive technology agrees
    * with the visual state without an extra `aria-disabled`.
+   *
+   * @default false
    */
   disabled?: boolean | undefined;
 
@@ -62,8 +64,9 @@ export interface ButtonOwnProps {
    *
    * The accessible name is preserved, so a loading button still announces what it is
    * doing. The indicator's wrapper is always in the DOM and toggled with CSS, because
-   * conditionally inserting it crashes Google Translate
-   * (material-ui#27853).
+   * conditionally inserting it crashes Google Translate.
+   *
+   * @default false
    */
   loading?: boolean | undefined;
 
@@ -89,7 +92,7 @@ export interface ButtonOwnProps {
    */
   endIcon?: ReactNode | undefined;
 
-  /** Fills the width of the containing block. */
+  /** Fills the width of the containing block. @default false */
   fullWidth?: boolean | undefined;
 
   /** Merged onto the root element. */

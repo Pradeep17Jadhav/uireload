@@ -25,7 +25,8 @@ describe("List", () => {
     );
     const list = screen.getByRole("list");
     expect(list).toHaveAttribute("data-dense", "");
-    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    // The subheader is an item too: a list may hold nothing else.
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.getByText("Savings")).toHaveClass("uir-list__primary");
     expect(screen.getByText("₹1,20,000")).toHaveClass("uir-list__secondary");
     expect(screen.getByRole("button", { name: "More" }).parentElement).toHaveClass(
@@ -89,4 +90,9 @@ describe("List markers", () => {
     expect(screen.getByRole("list").tagName).toBe("UL");
     expect(screen.getByRole("list")).toHaveAttribute("data-marker", "disc");
   });
+});
+
+it("keeps the subheader a list item, since a list may hold nothing else", () => {
+  render(<List subheader={<ListSubheader>Today</ListSubheader>} />);
+  expect(screen.getByText("Today")).not.toHaveAttribute("role");
 });

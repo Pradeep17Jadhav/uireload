@@ -43,6 +43,23 @@ function initialsFrom(name: string): string {
   return `${(words[0] as string)[0] ?? ""}${(words[words.length - 1] as string)[0] ?? ""}`.toUpperCase();
 }
 
+/**
+ * A picture, initials or icon that stands for a person or thing.
+ *
+ * **Use when** showing who wrote, owns or did something. `variant="rounded"` suits an icon tile.
+ *
+ * **Use instead:** a plain `<img>` for content images, `Icon` for an icon with no backdrop.
+ *
+ * **Note:** Pass `initials` together with `src`: they show when the image fails. Use `alt=""`
+ * when the name is already beside it.
+ *
+ * @example
+ * ```tsx
+ * import { Avatar } from "uireload/components/avatar";
+ *
+ * <Avatar src="/ada.jpg" alt="Ada Lovelace" initials="AL" size="lg" />;
+ * ```
+ */
 export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inProps, ref) {
   const props = useDefaultProps("Avatar", inProps);
   const {

@@ -50,7 +50,7 @@ export interface SelectOption {
  *
  * Rendered as a `role="group"` with an `aria-label`, which is the APG listbox grouping rather than
  * a nested listbox. The group count that some designs announce ("3 options") is not
- * reproduced here, and the reason is recorded in `README.md`.
+ * reproduced here.
  */
 export interface SelectOptionGroup {
   /** Renders the options as a group. Discriminates this from a plain option. */
@@ -66,14 +66,11 @@ export interface SelectOptionGroup {
 /** Either an option or a group. */
 export type SelectItem = SelectOption | SelectOptionGroup;
 
-/** Whether a value is a group rather than an option. */
-export /**
- * A Select, for consumers who need to branch on the item shape.
- *
- * Exported because the discriminated union is genuinely useful when mapping over `options`:
- * without a type guard, narrowing a `SelectItem` to its `options` array requires the check anyway.
+/**
+ * Whether a `Select` item is a group rather than an option. Narrows the type, so `item.options` can be
+ * read.
  */
-function isOptionGroup(item: SelectItem): item is SelectOptionGroup {
+export function isOptionGroup(item: SelectItem): item is SelectOptionGroup {
   return (item as SelectOptionGroup).group === true;
 }
 
@@ -83,7 +80,7 @@ export type SelectPart =
 
 /** Single selection: one value, a string. */
 export interface SelectSingleProps {
-  /** Allow choosing several values. */
+  /** Allow choosing several values. @default false */
   multiple?: false | undefined;
 
   /**
@@ -104,9 +101,13 @@ export interface SelectSingleProps {
 
 /** Multiple selection: an array of values. The list stays open while choosing. */
 export interface SelectMultipleProps {
+  /** Allow choosing several values. */
   multiple: true;
+  /** Controlled selected values. */
   value?: readonly string[] | undefined;
+  /** Initial values when uncontrolled. */
   defaultValue?: readonly string[] | undefined;
+  /** Called with every selected value. */
   onChange?: ((value: string[]) => void) | undefined;
   /** Custom trigger content for the selected options, in option order. */
   renderValue?: ((options: SelectOption[]) => ReactNode) | undefined;
@@ -116,25 +117,24 @@ export interface SelectOwnProps {
   /**
    * Visible label, rendered as a real `<label for>` above the trigger.
    *
-   * Needs an `id` to bind the label's `for`, which is also what `aria-labelledby` points at. The
-   * same development warning as `Textbox` covers the case where `id` is missing.
+   * It is tied to the trigger by `id`. One is generated when you do not pass your own.
    */
   label?: ReactNode | undefined;
 
   /** The options. Groups may be nested one level deep. */
   options: readonly SelectItem[];
 
-  /** Text shown when no option is selected. Also the accessible name of the listbox. */
+  /** Text shown when no option is selected. Also the accessible name of the listbox. @default "Select an option" */
   placeholder?: string | undefined;
 
   /**
-   * Announced description, wired to `aria-describedby` when an `id` is present.
+   * Announced description, wired to `aria-describedby`.
    *
    * The same contract as `Textbox`'s `helperText`: it exists to be announced, not merely rendered.
    */
   helperText?: ReactNode | undefined;
 
-  /** Size. */
+  /** Size. @default "md" */
   size?: Size | undefined;
 
   /**
@@ -156,20 +156,24 @@ export interface SelectOwnProps {
    *
    * Sets `aria-invalid` and paints the trigger in the `danger` role set, whatever `tone` says.
    * Named for `aria-invalid` and `:invalid`, as on `Textbox`.
+   *
+   * @default false
    */
   invalid?: boolean | undefined;
 
-  /** Not actionable. Native `disabled`, so it is out of the tab order and not submitted. */
+  /** Not actionable. Native `disabled`, so it is out of the tab order and not submitted. @default false */
   disabled?: boolean | undefined;
 
   /**
    * Rendered with the native `required` attribute, so the browser's own form validation applies.
    *
    * Adds a visually hidden "Required" to the label.
+   *
+   * @default false
    */
   required?: boolean | undefined;
 
-  /** Fills the width of the containing block. */
+  /** Fills the width of the containing block. @default false */
   fullWidth?: boolean | undefined;
 
   /**
@@ -232,7 +236,7 @@ export interface SelectOwnProps {
    */
   name?: string | undefined;
 
-  /** Rendered inside the trigger, after the selected option's label. */
+  /** Rendered inside the trigger, before the value. */
   startAdornment?: ReactNode | undefined;
 
   /** Rendered inside the trigger, after the value. */

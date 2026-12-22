@@ -18,14 +18,15 @@ export type TableSortDirection = "asc" | "desc";
 export interface TableOwnProps {
   /** Row density. @default "md" */
   size?: "sm" | "md" | undefined;
-  /** Keep the header row in view while the container scrolls. */
+  /** Keep the header row in view while the container scrolls. @default false */
   stickyHeader?: boolean | undefined;
-  /** Shade alternate body rows. */
+  /** Shade alternate body rows. @default false */
   striped?: boolean | undefined;
-  /** Highlight body rows under the pointer. */
+  /** Highlight body rows under the pointer. @default false */
   hover?: boolean | undefined;
-  /** Rules between columns as well as rows. */
+  /** Rules between columns as well as rows. @default false */
   bordered?: boolean | undefined;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLTableElement> | undefined;
 }
 
@@ -40,20 +41,24 @@ export interface TableContainerProps extends HTMLAttributes<HTMLDivElement> {
    * users can scroll it, and a tab stop needs a name.
    */
   label?: string | undefined;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLDivElement> | undefined;
 }
 
 export type TableSectionProps = HTMLAttributes<HTMLTableSectionElement> & {
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLTableSectionElement> | undefined;
 };
 
 export interface TableRowProps extends HTMLAttributes<HTMLTableRowElement> {
   /** Marks the row as selected: `aria-selected` and the selected fill. */
   selected?: boolean | undefined;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLTableRowElement> | undefined;
 }
 
 export interface TableCellOwnProps {
+  /** Text alignment. Use `end` for numbers. */
   align?: TableCellAlign | undefined;
   /**
    * Render a `<th>` or a `<td>`. Defaults to `th` inside `TableHead`, `td` elsewhere. A row
@@ -68,7 +73,9 @@ export interface TableCellOwnProps {
   noWrap?: boolean | undefined;
   /** Tabular figures, for columns of numbers. Implied by `align="end"`. */
   numeric?: boolean | undefined;
+  /** The content. */
   children?: ReactNode;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLTableCellElement> | undefined;
 }
 
@@ -83,6 +90,8 @@ export interface TableSortLabelProps extends HTMLAttributes<HTMLButtonElement> {
   active?: boolean | undefined;
   /** The sort direction to show when active. @default "asc" */
   direction?: TableSortDirection | undefined;
+  /** Not actionable, and out of the tab order. */
   disabled?: boolean | undefined;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLButtonElement> | undefined;
 }

@@ -2,14 +2,14 @@
 
 A grid of points, each an icon, a title and a description.
 
-A secondary component: built on `Tile` and `Text`.
+A secondary component: built on `List`, `Tile`, `Avatar` and `Text`.
 
 ```tsx
 <FeatureList
   columns={3}
   items={[
-    { icon: <LockOutlined />, title: "Private by default", description: "Nothing is uploaded." },
-    { icon: <BoltOutlined />, title: "Fast", description: "It uses the graphics card." },
+    { icon: <LockOutlined />, title: "Access by role", description: "Choose who can edit." },
+    { icon: <BoltOutlined />, title: "Quick to open", description: "At any size." },
   ]}
 />
 ```
@@ -49,7 +49,7 @@ Provenance is in `docs/references.md`.
 .uir-feature-list__description
 ```
 
-Variables (read, never declared): `--uir-feature-list-gap`, `--uir-feature-list-icon-color`, `--uir-feature-list-icon-fill`, `--uir-feature-list-item-min`.
+Variables (read, never declared): `--uir-feature-list-gap`, `--uir-feature-list-item-min`.
 
 ## Accessibility
 

@@ -12,10 +12,10 @@ const meta = {
   component: StatGroup,
   args: {
     items: [
-      { value: "18", label: "built-in tools" },
-      { value: "2", label: "ways to dictate" },
-      { value: "0", label: "accounts required" },
-      { value: "100%", label: "on your computer" },
+      { value: "12", label: "projects" },
+      { value: "48", label: "team members" },
+      { value: "0", label: "overdue tasks" },
+      { value: "96%", label: "on schedule" },
     ],
   },
   argTypes: {

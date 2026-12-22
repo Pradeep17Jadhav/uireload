@@ -36,10 +36,10 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 const ARTICLES = [
-  { title: "Install on Windows", category: "guides" },
-  { title: "Change the shortcut", category: "guides" },
+  { title: "Import a spreadsheet", category: "guides" },
+  { title: "Change your shortcuts", category: "guides" },
   { title: "Get an invoice", category: "billing" },
-  { title: "What is stored on your computer", category: "privacy" },
+  { title: "Who can see a project", category: "privacy" },
   { title: "Version 1.4", category: "releases" },
 ];
 

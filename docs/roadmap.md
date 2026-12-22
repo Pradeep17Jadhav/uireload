@@ -38,6 +38,16 @@ components: a Navbar that collapses, `useColorScheme`, `uireload/baseline.css` a
 | Responsive `spacing` / `direction` on Grid and Stack | Per-breakpoint objects, if inline media queries in consumers keep appearing.        |
 | `Autocomplete` with chips (multi-value)              | `Combobox` is single-value; multi-value selection uses `Select multiple` for now.   |
 
+## Known gaps
+
+Found while building the secondary components and the agent docs, and not fixed yet.
+
+| Gap                                                                                                           | What to do                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The `success` tone of a soft `Chip` has a text contrast of 4.27 in the light scheme, and 4.5 is needed        | Fix it in `Chip`. `MetricPanel` corrects it for itself today, and that correction then goes.                                                          |
+| Callbacks have different names: `onValueChange` on some components, `onChange` or `onCheckedChange` on others | Settle on one per kind of value in the next major release, since it breaks callers. Until then `dist/docs/llms.txt` lists which component uses which. |
+| No measurement of how well an agent uses the library                                                          | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                               |
+
 ## Secondary components
 
 `[Unreleased]` adds the first 10. Suggestions for the next ones, in order, with the reason for each, are in

@@ -1,5 +1,6 @@
 /**
- * ActionCard: a card that leads somewhere or does one thing. Built on `Tile`, `Text` and `Link`.
+ * ActionCard: a card that leads somewhere or does one thing. Built on `Tile`, `Avatar`,
+ * `Text` and `Link`.
  *
  * Only the title is the link. A stretched hit area makes the whole card clickable, so a screen reader
  * hears a short name instead of every word on the card, and the card can hold a second control.
@@ -7,11 +8,30 @@
 
 import { forwardRef } from "react";
 import { cx, glyph, isRenderable, useDefaultProps } from "../../internal";
+import { Avatar } from "../avatar";
 import { Link } from "../link";
 import { Text } from "../text";
 import { Tile } from "../tile";
 import type { ActionCardProps } from "./action-card.types";
 
+/**
+ * A card with an icon, title and description that is one link or one action.
+ *
+ * **Use when** sending people to a guide, a tool or a next step.
+ *
+ * **Use instead:** `Tile` for a card with other content or several controls, `Button` for a
+ * plain action.
+ *
+ * **Note:** Pass `href` for a link, or only `onClick` for an action. Do not put other controls
+ * inside.
+ *
+ * @example
+ * ```tsx
+ * import { ActionCard } from "uireload/components/action-card";
+ *
+ * <ActionCard title="Read the setup guide" description="Takes two minutes." href="/guide" />;
+ * ```
+ */
 export const ActionCard = forwardRef<HTMLElement, ActionCardProps>(
   function ActionCard(inProps, ref) {
     const {
@@ -33,7 +53,7 @@ export const ActionCard = forwardRef<HTMLElement, ActionCardProps>(
       ...rest
     } = useDefaultProps("ActionCard", inProps);
 
-    const linkClass = cx("uir-action-card__link", classNames?.link);
+    const isButton = href === undefined;
 
     return (
       <Tile
@@ -46,9 +66,15 @@ export const ActionCard = forwardRef<HTMLElement, ActionCardProps>(
         data-orientation={orientation}
       >
         {isRenderable(icon) ? (
-          <span className={cx("uir-action-card__icon", classNames?.icon)} aria-hidden="true">
+          <Avatar
+            aria-hidden="true"
+            variant="rounded"
+            size="lg"
+            tone={tone}
+            className={cx("uir-action-card__icon", classNames?.icon)}
+          >
             {icon}
-          </span>
+          </Avatar>
         ) : null}
         <div className={cx("uir-action-card__copy", classNames?.copy)}>
           <Text
@@ -56,24 +82,20 @@ export const ActionCard = forwardRef<HTMLElement, ActionCardProps>(
             variant="h4"
             className={cx("uir-action-card__title", classNames?.title)}
           >
-            {href === undefined ? (
-              <button type="button" className={linkClass} onClick={onClick}>
-                {title}
-              </button>
-            ) : (
-              <Link
-                as={linkComponent}
-                href={href}
-                target={target}
-                rel={rel}
-                onClick={onClick}
-                underline="none"
-                tone="neutral"
-                className={linkClass}
-              >
-                {title}
-              </Link>
-            )}
+            {/* A link needs somewhere to go. Without one this is an action, so a button. */}
+            <Link
+              as={isButton ? "button" : linkComponent}
+              type={isButton ? "button" : undefined}
+              href={href}
+              target={target}
+              rel={rel}
+              onClick={onClick}
+              underline="none"
+              tone="neutral"
+              className={cx("uir-action-card__link", classNames?.link)}
+            >
+              {title}
+            </Link>
           </Text>
           {isRenderable(description) ? (
             <Text

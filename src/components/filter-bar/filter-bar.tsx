@@ -1,16 +1,44 @@
 /**
  * FilterBar: a search field and a row of categories above a list of results. Built on `Textbox`,
- * `ToggleButtonGroup` and `ToggleButton`.
+ * `ToggleButtonGroup`, `ToggleButton` and `Text`.
  */
 
 import { forwardRef } from "react";
 import { BASE_MESSAGES, resolveMessage } from "../../i18n";
 import { cx, glyph, isRenderable, useDefaultProps } from "../../internal";
+import { Text } from "../text";
 import { Textbox } from "../textbox";
 import { ToggleButton } from "../toggle-button";
 import { ToggleButtonGroup } from "../toggle-button-group";
 import type { FilterBarProps } from "./filter-bar.types";
 
+/**
+ * A search field and a row of categories above a list.
+ *
+ * **Use when** people narrow a list by text, by category, or both.
+ *
+ * **Use instead:** `Combobox` to pick one item, `TabBar` to switch panels.
+ *
+ * **Note:** It does not filter anything itself: filter your list in `onSearchChange` and
+ * `onValueChange`.
+ *
+ * @example
+ * ```tsx
+ * import { FilterBar } from "uireload/components/filter-bar";
+ *
+ * <FilterBar
+ *   searchPlaceholder="Search articles"
+ *   onSearchChange={(text) => console.log(text)}
+ *   options={[
+ *     { value: "all", label: "All" },
+ *     { value: "guides", label: "Guides" },
+ *   ]}
+ *   defaultValue="all"
+ *   onValueChange={(category) => console.log(category)}
+ *   status="24 articles"
+ * />;
+ * ```
+ */
 export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
   function FilterBar(inProps, ref) {
     const {
@@ -82,9 +110,14 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
         {status !== undefined || isRenderable(actions) ? (
           <div className={cx("uir-filter-bar__end", classNames?.end)}>
             {status === undefined ? null : (
-              <span role="status" className={cx("uir-filter-bar__status", classNames?.status)}>
+              <Text
+                as="span"
+                tone="muted"
+                role="status"
+                className={cx("uir-filter-bar__status", classNames?.status)}
+              >
                 {status}
-              </span>
+              </Text>
             )}
             {isRenderable(actions) ? (
               <div className={cx("uir-filter-bar__actions", classNames?.actions)}>{actions}</div>

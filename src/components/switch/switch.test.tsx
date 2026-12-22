@@ -507,3 +507,10 @@ describe("Switch: direction and scheme", () => {
     }
   });
 });
+
+it("ties the label to the control without an id", async () => {
+  render(<Switch label="Send me a copy" />);
+  const control = screen.getByRole("switch", { name: "Send me a copy" });
+  await userEvent.click(screen.getByText("Send me a copy"));
+  expect(control).toBeChecked();
+});

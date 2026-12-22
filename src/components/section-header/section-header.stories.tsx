@@ -7,9 +7,9 @@ const meta = {
   title: "Secondary components/SectionHeader",
   component: SectionHeader,
   args: {
-    eyebrow: "Dictation",
-    title: "Hold a key, talk, and the text appears where you were typing",
-    description: "It works in any app, and nothing you say leaves your computer.",
+    eyebrow: "Planning",
+    title: "Plan the week in one place, and see what is late at a glance",
+    description: "Tasks, dates and owners stay together, for one person or a whole team.",
   },
   argTypes: {
     titleAs: { control: false },
@@ -38,9 +38,9 @@ export const Centered: Story = {
     actions: (
       <>
         <Button variant="solid" tone="primary">
-          Download
+          Create a project
         </Button>
-        <Button variant="outline">See how it works</Button>
+        <Button variant="outline">See an example</Button>
       </>
     ),
   },

@@ -840,30 +840,22 @@ describe("Textbox: no DOM leakage", () => {
 });
 
 describe("Textbox: development warnings", () => {
-  /*
-   * A visible label that is not associated renders perfectly and announces nothing. The
-   * only moment that can be caught is development, which is why this is a warning rather
-   * than a throw: a consumer who associated the field themselves has satisfied a
-   * requirement this check cannot see.
-   */
-  it("warns when a label has no id to bind to", () => {
+  it("ties the label and the description to the field without an id", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
 
-    render(<Textbox label="Name" />);
+    render(<Textbox label="Name" helperText="Hint" />);
 
-    const messages = warn.mock.calls.map((call) => String(call[0]));
-    expect(messages.some((message) => message.includes("without an `id`"))).toBe(true);
+    const field = screen.getByRole("textbox", { name: "Name" });
+    expect(field).toHaveAccessibleDescription("Hint");
+    // Usable in a selector: `useId` on its own emits characters that are not.
+    expect(document.querySelector(`#${field.id}`)).toBe(field);
+    expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
   });
 
-  it("warns when helper text has no id to be announced by", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-
-    render(<Textbox helperText="Hint" />);
-
-    const messages = warn.mock.calls.map((call) => String(call[0]));
-    expect(messages.some((message) => message.includes("aria-describedby"))).toBe(true);
-    warn.mockRestore();
+  it("adds no id when there is nothing to tie", () => {
+    render(<Textbox aria-label="Name" />);
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("id");
   });
 
   it("says nothing when an id is supplied", () => {

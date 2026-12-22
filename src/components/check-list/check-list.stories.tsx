@@ -8,10 +8,10 @@ const meta = {
   component: CheckList,
   args: {
     items: [
-      "Unlimited dictation",
-      "All 18 tools",
-      "Two devices",
-      "Every update for as long as you use it",
+      "Unlimited projects",
+      "Up to 10 team members",
+      "Version history for a year",
+      "Export to a spreadsheet",
     ],
   },
   argTypes: {
@@ -36,8 +36,8 @@ export const WithDescriptions: Story = {
   args: {
     columns: 2,
     items: [
-      { content: "Runs offline", description: "No connection after the first download." },
-      { content: "No account", description: "Nothing to sign up for." },
+      { content: "Works offline", description: "Changes are sent when you reconnect." },
+      { content: "Guest access", description: "Share one project by link." },
       { content: "Export your history", description: "As plain text or a spreadsheet." },
       { content: "Email support", description: "A reply within two working days." },
     ],
@@ -49,7 +49,7 @@ export const Horizontal: Story = {
   args: {
     orientation: "horizontal",
     size: "sm",
-    items: ["No card needed", "Cancel any time", "30-day refund"],
+    items: ["Free for small teams", "Cancel any time", "Monthly or yearly"],
   },
 };
 

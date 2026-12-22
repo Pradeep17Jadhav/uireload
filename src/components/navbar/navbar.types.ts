@@ -96,11 +96,11 @@ export interface NavbarOwnProps {
   /**
    * How the bar sits in the page.
    *
-   * @default "static"
-   *
    * `sticky` and `fixed` both take the bar out of normal flow; `fixed` also
    * removes its space from the document, so a consumer choosing it is
    * responsible for the padding that keeps content clear of the bar.
+   *
+   * @default "static"
    */
   position?: "static" | "sticky" | "fixed" | undefined;
 
@@ -140,7 +140,7 @@ export interface NavbarOwnProps {
   /** Control size, matching the ladder every other control uses. @default "md" */
   size?: Size | undefined;
 
-  /** Disables every item. */
+  /** Disables every item. @default false */
   disabled?: boolean | undefined;
 
   /** Merged onto the component root, never onto a link. */

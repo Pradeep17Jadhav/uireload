@@ -33,8 +33,8 @@ export type IconProps = IconOwnProps & SetIconProps;
 export type CreatedIconProps = SetIconProps;
 
 export interface CreateIconOptions {
-  /** @default "filled" */
+  /** Whether the drawing is filled or outlined. @default "filled" */
   variant?: IconVariant | undefined;
-  /** @default "0 0 24 24" */
+  /** The drawing's coordinate system. @default "0 0 24 24" */
   viewBox?: string | undefined;
 }

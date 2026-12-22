@@ -21,6 +21,21 @@ import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { SkeletonProps } from "./skeleton.types";
 
+/**
+ * A gray placeholder in the shape of content that is loading.
+ *
+ * **Use when** a page or card loads for the first time and its layout is known.
+ *
+ * **Use instead:** `Spinner` for a short wait or an unknown layout, `Loader` when progress can
+ * be measured.
+ *
+ * @example
+ * ```tsx
+ * import { Skeleton } from "uireload/components/skeleton";
+ *
+ * <Skeleton lines={3} label="Loading article" />;
+ * ```
+ */
 export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skeleton(inProps, ref) {
   const props = useDefaultProps("Skeleton", inProps);
   const {

@@ -75,6 +75,7 @@ export interface ThemeTokens {
   fontSizeXl: string;
   fontSize2xl: string;
   fontSize3xl: string;
+  fontSize4xl: string;
   fontSize: string;
   lineHeight: string;
   lineHeightTight: string;
@@ -208,6 +209,8 @@ export interface ThemeTokens {
   sizeXl: string;
   size2xl: string;
   size3xl: string;
+  columnMin: string;
+  edgeMix: string;
   breakpointSm: string;
   breakpointMd: string;
   breakpointLg: string;
@@ -293,6 +296,7 @@ export const TOKENS = {
   fontSizeXl: "--uir-font-size-xl",
   fontSize2xl: "--uir-font-size-2xl",
   fontSize3xl: "--uir-font-size-3xl",
+  fontSize4xl: "--uir-font-size-4xl",
   fontSize: "--uir-font-size",
   lineHeight: "--uir-line-height",
   lineHeightTight: "--uir-line-height-tight",
@@ -405,6 +409,8 @@ export const TOKENS = {
   sizeXl: "--uir-size-xl",
   size2xl: "--uir-size-2xl",
   size3xl: "--uir-size-3xl",
+  columnMin: "--uir-column-min",
+  edgeMix: "--uir-edge-mix",
   breakpointSm: "--uir-breakpoint-sm",
   breakpointMd: "--uir-breakpoint-md",
   breakpointLg: "--uir-breakpoint-lg",

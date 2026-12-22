@@ -34,7 +34,7 @@ const ELEMENTS: Record<TextVariant, "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6
   h6: "h6",
 };
 
-/**
+/*
  * Body text and headings.
  *
  * ```html
@@ -44,6 +44,27 @@ const ELEMENTS: Record<TextVariant, "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6
  * There is one element, not a wrapper around the caller's children. A wrapper would add a box for a
  * heading inside a `summary` to break out of, and would make the accessible name of the thing it
  * labels include the wrapper.
+ */
+
+/**
+ * Body text and headings in the library's type scale.
+ *
+ * **Use when** writing any paragraph or heading, so it follows the theme.
+ *
+ * **Use instead:** `SectionHeader` for a heading with a description and actions.
+ *
+ * **Note:** `variant` sets the look and the element: `h2` renders `<h2>`. Use `as` when the look
+ * and the heading level must differ.
+ *
+ * @example
+ * ```tsx
+ * import { Text } from "uireload/components/text";
+ *
+ * <>
+ *   <Text variant="h2">Billing</Text>
+ *   <Text tone="muted">Invoices are sent on the first of the month.</Text>
+ * </>;
+ * ```
  */
 export const Text = forwardRef<HTMLElement, TextProps>(function Text(inProps, ref) {
   const props = useDefaultProps("Text", inProps);

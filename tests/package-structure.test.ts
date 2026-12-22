@@ -371,6 +371,11 @@ describe("internal boundary", () => {
       const source = readFileSync(file, "utf8");
       const match = /from\s+"(\.\.\/[^"]*components\/[^"]+)"/.exec(source);
       expect(match, `${file} imports from another component: ${match?.[1]}`).toBeNull();
+      if (!/components.[^/\\]+.[^/\\]+$/.test(file) || /\.(?:stories|test)\.tsx?$/.test(file))
+        continue;
+      // A component may build on another, but only through its public `index.ts`.
+      const deep = /from\s+"(\.\.\/[a-z][^"/]*\/[^"]+)"/.exec(source);
+      expect(deep, `${file} reaches inside another component: ${deep?.[1]}`).toBeNull();
     }
   });
 });

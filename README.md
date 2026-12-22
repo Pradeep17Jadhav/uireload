@@ -235,6 +235,19 @@ For a tighter or roomier layout, set `data-uir-density="compact"` or `"comfortab
   [translations](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/i18n.md).
 - [Changelog](./CHANGELOG.md), including how to upgrade from 0.3.
 
+## Using it with AI coding agents
+
+The package includes docs written for coding agents, always at the version you have installed. Add this to
+your project's `AGENTS.md` (or `CLAUDE.md`, or your editor's rules file):
+
+```md
+This project uses the `uireload` component library. Before writing UI, read
+`node_modules/uireload/dist/docs/llms.txt`. It lists every component and when to use it, and links to a page
+with props, defaults and an example for each. Prefer it over what you remember.
+```
+
+The same descriptions and examples show up when you hover over a component in your editor.
+
 ## Browser support
 
 Current versions of Chrome, Edge, Firefox and Safari (Chrome and Edge 111+, Firefox 121+,

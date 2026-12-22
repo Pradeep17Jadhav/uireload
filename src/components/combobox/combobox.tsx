@@ -556,7 +556,28 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
 }
 
 /**
- * Combobox. Generic over the option type: pass any objects plus `getOptionLabel`.
+ * A text field that filters a list of options as the user types. Works with your own option
+ * objects.
+ *
+ * **Use when** the list is long, or the options come from a server.
+ *
+ * **Use instead:** `Select` for a short fixed list, `Textbox` for free text with no suggestions.
+ *
+ * **Note:** `value` and `onChange` carry the whole option object, or `null`. For options without
+ * `label` and `value`, pass `getOptionLabel` and `getOptionKey`. For server search, pass
+ * `filterOptions={(options) => options}` and fetch in `onInputChange`.
+ *
+ * @example
+ * ```tsx
+ * import { Combobox } from "uireload/components/combobox";
+ *
+ * const cities = [
+ *   { value: "pnq", label: "Pune" },
+ *   { value: "blr", label: "Bengaluru" },
+ * ];
+ *
+ * <Combobox label="City" options={cities} onChange={(city) => console.log(city?.value)} />;
+ * ```
  */
 export const Combobox = forwardRef(ComboboxInner) as unknown as (<T = ComboboxOption>(
   props: ComboboxProps<T>

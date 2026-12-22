@@ -13,7 +13,7 @@ import type { PartClassNames, PartSlotProps } from "../../types";
  *
  * A field's own ladder rather than the shared `Variant`, because the two axes are not the same question:
  * `Button`'s variant is about visual weight, and a field's is about the box's treatment plus where the
- * label sits. See `README.md`.
+ * label sits.
  */
 export type TextboxVariant = "simple" | "outlined" | "filled" | "regular";
 
@@ -66,11 +66,11 @@ export type TextboxPart =
 /**
  * Props specific to `Textbox`. Everything else comes from the native element.
  *
- * Deliberately absent, with reasons recorded in `README.md`:
+ * Deliberately absent, on purpose:
  *
- * - `color` / `error` — `tone` and `invalid` instead. See `README.md`.
+ * - `color` / `error` — `tone` and `invalid` instead.
  * - `sx`, `slots`, `classes`, `inputComponent`, `renderSuffix` — theme and override
- *   machinery this library deliberately rejects (`AGENTS.md` section 4). Per-part classes
+ *   machinery this library deliberately rejects. Per-part classes
  *   and attributes are `classNames` and `slotProps`.
  * - `margin: 'dense' | 'none'` — density is `[data-uir-density]` in this
  *   library, not a per-field prop.
@@ -93,9 +93,7 @@ export interface TextboxOwnProps {
    * and still the accessible name. The floating presentation is CSS only — there is no
    * second element and no `::before`/`::after` standing in for one.
    *
-   * A visible label that is not programmatically associated is invisible to a screen
-   * reader, so `id` is required for this to do anything useful. A development warning
-   * is logged when `label` is present without an `id`.
+   * It is tied to the control by `id`. One is generated when you do not pass your own.
    *
    * Not a `<legend>`: that belongs to a `fieldset`, and this is a single control.
    */
@@ -104,7 +102,7 @@ export interface TextboxOwnProps {
   /**
    * Text below the field: a hint, a format note, or the validation message.
    *
-   * Automatically announced through `aria-describedby` when an `id` is present. A
+   * Automatically announced through `aria-describedby`. A
    * consumer who passes their own `aria-describedby` keeps it; the two are not merged,
    * because guessing how to interleave two independent description lists is a worse
    * outcome than one predictable rule.
@@ -124,6 +122,8 @@ export interface TextboxOwnProps {
    *
    * Named for `aria-invalid` and the CSS `:invalid` pseudo-class rather than a boolean
    * `error`, so the prop, the attribute and the pseudo-class all say the same thing.
+   *
+   * @default false
    */
   invalid?: boolean | undefined;
 
@@ -136,8 +136,6 @@ export interface TextboxOwnProps {
 
   /**
    * Emphasis of the control's box, and where its label lives.
-   *
-   * @default "simple"
    *
    * Four values, and the axis they describe is a field's own rather than the shared button ladder.
    * `Button` asks how much visual weight a control carries; a field asks how its box is drawn *and*
@@ -152,6 +150,8 @@ export interface TextboxOwnProps {
    * `ghost`, `outline` and `solid` were the previous values. `outline` became `simple`. `ghost` and
    * `solid` are deliberately not retained as aliases: a deprecated name that still renders is a second
    * thing to keep in step, with nobody to thank for it.
+   *
+   * @default "simple"
    */
   variant?: TextboxVariant | undefined;
 
@@ -166,6 +166,8 @@ export interface TextboxOwnProps {
    * Not actionable. Rendered with the native `disabled` attribute, so it is out of the
    * tab order and omitted from form submission, and styled with `opacity` so a tooltip
    * can still explain why.
+   *
+   * @default false
    */
   disabled?: boolean | undefined;
 
@@ -173,6 +175,8 @@ export interface TextboxOwnProps {
    * Focusable and selectable, but not editable. Rendered with the native `readonly`
    * attribute: unlike `disabled`, a read-only field is still submitted with the form and
    * is still announced as a field.
+   *
+   * @default false
    */
   readOnly?: boolean | undefined;
 
@@ -182,10 +186,12 @@ export interface TextboxOwnProps {
    *
    * Adds a visually hidden "Required" from the i18n catalog to the label. The asterisk
    * beside it is `aria-hidden`, so a screen reader hears the word rather than the symbol.
+   *
+   * @default false
    */
   required?: boolean | undefined;
 
-  /** Fills the width of the containing block. */
+  /** Fills the width of the containing block. @default false */
   fullWidth?: boolean | undefined;
 
   /**
@@ -193,6 +199,8 @@ export interface TextboxOwnProps {
    *
    * `type` does not apply and is dropped rather than silently forwarded, because a
    * `type` on a `<textarea>` is not a valid attribute.
+   *
+   * @default false
    */
   multiline?: boolean | undefined;
 
@@ -213,6 +221,8 @@ export interface TextboxOwnProps {
   /**
    * Keep the helper row's height even when there is no `helperText`, so a message
    * appearing on validation does not push the form down.
+   *
+   * @default false
    */
   reserveHelperSpace?: boolean | undefined;
 
@@ -297,7 +307,7 @@ export interface TextboxOwnProps {
  * every `on*` handler behave exactly as they do on a bare `<input>`.
  *
  * `className` and `style` are excluded because the library's contract is that they
- * always land on the component root (`src/components/README.md`).
+ * always land on the component root.
  *
  * Known narrowing, recorded rather than hidden: in `multiline` mode the textarea
  * receives the subset of these it supports, and the numeric-input attributes `min`,

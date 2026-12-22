@@ -14,7 +14,10 @@ describe("FeatureList", () => {
     expect(screen.getByRole("list")).toHaveAttribute("data-layout", layout);
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(2);
-    expect(screen.getByTestId("icon").parentElement).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByTestId("icon").closest(".uir-avatar")).toHaveAttribute(
+      "aria-hidden",
+      "true"
+    );
     expect(container.querySelectorAll(".uir-feature-list__description")).toHaveLength(1);
     expect(container.querySelectorAll("li.uir-tile")).toHaveLength(layout === "card" ? 2 : 0);
   });

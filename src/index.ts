@@ -57,10 +57,20 @@ export {
 
 /* ------------------------------------------------------------ components --- */
 export { Button } from "./components/button";
-export type { ButtonProps, ButtonOwnProps, ButtonType } from "./components/button";
+export type {
+  ButtonProps,
+  ButtonOwnProps,
+  ButtonType,
+  ButtonComponent,
+  ButtonPart,
+} from "./components/button";
 
 export { IconButton } from "./components/icon-button";
-export type { IconButtonProps, IconButtonOwnProps } from "./components/icon-button";
+export type {
+  IconButtonProps,
+  IconButtonOwnProps,
+  IconButtonComponent,
+} from "./components/icon-button";
 
 export { ToggleButton } from "./components/toggle-button";
 export type {
@@ -195,7 +205,12 @@ export { Navbar } from "./components/navbar";
 export type { NavbarProps, NavbarOwnProps, NavbarItem } from "./components/navbar";
 
 export { Skeleton } from "./components/skeleton";
-export type { SkeletonProps, SkeletonOwnProps, SkeletonVariant } from "./components/skeleton";
+export type {
+  SkeletonProps,
+  SkeletonOwnProps,
+  SkeletonVariant,
+  SkeletonRow,
+} from "./components/skeleton";
 
 /*
  * The two busy indicators, split by whether the amount of work is knowable.
@@ -231,6 +246,7 @@ export type {
   StepperOwnProps,
   StepperNavigation,
   StepperStep,
+  StepperLabelPlacement,
 } from "./components/stepper";
 
 /* ---------------------------------------------------------- foundations --- */
@@ -372,22 +388,31 @@ export type {
   TableSectionProps,
   TableSortDirection,
   TableSortLabelProps,
+  TableCellOwnProps,
+  TableOwnProps,
 } from "./components/table";
 
 export { Grid } from "./components/grid";
-export type { GridBreakpoint, GridProps, GridSize, GridSpacing, GridSpan } from "./components/grid";
+export type {
+  GridBreakpoint,
+  GridProps,
+  GridSize,
+  GridSpacing,
+  GridSpan,
+  GridOwnProps,
+} from "./components/grid";
 
 export { Stack } from "./components/stack";
-export type { StackProps } from "./components/stack";
+export type { StackProps, StackOwnProps } from "./components/stack";
 
 export { Container } from "./components/container";
-export type { ContainerProps, ContainerWidth } from "./components/container";
+export type { ContainerProps, ContainerWidth, ContainerOwnProps } from "./components/container";
 
 export { Box } from "./components/box";
-export type { BoxProps, BoxSpace } from "./components/box";
+export type { BoxProps, BoxSpace, BoxOwnProps } from "./components/box";
 
 export { Collapse } from "./components/collapse";
-export type { CollapseProps } from "./components/collapse";
+export type { CollapseProps, CollapseOwnProps } from "./components/collapse";
 
 export {
   List,
@@ -404,6 +429,10 @@ export type {
   ListItemTextProps,
   ListProps,
   ListSubheaderProps,
+  ListItemButtonOwnProps,
+  ListItemOwnProps,
+  ListItemTextOwnProps,
+  ListOwnProps,
 } from "./components/list";
 
 /* ---------------------------------------------------- secondary components --- */

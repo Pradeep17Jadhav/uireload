@@ -1,15 +1,35 @@
 /**
- * PageFooter: brand, columns of links and a last row, at the bottom of a site. Built on `Text` and
- * `Link`.
+ * PageFooter: brand, columns of links and a last row, at the bottom of a site. Built on `List`,
+ * `Link` and `Text`.
  */
 
 import { forwardRef } from "react";
 import { BASE_MESSAGES, resolveMessage } from "../../i18n";
 import { cx, isRenderable, useDefaultProps } from "../../internal";
 import { Link } from "../link";
+import { List, ListItem } from "../list";
 import { Text } from "../text";
 import type { PageFooterProps } from "./page-footer.types";
 
+/**
+ * The bottom of a site: brand, columns of links and a last row.
+ *
+ * **Use when** ending a page. Use it once, as the last element.
+ *
+ * **Use instead:** `Navbar` for the main navigation.
+ *
+ * @example
+ * ```tsx
+ * import { PageFooter } from "uireload/components/page-footer";
+ *
+ * <PageFooter
+ *   brand="Acme"
+ *   description="Project planning for small teams."
+ *   groups={[{ title: "Help", links: [{ label: "Setup guide", href: "/guide" }] }]}
+ *   bottomStart="© Acme"
+ * />;
+ * ```
+ */
 export const PageFooter = forwardRef<HTMLElement, PageFooterProps>(
   function PageFooter(inProps, ref) {
     const {
@@ -69,13 +89,15 @@ export const PageFooter = forwardRef<HTMLElement, PageFooterProps>(
                     >
                       {group.title}
                     </Text>
-                    <ul
+                    <List
+                      marker="none"
+                      disablePadding
                       // Safari drops the list role from a list with no markers, so it is stated.
                       role="list"
                       className={cx("uir-page-footer__links", classNames?.links)}
                     >
                       {group.links.map(({ id, label: text, ...link }, index) => (
-                        <li key={id ?? index}>
+                        <ListItem key={id ?? index} disablePadding>
                           <Link
                             {...link}
                             as={linkComponent}
@@ -86,9 +108,9 @@ export const PageFooter = forwardRef<HTMLElement, PageFooterProps>(
                           >
                             {text}
                           </Link>
-                        </li>
+                        </ListItem>
                       ))}
-                    </ul>
+                    </List>
                   </div>
                 ))}
               </nav>

@@ -6,6 +6,26 @@ import { Children, Fragment, forwardRef, isValidElement } from "react";
 import { cx, useDefaultProps } from "../../internal";
 import type { StackProps } from "./stack.types";
 
+/**
+ * Places children in one row or column with an even gap.
+ *
+ * **Use when** spacing buttons, fields or cards. This is the default choice for simple layout.
+ *
+ * **Use instead:** `Grid` for columns that change with the screen, `Box` for one element.
+ *
+ * **Note:** `spacing` defaults to `0`. A number is a multiple of `--uir-space`.
+ *
+ * @example
+ * ```tsx
+ * import { Button } from "uireload/components/button";
+ * import { Stack } from "uireload/components/stack";
+ *
+ * <Stack direction="row" spacing={2} alignItems="center">
+ *   <Button>Cancel</Button>
+ *   <Button variant="solid">Save</Button>
+ * </Stack>;
+ * ```
+ */
 export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(inProps, ref) {
   const {
     direction = "column",

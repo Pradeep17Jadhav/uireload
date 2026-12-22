@@ -20,6 +20,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import {
   composeHandlers,
+  useSafeId,
   cx,
   useControllableState,
   useRovingFocus,
@@ -94,7 +95,7 @@ function flatten(items: readonly SelectItem[]): FlatOption[] {
   return out;
 }
 
-/**
+/*
  * A dropdown list.
  *
  * ```html
@@ -112,11 +113,38 @@ function flatten(items: readonly SelectItem[]): FlatOption[] {
  * </div>
  * ```
  */
+
+/**
+ * A dropdown list for choosing one value, or several with `multiple`.
+ *
+ * **Use when** there are about five to fifteen known options and no need to type.
+ *
+ * **Use instead:** `Combobox` when the list is long or searched, `RadioGroup` for a few options,
+ * `Menu` for actions.
+ *
+ * **Note:** Options are data in `options`, not children. `onChange` receives the value, not an
+ * event.
+ *
+ * @example
+ * ```tsx
+ * import { Select } from "uireload/components/select";
+ *
+ * <Select
+ *   label="Country"
+ *   placeholder="Choose a country"
+ *   options={[
+ *     { value: "in", label: "India" },
+ *     { value: "jp", label: "Japan" },
+ *   ]}
+ *   onChange={(value) => console.log(value)}
+ * />;
+ * ```
+ */
 export function Select(inProps: SelectProps) {
   const field = useFieldContext();
   const props = useDefaultProps("Select", inProps);
   const {
-    id = field?.id,
+    id: idProp,
     label,
     options,
     multiple = false,
@@ -149,6 +177,14 @@ export function Select(inProps: SelectProps) {
     ref,
     ...rest
   } = props;
+
+  // A label and a description are both tied to the control by id, so there is always one when either is
+  // given. `useSafeId` keeps it usable in a CSS selector.
+  const generatedId = useSafeId("uir-select");
+  const id =
+    idProp ??
+    field?.id ??
+    (isRenderable(label) || isRenderable(helperText) ? generatedId : undefined);
 
   const flat = useMemo(() => flatten(options), [options]);
 
@@ -614,15 +650,7 @@ export function Select(inProps: SelectProps) {
   useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
 
-    if (id === undefined) {
-      if (hasLabel) {
-        console.warn(
-          "Select: `label` was passed without an `id`, so the visible label is not associated " +
-            "with the trigger and the listbox has no accessible name. Pass an `id`."
-        );
-      }
-      return;
-    }
+    if (id === undefined) return;
 
     if (!hasLabel && restAriaLabel === undefined && restAriaLabelledBy === undefined) {
       console.warn(

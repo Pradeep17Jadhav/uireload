@@ -2,17 +2,17 @@
 
 The bottom of a site: brand, columns of links and a last row.
 
-A secondary component: built on `Text` and `Link`.
+A secondary component: built on `List`, `Link` and `Text`.
 
 ```tsx
 <PageFooter
-  brand="Gloomp"
-  description="Small tools that stay on your computer."
+  brand="Acme"
+  description="Project planning for small teams."
   groups={[
     { title: "Help", links: [{ label: "Setup guide", href: "/guide" }] },
     { title: "Legal", links: [{ label: "Privacy", href: "/privacy" }] },
   ]}
-  bottomStart="© 2026 Gloomp"
+  bottomStart="© Acme"
 />
 ```
 

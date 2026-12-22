@@ -17,6 +17,31 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
+/**
+ * A list of rows: text, icons, links or actions, on real `<ul>` or `<ol>` markup.
+ *
+ * **Use when** showing settings, contacts or files, or plain bullets with `marker="disc"`.
+ *
+ * **Use instead:** `Table` when rows have several columns, `Menu` for a dropdown of actions,
+ * `CheckList` for ticked points.
+ *
+ * **Note:** Put `ListItem`s inside it. For a clickable row, put a `ListItemButton` inside a
+ * `ListItem` with `disablePadding`.
+ *
+ * @example
+ * ```tsx
+ * import { List, ListItem, ListItemText } from "uireload/components/list";
+ *
+ * <List>
+ *   <ListItem divider>
+ *     <ListItemText primary="Ada Lovelace" secondary="Owner" />
+ *   </ListItem>
+ *   <ListItem>
+ *     <ListItemText primary="Alan Turing" secondary="Editor" />
+ *   </ListItem>
+ * </List>;
+ * ```
+ */
 export const List = forwardRef<HTMLElement, ListProps>(function List(inProps, ref) {
   const {
     dense = false,
@@ -44,6 +69,23 @@ export const List = forwardRef<HTMLElement, ListProps>(function List(inProps, re
   );
 });
 
+/**
+ * One row of a `List`. Renders `<li>`.
+ *
+ * **Use when** adding a row to a `List`. `secondaryAction` holds a control at the end of it.
+ *
+ * @example
+ * ```tsx
+ * import { List, ListItem, ListItemText } from "uireload/components/list";
+ * import { Switch } from "uireload/components/switch";
+ *
+ * <List>
+ *   <ListItem secondaryAction={<Switch aria-label="Wi-Fi" defaultChecked />}>
+ *     <ListItemText primary="Wi-Fi" />
+ *   </ListItem>
+ * </List>;
+ * ```
+ */
 export const ListItem = forwardRef<HTMLElement, ListItemProps>(function ListItem(
   {
     secondaryAction,
@@ -73,6 +115,25 @@ export const ListItem = forwardRef<HTMLElement, ListItemProps>(function ListItem
   );
 });
 
+/**
+ * Makes a whole `List` row clickable: a button, or a link with `href`.
+ *
+ * **Use when** the row opens or selects something. Put it inside a `ListItem` with
+ * `disablePadding`.
+ *
+ * @example
+ * ```tsx
+ * import { List, ListItem, ListItemButton, ListItemText } from "uireload/components/list";
+ *
+ * <List>
+ *   <ListItem disablePadding>
+ *     <ListItemButton href="/inbox" selected>
+ *       <ListItemText primary="Inbox" />
+ *     </ListItemButton>
+ *   </ListItem>
+ * </List>;
+ * ```
+ */
 export const ListItemButton = forwardRef<HTMLElement, ListItemButtonProps>(function ListItemButton(
   {
     selected = false,
@@ -116,6 +177,27 @@ export const ListItemButton = forwardRef<HTMLElement, ListItemButtonProps>(funct
   );
 });
 
+/**
+ * The icon column at the start of a `List` row.
+ *
+ * **Use when** a row starts with an icon. Put it before `ListItemText`, so the text of every row
+ * lines up.
+ *
+ * @example
+ * ```tsx
+ * import { List, ListItem, ListItemIcon, ListItemText } from "uireload/components/list";
+ * import HomeOutlined from "uireload/icons/HomeOutlined";
+ *
+ * <List>
+ *   <ListItem>
+ *     <ListItemIcon>
+ *       <HomeOutlined />
+ *     </ListItemIcon>
+ *     <ListItemText primary="Home" />
+ *   </ListItem>
+ * </List>;
+ * ```
+ */
 export const ListItemIcon = forwardRef<HTMLSpanElement, ListItemIconProps>(function ListItemIcon(
   { className, ...rest },
   ref
@@ -125,6 +207,23 @@ export const ListItemIcon = forwardRef<HTMLSpanElement, ListItemIconProps>(funct
   );
 });
 
+/**
+ * The text of a `List` row: a main line and an optional second one.
+ *
+ * **Use when** a row has text. Put it inside `ListItem` or `ListItemButton`. `inset` lines it up
+ * with rows that have an icon.
+ *
+ * @example
+ * ```tsx
+ * import { List, ListItem, ListItemText } from "uireload/components/list";
+ *
+ * <List>
+ *   <ListItem>
+ *     <ListItemText primary="Invoice 1042" secondary="Paid on 3 March" />
+ *   </ListItem>
+ * </List>;
+ * ```
+ */
 export const ListItemText = forwardRef<HTMLDivElement, ListItemTextProps>(function ListItemText(
   { primary, secondary, inset = false, className, children, ...rest },
   ref
@@ -142,6 +241,22 @@ export const ListItemText = forwardRef<HTMLDivElement, ListItemTextProps>(functi
   );
 });
 
+/**
+ * A heading row for a `List`.
+ *
+ * **Use when** naming a list or a group in it, through the `subheader` prop.
+ *
+ * @example
+ * ```tsx
+ * import { List, ListItem, ListItemText, ListSubheader } from "uireload/components/list";
+ *
+ * <List subheader={<ListSubheader>Today</ListSubheader>}>
+ *   <ListItem>
+ *     <ListItemText primary="Stand-up at 10:00" />
+ *   </ListItem>
+ * </List>;
+ * ```
+ */
 export const ListSubheader = forwardRef<HTMLElement, ListSubheaderProps>(function ListSubheader(
   { sticky = false, className, ...rest },
   ref
@@ -150,7 +265,6 @@ export const ListSubheader = forwardRef<HTMLElement, ListSubheaderProps>(functio
     <li
       {...rest}
       ref={ref as React.Ref<HTMLLIElement>}
-      role="presentation"
       className={cx("uir-list__subheader", className)}
       data-sticky={sticky ? "" : undefined}
     />

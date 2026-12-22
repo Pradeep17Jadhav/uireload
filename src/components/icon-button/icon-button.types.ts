@@ -36,10 +36,10 @@ export interface IconButtonOwnProps {
    */
   size?: Size | undefined;
 
-  /** Not actionable, and out of the tab order. */
+  /** Not actionable, and out of the tab order. @default false */
   disabled?: boolean | undefined;
 
-  /** Shows a busy indicator and blocks interaction. */
+  /** Shows a busy indicator and blocks interaction. @default false */
   loading?: boolean | undefined;
 
   /**
@@ -80,6 +80,8 @@ export type IconButtonProps<C extends ElementType = "button"> = IconButtonOwnPro
    *
    * Present for parity with `Button`. There is no label, so `submit` is only meaningful when
    * the consumer also sets `aria-label`.
+   *
+   * @default "button"
    */
   type?: "button" | "submit" | "reset" | undefined;
 } & Omit<ComponentPropsWithoutRef<C>, keyof IconButtonOwnProps | "as" | "type">;

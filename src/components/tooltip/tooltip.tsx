@@ -55,6 +55,26 @@ function toOverlay(placement: TooltipPlacement): OverlayPlacement {
   }
 }
 
+/**
+ * A few words that appear when the user hovers over or focuses something.
+ *
+ * **Use when** a short term, status or value needs a hint that is not essential.
+ *
+ * **Use instead:** `Popover` for links, buttons or longer content. Never put information there
+ * that the user must have.
+ *
+ * **Note:** `children` is the thing being described and `label` is the tooltip's text. The
+ * trigger is wrapped in a focusable `<span>`, so it suits plain text better than a control.
+ *
+ * @example
+ * ```tsx
+ * import { Tooltip } from "uireload/components/tooltip";
+ *
+ * <Tooltip label="Updated every five minutes">
+ *   <span>Live prices</span>
+ * </Tooltip>;
+ * ```
+ */
 export function Tooltip(inProps: TooltipProps) {
   const props = useDefaultProps("Tooltip", inProps);
   const {

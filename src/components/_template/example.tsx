@@ -33,10 +33,27 @@ import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { ExampleProps } from "./example.types";
 
-/**
+/*
  * Placeholder root. Replace the element and the `role` with whatever the WAI-ARIA
  * APG pattern for this component requires. If the pattern calls for no role, do
  * not add one.
+ */
+
+/**
+ * One sentence that says what it is.
+ *
+ * **Use when** the situation it is for.
+ *
+ * **Use instead:** the component people confuse it with, and when that one is right.
+ *
+ * **Note:** anything that is easy to get wrong.
+ *
+ * @example
+ * ```tsx
+ * import { Example } from "uireload/components/example";
+ *
+ * <Example>Content</Example>;
+ * ```
  */
 export const Example = forwardRef<HTMLDivElement, ExampleProps>(function Example(
   {

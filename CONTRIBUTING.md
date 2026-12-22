@@ -22,6 +22,9 @@ npm run sync:exports
 npm run storybook
 ```
 
+For a ready-made block built from existing components, read "Primary and secondary components" in
+`src/components/README.md` first.
+
 Then work through the definition of done in `src/components/README.md`. Every styled part
 gets a `uir-thing__part` class and an entry in a `ThingPart` union for `classNames`; every
 visual state is a documented `data-*` attribute.
@@ -49,7 +52,11 @@ These are checked in CI, not left to review:
 | No runtime style injection                       | `tests/conventions.test.ts`          |
 | No CSS imported from JavaScript                  | `tests/conventions.test.ts`          |
 | Component CSS in `@layer uireload.components`    | `scripts/bundle-css.mjs`             |
-| No cross-component imports                       | `tests/package-structure.test.ts`    |
+| Imports between components only as `../<name>`   | `tests/package-structure.test.ts`    |
+| Secondary components: primaries and tokens only  | `tests/secondary-components.test.ts` |
+| Comments: summary, "Use when", working example   | `tests/agent-docs.test.ts`           |
+| Every prop described                             | `tests/agent-docs.test.ts`           |
+| Nothing published names a reference library      | `tests/published-content.test.ts`    |
 | `src/internal` not exported publicly             | `tests/package-structure.test.ts`    |
 | No DOM access during render                      | `tests/ssr.test.tsx`                 |
 | Subpaths resolve from ESM, CJS, node16, bundler  | `tests/published-package.test.ts`    |
@@ -66,6 +73,9 @@ component implements, and the `--uir-*` token layer in `src/theme/tokens.css` is
 structural rather than aspirational. `button`, `textbox` and `select` are good reference
 implementations of the 0.4.0 conventions: parts, `classNames`, component variables and
 `data-*` state.
+
+Copy nothing: no CSS, markup, wording or design values from another library, an application or a screenshot.
+They show what is needed; the design, the tokens and the code are our own.
 
 ## Releasing
 
@@ -165,6 +175,7 @@ A component is done when:
    high-contrast.
 4. `README.md` documents props, keyboard support, the CSS contract (parts, `data-*`
    attributes, component variables) and the `classNames` parts.
+   The comment above the component has a summary, "Use when" and an example, and every prop is described.
 5. `axe` reports zero violations.
 6. No new runtime dependency.
 7. Under its size budget.

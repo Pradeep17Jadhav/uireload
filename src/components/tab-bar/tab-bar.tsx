@@ -32,6 +32,30 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
+/**
+ * Tabs that switch between panels in the same place.
+ *
+ * **Use when** one thing has a few equal views: overview, activity, settings.
+ *
+ * **Use instead:** `Navbar` for links to pages, `Stepper` for steps in order,
+ * `ToggleButtonGroup` for a filter with no panels.
+ *
+ * **Note:** Tabs are data in `items`, with the content in each item's `panel`.
+ *
+ * @example
+ * ```tsx
+ * import { TabBar } from "uireload/components/tab-bar";
+ *
+ * <TabBar
+ *   label="Project"
+ *   defaultValue="overview"
+ *   items={[
+ *     { value: "overview", label: "Overview", panel: "Everything at a glance." },
+ *     { value: "activity", label: "Activity", panel: "What changed this week." },
+ *   ]}
+ * />;
+ * ```
+ */
 export function TabBar(inProps: TabBarProps) {
   const props = useDefaultProps("TabBar", inProps);
   const {

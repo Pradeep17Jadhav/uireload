@@ -63,7 +63,7 @@ export interface PopoverOwnProps {
    */
   open?: boolean | undefined;
 
-  /** Initial state when uncontrolled. */
+  /** Initial state when uncontrolled. @default false */
   defaultOpen?: boolean | undefined;
 
   /** Called whenever the component intends to change `open`. */
@@ -225,6 +225,8 @@ export interface PopoverOwnProps {
    *
    * A visual affordance only; it is `aria-hidden` and carries no meaning a screen reader
    * needs.
+   *
+   * @default false
    */
   arrow?: boolean | undefined;
 
@@ -266,6 +268,7 @@ export interface PopoverOwnProps {
  * reports a rect.
  */
 export interface PopoverVirtualAnchor {
+  /** Returns the box to place the popover beside. */
   getBoundingClientRect: () => DOMRect;
 }
 

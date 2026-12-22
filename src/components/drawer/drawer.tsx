@@ -36,6 +36,35 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
+/**
+ * A panel that slides in from an edge of the screen.
+ *
+ * **Use when** showing filters, details or navigation without leaving the page.
+ *
+ * **Use instead:** `Dialog` for a short decision, `Popover` for content beside a control.
+ *
+ * **Note:** Set `modal` when the page behind must be blocked; it is off by default. `placement`
+ * is logical (`inline-end` is the right edge in English).
+ *
+ * @example
+ * ```tsx
+ * import { useState } from "react";
+ * import { Button } from "uireload/components/button";
+ * import { Drawer } from "uireload/components/drawer";
+ *
+ * function Filters() {
+ *   const [open, setOpen] = useState(false);
+ *   return (
+ *     <>
+ *       <Button onClick={() => setOpen(true)}>Filters</Button>
+ *       <Drawer open={open} onClose={() => setOpen(false)} title="Filters" placement="inline-end">
+ *         Filter controls go here.
+ *       </Drawer>
+ *     </>
+ *   );
+ * }
+ * ```
+ */
 export function Drawer(inProps: DrawerProps) {
   const props = useDefaultProps("Drawer", inProps);
   const {

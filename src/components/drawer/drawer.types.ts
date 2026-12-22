@@ -36,6 +36,8 @@ export interface DrawerOwnProps {
    *
    * Present for the same reason as on every other component with an open state: an uncontrolled
    * drawer that can only be opened by passing `open` is not uncontrolled at all.
+   *
+   * @default false
    */
   defaultOpen?: boolean | undefined;
 
@@ -58,17 +60,15 @@ export interface DrawerOwnProps {
   /**
    * Which edge the drawer slides in from.
    *
-   * @default "inline-start"
-   *
    * Logical rather than `left` / `right`: a navigation drawer belongs on the side the reading direction
    * starts from, which is `inline-start` in both scripts without a second prop.
+   *
+   * @default "inline-start"
    */
   placement?: "inline-start" | "inline-end" | "block-start" | "block-end" | undefined;
 
   /**
    * Whether the page beside the drawer stays usable.
-   *
-   * @default false
    *
    * False by default: `modal` is a focus trap and a scroll lock, and both are a real cost to impose
    * on a page. A navigation drawer that traps focus is worse than one that does not, because the user
@@ -76,6 +76,8 @@ export interface DrawerOwnProps {
    *
    * True for the case that genuinely needs it — a destructive confirmation panel, or a filter panel
    * that must be finished with before anything else happens.
+   *
+   * @default false
    */
   modal?: boolean | undefined;
 
@@ -123,24 +125,24 @@ export interface DrawerOwnProps {
   /**
    * Whether clicking the backdrop dismisses.
    *
-   * @default true
-   *
    * Only when `modal`. A non-modal drawer has no backdrop to click, so the prop is inert without one —
    * and inert props are recorded rather than silently accepted.
+   *
+   * @default true
    */
   dismissOnBackdropClick?: boolean | undefined;
 
-  /** Not actionable as a whole. */
+  /** Not actionable as a whole. @default false */
   disabled?: boolean | undefined;
 
   /**
    * Which element receives focus when the drawer opens.
    *
-   * @default "first"
-   *
    * `first` is the first focusable thing inside, or the drawer itself if there is none — a drawer
    * whose first focusable element is the close control is correct, and one that focuses the backdrop
    * is not.
+   *
+   * @default "first"
    */
   initialFocus?: "first" | "container" | "none" | undefined;
 

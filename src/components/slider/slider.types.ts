@@ -106,7 +106,7 @@ export interface SliderOwnProps {
    */
   marks?: readonly SliderMark[] | undefined;
 
-  /** Whether the marks are drawn as tick marks only, without labels. */
+  /** Whether the marks are drawn as tick marks only, without labels. @default true */
   showLabels?: boolean | undefined;
 
   /**
@@ -120,12 +120,12 @@ export interface SliderOwnProps {
   /**
    * Show a bubble with the current value while dragging or focused.
    *
-   * @default "off"
-   *
    * Deliberately off. A permanently visible value label duplicates what assistive technology
    * already announces and what the `aria-valuenow` attribute already carries, so it is noise for
    * most users. It exists for the case where the value is not otherwise visible — a bare slider in
    * a colour-picker strip, say.
+   *
+   * @default "off"
    */
   valueLabelDisplay?: "auto" | "on" | "off" | undefined;
 
@@ -148,7 +148,7 @@ export interface SliderOwnProps {
    */
   track?: "normal" | "inverted" | undefined;
 
-  /** Not actionable. Native `disabled` on every thumb, so all of them leave the tab order. */
+  /** Not actionable. Native `disabled` on every thumb, so all of them leave the tab order. @default false */
   disabled?: boolean | undefined;
 
   /** Advisory intent of the filled track. @default "primary" */
@@ -160,11 +160,11 @@ export interface SliderOwnProps {
   /**
    * Whether to snap to the nearest step while dragging.
    *
-   * @default true
-   *
    * On, because the pointer cannot be placed at exactly `step * 3` and a slider that reports
    * `37.4821` for a stepped control is reporting noise. Off is for a genuinely continuous control,
    * which is what `step={null}` is for.
+   *
+   * @default true
    */
   snapToStep?: boolean | undefined;
 

@@ -13,6 +13,26 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
+/**
+ * A message in the page that stays until it is dealt with.
+ *
+ * **Use when** a form failed, a service is down, a trial is ending.
+ *
+ * **Use instead:** `Snackbar` for a passing confirmation, `Dialog` when an answer is needed, a
+ * field's `helperText` for one wrong field.
+ *
+ * **Note:** It does not hide itself. With `dismissible`, remove it from your own state in
+ * `onDismiss`.
+ *
+ * @example
+ * ```tsx
+ * import { Alert } from "uireload/components/alert";
+ *
+ * <Alert tone="danger" title="Payment failed" urgency="assertive">
+ *   Your card was declined. Try another one.
+ * </Alert>;
+ * ```
+ */
 export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(inProps, ref) {
   const props = useDefaultProps("Alert", inProps);
   const {

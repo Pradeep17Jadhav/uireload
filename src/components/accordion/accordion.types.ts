@@ -56,8 +56,6 @@ export interface AccordionOwnPropsBase {
   /**
    * Whether one panel at a time may be open, or several.
    *
-   * @default "single"
-   *
    * Declared **only** on the two selection branches below, never here. A discriminant that also appears in
    * the shared base intersects with itself, and the result stops narrowing when the props are spread into a
    * component — which is exactly what a Storybook args object or a consumer's wrapper does. The wrong
@@ -65,28 +63,30 @@ export interface AccordionOwnPropsBase {
    *
    * The practical effect of getting this wrong is that `<Accordion {...args} />` stops compiling, so this is
    * a real constraint on the type, not a stylistic one.
+   *
+   * @default "single"
    */
 
   /**
    * May the open panel be closed, leaving nothing open?
    *
-   * @default true
-   *
    * Only meaningful in `"single"` mode. Set it to `false` for a wizard-style
    * accordion where exactly one panel is always open; the open header then
    * reports `aria-disabled` rather than becoming inert, so it stays focusable and
    * keeps its place in the tab sequence.
+   *
+   * @default true
    */
   allowAllClosed?: boolean | undefined;
 
   /**
    * Heading level for the header elements.
    *
-   * @default 3
-   *
    * The header must be a heading so the panel structure is navigable by heading.
    * The level is a prop because the correct value depends on the page's outline,
    * which the library cannot know.
+   *
+   * @default 3
    */
   headingLevel?: AccordionHeadingLevel | undefined;
 
@@ -99,15 +99,15 @@ export interface AccordionOwnPropsBase {
   /**
    * Render a panel's content only once it has been opened at least once.
    *
-   * @default false
-   *
    * Collapsed panels already cost nothing in the tab sequence or the
    * accessibility tree. This is about render cost for expensive content — a chart
    * per panel — not about hiding.
+   *
+   * @default false
    */
   lazy?: boolean | undefined;
 
-  /** Disables every item. */
+  /** Disables every item. @default false */
   disabled?: boolean | undefined;
 
   /** Merged onto the component root, never onto a header. */
@@ -124,6 +124,7 @@ export interface AccordionOwnPropsBase {
 }
 
 export interface AccordionSingleSelectionProps {
+  /** At most one section open. @default "single" @default "single" */
   selectionMode?: "single" | undefined;
 
   /**
@@ -142,6 +143,7 @@ export interface AccordionSingleSelectionProps {
 }
 
 export interface AccordionMultipleSelectionProps {
+  /** Any number of sections open. */
   selectionMode: "multiple";
 
   /** The open items' ids. `undefined` means uncontrolled. */

@@ -31,45 +31,45 @@ export interface AlertOwnProps {
   /**
    * What the alert is about.
    *
-   * @default derived: "alert" for `tone="danger"`, "status" otherwise
-   *
    * `alert` for `urgency="assertive"`, `status` for `polite`.
    *
    * This is not a stylistic choice. `role="alert"` is an implicit `aria-live="assertive"` region and
    * `role="status"` is `polite`, so the role and the urgency are the same fact stated twice — and a
    * component that let them disagree would produce an error banner that waits its turn to be read.
+   *
+   * @default derived: "alert" for `tone="danger"`, "status" otherwise
    */
   role?: "alert" | "status" | undefined;
 
   /**
    * Whether the message interrupts.
    *
-   * @default "polite"
-   *
    * `assertive` for `tone="danger"` — the one tone here that means "this will cost you" — and `polite`
    * for everything else. Assertive interrupts a screen reader mid-sentence, which is only worth it for
    * something the user must know about immediately.
+   *
+   * @default "polite"
    */
   urgency?: AlertUrgency | undefined;
 
   /**
    * Advisory intent.
    *
-   * @default "info"
-   *
    * Every library tone. `info`, `success`, `warning` and `danger` each draw their own glyph shape
    * (a circled "i", a circled tick, a triangle, an octagon), so the status does not depend on
    * colour alone. `primary` and `secondary` take the information glyph; `neutral` takes none.
+   *
+   * @default "info"
    */
   tone?: Tone | undefined;
 
   /**
    * How loud it looks.
    *
-   * @default "soft"
-   *
    * `soft` is the tone's pale fill, `outlined` a tone border on the surface, `solid` a filled tone. A page of solid
    * alerts is a page of stop signs, so solid is for the one thing that is actually wrong.
+   *
+   * @default "soft"
    */
   variant?: AlertVariant | undefined;
 
@@ -84,10 +84,10 @@ export interface AlertOwnProps {
   /**
    * Which heading level the title uses.
    *
-   * @default "h3"
-   *
    * `h3` by default because an alert is nested inside a section and should not outrank it. A consumer
    * with a different document outline sets it.
+   *
+   * @default "h3"
    */
   titleLevel?: "h2" | "h3" | "h4" | "h5" | "h6" | undefined;
 
@@ -97,11 +97,11 @@ export interface AlertOwnProps {
   /**
    * Whether a dismiss control is shown.
    *
-   * @default false
-   *
    * Off by default. An alert that dismisses itself is a message the user can lose, and an alert is
    * almost always information they need to still have. The close control is for the ones that really
    * are dismissible.
+   *
+   * @default false
    */
   dismissible?: boolean | undefined;
 

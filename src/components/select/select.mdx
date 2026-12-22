@@ -38,7 +38,7 @@ A dropdown list: a button that opens a listbox in a popover. Use it when the use
 - Set `multiple` to choose several values: `value` and `defaultValue` are string arrays, `onChange` receives a `string[]`, the list stays open while choosing (`closeOnSelect` defaults to `!multiple`), each option shows a drawn check square, and the listbox gets `aria-multiselectable`.
 - `renderValue` customizes the trigger content: it receives the selected `SelectOption` (or `undefined`) in single mode, or the selected `SelectOption[]` in option order in multiple mode.
 - `placeholder` defaults to `"Select an option"` and is shown when nothing is selected. `helperText` is wired to `aria-describedby`.
-- `label` renders a visible `<label for>` above the trigger; it needs an `id` to bind and to serve as the `aria-labelledby` target. A development warning fires when `label` has no `id`, or when there is no accessible name at all.
+- `label` renders a visible `<label for>` above the trigger. A development warning fires when there is no accessible name at all.
 - `name` emits a hidden input so the value is submitted with a form, because the trigger is a `<button>` and a button submits nothing.
 
 ### Groups
@@ -178,4 +178,4 @@ Component tokens:
 - Focus moves into the listbox on open, to the first enabled option if nothing is selected, and back to the trigger on commit.
 - `Tab` closes the list and is not prevented, so a long list is never a keyboard trap.
 - In forced colours the highlight uses `Highlight` / `HighlightText` with `forced-color-adjust: none`, and the `✓` is a glyph that survives untouched.
-- Two development warnings cover a `label` with no `id` and a missing accessible name.
+- A development warning covers a missing accessible name.

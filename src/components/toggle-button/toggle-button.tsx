@@ -12,11 +12,24 @@ import { Button } from "../button";
 import type { ToggleButtonProps } from "./toggle-button.types";
 
 /**
- * A button that toggles between pressed and not-pressed.
+ * A button that stays pressed or not pressed.
  *
- * Standalone it is a button with `aria-pressed`. Inside a single-selection
- * `ToggleButtonGroup` it becomes `role="radio"` with `aria-checked`, which is the
- * correct pattern for "choose exactly one"; see `ToggleButtonGroup`.
+ * **Use when** one option is switched on or off in a toolbar: bold, mute, pin.
+ *
+ * **Use instead:** `Switch` for a setting with a label, `Checkbox` in a form,
+ * `ToggleButtonGroup` to choose between several.
+ *
+ * **Note:** Inside a `ToggleButtonGroup`, give each one a `value`; the group then owns the
+ * pressed state.
+ *
+ * @example
+ * ```tsx
+ * import { ToggleButton } from "uireload/components/toggle-button";
+ *
+ * <ToggleButton defaultPressed onPressedChange={(pressed) => console.log(pressed)}>
+ *   Bold
+ * </ToggleButton>;
+ * ```
  */
 export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(
   function ToggleButton(inProps, ref) {

@@ -4,8 +4,11 @@ import type { PartClassNames, PartSlotProps } from "../../types";
 
 /** The default option shape. Any object works with `getOptionLabel` / `getOptionKey`. */
 export interface ComboboxOption {
+  /** What the option stands for. Unique in the list. */
   value: string;
+  /** The text shown and matched. */
   label: string;
+  /** Shown but not selectable. */
   disabled?: boolean | undefined;
   /** Extra text under the label, also matched by the default filter. */
   description?: string | undefined;
@@ -19,8 +22,11 @@ export type ComboboxPart =
 
 /** What `renderOption` is told about the option it draws. */
 export interface ComboboxOptionState {
+  /** It is the current value. */
   selected: boolean;
+  /** It is highlighted by the keyboard or pointer. */
   active: boolean;
+  /** It cannot be chosen. */
   disabled: boolean;
   /** The text being matched, for highlighting. */
   inputValue: string;
@@ -61,9 +67,11 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
    * Keep whatever the user typed when the field loses focus, instead of putting back the
    * selected option's label. For search boxes and free-text entry; read the text through
    * `onInputChange`.
+   *
+   * @default false
    */
   allowCustomValue?: boolean | undefined;
-  /** Shows a loading row instead of "No options" while results are fetched. */
+  /** Shows a loading row instead of "No options" while results are fetched. @default false */
   loading?: boolean | undefined;
   /** Text for the empty list. Defaults to the localised "No options". */
   noOptionsText?: ReactNode | undefined;
@@ -77,17 +85,28 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   autoHighlight?: boolean | undefined;
   /** Visible `<label for>`. */
   label?: ReactNode | undefined;
+  /** Help or error text under the control, announced with it. */
   helperText?: ReactNode | undefined;
+  /** The value failed validation: danger colors and `aria-invalid`. Put the reason in `helperText`. @default false */
   invalid?: boolean | undefined;
+  /** Control size. @default "md" */
   size?: Size | undefined;
+  /** Fills the width of the containing block. @default false */
   fullWidth?: boolean | undefined;
+  /** Element before the text, such as a search icon. */
   startAdornment?: ReactNode | undefined;
   /** The list's maximum height. A number is pixels. */
   menuMaxHeight?: number | string | undefined;
+  /** Class for the popup that holds the list. */
   popupClassName?: string | undefined;
+  /** Extra class names per inner part, next to the stable `uir-*__<part>` classes. */
   classNames?: PartClassNames<ComboboxPart> | undefined;
+  /** Native attributes per inner part. */
   slotProps?: PartSlotProps<ComboboxPart> | undefined;
+  /** Merged onto the root element. */
   className?: string | undefined;
+  /** Inline styles for the root element. */
   style?: CSSProperties | undefined;
+  /** Forwarded to the `<input>`. */
   ref?: Ref<HTMLInputElement> | undefined;
 }

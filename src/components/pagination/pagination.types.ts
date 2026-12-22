@@ -15,6 +15,8 @@ export type PaginationPart = "root" | "chevron" | "control" | "gap" | "page" | "
 export interface PaginationOwnProps {
   /**
    * Zero-based index of the current page.
+   *
+   * @default 0
    */
   page?: number | undefined;
 
@@ -44,6 +46,8 @@ export interface PaginationOwnProps {
    * `auto` is the default and shows a window around the current page with first and last always
    * present, so the ends of the collection are one click away. `all` shows every page, which is right
    * for a short list and wrong past about twenty.
+   *
+   * @default "auto"
    */
   siblingCount?: "auto" | "all" | 1 | 2 | 3 | undefined;
 
@@ -57,11 +61,11 @@ export interface PaginationOwnProps {
   /**
    * How the current position is announced.
    *
-   * @default true
-   *
    * A `role="status"` region reading "Page 3 of 12". Without it a screen reader user pressing a page
    * number has no idea whether anything changed — the pressed state moves and the content loads, and
    * neither is announced.
+   *
+   * @default true
    */
   announcePosition?: boolean | undefined;
 
@@ -103,7 +107,7 @@ export interface PaginationOwnProps {
   /** Size, shared with the rest of the library. @default "md" */
   size?: Size | undefined;
 
-  /** Not actionable. */
+  /** Not actionable. @default false */
   disabled?: boolean | undefined;
 
   /** Merged onto the component root. */

@@ -59,8 +59,7 @@ export interface TabItem {
    * `aria-labelledby` pointing back at the tab. Passing the panel rather than a render prop means the
    * component controls the association, which is the part that is easy to get wrong by hand.
    *
-   * When omitted, the tab renders without a panel and the consumer renders their own — see the README,
-   * because that case has real requirements the component cannot satisfy alone.
+   * When omitted, the tab renders without a panel and the consumer renders their own.
    */
   panel?: ReactNode | undefined;
 }
@@ -93,11 +92,11 @@ export interface TabBarOwnProps {
   /**
    * Whether the panels are rendered only for the selected tab.
    *
-   * @default false
-   *
    * Off by default. Hiding a panel removes it from the accessibility tree and from find-in-page, so a
    * user searching the page for text they can see in another tab cannot find it. Mounting every panel
    * costs the consumer's own code; the choice is theirs.
+   *
+   * @default false
    */
   lazy?: boolean | undefined;
 
@@ -113,36 +112,36 @@ export interface TabBarOwnProps {
   /**
    * Which edge the selection indicator sits on.
    *
-   * @default "auto"
-   *
    * Automatic by default and named in logical terms, so a `vertical` bar puts it on the inline-end
    * edge — the indicator has to be on the edge the tabs advance toward, and that edge is not the same
    * one in both orientations.
+   *
+   * @default "auto"
    */
   indicatorPosition?: "auto" | "block-end" | "block-start" | "inline-end" | undefined;
 
   /**
    * Whether the strip scrolls horizontally when the tabs do not fit.
    *
-   * @default true
-   *
    * On by default, because a tab strip that wraps puts two tabs on one line and stops being a strip.
    * Overflowing tabs move out of reach entirely, and hidden tabs are not discoverable.
+   *
+   * @default true
    */
   scrollable?: boolean | undefined;
 
   /**
    * Which way the activation key moves selection.
    *
-   * @default "automatic"
-   *
    * `automatic` follows the platform: on a horizontal bar Enter or Space activates the focused tab,
    * on a vertical one ArrowUp/ArrowDown do. Set either explicitly when a design insists, which
    * `Select` does — typing commits there, because a listbox has no concept of activation.
+   *
+   * @default "automatic"
    */
   activation?: "automatic" | "automatic-activation" | "manual" | undefined;
 
-  /** Not actionable. Every tab leaves the tab order. */
+  /** Not actionable. Every tab leaves the tab order. @default false */
   disabled?: boolean | undefined;
 
   /** Merged onto the component root, never onto a tab. */

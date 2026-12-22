@@ -4,7 +4,8 @@ Instructions for AI agents working in this repository.
 
 Read this file before writing code. It describes how to build a component here, and
 one rule that overrides everything else: **every component must be designed against
-two real reference libraries, not against memory.**
+two real reference libraries, not against memory.** Designed against, never copied from:
+UIReload is a standard library with its own look, its own tokens and its own code (section 4).
 
 ---
 
@@ -173,6 +174,11 @@ the path so it can be reviewed later (e.g. "enum values from
 
 ## 4. What to take from them, and what to reject
 
+**Copy nothing.** No CSS, markup, wording, names, data or design values from a reference library, from an
+application or website, or from a screenshot someone sends as an example. An application shows which
+_need_ to cover; the component is then drawn from UIReload's own primaries and tokens, with neutral example
+content. Other people build on this library and adjust it, so nothing in it may belong to someone else.
+
 UIReload is not a Material clone and not a Fiori clone. Borrow the **API thinking**
 and the **documented behaviour**; reject the **implementation machinery**.
 
@@ -219,8 +225,8 @@ The mapping between the two paradigms, one line each:
 
 ## 5. Playbooks
 
-Four playbooks: adding a component, changing one, adding icons, and the theme checklist every
-stylesheet is held to. Each step names the file or command that does it. `DEVELOPMENT.md` has the
+Five playbooks: adding a component, changing one, adding icons, the theme checklist every
+stylesheet is held to, and adding a secondary component. Each step names the file or command that does it. `DEVELOPMENT.md` has the
 same workflow for people; this section is the version for agents and does not skip steps.
 
 ### 5.1 Adding a component
@@ -243,11 +249,15 @@ same workflow for people; this section is the version for agents and does not sk
    `variant?: Variant` and `size?: Size` from `src/foundations.ts` where the component has them
    (never a local union); a `ThingPart` union naming every styled element;
    `classNames?: PartClassNames<ThingPart>`, plus `slotProps` where a part takes props; `as` if the
-   component can render as a link or another element.
+   component can render as a link or another element. Export every one of these types from `index.ts` and
+   from `src/index.ts`.
 5. **Markup** (`thing.tsx`): `uir-thing` on the root and `uir-thing__<part>` on each part, merged
    with `classNames`; every visual state as a `data-*` attribute (`data-size`, `data-variant`,
    `data-tone`, `data-disabled`, `data-open`, `data-active`, ...), never a modifier class; user-visible
    strings from `src/i18n/base-messages.ts` under a `thing.*` namespace; no DOM reads during render.
+   A label, title or helper text must work when the caller passes no `id`: generate one with `useSafeId`
+   from `src/internal`, and let the caller's own `id` win. Write the comment above the `export` as
+   section 8.1 describes, with an example.
 6. **Stylesheet** (`thing.css`): wrapped in `@layer uireload.components`, logical properties only,
    and every value from a token, following the theme checklist in 5.4. Expose the values a consumer
    will want to change as component variables read with a global fallback and never declared:
@@ -262,10 +272,13 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
    contrast and target-size checks over it automatically.
 9. **Stories** (`thing.stories.tsx`): one per state that matters (every variant, tone and size,
    disabled, invalid, loading, open), importing from `uireload/components/thing`.
-10. **README** (`README.md` beside it): props table matching the types, parts and `classNames` keys,
+10. **Render the example** from the comment, in a story or a scratch test, and look for console warnings,
+    axe violations and missing parts. Compiling is not enough: rendering the examples is what exposed
+    labels that were not connected and a title that did not show.
+11. **README** (`README.md` beside it): props table matching the types, parts and `classNames` keys,
     `data-*` attributes, component variables, keyboard, accessibility notes and gaps. No reference
     library names.
-11. **Finish:** `npm run sync:exports`, `npm run verify`, a CHANGELOG entry under `[Unreleased]`
+12. **Finish:** `npm run sync:exports`, `npm run verify`, a CHANGELOG entry under `[Unreleased]`
     (`Added`), and the component in the README component tables.
 
 ### 5.2 Changing an existing component
@@ -287,8 +300,8 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
 4. **Test the change first:** a failing test that reproduces the bug or pins the new behaviour, then
    the fix. Never loosen an existing assertion to make a change pass; if one is wrong, say why in the
    commit.
-5. **Update everything that describes it:** README (props, defaults, parts, variables, keyboard),
-   JSDoc `@default`s, stories, and a CHANGELOG entry (`Fixed`, `Changed`, or `Breaking` with a
+5. **Update everything that describes it:** README (props, defaults, parts, variables, keyboard), the
+   component's comment and its example, prop comments and `@default`s, the `.mdx` page, stories, and a CHANGELOG entry (`Fixed`, `Changed`, or `Breaking` with a
    migration note).
 6. **Finish** with `npm run verify`.
 
@@ -354,6 +367,25 @@ is the token reference in `docs/theming.md`.
 States follow `docs/foundations.md` section 5: hover gated on `(hover: hover) and (pointer: fine)`,
 focus on `:focus-visible`, disabled with `--uir-disabled-opacity` and `pointer-events` left intact.
 
+### 5.5 Adding a secondary component
+
+A secondary component is a ready-made block built from primary ones, such as `StatGroup` or `FilterBar`. The
+rules are in "Primary and secondary components" in `src/components/README.md`, and the list of what to build
+next is in `docs/secondary-components.md`.
+
+1. **Check it is worth having:** it shows one kind of content that many products need. If a primary with a
+   few props covers it, do not add it.
+2. **List the primaries it is made of.** If one is missing something, fix or extend the primary first
+   (section 5.2). Do not work around it in the block, because every other user of the primary has the same
+   problem. If the fix has to wait, record it in `docs/roadmap.md`.
+3. **Follow 5.1** with these differences: take data (`items`, `title`, `actions`), render lists, buttons,
+   links and inputs through the primaries and never as raw elements, and lay out by the block's own width.
+4. **Use tokens for everything**, with no number multiplied into a token, no viewport unit and no percentage
+   in a `color-mix`. If a step is missing, add a token.
+5. **Add its folder name to `SECONDARY`** in `tests/secondary-components.test.ts`, which checks steps 3 and 4,
+   and put its stories under `Secondary components/`.
+6. **Move it from Next to Built** in `docs/secondary-components.md`. Ideas you had on the way go in Next.
+
 ## 6. Definition of done
 
 The standard list from `CONTRIBUTING.md`, all enforced in CI:
@@ -393,6 +425,12 @@ Additionally, because of the rule in section 1:
     Attribution moves to `docs/references.md`; the reasoning stays and is
     de-attributed, never deleted. `tests/published-content.test.ts` enforces it.
 
+12. **Its comments teach it.** The component's comment has a summary, **Use when** and an example that
+    compiles and renders cleanly, and every prop is described (section 8.1).
+    `tests/agent-docs.test.ts` enforces all but the rendering.
+
+13. **Nothing is copied** from a reference library, an application or a screenshot (section 4).
+
 ---
 
 ## 7. Rules for agents
@@ -418,10 +456,14 @@ Additionally, because of the rule in section 1:
    generated by `node scripts/icons/build.mjs`; never paste another icon set's paths.
 10. **Name new icons by this repository's convention, and ship both forms where they exist.** Follow
     section 5.3, steps 3 and 4, whatever name the request used.
+11. **Applications are read-only.** Sites and apps that use UIReload are there to find bugs and needs. Fix
+    what you find here, not there.
+12. **Report what you found and did not fix.** Put it in `docs/roadmap.md` with the reason, rather than
+    leaving it in a chat.
 
 ---
 
-## 8. Conventions every component follows (0.4.0)
+## 8. Conventions every component follows
 
 | Convention         | What it means                                                                                                                                                                                             |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -433,8 +475,21 @@ Additionally, because of the rule in section 1:
 | Component tokens   | Read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared, so a consumer can set them at any scope. A declared variable must be read in the same file (`tests/source-hygiene.test.ts`). |
 | Hardcoded sizes    | None for size, padding, margin or font size; use tokens (`tests/button-foundation.test.ts`).                                                                                                              |
 | `as`               | Box, Button, Container, Grid, IconButton, Link, List, Stack, Table, Text and Tile render as another element or component (router links).                                                                  |
+| Ids                | A label, title or helper text is connected without the caller passing `id` (`useSafeId`). The caller's `id` wins, and nothing is generated when there is nothing to connect.                              |
+| Callbacks          | Pass the value, not an event. Existing names differ (`onValueChange`, `onChange`, `onCheckedChange`, `onOpenChange`); a new component uses `onValueChange` for a value and `onOpenChange` for open state. |
 | Opt-in costs       | Effects with a GPU or attention cost are off by default behind a token (`--uir-backdrop-filter`, `--uir-navbar-backdrop-filter`).                                                                         |
 | Defaults           | `UIReloadConfigProvider` sets default props only; it is the one provider, and styling never needs it.                                                                                                     |
+
+## 8.1 Comments that ship
+
+The comment above each component's `export`, and on each prop, is what an agent in a consumer's project
+reads. `npm run build` also turns them into `dist/docs/`: `llms.txt`, an index, and a page per component. Never
+edit or commit those by hand; change the comment, or `scripts/agent-docs-intro.md` for the rules at the top of
+the index.
+
+Follow "Comments for people and agents" in `src/components/README.md`: what it is, **Use when**,
+**Use instead**, **Note**, and an `@example` that compiles. When you change a prop, update its comment, its
+`@default` and the example in the same change.
 
 ## 9. Commands
 
@@ -447,5 +502,6 @@ Run from `uireload/`. Full list in `DEVELOPMENT.md`.
 | `npm run build:css`            | Rebuild `dist/index.css` after a stylesheet edit, then reload Storybook. |
 | `npx vitest run <path>`        | One test file.                                                           |
 | `npm run sync:exports`         | After adding a component or an icon.                                     |
+| `npm run build:docs`           | Rebuild `dist/docs/` from the built types. Part of `npm run build`.      |
 | `node scripts/icons/build.mjs` | Regenerate icons from `scripts/icons/glyphs/`.                           |
 | `npm run format`               | Prettier; `verify` runs `format:check`.                                  |

@@ -43,17 +43,15 @@ export interface DividerOwnProps {
   /**
    * Weight of the rule.
    *
-   * @default "thin"
-   *
    * `thick` is for a rule that carries structure — a header underline. Two weights is enough; a
    * numeric width would invite `0.5px`, which no display renders consistently.
+   *
+   * @default "thin"
    */
   weight?: DividerWeight | undefined;
 
   /**
-   * Not decorative.
-   *
-   * @default false
+   * The line is only visual, so assistive technology skips it.
    *
    * A decorative divider is `role="presentation"` — removed from the accessibility tree, which is
    * right for the rule between two buttons in a toolbar and wrong for the rule above a section whose
@@ -62,6 +60,8 @@ export interface DividerOwnProps {
    * `aria-hidden` is **not** used: a hidden element is still announced by some screen readers when
    * focus lands inside it, and `role="presentation"` is the role-based way to say "this is
    * decoration".
+   *
+   * @default false
    */
   decorative?: boolean | undefined;
 

@@ -33,6 +33,24 @@ import { cx, useDefaultProps } from "../../internal";
 
 import type { SpinnerProps } from "./spinner.types";
 
+/**
+ * A turning ring for a wait of unknown length.
+ *
+ * **Use when** a small area or a control is busy.
+ *
+ * **Use instead:** `Loader` when progress can be measured, `Skeleton` for a first page load, the
+ * `loading` prop of `Button` for a busy button.
+ *
+ * **Note:** Without `label` it is hidden from screen readers, so set one unless text beside it
+ * says the same.
+ *
+ * @example
+ * ```tsx
+ * import { Spinner } from "uireload/components/spinner";
+ *
+ * <Spinner label="Loading results" />;
+ * ```
+ */
 export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(inProps, ref) {
   const {
     classNames,

@@ -27,6 +27,34 @@ import { formatMessage, resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { StepperProps, StepperStep } from "./stepper.types";
 
+/**
+ * Shows the steps of a task and where the user is.
+ *
+ * **Use when** a form or setup has three or more steps in order.
+ *
+ * **Use instead:** `TabBar` for views in any order, `Loader` for progress of a job, `StepCards`
+ * to explain how something works.
+ *
+ * **Note:** `active` counts from 0. It never moves by itself: change `active` in `onStepChange`.
+ *
+ * @example
+ * ```tsx
+ * import { useState } from "react";
+ * import { Stepper } from "uireload/components/stepper";
+ *
+ * function Checkout() {
+ *   const [active, setActive] = useState(0);
+ *   return (
+ *     <Stepper
+ *       label="Checkout"
+ *       active={active}
+ *       onStepChange={setActive}
+ *       steps={[{ label: "Address" }, { label: "Payment" }, { label: "Review" }]}
+ *     />
+ *   );
+ * }
+ * ```
+ */
 export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(inProps, ref) {
   const props = useDefaultProps("Stepper", inProps);
   const {

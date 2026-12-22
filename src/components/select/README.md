@@ -19,7 +19,7 @@ the selection; `Home` / `End` move to the first and last option; and typing sele
 | Prop                              | Type                                        | Default              | Notes                                                               |
 | --------------------------------- | ------------------------------------------- | -------------------- | ------------------------------------------------------------------- |
 | `options`                         | `readonly SelectItem[]`                     | —                    | Required. Options and groups.                                       |
-| `label`                           | `ReactNode`                                 | —                    | Visible `<label for>`. Needs an `id`.                               |
+| `label`                           | `ReactNode`                                 | —                    | Visible `<label for>`.                                              |
 | `multiple`                        | `boolean`                                   | `false`              | Several values; the list stays open.                                |
 | `value`                           | `string` (`string[]` when `multiple`)       | —                    | Controlled.                                                         |
 | `defaultValue`                    | `string` (`string[]` when `multiple`)       | —                    | Uncontrolled. Read once at mount.                                   |
@@ -193,7 +193,7 @@ jitter.
   options impossible to leave.
 - `forced-colors` is handled: the highlight uses `Highlight`/`HighlightText` with
   `forced-color-adjust: none`, and the `✓` is a glyph so it survives untouched.
-- Two development warnings: a `label` with no `id` to bind to, and no accessible name at all.
+- A development warning when there is no accessible name at all.
 
 ## Gaps
 

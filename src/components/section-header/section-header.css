@@ -21,8 +21,7 @@
   }
 
   .uir-section-header[data-size="lg"] {
-    /* Grows with the screen, between the largest heading step and a third more. */
-    --_title-size: clamp(var(--uir-font-size-3xl), 4.5vw, calc(var(--uir-font-size-3xl) * 1.375));
+    --_title-size: var(--uir-font-size-3xl);
     --_description-size: var(--uir-font-size-lg);
 
     gap: var(--uir-space-28);
@@ -63,7 +62,7 @@
   .uir-section-header .uir-section-header__description.uir-text {
     font-size: var(--_description-size);
     /* Long lines are hard to track back from, however wide the section is. */
-    max-inline-size: var(--uir-section-header-measure, calc(var(--uir-measure) * 1.4));
+    max-inline-size: var(--uir-section-header-measure, var(--uir-measure-wide));
     text-align: inherit;
     text-wrap: pretty;
   }
@@ -80,6 +79,10 @@
   }
 
   @media (min-width: 600px) {
+    .uir-section-header[data-size="lg"] {
+      --_title-size: var(--uir-font-size-4xl);
+    }
+
     .uir-section-header[data-layout="split"] {
       align-items: flex-end;
       flex-direction: row;

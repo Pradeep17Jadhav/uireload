@@ -31,7 +31,7 @@ export interface SnackbarOwnProps {
    */
   open?: boolean | undefined;
 
-  /** Initial state when uncontrolled. */
+  /** Initial state when uncontrolled. @default false */
   defaultOpen?: boolean | undefined;
 
   /**
@@ -66,10 +66,10 @@ export interface SnackbarOwnProps {
   /**
    * Where it sits.
    *
-   * @default "bottom-end"
-   *
    * Logical rather than physical, so `bottom-end` is the bottom of the reading direction's trailing
    * edge and mirrors in RTL without a second prop.
+   *
+   * @default "bottom-end"
    */
   placement?:
     | "top-start"
@@ -90,10 +90,10 @@ export interface SnackbarOwnProps {
   /**
    * Whether a close control is shown.
    *
-   * @default true
-   *
    * On by default even with a timer, because the timer and the control are different affordances: one
    * says "this will go away", the other says "I have read it".
+   *
+   * @default true
    */
   showClose?: boolean | undefined;
 
@@ -107,34 +107,34 @@ export interface SnackbarOwnProps {
   /**
    * Whether clicking outside dismisses it.
    *
-   * @default false
-   *
    * Off by default, and deliberately. Dismiss-on-click-away is a convenience on a message with no
    * controls and a hazard on one with them: a stray click on a message carrying a button throws away
    * something the user was reaching for. There is a close control for the case where dismissing is
    * wanted.
+   *
+   * @default false
    */
   dismissOnClickOutside?: boolean | undefined;
 
   /**
    * Whether the timer pauses while the pointer is over it or focus is inside it.
    *
-   * @default true
-   *
    * On by default, and this is the single most important behaviour in the component. A timer that
    * keeps running while the user is reading the message, or has tabbed into its action, removes the
    * thing they were interacting with.
+   *
+   * @default true
    */
   pauseOnHover?: boolean | undefined;
 
   /**
    * Whether the message is announced.
    *
-   * @default "polite"
-   *
    * A live region, because a message that appears and is not announced is a message nobody receives.
    * `assertive` interrupts whatever is being read and is wrong for anything but an error the user
    * must know about now.
+   *
+   * @default "polite"
    */
   live?: "off" | "polite" | "assertive" | undefined;
 

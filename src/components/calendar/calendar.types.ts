@@ -5,7 +5,7 @@ export type CalendarView = "day" | "month" | "year";
 export interface CalendarOwnProps {
   /** Controlled value: `YYYY-MM-DD`, or `YYYY-MM` when `granularity` is `month`. */
   value?: string | null | undefined;
-  /** Uncontrolled initial value, in the same form. */
+  /** Uncontrolled initial value, in the same form. @default null */
   defaultValue?: string | null | undefined;
   /** Called with the picked value, in the same form. */
   onChange?: ((value: string) => void) | undefined;
@@ -25,8 +25,9 @@ export interface CalendarOwnProps {
   openTo?: CalendarView | undefined;
   /** Fill the first and last weeks with the neighbouring months' days. @default true */
   showOutsideDays?: boolean | undefined;
-  /** Focus the current day on mount. */
+  /** Focus the current day on mount. @default false */
   autoFocus?: boolean | undefined;
+  /** Forwarded to the root element. */
   ref?: Ref<HTMLDivElement> | undefined;
 }
 

@@ -22,23 +22,6 @@
     gap: var(--uir-space-16);
   }
 
-  .uir-action-card__icon {
-    align-items: center;
-    background-color: var(--uir-action-card-icon-fill, var(--uir-tone-soft));
-    block-size: var(--uir-space-40);
-    /* A faint edge, because in high contrast the soft fill is the colour of the page. */
-    border: var(--uir-border-width) solid
-      color-mix(in srgb, var(--uir-tone-border) 20%, transparent);
-    border-radius: var(--uir-radius-md);
-    box-sizing: border-box;
-    color: var(--uir-action-card-icon-color, var(--uir-tone-text));
-    display: inline-flex;
-    flex: none;
-    font-size: var(--uir-font-size-xl);
-    inline-size: var(--uir-space-40);
-    justify-content: center;
-  }
-
   .uir-action-card__copy {
     display: flex;
     flex: 1 1 auto;
@@ -136,11 +119,6 @@
   }
 
   @media (forced-colors: active) {
-    .uir-action-card__icon {
-      border-color: CanvasText;
-      color: CanvasText;
-    }
-
     .uir-action-card.uir-tile .uir-action-card__link {
       color: LinkText;
     }

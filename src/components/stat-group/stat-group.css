@@ -74,7 +74,6 @@
     outline: var(--uir-border-width) solid var(--uir-stat-group-divider, var(--uir-border));
     padding-block: var(--uir-stat-group-pad-block, var(--_pad-block));
     padding-inline: var(--uir-stat-group-pad-inline, var(--_pad-inline));
-    text-align: start;
   }
 
   .uir-stat-group[data-layout="plain"] .uir-stat-group__item {
@@ -87,7 +86,7 @@
     text-align: center;
   }
 
-  .uir-stat-group__value {
+  .uir-stat-group .uir-stat-group__value.uir-text {
     align-items: center;
     color: var(--uir-stat-group-value-color, var(--uir-tone-text));
     display: flex;
@@ -99,7 +98,7 @@
     gap: var(--uir-space-8);
     letter-spacing: var(--uir-heading-letter-spacing);
     line-height: var(--uir-line-height-tight);
-    margin: 0;
+    text-align: inherit;
     /* Before the label on screen, after it in the source. */
     order: -1;
     overflow-wrap: anywhere;
@@ -109,7 +108,7 @@
     justify-content: center;
   }
 
-  .uir-stat-group[data-tone="neutral"] .uir-stat-group__value {
+  .uir-stat-group[data-tone="neutral"] .uir-stat-group__value.uir-text {
     color: var(--uir-stat-group-value-color, var(--uir-text));
   }
 
@@ -120,21 +119,20 @@
     font-size: 1em;
   }
 
-  .uir-stat-group__label {
-    color: var(--uir-text-muted);
+  .uir-stat-group .uir-stat-group__label.uir-text {
     font-size: var(--uir-font-size-sm);
     line-height: var(--uir-line-height-snug);
+    text-align: inherit;
   }
 
-  .uir-stat-group__description {
-    color: var(--uir-text-muted);
+  .uir-stat-group .uir-stat-group__description.uir-text {
     font-size: var(--uir-font-size-xs);
     line-height: var(--uir-line-height-snug);
-    margin: 0;
+    text-align: inherit;
   }
 
   /* Narrow: two columns, and an odd last cell takes the row it would leave half empty. */
-  @container (max-width: 559px) {
+  @container (max-width: 599px) {
     .uir-stat-group:not([data-columns="1"]) .uir-stat-group__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -149,10 +147,8 @@
       outline-color: CanvasText;
     }
 
-    .uir-stat-group.uir-tile .uir-stat-group__value,
-    .uir-stat-group__icon,
-    .uir-stat-group__label,
-    .uir-stat-group__description {
+    .uir-stat-group[data-tone] .uir-stat-group__item > .uir-text,
+    .uir-stat-group__icon {
       color: CanvasText;
     }
   }

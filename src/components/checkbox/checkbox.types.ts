@@ -16,8 +16,7 @@ export interface CheckboxOwnProps {
   /**
    * Visible label, rendered as a real `<label for>` beside the box.
    *
-   * Needs an `id` to bind the label's `for`, which is also what `aria-labelledby` points at. The
-   * development warning covers the case where `id` is missing, the same as `Textbox` and `Select`.
+   * It is tied to the box by `id`. One is generated when you do not pass your own.
    */
   label?: ReactNode | undefined;
 
@@ -26,7 +25,7 @@ export interface CheckboxOwnProps {
    */
   checked?: boolean | undefined;
 
-  /** Initial state when uncontrolled. */
+  /** Initial state when uncontrolled. @default false */
   defaultChecked?: boolean | undefined;
 
   /**
@@ -48,6 +47,8 @@ export interface CheckboxOwnProps {
    * cannot be expressed in JSX, plus `aria-checked="mixed"` so assistive technology agrees. Note
    * the ordering rule from `CheckBox.d.ts`: checked and indeterminate together still render as
    * partially checked, and unchecked wins over indeterminate.
+   *
+   * @default false
    */
   indeterminate?: boolean | undefined;
 
@@ -62,13 +63,15 @@ export interface CheckboxOwnProps {
    */
   readOnly?: never;
 
-  /** Not actionable. Native `disabled`, so it leaves the tab order and is not submitted. */
+  /** Not actionable. Native `disabled`, so it leaves the tab order and is not submitted. @default false */
   disabled?: boolean | undefined;
 
   /**
    * Rendered with the native `required` attribute, so the browser's own form validation applies.
    *
    * Adds a visually hidden "Required" to the label.
+   *
+   * @default false
    */
   required?: boolean | undefined;
 
@@ -106,7 +109,7 @@ export interface CheckboxOwnProps {
   name?: string | undefined;
 
   /**
-   * Announced description, wired to `aria-describedby` when an `id` is present.
+   * Announced description, wired to `aria-describedby`.
    *
    * The same contract as `Textbox`'s `helperText`: it exists to be announced, not merely rendered.
    */

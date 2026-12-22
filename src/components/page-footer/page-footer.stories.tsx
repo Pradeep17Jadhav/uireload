@@ -7,14 +7,14 @@ const meta = {
   title: "Secondary components/PageFooter",
   component: PageFooter,
   args: {
-    brand: "Gloomp",
-    description: "Dictation and small tools that stay on your computer.",
+    brand: "Acme",
+    description: "Project planning for small teams.",
     groups: [
       {
         title: "Product",
         links: [
-          { label: "Dictation", href: "#dictation" },
-          { label: "Tools", href: "#tools" },
+          { label: "Projects", href: "#projects" },
+          { label: "Reports", href: "#reports" },
           { label: "Pricing", href: "#pricing" },
         ],
       },
@@ -34,8 +34,8 @@ const meta = {
         ],
       },
     ],
-    bottomStart: "© 2026 Gloomp",
-    bottomEnd: "Made in Pune",
+    bottomStart: "© Acme",
+    bottomEnd: "English",
   },
   parameters: { layout: "fullscreen" },
   argTypes: {

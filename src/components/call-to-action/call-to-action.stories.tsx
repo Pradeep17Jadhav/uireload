@@ -8,13 +8,13 @@ const meta = {
   title: "Secondary components/CallToAction",
   component: CallToAction,
   args: {
-    eyebrow: "Free for personal use",
-    title: "Try it on your next email",
-    description: "Download it, hold the shortcut and say what you want to write.",
+    eyebrow: "Free for small teams",
+    title: "Plan your next project with us",
+    description: "Start with an example, and replace it with your own tasks.",
     actions: (
       <>
         <Button variant="solid" tone="primary">
-          Download
+          Get started
         </Button>
         <Button variant="ghost" tone="primary">
           Read the guide
@@ -50,7 +50,11 @@ export const WithFootnote: Story = {
   args: {
     size: "lg",
     footnote: (
-      <CheckList orientation="horizontal" size="sm" items={["No account", "No card", "90 MB"]} />
+      <CheckList
+        orientation="horizontal"
+        size="sm"
+        items={["No set-up", "Unlimited viewers", "Export any time"]}
+      />
     ),
   },
 };
@@ -65,7 +69,7 @@ export const Variants: Story = {
           {...args}
           variant={variant}
           title={variant}
-          actions={<Button variant={variant === "solid" ? "soft" : "solid"}>Download</Button>}
+          actions={<Button variant={variant === "solid" ? "soft" : "solid"}>Get started</Button>}
         />
       ))}
     </div>

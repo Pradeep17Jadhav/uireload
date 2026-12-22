@@ -24,6 +24,23 @@ function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
 
+/**
+ * A thin line between two things, horizontal or vertical, with an optional label.
+ *
+ * **Use when** spacing alone does not separate groups well enough.
+ *
+ * **Use instead:** `Stack` with `divider` for a line between every child, `ListItem` with
+ * `divider` in a list.
+ *
+ * **Note:** Set `decorative` when the line is only visual, so screen readers skip it.
+ *
+ * @example
+ * ```tsx
+ * import { Divider } from "uireload/components/divider";
+ *
+ * <Divider label="or" />;
+ * ```
+ */
 export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider(inProps, ref) {
   const props = useDefaultProps("Divider", inProps);
   const {

@@ -15,7 +15,7 @@ Keyboard and semantics follow the WAI-ARIA APG Switch pattern, which a native
 
 | Prop              | Type                         | Default     | Notes                                    |
 | ----------------- | ---------------------------- | ----------- | ---------------------------------------- |
-| `label`           | `ReactNode`                  | —           | Visible `<label for>`. Needs an `id`.    |
+| `label`           | `ReactNode`                  | —           | Visible `<label for>`.                   |
 | `checked`         | `boolean`                    | —           | Controlled state.                        |
 | `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled initial state.              |
 | `onCheckedChange` | `(checked: boolean) => void` | —           | Every change.                            |

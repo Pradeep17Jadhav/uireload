@@ -55,6 +55,8 @@ export interface AvatarOwnProps {
    *
    * Empty string when the avatar is decorative — beside a name that is already visible. An `alt=""` is
    * not a missing alt; it is the correct declaration that the image carries no information.
+   *
+   * @default ""
    */
   alt?: string | undefined;
 
@@ -69,17 +71,15 @@ export interface AvatarOwnProps {
   /**
    * Shape.
    *
-   * @default "circular"
-   *
    * `square` is not offered: a rounded square at avatar sizes reads as a slightly squashed circle, and
    * a hard square is what a company logo wants, which is an image rather than an avatar.
+   *
+   * @default "circular"
    */
   variant?: AvatarShape | undefined;
 
   /**
    * Size.
-   *
-   * @default "md"
    *
    * `xs` … `xl`. See `AvatarSize`: the shared control ladder tops out at 2.75rem because a taller
    * control is a panel, which is the right ceiling for a button and the wrong one for a picture of a
@@ -87,6 +87,8 @@ export interface AvatarOwnProps {
    * beside it.
    *
    * A number is a diameter in pixels and a string any CSS length; the initials scale with it.
+   *
+   * @default "md"
    */
   size?: AvatarSize | number | (string & {}) | undefined;
 
@@ -104,7 +106,12 @@ export interface AvatarOwnProps {
   children?: ReactNode;
 
   /** Props for the inner image, such as `loading` or `onError`. */
-  slotProps?: { img?: ImgHTMLAttributes<HTMLImageElement> | undefined } | undefined;
+  slotProps?:
+    | {
+        /** Attributes for the `<img>`. */
+        img?: ImgHTMLAttributes<HTMLImageElement> | undefined;
+      }
+    | undefined;
 
   /**
    * Fill when there is no image.
@@ -116,11 +123,11 @@ export interface AvatarOwnProps {
   /**
    * Whether the whole avatar is activatable.
    *
-   * @default false
-   *
    * Renders a `<button type="button">` — one tab stop, Space and Enter activate it natively. The common
    * case is an avatar that opens a profile menu, and a `<div>` with a click handler gets close to that
    * while losing the platform's activation semantics.
+   *
+   * @default false
    */
   interactive?: boolean | undefined;
 
@@ -133,7 +140,7 @@ export interface AvatarOwnProps {
    */
   badge?: ReactNode | undefined;
 
-  /** Not actionable. Native `disabled` when interactive. */
+  /** Not actionable. Native `disabled` when interactive. @default false */
   disabled?: boolean | undefined;
 
   /** Merged onto the component root, never onto the image. */
