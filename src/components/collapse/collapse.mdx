@@ -1,0 +1,63 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CollapseStories from "./collapse.stories";
+
+<Meta of={CollapseStories} />
+
+# Collapse
+
+```tsx
+import { Collapse } from "uireload/components/collapse";
+```
+
+Shows and hides content with a size transition, such as an expandable table row or a details panel.
+
+## Usage
+
+Control visibility with the required `in` prop. The transition animates a grid track from `0fr` to `1fr`, so content is never measured in JavaScript and content that changes size while open stays right.
+
+- `orientation` chooses the axis: `vertical` (the default) collapses along the block axis, `horizontal` along the inline axis.
+- `collapsedSize` sets how much content stays visible when collapsed. It accepts a CSS length or a number of pixels and defaults to `"0px"`; values above zero expose `data-partial`.
+- `unmountOnExit` removes the content once the exit transition has finished instead of leaving it hidden in the DOM.
+- `onTransitionDone` is called with the resulting `open` state when the expand or collapse transition ends.
+- Native `<div>` attributes such as `id`, `className` and `style` are forwarded to the root.
+
+Collapsed content is `inert` and `aria-hidden`, so it cannot be focused, tabbed into, or read by assistive technology. The control that toggles the collapse should carry `aria-expanded` and `aria-controls` pointing at the collapse's `id`.
+
+## Examples
+
+### Default
+
+<Canvas of={CollapseStories.Default} />
+
+### Partly collapsed
+
+<Canvas of={CollapseStories.PartlyCollapsed} />
+
+## Props
+
+<ArgTypes of={CollapseStories} />
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Pass `classNames` to add a class next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-collapse` — the outer element that animates the track.
+- `inner` — `.uir-collapse__inner` — the content wrapper that is `aria-hidden` while collapsed.
+
+State is exposed as `data-open`, `data-orientation` and `data-partial` (when `collapsedSize` is above zero) attributes.
+
+```css
+.uir-collapse          data-open, data-orientation, data-partial (collapsedSize above zero)
+.uir-collapse__inner   aria-hidden while collapsed
+```
+
+Component tokens are read, never declared, so they can be set on any ancestor or on one collapse:
+
+- `--uir-collapse-duration` — transition duration; defaults to `--uir-duration-slow`.
+- `--uir-collapse-min` — set inline from `collapsedSize`.
+
+## Accessibility
+
+- Collapsed content is `inert` and hidden from assistive technology.
+- The control that toggles the content should carry `aria-expanded` and `aria-controls`.
+- Reduced motion turns the transition off.

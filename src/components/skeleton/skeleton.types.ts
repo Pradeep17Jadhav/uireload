@@ -60,7 +60,7 @@ export interface SkeletonOwnProps {
    *
    * The same exception the loading indicator in `button.css` makes, and for the same reason: a stopped
    * skeleton still reads as loading — that is what the shape is for — so the animation is made slower
-   * rather than removed. See `docs/accessibility.md` rule 7.
+   * rather than removed.
    */
   animate?: boolean | undefined;
 

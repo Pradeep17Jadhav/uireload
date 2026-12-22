@@ -1,0 +1,102 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as IconButtonStories from "./icon-button.stories";
+
+<Meta of={IconButtonStories} />
+
+# IconButton
+
+```tsx
+import { IconButton } from "uireload/components/icon-button";
+```
+
+A button whose entire content is an icon. Use it for icon-only actions, most often in a toolbar or a row where a visible label would crowd the layout.
+
+## Usage
+
+`IconButton` accepts all of `Button`'s props except `fullWidth`, `startIcon` and `endIcon`, and wraps `Button` so size, tone, focus and state behaviour stay identical. `children` is the icon and is required.
+
+### Give it an accessible name
+
+There is deliberately no `label` prop that could be forgotten. Supply the accessible name yourself, either with `aria-label` or with visually hidden text alongside the icon:
+
+```tsx
+<IconButton aria-label="Delete"><TrashIcon /></IconButton>
+
+<IconButton>
+  <TrashIcon />
+  <span className="uir-visually-hidden">Delete</span>
+</IconButton>
+```
+
+### Props and defaults
+
+- `variant` — emphasis using the same ladder as `Button`. Defaults to `"ghost"` rather than `Button`'s `"outline"`, because most icon buttons live in toolbars where a border would be the only affordance.
+- `tone` — intent using the same tones as `Button`. Defaults to `"neutral"`.
+- `size` — `"sm"`, `"md"` or `"lg"`, defaulting to `"md"`. Drives both the square control box and the icon inside it.
+- `edge` — `"start"`, `"end"` or `false` (default). Removes padding on one inline edge and pulls the control out by the same amount, so a row of icon buttons aligns its icons with the content beside it. It uses logical sides and mirrors in RTL.
+- `disabled` and `loading` — behave as they do on `Button`. The loading state keeps the accessible name and shows a busy indicator; `loadingIndicator` replaces the default spinner and must be decorative.
+- `href` and `as` — render a link or a router component while keeping the button styling.
+- `type` — defaults to `"button"`. There is no visible label, so `"submit"` is only meaningful when `aria-label` is also set.
+
+### How the icon is placed
+
+The icon is passed through `Button`'s `startIcon` slot as a direct flex child of the root, so it is centred on both axes and the empty label collapses cleanly. Its size is inherited from `Button`'s icon sizing per `size`.
+
+Use `currentColor` in a consumer SVG so the icon follows every tone and state. An explicit `fill` in the SVG deliberately wins over inheritance, which is the right behaviour for brand assets.
+
+## Examples
+
+### Default
+
+<Canvas of={IconButtonStories.Default} />
+
+### Variants
+
+<Canvas of={IconButtonStories.Variants} />
+
+### Sizes
+
+<Canvas of={IconButtonStories.Sizes} />
+
+### In a toolbar
+
+<Canvas of={IconButtonStories.InToolbar} />
+
+### Disabled
+
+<Canvas of={IconButtonStories.Disabled} />
+
+### Loading
+
+<Canvas of={IconButtonStories.Loading} />
+
+## Props
+
+<ArgTypes of={IconButtonStories} />
+
+## Keyboard
+
+- `Tab` — moves focus in and out. A disabled icon button is skipped.
+- `Enter` — activates the button.
+- `Space` — activates the button.
+
+## Styling
+
+Every icon button carries both `.uir-icon-button` and `.uir-button`, merged with any `className` you pass. There are no named `classNames` parts on `IconButton`.
+
+```text
+.uir-icon-button              root; also carries .uir-button
+.uir-icon-button__icon        the icon, filling Button's .uir-button__icon slot
+.uir-button__label            Button's label; collapsed while empty
+```
+
+State is exposed through `data-edge` (when `edge` is set) plus every attribute `Button` renders: `data-variant`, `data-tone`, `data-size`, `data-disabled`, `data-loading`, `data-full-width` and `data-grouped`. Style states with selectors such as `.my-class[data-edge="start"]`.
+
+`edge` uses logical `margin-inline-start` / `margin-inline-end`, so it mirrors in RTL. The square box is driven by `--uir-control-height-*`, so it lines up with a `Button` of the same size.
+
+## Accessibility
+
+- **The accessible name is the whole contract here.** An unnamed icon button is announced as "button".
+- Supply `aria-label`, or visually hidden text rendered inside the button (for example with the `uir-visually-hidden` class).
+- Icon sizing is inherited from `Button`; a consumer SVG should use `currentColor` so it follows every tone and state. A hardcoded `fill` deliberately wins over inheritance.
+- The square box is driven by `--uir-control-height-*`, so it lines up with a `Button` of the same size.

@@ -1,0 +1,108 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as DateFieldStories from "./date-field.stories";
+
+<Meta of={DateFieldStories} />
+
+# DateField
+
+```tsx
+import { DateField } from "uireload/components/date-field";
+```
+
+A date input you can type into, with a calendar popup. Values in and out are ISO strings (`YYYY-MM-DD`); the display defaults to `DD/MM/YYYY` and is configurable.
+
+## Usage
+
+Use `value` and `defaultValue` for controlled or uncontrolled use, and `onChange` for changes. `""` is treated as empty, and `undefined` or `null` means no value.
+
+### Typing and validation
+
+The typed text is the source of truth while the user types:
+
+- `onChange` fires with the ISO value as soon as the text is a complete, valid, in-range date (a four-digit year is required while typing), and with `null` when the field is emptied.
+- On blur, the text is re-formatted to `format`. If it is not a date, the field is marked invalid and `invalidDateText` replaces the helper with a message explaining which format to use.
+- Typing is lenient: any separator works (`7-3-2026`, `07.03.2026`), a separator between digits can be omitted (`07032026`), and a two-digit year is read as `20YY` on blur.
+
+### Format, range and calendar
+
+- `format` defaults to `"DD/MM/YYYY"` and supports the tokens `DD`, `D`, `MM`, `M`, `MMM`, `MMMM`, `YYYY` and `YY`.
+- `granularity` is `"day"` (the default) or `"month"`; for months prefer `MonthPicker`, which is this component at month granularity.
+- `min` and `max` are ISO bounds. For month granularity a `YYYY-MM` bound includes that whole month. `shouldDisableDate` receives a `YYYY-MM-DD` string and returns whether that day is disabled.
+- `locale` sets month and weekday names; `weekStartsOn` uses `0` for Sunday and defaults to the locale's week start. `openTo` chooses the initial calendar view (`"day"`, `"month"` or `"year"`, defaulting to the first view).
+- `closeOnSelect` defaults to `true`; set it to `false` to keep the calendar open after a pick.
+
+### Field integration
+
+- `label` and `helperText` render the visible label and description. `invalid`, `required`, `disabled` and `readOnly` are read from an enclosing `FormField` when unset.
+- `size` is `sm`, `md` (the default) or `lg`; `fullWidth` stretches the field to its container.
+- `name` submits the ISO value through a hidden input. Other input attributes go to the text `<input>`.
+
+## Examples
+
+### Default
+
+<Canvas of={DateFieldStories.Default} />
+
+### Empty
+
+<Canvas of={DateFieldStories.Empty} />
+
+### ISO format
+
+<Canvas of={DateFieldStories.IsoFormat} />
+
+### Invalid
+
+<Canvas of={DateFieldStories.Invalid} />
+
+## Props
+
+<ArgTypes of={DateFieldStories} />
+
+## Keyboard
+
+- `Alt`+`ArrowDown` — opens the calendar.
+- `Enter` — commits the typed text.
+- `Escape` — closes the calendar.
+
+Inside the calendar, keyboard behaviour follows `Calendar`. Picking a date returns focus to the input.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Classes passed through `classNames` are added next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-date-field` — the root element.
+- `label` — `.uir-date-field__label` — the visible label.
+- `control` — `.uir-date-field__control` — the field box; draws its focus ring via `:focus-within`.
+- `input` — `.uir-date-field__input` — the text input.
+- `button` — `.uir-date-field__button` — the control that opens the calendar.
+- `helper` — `.uir-date-field__helper` — the helper or validation message.
+- `popup` — `.uir-date-field__popup` — the popup surface.
+- `calendar` — `.uir-date-field__calendar` — the calendar inside the popup.
+
+```css
+.uir-date-field            data-size, data-granularity, data-open, data-invalid,
+                           data-disabled, data-full-width
+.uir-date-field__label
+.uir-date-field__control   the box; focus ring via :focus-within
+.uir-date-field__input
+.uir-date-field__button    opens the calendar
+.uir-date-field__helper
+.uir-date-field__popover   the popover surface, holding .uir-calendar
+```
+
+State is exposed on the root as `data-size`, `data-granularity`, `data-open`, `data-invalid`, `data-disabled` and `data-full-width` attributes.
+
+Component tokens are read, never declared, so they can be set on any ancestor or on one field:
+
+- `--uir-date-field-border` — control border.
+- `--uir-date-field-border-hover` — control border on hover.
+- `--uir-date-field-ring` — focus ring inside the control.
+- `--uir-date-field-fill` — control background.
+- `--uir-date-field-radius` — control corner radius.
+
+## Accessibility
+
+- A real text input with a `<label for>`, so typing works with any assistive technology.
+- The calendar button has `aria-haspopup="dialog"`, `aria-expanded` and a localised name.
+- The format message is announced politely when typed text is rejected.

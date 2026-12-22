@@ -1,0 +1,48 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as BoxStories from "./box.stories";
+
+<Meta of={BoxStories} />
+
+# Box
+
+A plain element with a few layout shorthands, written as logical inline styles. It covers common `display`, `gap`, padding and margin cases without a style engine; anything else goes in `style` or a class.
+
+## Usage
+
+`Box` renders a `div` by default. Use `as` to render another element or component. The layout shorthands map to inline styles, and an explicit `style` wins over any shorthand.
+
+- Flex and grid alignment: `display`, `flexDirection`, `flexWrap`, `alignItems`, `justifyContent` and `flex` accept CSS values for those properties.
+- Spacing: `gap`, `p`, `px`, `py`, `m`, `mx`, `my`, `mt` and `mb` accept a number or a string. A number is a multiple of `--uir-space`; a string is any CSS length. `px`/`mx` map to the inline axis and `py`/`my` to the block axis; `mt`/`mb` are block start and end.
+- Sizing: `width` and `height` accept CSS lengths and are written as `inline-size` and `block-size`.
+- Text alignment: `textAlign` accepts `"start"`, `"center"` or `"end"`.
+
+```tsx
+import { Box } from "uireload/components/box";
+
+<Box display="flex" alignItems="center" gap={1}>
+  <CurrencyIcon />
+  <span>INR</span>
+</Box>;
+```
+
+## Examples
+
+### Default
+
+<Canvas of={BoxStories.Default} />
+
+## Props
+
+<ArgTypes of={BoxStories} />
+
+## Styling
+
+Every `Box` root carries the stable class `.uir-box`. Add `className` for your own rules, or use `style` for one-off values; anything the shorthands do not cover belongs in `style` or a class.
+
+```css
+.uir-box
+```
+
+## Accessibility
+
+Layout only; `Box` adds no roles. Use `as` to pick a semantic element such as `section`, `nav` or `ul` when the layout is also a landmark or list.

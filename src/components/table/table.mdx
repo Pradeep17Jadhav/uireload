@@ -1,0 +1,95 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TableStories from "./table.stories";
+
+<Meta of={TableStories} />
+
+# Table
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableFoot,
+  TableHead,
+  TableRow,
+  TableSortLabel,
+} from "uireload/components/table";
+```
+
+Native table markup with the library's look. Every part renders the matching native element, so the table keeps the semantics assistive technology expects.
+
+## Usage
+
+Wrap `Table` in `TableContainer` and compose the table from `TableHead`, `TableBody`, `TableFoot`, `TableRow` and `TableCell`.
+
+- `Table` controls presentation: `size` (`sm` or `md`, default `md`), `stickyHeader`, `striped`, `hover` and `bordered`.
+- `TableContainer` caps the height and scrolls when `maxHeight` is set (a number is pixels). Pair it with `stickyHeader` on `Table` so the header stays in view. A scrolling container is a tab stop and a named region, so pass `label` to name it.
+- `TableHead`, `TableBody` and `TableFoot` render `thead`, `tbody` and `tfoot`.
+- `TableRow` accepts `selected`, which sets `aria-selected` and the selected fill.
+
+### Cells
+
+`TableCell` renders a `th` inside `TableHead` and a `td` elsewhere, unless `as` says otherwise. Use `as="th"` with `scope="row"` for a row header in the body.
+
+- `align` — `start` (default), `center` or `end`. Logical alignment mirrors in RTL; `left` and `right` are accepted and mapped to `start` and `end`.
+- `padding` — `normal` (default), `none` for no padding, or `checkbox` for a narrow cell holding a selection control.
+- `sortDirection` — `asc` or `desc` on a header cell sets `aria-sort`; `false` leaves it unset.
+- `noWrap` — keeps the cell text on one line with an ellipsis.
+- `numeric` — uses tabular figures; implied when `align="end"`.
+
+### Sorting
+
+`TableSortLabel` renders a real `button` for a sortable column header. It accepts `active`, `direction` (`asc` or `desc`, default `asc`) and `disabled`. Pair it with `sortDirection` on the header `TableCell` so the announced `aria-sort` state and the visible arrow agree.
+
+The table renders what it is given: there is no built-in pagination, sorting logic, selection state or virtualization. Supply sorted rows, selection state and pagination yourself.
+
+## Examples
+
+### Default
+
+<Canvas of={TableStories.Default} />
+
+### Compact
+
+<Canvas of={TableStories.Compact} />
+
+## Props
+
+<ArgTypes of={TableStories} />
+
+## Styling
+
+Every part has a stable class. The CSS contract is:
+
+```css
+.uir-table-container   /* data-scroll when maxHeight is set */
+.uir-table             /* data-size, data-sticky-header, data-striped, data-hover, data-bordered */
+.uir-table__head
+.uir-table__body
+.uir-table__foot
+.uir-table__row        /* data-selected */
+.uir-table__cell       /* data-section (head | body | foot), data-align, data-numeric,
+                          data-padding, data-no-wrap */
+.uir-table__sort       /* data-active, data-direction */
+.uir-table__sort-icon
+```
+
+Component tokens can be set on any ancestor or on one table:
+
+- `--uir-table-border` — table border and rule colour.
+- `--uir-table-head-fill` — header background.
+- `--uir-table-head-text` — header text colour.
+- `--uir-table-stripe` — alternating row fill for `striped`.
+- `--uir-table-hover` — row highlight for `hover`.
+- `--uir-table-selected` — selected row fill.
+- `--uir-table-cell-pad-block` — cell block padding.
+- `--uir-table-cell-pad-inline` — cell inline padding.
+
+## Accessibility
+
+- Header cells in `TableHead` are `th` with `scope="col"` by default.
+- Sorting is announced through `aria-sort` on the header cell; the sort control is a real `button`.
+- A scrolling `TableContainer` is a focusable, named region (`tabIndex={0}` and `role="region"` when `label` is set).
+- Selection is shown by a fill and, in forced colours, an outline.

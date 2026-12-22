@@ -1,0 +1,132 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TileStories from "./tile.stories";
+
+<Meta of={TileStories} />
+
+# Tile
+
+```tsx
+import { Tile } from "uireload/components/tile";
+```
+
+A surface that groups related content. Use a tile for a distinct object on a page — a summary, a settings group, a list item — with optional header and footer regions.
+
+## Usage
+
+The props decide which element is rendered, and that element carries the role, name and keyboard behaviour.
+
+- Neither `interactive` nor `href` — renders a `div` with no role and no tab stop. A non-interactive tile also accepts `as`, for example `as="article"` for an independent item or `as="li"` inside a list.
+- `interactive` — renders a `button` with `type="button"`, so the whole surface is one tab stop and Space and Enter activate it natively. A tile inside a form never submits it.
+- `href` — renders an `a` and implies `interactive`. `target` and `rel` apply with `href`; `rel` is never defaulted.
+
+### Content
+
+- `children` is the body between a `header` and a `footer`. Both slots accept arbitrary content, such as a heading or a row of actions.
+- `header`, `body` and `footer` each own their insets and are separated by hairline borders. `padding` sets the inset: `none`, `sm`, `md` (default) or `lg`.
+- `tone` draws a bar along the block-start edge in any of the seven library tones; `neutral` (the default) hides the bar. The surface fill is never tinted.
+- `maxHeight` — a number (pixels) or CSS length that bounds the body, which scrolls internally beyond it.
+- `className`, `style` and `ref` reach the interactive element when there is one, and the root otherwise. `classNames` targets inner parts.
+
+### Elevation, radius and border
+
+- `elevation` — `flat` (default: border, no shadow), `raised` (border and shadow) or `floating` (larger shadow, no border by default). A number from `0` to `5` picks a shadow step directly; values above `5` use the largest.
+- `outlined` — defaults to `true` and `false` for `floating`. Set `false` to drop the border, or `true` to restore it on a floating tile.
+- `radius` — `none`, `sm`, `md`, `lg`, a number (pixels) or a CSS length; defaults to the theme radius.
+
+### Loading and nested controls
+
+`loading` marks the root with `aria-busy`, hides the body with `aria-hidden` and draws a fixed-height placeholder. No live region is added: announce the tile's arrival from the consumer. A loading link tile drops its `href`, since an anchor cannot be disabled; a loading button tile uses native `disabled`.
+
+Do not place an interactive control inside an interactive tile. A button inside a button is invalid HTML, and an activatable tile is one tab stop, making the inner control unreachable. Keep the tile non-interactive and put the affordance in `header` or `footer`.
+
+## Examples
+
+### Default
+
+<Canvas of={TileStories.Default} />
+
+### Elevations
+
+<Canvas of={TileStories.Elevations} />
+
+### Interactive
+
+<Canvas of={TileStories.Interactive} />
+
+### Link
+
+<Canvas of={TileStories.Link} />
+
+### Tones
+
+<Canvas of={TileStories.Tones} />
+
+### With header and footer
+
+<Canvas of={TileStories.WithHeaderAndFooter} />
+
+### Loading
+
+<Canvas of={TileStories.Loading} />
+
+### In a list
+
+<Canvas of={TileStories.InAList} />
+
+### Bounded
+
+<Canvas of={TileStories.Bounded} />
+
+## Props
+
+<ArgTypes of={TileStories} />
+
+## Keyboard
+
+- `Tab` — reaches the tile when it is interactive. One stop.
+- `Space` — activates a button tile. Native.
+- `Enter` — activates a button tile. Native.
+
+A plain tile has no keyboard interaction. A link tile follows native link behaviour.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Added classes sit next to the stable class, never instead of it.
+
+- `root` — `.uir-tile` — the root surface; also draws the tone bar.
+- `header` — `.uir-tile__header` — the header above the body.
+- `body` — `.uir-tile__body` — the body, `aria-hidden` while loading.
+- `footer` — `.uir-tile__footer` — the footer below the body.
+
+The CSS contract is:
+
+```css
+.uir-tile             /* the root; data-elevation (… | custom), data-shadow (0–5), data-radius,
+                         data-outlined (true | false), data-tone, data-padding, data-interactive,
+                         data-link, data-loading, data-has-header, data-has-footer */
+.uir-tile__header     /* above the body */
+.uir-tile__body       /* the body; aria-hidden while loading */
+.uir-tile__footer     /* below the body */
+```
+
+The tone bar is drawn by `::before` on the root. It is the only pseudo-element for this component and is `display: none` for a neutral tone.
+
+Component tokens can be set on any ancestor or on one tile:
+
+- `--uir-tile-fill` — surface fill.
+- `--uir-tile-border` — border colour.
+- `--uir-tile-divider` — hairline separator between header, body and footer.
+- `--uir-tile-hover` — hover treatment for interactive tiles.
+- `--uir-tile-shadow` — elevation shadow.
+- `--uir-tile-radius` — corner radius.
+- `--uir-tile-pad` — content inset.
+- `--uir-tile-edge` — tone bar colour.
+- `--uir-tile-edge-width` — tone bar thickness.
+
+## Accessibility
+
+- The rendered element carries the role, the name and the keyboard behaviour; nothing is faked with `role` attributes on a `div`.
+- A plain tile has no role, which is correct for a grouping surface.
+- While loading, the root has `aria-busy` and the body has `aria-hidden`, rather than adding a live region.
+- Disabled uses the native attribute where one exists, and `opacity` with `pointer-events` intact so a tooltip can still explain why.
+- Forced-colors mode replaces shadow-only elevation with border weights, so tiers remain distinguishable.

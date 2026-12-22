@@ -1,0 +1,129 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as AlertStories from "./alert.stories";
+
+<Meta of={AlertStories} />
+
+# Alert
+
+A message that stays until it is dealt with. Use an alert for information the user still needs after it appears, such as a declined card, a failed import or a conflict; use a snackbar for transient messages that dismiss themselves.
+
+## Usage
+
+`children` is the message. Choose a `tone` for intent, a `variant` for visual weight, and optionally add a `title`, an `icon`, an `action` and a dismiss control.
+
+- `tone` defaults to `"info"` and accepts the full tone palette: `primary`, `secondary`, `success`, `warning`, `danger`, `info` and `neutral`. Each status tone draws its own glyph shape, so meaning does not depend on colour alone.
+- `variant` is `"soft"` (default), `"outlined"` or `"solid"`. Reserve `solid` for the one thing that is actually wrong; a page of solid alerts is a page of stop signs.
+- `title` renders a real heading for the alert, with `titleLevel` choosing the element (default `"h3"`, with `h2` through `h6` accepted).
+- `action` renders trailing controls inside the alert, so the button and the message it acts on are one thing.
+- `icon` replaces the built-in tone glyph. It is `aria-hidden`. Pass `false` to hide the glyph for any tone; `neutral` shows no glyph by default.
+
+### Role and urgency
+
+The component derives both `role` and `urgency` from `tone`: `tone="danger"` becomes `role="alert"` with assertive announcement, and every other tone becomes a polite `status` live region. Both props can override the derivation for legitimate exceptions, for example `urgency="polite"` on a `danger` alert in a form that re-announces on every keystroke, or `role="alert"` on a `success` alert. A contradictory pair warns in development.
+
+### Dismissal
+
+- `dismissible` shows a close control, off by default. `dismissLabel` sets its accessible name (default `"Close"`); give each alert in a list a distinct label.
+- `onDismiss` reports activation; the alert never removes itself. The consumer owns the list and decides whether to unmount it.
+- The root's `onClick` runs before dismissal and can veto it with `preventDefault()`, for example `onClick={(e) => e.preventDefault()}`.
+
+## Examples
+
+### Default
+
+<Canvas of={AlertStories.Default} />
+
+### Danger
+
+<Canvas of={AlertStories.Danger} />
+
+### Tones
+
+<Canvas of={AlertStories.Tones} />
+
+### Variants
+
+<Canvas of={AlertStories.Variants} />
+
+### With title
+
+<Canvas of={AlertStories.WithTitle} />
+
+### With action
+
+<Canvas of={AlertStories.WithAction} />
+
+### Dismissible
+
+<Canvas of={AlertStories.Dismissible} />
+
+### Custom icon
+
+<Canvas of={AlertStories.CustomIcon} />
+
+### Contradictory urgency
+
+<Canvas of={AlertStories.ContradictoryUrgency} />
+
+## Props
+
+<ArgTypes of={AlertStories} />
+
+## Keyboard
+
+- `Tab` — reaches the dismiss control and the action, in DOM order.
+- `Space` — activates whichever control has focus.
+- `Enter` — activates whichever control has focus.
+
+The alert itself is not focusable and takes no focus; content inside it is reachable by tabbing from wherever the user already was.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity. Native attributes can be passed per part through `slotProps`.
+
+- `root` — `.uir-alert` — the root element.
+- `icon` — `.uir-alert__icon` — a custom icon, `aria-hidden`.
+- `body` — `.uir-alert__body` — the text column.
+- `title` — `.uir-alert__title` — the heading.
+- `message` — `.uir-alert__message` — the body text.
+- `action` — `.uir-alert__action` — the action area.
+- `dismiss` — `.uir-alert__dismiss` — the dismiss control.
+
+State is exposed as `data-tone`, `data-variant`, `data-urgency`, `data-has-title`, `data-has-action` and `data-dismissible` on the root.
+
+```css
+.uir-alert                  /* root */
+.uir-alert__icon            /* custom icon; aria-hidden */
+.uir-alert__glyph           /* built-in tone mark; aria-hidden */
+.uir-alert__title           /* heading */
+.uir-alert__message         /* body */
+.uir-alert__action          /* action area */
+.uir-alert__dismiss         /* dismiss control */
+.uir-alert__dismiss-glyph   /* the cross, drawn from two borders */
+```
+
+Tokens declared per tone and variant:
+
+- `--uir-alert-fill`
+- `--uir-alert-border`
+- `--uir-alert-text`
+- `--uir-alert-glyph`
+
+Tokens read with fallbacks, settable at any scope:
+
+- `--uir-alert-radius`
+- `--uir-alert-border-width`
+- `--uir-alert-gap`
+- `--uir-alert-padding-block`
+- `--uir-alert-padding-inline`
+- `--uir-alert-font-size`
+- `--uir-alert-title`
+
+## Accessibility
+
+- Renders `role="status"` with `aria-live="polite"`, or `role="alert"` with `aria-live="assertive"`, derived from `tone` and overridable, with a development warning on a contradictory pair.
+- `aria-atomic="true"` is always set, so a replacement message is read in full rather than as a fragment.
+- The title is a real heading at a configurable level, defaulting to `h3`.
+- The icon and built-in glyph are `aria-hidden`; status is also carried by a tone edge bar rather than hue alone.
+- The dismiss control is a real `<button>` with an accessible name; set `dismissLabel` when several alerts appear together.
+- In forced colours the fill is restated as `Canvas`, the border as `CanvasText`, and the tone as a border width plus `CanvasText`.

@@ -1,0 +1,121 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as LoaderStories from "./loader.stories";
+
+<Meta of={LoaderStories} />
+
+# Loader
+
+```tsx
+import { Loader } from "uireload/components/loader";
+```
+
+A progress bar for work that **is** measurable. Use `Loader` when the amount of work can be known and a [spinner](?path=/docs/components-spinner--docs) when it cannot: `Loader` is block-level and becomes indeterminate when `value` is omitted, while `Spinner` is compact, inline and never takes a value. Pick the component that matches your data rather than a flag.
+
+## Usage
+
+### Determinate and indeterminate
+
+`value` is optional, and that omission is the whole design:
+
+- With `value` — the loader is a determinate `progressbar` carrying `aria-valuenow`, `aria-valuemin` and `aria-valuemax`.
+- Without `value` — the loader is an indeterminate `progressbar` with all three attributes absent, which is the specified way to say the value is unknown.
+
+"Nothing done yet" and "we do not know" are different facts. A bar defaulting to `0` would announce the first when the truth is the second, so `value` is omitted rather than defaulted.
+
+`value` is clamped to `0..max` in JavaScript before it is drawn or announced, so assistive technology never hears a value outside the range. A non-finite value reads as `0`. `max` defaults to `100`.
+
+### Labels and text
+
+- `label` — the bar's accessible name. It defaults to `"Loading"`, but pass a specific description such as `"Uploading your files"`.
+- `showValue` — renders the percentage beside the bar. It is off by default because the bar already shows the proportion, and the accessible value is reported regardless of this prop. The number uses `tabular-nums` so it does not jitter as it changes.
+- `valueLabel` — a description of the current step, such as `"Step 2 of 7 — verifying"`. It becomes `aria-valuetext` and is rendered on screen in place of the number, so the two never disagree. A percentage says how much, never what.
+- `children` — render as a caption below the bar.
+
+### Size, tone and layout
+
+- `size` — `"sm"`, `"md"` or `"lg"`, defaulting to `"md"`. Sets the bar height.
+- `tone` — defaults to `"primary"`; all seven tones are available.
+- `classNames` — extra classes for the `root`, `track`, `fill` and `value` parts.
+
+The fill grows from the inline start, so it mirrors in RTL with no second rule. The value sits beside the track rather than inside it, so a long `valueLabel` widens the row instead of being squeezed against the fill's end.
+
+## Examples
+
+### Default
+
+<Canvas of={LoaderStories.Default} />
+
+### Indeterminate
+
+<Canvas of={LoaderStories.Indeterminate} />
+
+### Determinate versus indeterminate
+
+<Canvas of={LoaderStories.DeterminateVersusIndeterminate} />
+
+### With a value label
+
+<Canvas of={LoaderStories.WithValueLabel} />
+
+### Custom maximum
+
+<Canvas of={LoaderStories.CustomMax} />
+
+### Out of range
+
+<Canvas of={LoaderStories.OutOfRange} />
+
+### Sizes
+
+<Canvas of={LoaderStories.Sizes} />
+
+### Tones
+
+<Canvas of={LoaderStories.Tones} />
+
+### With a caption
+
+<Canvas of={LoaderStories.WithCaption} />
+
+## Props
+
+<ArgTypes of={LoaderStories} />
+
+## Keyboard
+
+- None — a loader is not interactive and has no tab stop.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-loader` — the root; carries `data-size`, `data-tone` and `data-determinate`.
+- `track` — `.uir-loader__track` — the whole range.
+- `fill` — `.uir-loader__fill` — the filled portion.
+- `value` — `.uir-loader__value` — the number, or the `valueLabel`.
+
+```text
+.uir-loader          the root; data-size, data-tone, data-determinate (when determinate)
+.uir-loader__track   the whole range
+.uir-loader__fill    the filled portion
+.uir-loader__value   the number, or the valueLabel
+```
+
+State is exposed as `data-size`, `data-tone` and `data-determinate` attributes; `data-determinate` is present only on a determinate loader.
+
+Component-local tokens:
+
+- `--uir-loader-height` — the bar height for the active `size`.
+- `--uir-loader-fill` — the colour of the filled portion.
+- `--uir-loader-track` — the colour of the whole range.
+- `--uir-loader-percent` — the fill width. The component sets it inline from `value / max`; the stylesheet declares it at `100%`, so a fill with nothing set on it reads as a full bar.
+
+Because the fill is a percentage rather than a pixel width, the same rule serves any `max` and needs no arithmetic when the maximum changes.
+
+## Accessibility
+
+- Always `role="progressbar"` with a name. `label` defaults to `"Loading"` so the common case is never unlabelled.
+- `aria-valuenow`, `aria-valuemin` and `aria-valuemax` are present only when determinate, which is what distinguishes the two forms.
+- `aria-valuetext` carries `valueLabel` when given.
+- The accessible value is reported even when `showValue` is off; `showValue` is about sight only.
+- In forced colors the fill becomes `Highlight`.

@@ -9,7 +9,7 @@
  * - `money`: green primary, tinted green canvas, 14px radius, pill buttons, weight 650.
  */
 
-import { createTheme, type ThemeConfig } from "uireload";
+import { createTheme, type ThemeConfig } from "../src/theme/create-theme";
 
 export type PresetName = "default" | "trading" | "money";
 

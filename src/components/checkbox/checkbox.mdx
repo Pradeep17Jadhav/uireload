@@ -1,0 +1,115 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CheckboxStories from "./checkbox.stories";
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+A binary value that is part of a form the user submits later. Use a checkbox for an opt-in or a setting that is saved with the form; use a switch when the change takes effect immediately.
+
+## Usage
+
+A checkbox wraps a single real `<input type="checkbox">`, so form participation, focus order and keyboard interaction come from the platform. Give it an `id` and a `label` so the visible label is bound to the input.
+
+- `checked` makes the checkbox controlled; `defaultChecked` sets the initial state when uncontrolled. `onCheckedChange` receives the new boolean state rather than the DOM event.
+- `indeterminate` marks a partially checked state. It is never reachable by interaction and is owned by the consumer, which makes parent/child checklists possible: the parent derives whether some, all or none of its children are checked. When `indeterminate` is set alongside `checked`, the box paints as partially checked.
+- There is no `readOnly` prop; it is typed as `never` so passing it is a compile error. To refuse a change, control `checked` and decline to update it.
+- `tone` (default `"primary"`) applies to the checked state only. The unchecked box stays tone-neutral in every tone.
+- `size` is `"sm"`, `"md"` (default) or `"lg"`. `labelPosition` is `"start"` or `"end"` (default) and mirrors automatically in right-to-left layouts without changing DOM order.
+- `value` and `name` are submitted with the form when checked. `required` applies native validation and adds a visually hidden "Required" to the label.
+- `helperText` renders an announced description wired through `aria-describedby`.
+- `disabled` uses the native attribute.
+
+## Examples
+
+### Default
+
+<Canvas of={CheckboxStories.Default} />
+
+### States
+
+<Canvas of={CheckboxStories.States} />
+
+### Parent and children
+
+<Canvas of={CheckboxStories.ParentAndChildren} />
+
+### Sizes
+
+<Canvas of={CheckboxStories.Sizes} />
+
+### Label before the box
+
+<Canvas of={CheckboxStories.LabelBefore} />
+
+### With helper text
+
+<Canvas of={CheckboxStories.WithHelperText} />
+
+### Disabled
+
+<Canvas of={CheckboxStories.Disabled} />
+
+### Required
+
+<Canvas of={CheckboxStories.Required} />
+
+### Controlled
+
+<Canvas of={CheckboxStories.Controlled} />
+
+## Props
+
+<ArgTypes of={CheckboxStories} />
+
+## Keyboard
+
+- `Space` — toggles the checkbox. Clicking the label also toggles, because it is a real `<label for>`.
+- `Enter` — nothing.
+- `Tab` — moves focus in and out. A disabled checkbox is skipped entirely.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-checkbox` — the root element.
+- `input` — `.uir-checkbox__input` — the real input, stretched over the control.
+- `box` — `.uir-checkbox__box` — the drawn box, which carries the tick.
+- `label` — `.uir-checkbox__label` — the `<label for>`.
+- `helper` — `.uir-checkbox__helper` — the description on its own line.
+
+State is exposed as `data-size`, `data-tone`, `data-checked`, `data-indeterminate`, `data-disabled`, `data-required` and `data-label-position` on the root. `data-checked` is suppressed while `data-indeterminate` is set, so a partially checked box never renders as fully checked.
+
+```css
+.uir-checkbox              /* root */
+.uir-checkbox__input       /* real input, transparent over the control */
+.uir-checkbox__box         /* drawn box; tick via ::after */
+.uir-checkbox__label       /* real <label for> */
+.uir-checkbox__helper      /* announced description */
+```
+
+Component tokens are read with fallbacks and never declared, so they can be set at any scope:
+
+- `--uir-checkbox-size`
+- `--uir-checkbox-radius`
+- `--uir-checkbox-bg`
+- `--uir-checkbox-border`
+- `--uir-checkbox-border-hover`
+- `--uir-checkbox-checked`
+- `--uir-checkbox-on-checked`
+- `--uir-checkbox-gap`
+- `--uir-checkbox-label-color`
+
+The tick is a mask painted in `--uir-checkbox-on-checked`.
+
+## Accessibility
+
+- A real `<input type="checkbox">` supplies the role, name, state, form participation and keyboard behaviour.
+- One focusable element: the input covers the whole control, so the box does not become a second interactive target.
+- A real `<label for>` provides the visible label. The box is `aria-hidden` so the state is not announced twice.
+- `aria-checked="mixed"` is emitted only while `indeterminate` is set; the native checkedness is the single source of truth otherwise.
+- `required` adds a visually hidden "Required" next to an `aria-hidden` asterisk, so the requirement is announced.
+- `helperText` is wired to `aria-describedby`.
+- Disabled uses opacity with `pointer-events` intact so a tooltip can explain why.
+- In forced colours the fill switches to `Highlight` / `HighlightText`, and the tick uses `currentColor`.
+- A development warning fires when the checkbox has no accessible name.

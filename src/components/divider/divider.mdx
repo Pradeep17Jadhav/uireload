@@ -1,0 +1,100 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as DividerStories from "./divider.stories";
+
+<Meta of={DividerStories} />
+
+# Divider
+
+```tsx
+import { Divider } from "uireload/components/divider";
+```
+
+A rule that separates content. The same visuals can be announced to assistive technology as a separator or hidden as pure decoration.
+
+## Usage
+
+### Orientation and weight
+
+- `orientation` defaults to `"horizontal"`, drawing a rule across the block axis between stacked sections. `"vertical"` draws it down the inline axis between side-by-side items and adds `aria-orientation="vertical"`. A horizontal divider omits `aria-orientation`, because that is already the default.
+- `weight` is `"thin"` (the default) or `"thick"`. Reserve `thick` for a rule that carries structure, such as a header underline.
+
+### Labels
+
+`label` renders content in the middle of the rule. It is valid only on a horizontal divider: the types forbid a `label` with `orientation="vertical"`, and if the two are combined at runtime the component coerces the divider to horizontal rather than throwing. If you need a vertical labelled rule, place the elements side by side yourself.
+
+A string `label` is also written to `aria-label`, because `role="separator"` is a structure role and does not take its accessible name from its contents. A non-string `ReactNode` label cannot be used as a name and is rendered as decoration only.
+
+### Decorative vs semantic
+
+Both variants render identically, so choose deliberately at each call site:
+
+- The default (`decorative={false}`) renders `role="separator"`. Use it for a rule that separates meaningful regions, such as form sections.
+- `decorative` renders `role="presentation"`, removing the rule from the accessibility tree. Use it for visual-only rules, such as a rule between buttons in a toolbar. It does not use `aria-hidden`, because a hidden element can still be announced when focus lands inside it.
+
+`aria-label` and any other native `<div>` attribute are forwarded to the root.
+
+## Examples
+
+### Default
+
+<Canvas of={DividerStories.Default} />
+
+### Decorative
+
+<Canvas of={DividerStories.Decorative} />
+
+### Labelled
+
+<Canvas of={DividerStories.Labelled} />
+
+### Vertical
+
+<Canvas of={DividerStories.Vertical} />
+
+### Labelled divider forced horizontal
+
+<Canvas of={DividerStories.LabelledForcesHorizontal} />
+
+### Thick
+
+<Canvas of={DividerStories.Thick} />
+
+### Matrix
+
+<Canvas of={DividerStories.Matrix} />
+
+### Form sections
+
+<Canvas of={DividerStories.FormSections} />
+
+## Props
+
+<ArgTypes of={DividerStories} />
+
+## Keyboard
+
+None. A divider is not interactive, has no tab stop, and is exposed to assistive technology only as a separator. A focusable separator — an adjustable split-pane handle — is a different pattern and is not part of this component.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Classes passed through `classNames` are added next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-divider` — the rule element.
+- `label` — `.uir-divider__label` — the text inside a labelled rule.
+
+State is exposed as `data-orientation`, `data-weight` and `data-labelled` (when a `label` is present) attributes.
+
+```css
+.uir-divider              the root; data-orientation, data-weight,
+                          data-labelled (when labelled)
+.uir-divider__label       the in-rule label text
+```
+
+The rule is drawn with a background colour on a sized box rather than a border, so it follows the element's box in both writing directions. Component-local tokens: none.
+
+## Accessibility
+
+- `role="separator"` unless `decorative` is set, in which case `role="presentation"`.
+- `aria-orientation="vertical"` only when vertical.
+- `aria-label` comes from a string `label`, because a structure role is not named from its contents.
+- Under forced colours the rule remains a background colour, with `CanvasText` and `Canvas` restated so a line still appears even when a theme does not know the token.

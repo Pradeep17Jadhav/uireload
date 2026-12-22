@@ -1,0 +1,158 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as StepperStories from "./stepper.stories";
+
+<Meta of={StepperStories} />
+
+# Stepper
+
+```tsx
+import { Stepper, type StepperStep } from "uireload/components/stepper";
+```
+
+A progress strip for a sequence of steps, where only the steps the user can reach are buttons.
+
+The package also exports the `StepperProps`, `StepperOwnProps`, `StepperNavigation` and `StepperLabelPlacement` types.
+
+## Usage
+
+### Steps and state
+
+`steps` is required and takes `StepperStep` entries in display order:
+
+- `label` is the step's heading. It is announced, so plain text is the safest choice. `description` adds secondary text under it.
+- `id` is an optional stable identity used as the React key.
+- `optional` marks a step the user may skip. `disabled` marks a step that cannot be entered.
+- `tone` sets the marker's advisory intent, such as `danger` for an error. `errorText` adds an error description that is wired to the step's header with `aria-describedby`.
+
+The stepper is controlled: `active` is the zero-based index of the current step (default `0`, clamped to the list) and `onStepChange` reports a step the user wants to move to. The component never changes `active` itself. Steps after the current one render as upcoming, so going back un-completes them.
+
+### Navigation
+
+- `navigation="linear"` (the default) makes the steps behind the current one buttons, so the user can go back and fix an earlier answer. Steps ahead are plain text, because arriving there is the wizard's decision.
+- `navigation="non-linear"` makes every step except the current one a button, forward steps included, for sequences where nothing earlier has to be completed first.
+- In both modes the current step's header is a `div`, because activating it would report a move that did not happen. Steps that cannot be entered are also `div`s rather than disabled buttons, so `Tab` stops on exactly the reachable steps and nothing is announced as an unavailable control.
+
+### Layout and content
+
+- `orientation` is `horizontal` (the default) or `vertical`.
+- `labelPlacement` is `block-start` (label above its marker), `block-end` (below) or `inline-end` (beside). When omitted it resolves per orientation: `block-start` on a horizontal strip and `inline-end` on a vertical one.
+- `block-start` and `block-end` give the label its own row, so the connector can run behind the marker row. `inline-end` confines the connector to the gap between steps, keeping the line clear of the text.
+- `showContent` (default `false`) renders `children` beneath the strip in `.uir-stepper__content`, for a single-page wizard.
+- `announcePosition` (default `true`) keeps a visually hidden `role="status"` region reading "Step 3 of 4", always present so changes are announced. `stepLabel` (default `"Step"`) is the noun used in that message and in step names. Set `announcePosition={false}` when the consumer announces the step itself.
+- `label` names the whole strip for assistive technology.
+- `disabled` (default `false`) is a flag that removes every step button rather than disabling headers, so a keyboard user can still read the whole wizard.
+- An empty `steps` array renders the strip and status region with nothing in between; a single step is also valid.
+
+## Examples
+
+### Default
+
+<Canvas of={StepperStories.Default} />
+
+### Non-linear navigation
+
+<Canvas of={StepperStories.NonLinear} />
+
+### Vertical
+
+<Canvas of={StepperStories.Vertical} />
+
+### Label beside marker
+
+<Canvas of={StepperStories.LabelBesideMarker} />
+
+### Optional, completed and error states
+
+<Canvas of={StepperStories.WithOptionalAndError} />
+
+### Error state
+
+<Canvas of={StepperStories.ErrorState} />
+
+### Locked step
+
+<Canvas of={StepperStories.LockedStep} />
+
+### With content
+
+<Canvas of={StepperStories.WithContent} />
+
+### Disabled
+
+<Canvas of={StepperStories.Disabled} />
+
+## Props
+
+<ArgTypes of={StepperStories} />
+
+## Keyboard
+
+- `Tab` — reaches each reachable step in order, then moves past the strip.
+- `Space` — activates the focused step.
+- `Enter` — activates the focused step.
+
+There is no arrow-key navigation and no roving tabindex: each reachable step is a genuine destination with its own accessible name, so tabbing is how a keyboard user moves along the strip and hears where they are.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-stepper` — the root element.
+- `strip` — `.uir-stepper__strip` — the `<ol>` holding the steps.
+- `item` — `.uir-stepper__item` — an `<li>`; draws the connector on `:not(:first-child)`.
+- `step` — `.uir-stepper__step` — the header, a `div` or a `button`.
+- `marker` — `.uir-stepper__marker` — the circle; carries `data-state` and is `aria-hidden`.
+- `number` — `.uir-stepper__number` — the digit inside the marker.
+- `tick` — `.uir-stepper__tick` — the completed mark, drawn from two borders.
+- `text` — `.uir-stepper__text` — the label and description wrapper.
+- `label` — `.uir-stepper__label` — the step label.
+- `description` — `.uir-stepper__description` — the step description.
+- `optional` — `.uir-stepper__optional` — the dashed optional ring, `aria-hidden`.
+- `error` — `.uir-stepper__error` — the described error text.
+- `content` — `.uir-stepper__content` — rendered when `showContent` is set.
+- `status` — `.uir-stepper__status` — the visually hidden live region.
+
+State is exposed on the root as `data-orientation`, `data-navigation`, `data-label-placement`, `data-disabled` and `data-has-content`. Each step exposes `data-state` (`completed`, `current` or `upcoming`), `data-optional`, `data-tone` and `data-actionable`; the marker also carries `data-state`.
+
+```text
+.uir-stepper            the root; data-orientation, data-navigation,
+                        data-label-placement, data-disabled, data-has-content
+.uir-stepper__strip     the <ol>
+.uir-stepper__item      an <li>; draws the connector on :not(:first-child)
+.uir-stepper__step      the header, a <div> or a <button>
+.uir-stepper__marker    the circle; data-state, aria-hidden
+.uir-stepper__number    the digit
+.uir-stepper__tick      the completed mark, drawn from two borders
+.uir-stepper__text      the label and description
+.uir-stepper__label     the step label
+.uir-stepper__description  the description
+.uir-stepper__optional  a dashed ring, aria-hidden
+.uir-stepper__error     the described error text
+.uir-stepper__content   rendered when showContent
+.uir-stepper__status    the live region, visually hidden
+```
+
+Component tokens can be set on any ancestor or on one stepper:
+
+- `--uir-stepper-marker` — marker size.
+- `--uir-stepper-gap` — spacing between parts.
+- `--uir-stepper-marker-fill` — marker fill.
+- `--uir-stepper-marker-border` — marker border.
+- `--uir-stepper-marker-text` — marker text.
+- `--uir-stepper-marker-text-muted` — muted marker text.
+- `--uir-stepper-label` — label colour.
+- `--uir-stepper-connector` — connector colour.
+
+The strip is a grid with one equal column per step, which keeps every connector the same length. `vertical` reuses the same grid with row flow, so the markup is identical in both orientations. The connector is a `::before` on every item except the first, positioned with logical inset properties so it mirrors in right-to-left layouts. Labels use `text-wrap: balance` rather than truncation.
+
+## Accessibility
+
+- The strip is an `<ol>`, so the sequence is announced as a sequence.
+- `aria-current="step"` is set on the current step only, on whichever element the step is.
+- Actionable headers get an `aria-label` built from the visible label, such as "Step 3: Billing". A non-string `label` falls back to the step number alone.
+- `errorText` is linked to its step header with `aria-describedby`, using per-instance ids so two steppers on one page cannot collide. An unreachable step's error is still rendered and readable.
+- A `role="status"` live region reading "Step 3 of 4" is always present when `announcePosition` is enabled.
+- Markers and the optional ring are `aria-hidden`.
+- Unreachable steps are not focusable, so `Tab` never lands on something inert.
+- `disabled` removes every button instead of marking headers unavailable, so the wizard's structure stays readable.
+- In forced-colors mode completed and current markers use `Highlight` and `HighlightText`, the connector uses `CanvasText`, and an errored marker switches to `LinkText` with a dashed ring rather than relying on hue alone.

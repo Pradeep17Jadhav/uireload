@@ -1,0 +1,104 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TextStories from "./text.stories";
+
+<Meta of={TextStories} />
+
+# Text
+
+```tsx
+import { Text } from "uireload/components/text";
+```
+
+The type scale: body prose and six heading levels. `Text` renders the element that matches its role, so the visual hierarchy and the document outline stay in agreement.
+
+## Usage
+
+Choose a `variant` for the type style; the variant also chooses the element.
+
+- `body` is the default and renders a `p`. It is not a heading level because most text on a page is prose.
+- `h1` through `h6` render the matching heading element: `variant="h2"` renders a real `h2`, not a styled `div`. The rank and the size are one value, so they cannot drift apart.
+
+`tone` selects a semantic colour: `inherit` (the default, deferring to the parent), `default`, `muted` or `subtle`. The three named tones map to `--uir-text`, `--uir-text-muted` and `--uir-text-disabled`.
+
+### Layout and emphasis
+
+- `align` — `start` (default), `center`, `end` or `justify`. Logical values mirror in RTL.
+- `measure` — caps line length in characters with `max-inline-size`: `none` (default), `short` (`45ch`) or `long` (`75ch`). Text still shrinks inside a narrow container.
+- `noWrap` — truncates to one line with an ellipsis. It is opt-in because truncation hides content; no `title` attribute is added, so provide a longer layout or a disclosure when the full text matters.
+- `overline` — renders a small, spaced, uppercase label above a heading. It reduces the size on headings too.
+- `gutterBottom` — adds space below the text when the surrounding flow does not.
+
+### Changing the element
+
+`as` is an escape hatch that changes the element without changing the styling. Reach for it only when the variant's automatic element is wrong:
+
+- a `div` or `span` for a heading inside a `summary` or `legend`, where a heading element is not permitted;
+- a different heading rank for a page whose outline must differ from the design, such as `as="h4"` with `variant="h2"`;
+- a `span` for a run of text inside a heading.
+
+`ref` forwards to whichever element `variant` or `as` renders. Body text reads the `--uir-font-size` and `--uir-line-height` tokens; heading sizes are fixed steps of the type scale.
+
+## Examples
+
+### Default
+
+<Canvas of={TextStories.Default} />
+
+### Scale
+
+<Canvas of={TextStories.Scale} />
+
+### Tones
+
+<Canvas of={TextStories.Tones} />
+
+### Outline
+
+<Canvas of={TextStories.Outline} />
+
+### Measure
+
+<Canvas of={TextStories.Measure} />
+
+### Truncated
+
+<Canvas of={TextStories.Truncated} />
+
+### Overline
+
+<Canvas of={TextStories.Overline} />
+
+### Alignments
+
+<Canvas of={TextStories.Alignments} />
+
+### Custom element
+
+<Canvas of={TextStories.CustomElement} />
+
+## Props
+
+<ArgTypes of={TextStories} />
+
+## Keyboard
+
+None. `Text` renders no focusable element and handles no keys.
+
+## Styling
+
+`Text` renders one element, not a wrapper around its children. Its stable class and state attributes are:
+
+```css
+.uir-text   /* the root element; data-variant, data-tone, data-align,
+               and, when set, data-overline, data-measure, data-nowrap, data-gutter */
+```
+
+Optional attributes are absent when unset rather than present with a `"none"` value, so selectors such as `.uir-text[data-variant="body"]` stay no more specific than needed. The rendered element inherits colour from its context unless `tone` names a token.
+
+## Accessibility
+
+- Real heading elements keep the document outline navigable by heading.
+- Body text renders a real `p`, giving assistive technology paragraph navigation to work with.
+- `tone="inherit"` is the default, so a text colour is never imposed without knowing the background.
+- `noWrap` sets no `title`, because a native tooltip is not announced and is unavailable to touch.
+- Forced-colors mode needs no special case: text inherits its colour from context, and every tone resolves to a token the theme redefines.

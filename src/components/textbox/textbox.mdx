@@ -1,0 +1,165 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TextboxStories from "./textbox.stories";
+
+<Meta of={TextboxStories} />
+
+# Textbox
+
+```tsx
+import { Textbox } from "uireload/components/textbox";
+```
+
+A single-line or multi-line text field with a visible label, an announced description and a validation state. It renders a real `input` or `textarea`, so form participation, validation, focus order and autofill behave natively.
+
+## Usage
+
+Always pass an `id` alongside `label` and `helperText`. `label` renders a real `label` with a matching `for`, and `helperText` is wired through `aria-describedby`; without an `id` the field announces nothing and a development warning is logged.
+
+### Variants
+
+`variant` controls how the box is drawn and where the label sits:
+
+- `simple` (default) — bordered box with a transparent fill; the label sits outside, above the box.
+- `outlined` — bordered box with an opaque fill; the label is integrated and floats over the top edge.
+- `filled` — filled surface with only a bottom edge; the label is integrated and floats to the top.
+- `regular` — underline only; the label is integrated and floats to the top.
+
+Every variant renders exactly one `label`. Integrated variants keep it inside the control and float it when the field is focused or has a value (`data-populated`), derived from the current value. The label is positioned out of flow, so the field never reflows when it moves, and `--uir-textbox-notch-bg` paints out the border behind the floating `outlined` label.
+
+### Size, tone and validation
+
+- `size` — `sm`, `md` (default) or `lg`.
+- `tone` — any of the seven library tones; default `neutral`. Sets the border, hover, focus ring, helper text and fill colours.
+- `invalid` — sets `aria-invalid` and paints the control in the `danger` role set, overriding `tone`. Pair it with `helperText` so the failure is not signalled by colour alone.
+- `disabled` — native `disabled`: out of the tab order and omitted from form submission. Styled with opacity so a tooltip can still explain it.
+- `readOnly` — native `readonly`: focusable, selectable, still submitted, and not dimmed.
+- `required` — native `required`, plus a visible asterisk and a visually hidden "Required" word inside the label.
+
+### Layout and content
+
+- `fullWidth` fills the containing block; otherwise the field is only as wide as its label or value. `fullWidth` is the only layout-affecting prop.
+- `helperText` occupies a line below the control and adds to the field's height. The line is not reserved when absent: `helperText=" "` does not reserve it, while `reserveHelperSpace` keeps the row's height, or `helperText={"\u00a0"}` reserves the line but announces a blank description.
+- `startAdornment` and `endAdornment` are decorative and `aria-hidden`. Use `startAction` and `endAction` for interactive content that must stay in the accessibility tree and carry its own accessible name; a reveal or clear button can also sit beside the field as a sibling.
+- `className` and `style` always land on the root wrapper. Every other native attribute — `name`, `form`, `placeholder`, `autoComplete`, `maxLength`, `inputMode`, `enterKeyHint`, `data-*`, `aria-*` and `on*` handlers — is forwarded to the `input` or `textarea`. `ref` reaches the `input`, or the `textarea` when `multiline`.
+- Choose `type="text"` with `inputMode="decimal"` for decimal numbers instead of `type="number"`. A number field silently discards input it cannot parse (`1,5`, surrounding whitespace), accepts scientific notation such as `1e5`, and is affected by stepper clicks. Validate the text value yourself and report failure through `invalid` and `helperText`.
+- `type="search"` may show a browser-drawn cancel control. Date and time types (`date`, `time`, `datetime-local`, `month`, `week`) and `color` render the browser's own picker and always float their label; use `DateField` for an in-library calendar picker.
+
+### Controlled and multiline
+
+`value` makes the field controlled; `defaultValue` sets the initial value when uncontrolled. `onValueChange` receives the next string on every keystroke, while the native `onChange` handler is forwarded untouched. A native `form.reset()` is not observed by `data-populated`; reset through React state instead.
+
+Set `multiline` to render a `textarea`; `type` is dropped. `rows` fixes the height, while setting `minRows` or `maxRows` turns auto-sizing on (`data-autosize` on the root) and stops growth at `maxRows`, scrolling beyond it.
+
+## Examples
+
+### Default
+
+<Canvas of={TextboxStories.Default} />
+
+### Variants
+
+<Canvas of={TextboxStories.Variants} />
+
+### Sizes
+
+<Canvas of={TextboxStories.Sizes} />
+
+### Tones
+
+<Canvas of={TextboxStories.Tones} />
+
+### Validation
+
+<Canvas of={TextboxStories.Validation} />
+
+### Interaction states
+
+<Canvas of={TextboxStories.InteractionStates} />
+
+### Controlled and uncontrolled
+
+<Canvas of={TextboxStories.ControlledVsUncontrolled} />
+
+### Adornments
+
+<Canvas of={TextboxStories.Adornments} />
+
+### Multiline
+
+<Canvas of={TextboxStories.Multiline} />
+
+## Props
+
+<ArgTypes of={TextboxStories} />
+
+## Keyboard
+
+Native `input` and `textarea` behaviour; nothing is reimplemented.
+
+- `Tab` — moves focus in and out. A disabled field is skipped entirely.
+- Any printable key — inserts at the caret. Native IME composition is preserved.
+- `Home` / `End` — start / end of the value.
+- Arrow keys — move the caret.
+- `Enter` — submits the form only inside a `form`.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Added classes sit next to the stable class, never instead of it.
+
+- `root` — `.uir-textbox` — the root wrapper.
+- `label` — `.uir-textbox__label` — the `label` element.
+- `control` — `.uir-textbox__control` — the bordered or underlined box; also carries the focus ring.
+- `input` — `.uir-textbox__input` — the native `input` or `textarea`.
+- `helper` — `.uir-textbox__helper` — the description region.
+- `startAdornment` — `.uir-textbox__adornment--start` — decorative leading content, `aria-hidden`.
+- `endAdornment` — `.uir-textbox__adornment--end` — decorative trailing content, `aria-hidden`.
+
+`slotProps` accepts native attributes for the same parts; `slotProps.input` lands on the text entry element beneath props passed to `Textbox` itself. The CSS contract is:
+
+```css
+.uir-textbox                            /* root */
+.uir-textbox__label                     /* <label for> */
+.uir-textbox__control                   /* the bordered box */
+.uir-textbox__input                     /* the native input / textarea */
+.uir-textbox__adornment--start          /* decorative, aria-hidden */
+.uir-textbox__adornment--end            /* decorative, aria-hidden */
+.uir-textbox__helper                    /* description, carries the announced id */
+```
+
+Auto-sizing sets `data-autosize` on the root; a reserved, empty helper row carries `data-reserved`. Interactive slots render in `.uir-textbox__action--start` and `.uir-textbox__action--end`. State attributes on the root are `data-size`, `data-variant`, `data-tone`, `data-invalid`, `data-disabled`, `data-readonly`, `data-full-width`, `data-multiline`, `data-populated` and `data-has-start-adornment`.
+
+Component tokens declared on the root and re-pointed by tone and `invalid`:
+
+- `--uir-textbox-border` — control border at rest.
+- `--uir-textbox-border-hover` — control border on hover.
+- `--uir-textbox-ring` — focus ring colour.
+- `--uir-textbox-helper` — helper text colour.
+- `--uir-textbox-fill` — filled-variant background.
+
+Component tokens read with fallbacks and never declared, so they can be set at any scope:
+
+- `--uir-textbox-radius` — corner radius.
+- `--uir-textbox-bg` — control background.
+- `--uir-textbox-notch-bg` — background behind the floating `outlined` label.
+- `--uir-textbox-label-color` — label text colour.
+- `--uir-textbox-halo` — pointer-focus halo.
+
+The focus ring is drawn by the control, offset outwards by `--uir-focus-ring-offset`, and only for keyboard focus:
+
+```css
+.uir-textbox__control:has(.uir-textbox__input:focus-visible) {
+  /* ... */
+}
+```
+
+## Accessibility
+
+- Renders a real `input` or `textarea`, so constraint validation, IME composition, autofill and password managers work without reimplementation.
+- A visible `label` is a real `label` and a click target. Without an `id` it would announce nothing, so that combination logs a development warning.
+- `helperText` is wired to `aria-describedby` automatically. A consumer-supplied `aria-describedby` wins outright rather than being merged.
+- `invalid` produces both `data-invalid` for styling and `aria-invalid` for assistive technology; `helperText` supplies the words, so colour is never the only signal.
+- `required` adds a visually hidden "Required" word inside the label, with the asterisk marked `aria-hidden`.
+- Adornments are `aria-hidden`, so an icon cannot join the accessible name or add a tab stop. Interactive controls belong in `startAction`/`endAction` or beside the field.
+- `disabled` keeps `pointer-events` intact so a tooltip can explain it. `readOnly` does not dim because its value remains meaningful, submitted and announced.
+- Placeholder text is kept at full opacity so it meets contrast requirements.
+- Forced-colors mode is handled explicitly so a transparent-fill field stays distinguishable from the page.

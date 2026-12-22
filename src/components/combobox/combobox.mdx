@@ -1,0 +1,110 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ComboboxStories from "./combobox.stories";
+
+<Meta of={ComboboxStories} />
+
+# Combobox
+
+```tsx
+import { Combobox } from "uireload/components/combobox";
+```
+
+A text input that filters a list of options, for autocomplete, typeahead search, or a picker for a long list. The component is generic over the option type, so it works with your own objects.
+
+## Usage
+
+Pass the candidates through `options` and control the selection with `value` and `defaultValue` (or leave them unset for uncontrolled use). `null` means nothing is selected, and `onChange` receives the chosen option or `null` when the value is cleared. The text in the input can be controlled separately with `inputValue` and `onInputChange`; the change reason is one of `input`, `select`, `clear` or `reset`.
+
+The default option shape is `ComboboxOption`, with `value`, `label`, optional `disabled` and optional `description`. For your own objects, provide `getOptionLabel` (defaults to `option.label`), `getOptionKey` (defaults to `option.value`), `getOptionDisabled` (defaults to `option.disabled`) and `isOptionEqualToValue` (defaults to key equality).
+
+### Filtering and custom rows
+
+- The default filter is a case- and accent-insensitive "contains" match on the label and `description`. Pass `filterOptions` to narrow the options yourself, or return the list unchanged when the server has already filtered it.
+- `renderOption` customises the content of each row and receives `(option, state)`, where `state` carries `selected`, `active`, `disabled` and `inputValue`. The option element and its ARIA attributes stay owned by the component.
+- `loading` shows `loadingText` instead of `noOptionsText` while results are fetched.
+- `allowCustomValue` keeps the typed text when the field loses focus instead of restoring the selected option's label. Read the text through `onInputChange`.
+
+### Behaviour
+
+- `clearable` defaults to `true` and shows a clear button while there is text; `Escape` on a closed list also clears.
+- `openOnFocus` defaults to `false`; set it to open the list as soon as the input gains focus.
+- `autoHighlight` defaults to `true`, so typing highlights the first match and `Enter` picks it.
+- `label`, `helperText`, `invalid`, `required`, `disabled` and `readOnly` are read from an enclosing `FormField` when unset.
+- `size` is `sm`, `md` (the default) or `lg`; `fullWidth` stretches the field to its container. `startAdornment` is decorative and `aria-hidden`. `menuMaxHeight` defaults to `min(60vh, 18rem)` and accepts pixels as a number. `popupClassName` targets the popup surface.
+- Other input attributes such as `name`, `placeholder`, `autoFocus` and `on*` handlers go to the `<input>`.
+
+### Limitations
+
+- No multiple selection (chips). Use `Select` with `multiple` for a fixed list.
+- No grouping of options.
+
+## Examples
+
+### Default
+
+<Canvas of={ComboboxStories.Default} />
+
+### Async search
+
+<Canvas of={ComboboxStories.AsyncSearch} />
+
+## Props
+
+<ArgTypes of={ComboboxStories} />
+
+## Keyboard
+
+- `ArrowDown` / `ArrowUp` — opens the list and moves the highlight, skipping disabled options.
+- `Alt`+`ArrowDown` — opens the list without moving the highlight.
+- `Alt`+`ArrowUp` — closes the list.
+- `Enter` — picks the highlighted option.
+- `Escape` — closes the list and restores the text; on a closed list, clears the value.
+- `Tab` — closes the list and settles the text, then moves focus on.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Classes passed through `classNames` are added next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-combobox` — the root element.
+- `label` — `.uir-combobox__label` — the visible label.
+- `control` — `.uir-combobox__control` — the field box; draws its focus ring via `:focus-within`.
+- `input` — `.uir-combobox__input` — the input with `role="combobox"`.
+- `helper` — `.uir-combobox__helper` — the helper text.
+- `popup` — `.uir-combobox__popup` — the popup surface.
+- `listbox` — `.uir-combobox__listbox` — the list with `role="listbox"`.
+- `option` — `.uir-combobox__option` — an option with `role="option"`.
+
+The clear and toggle buttons (`.uir-combobox__clear` and `.uir-combobox__toggle`) stay out of the tab order. Options also render `.uir-combobox__option-label` and `.uir-combobox__option-description`, and the empty or loading row uses `.uir-combobox__empty`.
+
+```css
+.uir-combobox                     data-size, data-open, data-invalid, data-disabled,
+                                  data-full-width, data-loading
+.uir-combobox__label
+.uir-combobox__control            the box; focus ring via :focus-within
+.uir-combobox__input              role="combobox"
+.uir-combobox__clear / __toggle   buttons, out of the tab order
+.uir-combobox__helper
+.uir-combobox__popover            the popover surface
+.uir-combobox__listbox            role="listbox"
+.uir-combobox__option             role="option"; data-active, data-selected, data-disabled
+.uir-combobox__option-label / __option-description
+.uir-combobox__empty              "No options" / "Loading"
+```
+
+State is exposed on the root as `data-size`, `data-open`, `data-invalid`, `data-disabled`, `data-full-width` and `data-loading`. Each option carries `data-active`, `data-selected`, `data-disabled` and `data-index`.
+
+Component tokens are read, never declared, so they can be set on any ancestor or on one combobox:
+
+- `--uir-combobox-border` — control border.
+- `--uir-combobox-border-hover` — control border on hover.
+- `--uir-combobox-ring` — focus ring inside the control.
+- `--uir-combobox-fill` — control background.
+- `--uir-combobox-radius` — control corner radius.
+- `--uir-combobox-menu-max-height` — maximum height of the list popup.
+- `--uir-combobox-active` — background of the highlighted option.
+
+## Accessibility
+
+- The input has `role="combobox"`, `aria-expanded`, `aria-controls` and `aria-activedescendant`; options have `aria-selected` and `aria-disabled`.
+- The clear and toggle buttons have localised accessible names and are kept out of the tab order, because every action they offer is available on the keyboard already.
+- Selection is shown by font weight and an inline-start bar, not by colour alone.

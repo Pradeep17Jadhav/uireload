@@ -75,13 +75,13 @@ export interface CheckboxOwnProps {
   /**
    * Advisory intent of the box.
    *
-   * @default "neutral"
+   * @default "primary"
    */
   tone?: Tone | undefined;
 
   /**
    * Visual size. `sm` is the dense table-row and toolbar size and is the minimum that still meets
-   * the target-size floor; see `docs/foundations.md` §2.
+   * the target-size floor.
    *
    * @default "md"
    */

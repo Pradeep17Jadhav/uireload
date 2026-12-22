@@ -1,0 +1,119 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as AccordionStories from "./accordion.stories";
+
+<Meta of={AccordionStories} />
+
+# Accordion
+
+A vertically stacked set of headings, each one a control that reveals its own section. Each header is a real heading containing a button, and each panel is a region named by that button, so the structure stays navigable by heading and by landmark.
+
+## Usage
+
+Pass the sections in order through the required `items` array. Each `AccordionItem` has an `id`, a `title`, optional `children`, an optional per-item `disabled` flag and an optional `tone` for the header.
+
+`selectionMode` is a TypeScript discriminator rather than a simple flag, so `value`, `defaultValue` and `onExpandedChange` change shape with the mode:
+
+- `selectionMode="single"` (the default): `value` is a `string | null`; `onExpandedChange` receives the open id or `null`. `allowAllClosed` defaults to `true`. Set it to `false` for a wizard-style accordion where one panel is always open.
+- `selectionMode="multiple"`: `value` is a `readonly string[]`; `onExpandedChange` receives the full new set of open ids.
+
+In `single` mode, `undefined` means uncontrolled while `null` means controlled with nothing open. Collapsing the last panel reports `null`. For a controlled accordion, the component reports the requested change through `onExpandedChange` and only updates when `value` changes.
+
+Other behaviour to plan for:
+
+- `allowAllClosed={false}` keeps the open header focusable with `aria-disabled` and ignores activation, rather than making it inert. Other disabled items render with the native `disabled` attribute and leave the tab sequence.
+- `headingLevel` (default `3`) sets the heading element; `1` is not offered.
+- `variant` is `"outlined"` (default) or `"plain"`, and `size` is `"sm"`, `"md"` (default) or `"lg"`.
+- Collapsed panels carry the `hidden` attribute, so their content leaves both the tab sequence and the accessibility tree. There is no height animation; only the chevron rotates.
+- `lazy` mounts a panel's `children` the first time it is opened and keeps them mounted afterwards, so reopening is cheap.
+- Each panel is a `role="region"` landmark. For long lists of simultaneously expandable panels (more than about six), consider whether that many landmarks helps or hinders navigation.
+- `id` is the state key only; the generated element ids used for `aria-controls` and `aria-labelledby` never contain it, so any unique, stable string is safe.
+
+## Examples
+
+### Default
+
+<Canvas of={AccordionStories.Default} />
+
+### Multiple panels
+
+<Canvas of={AccordionStories.Multiple} />
+
+### One panel always open
+
+<Canvas of={AccordionStories.OneAlwaysOpen} />
+
+### Controlled
+
+<Canvas of={AccordionStories.Controlled} />
+
+### Disabled item
+
+<Canvas of={AccordionStories.WithADisabledItem} />
+
+### Item tones
+
+<Canvas of={AccordionStories.WithItemTones} />
+
+### With form controls
+
+<Canvas of={AccordionStories.WithFormControls} />
+
+### Lazy content
+
+<Canvas of={AccordionStories.Lazy} />
+
+### Sizes and variants
+
+<Canvas of={AccordionStories.SizesAndVariants} />
+
+## Props
+
+<ArgTypes of={AccordionStories} />
+
+## Keyboard
+
+- `Enter` / `Space` — toggle the focused panel.
+- `Tab` / `Shift + Tab` — move to the next or previous focusable element.
+- `Arrow Up` / `Arrow Down` — nothing. There is no roving tabindex or arrow-key navigation; every header and every expanded panel's controls stay in the natural tab order.
+- `Home` / `End` — nothing.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-accordion` — the root element.
+- `item` — `.uir-accordion__item` — one section.
+- `heading` — `.uir-accordion__heading` — the heading element, containing only the trigger.
+- `trigger` — `.uir-accordion__trigger` — the header button.
+- `title` — `.uir-accordion__title` — the header label.
+- `icon` — `.uir-accordion__icon` — the CSS-drawn chevron, `aria-hidden`.
+- `panel` — `.uir-accordion__panel` — the content region.
+
+State is exposed as `data-selection-mode`, `data-size` and `data-variant` on the root; `data-expanded`, `data-disabled` and `data-tone` on each item; and `data-expanded` on each trigger, alongside `aria-expanded` and `aria-controls`.
+
+```css
+.uir-accordion           /* root */
+.uir-accordion__item     /* one section */
+.uir-accordion__heading  /* heading element */
+.uir-accordion__trigger  /* header button */
+.uir-accordion__title    /* label */
+.uir-accordion__icon     /* chevron */
+.uir-accordion__panel    /* region panel */
+```
+
+Component tokens can be set at any scope:
+
+- `--uir-accordion-border`
+- `--uir-accordion-surface`
+- `--uir-accordion-tone-text`
+- `--uir-accordion-tone-accent`
+- `--uir-accordion-trigger-height`
+
+## Accessibility
+
+- Each header is a `<button>` inside a heading element and the only thing inside that heading, so the heading's accessible name matches the button's.
+- The trigger carries `aria-expanded` and `aria-controls`; the panel carries `aria-labelledby` pointing back at the trigger. The accordion root has no `role`.
+- Collapsed panels use `hidden`, removing their links and controls from the tab sequence and the accessibility tree.
+- Disabled items use the native `disabled` attribute and are skipped by the keyboard. An open, non-collapsible header uses `aria-disabled="true"` and remains focusable.
+- In forced colours the seam and outline resolve to `CanvasText` so adjacent headers stay distinguishable.
+- The chevron is `aria-hidden`; the expanded state is already communicated by `aria-expanded`.

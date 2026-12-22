@@ -1,0 +1,119 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ChipStories from "./chip.stories";
+
+<Meta of={ChipStories} />
+
+# Chip
+
+A small, rounded label for a piece of metadata: a category, a count, a filter or a removable item.
+
+## Usage
+
+`children` is the chip's label. `intent` is the main decision because it determines which element the chip renders and how it behaves:
+
+- `intent="none"` (default) renders a `<span>`: a static label with no role, no tab stop and no interaction.
+- `intent="button"` renders a `<button type="button">` for an activatable chip, such as a filter. `type="button"` ensures a chip inside a form never submits it. Use `buttonLabel` when the children are rich content that would not produce a useful accessible name.
+- `intent="remove"` renders a `<span>` containing a real remove `<button>`. Only the trailing control is interactive, giving exactly one tab stop.
+
+The remove control renders only when `onRemove` is provided. `onRemove` reports activation and the chip stays on screen; the consumer owns the list and removes the item. Its default accessible name composes the chip's text with the word "Remove", for example "Weekly Remove". Set `removeLabel` for clearer wording or when several removable chips appear together.
+
+Appearance props:
+
+- `tone` defaults to `"neutral"` and accepts the full tone palette. Tones are painted as a wash with matching dark text, not a solid fill.
+- `variant` is `"filled"` (default, a wash of the tone) or `"outlined"` (the surface with a border matching the label colour). Prefer `outlined` for dense sets where colour carries no information.
+- `size` is `"sm"`, `"md"` (default) or `"lg"`.
+- `icon` is a decorative leading icon and is `aria-hidden`. When an icon carries meaning the text does not, put that meaning in the text instead.
+- `disabled` disables the whole chip, including its remove control, using the native attribute where interactive.
+
+Labels truncate with an ellipsis rather than wrapping.
+
+## Examples
+
+### Default
+
+<Canvas of={ChipStories.Default} />
+
+### Activatable
+
+<Canvas of={ChipStories.Activatable} />
+
+### Removable
+
+<Canvas of={ChipStories.Removable} />
+
+### Intents
+
+<Canvas of={ChipStories.Intents} />
+
+### Tones
+
+<Canvas of={ChipStories.Tones} />
+
+### Variants
+
+<Canvas of={ChipStories.Variants} />
+
+### With icon
+
+<Canvas of={ChipStories.WithIcon} />
+
+### Filter row
+
+<Canvas of={ChipStories.FilterRow} />
+
+### Removable list
+
+<Canvas of={ChipStories.RemovableList} />
+
+## Props
+
+<ArgTypes of={ChipStories} />
+
+## Keyboard
+
+- `Tab` — reaches an activatable chip or the remove control.
+- `Space` — activates a button chip or the remove control.
+- `Enter` — activates a button chip or the remove control.
+
+A static chip has no keyboard interaction at all, by design.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-chip` — the root element.
+- `icon` — `.uir-chip__icon` — the decorative leading icon, `aria-hidden`.
+- `label` — `.uir-chip__label` — the text, truncated with an ellipsis.
+- `remove` — `.uir-chip__remove` — the remove button for `intent="remove"`.
+- `remove-glyph` — `.uir-chip__remove-glyph` — the cross, drawn from two rotated borders.
+
+State is exposed as `data-intent`, `data-tone`, `data-size`, `data-variant` and `data-disabled` on the root. Hover styles are gated on `data-intent="button"`, so a static chip does not signal that it is clickable.
+
+```css
+.uir-chip                  /* root */
+.uir-chip__icon            /* decorative leading icon; aria-hidden */
+.uir-chip__label           /* text; truncated with an ellipsis */
+.uir-chip__remove          /* remove button; carries the aria-label */
+.uir-chip__remove-glyph    /* cross, drawn from two rotated borders */
+```
+
+Component tokens can be set at any scope:
+
+- `--uir-chip-height`
+- `--uir-chip-pad-inline`
+- `--uir-chip-gap`
+- `--uir-chip-fill`
+- `--uir-chip-text`
+- `--uir-chip-ring`
+- `--uir-chip-hover`
+- `--uir-chip-active`
+
+## Accessibility
+
+- The rendered element carries the role, name and keyboard behaviour; nothing is faked with a `role` attribute on a generic element.
+- A static chip has no role and no tab stop, which avoids a focus stop on every item in a list.
+- A button chip is always `type="button"`, so it cannot submit a form by accident.
+- The remove control is a real `<button>` with an `aria-label`, and it is a sibling of the chip content rather than nested inside another button. A remove chip has exactly one tab stop.
+- The icon and the cross are `aria-hidden`; the label and the button name carry the meaning.
+- Disabled uses opacity with `pointer-events` intact so a tooltip can explain why, while the native `disabled` attribute removes it from the tab order.
+- In forced colours the fill becomes `Canvas` and the border becomes the system text colour, so light washes do not vanish into the page.

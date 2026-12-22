@@ -43,7 +43,7 @@ export interface ButtonOwnProps {
   tone?: Tone | undefined;
 
   /**
-   * Size. See `docs/foundations.md` section 2.
+   * Size.
    *
    * @default "md"
    */

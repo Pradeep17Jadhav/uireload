@@ -1,0 +1,103 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ToggleButtonGroupStories from "./toggle-button-group.stories";
+
+<Meta of={ToggleButtonGroupStories} />
+
+# ToggleButtonGroup
+
+```tsx
+import { ToggleButton } from "uireload/components/toggle-button";
+import { ToggleButtonGroup } from "uireload/components/toggle-button-group";
+```
+
+Groups `ToggleButton` members into one control. The group owns selection, roles, roving focus and the shared seam between members.
+
+## Usage
+
+Choose a `selectionMode`. The two modes look alike but render different roles and keyboard behaviour.
+
+- `single` (default) — choose exactly one. The group is a `radiogroup` with `radio` members using `aria-checked`. It is one tab stop; arrow keys move focus and selection. Pressing the selected member does not clear it, matching radio-group behaviour; `null` means nothing is selected.
+- `multiple` — choose any number. The group is a `group` with individually tabbable `button` members using `aria-pressed`. Each member is its own tab stop, only `Space` or `Enter` toggles it, and arrow keys are inert.
+
+### Values and callbacks
+
+`value`, `defaultValue` and `onValueChange` are typed from `selectionMode` as a discriminated union, so an array with `single` mode is a type error rather than a runtime surprise.
+
+- In `single` mode, values are `string | null` and `onValueChange` receives the newly selected value or `null`. Leave `value` undefined for uncontrolled state.
+- In `multiple` mode, values are `string[]` and `onValueChange` receives the full next set of pressed values.
+
+Pass `ToggleButton` elements with a `value` directly as children. The group rebuilds each child to attach selection and roving focus, so a wrapper component or fragment that returns the buttons hides their `value` props and logs a development error. Mapping an array straight to `ToggleButton` elements is fine.
+
+### Naming and shared props
+
+- `label` sets `aria-label` on the group. It is optional so you can pass `aria-labelledby` instead when a visible heading already names the group. A development warning fires when neither is present.
+- `orientation` — `horizontal` (default) or `vertical`. It also selects the arrow-key axis: Left/Right when horizontal, Up/Down when vertical.
+- `size`, `variant` and `tone` apply to every member (defaults `md`, `outline` and `neutral`). `disabled` disables every member; individual members can still be disabled on top.
+- Members inherit the group's selection and visual props; a member's own `pressed` or `defaultPressed` is ignored inside a group.
+- `className` and `ref` target the group element.
+
+## Examples
+
+### Single selection
+
+<Canvas of={ToggleButtonGroupStories.SingleSelection} />
+
+### Multiple selection
+
+<Canvas of={ToggleButtonGroupStories.MultipleSelection} />
+
+### Vertical
+
+<Canvas of={ToggleButtonGroupStories.Vertical} />
+
+### Sizes
+
+<Canvas of={ToggleButtonGroupStories.Sizes} />
+
+### Labelled by visible text
+
+<Canvas of={ToggleButtonGroupStories.LabelledByVisibleText} />
+
+### Disabled
+
+<Canvas of={ToggleButtonGroupStories.Disabled} />
+
+## Props
+
+<ArgTypes of={ToggleButtonGroupStories} />
+
+## Keyboard
+
+### Single selection
+
+- `Tab` — enters at the selected member, or the first member if none is selected.
+- `ArrowRight` / `ArrowDown` — moves focus and selects.
+- `ArrowLeft` / `ArrowUp` — moves focus and selects.
+- `Home` / `End` — moves to the first / last member.
+- `Space` / `Enter` — selects; an already-selected member stays selected.
+
+Navigation wraps, and selection follows focus.
+
+### Multiple selection
+
+- `Tab` — reaches every member.
+- `Space` / `Enter` — toggles that member.
+- Arrow keys — inert.
+
+## Styling
+
+The group has one stable class. Its state and layout are exposed as attributes:
+
+```css
+.uir-toggle-button-group    /* root; data-orientation, data-selection-mode */
+```
+
+Members carry `data-grouped` so `Button` can collapse the shared seam. The group is rounded only on its outer ends and keeps interior corners square, so it reads as one control. Seams are collapsed with a negative margin in the block axis for a vertical group and the inline axis for a horizontal one, both logical. Members keep their natural width; apply `display: grid; grid-auto-columns: 1fr` to the group if equal-width members are wanted.
+
+## Accessibility
+
+- `single` mode renders `role="radiogroup"` with `role="radio"` members and `aria-checked`, one tab stop and arrow navigation that moves focus and selection.
+- `multiple` mode renders `role="group"` with `role="button"` members and `aria-pressed`, with every member in the tab order and arrow keys doing nothing.
+- With `orientation="vertical"` in `single` mode, `aria-orientation="vertical"` is set on the group; a horizontal radiogroup omits the redundant attribute, and a `group` does not receive it.
+- Give the group an accessible name with `label` or `aria-labelledby`. Without one it announces only as "group" and a development warning is logged.
+- The group's selection overrides each member's own `pressed` or `defaultPressed`, so member state cannot disagree with the group.

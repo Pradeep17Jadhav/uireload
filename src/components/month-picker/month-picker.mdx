@@ -1,0 +1,97 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as MonthPickerStories from "./month-picker.stories";
+
+<Meta of={MonthPickerStories} />
+
+# MonthPicker
+
+```tsx
+import { MonthPicker } from "uireload/components/month-picker";
+```
+
+A month input with a month-grid popup: a date field at month granularity. Values are `YYYY-MM` strings, the display defaults to `MMMM YYYY` (for example "March 2026"), and typing accepts full or short month names in the active locale or month numbers such as "sep 2025" or "9 2025".
+
+## Usage
+
+`MonthPicker` takes every `DateField` prop except `granularity`. Use `value` or `defaultValue` for the selected `YYYY-MM` string (or `null` when empty), and `onChange` to receive the new `YYYY-MM` string or `null` when the field is cleared.
+
+```tsx
+<MonthPicker label="Statement month" value={month} onChange={setMonth} openTo="year" />
+```
+
+- `format` controls the display pattern and defaults to `MMMM YYYY`. Supported tokens are `MMMM`, `MMM`, `MM`, `M`, `YYYY` and `YY`.
+- `openTo` chooses the first view of the popup: `openTo="year"` starts from the year grid, and `openTo="month"` opens on the month grid.
+- `min` and `max` accept a `YYYY-MM` value or a full day. A `YYYY-MM` `max` includes that entire month.
+- `locale` sets the BCP 47 locale for month names, and `weekStartsOn` sets the first day of the week (`0` is Sunday; defaults to the locale's week start).
+- `closeOnSelect` defaults to `true`; set it to `false` to keep the popup open after a pick.
+- `label` and `helperText` render with the field. `invalidDateText` replaces the helper text while typed text is not a valid month, and `invalid`, `required`, `disabled` and `readOnly` set the corresponding states.
+- `size` is `"sm"`, `"md"` or `"lg"` (default `"md"`). `fullWidth` fills the container, and `name` submits the value through a hidden input.
+- `classNames` and `slotProps` address the inner parts: `root`, `label`, `control`, `input`, `button`, `helper`, `popup` and `calendar`. Other input attributes are forwarded to the text `<input>`.
+
+## Examples
+
+### Default
+
+<Canvas of={MonthPickerStories.Default} />
+
+### Opening on the year view
+
+<Canvas of={MonthPickerStories.OpenToYear} />
+
+## Props
+
+<ArgTypes of={MonthPickerStories} />
+
+## Keyboard
+
+`MonthPicker` follows the date field keyboard contract:
+
+- `Alt`+`ArrowDown` — opens the month picker popup.
+- `Enter` — commits the typed text.
+- `Escape` — closes the popup.
+- Inside the popup, navigation is the calendar's own. Picking a month returns focus to the input.
+
+## Styling
+
+`MonthPicker` renders the `DateField` parts and adds `uir-month-picker` and `data-granularity="month"` to the `.uir-date-field` root. The popup is `.uir-calendar` with `data-mode="month"`.
+
+- `root` — `.uir-date-field` (also carries `.uir-month-picker`) — the field root.
+- `label` — `.uir-date-field__label` — the field label.
+- `control` — `.uir-date-field__control` — the input box; the focus ring is drawn via `:focus-within`.
+- `input` — `.uir-date-field__input` — the text input.
+- `button` — `.uir-date-field__button` — opens the popup.
+- `helper` — `.uir-date-field__helper` — helper or validation text.
+- `popup` — `.uir-date-field__popup` — the popover surface holding the calendar.
+- `calendar` — `.uir-date-field__calendar` — the calendar inside the popup.
+
+State on the `.uir-date-field` root is exposed as `data-size`, `data-granularity` (`"month"`), `data-open`, `data-invalid`, `data-disabled` and `data-full-width`. The calendar popup carries `data-mode="month"`.
+
+```
+.uir-month-picker          added to the .uir-date-field root
+.uir-date-field            data-size, data-granularity, data-open, data-invalid,
+                           data-disabled, data-full-width
+.uir-date-field__label
+.uir-date-field__control   the box; focus ring via :focus-within
+.uir-date-field__input
+.uir-date-field__button    opens the calendar
+.uir-date-field__helper
+.uir-date-field__popover   the Popover surface, holding .uir-calendar
+.uir-calendar              data-mode="month"
+```
+
+Component tokens can be set on any ancestor or on the field itself:
+
+- `--uir-date-field-border` — the field border colour.
+- `--uir-date-field-border-hover` — the border colour on hover.
+- `--uir-date-field-ring` — the focus ring colour.
+- `--uir-date-field-fill` — the field background fill.
+- `--uir-date-field-radius` — the field corner radius.
+
+## Accessibility
+
+`MonthPicker` follows the `DateField` accessibility contract:
+
+- A real text input with a `<label for>`, so typing works with any assistive technology.
+- The picker button has `aria-haspopup="dialog"` and `aria-expanded`, plus a localized accessible name.
+- When typed text is rejected, the expected format message is announced politely.
+- The month grid's buttons have full names such as "March 2026", and `aria-pressed` marks the selected month.

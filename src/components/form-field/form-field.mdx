@@ -1,0 +1,110 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as FormFieldStories from "./form-field.stories";
+
+<Meta of={FormFieldStories} />
+
+# FormField
+
+```tsx
+import { FormField, HelperText, Label } from "uireload/components/form-field";
+```
+
+Field primitives for any control. `FormField` renders a real `<label for>`, announces a description through `aria-describedby`, and shares the `invalid`, `required` and `disabled` flags with the control inside it.
+
+## Usage
+
+Wrap any control in `FormField` and give it a `label` and optional `helperText`:
+
+```tsx
+<FormField label="Email" helperText="We never share it" required>
+  <Textbox type="email" />
+</FormField>
+```
+
+`Textbox`, `Select`, `Combobox` and `DateField` read the field's `invalid`, `required` and `disabled` flags automatically, but their own props win when set.
+
+### Custom controls
+
+When `children` is a function, `FormField` passes the field props to spread onto your control: `id`, `aria-describedby` (when defined), `aria-invalid` (when invalid), `required` and `disabled`.
+
+```tsx
+<FormField label="Colour" helperText="Any CSS colour">
+  {(field) => <input {...field} type="color" />}
+</FormField>
+```
+
+### FormField props
+
+- `id` — the control's id. Generated when omitted, in a form that is safe to use in a CSS selector.
+- `label` — the visible label, rendered as a `<label for>` pointing at the control.
+- `helperText` — the description, given the id `${id}-helper`.
+- `reserveHelperSpace` — keeps the description row's height when there is no `helperText`.
+- `invalid` — paints the danger description and sets `aria-invalid` on the control.
+- `required` — adds the marker and a visually hidden "Required" text to the label.
+- `disabled` — tells the control and dims the label.
+- `layout` — `"stacked"` (the default) puts the label above the control; `"inline"` puts the label beside it.
+- `classNames` and `slotProps` target the parts `root`, `label` and `helper`.
+
+### Label and HelperText
+
+`Label` and `HelperText` can also be used on their own or inside a `FormField`:
+
+- `Label` accepts `htmlFor`, `required` and `disabled`, each defaulting from the enclosing `FormField`.
+- `HelperText` accepts `id` and `invalid`, each defaulting from the enclosing `FormField`.
+
+## Examples
+
+### Default
+
+<Canvas of={FormFieldStories.Default} />
+
+### With Select
+
+<Canvas of={FormFieldStories.WithSelect} />
+
+### Custom control
+
+<Canvas of={FormFieldStories.CustomControl} />
+
+## Props
+
+<ArgTypes of={FormFieldStories} />
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Classes passed through `classNames` are added next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-form-field` — the field wrapper.
+- `label` — `.uir-form-field__label` — the `Label` part.
+- `helper` — `.uir-form-field__helper` — the `HelperText` part.
+
+```css
+.uir-form-field            data-layout, data-invalid, data-disabled
+.uir-form-field__label     the Label
+.uir-form-field__control   wraps the control
+.uir-form-field__helper    the HelperText; data-reserved when empty and reserved
+.uir-label                 data-required, data-disabled
+.uir-label__marker         the visible asterisk, aria-hidden
+.uir-helper-text           data-invalid
+```
+
+State is exposed through these attributes:
+
+- The root carries `data-layout`, `data-invalid` and `data-disabled`.
+- `.uir-label` carries `data-required` and `data-disabled`.
+- `.uir-helper-text` carries `data-invalid`.
+- The helper wrapper carries `data-reserved` when it is empty and space is reserved.
+
+Component tokens are read, never declared, so they can be set on any ancestor or on one field:
+
+- `--uir-form-field-gap` — space between label, control and helper.
+- `--uir-label-color` — label text colour.
+- `--uir-label-font-size` — label font size.
+- `--uir-label-font-weight` — label font weight.
+- `--uir-helper-text-color` — helper text colour.
+
+## Accessibility
+
+- The label is a real `<label for>`, so clicking it focuses the control.
+- The description is wired through `aria-describedby`; a control's own `aria-describedby` wins.
+- "Required" is a visually hidden string, and the asterisk marker is `aria-hidden`.

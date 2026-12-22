@@ -134,7 +134,7 @@ export interface SelectOwnProps {
    */
   helperText?: ReactNode | undefined;
 
-  /** Size. See `docs/foundations.md` section 2. */
+  /** Size. */
   size?: Size | undefined;
 
   /**

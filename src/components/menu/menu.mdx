@@ -1,0 +1,158 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as MenuStories from "./menu.stories";
+
+<Meta of={MenuStories} />
+
+# Menu
+
+```tsx
+import { Menu } from "uireload/components/menu";
+import type { MenuEntry, MenuItem, MenuSeparator } from "uireload/components/menu";
+```
+
+A `role="menu"` of **actions**. Use a menu when the choices are commands rather than values; use a `Select` when picking an option commits a value. A listbox commits a value and a menu runs an action, so they behave differently enough to stay separate widgets.
+
+## Usage
+
+`Menu` is configured by data rather than children. Pass the rows through `items` and the trigger element through `anchor`.
+
+### Items
+
+`items` is an array of `MenuItem` and `MenuSeparator` entries:
+
+- `MenuItem` — an object with `id`, `label`, optional `role`, `checked`, `disabled`, `icon`, `description`, `closeOnSelect` and `onSelect`.
+- `MenuSeparator` — `{ type: "separator" }`, with an optional `id` for keying.
+
+`label` is a `ReactNode` and is also the text that typeahead matches against. `icon` is a decorative leading adornment, and `description` renders secondary text beside or below the label.
+
+### Trigger, anchor and open state
+
+The trigger is your own button. The pattern requires `aria-haspopup="menu"` and `aria-expanded` on the element that opens the menu, so `Menu` writes both onto its `anchor` and restores the previous values when it unmounts. Do not set them yourself as well.
+
+- `anchor` — the element or ref the menu is positioned against, and also where focus returns. Pass `null` only when `anchorPosition` is used.
+- `anchorPosition` — viewport coordinates `{ x, y }` for a context menu. The menu's inline-start top corner is placed at the point and flips and clamps to stay on screen.
+- `open` — controlled open state. `undefined` means uncontrolled.
+- `defaultOpen` — initial open state when uncontrolled, defaulting to `false`.
+- `onOpenChange` — called with the new open state, controlled or not.
+- `onAction` — called with the activated item's `id`, after the item's own `onSelect`.
+
+### Item roles
+
+- `role` defaults to `"menuitem"`: a plain action that closes the menu when activated.
+- `"menuitemcheckbox"` and `"menuitemradio"` are checkable and **do not** close the menu on activation. Someone adjusting three switches expects to adjust three switches without being thrown out after each one.
+- `closeOnSelect` overrides the close default in either direction.
+- `checked` is controlled by you. The menu reports activation and never changes `checked` itself, so a checkable item behaves like a checkbox outside a menu.
+- A disabled item is `aria-disabled` and stays focusable and reachable with the arrow keys; activating it does nothing.
+
+### Positioning and dismissal
+
+- `label` — the menu's accessible name. It defaults to `"Menu"`, so pass the specific name, for example `"Edit menu"`.
+- `initialFocus` — `"first"` (default) or `"last"`. Pass `"last"` for a trigger opened with the Up Arrow key.
+- `placement` — where the surface sits relative to the anchor, in logical terms: `"top"`, `"bottom"`, `"start"` or `"end"`. Defaults to `"bottom"`. `start` and `end` swap sides in RTL.
+- `offset` — gap from the anchor in pixels, defaulting to `4`.
+- `closeOnEscape` — defaults to `true`.
+- `closeOnOutsidePress` — defaults to `true`.
+
+Nothing renders while the menu is closed, and the open surface is portalled to `document.body`, so it escapes any `overflow: hidden` or stacking context between it and its trigger. Focus moves into the menu on open using roving tabindex.
+
+Submenus and a menubar are not part of this component: `Menu` is a single-level menu of actions.
+
+## Examples
+
+### Default
+
+<Canvas of={MenuStories.Default} />
+
+### Open
+
+<Canvas of={MenuStories.Open} />
+
+### Checkable items
+
+<Canvas of={MenuStories.CheckableItems} />
+
+### With a disabled item
+
+<Canvas of={MenuStories.WithADisabledItem} />
+
+### With separators
+
+<Canvas of={MenuStories.WithSeparators} />
+
+### With icons and descriptions
+
+<Canvas of={MenuStories.WithIconsAndDescriptions} />
+
+### Placements
+
+<Canvas of={MenuStories.Placements} />
+
+### Initial focus on the last row
+
+<Canvas of={MenuStories.InitialFocusLast} />
+
+### Context menu at the pointer
+
+<Canvas of={MenuStories.AtPointer} />
+
+## Props
+
+<ArgTypes of={MenuStories} />
+
+## Keyboard
+
+- `Enter` / `Space` — activate the focused row.
+- `ArrowDown` / `ArrowUp` — next / previous row, wrapping.
+- `Home` / `End` — first / last row.
+- Any printable character — move to the next row starting with it.
+- `Escape` — close and return focus to the trigger.
+- `Tab` — close, then move on.
+- `Ctrl` / `Cmd` / `Alt` + Arrow — nothing; modified arrows are declined so browser and page shortcuts are not stolen.
+
+`Tab` closes rather than walking the rows: a menu is a composite widget, the arrow keys move between items and `Tab` leaves. Typeahead keeps a 500 ms buffer, so `m` followed by `a` matches "Ma…"; a fresh buffer searches from the top, while a repeated character continues from the focused row and cycles through matching items.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-menu` — the surface (`role="menu"`, `data-placement`).
+- `item` — `.uir-menu__item` — one row.
+- `icon` — `.uir-menu__icon` — leading adornment, `aria-hidden`.
+- `label` — `.uir-menu__label` — the label.
+- `description` — `.uir-menu__description` — secondary text.
+- `check` — `.uir-menu__check` — the tick, CSS-drawn and `aria-hidden`.
+- `separator` — `.uir-menu__separator` — `role="separator"`, no tab stop.
+
+```text
+.uir-menu               the surface; role=menu, data-placement
+.uir-menu__item         one row; role=menuitem*, data-checked, data-disabled,
+                        data-menu-id
+.uir-menu__icon         leading adornment; aria-hidden
+.uir-menu__label        the label
+.uir-menu__description  secondary text
+.uir-menu__check        the tick; CSS-drawn, aria-hidden
+.uir-menu__separator    role=separator, no tab stop
+```
+
+State attributes are `data-placement` on the surface, and `data-checked`, `data-disabled` and `data-menu-id` on each row.
+
+Component-local tokens:
+
+- `--uir-menu-min-width` — minimum width of the surface.
+- `--uir-menu-surface` — surface background.
+- `--uir-menu-border` — surface border.
+- `--uir-menu-text` — item label colour.
+- `--uir-menu-muted` — muted secondary text colour.
+- `--uir-menu-item-height` — row height.
+
+The surface uses `position: fixed` in CSS, with only `top` and `left` applied inline. Rows carry their own padding rather than the surface using a `gap`, so a row's hover and focus background reaches the surface edge. The check mark is drawn in CSS from two borders, so it mirrors in RTL.
+
+## Accessibility
+
+- `role="menu"` with an accessible name via `aria-label`, defaulting to `"Menu"`.
+- `aria-haspopup="menu"` and `aria-expanded` are written onto the anchor and restored when the menu unmounts.
+- Item roles are `menuitem`, `menuitemcheckbox` and `menuitemradio`, with `aria-checked` always present for the checkable roles (defaulting to `"false"`) and `aria-disabled` where disabled. A plain `menuitem` carries no checked state.
+- Separators are `role="separator"` with no tab stop.
+- Nothing renders when the menu is closed, so no `role="menu"` is left in the tree and nothing can be reached by `Tab`.
+- The menu is portalled to `document.body`, so it escapes `overflow: hidden` and stacking contexts.
+- In forced colors the surface and border become `Canvas` / `CanvasText`, and a checked or focused row becomes `Highlight`.

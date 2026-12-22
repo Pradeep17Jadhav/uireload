@@ -45,7 +45,7 @@ const config: StorybookConfig = {
    * The template remains a complete, copyable starting point: `AGENTS.md` section 5 step 5 already
    * requires renaming every `example` occurrence when copying it, so this suffix is renamed too.
    */
-  stories: ["../src/**/*.stories.@(ts|tsx)"],
+  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
   addons: ["@storybook/addon-essentials", "@storybook/addon-a11y"],
   framework: {
     name: "@storybook/react-vite",

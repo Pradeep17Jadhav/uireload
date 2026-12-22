@@ -1,0 +1,77 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as GridStories from "./grid.stories";
+
+<Meta of={GridStories} />
+
+# Grid
+
+```tsx
+import { Grid } from "uireload/components/grid";
+```
+
+A responsive column grid. A `container` lays its children out on `columns` columns (12 by default); each child takes a `size` per breakpoint.
+
+## Usage
+
+Mark the parent with `container` and give each child a `size`. The breakpoints are `xs` at 0, `sm` at 600px, `md` at 900px, `lg` at 1200px and `xl` at 1536px; a size applies from its breakpoint upwards.
+
+- `size` accepts a number of columns, `"auto"` (content width), `"grow"` (fill what is left), or an object with one value per breakpoint such as `{ xs: 12, md: 8 }`.
+- `columns` sets the column count for a container and defaults to `12`.
+- `spacing` sets the gap on both axes. A number is a multiple of `--uir-space`; a string is used as a CSS length. Use `rowSpacing` or `columnSpacing` to set one axis only.
+- `direction` defaults to `"row"` and `wrap` defaults to `"wrap"`. `alignItems` and `justifyContent` accept CSS values.
+- `offset` pushes an item along by a number of columns, either one number for every breakpoint or an object with one value per breakpoint.
+- `as` renders a different element and defaults to `"div"`.
+
+The layout is pure CSS: spans are written to custom properties and the stylesheet picks the right one, so it renders the same on the server. Item widths subtract the parent's gaps exactly, so spans add up to a full row whatever the spacing.
+
+### Migrated shorthands
+
+`xs`, `sm`, `md`, `lg` and `xl` are accepted on an item as shorthands for `size`, and `true` means `"grow"`. `xs` on its own makes an item grow. `item` is accepted and ignored, because every child of a container is already an item — including children of nested grids, which account for their own parent's column count and gap.
+
+### Limitations
+
+- Breakpoints are fixed at 600, 900, 1200 and 1536 pixels; container queries are not used.
+- Responsive `spacing`, `direction` and `columns` (per-breakpoint objects) are not supported. Set them from your own media query if you need them.
+
+## Examples
+
+### Default
+
+<Canvas of={GridStories.Default} />
+
+### Legacy shorthand
+
+<Canvas of={GridStories.LegacyShorthand} />
+
+## Props
+
+<ArgTypes of={GridStories} />
+
+## Styling
+
+Every grid renders a single stable class, `.uir-grid`, merged with any `className` you pass. There are no named style parts.
+
+States and spans are exposed as `data-*` attributes:
+
+- `data-container` — present on a container.
+- `data-item` — present on a child of a container.
+- `data-xs`, `data-sm`, `data-md`, `data-lg`, `data-xl` — the active span at each breakpoint: `span`, `auto` or `grow`.
+- `data-offset-xs`, `data-offset-sm`, `data-offset-md`, `data-offset-lg`, `data-offset-xl` — present when an item has an offset at that breakpoint.
+
+```text
+.uir-grid   data-container, data-item (a child of a container),
+            data-xs data-sm data-md data-lg data-xl  = span / auto / grow,
+            data-offset-xs, data-offset-sm, data-offset-md, data-offset-lg, data-offset-xl
+```
+
+Custom properties are set inline by the component:
+
+- `--uir-grid-xs` through `--uir-grid-xl` — spans.
+- `--uir-grid-offset-xs` through `--uir-grid-offset-xl` — offsets.
+- `--uir-grid-parent-columns` — the parent container's column count.
+- `--uir-grid-parent-gap` — the parent container's column gap.
+
+## Accessibility
+
+- Grid is layout only and adds no roles.
+- Keep the DOM order the reading order: `direction` reversals and offsets move things visually, not for assistive technology.

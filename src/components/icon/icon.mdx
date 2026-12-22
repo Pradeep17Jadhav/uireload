@@ -1,0 +1,58 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as IconStories from "./icon.stories";
+
+<Meta of={IconStories} />
+
+# Icon
+
+```tsx
+import { Icon, createIcon } from "uireload/components/icon";
+```
+
+The generic SVG wrapper, plus `createIcon` for turning your own SVG content into reusable icon components. Both share the icon set's contract: decorative unless given a `title`, `1em` unless given a `size`, the `uir-icon` class and `currentColor` paint.
+
+## Usage
+
+Pass SVG content as `children` and describe its coordinate system with `viewBox`, which defaults to `"0 0 24 24"`.
+
+- `variant` chooses the default paint. `"filled"` (the default) paints with `fill: currentColor`. `"outlined"` uses the set's line tuning: a 1.75 stroke in `currentColor`, round caps and joins, and no fill. Individual child elements can still set their own `fill` and `stroke`.
+- `size` accepts the token names `"sm"`, `"md"` and `"lg"`, which map to `--uir-icon-size-*`, or any CSS length string such as `"2rem"`. Omitting it renders the icon at `1em`, so it matches surrounding text automatically.
+- `title` supplies the accessible name. With a non-empty `title` the icon is exposed as an image (`role="img"` with a `<title>`). Omit it and the icon is decorative and hidden from assistive technology.
+- Every other `<svg>` attribute is forwarded, including `className` and `style` (`style` is merged after `size`, so it wins), and the ref points at the `<svg>`.
+
+An icon that is the only content of a control is not decorative: give the control an `aria-label` or give the icon a `title`. An icon beside a visible text label is usually decorative and should stay unnamed so screen readers do not repeat the label.
+
+### Creating your own icons
+
+`createIcon(displayName, content, options)` returns a reusable icon component that accepts `size`, `title`, `className`, `style` and any `<svg>` attribute, with a ref to the `<svg>`.
+
+- `displayName` — the component's `displayName`.
+- `content` — the SVG content, such as a `<path>` or a fragment of paths.
+- `options.variant` — `"filled"` (default) or `"outlined"`; fixed for every instance of the created component.
+- `options.viewBox` — the coordinate system, defaulting to `"0 0 24 24"`.
+
+```tsx
+const Candle = createIcon("Candle", <path d="M11 4h2v16h-2z" />);
+
+<Candle size="sm" title="Candles" />;
+```
+
+The library's named icon set is available from `uireload/icons/*`, for example `import HomeOutlined from "uireload/icons/HomeOutlined";`.
+
+## Examples
+
+### Default
+
+<Canvas of={IconStories.Default} />
+
+## Props
+
+<ArgTypes of={IconStories} />
+
+## Styling
+
+Every icon renders the stable class `.uir-icon`, merged with any `className` you pass. `createIcon` components render the same class and cannot change their variant per instance.
+
+- `data-size` — the token size (`sm`, `md` or `lg`) when a token size is used; it is omitted for `1em` and for raw CSS lengths, which are applied inline.
+- `data-variant` — `filled` or `outlined`, on `Icon` only.
+- `--uir-icon-color` — the icon colour. Read, never declared, and defaults to `currentColor`, so the icon follows the text colour and tone of the control around it.

@@ -1,0 +1,115 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SkeletonStories from "./skeleton.stories";
+
+<Meta of={SkeletonStories} />
+
+# Skeleton
+
+```tsx
+import { Skeleton } from "uireload/components/skeleton";
+```
+
+A placeholder shaped like the content it replaces, so the page does not jump when the real content arrives. Choose the variant that matches what is loading.
+
+## Usage
+
+### Variants
+
+- `"text"` (default) — one or more lines of prose. Use `lines` to match a paragraph; `lines` is only meaningful for this variant and is clamped to at least `1`.
+- `"rounded"` — a rounded block for an image, card or other non-prose content.
+- `"circular"` — a dot for an avatar or icon.
+
+### Size and shape
+
+- `width` and `height` accept a number (pixels) or a string (passed through as a CSS length, such as `"50%"`).
+- The root fills its container by default (`inline-size: 100%`). `width` and `height` are applied to the root as inline styles, so the root is the element to measure and style.
+- For a `text` skeleton with more than one line, only the last line is shortened, so the block reads as one paragraph rather than separate bars. A single line is never shortened.
+
+### Loading and motion
+
+- `animate` defaults to `true`. Set it to `false` for content that arrives once and stays, or when a persistent shimmer would be noise.
+- The shimmer is suppressed under `prefers-reduced-motion`; the placeholder remains.
+- `label` names the loading region and defaults to `"Loading"`. Use a specific label such as `"Loading your projects"` to say what is loading.
+- Nothing about the bars or shapes is announced: every bar and shape is `aria-hidden`, and a single `role="status"` region carries the meaning. The region exists from the first render, is named by `label`, and sets `aria-live="polite"` and `aria-busy="true"`.
+- For a list or table of placeholders, compose multiple `Skeleton` elements in your own layout; there is no `rows` prop. There is also no built-in delay before showing and no tooltip.
+
+## Examples
+
+### Default
+
+<Canvas of={SkeletonStories.Default} />
+
+### Multiline
+
+<Canvas of={SkeletonStories.Multiline} />
+
+### Rounded
+
+<Canvas of={SkeletonStories.Rounded} />
+
+### Circular
+
+<Canvas of={SkeletonStories.Circular} />
+
+### Variants
+
+<Canvas of={SkeletonStories.Variants} />
+
+### Loading card
+
+<Canvas of={SkeletonStories.Card} />
+
+### Static
+
+<Canvas of={SkeletonStories.Static} />
+
+### Custom label
+
+<Canvas of={SkeletonStories.CustomLabel} />
+
+### Loading table
+
+<Canvas of={SkeletonStories.Table} />
+
+## Props
+
+<ArgTypes of={SkeletonStories} />
+
+## Keyboard
+
+- No keyboard interaction: a skeleton is not interactive and has no tab stop. It is effectively absent from the accessibility tree apart from its single named status region and hidden bars.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-skeleton` — the root; carries `data-variant`, `data-lines` and `data-animate`.
+- `bar` — `.uir-skeleton__bar` — one line of text; `aria-hidden`.
+- `shape` — `.uir-skeleton__shape` — a rounded or circular block; `aria-hidden`.
+
+State is exposed as `data-variant` and `data-lines` on the root, plus `data-animate` while animating.
+
+```
+.uir-skeleton          the root; data-variant, data-lines,
+                       data-animate (when animating)
+.uir-skeleton__bar     one line of text; aria-hidden
+.uir-skeleton__shape   a rounded or circular block; aria-hidden
+```
+
+Component-local tokens:
+
+- `--uir-skeleton-fill` — the placeholder fill.
+- `--uir-skeleton-radius` — the corner radius of rounded shapes.
+
+Notes:
+
+- The animation is a `background-position` sweep on a gradient, not a `transform`, so the placeholder's box stays where the content will land.
+- `width` and `height` are applied to the root as inline styles, so measure and style the root for layout.
+- Under forced colours the fill is restated as `Canvas` and the border as `CanvasText`; under `prefers-reduced-motion` the shimmer is suppressed.
+
+## Accessibility
+
+- One named `role="status"` region with `aria-busy="true"` and `aria-live="polite"`.
+- Every bar and shape is `aria-hidden`, so nothing redundant is read out.
+- The shimmer is suppressed under `prefers-reduced-motion`; the placeholder stays, just still.
+- Under forced colours the fill is restated as `Canvas` and the border as `CanvasText`, so the placeholder never becomes an invisible block that reads as finished, empty content.

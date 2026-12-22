@@ -1,0 +1,108 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as LinkStories from "./link.stories";
+
+<Meta of={LinkStories} />
+
+# Link
+
+```tsx
+import { Link } from "uireload/components/link";
+```
+
+A real `<a>`. Use a link when the control navigates to another URL; use a [button](?path=/docs/components-button--docs) when it performs an action in place. Role, focus stop, announced destination, context menu and middle-click are the platform's.
+
+## Usage
+
+- `underline` — `"inline"` (default) is underlined at rest. `"hover"` underlines on hover **and on focus**, which is quieter in a screen of prose but hides where the links are until a keyboard user reaches them; choose it deliberately. `"always"` is always underlined, and `"none"` never underlines — for a link in a heading or an optionally distinct affordance.
+- `tone` — defaults to `"primary"`. All seven tones are available, so a `neutral` link is there for the case where the accent colour would be wrong in context.
+- `size` — `"sm"`, `"md"` or `"lg"`, defaulting to `"md"`, to match surrounding text.
+- `href` — optional, and omitting it is a supported state. An `<a>` with no `href` has no link role and no tab stop, which is the honest state for a link whose destination a router has not resolved yet. Avoid faking a destination with `href="#"` or `href="javascript:void(0)"`.
+- `external` — draws a decorative leaves-this-page marker. `endIcon` adds a trailing decorative adornment. Both are `aria-hidden`, because the destination is already in the `href` or the link text.
+- `target` and `rel` — passed through unchanged. `rel` is never defaulted: `rel="noopener"` is a correctness fix with consequences, and `rel="noreferrer"` also strips the referrer. With `target="_blank"` and no `noopener` or `noreferrer` in `rel`, the component warns in development and names the case rather than choosing for you.
+- `disabled` — keeps `href`, adds `aria-disabled` and prevents navigation in the click handler, so the link keeps its role and its tab stop. Your `onClick` still runs, after `preventDefault`, rather than being suppressed.
+- `as` — renders a router link component instead of `<a>`; it receives `href` and every anchor attribute, and extra props pass through.
+- Anchor attributes such as `download`, `hreflang`, `ping`, `referrerPolicy` and `type` are forwarded. `className`, `style` and `ref` target the root anchor.
+
+Visited styling is left to the platform: a page cannot override `:visited` for privacy reasons, so the component's colour is the unvisited colour and browsers still mark visited links themselves.
+
+## Examples
+
+### Default
+
+<Canvas of={LinkStories.Default} />
+
+### Underlines
+
+<Canvas of={LinkStories.Underlines} />
+
+### External
+
+<Canvas of={LinkStories.External} />
+
+### Opens in a new tab
+
+<Canvas of={LinkStories.NewTab} />
+
+### Without an href
+
+<Canvas of={LinkStories.WithoutHref} />
+
+### With an end icon
+
+<Canvas of={LinkStories.WithEndIcon} />
+
+### Disabled
+
+<Canvas of={LinkStories.Disabled} />
+
+### Tones
+
+<Canvas of={LinkStories.Tones} />
+
+### Sizes
+
+<Canvas of={LinkStories.Sizes} />
+
+## Props
+
+<ArgTypes of={LinkStories} />
+
+## Keyboard
+
+- `Tab` — reaches the link. Native.
+- `Enter` — follows the link. Native.
+- `Space` — scrolls the page. Native; a link does not activate on `Space`, which is the difference between a link and a button.
+
+## Styling
+
+Every part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-link` — the root anchor.
+- `end-icon` — `.uir-link__end-icon` — the decorative trailing adornment, `aria-hidden`.
+- `external` — `.uir-link__external` — the leaves-this-page marker, `aria-hidden`.
+
+State is exposed on the root as `data-underline`, `data-tone`, `data-size`, `data-external` and `data-disabled` attributes.
+
+```text
+.uir-link               the root anchor; data-underline, data-tone, data-size,
+                        data-external, data-disabled
+.uir-link__end-icon     the decorative trailing adornment; aria-hidden
+.uir-link__external     the leaves-this-page marker; aria-hidden
+```
+
+Component-local tokens:
+
+- `--uir-link-font-size` — the link's font size.
+- `--uir-link-font-weight` — the link's weight. It defaults to the body weight rather than the control weight, because a link is prose.
+
+The root stays `display: inline` rather than `inline-flex`, so a link flows naturally inside a sentence. The external marker is a CSS-drawn, rotated pseudo-element inside an unrotated span, and the underline uses `text-decoration` rather than a border.
+
+## Accessibility
+
+- A real `<a>`, so the role, focus stop, announced destination, context menu and middle-click are all the platform's.
+- `target="_blank"` warns about a missing `noopener` or `noreferrer` in `rel` during development rather than guessing.
+- The external marker and any custom `endIcon` are `aria-hidden`: the destination is already in the `href`, and announcing the glyph repeats it.
+- The focus ring is drawn on the root, the only focusable element.
+- A disabled link keeps its `href`, tab stop and link role, sets `aria-disabled`, and prevents navigation.
+- Forced colors needs no special case: rules use `currentColor` or theme tokens, the underline follows the text colour, and the focus ring is restated as `Highlight`.
+- `aria-current` is not set automatically for a link pointing at the current page; pass it through the root props.

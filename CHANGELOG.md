@@ -7,6 +7,20 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- Storybook docs pages (`*.mdx`) for all 43 components, with import snippets, usage
+  guidance, live examples, generated props tables, styling contracts and accessibility
+  notes. The Storybook stories glob now includes `src/**/*.mdx`.
+
+### Fixed
+
+- Storybook could fail to build because the theme preset resolved through a path alias
+  that compiled JSX with the classic runtime; it now imports the theme module directly.
+- Corrected the documented default `tone` in the `Checkbox`, `RadioGroup`, `Slider` and
+  `Switch` type definitions to `"primary"`, matching their implementations and READMEs,
+  and removed internal documentation paths from generated prop descriptions.
+
 ## [0.4.0] - 2026-12-20
 
 0.4.0 is the release that lets an application move off a general-purpose component kit

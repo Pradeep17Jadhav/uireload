@@ -1,0 +1,151 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TabBarStories from "./tab-bar.stories";
+
+<Meta of={TabBarStories} />
+
+# TabBar
+
+```tsx
+import { TabBar, type TabItem } from "uireload/components/tab-bar";
+```
+
+A tab strip rendered as a `role="tablist"` over real `<button role="tab">` elements, with the tabs keyboard contract and associated panels.
+
+The package also exports the `TabBarProps` and `TabBarOwnProps` types.
+
+## Usage
+
+### Items and selection
+
+`items` is required and takes `TabItem` entries:
+
+- `value` is required, stable and unique within the bar. `label` is what the user reads.
+- `disabled` marks a tab as not selectable. `badge` adds small text such as a count inside the tab's label, so it is part of the accessible name.
+- `tone` sets the intent of that tab's selection indicator; it is per tab rather than per bar so a strip can mix states. `textValue` supplies the announced name when `label` is not plain text.
+- `panel` is the content the tab reveals. Passing it here lets `TabBar` own the two-way association between tab and panel.
+
+`label` names the whole tab bar for assistive technology.
+
+Use `value` for a controlled bar or `defaultValue` for an uncontrolled one; when omitted, `defaultValue` selects the first selectable item. `value` is a string and does not accept `null`, because a tab list must always have one selected tab. `onValueChange(value)` reports the newly selected value.
+
+### Activation
+
+`activation` controls whether arrow keys move only focus or also move selection:
+
+- `automatic` is the default and resolves per orientation: on a horizontal bar it means manual activation, and on a vertical bar it means automatic activation.
+- Under manual activation, arrow keys move focus and `Enter` or `Space` moves selection. This is the default on horizontal bars because arrowing across a strip should not fire a request or discard form state for every tab passed.
+- Under automatic activation, moving focus also selects the tab. Use it when panels are cheap and independent.
+- `automatic-activation` forces automatic activation on a horizontal bar; `manual` forces manual activation on a vertical one.
+
+Focus and selection are separate state. Arrows step from the focused tab, and focus follows selection changes made from outside, such as a deep link or a reset.
+
+### Tabs, panels and overflow
+
+A roving tabindex makes exactly one tab tabbable, so `Tab` enters the strip once and the next `Tab` moves to the panel. Each panel is a tab stop of its own, so its overflow is reachable from the keyboard.
+
+By default every panel stays mounted and unselected panels carry `hidden`. Set `lazy` to unmount unselected panels, which is cheaper but removes their text from find-in-page.
+
+An item without a `panel` renders as a tab only and gets no `aria-controls`. In that case, render your own panel with `role="tabpanel"`, `aria-labelledby` pointing at the tab's `id` and `tabIndex={0}`.
+
+- `orientation` is `horizontal` (the default) or `vertical`, and also selects the arrow-key axis.
+- `indicatorPosition` is `auto` (the default), `block-end`, `block-start` or `inline-end`. `auto` places the indicator on `block-end` for a horizontal bar and `inline-end` for a vertical one.
+- `scrollable` defaults to `true`, so a strip that overflows scrolls rather than wrapping or clipping tabs.
+- A disabled tab stays rendered and visible and is skipped by the arrow keys and `Home` / `End`. Setting `disabled` on the bar removes every tab from the tab order.
+- `ref` is forwarded to the `tablist` element.
+
+## Examples
+
+### Default
+
+<Canvas of={TabBarStories.Default} />
+
+### Manual activation
+
+<Canvas of={TabBarStories.ManualActivation} />
+
+### Vertical
+
+<Canvas of={TabBarStories.Vertical} />
+
+### Per-tab tones
+
+<Canvas of={TabBarStories.Tones} />
+
+### With a disabled tab
+
+<Canvas of={TabBarStories.WithDisabledTab} />
+
+### Indicator positions
+
+<Canvas of={TabBarStories.IndicatorPositions} />
+
+### Overflowing tabs
+
+<Canvas of={TabBarStories.Overflowing} />
+
+### Lazy panels
+
+<Canvas of={TabBarStories.Lazy} />
+
+### Disabled
+
+<Canvas of={TabBarStories.Disabled} />
+
+## Props
+
+<ArgTypes of={TabBarStories} />
+
+## Keyboard
+
+- `ArrowRight` / `↓` — moves to the next selectable tab. Moves focus, and selection too under automatic activation.
+- `ArrowLeft` / `↑` — moves to the previous selectable tab. Wraps at both ends.
+- `Home` — moves to the first selectable tab.
+- `End` — moves to the last selectable tab.
+- `Enter` / `Space` — selects the focused tab.
+- `Tab` — enters the strip at its one tab stop; the panel is the next stop.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-tab-bar` — the root element.
+- `strip` — `.uir-tab-bar__strip` — the `role="tablist"` scroll container.
+- `tab` — `.uir-tab-bar__tab` — a `role="tab"` button.
+- `label` — `.uir-tab-bar__label` — the tab's text, truncated.
+- `badge` — `.uir-tab-bar__badge` — the count, inside the label.
+- `panel` — `.uir-tab-bar__panel` — the `role="tabpanel"`, hidden when not selected.
+
+State is exposed on the root as `data-orientation`, `data-scrollable`, `data-indicator`, `data-tone` and `data-disabled`. Each tab exposes `data-selected`, `data-focused` and `data-tone`.
+
+```text
+.uir-tab-bar           the root; data-orientation, data-scrollable, data-indicator,
+                       data-tone, data-disabled
+.uir-tab-bar__strip    role="tablist"; the scroll container
+.uir-tab-bar__tab      role="tab"; data-selected, data-focused, data-tone
+.uir-tab-bar__label    the tab's text, truncated
+.uir-tab-bar__badge    the count, inside the label
+.uir-tab-bar__panel    role="tabpanel"; hidden when not selected
+```
+
+Component tokens can be set on any ancestor or on one tab bar:
+
+- `--uir-tab-pad-inline` — inline padding of a tab.
+- `--uir-tab-pad-block` — block padding of a tab.
+- `--uir-tab-indicator-size` — thickness of the selection indicator.
+- `--uir-tab-bar-border` — border of the strip.
+- `--uir-tab-indicator` — indicator colour.
+- `--uir-tab-text` — tab text colour.
+- `--uir-tab-badge-fill` — badge background.
+- `--uir-tab-badge-text` — badge text.
+
+The selection indicator is an `::after` pseudo-element on the tab rather than a separate element, so it is always exactly as wide as the tab it marks and needs no measurement in JavaScript. `data-focused` is styled alongside `:focus-visible`, so a focused tab that is not selected stays visibly distinct under manual activation.
+
+## Accessibility
+
+- The strip uses `role="tablist"`, each tab uses `role="tab"`, and each panel uses `role="tabpanel"`, with `aria-controls` and `aria-labelledby` connecting tab and panel in both directions.
+- A roving tabindex makes the strip one tab stop, and each panel is a tab stop so its overflow is reachable.
+- `aria-orientation` is set only when the bar is vertical, since horizontal is the default.
+- The badge sits inside the tab's label and is therefore part of its accessible name.
+- `textValue` supplies the accessible name when `label` is not plain text; `aria-label` is never derived from a plain-text label, because that would replace the content and drop the badge.
+- Disabled tabs use the native `disabled` attribute, so they leave the tab order while staying visible.
+- In forced-colors mode the indicator uses `forced-color-adjust: none` with `Highlight`, so the selected tab remains distinguishable.

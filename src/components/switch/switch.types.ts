@@ -88,7 +88,7 @@ export interface SwitchOwnProps {
   required?: boolean | undefined;
 
   /**
-   * Size. See `docs/foundations.md` section 2.
+   * Size.
    *
    * Some libraries ship only `small | medium`; the shared three-tier scale is used here so a switch
    * can line up with an `sm` or `lg` field.
@@ -104,7 +104,7 @@ export interface SwitchOwnProps {
    * is, and a switch is a setting rather than an action; a "ghost" switch would be
    * invisible by definition, and a "solid" one is what every switch already is.
    *
-   * @default "neutral"
+   * @default "primary"
    */
   tone?: Tone | undefined;
 
@@ -112,8 +112,7 @@ export interface SwitchOwnProps {
    * Puts the label before the control instead of after it.
    *
    * For layouts that read top-to-bottom, where a trailing label looks detached from its
-   * switch. This is the same `start` / `end` vocabulary as `docs/foundations.md` section 7,
-   * and it is a logical direction, not a physical one, so it mirrors in RTL.
+   * switch. It is a logical direction, not a physical one, so it mirrors in RTL.
    */
   labelPosition?: "start" | "end" | undefined;
 

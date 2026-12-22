@@ -1,0 +1,149 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as RadioGroupStories from "./radio-group.stories";
+
+<Meta of={RadioGroupStories} />
+
+# RadioGroup
+
+```tsx
+import { RadioGroup, type RadioOption } from "uireload/components/radio-group";
+```
+
+Lets the user choose exactly one option from a small set. The group renders a `<fieldset>` with a real `<legend>` and one native `<input type="radio">` per option, so role, state, form participation and grouping are the platform's.
+
+## Usage
+
+Pass `options` as a typed array of `RadioOption` objects: `{ value, label, disabled?, textValue?, children? }`. `value` is required and stable, `label` is what the user reads, `disabled` makes the option not selectable, `children` renders a secondary line inside the row, and `textValue` supplies the announced text when `label` contains elements or images.
+
+Options are supplied as data rather than children, so `options` can be filtered or mapped from a source of truth without flattening or runtime validation. The trade-off is that an option is a value, not an element: per-option DOM attributes such as `data-testid`, `title` or `ref` are not available.
+
+### Selection and naming
+
+- Controlled: `value` is a `string` or `null`, where `null` means nothing is selected. Uncontrolled: `defaultValue` (default `null`), read at mount only.
+- `onValueChange` receives the newly selected value, or `null` when the selection is cleared.
+- `label` renders the visible `<legend>`; give the group an `id` so the legend is bound correctly. When a visible element outside the group names it, use `labelId` instead.
+- A development warning fires when the group has no accessible name.
+- `name` is submitted with the form and groups the inputs; it is derived from `id` when omitted.
+- `helperText` is wired to `aria-describedby`, so it is announced rather than only drawn.
+
+### Options and states
+
+- `orientation` defaults to `"vertical"`; `"horizontal"` places options side by side. `size` is `"sm"`, `"md"` or `"lg"` (default `"md"`).
+- `tone` (default `"primary"`) colours the selected dot only; unselected options stay tone-neutral.
+- `disabled` applies the native attribute to every option; individual options can also be disabled. Disabled styling uses opacity with `pointer-events` intact, so a tooltip can still explain why the option is unavailable.
+- `required` applies the native `required` attribute to every option and adds a visually hidden "Required" next to an `aria-hidden` asterisk.
+- `clearable` is off by default. When enabled, clicking or activating the already-selected option clears the selection and reports `null`. It is opt-in on purpose, so a keyboard user cannot empty a required field by pressing the answer they already chose.
+
+## Examples
+
+### Default
+
+<Canvas of={RadioGroupStories.Default} />
+
+### With selection
+
+<Canvas of={RadioGroupStories.WithSelection} />
+
+### Disabled options
+
+<Canvas of={RadioGroupStories.WithDisabledOptions} />
+
+### Horizontal
+
+<Canvas of={RadioGroupStories.Horizontal} />
+
+### Clearable
+
+<Canvas of={RadioGroupStories.Clearable} />
+
+### Required
+
+<Canvas of={RadioGroupStories.Required} />
+
+### Tones
+
+<Canvas of={RadioGroupStories.Tones} />
+
+### With option detail
+
+<Canvas of={RadioGroupStories.WithOptionDetail} />
+
+### Controlled
+
+<Canvas of={RadioGroupStories.Controlled} />
+
+## Props
+
+<ArgTypes of={RadioGroupStories} />
+
+## Keyboard
+
+- `ArrowDown` / `ArrowRight` — moves focus and selection to the next selectable option; wraps at the end.
+- `ArrowUp` / `ArrowLeft` — moves focus and selection to the previous selectable option; wraps at the start.
+- `Home` — moves to the first selectable option.
+- `End` — moves to the last selectable option.
+- `Space` — selects the focused option (native input behaviour).
+- `Tab` — enters the group at its single tab stop and leaves on the next press; focus is not trapped.
+
+The single tab stop is the selected option, or the first selectable option when nothing is selected. Disabled options are skipped by the arrows and by `Home` and `End`. Both arrow axes are always accepted regardless of `orientation`, and arrows step from the tab stop's focus rather than from the selection, so the first press moves exactly one option even when nothing is selected.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-radio-group` — the `<fieldset>`; carries `data-orientation`, `data-size`, `data-tone`, `data-disabled` and `data-required`.
+- `dot` — `.uir-radio-group__dot` — the drawn ring, which carries the mark via `::after`; `aria-hidden`.
+- `helper` — `.uir-radio-group__helper` — the announced description.
+- `input` — `.uir-radio-group__input` — the real input, stretched over the row and transparent.
+- `label` — `.uir-radio-group__label` — the `<legend>`.
+- `option` — `.uir-radio-group__option` — one row; carries `data-checked` and `data-disabled`.
+- `option-detail` — `.uir-radio-group__option-detail` — secondary line inside a row.
+- `option-label` — `.uir-radio-group__option-label` — the real `<label for>`.
+- `options` — `.uir-radio-group__options` — the flex row or column of options.
+
+State is exposed as `data-orientation`, `data-size`, `data-tone`, `data-disabled` and `data-required` on the root, and `data-checked` and `data-disabled` on each option.
+
+```
+.uir-radio-group                       the <fieldset>; data-orientation, data-size, data-tone,
+                                        data-disabled, data-required
+.uir-radio-group__label                the real <legend>
+.uir-radio-group__options              the flex row/column of options
+.uir-radio-group__option               one row; data-checked, data-disabled
+.uir-radio-group__input                the real input, stretched over the row and transparent
+.uir-radio-group__dot                  the drawn ring; carries the mark via ::after
+.uir-radio-group__option-label         real <label for>
+.uir-radio-group__option-detail        secondary line inside a row
+.uir-radio-group__helper               the announced description
+```
+
+Component tokens are read with fallbacks and never declared, so they can be set on any ancestor or on the group itself:
+
+- `--uir-radio-size` — the dot size.
+- `--uir-radio-bg` — the dot background.
+- `--uir-radio-border` — the dot border colour.
+- `--uir-radio-border-hover` — the dot border colour on hover.
+- `--uir-radio-checked` — the selected dot colour.
+- `--uir-radio-gap` — spacing between the dot and its label.
+- `--uir-radio-option-gap` — spacing between options.
+- `--uir-radio-label-color` — option label colour.
+- `--uir-radio-legend-color` — legend colour.
+
+Notes:
+
+- A radio group has no `variant`; `tone` applies only to the selected dot.
+- The dot is `aria-hidden`: the input's own checkedness states the value, and announcing both would say the same thing twice.
+- The legend uses `float: inline-start` and the options container uses `clear: both`, so a long helper text is not pulled up beside the legend.
+- Disabled uses `opacity` with `pointer-events` intact, and forced colours switch the fill to `Highlight` / `HighlightText`.
+
+## Accessibility
+
+- A real `<input type="radio">` per option, so role, state, form participation and `name`/`value` grouping are native.
+- A real `<legend>` rather than a `div` with `aria-label`, so a screen reader announces the group's name on entry.
+- One focusable element per row: the input covers the whole row, so the row is the hit target and there is no separate focusable dot and clickable label to keep in agreement.
+- `aria-orientation` states the layout, and `aria-required` states the requirement.
+- `required` renders a visually hidden "Required" next to an `aria-hidden` asterisk, so the requirement is announced rather than drawn.
+- `helperText` is wired to `aria-describedby`, so the explanation is announced and not merely drawn.
+- `textValue` supplies the accessible name when `label` holds elements or images.
+- Disabled uses `opacity` with `pointer-events` intact, so a tooltip can still explain why.
+- Under forced colours the fill switches to `Highlight` / `HighlightText`, and the mark uses `currentColor` so it needs no special handling.
+- A development warning fires when the group has no accessible name.

@@ -1,0 +1,92 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CalendarStories from "./calendar.stories";
+
+<Meta of={CalendarStories} />
+
+# Calendar
+
+An inline calendar for picking a day, or a month grid for picking a month. Values are ISO strings (`YYYY-MM-DD`, or `YYYY-MM` at month granularity), so no time zone is ever involved.
+
+## Usage
+
+Use `Calendar` when the date grid is part of the page. It is built on `Intl` with no date library, and uses the same surface that date-field and month-picker popups use.
+
+- `value` and `defaultValue` hold the ISO day (`YYYY-MM-DD`) or, with `granularity="month"`, the ISO month (`YYYY-MM`). `onChange` receives the picked value in the same form.
+- `granularity` defaults to `"day"`. With `"month"`, picking stops at the month grid and narrows the value to `YYYY-MM`.
+- `min` and `max` bound the pickable range. A `YYYY-MM` `max` includes that whole month. `shouldDisableDate` receives an ISO day and returns `true` to disable individual days.
+- `locale` sets month and weekday names (defaults to the browser's locale). `weekStartsOn` sets the first weekday, where `0` is Sunday; by default it comes from `Intl.Locale` week info, or Monday when unavailable.
+- `openTo` chooses the initial view: `"day"`, `"month"` or `"year"` (defaults to the first view for the granularity). The heading button switches to the year view; picking a year shows its months, and picking a month shows its days, or picks the month at month granularity.
+- `showOutsideDays` defaults to `true` and fills the first and last weeks with neighbouring months' days. `autoFocus` defaults to `false` and focuses the current cell on mount.
+- Other `div` attributes are forwarded to the root.
+
+## Examples
+
+### Default
+
+<Canvas of={CalendarStories.Default} />
+
+### With range and disabled days
+
+<Canvas of={CalendarStories.WithRange} />
+
+### Months
+
+<Canvas of={CalendarStories.Months} />
+
+### Controlled
+
+<Canvas of={CalendarStories.Controlled} />
+
+## Props
+
+<ArgTypes of={CalendarStories} />
+
+## Keyboard
+
+In the day view:
+
+- Arrow keys — move by one day, or one week up and down (mirrored in right-to-left layouts).
+- `Home` / `End` — move to the start or end of the week.
+- `PageUp` / `PageDown` — move one month; hold `Shift` to move one year.
+- `Enter` / `Space` — pick the focused day.
+
+In the month and year views:
+
+- Arrow keys — move by one cell, or one row of three.
+- `Home` / `End` — move to the first or last cell.
+- `Enter` / `Space` — pick the focused month or year.
+
+## Styling
+
+Stable classes and state attributes:
+
+```css
+.uir-calendar                  /* root; data-view (day | month | year), data-mode (date | month) */
+.uir-calendar__header
+.uir-calendar__title           /* heading button */
+.uir-calendar__caret           /* data-open in the year view */
+.uir-calendar__nav-button      /* previous / next */
+.uir-calendar__grid            /* role="grid" */
+.uir-calendar__weekday         /* column headers */
+.uir-calendar__day             /* data-cursor, data-selected, data-today, data-outside, data-disabled */
+.uir-calendar__cells           /* the month or year grid */
+.uir-calendar__cell            /* same attributes as a day */
+.uir-calendar__footer
+```
+
+Root state attributes are `data-view` and `data-mode`. Days and month/year cells expose `data-cursor`, `data-selected`, `data-today`, `data-outside` and `data-disabled`; the title caret exposes `data-open` in the year view.
+
+Tokens are read with fallbacks and never declared, so they can be set at any scope:
+
+- `--uir-calendar-cell-size`
+- `--uir-calendar-selected`
+- `--uir-calendar-on-selected`
+- `--uir-calendar-today`
+- `--uir-calendar-radius`
+
+## Accessibility
+
+- The day view is a grid named by the month heading, with weekday column headers and a single roving tab stop.
+- Each day's accessible name is the full localised date, such as "Saturday, 7 March 2026". Today carries `aria-current="date"` and the selected day's cell carries `aria-selected`.
+- Disabled days stay focusable with `aria-disabled`, so arrowing never skips over them silently, and are struck through as well as dimmed.
+- Navigation labels are localised.

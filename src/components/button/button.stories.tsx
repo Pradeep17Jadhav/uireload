@@ -20,17 +20,17 @@ const meta = {
     variant: {
       control: "inline-radio",
       options: ["ghost", "outline", "soft", "solid"],
-      description: "Emphasis. From `docs/foundations.md` section 3.",
+      description: "Emphasis: ghost < outline < soft < solid.",
     },
     tone: {
       control: "inline-radio",
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
-      description: "Intent, independent of emphasis. Section 4.",
+      description: "Intent, independent of emphasis.",
     },
     size: {
       control: "inline-radio",
       options: ["sm", "md", "lg"],
-      description: "Section 2.",
+      description: "Control height and type scale.",
     },
     disabled: { control: "boolean" },
     loading: { control: "boolean" },

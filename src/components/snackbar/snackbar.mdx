@@ -1,0 +1,147 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SnackbarStories from "./snackbar.stories";
+
+<Meta of={SnackbarStories} />
+
+# Snackbar
+
+```tsx
+import { Snackbar, type SnackbarCloseReason } from "uireload/components/snackbar";
+```
+
+A transient message, portalled to the viewport, in a live region.
+
+The package also exports the `SnackbarProps` and `SnackbarOwnProps` types.
+
+## Usage
+
+Show one snackbar at a time for feedback that should not interrupt the page. The message is rendered at the end of `body` and positioned against the viewport, so an ancestor with `overflow: hidden` or a `transform` cannot clip or trap it.
+
+- Use `open` for a controlled snackbar or `defaultOpen` (default `false`) for an uncontrolled one.
+- `children` is the message. `action` renders a short control after the message, such as "Undo", "Retry" or "View".
+- `tone` is `neutral` (the default), `primary`, `secondary`, `success`, `warning`, `danger` or `info`. Tone is carried by the glyph, a soft tint of the fill, a tinted border and an accent bar on the inline-start edge; `neutral` adds none of these.
+- `icon` replaces the tone glyph with your own decorative adornment. It is `aria-hidden`.
+
+### Closing and reasons
+
+Every close reports a `SnackbarCloseReason` of `"timeout"`, `"dismiss"` or `"escape"`:
+
+- `onClose(reason)` is the request. In controlled mode the snackbar closes nothing itself; update `open` in response if the close should happen. In uncontrolled mode it closes itself and still calls `onClose`.
+- `onDismiss(reason)` is the fact. It fires for every close in both modes, so it is the one callback to use for analytics or cleanup.
+- A close request is idempotent: a timer expiring and `Escape` arriving in the same tick reports once.
+- `showClose` (default `true`) renders the close control with `closeLabel` (default `"Close"`).
+- `dismissOnClickOutside` defaults to `false`. Leave it off for messages that carry a control; a stray click should not throw away what the user was reaching for.
+
+### Duration and pausing
+
+- `duration` defaults to `7000` milliseconds and is floored at `5000`; any smaller value is raised. Set `duration={null}` for a message that must be acted on and should never close on a timer.
+- With `pauseOnHover` (default `true`), the countdown pauses while the pointer is over the snackbar or focus is inside it, and resumes with the time that was left rather than a fresh full duration.
+- `live` is `"polite"` (the default), `"off"` or `"assertive"`. Reserve `assertive` for urgent errors, because it interrupts whatever is being read.
+
+### Placement
+
+`placement` accepts `"top-start"`, `"top-center"`, `"top-end"`, `"bottom-start"`, `"bottom-center"` and `"bottom-end"` (the default). Placements are logical, so the set mirrors in right-to-left layouts without a second prop.
+
+`ref` is forwarded to the root live region.
+
+## Examples
+
+### Default
+
+<Canvas of={SnackbarStories.Default} />
+
+### With action
+
+<Canvas of={SnackbarStories.WithAction} />
+
+### Auto dismiss
+
+<Canvas of={SnackbarStories.AutoDismiss} />
+
+### Tones
+
+<Canvas of={SnackbarStories.Tones} />
+
+### Placements
+
+<Canvas of={SnackbarStories.Placements} />
+
+### Close reasons
+
+<Canvas of={SnackbarStories.CloseReasons} />
+
+### Permanent message
+
+<Canvas of={SnackbarStories.Permanent} />
+
+### Assertive
+
+<Canvas of={SnackbarStories.Assertive} />
+
+### Right-to-left and high contrast
+
+<Canvas of={SnackbarStories.HighContrastRtl} />
+
+## Props
+
+<ArgTypes of={SnackbarStories} />
+
+## Keyboard
+
+- `Escape` — dismisses the snackbar with the `"escape"` reason. It is handled on the snackbar root, so a dialog behind keeps its own `Escape`.
+- `Tab` — moves into and out of the message and its action, pausing the timer while focus is inside.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-snackbar` — the root element and live region.
+- `icon` — `.uir-snackbar__icon` — a custom leading adornment or the tone glyph wrapper, `aria-hidden`.
+- `message` — `.uir-snackbar__message` — the message text.
+- `action` — `.uir-snackbar__action` — the trailing action.
+- `close` — `.uir-snackbar__close` — the close control.
+- `close-glyph` — `.uir-snackbar__close-glyph` — the cross, drawn from two rotated borders.
+
+State is exposed on the root as `data-placement`, `data-tone`, `data-live`, `data-open`, `data-paused` and `data-has-action`. The closed snackbar stays mounted with `visibility: hidden` so the live region is present from the first render.
+
+```text
+.uir-snackbar               the root and the live region; data-placement, data-tone,
+                            data-live, data-open, data-paused, data-has-action
+.uir-snackbar__icon         a custom leading adornment, aria-hidden
+.uir-snackbar__glyph        the tone marker, aria-hidden
+.uir-snackbar__message      the text
+.uir-snackbar__action       the trailing action
+.uir-snackbar__close        the close control
+.uir-snackbar__close-glyph  the cross, drawn from two rotated borders
+```
+
+Component tokens can be set on any ancestor or on one snackbar:
+
+- `--uir-snackbar-surface` — the toast surface.
+- `--uir-snackbar-surface-text` — text on the surface.
+- `--uir-snackbar-fill` — the fill.
+- `--uir-snackbar-text` — message text.
+- `--uir-snackbar-border` — the border.
+- `--uir-snackbar-accent` — the inline-start accent bar.
+- `--uir-snackbar-pad` — inner padding.
+- `--uir-snackbar-gap` — spacing between parts.
+
+The toast follows the active colour scheme's raised surface: light in light mode, dark in dark mode. For an inverse toast, set both surface tokens on `.uir-snackbar` or an ancestor:
+
+```css
+.uir-snackbar {
+  --uir-snackbar-surface: #18181b;
+  --uir-snackbar-surface-text: #fafafa;
+}
+```
+
+Placement uses `[data-placement^="top-"]` and `[data-placement$="-start"]` attribute selectors, so every placement is one declaration and the set mirrors in right-to-left layouts. Hover styling is applied to the close control only; hovering the message does not change the surface.
+
+## Accessibility
+
+- The live region exists from the first render and uses `aria-atomic`, so the whole message is read rather than a diff. It is hidden with `visibility: hidden` rather than unmounted.
+- `live="assertive"` is opt-in; `"polite"` is the default and is right for everything except urgent errors.
+- The tone glyph and any custom `icon` are `aria-hidden`; the message text carries the meaning.
+- The close control is a real button with an `aria-label` and a hit area sized to the 24px target minimum.
+- There is no entrance animation, so the message is announced in place rather than while moving.
+- In forced-colors mode the surface maps to `Canvas` and `CanvasText`, and tone moves to the border and glyph.

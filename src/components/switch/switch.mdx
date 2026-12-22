@@ -1,0 +1,137 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SwitchStories from "./switch.stories";
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+```tsx
+import { Switch } from "uireload/components/switch";
+```
+
+A binary setting that takes effect immediately, as distinct from a checkbox, which is part of a form the user submits later.
+
+The package also exports the `SwitchProps` and `SwitchOwnProps` types.
+
+## Usage
+
+Use a switch for a setting the user expects to apply the moment it changes. Use a checkbox when the value is submitted later with a form.
+
+### Label and layout
+
+- `label` renders as a real `<label for>` beside the control and acts as a click target. It needs an `id` to bind to the input. A `label` is not optional in practice: without a `label`, `aria-label` or `aria-labelledby`, the switch logs a development warning.
+- `labelPosition` is `end` (the default) or `start`. It is logical, so it mirrors in right-to-left layouts.
+- `className` and `style` always merge onto the component root, not the `<input>`.
+
+### State and events
+
+- `checked` makes the switch controlled. Leave it unset and use `defaultChecked` (default `false`) for an uncontrolled switch.
+- `onCheckedChange(checked)` reports the intended boolean state. Native `onChange` is forwarded untouched, so handlers that read `event.target.checked` keep working.
+- Other native input attributes are forwarded to the `<input>`, so `name`, `form`, `value` and `on*` handlers behave as on a bare checkbox. `ref` is forwarded to the `<input>`.
+
+### Appearance and modifiers
+
+- There is no `variant`. `tone` sets the colour of the track when the switch is on: `primary` (the default), `secondary`, `success`, `warning`, `danger`, `info` or `neutral`.
+- `size` is `sm`, `md` (the default) or `lg`.
+- `disabled` applies the native `disabled` attribute and removes the switch from the tab order.
+- `required` applies the native `required` attribute and adds a visually hidden "Required" to the label for assistive technology.
+- The handle and track animate over `--uir-switch-duration` (140ms) with `--uir-switch-easing`. Reduced motion turns the transition off.
+
+### Read-only and refusing a change
+
+There is no `readOnly` prop. To show a setting the user may read but not change, either use `disabled` or control `checked` and leave it unchanged in `onCheckedChange`; the controlled-and-declined pattern is the supported alternative.
+
+Calling `preventDefault()` on `onChange` does not veto the switch: your handler runs first, but the toggle is not cancelled. To refuse a change, control `checked` and decline to update it.
+
+## Examples
+
+### Default
+
+<Canvas of={SwitchStories.Default} />
+
+### Controlled
+
+<Canvas of={SwitchStories.Controlled} />
+
+### Sizes
+
+<Canvas of={SwitchStories.Sizes} />
+
+### Tones
+
+<Canvas of={SwitchStories.Tones} />
+
+### Label before the control
+
+<Canvas of={SwitchStories.LabelBefore} />
+
+### Controlled and declined
+
+<Canvas of={SwitchStories.ControlledAndDeclined} />
+
+### Disabled
+
+<Canvas of={SwitchStories.Disabled} />
+
+### Required
+
+<Canvas of={SwitchStories.Required} />
+
+### Settings group
+
+<Canvas of={SwitchStories.SettingsGroup} />
+
+## Props
+
+<ArgTypes of={SwitchStories} />
+
+## Keyboard
+
+- `Tab` — moves focus in and out. A disabled switch is skipped entirely.
+- `Space` — toggles the switch.
+- `Enter` — does nothing, matching a native checkbox and the switch pattern.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-switch` — the root element.
+- `input` — `.uir-switch__input` — the real checkbox, transparent and covering the control.
+- `track` — `.uir-switch__track` — the track, `aria-hidden`; carries the on/off colour.
+- `handle` — `.uir-switch__handle` — the handle, `aria-hidden`, moved with a transform.
+- `label` — `.uir-switch__label` — the `<label for>` text.
+
+State is exposed on the root as `data-size`, `data-tone`, `data-checked`, `data-disabled`, `data-required` and `data-label-position`.
+
+```text
+.uir-switch                  root
+.uir-switch__input           the real checkbox, transparent, covering the control
+.uir-switch__track           aria-hidden, carries the on/off colour
+.uir-switch__handle          aria-hidden, moved by a transform
+.uir-switch__label           <label for>
+```
+
+Component tokens can be set on any ancestor or on one switch:
+
+- `--uir-switch-width` — control width.
+- `--uir-switch-height` — control height.
+- `--uir-switch-handle` — handle size.
+- `--uir-switch-inset` — inset between the handle and the track edge.
+- `--uir-switch-track-checked` — track colour when checked.
+- `--uir-switch-gap` — gap between the control and its label.
+- `--uir-switch-label-color` — label colour.
+- `--uir-switch-duration` — transition duration; defaults to 140ms.
+- `--uir-switch-easing` — transition easing.
+
+`--uir-switch-track-height` is derived internally.
+
+The native checkbox cannot be `display: none`, because it carries focus, form participation, the `Space` key and `:checked`. It is `opacity: 0` and absolutely positioned over the root instead, so the visible control is the element being clicked. Its own `:focus-visible` outline draws the focus ring around the whole control. The handle moves with `translateX` over a distance computed from the track width, handle size and inset, and a `[dir="rtl"]` rule negates the calculation so the handle travels in the track's direction.
+
+## Accessibility
+
+- The root input uses `role="switch"` with `aria-checked`, emitted explicitly so the announcement cannot drift from the rendered state.
+- The track and handle are `aria-hidden`; the position is announced once, by the control.
+- A switch with no accessible name logs a development warning.
+- The label is a real `<label for>`, so clicking it toggles the switch.
+- Disabled switches use `opacity` and keep `pointer-events` intact, so a tooltip can still explain why the setting is unavailable.
+- In forced-colors mode the switch is handled explicitly, including `forced-color-adjust: none` on the handle so the on state keeps a visible knob.

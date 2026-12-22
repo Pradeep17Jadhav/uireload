@@ -115,13 +115,13 @@ export interface RadioGroupOwnProps {
    */
   orientation?: "horizontal" | "vertical" | undefined;
 
-  /** Size, applied to every option. See `docs/foundations.md` §2. */
+  /** Size, applied to every option. */
   size?: Size | undefined;
 
   /**
    * Advisory intent of the selected option's dot.
    *
-   * @default "neutral"
+   * @default "primary"
    */
   tone?: Tone | undefined;
 

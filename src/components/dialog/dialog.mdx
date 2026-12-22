@@ -1,0 +1,155 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as DialogStories from "./dialog.stories";
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+```tsx
+import { Dialog, DialogActions, DialogContent, DialogTitle } from "uireload/components/dialog";
+```
+
+A modal surface that interrupts the page: a confirmation, a form, or a message that has to be dealt with before anything else.
+
+## Usage
+
+Open the dialog with `open` and `onOpenChange` for controlled use, or `defaultOpen` for uncontrolled use. Nothing renders while the dialog is closed. `onClose` fires with `"escape"` or `"backdrop-press"` on every dismissal request; use `onOpenChange` to accept or ignore the change.
+
+A dialog is always modal — there is no `modal` prop. The surface has `role="dialog"` and `aria-modal="true"`, takes focus on open, traps `Tab`, blocks page scroll, and restores focus on close.
+
+### Urgency and tone
+
+`urgency` and `tone` are separate axes:
+
+- `urgency` defaults to `"normal"` and keeps `role="dialog"`. `urgency="alert"` switches to `role="alertdialog"`, which assistive technology announces as soon as the dialog appears. Reserve it for confirmations that must not be missed, such as a destructive action.
+- `tone` is visual intent: `primary`, `secondary`, `success`, `warning`, `danger`, `info` or `neutral` (the default). A success-toned dialog is not assertive unless you also set `urgency="alert"`.
+
+`data-urgency="alert"` also thickens the border from 1px to 2px, so urgency is conveyed by weight as well as colour.
+
+### Naming and sizing
+
+- Give the dialog a name with `title` (a visible heading that `aria-labelledby` points at) or, when the heading is rendered elsewhere, `label` (applied as `aria-label` when there is no `title`). `aria-labelledby` is emitted only when a heading exists.
+- `size` is `sm`, `md` (the default) or `lg` and sets the maximum width. It does not change padding, type scale or control sizes.
+- `maxWidth` sets a breakpoint cap — `xs` 444px, `sm` 600px, `md` 900px, `lg` 1200px, `xl` 1536px — or `false` for no cap beyond the viewport. It overrides `size` when set.
+- `fullWidth` fills the cap instead of shrinking to content; `fullScreen` covers the viewport with no radius.
+- Below 30rem the surface is already edge-to-edge and its radius drops.
+
+### Scrolling, focus and dismissal
+
+- `scroll` defaults to `"paper"`, which keeps the header and footer in view and scrolls the content region. `"body"` lets the dialog grow and scrolls the whole overlay.
+- `initialFocus` defaults to `"auto"`, focusing the first tabbable descendant or the surface when there is none. `"container"` focuses the surface itself, which suits destructive confirmations so the dangerous button is not one keystroke away.
+- `restoreFocus` defaults to `true`; set it to `false` when the trigger has been removed.
+- `closeOnEscape` and `closeOnBackdropPress` both default to `true`. Turn `closeOnBackdropPress` off for a destructive confirmation so a stray click cannot discard work.
+- `showCloseButton` defaults to `false`; when shown, its name comes from the localisation catalog and can be overridden with `closeButtonLabel`.
+
+### Structure
+
+Use the `header` (rendered above the heading) and `footer` (rendered below the content) props, or compose the dialog from `DialogTitle`, `DialogContent` and `DialogActions`. When any of those parts is a direct child, children render in place rather than inside the content wrapper, and `DialogTitle` becomes the `aria-labelledby` target, with a generated id when the dialog has none. `DialogContent` accepts `dividers` to draw rules above and below the content.
+
+`className`, `style` and `ref` target the surface. `classNames` keys are `root`, `backdrop`, `close`, `content`, `footer`, `header`, `header-content`, `scroller` and `title`.
+
+## Examples
+
+### Default
+
+<Canvas of={DialogStories.Default} />
+
+### Destructive confirmation
+
+<Canvas of={DialogStories.DestructiveConfirmation} />
+
+### With a form
+
+<Canvas of={DialogStories.WithAForm} />
+
+### Sizes
+
+<Canvas of={DialogStories.Sizes} />
+
+### Tones
+
+<Canvas of={DialogStories.Tones} />
+
+### Non-urgent notice
+
+<Canvas of={DialogStories.NonUrgentNotice} />
+
+### Requires an explicit decision
+
+<Canvas of={DialogStories.RequiresAnExplicitDecision} />
+
+### Composed from parts
+
+<Canvas of={DialogStories.Parts} />
+
+### Full screen
+
+<Canvas of={DialogStories.FullScreen} />
+
+## Props
+
+<ArgTypes of={DialogStories} />
+
+## Keyboard
+
+- `Tab` — cycles inside the dialog and never reaches the page behind it.
+- `Shift+Tab` — cycles backwards inside the dialog.
+- `Escape` — closes the dialog, unless `closeOnEscape={false}`.
+- `Space` / `Enter` — activates the focused control, natively.
+
+On open, focus moves to the first tabbable descendant, or to the surface itself when `initialFocus="container"` or there is nothing to focus. On close, focus returns to whatever had it before.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Classes passed through `classNames` are added next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-dialog` — the surface.
+- `backdrop` — `.uir-dialog__backdrop` — the viewport-covering scrim.
+- `close` — `.uir-dialog__close` — the close button.
+- `content` — `.uir-dialog__content` — the scrolling content region.
+- `footer` — `.uir-dialog__footer` — the footer row, fixed while content scrolls.
+- `header` — `.uir-dialog__header` — the header region.
+- `header-content` — `.uir-dialog__header-content` — the header's inner content.
+- `scroller` — `.uir-dialog__scroller` — the full-viewport scroller used by `scroll="body"`.
+- `title` — `.uir-dialog__title` — the heading and `aria-labelledby` target.
+
+```css
+.uir-dialog                  the surface; role=dialog | alertdialog, aria-modal, tabindex=-1
+.uir-dialog__backdrop        covers the viewport, blocks pointer events, aria-hidden
+.uir-dialog__header          the header region
+.uir-dialog__title           the heading, and the aria-labelledby target
+.uir-dialog__content         the only scrolling region
+.uir-dialog__footer          fixed while the content scrolls
+.uir-dialog__close           a real <button>, labelled from the i18n catalog
+.uir-dialog__scroller        scroll="body" only: the full-viewport scroller around the surface
+.uir-dialog__title-part      DialogTitle (also .uir-dialog__title)
+.uir-dialog__actions         DialogActions
+```
+
+State is exposed on the surface as `data-size`, `data-tone`, `data-urgency`, `data-max-width`, `data-full-width`, `data-full-screen` and `data-scroll` (only when it is `body`). `DialogContent` sets `data-dividers`.
+
+Component-local tokens:
+
+- `--uir-dialog-width-sm` / `--uir-dialog-width-md` / `--uir-dialog-width-lg` — maximum width per `size`.
+- `--uir-dialog-border` — surface border colour.
+- `--uir-dialog-ring` — focus ring.
+- `--uir-dialog-footer` — footer background.
+
+The backdrop is a flat scrim by default. To blur it anyway, set the opt-in backdrop filter token:
+
+```css
+:root {
+  --uir-backdrop-filter: blur(4px);
+}
+```
+
+## Accessibility
+
+- `role="dialog"` and `aria-modal="true"` always; `role="alertdialog"` when `urgency="alert"`, so assistive technology announces it on appearance rather than on demand.
+- `title` renders a visible heading that `aria-labelledby` points at. `aria-labelledby` is emitted only when a heading exists, because a dangling reference suppresses the `aria-label` fallback as well. Use `label` when the heading is rendered by the consumer.
+- `tabindex="-1"` on the surface makes it programmatically focusable without adding a tab stop, which is what makes `initialFocus="container"` work.
+- Focus moves in on open, is trapped while open, and returns to the trigger on close. Set `restoreFocus={false}` when the trigger was removed.
+- The backdrop is `aria-hidden` and not focusable. `Escape` and a backdrop press are the dismissal paths.
+- The close button is a real `<button>` with a localised name and is not `aria-hidden`; its glyph is `aria-hidden`.
+- Both `Escape` and backdrop press are enabled by default. A dialog that cannot be dismissed with `Escape` strands keyboard users inside it.
+- Under forced colours the surface gets an explicit border, because the backdrop translucency is replaced by the system palette and the border is what separates the surface from the page.

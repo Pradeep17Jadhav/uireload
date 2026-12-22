@@ -1,0 +1,152 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as DrawerStories from "./drawer.stories";
+
+<Meta of={DrawerStories} />
+
+# Drawer
+
+```tsx
+import { Drawer } from "uireload/components/drawer";
+```
+
+An edge panel for navigation, filters, a confirmation, or a bottom sheet. It can either leave the page usable or trap focus as a modal.
+
+## Usage
+
+Open the drawer with `open` and `onClose` for controlled use, or `defaultOpen` for uncontrolled use; both default to closed. A closed drawer is unmounted rather than hidden.
+
+### Modal vs non-modal
+
+`modal` defaults to **`false`**, which suits the most common drawer — navigation:
+
+- **Non-modal (`modal={false}`):** no focus trap, no scroll lock, no backdrop, and no `aria-modal`. The page beside the drawer stays usable. Focus still moves into the panel on open so a keyboard user can reach it, and `Tab` moves past the panel rather than trapping.
+- **Modal (`modal={true}`):** adds `aria-modal="true"`, a focus trap, a scroll lock, and a backdrop. `dismissOnBackdropClick` (default `true`) applies only when modal. Use it for a confirmation or filter panel that must be finished before anything else happens.
+
+Focus returns to the previously focused element on close in both modes.
+
+### Dismissal and reasons
+
+A controlled drawer never closes itself: it reports a close request and your state decides. Both callbacks receive a `DrawerCloseReason`:
+
+- `"escape"` — the Escape key.
+- `"dismiss"` — the close control or a press on the backdrop.
+- `"programmatic"` — the consumer closing or resetting the drawer from outside.
+
+`onClose` is the request you act on; `onDismiss` reports the fact for logging or for work that must happen regardless of who decided. Both fire for a single dismissal.
+
+### Placement, size and sheets
+
+- `placement` is logical: `"inline-start"` (the default), `"inline-end"`, `"block-start"` or `"block-end"`. `inline-start` is the leading edge of the reading direction, so the drawer mirrors in RTL without a second prop.
+- `size` is a CSS length, defaulting to `20rem`. It applies as `inline-size` for side drawers and `block-size` for block drawers, so one prop covers both axes.
+- A `block-end` drawer is a bottom sheet: it gets a grab handle, rounded top corners and a 90vh cap. Dragging the handle past a quarter of the panel height, or flicking it, dismisses with reason `"dismiss"` through `onClose`; a shorter drag springs back. The handle is `aria-hidden` because Escape and the close button already cover keyboard use. `handle={false}` turns it off; `handle` on a `block-start` drawer places it on the bottom edge.
+
+### Structure
+
+- `title` renders a real `<h2>` and names the dialog through `aria-labelledby`; without a `title`, pass `aria-label` on the root instead.
+- `header` is pinned above the title bar and `footer` below the body. The body is the only scrolling part.
+- `showClose` defaults to `true`; `closeLabel` defaults to `"Close"`.
+- `initialFocus` defaults to `"first"`, focusing the first focusable element inside or the panel itself when there is none. Use `"container"` when the first focusable element is the close control, or `"none"` to leave focus where it is.
+- `disabled` gives the drawer a non-actionable appearance. `className`, `style` and `ref` target the panel, never the backdrop.
+
+The panel does not animate; add a `transition` on your own wrapper if you need one. `classNames` keys are `root`, `backdrop`, `body`, `close`, `close-glyph`, `footer`, `handle`, `handle-bar`, `header`, `title` and `titlebar`.
+
+## Examples
+
+### Default
+
+<Canvas of={DrawerStories.Default} />
+
+### Modal
+
+<Canvas of={DrawerStories.Modal} />
+
+### Placements
+
+<Canvas of={DrawerStories.Placements} />
+
+### Bottom sheet
+
+<Canvas of={DrawerStories.BottomSheet} />
+
+### With header and footer
+
+<Canvas of={DrawerStories.WithHeaderAndFooter} />
+
+### Labelled without a title
+
+<Canvas of={DrawerStories.LabelledWithoutTitle} />
+
+### Dismissal reasons
+
+<Canvas of={DrawerStories.DismissReasons} />
+
+## Props
+
+<ArgTypes of={DrawerStories} />
+
+## Keyboard
+
+- `Tab` — cycles inside the panel when `modal`; moves past the panel when not.
+- `Escape` — calls `onClose("escape")`. The handler is composed, so `preventDefault()` on your own key handler opts out.
+- `Enter` — the platform's behaviour for whatever control has focus.
+
+Escape is handled on the panel rather than on `document`, so a consumer's own `onKeyDown` can call `preventDefault()` to keep the drawer open.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Classes passed through `classNames` are added next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-drawer` — the panel.
+- `backdrop` — `.uir-drawer__backdrop` — the modal scrim, `aria-hidden`.
+- `body` — `.uir-drawer__body` — the only scrolling part.
+- `close` — `.uir-drawer__close` — the dismiss control.
+- `close-glyph` — `.uir-drawer__close-glyph` — the cross drawn inside the close control.
+- `footer` — `.uir-drawer__footer` — content pinned below the body.
+- `handle` — `.uir-drawer__handle` — the grab area, `aria-hidden`.
+- `handle-bar` — `.uir-drawer__handle-bar` — the visible pill.
+- `header` — `.uir-drawer__header` — content pinned above the title bar.
+- `title` — `.uir-drawer__title` — the heading.
+- `titlebar` — `.uir-drawer__titlebar` — the row holding the title and close control.
+
+```css
+.uir-drawer               the panel; data-placement, data-modal,
+                          data-vertical, data-disabled, data-handle, data-dragging
+.uir-drawer__handle       the bottom-sheet grab area; aria-hidden
+.uir-drawer__handle-bar   the visible pill
+.uir-drawer__backdrop     the scrim; aria-hidden; modal only
+.uir-drawer__header       pinned above the title bar
+.uir-drawer__titlebar     grid: title and close
+.uir-drawer__title        the <h2>
+.uir-drawer__body         the only scrolling part
+.uir-drawer__footer       pinned below the body
+.uir-drawer__close        the dismiss control
+.uir-drawer__close-glyph  the cross, drawn from two borders
+```
+
+State is exposed on the panel as `data-placement`, `data-modal`, `data-vertical`, `data-disabled`, `data-handle` and `data-dragging` attributes.
+
+Component-local tokens are read, never declared:
+
+- `--uir-drawer-size` — panel size along its placement axis.
+- `--uir-drawer-fill` — panel background.
+- `--uir-drawer-backdrop` — backdrop colour.
+- `--uir-drawer-pad` — panel padding.
+- `--uir-drawer-sheet-radius` — corner radius on bottom sheets.
+- `--uir-drawer-sheet-max-height` — maximum height on bottom sheets.
+
+The backdrop is a flat scrim by default. To blur it anyway, set the opt-in backdrop filter token:
+
+```css
+:root {
+  --uir-backdrop-filter: blur(4px);
+}
+```
+
+## Accessibility
+
+- `role="dialog"` always, with `aria-modal` only when `modal`. The dialog is named by `title` through `aria-labelledby`, or by the root's `aria-label`.
+- `tabIndex={-1}` on the panel makes it programmatically focusable without adding a tab stop for its contents.
+- The backdrop is `aria-hidden`. `aria-modal` already says the rest of the page is unavailable, and a backdrop in the tree would be a focusable stop that goes nowhere.
+- A controlled drawer never closes itself.
+- `initialFocus="container"` is available for a drawer whose first tabbable descendant is the close control, so the user does not open the drawer only to close it.
+- Under forced colours the scrim is restated as `Canvas` at partial opacity, and the modal state is also carried by the panel's border width so the scrim is never the only signal.

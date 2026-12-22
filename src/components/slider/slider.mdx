@@ -1,0 +1,170 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SliderStories from "./slider.stories";
+
+<Meta of={SliderStories} />
+
+# Slider
+
+```tsx
+import { Slider, type SliderMark } from "uireload/components/slider";
+```
+
+A value in a range, by pointer or by keyboard. One thumb, or two for a range.
+
+The package also exports the `SliderProps` and `SliderOwnProps` types.
+
+## Usage
+
+Every thumb is rendered as a real `<input type="range">`, visually hidden behind a drawn rail and thumb, so pointer maths, step snapping, arrow keys, form participation and the announced value are the platform's.
+
+- `label` is required. It renders as a real `<label for>` pointing at the first thumb, giving the slider the name its announced value cannot supply.
+- `value` is always an array of numbers, even for one thumb, and is always ordered low to high. Use `defaultValue` (default `[min]`) for an uncontrolled slider; it is read at mount only.
+- The thumb count is derived from the array length, never passed separately. `defaultValue={[50, 50]}` renders two thumbs rather than collapsing to one, so a range the user closes can be dragged apart again. A controlled slider re-derives its thumb count each render; an uncontrolled one does not change shape when `defaultValue` changes.
+
+### Values and events
+
+- `onValueChange` fires on every change, including each step of a drag and each arrow key press. Use it for a live readout.
+- `onValueCommit` fires once the change is settled: on pointer release and on each arrow key press. Use it for values you submit or persist.
+- Thumbs cannot cross their neighbour. The lower neighbour acts as a floor and the higher one as a ceiling, with `min` and `max` at the ends, so a range can collapse to a single value but never invert.
+
+### Bounds, steps and marks
+
+- `min` defaults to `0`, `max` to `100` and `step` to `1`. Set `step={null}` for a continuous slider; values are still rounded to two decimal places, and the arrow keys move by a hundredth of the range.
+- `snapToStep` defaults to `true`. Both `min` and `max` are always reachable, even when `max` is not a whole number of steps from `min`.
+- `step={0}` is reported in development and treated as `1`. A `min` greater than `max` is also reported, because every value would clamp to the same number.
+- `marks` takes `SliderMark` entries with a `value` and an optional `label`. Each mark must sit on the step grid or equal `min` to be reachable. `showLabels` defaults to `true`; set it to `false` for tick marks without labels.
+- `getAriaValueText` receives the value and thumb index and supplies both the announced value text and the displayed readout, so a price can be read as "40 dollars" rather than "40".
+
+### Appearance and layout
+
+- `tone` sets the fill colour: `primary` (the default), `secondary`, `success`, `warning`, `danger`, `info` or `neutral`. `size` is `sm`, `md` or `lg` (default `md`).
+- `orientation` is `horizontal` (default) or `vertical`. Vertical sliders are keyboard-operable; check pointer hit areas in the browser before relying on vertical pointer dragging.
+- `track` is `normal` (default) or `inverted`. An inverted track fills outward from the centre and requires two thumbs; with one thumb it falls back to a normal fill.
+- `valueLabelDisplay` controls the value bubble: `auto` shows it while focused or dragged, `on` keeps it visible, and `off` is the default. `hideValueText` hides the numeric readout beside the label.
+- `helperText` is announced through `aria-describedby` on each thumb. A `name` makes the slider submit with its form. `disabled` uses the native `disabled` attribute on every thumb.
+- `ref` is forwarded to the first thumb's `<input>`; `className`, `style` and `classNames` style the component.
+
+## Examples
+
+### Default
+
+<Canvas of={SliderStories.Default} />
+
+### Uncontrolled
+
+<Canvas of={SliderStories.Uncontrolled} />
+
+### Range
+
+<Canvas of={SliderStories.Range} />
+
+### With marks
+
+<Canvas of={SliderStories.WithMarks} />
+
+### Inverted track
+
+<Canvas of={SliderStories.Inverted} />
+
+### Steps
+
+<Canvas of={SliderStories.Steps} />
+
+### Vertical
+
+<Canvas of={SliderStories.Vertical} />
+
+### Value label
+
+<Canvas of={SliderStories.ValueLabel} />
+
+### Tones
+
+<Canvas of={SliderStories.Tones} />
+
+### Disabled
+
+<Canvas of={SliderStories.Disabled} />
+
+## Props
+
+<ArgTypes of={SliderStories} />
+
+## Keyboard
+
+- `ArrowRight` / `ArrowUp` — increase the value by one step.
+- `ArrowLeft` / `ArrowDown` — decrease the value by one step.
+- `Home` / `End` — jump to `min` / `max`.
+- `PageUp` / `PageDown` — increase or decrease by a tenth of the range.
+- `+` / `-` — increase or decrease by one step.
+- `Escape` — restore the value from before the current drag or key sequence.
+- `Tab` — every thumb is its own tab stop.
+
+A continuous slider (`step={null}`) uses a hundredth of the range for the arrow keys. Arrow, `Home` and `End` handling is left to the browser; only the keys the platform lacks are handled by the component.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-slider` — the root element.
+- `header` — `.uir-slider__header` — the label and readout row.
+- `label` — `.uir-slider__label` — the real `<label for>` for the first thumb.
+- `readout` — `.uir-slider__readout` — the current value container.
+- `readout-value` — `.uir-slider__readout-value` — one readout span per thumb.
+- `rail` — `.uir-slider__rail` — the drawn track, `aria-hidden`.
+- `track` — `.uir-slider__track` — the filled portion of the rail.
+- `thumb` — `.uir-slider__thumb` — one drawn thumb per value, `aria-hidden`.
+- `inputs` — `.uir-slider__inputs` — the visually hidden, focusable control group.
+- `input` — `.uir-slider__input` — one `<input type="range">` per thumb.
+- `marks` — `.uir-slider__marks` — the marks row, `aria-hidden`.
+- `mark` — `.uir-slider__mark` — one mark, positioned by `--uir-slider-at`.
+- `mark-label` — `.uir-slider__mark-label` — a mark's label.
+- `labels` — `.uir-slider__labels` — the value bubbles, `aria-hidden`.
+- `value-label` — `.uir-slider__value-label` — one value bubble.
+- `helper` — `.uir-slider__helper` — the announced description.
+
+State is exposed on the root as `data-orientation`, `data-size`, `data-tone`, `data-track`, `data-range`, `data-disabled` and `data-value-label` (`auto`, `on` or `off`). `data-range` marks a two-thumb slider.
+
+```text
+.uir-slider              the root; data-orientation, data-size, data-tone, data-track,
+                         data-range, data-disabled, data-value-label (auto/on/off)
+.uir-slider__header      label and readout
+.uir-slider__label       the real <label for> the first thumb
+.uir-slider__readout     the current value, one span per thumb
+.uir-slider__rail        the drawn track, aria-hidden
+.uir-slider__track       the filled portion
+.uir-slider__thumb       one drawn thumb per value, aria-hidden
+.uir-slider__inputs      the real controls, visually hidden, focusable
+.uir-slider__input       one <input type="range"> per thumb
+.uir-slider__marks       the marks row, aria-hidden
+.uir-slider__mark        one mark, positioned by --uir-slider-at
+.uir-slider__mark-label  a mark's label
+.uir-slider__labels      the value bubbles, aria-hidden
+.uir-slider__value-label one bubble
+.uir-slider__helper      the announced description
+```
+
+Component tokens can be set on any ancestor or on one slider:
+
+- `--uir-slider-track-size` — track thickness.
+- `--uir-slider-thumb-size` — thumb size.
+- `--uir-slider-accent` — accent colour.
+- `--uir-slider-ring` — focus ring colour.
+- `--uir-slider-fill` — track fill.
+- `--uir-slider-fill-strong` — stronger track fill.
+- `--uir-slider-bubble` — value bubble background.
+- `--uir-slider-bubble-text` — value bubble text.
+- `--uir-slider-thumb-shadow` — thumb shadow.
+
+Positioning uses the inline custom properties `--uir-slider-at` (from `0` to `1`), `--uir-slider-from` and `--uir-slider-to`, which are set from the current values so the rail, marks and bubbles always agree on where a value sits.
+
+## Accessibility
+
+- Each thumb is a real `<input type="range">`, so role, value, bounds, keyboard interaction and form participation come from the platform. The announced number is the submitted value.
+- `label` is required and rendered as a real `<label for>` on the first thumb rather than an `aria-label` on the root, because each thumb, not the root, is the slider.
+- Every thumb is its own tab stop, so a range slider is two stops.
+- `helperText` is wired to `aria-describedby` on each thumb.
+- `getAriaValueText` supplies both the announced value and the displayed readout.
+- The rail, thumbs, marks and bubbles are `aria-hidden`; they are a drawing of a value the inputs already state.
+- `disabled` uses the native attribute, so every thumb leaves the tab order.
+- In forced-colors mode the thumb is drawn as a light circle with a coloured border so it stays visible against the rail.

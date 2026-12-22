@@ -151,7 +151,7 @@ export interface SliderOwnProps {
   /** Not actionable. Native `disabled` on every thumb, so all of them leave the tab order. */
   disabled?: boolean | undefined;
 
-  /** Advisory intent of the filled track. @default "neutral" */
+  /** Advisory intent of the filled track. @default "primary" */
   tone?: Tone | undefined;
 
   /** Visual size of the track and thumb. @default "md" */

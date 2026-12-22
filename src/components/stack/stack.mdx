@@ -1,0 +1,69 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as StackStories from "./stack.stories";
+
+<Meta of={StackStories} />
+
+# Stack
+
+```tsx
+import { Stack } from "uireload/components/stack";
+```
+
+A one-dimensional flex layout with a gap and optional dividers between children.
+
+The package also exports the `StackProps` and `StackOwnProps` types.
+
+## Usage
+
+Use `Stack` to arrange a row or column of items with consistent spacing, optionally separated by a divider.
+
+- `direction` is `column` (the default), `row`, `column-reverse` or `row-reverse`.
+- `spacing` is `0` by default. A number is a multiple of `--uir-space`; a string is used as a CSS length. Spacing is applied as a real `gap`, so wrapped rows space correctly without negative margins.
+- `alignItems` and `justifyContent` accept CSS values and are applied to the flex container.
+- `wrap` (default `false`) lets items wrap onto new lines.
+- `stackBelowSm` (default `false`) turns a row into a column below the `sm` breakpoint (600px), which is useful for rows on phones.
+- `divider` is a `ReactNode` rendered between every pair of children. Null children are skipped before dividers are inserted.
+- `as` renders another element or component (default `div`). Native HTML attributes are forwarded to the rendered element, `ref` is forwarded to it, and `className` and `style` merge onto it.
+
+```tsx
+<Stack direction="row" spacing={1} alignItems="center">
+  <Avatar name="Ravi" />
+  <Text>Ravi</Text>
+</Stack>
+
+<Stack divider={<Divider />} spacing={2}>
+  {sections}
+</Stack>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={StackStories.Default} />
+
+### With dividers
+
+<Canvas of={StackStories.WithDividers} />
+
+## Props
+
+<ArgTypes of={StackStories} />
+
+## Styling
+
+`Stack` renders a single stable class, `.uir-stack`, and has no `classNames` keys. Use `className` and `style` on the root, or target the state attributes:
+
+- `data-direction` — the current `direction` value.
+- `data-wrap` — present when `wrap` is enabled.
+- `data-stack-below-sm` — present when `stackBelowSm` is enabled.
+
+```text
+.uir-stack   data-direction, data-wrap, data-stack-below-sm
+```
+
+Numeric `spacing` is multiplied from `--uir-space`, so it follows density when that token changes.
+
+## Accessibility
+
+Layout only; the component adds no roles or ARIA attributes. Reversed directions (`row-reverse`, `column-reverse`) change the visual order, not the reading or focus order.

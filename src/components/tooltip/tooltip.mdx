@@ -1,0 +1,114 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TooltipStories from "./tooltip.stories";
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+```tsx
+import { Tooltip } from "uireload/components/tooltip";
+```
+
+A short explanation shown on hover or focus. Use it to supplement a control's visible or accessible name, or as the accessible name itself when the trigger has no text.
+
+## Usage
+
+`label` is the tooltip content and `children` is the trigger. Without a renderable `label`, only the trigger wrapper renders and no surface is created. The trigger is wrapped in a `<span>` with `tabIndex={0}`, so non-focusable content such as a phrase of text can still show the tooltip on keyboard focus.
+
+Because that wrapper is focusable, a tooltip on a control that is already focusable adds a second tab stop for the same information. If the control already has an accessible name, prefer describing the control directly instead of wrapping it.
+
+### Timing
+
+- `delay` — milliseconds before opening on hover; default `400`. Focus opens immediately, with no delay.
+- `hideDelay` — grace period in milliseconds before closing; default `200`. It lets the pointer move onto the tooltip to read or select it without dismissing it.
+- `touchDelay` — long-press time in milliseconds on touch screens; default `700`.
+- `touchHideDelay` — how long the tooltip lingers in milliseconds after a touch ends; default `1500`.
+- `Escape` dismisses immediately, skipping the grace period.
+
+### Placement and surface
+
+- `placement` — `top` (default), `bottom`, `inline-start` or `inline-end`. Logical placements mirror in RTL.
+- `offset` — gap in pixels between trigger and surface; default `8`.
+- `arrow` — draws the pointer triangle; default `true`. The arrow follows the trigger when the surface has to shift.
+- The surface is portalled with `position: fixed`, so an ancestor's overflow cannot clip it. It flips to the opposite side when the requested side does not fit, reports the side it landed on through `data-placement`, and repositions on scroll and resize. Long text wraps at `max-inline-size: 20ch`.
+
+### Controlled use and accessible naming
+
+- `open` controls visibility and defaults to `false`; `onOpenChange` receives the next open state. Use them to force a tooltip open or keep it closed on touch.
+- `describe` — `"tooltip"` (default) wires `aria-describedby` to the surface while it is showing, which supplements an existing accessible name. `"label"` uses `aria-label` instead, for when the tooltip is the accessible name. `aria-label` is applied only when `label` is a string; for node content, pass `aria-label` on the trigger yourself.
+- `className`, `style` and `ref` land on the trigger wrapper, never on the surface.
+
+The surface stays in the DOM at all times with `role="tooltip"` and `hidden` when closed, so assistive technology can observe changes within a known element. `aria-describedby` is set only while it is showing, so it never points at hidden content. There is no enter animation.
+
+## Examples
+
+### Default
+
+<Canvas of={TooltipStories.Default} />
+
+### On non-focusable content
+
+<Canvas of={TooltipStories.OnNonFocusable} />
+
+### As the accessible label
+
+<Canvas of={TooltipStories.AsLabel} />
+
+### Always open
+
+<Canvas of={TooltipStories.AlwaysOpen} />
+
+### Placements
+
+<Canvas of={TooltipStories.Placements} />
+
+### Zero delay
+
+<Canvas of={TooltipStories.ZeroDelay} />
+
+### Controlled by state
+
+<Canvas of={TooltipStories.ControlledByState} />
+
+### Long text
+
+<Canvas of={TooltipStories.LongText} />
+
+### No label
+
+<Canvas of={TooltipStories.NoLabel} />
+
+## Props
+
+<ArgTypes of={TooltipStories} />
+
+## Keyboard
+
+- `Tab` — reaches the trigger. The wrapper is `tabIndex={0}`.
+- `Escape` — dismisses immediately, skipping the grace period.
+- `Space` — the platform's behaviour, which may activate a control inside the trigger.
+
+## Styling
+
+`className` and `style` merge onto the trigger wrapper. The surface is portalled and positioned by coordinates, so stylesheets only describe its appearance.
+
+```css
+.uir-tooltip-trigger  /* the focusable wrapper; data-open */
+.uir-tooltip          /* the portalled surface; data-placement (after flipping), data-arrow */
+```
+
+Component tokens:
+
+- `--uir-tooltip-fill` — surface background. It is the same in every colour scheme and is declared on the component, because the surface is inverted relative to the page.
+- `--uir-tooltip-text` — tooltip text colour.
+- `--uir-tooltip-radius` — surface corner radius.
+
+The arrow is a `::before` pseudo-element, so the label stays a plain text node. Its position along the edge is set with `--uir-tooltip-arrow-start`. The surface is `position: fixed` and its coordinates come from the shared overlay positioning logic; no stylesheet rule positions it.
+
+## Accessibility
+
+- The trigger is focusable, so the tooltip is reachable without a pointer.
+- `Escape` dismisses it, so it is dismissable without a pointer.
+- The surface has `role="tooltip"` and is referenced by `aria-describedby` only while shown, or named with `aria-label` when `describe="label"` and the tooltip is the name.
+- The surface has no tab stop and takes no focus: a tooltip is supplementary, not dismissable content.
+- Forced-colors mode restates the fill as `Canvas` with a `CanvasText` border and `forced-color-adjust: none`, so the text stays readable under a system palette.

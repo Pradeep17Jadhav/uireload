@@ -1,0 +1,159 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as NavbarStories from "./navbar.stories";
+
+<Meta of={NavbarStories} />
+
+# Navbar
+
+```tsx
+import { Navbar, type NavbarItem } from "uireload/components/navbar";
+```
+
+A navigation landmark holding the primary destinations of a page or application. It is deliberately simple: a named `<nav>`, a list of honest links, buttons or labels, and optional brand and action regions.
+
+## Usage
+
+Pass the destinations as `items`, an array of `NavbarItem` objects shaped as `{ id, label, href?, onSelect?, current?, disabled?, icon?, description? }`. The `id` is the stable identity reported by `onNavigate` and matched by `current`.
+
+### One honest element per item
+
+Each item renders the element that matches what it does:
+
+- With `href` — a real `<a href>`, so it can be middle-clicked, copied and crawled.
+- Without `href` but with `onSelect` — a `<button>`, because it performs an action such as signing out.
+- With neither — an inert `<span>` (`.uir-navbar__link--static`), for a section name that is not yet a page.
+
+### Current page and labels
+
+- Set the current item centrally with `current` (an item `id`), which overrides any `item.current`. At most one item carries `aria-current="page"` and `data-current`.
+- Zero current items is a legitimate state for a page that is not in the list; no item is marked arbitrarily.
+- `label` names the landmark and defaults to `"Main"`. When a page has more than one navigation bar, give each a distinct name.
+- `onNavigate` receives the activated item's `id`, whether it navigated or performed an action.
+
+### Layout and placement
+
+- `orientation` is `"horizontal"` (default) or `"vertical"`. A vertical bar shows each item's `description` line; a horizontal bar hides it.
+- `brand` renders before the items and `actions` after them — a natural place for a product name, a sign-in button or a menu.
+- `icon` renders a leading adornment for an item. Keep it decorative (`aria-hidden`), because `label` is the accessible name.
+- `size` is `"sm"`, `"md"` or `"lg"` (default `"md"`).
+- `position` is `"static"` (default), `"sticky"` or `"fixed"`. `sticky` keeps its space in the flow; `fixed` removes it, so following content slides underneath and the consumer adds the padding that keeps content clear.
+- `disabled` disables every item. Individual items can also set `disabled`.
+
+### Disabled items
+
+A disabled link keeps its `href` and gets `aria-disabled="true"`; navigation is stopped in the handler, so the entry stays in the accessibility tree and in the tab sequence. A disabled button uses the native `disabled` attribute and is removed from the tab sequence. The difference is intentional: a button has an attribute that means disabled, and a link does not.
+
+## Examples
+
+### Default
+
+<Canvas of={NavbarStories.Default} />
+
+### No current page
+
+<Canvas of={NavbarStories.NoCurrentPage} />
+
+### Controlled
+
+<Canvas of={NavbarStories.Controlled} />
+
+### Vertical
+
+<Canvas of={NavbarStories.Vertical} />
+
+### Mixed items
+
+<Canvas of={NavbarStories.MixedItems} />
+
+### With a disabled item
+
+<Canvas of={NavbarStories.WithADisabledItem} />
+
+### Brand and actions
+
+<Canvas of={NavbarStories.WithBrandAndActions} />
+
+### Positions
+
+<Canvas of={NavbarStories.Positions} />
+
+### Two named landmarks
+
+<Canvas of={NavbarStories.TwoLandmarks} />
+
+## Props
+
+<ArgTypes of={NavbarStories} />
+
+## Keyboard
+
+- `Tab` / `Shift` + `Tab` — moves through the items in order.
+- There is no arrow-key navigation. The bar is a list of links, not a toolbar or menubar, so `Tab` behaves as it does on any other list of links on the page.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-navbar` — the `<nav>`; carries `data-orientation`, `data-position` and `data-size`.
+- `actions` — `.uir-navbar__actions` — content after the items.
+- `brand` — `.uir-navbar__brand` — content before the items.
+- `description` — `.uir-navbar__description` — secondary item text; hidden in horizontal bars.
+- `icon` — `.uir-navbar__icon` — leading adornment, `aria-hidden`.
+- `item` — `.uir-navbar__item` — one `<li>`.
+- `label` — `.uir-navbar__label` — the item label.
+- `list` — `.uir-navbar__list` — the `<ul>`.
+
+Additional stable classes:
+
+- `.uir-navbar__link` — the `<a>`, `<button>` or `<span>` for an item; carries `data-current` and `data-disabled`.
+- `.uir-navbar__link--static` — modifier for the inert entry with neither `href` nor `onSelect`.
+
+State is exposed as `data-orientation`, `data-position` and `data-size` on the root, and `data-current` and `data-disabled` on each link.
+
+```
+.uir-navbar                 the <nav>; data-orientation, data-position, data-size
+.uir-navbar__brand          before the items
+.uir-navbar__list           the <ul>
+.uir-navbar__item           one <li>
+.uir-navbar__link           the <a>, <button> or <span>; data-current, data-disabled
+.uir-navbar__link--static   modifier for the inert entry
+.uir-navbar__icon           leading adornment; aria-hidden
+.uir-navbar__label          the label
+.uir-navbar__description    secondary text; horizontal bars hide it
+.uir-navbar__actions        after the items
+```
+
+The current item is marked with a filled block plus a weight change, never colour alone: a subtle foreground tint is the first thing a monochrome print or high-contrast theme discards, and the current page is the most important thing on the bar.
+
+Component-local tokens can be set on the bar or on any ancestor:
+
+- `--uir-navbar-surface` — the bar background.
+- `--uir-navbar-border` — the bar's separating border.
+- `--uir-navbar-text` — item text colour.
+- `--uir-navbar-muted` — secondary text colour.
+- `--uir-navbar-accent` — accent colour for the current item.
+- `--uir-navbar-accent-wash` — the filled wash behind the current item.
+- `--uir-navbar-gap` — spacing between bar regions and items.
+- `--uir-navbar-item-padding-block` — block padding of an item.
+- `--uir-navbar-item-padding-inline` — inline padding of an item.
+- `--uir-navbar-font-size` — item font size.
+- `--uir-navbar-min-block` — minimum block size of the bar.
+- `--uir-navbar-backdrop-filter` — opt-in backdrop filter for a translucent bar.
+
+The bar is opaque by default and uses no backdrop filter. To opt into frosted glass, set both the surface and the filter token:
+
+```css
+.uir-navbar {
+  --uir-navbar-surface: color-mix(in srgb, var(--uir-background) 85%, transparent);
+  --uir-navbar-backdrop-filter: saturate(180%) blur(12px);
+}
+```
+
+## Accessibility
+
+- Renders a `<nav>` with an accessible name (`label`, default `"Main"`).
+- `aria-current="page"` marks the current item, with `data-current` alongside so CSS owns the styling.
+- Each item is rendered as a link, a button or inert text according to what it does.
+- Icons are `aria-hidden`; `label` is the accessible name, so the two are not announced as one string with an unexplained glyph.
+- One `:focus-visible` outline rule applies to both `<a>` and `<button>`.
+- Under forced colours the current item's wash becomes `Highlight`, so the current page is never marked by nothing at all.

@@ -94,7 +94,7 @@ describe("which stories Storybook publishes", () => {
     ).toEqual(onDisk.sort());
 
     const config = readFileSync(join(root, ".storybook", "main.ts"), "utf8");
-    expect(config).toContain('stories: ["../src/**/*.stories.@(ts|tsx)"]');
+    expect(config).toContain('stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"]');
   });
 });
 
@@ -277,5 +277,73 @@ describe("component stories", () => {
     // Required, and documented as such in the component README. The spread in most of the
     // story's tags is only correct because this exists.
     expect(source).toMatch(/"aria-label":\s*"[^"]+"/);
+  });
+});
+
+describe("component docs pages", () => {
+  /**
+   * Every component gets a co-located MDX page beside its stories. The page is the
+   * consumer-facing documentation, so it has to stay in step with the stories it renders
+   * and must not leak internal repository paths or reference-library names.
+   */
+  function componentDirs(): string[] {
+    const dir = join(root, "src", "components");
+    return readdirSync(dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
+      .map((entry) => entry.name)
+      .sort();
+  }
+
+  it("has a docs page for every component", () => {
+    const missing = componentDirs().filter(
+      (name) => !existsSync(join(root, "src", "components", name, `${name}.mdx`))
+    );
+
+    expect(missing, `components without a docs page: ${missing.join(", ")}`).toEqual([]);
+  });
+
+  it("renders examples, props, usage and styling guidance on every page", () => {
+    const problems: string[] = [];
+
+    for (const name of componentDirs()) {
+      const path = join(root, "src", "components", name, `${name}.mdx`);
+      if (!existsSync(path)) continue;
+      const text = readFileSync(path, "utf8");
+      const stories = readFileSync(
+        join(root, "src", "components", name, `${name}.stories.tsx`),
+        "utf8"
+      );
+
+      const alias = text.match(/import \* as (\w+) from "\.\/[a-z-]+\.stories";/)?.[1];
+      if (!alias) problems.push(`${name}: no stories import`);
+      if (!/<Meta of=\{\w+Stories\} \/>/.test(text)) problems.push(`${name}: missing Meta`);
+      if (!/<ArgTypes of=\{\w+Stories\} \/>/.test(text)) problems.push(`${name}: missing ArgTypes`);
+      if (!/^# /m.test(text)) problems.push(`${name}: missing heading`);
+      for (const heading of ["Usage", "Examples", "Props"]) {
+        if (!new RegExp(`^## ${heading}$`, "m").test(text)) {
+          problems.push(`${name}: missing ${heading} section`);
+        }
+      }
+
+      for (const match of text.matchAll(/<Canvas of=\{(\w+)\.(\w+)\}\s*\/>/g)) {
+        if (match[1] !== alias) problems.push(`${name}: canvas alias ${match[1]} != ${alias}`);
+        if (!new RegExp(`export const ${match[2]}\\b`).test(stories)) {
+          problems.push(`${name}: missing story export ${match[2]}`);
+        }
+      }
+
+      const prose = text.replace(/```[\s\S]*?```/g, "");
+      if (/^\s*\|.*\|\s*$/m.test(prose)) {
+        problems.push(`${name}: pipe table outside a code fence`);
+      }
+      if (/\b(MUI|UI5|Fiori|SAP|Material UI|@mui|@ui5|referenceUILibraries)\b/i.test(text)) {
+        problems.push(`${name}: names a reference library`);
+      }
+      if (/docs\/(foundations|references|accessibility|roadmap|theming)|README\.md/.test(prose)) {
+        problems.push(`${name}: points at an internal document`);
+      }
+    }
+
+    expect(problems).toEqual([]);
   });
 });

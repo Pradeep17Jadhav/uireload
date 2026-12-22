@@ -1,0 +1,103 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ListStories from "./list.stories";
+
+<Meta of={ListStories} />
+
+# List
+
+```tsx
+import {
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  ListSubheader,
+} from "uireload/components/list";
+```
+
+Rows of text, icons and actions on native list markup. `List` renders the `<ul>`, each `ListItem` is an `<li>`, and `ListItemButton`, `ListItemIcon`, `ListItemText` and `ListSubheader` compose each row.
+
+## Usage
+
+### List
+
+- `dense` — tighter rows. Defaults to `false`.
+- `disablePadding` — removes the list's own block padding. Defaults to `false`.
+- `subheader` — content rendered as the first row, typically a `ListSubheader`.
+- `as` — renders a different element, defaulting to `"ul"`.
+
+### ListItem
+
+- `secondaryAction` — content at the inline end, outside any `ListItemButton`: a menu button, a switch or another row-level control.
+- `disablePadding` — removes the item's inline padding, for an item that holds a `ListItemButton` so the button's own padding and hover fill reach the edges.
+- `divider` — draws a rule under the item.
+- `as` — defaults to `"li"`.
+
+### ListItemButton
+
+Use `ListItemButton` for a clickable row.
+
+- `selected` — shows the selected fill. On a link it also sets `aria-current="page"`.
+- `disabled` — native `disabled` on a button, or `aria-disabled` on a link; activation is blocked.
+- `divider` — draws a rule under the row.
+- `href` — renders an `<a>` instead of a `<button>`.
+- `as` — renders a router link or another element instead of the default `"button"` or `"a"`.
+
+### ListItemText, ListItemIcon and ListSubheader
+
+- `ListItemText` takes `primary` and optional `secondary`. `children` stand in for `primary` when you prefer to pass content directly. `inset` indents the text as if an icon were present, so rows without icons line up with rows that have them.
+- `ListItemIcon` is a decorative, `aria-hidden` icon slot. Put an icon component inside it.
+- `ListSubheader` renders the group heading, is marked presentational, and takes `sticky` to stay at the top of a scrolling list.
+
+For a selectable list of options, use `Select` or `Combobox` instead: `List` has no roving focus or `listbox` selection model.
+
+## Examples
+
+### Default
+
+<Canvas of={ListStories.Default} />
+
+## Props
+
+<ArgTypes of={ListStories} />
+
+## Styling
+
+Each part has a stable class. `List` and its parts accept `className` to add to the root element; there are no `classNames` part keys on this component.
+
+```text
+.uir-list              data-dense, data-disable-padding
+.uir-list__item        data-disable-padding, data-divider, data-has-action
+.uir-list__action
+.uir-list__button      data-selected, data-disabled, data-divider
+.uir-list__icon
+.uir-list__text        data-inset
+.uir-list__primary / __secondary
+.uir-list__subheader   data-sticky
+```
+
+State is exposed as `data-*` attributes:
+
+- `data-dense`, `data-disable-padding` — on `.uir-list`.
+- `data-disable-padding`, `data-divider`, `data-has-action` — on `.uir-list__item`; `data-has-action` is present when `secondaryAction` is rendered.
+- `data-selected`, `data-disabled`, `data-divider` — on `.uir-list__button`.
+- `data-inset` — on `.uir-list__text`.
+- `data-sticky` — on `.uir-list__subheader`.
+
+Component tokens (read, never declared):
+
+- `--uir-list-item-pad-block` — block padding of an item.
+- `--uir-list-item-pad-inline` — inline padding of an item.
+- `--uir-list-hover` — hover fill of a row.
+- `--uir-list-selected` — fill of a selected row.
+- `--uir-list-selected-text` — text colour of a selected row.
+- `--uir-list-radius` — corner radius of rows.
+
+## Accessibility
+
+- Native `<ul>` and `<li>` markup, so the item count is announced by assistive technology.
+- Row actions are real buttons or links with visible focus.
+- The current link carries `aria-current="page"` when `selected` is set.
+- `ListItemIcon` is a decorative, `aria-hidden` icon slot; `ListSubheader` is marked presentational.
+- There is no roving focus or `listbox` selection model. For a selectable list of options, use `Select` or `Combobox`.

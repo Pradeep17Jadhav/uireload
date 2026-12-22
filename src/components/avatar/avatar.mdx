@@ -1,0 +1,127 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as AvatarStories from "./avatar.stories";
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+A face, an initial, or nothing. Pass an image with `src` and `alt`, or initials with `initials`, and handle an image that fails to load by falling back cleanly.
+
+## Usage
+
+An avatar shows at most one thing at a time. When an image is present it is announced and the initials are not rendered; when the image is missing or fails to load, the component falls back to the initials (or to `children`) permanently, with no broken-image glyph and no retry.
+
+- `alt` is the person's name when the avatar identifies someone. `alt=""` is meaningful: it declares the avatar decorative because the name is already visible beside it, and neither the image nor the initials are announced.
+- `initials` are shown when there is no image. Generate them with the exported `initialsFrom` helper, which uses the first and last word (`"Augusta Ada King"` becomes `"AK"`, `"Ada"` becomes `"AD"`). `initialsFrom` is exported so avatars and bylines derive initials the same way, and you can pass your own string for names it cannot split.
+- `children` is fallback content when there is no image, such as an icon or caller-made initials. Explicit `initials` win when both are given.
+- `slotProps.img` forwards attributes to the inner `<img>`, such as `loading` or `onError`.
+- `tone` (default `"neutral"`) is the fill when there is no image. `variant` is `"circular"` (default) or `"rounded"`. `fit` is `"cover"` (default) or `"contain"` for logos that should not be cropped.
+- `interactive` renders a real `<button type="button">`, giving one tab stop and native activation for avatars that open a profile menu. Default is `false`; `disabled` is only meaningful with `interactive` and also disables the button natively.
+- `badge` renders an overlay outside the avatar box and is `aria-hidden`. Put counts that matter in the accessible name or beside the avatar.
+
+### Sizes
+
+`size` defaults to `"md"` and has its own five-step ladder. `sm`, `md` and `lg` follow the shared control heights so an avatar lines up with adjacent controls; `xs` and `xl` sit outside that ladder.
+
+- `xs` — `1.25rem`
+- `sm` — `var(--uir-control-height-sm)` (1.5rem)
+- `md` — `var(--uir-control-height-md)` (2.25rem)
+- `lg` — `var(--uir-control-height-lg)` (2.75rem)
+- `xl` — `4rem`
+
+A number is a diameter in pixels and a string is any CSS length; the initials scale with the size.
+
+```tsx
+import { Avatar, initialsFrom } from "uireload/components/avatar";
+
+<Avatar initials={initialsFrom(user.displayName)} alt={user.displayName} />;
+```
+
+## Examples
+
+### Default
+
+<Canvas of={AvatarStories.Default} />
+
+### With image
+
+<Canvas of={AvatarStories.WithImage} />
+
+### Failed image
+
+<Canvas of={AvatarStories.FailedImage} />
+
+### Decorative
+
+<Canvas of={AvatarStories.Decorative} />
+
+### Empty
+
+<Canvas of={AvatarStories.Empty} />
+
+### Sizes
+
+<Canvas of={AvatarStories.Sizes} />
+
+### Interactive
+
+<Canvas of={AvatarStories.Interactive} />
+
+### Interactive and disabled
+
+<Canvas of={AvatarStories.InteractiveDisabled} />
+
+### With badge
+
+<Canvas of={AvatarStories.WithBadge} />
+
+## Props
+
+<ArgTypes of={AvatarStories} />
+
+## Keyboard
+
+- `Tab` — reaches the avatar only when `interactive` is set.
+- `Space` — activates an interactive avatar.
+- `Enter` — activates an interactive avatar.
+
+A non-interactive avatar has no tab stop at all.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-avatar` — the root, or the `<button>` when `interactive`.
+- `image` — `.uir-avatar__image` — the inner `<img>`.
+- `initials` — `.uir-avatar__initials` — the derived or supplied initials.
+- `glyph` — `.uir-avatar__glyph` — the empty-state mark.
+- `badge` — `.uir-avatar__badge` — the decorative overlay, `aria-hidden`.
+
+State is exposed on the root as `data-variant`, `data-size` (a named size or `custom`), `data-tone`, `data-interactive`, `data-has-image`, `data-disabled` and `data-fit` (when `contain`).
+
+```css
+.uir-avatar             /* root, or the <button> when interactive */
+.uir-avatar__image      /* the <img> */
+.uir-avatar__initials   /* initials text */
+.uir-avatar__glyph      /* empty-state mark */
+.uir-avatar__badge      /* decorative overlay; aria-hidden */
+```
+
+Component tokens can be set at any scope:
+
+- `--uir-avatar-size`
+- `--uir-avatar-fill`
+- `--uir-avatar-text`
+- `--uir-avatar-border`
+- `--uir-avatar-hover`
+- `--uir-avatar-badge-fill`
+- `--uir-avatar-badge-text`
+
+The corner radius follows `variant` (`circular` or `rounded`).
+
+## Accessibility
+
+- Renders a `<div>` by default with no role and no tab stop, which is right for an image that carries no information of its own.
+- Use `<img alt="">` semantics for decorative avatars (`alt=""`) and the person's name when the image is the name; a missing `alt` is the consumer's responsibility.
+- The badge is `aria-hidden`. A count that matters belongs in the accessible name or beside the avatar.
+- In forced colours the fill becomes `Canvas`, the border `CanvasText` and the initials `CanvasText`, so the avatar stays readable.

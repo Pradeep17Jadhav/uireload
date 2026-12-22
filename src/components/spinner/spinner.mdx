@@ -1,0 +1,115 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SpinnerStories from "./spinner.stories";
+
+<Meta of={SpinnerStories} />
+
+# Spinner
+
+```tsx
+import { Spinner } from "uireload/components/spinner";
+```
+
+An indeterminate busy indicator: a turning ring for work that is taking longer than a moment and whose length is not knowable.
+
+The package also exports the `SpinnerProps`, `SpinnerOwnProps` and `SpinnerSize` types.
+
+## Usage
+
+Use a spinner when work is in flight and its progress cannot be measured. There is no `value` prop; for determinate progress use `Loader` instead.
+
+### Decorative or standalone
+
+`label` decides the accessibility role and the two forms cannot be merged:
+
+- Without `label`, the spinner is decorative: `aria-hidden="true"` with no role. This is the right choice beside text that already says what is happening, such as "Saving changes…". A second announcement of the same fact is noise.
+- With `label`, the spinner is standalone: `role="progressbar"` with `aria-label` set to the label. Use it when the spinner is the only thing saying work is in flight.
+- `label` is trimmed, and an empty or whitespace-only value is treated as no label, giving the decorative form.
+
+### Sizing, thickness and colour
+
+- `size` accepts `sm`, `md` (the default) or `lg`, matching the library's size vocabulary. A number is a diameter in pixels, and a string is any CSS length for an exact size.
+- `thickness` accepts `thin`, `md` (the default) or `thick` and scales the ring width relative to the diameter, so the arc's gap stays open at small sizes. A number sets the ring width in pixels.
+- `tone` accepts `primary` (the default), `secondary`, `success`, `warning`, `danger`, `info`, `neutral` or `inherit`. Use `neutral` where a coloured ring would read as a status, and `inherit` for a spinner inside a filled control so it takes the surrounding text colour.
+- `classNames` adds classes to the `root`, `track` and `arc` parts. A caption beside the ring is the caller's markup; compose it with `Text`.
+
+The ring is drawn as two elements: a full-circle track and a half arc that turns. Rotation is a `transform` on the arc, so it costs no layout and cannot shift its neighbours. Under reduced motion the rotation stops, while the arc keeps its gap and colour so it still reads as a partial ring.
+
+## Examples
+
+### Default
+
+<Canvas of={SpinnerStories.Default} />
+
+### Labelled
+
+<Canvas of={SpinnerStories.Labelled} />
+
+### Decorative versus labelled
+
+<Canvas of={SpinnerStories.DecorativeVersusLabelled} />
+
+### Inline
+
+<Canvas of={SpinnerStories.Inline} />
+
+### Sizes
+
+<Canvas of={SpinnerStories.Sizes} />
+
+### Thickness
+
+<Canvas of={SpinnerStories.Thickness} />
+
+### Tones
+
+<Canvas of={SpinnerStories.Tones} />
+
+### In a card
+
+<Canvas of={SpinnerStories.InACard} />
+
+### Right-to-left and high contrast
+
+<Canvas of={SpinnerStories.HighContrastRtl} />
+
+## Props
+
+<ArgTypes of={SpinnerStories} />
+
+## Keyboard
+
+None. The spinner is not interactive and has no tab stop. In the labelled form it is a single `progressbar` in the accessibility tree; in the decorative form it is not in the tree at all.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-spinner` — the root element.
+- `track` — `.uir-spinner__track` — the full ring behind the arc.
+- `arc` — `.uir-spinner__arc` — the turning half arc.
+
+State is exposed on the root as `data-size` (`sm`, `md`, `lg` or `custom`), `data-thickness` (`thin`, `md`, `thick` or `custom`) and `data-tone`.
+
+```text
+.uir-spinner          the root; data-size (sm | md | lg | custom),
+                      data-thickness (thin | md | thick | custom), data-tone
+.uir-spinner__track   the full ring behind the arc
+.uir-spinner__arc     the turning half arc
+```
+
+Component tokens can be set on any ancestor or on one spinner:
+
+- `--uir-spinner-size` — the diameter; the ring width scales against it.
+- `--uir-spinner-track-width` — the ring width.
+- `--uir-spinner-fill` — the arc colour.
+- `--uir-spinner-track` — the track colour.
+- `--uir-spinner-duration` — the rotation duration.
+
+The root is `inline-block`, so its height comes from its diameter and no line box competes with it.
+
+## Accessibility
+
+- Labelled: `role="progressbar"` with `aria-label` and deliberately no `aria-valuenow` or `aria-valuetext`, which is the indeterminate form of the role.
+- Unlabelled: `aria-hidden="true"` and no role, so it is not announced a second time.
+- Colour is drawn with `currentcolor`, so the spinner stays correct in every colour scheme and in forced-colors mode.
+- Under `prefers-reduced-motion` the rotation stops, but the arc keeps its gap and colour so it still looks like activity in progress.

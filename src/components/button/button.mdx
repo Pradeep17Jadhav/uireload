@@ -1,0 +1,111 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ButtonStories from "./button.stories";
+
+<Meta of={ButtonStories} />
+
+# Button
+
+```tsx
+import { Button } from "uireload/components/button";
+```
+
+Triggers an action. Use a button for anything that performs an action in place; use a [link](?path=/docs/components-link--docs) when the control navigates to another URL.
+
+## Usage
+
+Choose an **emphasis** with `variant` and an **intent** with `tone`. The two axes are orthogonal, so every tone exists at every emphasis level.
+
+- `ghost` is the lowest emphasis, for tertiary actions and dense toolbars.
+- `outline` is the default: visible without competing with the page's primary action.
+- `soft` is the tonal fill between outline and solid.
+- `solid` is the highest emphasis. Use it for the single primary action of a surface.
+
+`tone` communicates intent: `primary`, `secondary`, `success`, `warning`, `danger`, `info` or `neutral` (the default). The `danger` tone is for destructive actions; `success` for confirmation; `warning` for caution.
+
+A button can be disabled, loading, full width, or rendered as another element:
+
+- `loading` blocks interaction and sets `aria-busy` while keeping the accessible name and the button's width. The indicator wrapper is always mounted so assistive technology and translation tools do not lose the label.
+- `startIcon` and `endIcon` accept decorative icons sized by the library. An `endIcon` without a label is not useful; use `startIcon` or a labelled button.
+- `as` or `href` renders the button as a link or router component while keeping the button's visual styling.
+- Long labels truncate with an ellipsis rather than wrapping, so rows stay aligned.
+
+## Examples
+
+### Default
+
+<Canvas of={ButtonStories.Default} />
+
+### Variants
+
+<Canvas of={ButtonStories.Variants} />
+
+### Tones
+
+<Canvas of={ButtonStories.Tones} />
+
+### Sizes
+
+<Canvas of={ButtonStories.Sizes} />
+
+### With icons
+
+<Canvas of={ButtonStories.WithIcons} />
+
+### Disabled
+
+<Canvas of={ButtonStories.Disabled} />
+
+### Loading
+
+<Canvas of={ButtonStories.Loading} />
+
+### Full width
+
+<Canvas of={ButtonStories.FullWidth} />
+
+### Long label
+
+<Canvas of={ButtonStories.LongLabel} />
+
+## Props
+
+<ArgTypes of={ButtonStories} />
+
+## Keyboard
+
+- `Tab` — moves focus in and out. A disabled button is skipped entirely.
+- `Enter` — activates the button.
+- `Space` — activates the button.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-button` — the root element.
+- `label` — `.uir-button__label` — the label, which takes the ellipsis.
+- `startIcon` — `.uir-button__icon--start` — the leading icon.
+- `endIcon` — `.uir-button__icon--end` — the trailing icon.
+- `loading` — `.uir-button__loading` — the busy indicator, `aria-hidden`.
+
+State is exposed as `data-variant`, `data-tone`, `data-size`, `data-disabled`, `data-loading`, `data-full-width` and `data-grouped` attributes.
+
+Component tokens can be set on any ancestor or on one button:
+
+- `--uir-button-radius` — defaults to `--uir-control-radius`.
+- `--uir-button-height` — defaults to `--uir-control-height-<size>`.
+- `--uir-button-padding-inline` — defaults to `--uir-control-pad-inline-<size>`.
+- `--uir-button-font-size` — defaults to `--uir-control-font-size-<size>`.
+- `--uir-button-font-weight` — defaults to `--uir-control-font-weight`.
+- `--uir-button-letter-spacing` — defaults to `--uir-control-letter-spacing`.
+- `--uir-button-text-transform` — defaults to `--uir-control-text-transform`.
+- `--uir-button-border-width` — defaults to `--uir-control-border-width`.
+- `--uir-button-gap` — defaults to `--uir-control-gap`.
+- `--uir-button-shadow` — defaults to `--uir-shadow-xs` (`solid` only).
+
+## Accessibility
+
+- Renders a real `<button type="button">`, so focus order, Enter/Space activation and form participation are native.
+- The focus ring uses `:focus-visible` with a 2px outline and 2px offset.
+- Disabled buttons use opacity and keep `pointer-events` intact so a tooltip can explain why the action is unavailable.
+- The loading state preserves the accessible name and adds `aria-busy`.
+- A non-button root (for example an anchor or router link) uses `aria-disabled`, leaves the tab order when disabled or loading, and suppresses activation. A root that is neither a button nor a link gets `role="button"`, `tabIndex={0}` and Enter/Space activation.

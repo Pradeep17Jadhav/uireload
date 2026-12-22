@@ -1,0 +1,80 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ToggleButtonStories from "./toggle-button.stories";
+
+<Meta of={ToggleButtonStories} />
+
+# ToggleButton
+
+```tsx
+import { ToggleButton } from "uireload/components/toggle-button";
+```
+
+A button with two states. It composes `Button`, so it inherits the same variants, tones, sizes and tokens while adding a pressed state.
+
+## Usage
+
+`pressed` is the state prop. Leave it unset for uncontrolled use and set `defaultPressed` (default `false`) for the initial state; pass `pressed` to control it. `onPressedChange` is called with the next pressed value whenever a toggle is intended.
+
+- Standalone, a toggle renders as a button with `aria-pressed` and `data-pressed`.
+- Inside a single-selection `ToggleButtonGroup`, it renders with `role="radio"` and `aria-checked` instead. Exactly one of `aria-pressed` or `aria-checked` is emitted, never both.
+- `role` accepts `"button"` (default) or `"radio"`, but it is normally set by `ToggleButtonGroup`; set it yourself only to opt out deliberately.
+
+### Button props and group membership
+
+`variant` (`ghost`, `outline` default, `soft`, `solid`), `tone` (default `neutral`), `size` (`sm`, `md` default, `lg`), `disabled` and `startIcon` work as they do on `Button`. `type` defaults to `"button"`.
+
+`value` names the button's contribution when it sits inside a `ToggleButtonGroup` and is required there. Inside a group, the group's selection wins over the member's own `pressed` or `defaultPressed`; the two cannot both be authoritative.
+
+The pressed appearance reuses the active colours of the current `variant`, so it needs no separate palette. In forced-colors mode the border changes and `forced-color-adjust: none` keeps the state visible.
+
+A consumer `onClick` handler runs before the toggle and can call `preventDefault()` to veto the state change. An icon-only toggle still needs an accessible name, for example `aria-label`.
+
+## Examples
+
+### Default
+
+<Canvas of={ToggleButtonStories.Default} />
+
+### Pressed
+
+<Canvas of={ToggleButtonStories.Pressed} />
+
+### Variants
+
+<Canvas of={ToggleButtonStories.Variants} />
+
+### Icon only
+
+<Canvas of={ToggleButtonStories.IconOnly} />
+
+### Disabled
+
+<Canvas of={ToggleButtonStories.Disabled} />
+
+## Props
+
+<ArgTypes of={ToggleButtonStories} />
+
+## Keyboard
+
+- `Tab` — moves focus. Inside a group, only the selected member is reachable.
+- `Space` — toggles.
+- `Enter` — toggles.
+- Arrow keys — only inside a single-selection group, where they move focus and selection.
+
+## Styling
+
+The root carries the toggle class and the `Button` class, and inherits the `Button` styles and `--uir-button-*` tokens. The pressed state reuses the variant's active colours rather than introducing a separate palette.
+
+```css
+.uir-toggle-button    /* root; also carries .uir-button */
+```
+
+State is exposed as `data-pressed`, together with the `Button` attributes for the active settings (`data-variant`, `data-tone`, `data-size`, `data-disabled`, and `data-grouped` when inside a group). `className` merges onto the root.
+
+## Accessibility
+
+- `aria-pressed` mirrors the visual state; both derive from the same state value, so they cannot disagree. With `role="radio"`, `aria-checked` carries the state instead.
+- A consumer can veto a toggle with `preventDefault()` on their own `onClick`, because their handler runs first.
+- `pressed` is fully controlled or fully uncontrolled. Inside a group the group's selection wins, because a member's local state and the group's selection cannot both be authoritative.
+- Inside a single-selection group, the member is exposed as a radio with roving focus; inside a multiple-selection group, it is exposed as an independent pressed button.

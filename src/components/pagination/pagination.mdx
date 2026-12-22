@@ -1,0 +1,134 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as PaginationStories from "./pagination.stories";
+
+<Meta of={PaginationStories} />
+
+# Pagination
+
+```tsx
+import { Pagination } from "uireload/components/pagination";
+```
+
+A row of page numbers plus a screen-reader announcement of the current position. Use it to move between pages of a collection; the page numbers show where the user is and make every visible destination one click away.
+
+## Usage
+
+`pageCount` is required. `page` is a zero-based index (default `0`), while the UI displays one-based page numbers: `page={6}` renders "7" as the current page and announces "Page 7".
+
+- Control the current page with `page` and update it from `onPageChange`, which receives the new zero-based index.
+- `onPageChange` is not called when the requested page is already current or is out of range.
+- `page` is clamped to the valid range, so a stale index cannot produce a control pointing at a page that does not exist.
+- When `pageCount` is `1` or less, `Pagination` renders nothing. A single page has nothing to paginate.
+
+### The page window
+
+- First and last pages are always shown, so the ends of the collection stay one click away.
+- `siblingCount="auto"` (the default) shows one page on either side of the current page in a fixed seven-slot row, so the row does not jump as the user pages. Near either end the window slides rather than shrinks: at page 1 of 20 the row is `1 2 … 20`.
+- `siblingCount` also accepts `1`, `2` or `3` to widen the run around the current page, or `"all"` to show every page. Use `"all"` for short collections; past roughly twenty pages the row becomes hard to scan.
+- A gap never hides a single page; that page is shown instead. A collection that fits in the row shows every page.
+- The gap is a `<span>` marked `aria-hidden`, not focusable, and carries no information a screen reader can use.
+
+### Controls, labels and announcements
+
+- `showEdges` defaults to `true` and shows first, previous, next and last controls around the numbers. Set it to `false` in a narrow container where the numbers matter most.
+- `size` is `"sm"`, `"md"` or `"lg"` (default `"md"`). `disabled` disables every control.
+- Labels can be customized: `pageLabel` (default `"Page"`), `previousLabel` (`"Previous page"`), `nextLabel` (`"Next page"`), `firstLabel` (`"First page"`) and `lastLabel` (`"Last page"`).
+- `announcePosition` defaults to `true`. A visually hidden `role="status"` live region with `aria-live="polite"` reads "Page 3 of 12" and is always mounted, so assistive technology observes changes inside a region it already knows about. Set it to `false` only when the consumer already announces the position elsewhere.
+- The root is a `<nav>` landmark with an `aria-label`.
+
+## Examples
+
+### Default
+
+<Canvas of={PaginationStories.Default} />
+
+### At the start
+
+<Canvas of={PaginationStories.AtTheStart} />
+
+### At the end
+
+<Canvas of={PaginationStories.AtTheEnd} />
+
+### All pages
+
+<Canvas of={PaginationStories.AllPages} />
+
+### Without edge controls
+
+<Canvas of={PaginationStories.WithoutEdges} />
+
+### Single page
+
+<Canvas of={PaginationStories.SinglePage} />
+
+### Disabled
+
+<Canvas of={PaginationStories.Disabled} />
+
+### Custom labels
+
+<Canvas of={PaginationStories.CustomLabels} />
+
+### In a table footer
+
+<Canvas of={PaginationStories.InTableFooter} />
+
+## Props
+
+<ArgTypes of={PaginationStories} />
+
+## Keyboard
+
+- `Tab` — reaches every control in DOM order; every control is a native `<button>`.
+- `Space` — activates the focused control.
+- `Enter` — activates the focused control.
+- Disabled edge controls at the ends are genuinely `disabled`, so `Tab` skips them and they are announced as unavailable.
+- There is no roving tabindex and no arrow-key navigation: pagination is a set of links to distinct pages, not a single widget with a cursor, so every page has its own accessible name and tab stop.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-pagination` — the `<nav>`; carries `data-size` and `data-disabled`.
+- `chevron` — `.uir-pagination__chevron` — the arrow, drawn from two borders; carries `data-direction`.
+- `control` — `.uir-pagination__control` — the first, previous, next and last buttons.
+- `gap` — `.uir-pagination__gap` — the ellipsis; `aria-hidden`.
+- `page` — `.uir-pagination__page` — a page number button; carries `data-current`.
+- `status` — `.uir-pagination__status` — the visually hidden live region.
+
+State is exposed as `data-size` and `data-disabled` on the root, `data-direction` on the inner chevron, and `data-current` on the current page button.
+
+```
+.uir-pagination           the <nav>; data-size, data-disabled
+.uir-pagination__control  first / previous / next / last;
+                          data-direction on the inner chevron
+.uir-pagination__page     a page number; data-current
+.uir-pagination__chevron  the arrow, drawn from two borders
+.uir-pagination__gap      the ellipsis; aria-hidden
+.uir-pagination__status   the live region; visually hidden
+```
+
+Component-local tokens can be set on any ancestor or on the pagination itself:
+
+- `--uir-pagination-size` — control size.
+- `--uir-pagination-fill` — control background.
+- `--uir-pagination-border` — control border colour.
+- `--uir-pagination-text` — page number text colour.
+- `--uir-pagination-current` — fill of the current page.
+- `--uir-pagination-current-text` — text colour of the current page.
+- `--uir-pagination-hover` — hover fill.
+- `--uir-pagination-disabled-opacity` — opacity of disabled controls.
+
+Every control is square and sized off `--uir-control-height-md`, including the edge controls, so "next" is no harder to hit than a page number. Page numbers use `tabular-nums`, so the row does not shuffle sideways as the current page changes. The row wraps with `flex-wrap: wrap`, so long rows never overflow into unreachable pages. The current page uses a solid accent fill, not an outline.
+
+## Accessibility
+
+- A `<nav>` with `aria-label`, so it is distinguishable from every other landmark.
+- `aria-current="page"` on the current page and nothing else.
+- A `role="status"` live region, always present, reading "Page 3 of 12".
+- `aria-hidden` on the gap, which is not focusable and carries no usable information.
+- `aria-label` on every control, so "Page 5" and "Next page" are both unambiguous out of context.
+- Genuinely `disabled` edge controls at the ends, so they are announced as unavailable rather than silently ignored.
+- Nothing is focusable that is not actionable.
+- Under forced colours every button is restated as `Canvas` / `CanvasText` and the current page as `Highlight` / `HighlightText`, so the current page never becomes indistinguishable from an unfilled one.

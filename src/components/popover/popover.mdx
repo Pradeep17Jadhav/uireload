@@ -1,0 +1,148 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as PopoverStories from "./popover.stories";
+
+<Meta of={PopoverStories} />
+
+# Popover
+
+```tsx
+import { Popover } from "uireload/components/popover";
+```
+
+A surface positioned against an anchor for supplementary content, a small form or a list. It is non-modal by default, so it does not steal focus or trap `Tab`.
+
+## Usage
+
+### Anchoring
+
+`anchor` is required and accepts a ref, a DOM node, a thunk resolved at layout time, or a virtual anchor with a `getBoundingClientRect` method. Use a virtual anchor for a caret, chart point or map pin that has no DOM node of its own. Pass `null` while the anchor is unmounted: the popover then renders centred in the viewport with `data-unpositioned` instead of at the corner of the page.
+
+### Open state
+
+- Use `open` with `onOpenChange` for controlled state, or `defaultOpen` for uncontrolled state.
+- Nothing is rendered while the popover is closed — not a hidden or inert surface.
+- `onOpenChange` reports every intended change. `onClose` fires on every close, controlled or not, with a reason of `"escape"` or `"outside-press"`; use `onOpenChange` to veto a close.
+
+### Placement and alignment
+
+- `placement` is logical: `"top"`, `"bottom"` (default), `"start"` or `"end"`. `"start"` and `"end"` mirror in RTL.
+- If the requested side would overflow the viewport, the popover flips to the opposite side, then shifts along the cross axis if needed. `data-placement` reports the resolved placement, and it stays logical after a flip.
+- `align` controls the cross axis only: `"center"` (default), `"stretch"`, `"start"` or `"end"`. `start` and `end` mirror in RTL.
+- `offset` (default `8`) is the gap between the anchor edge and the surface edge in pixels; `viewportPadding` (default `8`) is the minimum gap to a viewport edge.
+- With `align="stretch"` the surface is never narrower than its anchor: the component writes the anchor width to `--uir-popover-anchor-width` and uses it as a minimum, while wider content still expands the surface.
+
+### Modality and dismissal
+
+- `modal` defaults to `false`. When `true`, the popover takes focus (`autoFocus` defaults to `true`), traps `Tab`, locks page scroll and renders a backdrop that blocks pointer events. Set `restoreFocus` to `false` when the consumer takes over focus on close.
+- A non-modal popover leaves focus where it is and lets `Tab` continue through the page, which is what a dropdown list needs.
+- `closeOnOutsidePress` defaults to `true`, `closeOnEscape` defaults to `true`, and `closeOnAnchorOutOfView` defaults to `true` (closes when the anchor scrolls out of view). A press on the anchor does not count as an outside press, so a trigger does not close and immediately reopen the surface.
+
+### Content and naming
+
+- `title` renders a visible heading at the top of the surface and becomes the `aria-labelledby` target. Prefer it over `label` when there is a heading to show.
+- `label` sets `aria-label` when no `title` is given. A surface with neither logs a development warning, because it would be announced as "dialog" and nothing else.
+- `header` and `footer` render optional regions around the content; `children` is the main content.
+- `tone` sets the surface border and ring and defaults to `"neutral"`.
+- `arrow` draws a decorative, `aria-hidden` arrow pointing at the anchor; it is off by default.
+- Position values are written as inline `style` by the positioning algorithm, so a consumer can override any of them without `!important`.
+- The surface is portalled to the document body, so scoped `--uir-*` tokens set on an ancestor do not inherit into it; set them at the root level or on the popover itself. Positioning uses `position: fixed`, so a popover inside a transformed ancestor is positioned against the viewport.
+
+## Examples
+
+### Default
+
+<Canvas of={PopoverStories.Default} />
+
+### Controlled
+
+<Canvas of={PopoverStories.Controlled} />
+
+### Modal
+
+<Canvas of={PopoverStories.Modal} />
+
+### Placements
+
+<Canvas of={PopoverStories.Placements} />
+
+### Stretched
+
+<Canvas of={PopoverStories.Stretched} />
+
+### With header and footer
+
+<Canvas of={PopoverStories.WithHeaderAndFooter} />
+
+### Tones
+
+<Canvas of={PopoverStories.Tones} />
+
+### Virtual anchor
+
+<Canvas of={PopoverStories.VirtualAnchor} />
+
+### Requires an explicit decision
+
+<Canvas of={PopoverStories.RequiresAnExplicitDecision} />
+
+## Props
+
+<ArgTypes of={PopoverStories} />
+
+## Keyboard
+
+- `Tab` — in a modal popover, cycles inside the surface; in a non-modal popover, moves through the page normally.
+- `Shift` + `Tab` — in a modal popover, cycles backwards inside the surface; in a non-modal popover, moves backwards through the page.
+- `Escape` — closes the popover unless `closeOnEscape` is `false`, in both modal and non-modal modes.
+- For modal popovers, closing returns focus to the element that was focused before the popover opened, unless `restoreFocus` is `false`.
+
+## Styling
+
+Every styled part has a stable class and a matching `classNames` key. Add classes next to the stable class; the library's rules still apply and yours win by later order or higher specificity.
+
+- `root` — `.uir-popover` — the surface; carries `data-placement`, `data-modal`, `data-shifted`, `data-unpositioned`, `data-tone` and `data-align`.
+- `arrow` — `.uir-popover__arrow` — the decorative arrow, `aria-hidden`.
+- `backdrop` — `.uir-popover__backdrop` — the modal backdrop; blocks pointer events.
+- `content` — `.uir-popover__content` — the scrollable content region.
+- `footer` — `.uir-popover__footer` — the footer region.
+- `header` — `.uir-popover__header` — the header region.
+- `title` — `.uir-popover__title` — the heading and `aria-labelledby` target.
+
+State is exposed as `data-placement` (the resolved placement, so a flip is visible), `data-modal`, `data-shifted`, `data-unpositioned`, `data-tone` and `data-align`.
+
+```
+.uir-popover                  the surface; role="dialog"
+.uir-popover__backdrop        only when modal; blocks pointer events
+.uir-popover__arrow           aria-hidden; inline-positioned by measurement
+.uir-popover__header          the header region
+.uir-popover__title           the heading, and the aria-labelledby target
+.uir-popover__content         the scrollable content region
+.uir-popover__footer          the footer region
+```
+
+Position comes from inline `style` written by the algorithm, not from CSS. Component-local tokens:
+
+- `--uir-popover-arrow-size` — size of the arrow.
+- `--uir-popover-border` — surface border colour.
+- `--uir-popover-ring` — surface ring colour.
+- `--uir-popover-radius` — surface corner radius (read with a fallback).
+- `--uir-popover-shadow` — surface shadow (read with a fallback).
+- `--uir-popover-anchor-width` — set by the component when `align="stretch"` and used as the minimum width.
+
+Notes:
+
+- The arrow is drawn from two borders meeting at a point and is hidden under forced colours.
+- Everything that scrolls inside a popover gets a thin scrollbar in the theme's text colour instead of the platform's arrowed default.
+- There are no built-in entry or exit animations. Add your own CSS keyed off the surface's `data-*` attributes if needed.
+
+## Accessibility
+
+- `role="dialog"` is emitted for every popover, modal or not, so a non-modal surface is still a group of content a screen-reader user can enter and leave deliberately.
+- `aria-modal` is emitted only when `modal` is set; it is omitted otherwise, so the attribute's presence is a genuine modality signal.
+- `title` renders a visible heading and `aria-labelledby` points at it. `aria-labelledby` is emitted only when a heading exists, so it never leaves a dangling `aria-labelledby` target that suppresses `aria-label`.
+- A nameless surface logs a development warning, since it would be announced as "dialog" and nothing else.
+- Modal surfaces move focus in on open, trap `Tab` and restore focus on close. Non-modal surfaces do none of that, so the user can keep working in the page.
+- A modal backdrop blocks pointer events to the page behind.
+- A press on the anchor does not count as an outside press, so pressing a trigger does not close and immediately reopen the surface.
+- Dismissal is caught on `pointerdown` and `keydown` in the capture phase at the document level.
+- Nothing is rendered when closed, not even a hidden node.
