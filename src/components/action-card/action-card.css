@@ -1,0 +1,152 @@
+/* ActionCard. A Tile whose title link covers the whole card. */
+
+@layer uireload.components {
+  .uir-action-card.uir-tile {
+    transition:
+      border-color var(--uir-duration-fast) var(--uir-easing),
+      box-shadow var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  /* The tone colours the icon here, so the Tile's edge bar would say it twice. */
+  .uir-action-card.uir-tile::before {
+    display: none;
+  }
+
+  .uir-action-card__body {
+    display: flex;
+    gap: var(--uir-space-14);
+  }
+
+  .uir-action-card[data-orientation="vertical"] .uir-action-card__body {
+    flex-direction: column;
+    gap: var(--uir-space-16);
+  }
+
+  .uir-action-card__icon {
+    align-items: center;
+    background-color: var(--uir-action-card-icon-fill, var(--uir-tone-soft));
+    block-size: var(--uir-space-40);
+    /* A faint edge, because in high contrast the soft fill is the colour of the page. */
+    border: var(--uir-border-width) solid
+      color-mix(in srgb, var(--uir-tone-border) 20%, transparent);
+    border-radius: var(--uir-radius-md);
+    box-sizing: border-box;
+    color: var(--uir-action-card-icon-color, var(--uir-tone-text));
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-font-size-xl);
+    inline-size: var(--uir-space-40);
+    justify-content: center;
+  }
+
+  .uir-action-card__copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--uir-space-4);
+    min-inline-size: 0;
+  }
+
+  .uir-action-card.uir-tile .uir-action-card__link {
+    appearance: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+    padding: 0;
+    text-align: start;
+  }
+
+  /* The hit area. The root is the nearest positioned ancestor, so this covers the card. */
+  .uir-action-card__link::after {
+    border-radius: var(--uir-tile-radius);
+    content: "";
+    inset: calc(-1 * var(--uir-control-border-width));
+    position: absolute;
+  }
+
+  /* The ring goes round what the keyboard is about to activate: the card, not the words. */
+  .uir-action-card.uir-tile .uir-action-card__link:focus-visible {
+    outline: none;
+  }
+
+  .uir-action-card__link:focus-visible::after {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-action-card .uir-action-card__description.uir-text {
+    font-size: var(--uir-font-size-sm);
+    text-wrap: pretty;
+  }
+
+  .uir-action-card__content {
+    margin-block-start: var(--uir-space-8);
+  }
+
+  /* A second control stays clickable above the stretched link. */
+  .uir-action-card__content :is(a, button, input, select, label) {
+    position: relative;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  .uir-action-card__arrow {
+    color: var(--uir-text-muted);
+    flex: none;
+    font-size: var(--uir-font-size-lg);
+    transition:
+      color var(--uir-duration-fast) var(--uir-easing),
+      transform var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  .uir-action-card[data-orientation="vertical"] .uir-action-card__arrow {
+    inset-block-start: var(--uir-tile-pad);
+    inset-inline-end: var(--uir-tile-pad);
+    position: absolute;
+  }
+
+  [dir="rtl"] .uir-action-card__arrow {
+    transform: scaleX(-1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-action-card.uir-tile:hover {
+      border-color: var(--uir-action-card-hover-border, var(--uir-tone-border));
+      box-shadow: var(--uir-shadow-md);
+    }
+
+    .uir-action-card:hover .uir-action-card__arrow {
+      color: var(--uir-tone-text);
+      transform: translate(var(--uir-space-2), calc(-1 * var(--uir-space-2)));
+    }
+
+    [dir="rtl"] .uir-action-card:hover .uir-action-card__arrow {
+      transform: scaleX(-1) translate(var(--uir-space-2), calc(-1 * var(--uir-space-2)));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-action-card.uir-tile,
+    .uir-action-card__arrow {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-action-card__icon {
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+
+    .uir-action-card.uir-tile .uir-action-card__link {
+      color: LinkText;
+    }
+
+    .uir-action-card__link:focus-visible::after {
+      outline-color: Highlight;
+    }
+  }
+}

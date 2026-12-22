@@ -1,0 +1,79 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as PageFooterStories from "./page-footer.stories";
+
+<Meta of={PageFooterStories} />
+
+# PageFooter
+
+```tsx
+import { PageFooter } from "uireload/components/page-footer";
+```
+
+The bottom of a site: brand, columns of links and a last row.
+
+A secondary component, built on `Text` and `Link`.
+
+## Usage
+
+```tsx
+<PageFooter
+  brand="Gloomp"
+  description="Small tools that stay on your computer."
+  groups={[
+    { title: "Help", links: [{ label: "Setup guide", href: "/guide" }] },
+    { title: "Legal", links: [{ label: "Privacy", href: "/privacy" }] },
+  ]}
+  bottomStart="© 2026 Gloomp"
+/>
+```
+
+- `groups` are titled columns. Each link has a `label` and an `href`, and can have `target`, `rel`, `external`, `onClick` and an `id`.
+- `linkComponent` renders every link through a router, for client-side navigation. It receives `href`, `className`, `onClick` and the children, and must pass them to an `<a>`.
+- `bottomStart` and `bottomEnd` are the last row. On their own they make a one-line footer.
+- The rows are held to the width of a `Container`. Set `--uir-page-footer-max-width` if your page is narrower or wider.
+
+## Examples
+
+### Default
+
+<Canvas of={PageFooterStories.Default} />
+
+### Compact
+
+<Canvas of={PageFooterStories.Compact} />
+
+### Narrow
+
+<Canvas of={PageFooterStories.Narrow} />
+
+## Props
+
+<ArgTypes of={PageFooterStories} />
+
+## Styling
+
+Every part has a stable class and a matching `classNames` key:
+
+- `root` — `.uir-page-footer`
+- `main` — `.uir-page-footer__main`
+- `about` — `.uir-page-footer__about`
+- `brand` — `.uir-page-footer__brand`
+- `description` — `.uir-page-footer__description`
+- `nav` — `.uir-page-footer__nav`
+- `group` — `.uir-page-footer__group`
+- `group-title` — `.uir-page-footer__group-title`
+- `links` — `.uir-page-footer__links`
+- `link` — `.uir-page-footer__link`
+- `bottom` — `.uir-page-footer__bottom`
+- `bottom-start` — `.uir-page-footer__bottom-start`
+- `bottom-end` — `.uir-page-footer__bottom-end`
+
+State is exposed as `data-compact` (present when there is only the last row).
+
+Set these on the component or any ancestor: `--uir-page-footer-border`, `--uir-page-footer-fill`, `--uir-page-footer-group-min`, `--uir-page-footer-link-color`, `--uir-page-footer-max-width`, `--uir-page-footer-pad-block`, `--uir-page-footer-pad-inline`.
+
+## Accessibility
+
+- A `<footer>`. It is the page's `contentinfo` landmark when it is not inside `<main>`, `<article>` or `<section>`.
+- The links are in a `<nav>` named "Footer". Pass `label` to translate it.
+- The column titles are headings, `h2` by default. Change the rank with `titleAs`.

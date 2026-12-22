@@ -35,6 +35,21 @@ Rules:
   components graduates to `src/internal/`; shared _visual_ patterns graduate to
   `src/theme/tokens.css` or `src/index.css`, not to a `styled-system` runtime.
 
+## Primary and secondary components
+
+A **primary** component is one control or one surface: `Button`, `Tile`, `Text`. A **secondary** component
+is a ready-made block that shows one kind of content, and is made of primary ones: `StatGroup` is a `Tile`
+round a list of figures. A secondary component:
+
+- Takes data (`items`, `title`, `actions`) and not markup, and draws an optional slot only when it is filled.
+- Composes primaries with a relative import (`../tile`), and restyles their parts under its own root class.
+  The bundle is alphabetical, so those selectors need more specificity than the primary's own.
+- Lets the caller choose heading ranks with `titleAs`. The look never depends on the rank.
+- Lays itself out by its own width, not the screen's, where it can be put in a column.
+- Has its stories under `Secondary components/`.
+
+What to build next is in [`docs/secondary-components.md`](../../docs/secondary-components.md).
+
 ## Stylesheets
 
 Each component owns a `<name>.css` next to its implementation, with its rules wrapped

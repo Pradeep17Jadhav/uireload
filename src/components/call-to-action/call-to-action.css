@@ -1,0 +1,107 @@
+/* CallToAction. A Tile that carries its tone as a fill, holding a SectionHeader. */
+
+@layer uireload.components {
+  .uir-call-to-action.uir-tile {
+    --_pad: var(--uir-space-32);
+    --_ink: var(--uir-text);
+    --_ink-muted: var(--uir-text-muted);
+    --_ink-tone: var(--uir-tone-text);
+
+    border-radius: var(--uir-call-to-action-radius, var(--uir-radius-xl));
+    color: var(--_ink);
+  }
+
+  /* The band is the tone here, so the Tile's edge bar would say it twice. */
+  .uir-call-to-action.uir-tile::before {
+    display: none;
+  }
+
+  .uir-call-to-action.uir-tile[data-size="sm"] {
+    --_pad: var(--uir-space-20);
+  }
+
+  .uir-call-to-action.uir-tile[data-size="lg"] {
+    --_pad: var(--uir-space-56);
+  }
+
+  .uir-call-to-action.uir-tile[data-variant="ghost"] {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .uir-call-to-action.uir-tile[data-variant="soft"] {
+    --_ink: var(--uir-tone-on-soft);
+    --_ink-muted: var(--uir-tone-on-soft);
+    --_ink-tone: var(--uir-tone-on-soft);
+
+    background-color: var(--uir-call-to-action-fill, var(--uir-tone-soft));
+    /* A faint edge, because in high contrast the soft fill is the colour of the page. */
+    border-color: color-mix(in srgb, var(--uir-tone-border) 25%, transparent);
+  }
+
+  .uir-call-to-action.uir-tile[data-variant="solid"] {
+    --_ink: var(--uir-tone-contrast);
+    --_ink-muted: var(--uir-tone-contrast);
+    --_ink-tone: var(--uir-tone-contrast);
+
+    background-color: var(--uir-call-to-action-fill, var(--uir-tone));
+    border-color: transparent;
+  }
+
+  .uir-call-to-action .uir-call-to-action__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-16);
+    padding-block: var(--uir-call-to-action-pad-block, var(--_pad));
+    /* Less at the sides on a phone, where the full inset would squeeze the text. */
+    padding-inline: var(--uir-call-to-action-pad-inline, min(var(--_pad), 6vw));
+  }
+
+  .uir-call-to-action.uir-tile .uir-section-header__title.uir-text {
+    color: var(--_ink);
+  }
+
+  .uir-call-to-action.uir-tile .uir-section-header__description.uir-text {
+    color: var(--_ink-muted);
+  }
+
+  .uir-call-to-action.uir-tile .uir-section-header__eyebrow.uir-text {
+    color: var(--_ink-tone);
+  }
+
+  /* A CheckList here is part of the band, so it takes the band's ink and not the page's. */
+  .uir-call-to-action.uir-tile .uir-check-list,
+  .uir-call-to-action.uir-tile .uir-check-list__icon {
+    color: inherit;
+  }
+
+  .uir-call-to-action__footnote {
+    color: var(--_ink-muted);
+    font-size: var(--uir-font-size-sm);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-call-to-action[data-layout="stacked"] .uir-call-to-action__footnote {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  @media (min-width: 600px) {
+    .uir-call-to-action[data-layout="split"] .uir-section-header {
+      align-items: center;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-call-to-action.uir-tile[data-variant] {
+      --_ink: CanvasText;
+      --_ink-muted: CanvasText;
+      --_ink-tone: CanvasText;
+
+      background-color: Canvas;
+      border-color: CanvasText;
+    }
+  }
+}

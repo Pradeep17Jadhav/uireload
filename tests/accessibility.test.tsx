@@ -1317,6 +1317,58 @@ describe("Stepper", () => {
   });
 });
 
+describe("secondary components", () => {
+  it("has no violations in any of them, together on one page", async () => {
+    const lib = await import("../src");
+    const icon = <svg aria-hidden="true" />;
+
+    const { container } = render(
+      <>
+        <main>
+          <lib.SectionHeader
+            titleAs="h1"
+            eyebrow="Tools"
+            title="Say it once"
+            description="It types for you."
+            actions={<lib.Button>Download</lib.Button>}
+          />
+          <lib.StatGroup items={[{ value: "18", label: "tools", description: "built in", icon }]} />
+          <lib.MetricPanel
+            labelAs="h2"
+            label="Net worth"
+            value="10"
+            trend={{ value: "2%", direction: "up" }}
+            items={[{ label: "Cash", value: "4" }]}
+          />
+          <h2>Why</h2>
+          <lib.FeatureList items={[{ title: "Private", description: "Local.", icon }]} />
+          <lib.FeatureList layout="card" items={[{ title: "Fast", description: "Very.", icon }]} />
+          <lib.StepCards items={[{ title: "Open it", description: "Twice.", icon }]} />
+          <lib.ActionCard title="Guide" description="Set up." href="/guide" icon={icon} />
+          <lib.ActionCard title="New sheet" onClick={() => {}} />
+          <lib.CheckList items={["Offline", { content: "Support", description: "By email" }]} />
+          <lib.FilterBar
+            options={[
+              { value: "all", label: "All" },
+              { value: "guides", label: "Guides" },
+            ]}
+            defaultValue="all"
+            status="2 articles"
+          />
+          <lib.CallToAction title="Try it" actions={<lib.Button>Get it</lib.Button>} />
+        </main>
+        <lib.PageFooter
+          brand="Acme"
+          groups={[{ title: "Help", links: [{ label: "Guide", href: "/help" }] }]}
+          bottomStart="© 2026"
+        />
+      </>
+    );
+
+    await expectNoViolations(container);
+  });
+});
+
 describe("colour schemes", () => {
   it("has no violations in any scheme", async () => {
     const { Button } = await import("uireload/components/button");

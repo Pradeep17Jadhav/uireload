@@ -1,0 +1,116 @@
+/* PageFooter. */
+
+@layer uireload.components {
+  .uir-page-footer {
+    background-color: var(--uir-page-footer-fill, transparent);
+    border-block-start: var(--uir-border-width) solid
+      var(--uir-page-footer-border, var(--uir-border));
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-40);
+    padding-block: var(--uir-page-footer-pad-block, var(--uir-space-48) var(--uir-space-24));
+    padding-inline: var(--uir-page-footer-pad-inline, var(--uir-space-20));
+  }
+
+  /* The last row alone needs no room above it. */
+  .uir-page-footer[data-compact] {
+    padding-block: var(--uir-page-footer-pad-block, var(--uir-space-20));
+  }
+
+  /* The rows, held to the same width as a Container so the footer lines up with the page above it. */
+  .uir-page-footer__main,
+  .uir-page-footer__bottom {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-inline: auto;
+    max-inline-size: var(--uir-page-footer-max-width, var(--uir-container-lg));
+  }
+
+  .uir-page-footer__main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-40) var(--uir-space-48);
+  }
+
+  .uir-page-footer__about {
+    display: flex;
+    flex: 1 1 var(--uir-size-xs);
+    flex-direction: column;
+    gap: var(--uir-space-10);
+    max-inline-size: var(--uir-size-lg);
+  }
+
+  .uir-page-footer__brand {
+    align-items: center;
+    display: flex;
+    font-family: var(--uir-font-family-heading);
+    font-size: var(--uir-font-size-lg);
+    font-weight: var(--uir-font-weight-bold);
+    gap: var(--uir-space-8);
+    letter-spacing: var(--uir-heading-letter-spacing);
+  }
+
+  .uir-page-footer .uir-page-footer__description.uir-text {
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-page-footer__nav {
+    display: grid;
+    flex: 2 1 var(--uir-size-md);
+    gap: var(--uir-space-32) var(--uir-space-24);
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--uir-page-footer-group-min, calc(var(--uir-size-2xs) * 1.4))), 1fr)
+    );
+    min-inline-size: 0;
+  }
+
+  .uir-page-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-2);
+    list-style: none;
+    margin: 0;
+    margin-block-start: var(--uir-space-8);
+    padding: 0;
+  }
+
+  .uir-page-footer .uir-page-footer__link {
+    color: var(--uir-page-footer-link-color, var(--uir-text-muted));
+    display: inline-block;
+    /* Tall enough to tap without a gap that makes the column look loose. */
+    padding-block: var(--uir-space-4);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-page-footer .uir-page-footer__link:hover {
+      color: var(--uir-text);
+    }
+  }
+
+  .uir-page-footer__bottom {
+    align-items: center;
+    color: var(--uir-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--uir-font-size-sm);
+    gap: var(--uir-space-12) var(--uir-space-24);
+    justify-content: space-between;
+  }
+
+  .uir-page-footer__main + .uir-page-footer__bottom {
+    border-block-start: var(--uir-border-width) solid
+      var(--uir-page-footer-border, var(--uir-border));
+    padding-block-start: var(--uir-space-20);
+  }
+
+  .uir-page-footer__bottom-end {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-12);
+  }
+}

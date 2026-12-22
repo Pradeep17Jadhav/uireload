@@ -1,0 +1,75 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as FeatureListStories from "./feature-list.stories";
+
+<Meta of={FeatureListStories} />
+
+# FeatureList
+
+```tsx
+import { FeatureList } from "uireload/components/feature-list";
+```
+
+A grid of points, each an icon, a title and a description.
+
+A secondary component, built on `Tile` and `Text`.
+
+## Usage
+
+```tsx
+<FeatureList
+  columns={3}
+  items={[
+    { icon: <LockOutlined />, title: "Private by default", description: "Nothing is uploaded." },
+    { icon: <BoltOutlined />, title: "Fast", description: "It uses the graphics card." },
+  ]}
+/>
+```
+
+- `items` is the points in reading order: a `title`, and an optional `description`, `icon` and `id`.
+- `layout` is `inline` (the default), with the icon beside the text and no frame, or `card`, with each point in its own tile. Tiles in a row match in height.
+- `columns` is the most to show, 2 by default. The list uses fewer when an item would get narrower than `--uir-feature-list-item-min`. It follows its own width, not the screen's.
+- The items are not links. For points that lead somewhere, use a grid of `ActionCard`.
+
+## Examples
+
+### Default
+
+<Canvas of={FeatureListStories.Default} />
+
+### Cards
+
+<Canvas of={FeatureListStories.Cards} />
+
+### One column
+
+<Canvas of={FeatureListStories.OneColumn} />
+
+### Tones
+
+<Canvas of={FeatureListStories.Tones} />
+
+## Props
+
+<ArgTypes of={FeatureListStories} />
+
+## Styling
+
+Every part has a stable class and a matching `classNames` key:
+
+- `root` — `.uir-feature-list`
+- `item` — `.uir-feature-list__item`
+- `body` — `.uir-feature-list__body`
+- `icon` — `.uir-feature-list__icon`
+- `copy` — `.uir-feature-list__copy`
+- `title` — `.uir-feature-list__title`
+- `description` — `.uir-feature-list__description`
+
+State is exposed as `data-columns`, `data-layout`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-feature-list-gap`, `--uir-feature-list-icon-color`, `--uir-feature-list-icon-fill`, `--uir-feature-list-item-min`.
+
+## Accessibility
+
+- A `<ul>`, so a screen reader says how many points there are.
+- Each title is a heading, `h3` by default. Change the rank with `titleAs`.
+- Icons are `aria-hidden`.

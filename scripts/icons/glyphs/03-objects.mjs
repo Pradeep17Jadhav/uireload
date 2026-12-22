@@ -212,11 +212,11 @@ export default [
   g(
     "Chrome",
     [
-      L(circle(12, 12, 9)),
-      L(circle(12, 12, 4)),
-      L(line(12, 8, 20.06, 8)),
-      L(line(15.46, 14, 11.43, 20.98)),
-      L(line(8.54, 14, 4.5, 7.02)),
+      S(circle(12, 12, 9)),
+      K(circle(12, 12, 4)),
+      K(line(12, 8, 20.06, 8)),
+      K(line(15.46, 14, 11.43, 20.98)),
+      K(line(8.54, 14, 4.5, 7.02)),
     ],
     ["Chrome", "BrowserChrome"]
   ),

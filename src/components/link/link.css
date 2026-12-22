@@ -122,9 +122,7 @@
    * Both adornments are inline, not flex children.
    *
    * The root is `display: inline` so that it behaves inside a paragraph, and that rules out a flex row.
-   * The trade is that the external arrow's rotation would rotate its box as well as its shape, so the
-   * glyph is drawn as a rotated *pseudo-element* inside an unrotated span and the span carries only the
-   * layout.
+   * The external arrow is drawn by a pseudo-element, so its span carries only the layout.
    */
   .uir-link__end-icon {
     display: inline;
@@ -135,7 +133,7 @@
   .uir-link__external {
     display: inline-block;
     margin-inline-start: var(--uir-glyph-gap);
-    vertical-align: text-bottom;
+    vertical-align: baseline;
     /*
      * A square whose size follows the text, so the arrow is in proportion at every size tier rather
      * than being one glyph and three sizes of it.
@@ -145,26 +143,37 @@
   }
 
   /*
-   * The arrow: two borders meeting at a point, rotated 45°.
+   * The arrow, pointing up and out of the line: two borders for the head and a diagonal gradient for
+   * the shaft.
    *
-   * No icon to import and no request, and `currentColor` so it follows the link in every theme
-   * including forced-colours, where the forced rule below needs to say nothing about it.
+   * No icon to import and no request, and `currentColor` so it follows the link in every theme.
    */
   .uir-link__external::after {
+    --_half: calc(var(--uir-stroke-width) / 2);
+
+    background-image: linear-gradient(
+      to bottom right,
+      transparent calc(50% - var(--_half)),
+      currentcolor calc(50% - var(--_half)) calc(50% + var(--_half)),
+      transparent calc(50% + var(--_half))
+    );
     border-block-start: var(--uir-stroke-width) solid currentcolor;
     border-inline-end: var(--uir-stroke-width) solid currentcolor;
+    box-sizing: border-box;
     content: "";
     display: block;
     block-size: 100%;
     inline-size: 100%;
-    /*
-     * -45° points the corner up and to the right, which is the direction "leaves this page". `45deg`
-     * would point it down and to the right, which reads as a chevron for disclosure instead.
-     *
-     * The rotation is on the pseudo-element and not on the span, so the span's box stays the size the
-     * text asked for.
-     */
-    transform: rotate(-45deg);
+  }
+
+  /* The borders mirror by themselves; a gradient's direction is physical. */
+  [dir="rtl"] .uir-link__external::after {
+    background-image: linear-gradient(
+      to bottom left,
+      transparent calc(50% - var(--_half)),
+      currentcolor calc(50% - var(--_half)) calc(50% + var(--_half)),
+      transparent calc(50% + var(--_half))
+    );
   }
 
   /* ---- States -------------------------------------------------------- */

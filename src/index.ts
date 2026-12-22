@@ -405,3 +405,70 @@ export type {
   ListProps,
   ListSubheaderProps,
 } from "./components/list";
+
+/* ---------------------------------------------------- secondary components --- */
+export { StatGroup } from "./components/stat-group";
+export type {
+  StatGroupProps,
+  StatGroupOwnProps,
+  StatGroupPart,
+  StatGroupItem,
+} from "./components/stat-group";
+export { SectionHeader } from "./components/section-header";
+export type {
+  SectionHeaderProps,
+  SectionHeaderOwnProps,
+  SectionHeaderPart,
+} from "./components/section-header";
+export { FeatureList } from "./components/feature-list";
+export type {
+  FeatureListProps,
+  FeatureListOwnProps,
+  FeatureListPart,
+  FeatureListItem,
+} from "./components/feature-list";
+export { StepCards } from "./components/step-cards";
+export type {
+  StepCardsProps,
+  StepCardsOwnProps,
+  StepCardsPart,
+  StepCardsItem,
+} from "./components/step-cards";
+export { ActionCard } from "./components/action-card";
+export type { ActionCardProps, ActionCardOwnProps, ActionCardPart } from "./components/action-card";
+export { FilterBar } from "./components/filter-bar";
+export type {
+  FilterBarProps,
+  FilterBarOwnProps,
+  FilterBarPart,
+  FilterBarOption,
+} from "./components/filter-bar";
+export { CheckList } from "./components/check-list";
+export type {
+  CheckListProps,
+  CheckListOwnProps,
+  CheckListPart,
+  CheckListItem,
+} from "./components/check-list";
+export { CallToAction } from "./components/call-to-action";
+export type {
+  CallToActionProps,
+  CallToActionOwnProps,
+  CallToActionPart,
+} from "./components/call-to-action";
+export { PageFooter } from "./components/page-footer";
+export type {
+  PageFooterProps,
+  PageFooterOwnProps,
+  PageFooterPart,
+  PageFooterGroup,
+  PageFooterLink,
+} from "./components/page-footer";
+export { MetricPanel } from "./components/metric-panel";
+export type {
+  MetricPanelProps,
+  MetricPanelOwnProps,
+  MetricPanelPart,
+  MetricPanelItem,
+  MetricPanelTrend,
+} from "./components/metric-panel";

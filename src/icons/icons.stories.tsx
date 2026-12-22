@@ -44,7 +44,7 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Trading and charts",
     match:
-      /Chart|Analytics|Insights|AutoGraph|QueryStats|Trend|Fib|ParallelChannel|Position|^Ray$|Polyline|Line$|Crosshair|Watchlist|^Target$|Magnet|^Shape|^Indicator$/,
+      /Chart|Analytics|Insights|AutoGraph|QueryStats|Trend|Fib|ParallelChannel|Position|^Ray$|Polyline|Line$|Crosshair|Watchlist|^Target$|Magnet|ShapeRectangle|^Indicator$/,
   },
   {
     title: "Finance and commerce",
@@ -64,7 +64,7 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Status and feedback",
     match:
-      /^Info$|Warning|^Error$|^Help$|^Report$|Verified|Shield|Notifications|Loader|Hourglass|Timer|Clock|Alarm|^Star|Favorite|^Thumb|^Flag$|^Badge$|Trophy|Toggle|^Radio|CheckBox|CheckCircle|^Circle$|^Square$/,
+      /^Info$|Warning|^Error$|^Help$|^Report$|Verified|Shield|Notifications|Loader|Hourglass|Timer|Clock|Alarm|^Star|Favorite|^Thumb|^Flag$|^Badge$|Trophy|Toggle|^Radio|CheckBox|CheckCircle|^Circle$|^Square$|^RoundedRectangle$|^Ellipse$|^Triangle$|^Heart$|^Hexagon$|^Pentagon$|^Semicircle$|^Cube$|^Cylinder$|^Zigzag$/,
   },
   {
     title: "Files and data",

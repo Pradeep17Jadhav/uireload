@@ -986,6 +986,91 @@ commands to understand is one that can be read. A cubic may appear, but nothing 
 follow it in the same subpath, because the parser reads `C`/`S`/`Q` as bare point lists without
 advancing the current point; the drawn-out curves in the set are arcs, which advance correctly.
 
+## Secondary components
+
+Built from primary components, so most behaviour is already covered above. These entries cover the API of the
+block itself.
+
+### StatGroup - `src/components/stat-group/`
+
+| Choice                | Source                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Label and figure pair | `@ui5/webcomponents/dist/ListItemStandard.d.ts` - `text`, `additionalText`: a label with its value. Drawn as `<dl>` here, which neither does |
+| Surface               | `@mui/material/Card/Card.d.ts` - a plain surface with no roles; `Tile` here                                                                  |
+
+Neither library has a joined strip of figures. The four-cell layout comes from the applications.
+
+### SectionHeader - `src/components/section-header/`
+
+| Choice               | Source                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| Slots                | `@ui5/webcomponents-fiori/dist/DynamicPageTitle.d.ts` - `heading`, `subheading`, `actionsBar` |
+| Overline             | `@mui/material/Typography/Typography.d.ts` - the `overline` variant                           |
+| Rank apart from look | `@mui/material/Typography/Typography.d.ts` - `variant` with `component`; `titleAs` here       |
+
+### FeatureList - `src/components/feature-list/`
+
+| Choice     | Source                                                                                                                                                   |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Item shape | `@mui/material/ListItemText/ListItemText.d.ts` - `primary`, `secondary`; `@ui5/webcomponents/dist/ListItemStandard.d.ts` - `text`, `description`, `icon` |
+
+`title` and `description` are used for the names, as in the other secondary components.
+
+### StepCards - `src/components/step-cards/`
+
+| Choice     | Source                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------- |
+| Item shape | `@ui5/webcomponents-fiori/dist/TimelineItem.d.ts` - `titleText`, `subtitleText`, `icon` |
+
+Not the wizard or stepper of either library: those are controls, and this is static text in an `<ol>`.
+
+### ActionCard - `src/components/action-card/`
+
+| Choice                   | Source                                                                                                                                                                           |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Whole card is the target | `@mui/material/CardActionArea/CardActionArea.d.ts` - a button that wraps the content                                                                                             |
+| Slots                    | `@mui/material/CardHeader/CardHeader.d.ts` - `title`, `subheader`, `avatar`, `action`; `@ui5/webcomponents/dist/CardHeader.d.ts` - `titleText`, `subtitleText`, `additionalText` |
+
+Rejected: wrapping the content in the control. Its name becomes every word on the card, and no second control fits inside. A stretched title link gives the same target.
+
+### FilterBar - `src/components/filter-bar/`
+
+| Choice          | Source                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| Search field    | `@ui5/webcomponents-fiori/dist/SearchField.d.ts` - `value`, `placeholder`, `accessibleName` |
+| Categories      | `@ui5/webcomponents/dist/SegmentedButton.d.ts` - `selectionMode`, `selection-change`        |
+| Ends of the bar | `@ui5/webcomponents/dist/Bar.d.ts` - `startContent`, `endContent`                           |
+
+### CheckList - `src/components/check-list/`
+
+| Choice          | Source                                                                        |
+| --------------- | ----------------------------------------------------------------------------- |
+| Item shape      | `@mui/material/ListItemText/ListItemText.d.ts` - `primary`, `secondary`       |
+| Decorative icon | `@mui/material/ListItemIcon/ListItemIcon.d.ts` - an icon slot before the text |
+
+### CallToAction - `src/components/call-to-action/`
+
+| Choice                  | Source                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Slots                   | `@ui5/webcomponents-fiori/dist/IllustratedMessage.d.ts` - `titleText`, `subtitleText`, actions                |
+| Actions beside or below | `@ui5/webcomponents-fiori/dist/HeroBanner.d.ts` - `overlineText`, `headerText`, `actions`, `actionsPlacement` |
+
+### PageFooter - `src/components/page-footer/`
+
+| Choice               | Source                                                            |
+| -------------------- | ----------------------------------------------------------------- |
+| Ends of the last row | `@ui5/webcomponents/dist/Bar.d.ts` - `startContent`, `endContent` |
+
+Neither library has a site footer. The columns come from the applications.
+
+### MetricPanel - `src/components/metric-panel/`
+
+| Choice | Source                                                                                                                                                           |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Header | `@ui5/webcomponents/dist/CardHeader.d.ts` - `titleText`, `additionalText`, `action`; `@mui/material/CardHeader/CardHeader.d.ts` - `title`, `subheader`, `action` |
+
+The trend and the supporting figures come from the applications.
+
 ## Versions
 
 Read from `../referenceUILibraries/package.json` and the installed `package.json` before citing a

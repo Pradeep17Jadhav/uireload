@@ -7,10 +7,28 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **10 secondary components**, ready-made blocks built from the existing ones: `StatGroup`, `SectionHeader`,
+  `FeatureList`, `StepCards`, `ActionCard`, `FilterBar`, `CheckList`, `CallToAction`, `PageFooter` and
+  `MetricPanel`. Each has its own entry point, such as `uireload/components/stat-group`.
+
+### Changed
+
+- `<Link external>` draws an arrow with a shaft, pointing up and out of the line. It was a small chevron
+  pointing straight up.
+
+### Fixed
+
+- `ToggleButtonGroup` dropped everything its buttons were given except `value`, `disabled`, `children`,
+  `onClick` and `onKeyDown`. `className`, `style`, `ref`, `aria-label`, `title`, `startIcon` and `data-*` now
+  reach the button, so an icon-only button keeps its name.
+- `ToggleButtonGroup` accepts `defaultValue={null}`, as documented. It was a type error.
+
 ## [0.5.0] - 2026-12-22
 
 0.5.0 fixes system dark mode and adds page-level pieces: a collapsing Navbar, a theme switch hook, baseline
-styles, `Container` and 13 icons. No API was removed or renamed, but a few components look different: read **Changed**
+styles, `Container` and 12 icons. No API was removed or renamed, but a few components look different: read **Changed**
 before upgrading.
 
 ### Added
@@ -27,9 +45,9 @@ before upgrading.
 - **`Container`** centres page content and caps its width.
 - **Tile `fullHeight`** makes the tiles in a row match in height.
 - **List `marker`** draws bullets or numbers for a list of plain text.
-- **13 icons**: `Chrome`, and a set of plain outlines for a shape picker: `ShapeLine`, `ShapeArrow`,
-  `ShapeRoundedRectangle`, `ShapeEllipse`, `ShapeTriangle`, `ShapeHeart`, `ShapeZigzag`, `ShapeHexagon`,
-  `ShapePentagon`, `ShapeSemicircle`, `ShapeCube` and `ShapeCylinder`.
+- **12 icons**, 22 modules. As `Filled` and `Outlined` pairs: `Chrome`, `RoundedRectangle`, `Ellipse`,
+  `Triangle`, `Heart`, `Hexagon`, `Pentagon`, `Semicircle`, `Cube` and `Cylinder`. Line only:
+  `DiagonalLine` and `Zigzag`.
 - Storybook docs pages (`*.mdx`) for all 44 components, with import snippets, usage
   guidance, live examples, generated props tables, styling contracts and accessibility
   notes. The Storybook stories glob now includes `src/**/*.mdx`.

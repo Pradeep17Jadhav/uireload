@@ -109,9 +109,9 @@ inconsistency to fix.
 Component-local tokens: `--uir-link-font-size`, `--uir-link-font-weight`.
 
 The root is `display: inline`, not `inline-flex`, so a link inside a sentence is a link inside a
-sentence — `inline-flex` breaks the line box. The trade is that the external arrow's rotation would
-rotate its box as well as its shape, so the glyph is drawn as a rotated _pseudo-element_ inside an
-unrotated span.
+sentence — `inline-flex` breaks the line box. The external
+arrow is drawn by a pseudo-element: two borders for the head and a gradient for the shaft, pointing up
+and out of the line in either direction.
 
 Link weight is the body weight, not the control weight. A link is prose; setting it to the control
 weight would make every link in a paragraph half a step heavier than the text around it.

@@ -673,3 +673,56 @@ describe("ToggleButtonGroup: size", () => {
     }
   });
 });
+
+describe("ToggleButtonGroup: member props", () => {
+  it("keeps what each member was given, and still owns selection", async () => {
+    const user = userEvent.setup();
+    const ref = { current: null as HTMLButtonElement | null };
+    const onPressedChange = vi.fn();
+    const onValueChange = vi.fn();
+    render(
+      <ToggleButtonGroup label="Theme" defaultValue="light" onValueChange={onValueChange}>
+        <ToggleButton
+          ref={ref}
+          value="light"
+          aria-label="Light"
+          title="Light theme"
+          className="mine"
+          style={{ inlineSize: 32 }}
+          startIcon={<svg data-testid="sun" />}
+          data-track="theme"
+        />
+        <ToggleButton
+          value="dark"
+          aria-label="Dark"
+          defaultPressed
+          onPressedChange={onPressedChange}
+        />
+      </ToggleButtonGroup>
+    );
+
+    const light = screen.getByRole("radio", { name: "Light" });
+    expect(light).toHaveClass("uir-toggle-button", "mine");
+    expect(light).toHaveAttribute("title", "Light theme");
+    expect(light).toHaveAttribute("data-track", "theme");
+    expect(light.style.inlineSize).toBe("32px");
+    expect(light).toContainElement(screen.getByTestId("sun"));
+    expect(ref.current).toBe(light);
+
+    const dark = screen.getByRole("radio", { name: "Dark" });
+    expect(dark).toHaveAttribute("aria-checked", "false");
+    await user.click(dark);
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith("dark");
+    expect(onPressedChange).not.toHaveBeenCalled();
+    expect(dark).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("keeps a member's props in multiple mode", () => {
+    render(
+      <ToggleButtonGroup label="Format" selectionMode="multiple">
+        <ToggleButton value="bold" aria-label="Bold" className="mine" />
+      </ToggleButtonGroup>
+    );
+    expect(screen.getByRole("button", { name: "Bold" })).toHaveClass("mine");
+  });
+});

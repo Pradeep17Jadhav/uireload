@@ -8,8 +8,9 @@ React.
 
 ## Features
 
-- **44 components:** buttons, forms, dates, dialogs, menus, tables, tabs and more.
-- **657 icons**, each in its own file, so your app only loads the ones you use.
+- **54 components:** 44 primary ones, such as buttons, forms, dates, dialogs and tables, and 10 secondary
+  ones, ready-made blocks built from them.
+- **666 icons**, each in its own file, so your app only loads the ones you use.
 - **Light, dark and high-contrast themes**, switched with one attribute.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
@@ -149,6 +150,24 @@ Native `Date` and `Intl`, no date library.
 | `Pagination` | Page numbers with a fixed-width window and first/last controls. |
 | `Stepper`    | A horizontal or vertical progress sequence.                     |
 | `Accordion`  | Expandable sections, single or multiple open.                   |
+
+### Secondary components
+
+Ready-made blocks for showing a kind of content, each built from the components above. Pass data, get the
+layout, the headings and the list semantics.
+
+| Component       | What it is                                                         |
+| --------------- | ------------------------------------------------------------------ |
+| `SectionHeader` | Eyebrow, heading, description and actions at the top of a section. |
+| `StatGroup`     | A strip of short figures, each with a label.                       |
+| `MetricPanel`   | One headline figure, its change, and the figures behind it.        |
+| `FeatureList`   | A grid of points: icon, title and description.                     |
+| `StepCards`     | How something works, in numbered cards.                            |
+| `ActionCard`    | A card that leads somewhere or does one thing, clickable all over. |
+| `CheckList`     | Ticked lines that say what is included.                            |
+| `FilterBar`     | A search field and category pills above a list.                    |
+| `CallToAction`  | The band that asks for the next step.                              |
+| `PageFooter`    | Brand, columns of links and a last row.                            |
 
 ## Icons
 

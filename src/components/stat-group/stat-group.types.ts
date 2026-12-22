@@ -1,0 +1,51 @@
+import type { HTMLAttributes, ReactNode, Ref } from "react";
+import type { Size, Tone } from "../../foundations";
+import type { PartClassNames } from "../../types";
+
+/** One figure in a stat group. */
+export interface StatGroupItem {
+  /** Stable identity, for a list that changes. The position is used without it. */
+  id?: string | undefined;
+  /** The figure itself: a number, a price, a short word. */
+  value: ReactNode;
+  /** What the figure measures. */
+  label: ReactNode;
+  /** A line of detail under the label. */
+  description?: ReactNode | undefined;
+  /** A decorative icon before the figure. Hidden from assistive technology. */
+  icon?: ReactNode | undefined;
+}
+
+/** Inner parts of a stat group, for `classNames`. */
+export type StatGroupPart = "root" | "list" | "item" | "value" | "label" | "description" | "icon";
+
+export interface StatGroupOwnProps {
+  /** The figures, in reading order. */
+  items: readonly StatGroupItem[];
+  /**
+   * `joined` puts the figures in one framed strip with a hairline between them. `plain` drops the
+   * frame and the lines, for a strip that sits inside another surface.
+   *
+   * @default "joined"
+   */
+  layout?: "joined" | "plain" | undefined;
+  /**
+   * How many columns when there is room. A narrow group falls back to two.
+   *
+   * @default the number of items, up to 4
+   */
+  columns?: 1 | 2 | 3 | 4 | undefined;
+  /** Where the text sits in each cell. @default "center" */
+  align?: "start" | "center" | undefined;
+  /** Size of the figures and the space around them. @default "md" */
+  size?: Size | undefined;
+  /** Colour of the figures. `neutral` is the text colour. @default "neutral" */
+  tone?: Tone | undefined;
+  /** Extra class names per inner part. */
+  classNames?: PartClassNames<StatGroupPart> | undefined;
+  /** Forwarded to the root element. */
+  ref?: Ref<HTMLElement> | undefined;
+}
+
+export type StatGroupProps = StatGroupOwnProps &
+  Omit<HTMLAttributes<HTMLElement>, keyof StatGroupOwnProps | "children">;

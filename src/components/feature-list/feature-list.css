@@ -1,0 +1,102 @@
+/* FeatureList. */
+
+@layer uireload.components {
+  .uir-feature-list {
+    --_columns: 1;
+    /* Resolved here, because a Tile inside sets its own tone for everything below it. */
+    --_tint: var(--uir-feature-list-icon-color, var(--uir-tone-text));
+    --_tint-fill: var(--uir-feature-list-icon-fill, var(--uir-tone-soft));
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: grid;
+    gap: var(--uir-feature-list-gap, var(--uir-space-24));
+    /*
+     * As many columns as fit, never more than `columns`: a column is at least the readable minimum,
+     * and at least its share of the row, so there is no room for one too many. It follows the width
+     * of the list, not of the screen, with no media query.
+     */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(
+          100%,
+          max(
+            var(--uir-feature-list-item-min, calc(var(--uir-size-xs) * 1.25)),
+            (100% - (var(--_columns) - 1) * var(--uir-feature-list-gap, var(--uir-space-24))) /
+              var(--_columns)
+          )
+        ),
+        1fr
+      )
+    );
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .uir-feature-list[data-layout="card"] {
+    gap: var(--uir-feature-list-gap, var(--uir-space-16));
+  }
+
+  .uir-feature-list[data-columns="2"] {
+    --_columns: 2;
+  }
+
+  .uir-feature-list[data-columns="3"] {
+    --_columns: 3;
+  }
+
+  .uir-feature-list[data-columns="4"] {
+    --_columns: 4;
+  }
+
+  .uir-feature-list__item {
+    min-inline-size: 0;
+  }
+
+  .uir-feature-list__body {
+    display: flex;
+    gap: var(--uir-space-14);
+  }
+
+  .uir-feature-list[data-layout="card"] .uir-feature-list__body {
+    flex-direction: column;
+    gap: var(--uir-space-16);
+  }
+
+  .uir-feature-list__icon {
+    align-items: center;
+    background-color: var(--_tint-fill);
+    block-size: var(--uir-space-40);
+    /* A faint edge, because in high contrast the soft fill is the colour of the page. */
+    border: var(--uir-border-width) solid color-mix(in srgb, var(--_tint) 20%, transparent);
+    border-radius: var(--uir-radius-md);
+    box-sizing: border-box;
+    color: var(--_tint);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-font-size-xl);
+    inline-size: var(--uir-space-40);
+    justify-content: center;
+  }
+
+  .uir-feature-list__copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-4);
+    min-inline-size: 0;
+  }
+
+  .uir-feature-list .uir-feature-list__description.uir-text {
+    font-size: var(--uir-font-size-sm);
+    text-wrap: pretty;
+  }
+
+  @media (forced-colors: active) {
+    .uir-feature-list__icon {
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+  }
+}

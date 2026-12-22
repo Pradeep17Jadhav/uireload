@@ -54,6 +54,10 @@ error** rather than a runtime surprise:
 <ToggleButtonGroup selectionMode="single"   value={null}   onValueChange={(v: string | null) => {}} />
 ```
 
+Each `ToggleButton` keeps its own `className`, `style`, `ref`, `aria-label`, `startIcon` and other native
+props. The group sets only `size`, `variant`, `tone`, `role` and the selection, and `onPressedChange` is
+not called inside a group: use `onValueChange`.
+
 `label` is optional so a consumer can pass `aria-labelledby` when a visible heading
 already names the group. A development warning fires when neither is present.
 

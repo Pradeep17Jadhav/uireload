@@ -1,0 +1,100 @@
+/* CheckList. */
+
+@layer uireload.components {
+  .uir-check-list {
+    --_columns: 1;
+    --_font-size: var(--uir-font-size-md);
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: grid;
+    gap: var(--uir-space-10) var(--uir-check-list-gap, var(--uir-space-24));
+    /*
+     * As many columns as fit, never more than `columns`: a column is at least the readable minimum,
+     * and at least its share of the row, so there is no room for one too many. It follows the width
+     * of the list, not of the screen, with no media query.
+     */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(
+          100%,
+          max(
+            var(--uir-check-list-item-min, var(--uir-size-xs)),
+            (100% - (var(--_columns) - 1) * var(--uir-check-list-gap, var(--uir-space-24))) /
+              var(--_columns)
+          )
+        ),
+        1fr
+      )
+    );
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .uir-check-list[data-columns="2"] {
+    --_columns: 2;
+  }
+
+  .uir-check-list[data-columns="3"] {
+    --_columns: 3;
+  }
+
+  .uir-check-list[data-orientation="horizontal"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8) var(--uir-check-list-gap, var(--uir-space-20));
+  }
+
+  .uir-check-list[data-size="sm"] {
+    --_font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-check-list[data-size="lg"] {
+    --_font-size: var(--uir-font-size-lg);
+  }
+
+  .uir-check-list__item {
+    align-items: flex-start;
+    display: flex;
+    font-size: var(--_font-size);
+    gap: var(--uir-space-10);
+    min-inline-size: 0;
+  }
+
+  .uir-check-list[data-orientation="horizontal"] .uir-check-list__item {
+    gap: var(--uir-space-6);
+  }
+
+  /* One line tall, so the tick stays level with the first line of a long item. */
+  .uir-check-list__icon {
+    align-items: center;
+    block-size: calc(1em * var(--uir-line-height));
+    color: var(--uir-check-list-icon-color, var(--uir-tone-text));
+    display: inline-flex;
+    flex: none;
+  }
+
+  .uir-check-list__copy {
+    min-inline-size: 0;
+  }
+
+  .uir-check-list .uir-check-list__content.uir-text {
+    font-size: inherit;
+  }
+
+  .uir-check-list .uir-check-list__description.uir-text {
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-check-list[data-size="sm"] .uir-check-list__description.uir-text {
+    font-size: var(--uir-font-size-xs);
+  }
+
+  @media (forced-colors: active) {
+    .uir-check-list__icon {
+      color: CanvasText;
+    }
+  }
+}

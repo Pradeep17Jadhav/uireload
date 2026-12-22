@@ -1,0 +1,79 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as StatGroupStories from "./stat-group.stories";
+
+<Meta of={StatGroupStories} />
+
+# StatGroup
+
+```tsx
+import { StatGroup } from "uireload/components/stat-group";
+```
+
+A strip of short figures, each with a label: four numbers under a hero, or the totals above a table.
+
+A secondary component, built on `Tile`.
+
+## Usage
+
+```tsx
+<StatGroup
+  items={[
+    { value: "18", label: "built-in tools" },
+    { value: "0", label: "accounts required" },
+    { value: "100%", label: "on your computer" },
+  ]}
+/>
+```
+
+- `items` is the figures in reading order. Each has a `value` and a `label`, and can have a `description`, a decorative `icon` and an `id`.
+- `layout` is `joined` (the default), one frame with a hairline between cells, or `plain`, with no frame, for a strip inside another surface.
+- `columns` defaults to the number of items, up to 4. The strip measures its own width, so it also falls back to two columns in a narrow sidebar on a wide screen. An odd last figure then takes a whole row.
+- `tone` colours the figures. The default, `neutral`, is the text colour.
+- For one headline figure with others behind it, use `MetricPanel`.
+
+## Examples
+
+### Default
+
+<Canvas of={StatGroupStories.Default} />
+
+### With icons
+
+<Canvas of={StatGroupStories.WithIcons} />
+
+### Plain
+
+<Canvas of={StatGroupStories.Plain} />
+
+### Sizes
+
+<Canvas of={StatGroupStories.Sizes} />
+
+### Narrow
+
+<Canvas of={StatGroupStories.Narrow} />
+
+## Props
+
+<ArgTypes of={StatGroupStories} />
+
+## Styling
+
+Every part has a stable class and a matching `classNames` key:
+
+- `root` — `.uir-stat-group`
+- `list` — `.uir-stat-group__list`
+- `item` — `.uir-stat-group__item`
+- `value` — `.uir-stat-group__value`
+- `label` — `.uir-stat-group__label`
+- `description` — `.uir-stat-group__description`
+- `icon` — `.uir-stat-group__icon`
+
+State is exposed as `data-layout`, `data-columns`, `data-align`, `data-size`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-stat-group-divider`, `--uir-stat-group-pad-block`, `--uir-stat-group-pad-inline`, `--uir-stat-group-value-color`, `--uir-stat-group-value-size`.
+
+## Accessibility
+
+- The figures are a `<dl>`. Each label comes before its figure in the source, so it is read as "built-in tools, 18", and CSS shows the figure first.
+- Icons are `aria-hidden`. Put anything they say in the label.

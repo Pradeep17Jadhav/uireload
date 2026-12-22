@@ -1,0 +1,159 @@
+/* StatGroup. A Tile with no padding, holding a grid of cells. */
+
+@layer uireload.components {
+  .uir-stat-group.uir-tile {
+    --_columns: 1;
+    --_pad-block: var(--uir-space-20);
+    --_pad-inline: var(--uir-space-16);
+    --_value-size: var(--uir-font-size-2xl);
+
+    /* The cells are laid out by the strip's own width, so it also works in a sidebar. */
+    container-type: inline-size;
+    inline-size: 100%;
+    overflow: hidden;
+  }
+
+  /* The tone colours the figures here, so the Tile's edge bar would say it twice. */
+  .uir-stat-group.uir-tile::before {
+    display: none;
+  }
+
+  .uir-stat-group.uir-tile[data-layout="plain"] {
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .uir-stat-group.uir-tile[data-size="sm"] {
+    --_pad-block: var(--uir-space-14);
+    --_pad-inline: var(--uir-space-12);
+    --_value-size: var(--uir-font-size-lg);
+  }
+
+  .uir-stat-group.uir-tile[data-size="lg"] {
+    --_pad-block: var(--uir-space-32);
+    --_pad-inline: var(--uir-space-24);
+    --_value-size: var(--uir-font-size-3xl);
+  }
+
+  .uir-stat-group[data-columns="2"] {
+    --_columns: 2;
+  }
+
+  .uir-stat-group[data-columns="3"] {
+    --_columns: 3;
+  }
+
+  .uir-stat-group[data-columns="4"] {
+    --_columns: 4;
+  }
+
+  .uir-stat-group__list {
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--uir-border-width);
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .uir-stat-group[data-layout="plain"] .uir-stat-group__list {
+    gap: var(--uir-space-16);
+  }
+
+  .uir-stat-group__item {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-4);
+    min-inline-size: 0;
+    /*
+     * The hairline between cells. An outline, because it takes no space, overlaps its neighbour's in
+     * the gap and is clipped by the root along the outer edge, and because forced colours keep it.
+     */
+    outline: var(--uir-border-width) solid var(--uir-stat-group-divider, var(--uir-border));
+    padding-block: var(--uir-stat-group-pad-block, var(--_pad-block));
+    padding-inline: var(--uir-stat-group-pad-inline, var(--_pad-inline));
+    text-align: start;
+  }
+
+  .uir-stat-group[data-layout="plain"] .uir-stat-group__item {
+    outline-style: none;
+    padding: 0;
+  }
+
+  .uir-stat-group[data-align="center"] .uir-stat-group__item {
+    align-items: center;
+    text-align: center;
+  }
+
+  .uir-stat-group__value {
+    align-items: center;
+    color: var(--uir-stat-group-value-color, var(--uir-tone-text));
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--uir-font-family-heading);
+    font-size: var(--uir-stat-group-value-size, var(--_value-size));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-bold);
+    gap: var(--uir-space-8);
+    letter-spacing: var(--uir-heading-letter-spacing);
+    line-height: var(--uir-line-height-tight);
+    margin: 0;
+    /* Before the label on screen, after it in the source. */
+    order: -1;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-stat-group[data-align="center"] .uir-stat-group__value {
+    justify-content: center;
+  }
+
+  .uir-stat-group[data-tone="neutral"] .uir-stat-group__value {
+    color: var(--uir-stat-group-value-color, var(--uir-text));
+  }
+
+  .uir-stat-group__icon {
+    color: var(--uir-tone-text);
+    display: inline-flex;
+    flex: none;
+    font-size: 1em;
+  }
+
+  .uir-stat-group__label {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-sm);
+    line-height: var(--uir-line-height-snug);
+  }
+
+  .uir-stat-group__description {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height-snug);
+    margin: 0;
+  }
+
+  /* Narrow: two columns, and an odd last cell takes the row it would leave half empty. */
+  @container (max-width: 559px) {
+    .uir-stat-group:not([data-columns="1"]) .uir-stat-group__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .uir-stat-group:not([data-columns="1"]) .uir-stat-group__item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-stat-group__item {
+      outline-color: CanvasText;
+    }
+
+    .uir-stat-group.uir-tile .uir-stat-group__value,
+    .uir-stat-group__icon,
+    .uir-stat-group__label,
+    .uir-stat-group__description {
+      color: CanvasText;
+    }
+  }
+}

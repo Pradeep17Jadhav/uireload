@@ -53,7 +53,7 @@ docs/                  architecture, foundations, theming, i18n, RTL, accessibil
 | `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                     |
 | `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                      |
 
-**The build needs an 8 GB heap.** Type declarations for 657 icon entry points and 44
+**The build needs an 8 GB heap.** Type declarations for 666 icon entry points and 54
 components exhaust Node's default heap, so `build` and `build:js` run tsup with
 `--max-old-space-size=8192`. On a machine with less memory, close other processes or build
 the JS on CI.
@@ -94,7 +94,7 @@ Icons are generated. Never edit `src/icons/*.tsx` by hand.
 3. Run `npm run sync:exports` so the new modules get export entries.
 
 A glyph with any solid body ships as a `Filled` and `Outlined` pair; a line-only glyph ships
-once, with no suffix. Original path data only: do not copy another icon set's paths.
+once, with no suffix. Draw anything that encloses an area with a solid body, so it gets both. Original path data only: do not copy another icon set's paths.
 
 ## Tests
 

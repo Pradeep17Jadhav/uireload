@@ -1,0 +1,75 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as StepCardsStories from "./step-cards.stories";
+
+<Meta of={StepCardsStories} />
+
+# StepCards
+
+```tsx
+import { StepCards } from "uireload/components/step-cards";
+```
+
+How something works, in numbered cards.
+
+A secondary component, built on `Tile` and `Text`.
+
+## Usage
+
+```tsx
+<StepCards
+  items={[
+    { title: "Download and open", description: "One file, no account." },
+    { title: "Pick a shortcut", description: "Hold it to talk." },
+    { title: "Start talking", description: "The text appears where you were typing." },
+  ]}
+/>
+```
+
+- `items` is the steps in order: a `title`, and an optional `description`, `icon` and `id`.
+- `columns` is the most to show, 3 by default. The list uses fewer when a card would get narrower than `--uir-step-cards-item-min`.
+- `start` is the first number, for a sequence that carries on from another list.
+- This explains a process. To move someone through one, use `Stepper`.
+
+## Examples
+
+### Default
+
+<Canvas of={StepCardsStories.Default} />
+
+### With icons
+
+<Canvas of={StepCardsStories.WithIcons} />
+
+### Continued
+
+<Canvas of={StepCardsStories.Continued} />
+
+### Two columns
+
+<Canvas of={StepCardsStories.TwoColumns} />
+
+## Props
+
+<ArgTypes of={StepCardsStories} />
+
+## Styling
+
+Every part has a stable class and a matching `classNames` key:
+
+- `root` — `.uir-step-cards`
+- `item` — `.uir-step-cards__item`
+- `body` — `.uir-step-cards__body`
+- `marker` — `.uir-step-cards__marker`
+- `number` — `.uir-step-cards__number`
+- `icon` — `.uir-step-cards__icon`
+- `title` — `.uir-step-cards__title`
+- `description` — `.uir-step-cards__description`
+
+State is exposed as `data-columns`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-step-cards-gap`, `--uir-step-cards-item-min`, `--uir-step-cards-number-color`.
+
+## Accessibility
+
+- An `<ol>`, so the order and the count come from the list. The drawn numbers are `aria-hidden`, so they are not read twice.
+- Each title is a heading, `h3` by default. Change the rank with `titleAs`.

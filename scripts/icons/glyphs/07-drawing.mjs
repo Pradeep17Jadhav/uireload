@@ -1,5 +1,5 @@
 /** Chart drawing tools and trading. */
-import { F, K, L, S, circle, dot, ellipse, g, head, line, poly, polygon, rect } from "../lib.mjs";
+import { F, K, L, S, circle, dot, ellipse, g, line, poly, polygon, rect } from "../lib.mjs";
 
 const handle = (x, y) => F(dot(x, y, 1.9));
 
@@ -20,27 +20,26 @@ export default [
     []
   ),
   g("ShapeRectangle", [L(rect(5, 6, 14, 12, 0.5)), handle(5, 6), handle(19, 18)], ["CropDin"]),
-  /* Plain shapes for a shape picker: outline only, no drag handles. */
-  g("ShapeLine", [L(line(4.5, 19.5, 19.5, 4.5))], []),
-  g("ShapeArrow", [L(line(4.5, 19.5, 19.5, 4.5)), L(head(19.5, 4.5, -45, 7))], []),
-  g("ShapeRoundedRectangle", [L(rect(3, 5.5, 18, 13, 4))], []),
-  g("ShapeEllipse", [L(ellipse(12, 12, 9, 6))], []),
-  g("ShapeTriangle", [L(poly(12, 4, 21, 19.6, 3, 19.6))], ["ChangeHistory"]),
+  /* Plain shapes for a shape picker, without the drag handles of the drawing tools above. */
+  g("DiagonalLine", [L(line(4.5, 19.5, 19.5, 4.5))], []),
+  g("RoundedRectangle", [S(rect(3, 5.5, 18, 13, 4))], []),
+  g("Ellipse", [S(ellipse(12, 12, 9, 6))], []),
+  g("Triangle", [S(poly(12, 4, 21, 19.6, 3, 19.6))], ["ChangeHistory"]),
   g(
-    "ShapeHeart",
-    [L("M12 20C6.4 16 3 12.9 3 8.8a4.7 4.7 0 0 1 9-2a4.7 4.7 0 0 1 9 2C21 12.9 17.6 16 12 20Z")],
+    "Heart",
+    [S("M12 20C6.4 16 3 12.9 3 8.8a4.7 4.7 0 0 1 9-2a4.7 4.7 0 0 1 9 2C21 12.9 17.6 16 12 20Z")],
     []
   ),
-  g("ShapeZigzag", [L(line(3, 15.5, 7.5, 8.5, 12, 15.5, 16.5, 8.5, 21, 15.5))], []),
-  g("ShapeHexagon", [L(polygon(6, 12, 12, 9.25, 0))], ["Hexagon"]),
-  g("ShapePentagon", [L(polygon(5, 12, 12.9, 9.4))], ["Pentagon"]),
-  g("ShapeSemicircle", [L("M3 16.5a9 9 0 0 1 18 0Z")], []),
+  g("Zigzag", [L(line(3, 15.5, 7.5, 8.5, 12, 15.5, 16.5, 8.5, 21, 15.5))], []),
+  g("Hexagon", [S(polygon(6, 12, 12, 9.25, 0))], ["Hexagon"]),
+  g("Pentagon", [S(polygon(5, 12, 12.9, 9.4))], ["Pentagon"]),
+  g("Semicircle", [S("M3 16.5a9 9 0 0 1 18 0Z")], []),
   g(
-    "ShapeCube",
-    [L(polygon(6, 12, 12, 9)), L(line(4.21, 7.5, 12, 12, 19.79, 7.5)), L(line(12, 12, 12, 21))],
+    "Cube",
+    [S(polygon(6, 12, 12, 9)), K(line(4.21, 7.5, 12, 12, 19.79, 7.5)), K(line(12, 12, 12, 21))],
     []
   ),
-  g("ShapeCylinder", [L(ellipse(12, 6, 7, 2.8)), L("M5 6v12a7 2.8 0 0 0 14 0V6")], []),
+  g("Cylinder", [S("M5 6a7 2.8 0 0 1 14 0v12a7 2.8 0 0 1-14 0Z"), K("M5 6a7 2.8 0 0 0 14 0")], []),
   g(
     "Polyline",
     [L(line(4, 16, 8, 11, 12, 14, 16, 7, 20, 11)), handle(4, 16), handle(12, 14), handle(20, 11)],

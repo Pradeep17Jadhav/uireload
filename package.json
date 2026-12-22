@@ -1,7 +1,7 @@
 {
   "name": "uireload",
   "version": "0.5.0",
-  "description": "Accessible, themeable React components and icons with no runtime dependencies: 44 components, 657 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
+  "description": "Accessible, themeable React components and icons with no runtime dependencies: 54 components, 666 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",
     "react-components",
@@ -69,6 +69,16 @@
         "default": "./dist/components/accordion/index.cjs"
       }
     },
+    "./components/action-card": {
+      "import": {
+        "types": "./dist/components/action-card/index.d.ts",
+        "default": "./dist/components/action-card/index.js"
+      },
+      "require": {
+        "types": "./dist/components/action-card/index.d.cts",
+        "default": "./dist/components/action-card/index.cjs"
+      }
+    },
     "./components/alert": {
       "import": {
         "types": "./dist/components/alert/index.d.ts",
@@ -117,6 +127,26 @@
       "require": {
         "types": "./dist/components/calendar/index.d.cts",
         "default": "./dist/components/calendar/index.cjs"
+      }
+    },
+    "./components/call-to-action": {
+      "import": {
+        "types": "./dist/components/call-to-action/index.d.ts",
+        "default": "./dist/components/call-to-action/index.js"
+      },
+      "require": {
+        "types": "./dist/components/call-to-action/index.d.cts",
+        "default": "./dist/components/call-to-action/index.cjs"
+      }
+    },
+    "./components/check-list": {
+      "import": {
+        "types": "./dist/components/check-list/index.d.ts",
+        "default": "./dist/components/check-list/index.js"
+      },
+      "require": {
+        "types": "./dist/components/check-list/index.d.cts",
+        "default": "./dist/components/check-list/index.cjs"
       }
     },
     "./components/checkbox": {
@@ -209,6 +239,26 @@
         "default": "./dist/components/drawer/index.cjs"
       }
     },
+    "./components/feature-list": {
+      "import": {
+        "types": "./dist/components/feature-list/index.d.ts",
+        "default": "./dist/components/feature-list/index.js"
+      },
+      "require": {
+        "types": "./dist/components/feature-list/index.d.cts",
+        "default": "./dist/components/feature-list/index.cjs"
+      }
+    },
+    "./components/filter-bar": {
+      "import": {
+        "types": "./dist/components/filter-bar/index.d.ts",
+        "default": "./dist/components/filter-bar/index.js"
+      },
+      "require": {
+        "types": "./dist/components/filter-bar/index.d.cts",
+        "default": "./dist/components/filter-bar/index.cjs"
+      }
+    },
     "./components/form-field": {
       "import": {
         "types": "./dist/components/form-field/index.d.ts",
@@ -289,6 +339,16 @@
         "default": "./dist/components/menu/index.cjs"
       }
     },
+    "./components/metric-panel": {
+      "import": {
+        "types": "./dist/components/metric-panel/index.d.ts",
+        "default": "./dist/components/metric-panel/index.js"
+      },
+      "require": {
+        "types": "./dist/components/metric-panel/index.d.cts",
+        "default": "./dist/components/metric-panel/index.cjs"
+      }
+    },
     "./components/month-picker": {
       "import": {
         "types": "./dist/components/month-picker/index.d.ts",
@@ -307,6 +367,16 @@
       "require": {
         "types": "./dist/components/navbar/index.d.cts",
         "default": "./dist/components/navbar/index.cjs"
+      }
+    },
+    "./components/page-footer": {
+      "import": {
+        "types": "./dist/components/page-footer/index.d.ts",
+        "default": "./dist/components/page-footer/index.js"
+      },
+      "require": {
+        "types": "./dist/components/page-footer/index.d.cts",
+        "default": "./dist/components/page-footer/index.cjs"
       }
     },
     "./components/pagination": {
@@ -337,6 +407,16 @@
       "require": {
         "types": "./dist/components/radio-group/index.d.cts",
         "default": "./dist/components/radio-group/index.cjs"
+      }
+    },
+    "./components/section-header": {
+      "import": {
+        "types": "./dist/components/section-header/index.d.ts",
+        "default": "./dist/components/section-header/index.js"
+      },
+      "require": {
+        "types": "./dist/components/section-header/index.d.cts",
+        "default": "./dist/components/section-header/index.cjs"
       }
     },
     "./components/select": {
@@ -397,6 +477,26 @@
       "require": {
         "types": "./dist/components/stack/index.d.cts",
         "default": "./dist/components/stack/index.cjs"
+      }
+    },
+    "./components/stat-group": {
+      "import": {
+        "types": "./dist/components/stat-group/index.d.ts",
+        "default": "./dist/components/stat-group/index.js"
+      },
+      "require": {
+        "types": "./dist/components/stat-group/index.d.cts",
+        "default": "./dist/components/stat-group/index.cjs"
+      }
+    },
+    "./components/step-cards": {
+      "import": {
+        "types": "./dist/components/step-cards/index.d.ts",
+        "default": "./dist/components/step-cards/index.js"
+      },
+      "require": {
+        "types": "./dist/components/step-cards/index.d.cts",
+        "default": "./dist/components/step-cards/index.cjs"
       }
     },
     "./components/stepper": {
@@ -518,6 +618,9 @@
       "components/accordion": [
         "./dist/components/accordion/index.d.ts"
       ],
+      "components/action-card": [
+        "./dist/components/action-card/index.d.ts"
+      ],
       "components/alert": [
         "./dist/components/alert/index.d.ts"
       ],
@@ -532,6 +635,12 @@
       ],
       "components/calendar": [
         "./dist/components/calendar/index.d.ts"
+      ],
+      "components/call-to-action": [
+        "./dist/components/call-to-action/index.d.ts"
+      ],
+      "components/check-list": [
+        "./dist/components/check-list/index.d.ts"
       ],
       "components/checkbox": [
         "./dist/components/checkbox/index.d.ts"
@@ -560,6 +669,12 @@
       "components/drawer": [
         "./dist/components/drawer/index.d.ts"
       ],
+      "components/feature-list": [
+        "./dist/components/feature-list/index.d.ts"
+      ],
+      "components/filter-bar": [
+        "./dist/components/filter-bar/index.d.ts"
+      ],
       "components/form-field": [
         "./dist/components/form-field/index.d.ts"
       ],
@@ -584,11 +699,17 @@
       "components/menu": [
         "./dist/components/menu/index.d.ts"
       ],
+      "components/metric-panel": [
+        "./dist/components/metric-panel/index.d.ts"
+      ],
       "components/month-picker": [
         "./dist/components/month-picker/index.d.ts"
       ],
       "components/navbar": [
         "./dist/components/navbar/index.d.ts"
+      ],
+      "components/page-footer": [
+        "./dist/components/page-footer/index.d.ts"
       ],
       "components/pagination": [
         "./dist/components/pagination/index.d.ts"
@@ -598,6 +719,9 @@
       ],
       "components/radio-group": [
         "./dist/components/radio-group/index.d.ts"
+      ],
+      "components/section-header": [
+        "./dist/components/section-header/index.d.ts"
       ],
       "components/select": [
         "./dist/components/select/index.d.ts"
@@ -616,6 +740,12 @@
       ],
       "components/stack": [
         "./dist/components/stack/index.d.ts"
+      ],
+      "components/stat-group": [
+        "./dist/components/stat-group/index.d.ts"
+      ],
+      "components/step-cards": [
+        "./dist/components/step-cards/index.d.ts"
       ],
       "components/stepper": [
         "./dist/components/stepper/index.d.ts"
@@ -1055,8 +1185,11 @@
       "icons/ChevronsUpDown": [
         "./dist/icons/ChevronsUpDown.d.ts"
       ],
-      "icons/Chrome": [
-        "./dist/icons/Chrome.d.ts"
+      "icons/ChromeFilled": [
+        "./dist/icons/ChromeFilled.d.ts"
+      ],
+      "icons/ChromeOutlined": [
+        "./dist/icons/ChromeOutlined.d.ts"
       ],
       "icons/CircleFilled": [
         "./dist/icons/CircleFilled.d.ts"
@@ -1202,6 +1335,12 @@
       "icons/Crosshair": [
         "./dist/icons/Crosshair.d.ts"
       ],
+      "icons/CubeFilled": [
+        "./dist/icons/CubeFilled.d.ts"
+      ],
+      "icons/CubeOutlined": [
+        "./dist/icons/CubeOutlined.d.ts"
+      ],
       "icons/CurrencyBitcoin": [
         "./dist/icons/CurrencyBitcoin.d.ts"
       ],
@@ -1228,6 +1367,12 @@
       ],
       "icons/CutOutlined": [
         "./dist/icons/CutOutlined.d.ts"
+      ],
+      "icons/CylinderFilled": [
+        "./dist/icons/CylinderFilled.d.ts"
+      ],
+      "icons/CylinderOutlined": [
+        "./dist/icons/CylinderOutlined.d.ts"
       ],
       "icons/DashboardFilled": [
         "./dist/icons/DashboardFilled.d.ts"
@@ -1264,6 +1409,9 @@
       ],
       "icons/DevicesOutlined": [
         "./dist/icons/DevicesOutlined.d.ts"
+      ],
+      "icons/DiagonalLine": [
+        "./dist/icons/DiagonalLine.d.ts"
       ],
       "icons/DiamondFilled": [
         "./dist/icons/DiamondFilled.d.ts"
@@ -1327,6 +1475,12 @@
       ],
       "icons/ElderlyOutlined": [
         "./dist/icons/ElderlyOutlined.d.ts"
+      ],
+      "icons/EllipseFilled": [
+        "./dist/icons/EllipseFilled.d.ts"
+      ],
+      "icons/EllipseOutlined": [
+        "./dist/icons/EllipseOutlined.d.ts"
       ],
       "icons/EmojiFilled": [
         "./dist/icons/EmojiFilled.d.ts"
@@ -1574,11 +1728,23 @@
       "icons/HeadphonesOutlined": [
         "./dist/icons/HeadphonesOutlined.d.ts"
       ],
+      "icons/HeartFilled": [
+        "./dist/icons/HeartFilled.d.ts"
+      ],
+      "icons/HeartOutlined": [
+        "./dist/icons/HeartOutlined.d.ts"
+      ],
       "icons/HelpFilled": [
         "./dist/icons/HelpFilled.d.ts"
       ],
       "icons/HelpOutlined": [
         "./dist/icons/HelpOutlined.d.ts"
+      ],
+      "icons/HexagonFilled": [
+        "./dist/icons/HexagonFilled.d.ts"
+      ],
+      "icons/HexagonOutlined": [
+        "./dist/icons/HexagonOutlined.d.ts"
       ],
       "icons/HikingFilled": [
         "./dist/icons/HikingFilled.d.ts"
@@ -1931,6 +2097,12 @@
       "icons/PenOutlined": [
         "./dist/icons/PenOutlined.d.ts"
       ],
+      "icons/PentagonFilled": [
+        "./dist/icons/PentagonFilled.d.ts"
+      ],
+      "icons/PentagonOutlined": [
+        "./dist/icons/PentagonOutlined.d.ts"
+      ],
       "icons/Percent": [
         "./dist/icons/Percent.d.ts"
       ],
@@ -2090,6 +2262,12 @@
       "icons/RobotOutlined": [
         "./dist/icons/RobotOutlined.d.ts"
       ],
+      "icons/RoundedRectangleFilled": [
+        "./dist/icons/RoundedRectangleFilled.d.ts"
+      ],
+      "icons/RoundedRectangleOutlined": [
+        "./dist/icons/RoundedRectangleOutlined.d.ts"
+      ],
       "icons/RouteFilled": [
         "./dist/icons/RouteFilled.d.ts"
       ],
@@ -2153,6 +2331,12 @@
       "icons/Select": [
         "./dist/icons/Select.d.ts"
       ],
+      "icons/SemicircleFilled": [
+        "./dist/icons/SemicircleFilled.d.ts"
+      ],
+      "icons/SemicircleOutlined": [
+        "./dist/icons/SemicircleOutlined.d.ts"
+      ],
       "icons/SendFilled": [
         "./dist/icons/SendFilled.d.ts"
       ],
@@ -2165,44 +2349,8 @@
       "icons/SettingsOutlined": [
         "./dist/icons/SettingsOutlined.d.ts"
       ],
-      "icons/ShapeArrow": [
-        "./dist/icons/ShapeArrow.d.ts"
-      ],
-      "icons/ShapeCube": [
-        "./dist/icons/ShapeCube.d.ts"
-      ],
-      "icons/ShapeCylinder": [
-        "./dist/icons/ShapeCylinder.d.ts"
-      ],
-      "icons/ShapeEllipse": [
-        "./dist/icons/ShapeEllipse.d.ts"
-      ],
-      "icons/ShapeHeart": [
-        "./dist/icons/ShapeHeart.d.ts"
-      ],
-      "icons/ShapeHexagon": [
-        "./dist/icons/ShapeHexagon.d.ts"
-      ],
-      "icons/ShapeLine": [
-        "./dist/icons/ShapeLine.d.ts"
-      ],
-      "icons/ShapePentagon": [
-        "./dist/icons/ShapePentagon.d.ts"
-      ],
       "icons/ShapeRectangle": [
         "./dist/icons/ShapeRectangle.d.ts"
-      ],
-      "icons/ShapeRoundedRectangle": [
-        "./dist/icons/ShapeRoundedRectangle.d.ts"
-      ],
-      "icons/ShapeSemicircle": [
-        "./dist/icons/ShapeSemicircle.d.ts"
-      ],
-      "icons/ShapeTriangle": [
-        "./dist/icons/ShapeTriangle.d.ts"
-      ],
-      "icons/ShapeZigzag": [
-        "./dist/icons/ShapeZigzag.d.ts"
       ],
       "icons/ShareFilled": [
         "./dist/icons/ShareFilled.d.ts"
@@ -2429,6 +2577,12 @@
       "icons/TrendingUp": [
         "./dist/icons/TrendingUp.d.ts"
       ],
+      "icons/TriangleFilled": [
+        "./dist/icons/TriangleFilled.d.ts"
+      ],
+      "icons/TriangleOutlined": [
+        "./dist/icons/TriangleOutlined.d.ts"
+      ],
       "icons/TrophyFilled": [
         "./dist/icons/TrophyFilled.d.ts"
       ],
@@ -2611,6 +2765,9 @@
       ],
       "icons/WorkOutlined": [
         "./dist/icons/WorkOutlined.d.ts"
+      ],
+      "icons/Zigzag": [
+        "./dist/icons/Zigzag.d.ts"
       ],
       "icons/ZoomIn": [
         "./dist/icons/ZoomIn.d.ts"

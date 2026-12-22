@@ -1,0 +1,177 @@
+/* MetricPanel. A Tile that can carry its tone as a fill. */
+
+@layer uireload.components {
+  .uir-metric-panel.uir-tile {
+    --_ink: var(--uir-text);
+    --_ink-muted: var(--uir-text-muted);
+    --_line: var(--uir-border);
+    --_value-size: var(--uir-font-size-3xl);
+
+    color: var(--_ink);
+  }
+
+  /* The fill is the tone here, so the Tile's edge bar would say it twice. */
+  .uir-metric-panel.uir-tile::before {
+    display: none;
+  }
+
+  .uir-metric-panel.uir-tile[data-size="sm"] {
+    --_value-size: var(--uir-font-size-2xl);
+    --uir-tile-pad: var(--uir-space-16);
+  }
+
+  .uir-metric-panel.uir-tile[data-size="lg"] {
+    --_value-size: calc(var(--uir-font-size-3xl) * 1.375);
+    --uir-tile-pad: var(--uir-space-28);
+  }
+
+  .uir-metric-panel.uir-tile[data-variant="ghost"] {
+    --uir-tile-pad: 0;
+
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .uir-metric-panel.uir-tile[data-variant="soft"] {
+    --_ink: var(--uir-tone-on-soft);
+    --_ink-muted: var(--uir-tone-on-soft);
+    --_line: color-mix(in srgb, var(--uir-tone-on-soft) 20%, transparent);
+
+    background-color: var(--uir-metric-panel-fill, var(--uir-tone-soft));
+    /* A faint edge, because in high contrast the soft fill is the colour of the page. */
+    border-color: color-mix(in srgb, var(--uir-tone-border) 25%, transparent);
+  }
+
+  .uir-metric-panel.uir-tile[data-variant="solid"] {
+    --_ink: var(--uir-tone-contrast);
+    --_ink-muted: var(--uir-tone-contrast);
+    --_line: color-mix(in srgb, var(--uir-tone-contrast) 30%, transparent);
+
+    background-color: var(--uir-metric-panel-fill, var(--uir-tone));
+    border-color: transparent;
+  }
+
+  .uir-metric-panel .uir-metric-panel__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-6);
+    padding: var(--uir-tile-pad);
+  }
+
+  .uir-metric-panel__header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8) var(--uir-space-12);
+    justify-content: space-between;
+  }
+
+  .uir-metric-panel .uir-metric-panel__label.uir-text,
+  .uir-metric-panel .uir-metric-panel__caption.uir-text {
+    color: var(--_ink-muted);
+  }
+
+  .uir-metric-panel .uir-metric-panel__label.uir-text {
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-metric-panel .uir-metric-panel__caption.uir-text {
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-metric-panel__actions {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-8);
+  }
+
+  .uir-metric-panel__figure {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-6) var(--uir-space-12);
+  }
+
+  .uir-metric-panel__value {
+    font-family: var(--uir-font-family-heading);
+    font-size: var(--uir-metric-panel-value-size, var(--_value-size));
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-bold);
+    letter-spacing: var(--uir-heading-letter-spacing);
+    line-height: var(--uir-line-height-tight);
+    overflow-wrap: anywhere;
+  }
+
+  .uir-metric-panel__trend {
+    align-items: center;
+    background-color: var(--uir-tone-soft);
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-tone-on-soft);
+    display: inline-flex;
+    font-size: var(--uir-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+    gap: var(--uir-space-4);
+    line-height: var(--uir-line-height-snug);
+    padding-block: var(--uir-space-2);
+    padding-inline: var(--uir-space-8);
+  }
+
+  .uir-metric-panel__trend[data-direction="down"] .uir-metric-panel__arrow {
+    transform: rotate(180deg);
+  }
+
+  .uir-metric-panel__content {
+    margin-block-start: var(--uir-space-10);
+    min-inline-size: 0;
+  }
+
+  .uir-metric-panel__items {
+    border-block-start: var(--uir-border-width) solid var(--_line);
+    display: grid;
+    gap: var(--uir-space-14) var(--uir-space-20);
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--uir-metric-panel-item-min, var(--uir-size-2xs))), 1fr)
+    );
+    margin: 0;
+    margin-block-start: var(--uir-space-10);
+    padding-block-start: var(--uir-space-14);
+  }
+
+  .uir-metric-panel__item {
+    min-inline-size: 0;
+  }
+
+  .uir-metric-panel__item-label {
+    color: var(--_ink-muted);
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-metric-panel__item-value {
+    font-size: var(--uir-font-size-md);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+    line-height: var(--uir-line-height-snug);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (forced-colors: active) {
+    .uir-metric-panel.uir-tile[data-variant] {
+      --_ink: CanvasText;
+      --_ink-muted: CanvasText;
+      --_line: CanvasText;
+
+      background-color: Canvas;
+      border-color: CanvasText;
+    }
+
+    .uir-metric-panel__trend {
+      background-color: Canvas;
+      border: var(--uir-border-width) solid CanvasText;
+      color: CanvasText;
+    }
+  }
+}

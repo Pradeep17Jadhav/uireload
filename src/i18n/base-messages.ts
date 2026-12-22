@@ -45,6 +45,14 @@ export const BASE_MESSAGES = {
   /** The button that opens a collapsed navbar. Its expanded state is announced separately. */
   "navbar.toggle": "Navigation menu",
 
+  /* Secondary components: the names of controls that have no visible label. */
+  "filterBar.search": "Search",
+  "filterBar.filter": "Filter",
+  "pageFooter.navigation": "Footer",
+  /** Read out before a metric's trend, where a sighted reader sees an arrow. */
+  "metricPanel.up": "Up",
+  "metricPanel.down": "Down",
+
   /* Paging. `common.of` is the only one with a placeholder, and it is composed rather than
      concatenated so a translator can put the count where their language needs it. */
   "common.page": "Page",
@@ -91,6 +99,11 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "common.menu": [],
   "common.mainNavigation": [],
   "navbar.toggle": [],
+  "filterBar.search": [],
+  "filterBar.filter": [],
+  "pageFooter.navigation": [],
+  "metricPanel.up": [],
+  "metricPanel.down": [],
   "common.error": [],
   "common.required": [],
   "common.optional": [],

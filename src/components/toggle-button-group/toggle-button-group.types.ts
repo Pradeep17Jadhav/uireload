@@ -119,4 +119,4 @@ interface MultipleSelectionProps {
  */
 export type ToggleButtonGroupProps = ToggleButtonGroupBaseProps &
   (SingleSelectionProps | MultipleSelectionProps) &
-  Omit<HTMLAttributes<HTMLDivElement>, "children" | "onChange" | "role">;
+  Omit<HTMLAttributes<HTMLDivElement>, "children" | "defaultValue" | "onChange" | "role">;

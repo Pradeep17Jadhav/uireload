@@ -1,0 +1,68 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CheckListStories from "./check-list.stories";
+
+<Meta of={CheckListStories} />
+
+# CheckList
+
+```tsx
+import { CheckList } from "uireload/components/check-list";
+```
+
+Ticked lines that say what is included: a plan's contents, or the small print under a button.
+
+A secondary component, built on `Text`.
+
+## Usage
+
+```tsx
+<CheckList items={["Unlimited dictation", "All 18 tools", "Two devices"]} />
+```
+
+- `items` can be plain strings, or objects with `content` and an optional `description`, `icon` and `id`.
+- `orientation="horizontal"` runs the items along one line that wraps.
+- `columns` is the most to show when vertical, 1 by default. The list uses fewer when a line would get narrower than `--uir-check-list-item-min`.
+- `icon` replaces the tick for every line, and an item's own `icon` for that line.
+- This is text. For boxes a person can tick, use `Checkbox`.
+
+## Examples
+
+### Default
+
+<Canvas of={CheckListStories.Default} />
+
+### With descriptions
+
+<Canvas of={CheckListStories.WithDescriptions} />
+
+### Horizontal
+
+<Canvas of={CheckListStories.Horizontal} />
+
+### Custom icon
+
+<Canvas of={CheckListStories.CustomIcon} />
+
+## Props
+
+<ArgTypes of={CheckListStories} />
+
+## Styling
+
+Every part has a stable class and a matching `classNames` key:
+
+- `root` — `.uir-check-list`
+- `item` — `.uir-check-list__item`
+- `icon` — `.uir-check-list__icon`
+- `copy` — `.uir-check-list__copy`
+- `content` — `.uir-check-list__content`
+- `description` — `.uir-check-list__description`
+
+State is exposed as `data-orientation`, `data-columns`, `data-size`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-check-list-gap`, `--uir-check-list-icon-color`, `--uir-check-list-item-min`.
+
+## Accessibility
+
+- A `<ul>`, so a screen reader says how many lines there are.
+- The tick is `aria-hidden`. A line that is _not_ included must say so in words, not only with another icon.

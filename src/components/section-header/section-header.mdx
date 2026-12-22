@@ -1,0 +1,76 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SectionHeaderStories from "./section-header.stories";
+
+<Meta of={SectionHeaderStories} />
+
+# SectionHeader
+
+```tsx
+import { SectionHeader } from "uireload/components/section-header";
+```
+
+The eyebrow, heading, description and actions that open a section.
+
+A secondary component, built on `Text`.
+
+## Usage
+
+```tsx
+<section aria-labelledby="orders">
+  <SectionHeader
+    titleId="orders"
+    layout="split"
+    title="Recent orders"
+    description="Everything from the last 30 days."
+    actions={<Button size="sm">View all</Button>}
+  />
+</section>
+```
+
+- `title` is required. `eyebrow`, `description` and `actions` leave no element behind when they are empty.
+- `titleAs` is the heading's element, `h2` by default. Pick the rank from the page outline and the look from `size`: the two are separate on purpose.
+- `size` is `sm`, `md` or `lg`. `lg` grows with the screen and suits the top of a marketing page.
+- `layout="split"` puts the actions at the end of the row from 600px up, and under the text below that. It is always start-aligned.
+- `titleId` puts an `id` on the heading, for a section's `aria-labelledby`.
+
+## Examples
+
+### Default
+
+<Canvas of={SectionHeaderStories.Default} />
+
+### Centered
+
+<Canvas of={SectionHeaderStories.Centered} />
+
+### Split
+
+<Canvas of={SectionHeaderStories.Split} />
+
+### Sizes
+
+<Canvas of={SectionHeaderStories.Sizes} />
+
+## Props
+
+<ArgTypes of={SectionHeaderStories} />
+
+## Styling
+
+Every part has a stable class and a matching `classNames` key:
+
+- `root` — `.uir-section-header`
+- `copy` — `.uir-section-header__copy`
+- `eyebrow` — `.uir-section-header__eyebrow`
+- `title` — `.uir-section-header__title`
+- `description` — `.uir-section-header__description`
+- `actions` — `.uir-section-header__actions`
+
+State is exposed as `data-size`, `data-align`, `data-layout`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-section-header-eyebrow`, `--uir-section-header-measure`, `--uir-section-header-title-size`.
+
+## Accessibility
+
+- The title is a real heading. The eyebrow is a paragraph, so it does not add a rank to the outline.
+- The root is a `<div>` with no role. Wrap it in a `<section>` with `aria-labelledby` if the section should be a landmark.

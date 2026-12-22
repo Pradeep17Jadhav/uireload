@@ -1,0 +1,96 @@
+/*
+ * FilterBar. The options are a ToggleButtonGroup with its segmented track taken away: separate pills
+ * wrap onto a second line on a phone, which a joined track cannot do.
+ */
+
+@layer uireload.components {
+  .uir-filter-bar {
+    align-items: center;
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-12);
+  }
+
+  /* Its own row on a phone; beside the pills once both fit. */
+  .uir-filter-bar .uir-filter-bar__search.uir-textbox {
+    flex: 1 1 var(--uir-filter-bar-search-width, var(--uir-size-md));
+    inline-size: auto;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-filter-bar .uir-filter-bar__options {
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .uir-filter-bar .uir-filter-bar__options > .uir-filter-bar__option.uir-button {
+    background-color: var(--uir-surface-raised);
+    border: var(--uir-control-border-width) solid var(--uir-border);
+    border-radius: var(--uir-filter-bar-pill-radius, var(--uir-radius-pill));
+    min-block-size: calc(var(--_segment) - var(--uir-space-4));
+  }
+
+  .uir-filter-bar .uir-filter-bar__options > .uir-filter-bar__option.uir-button[data-pressed],
+  .uir-filter-bar
+    .uir-filter-bar__options
+    > .uir-filter-bar__option.uir-button[data-pressed]:not([data-disabled]):hover {
+    background-color: var(--uir-tone-soft);
+    border-color: var(--uir-tone-border);
+    box-shadow: none;
+    color: var(--uir-tone-on-soft);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-filter-bar
+      .uir-filter-bar__options
+      > .uir-filter-bar__option.uir-button:not([data-disabled], [data-pressed]):hover {
+      background-color: var(--uir-surface-raised);
+      border-color: var(--uir-border-strong);
+    }
+  }
+
+  /* Nothing clips a pill, so its ring can sit outside like any other button's. */
+  .uir-filter-bar .uir-filter-bar__options > .uir-filter-bar__option.uir-button:focus-visible {
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-filter-bar__end {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-12);
+    margin-inline-start: auto;
+  }
+
+  .uir-filter-bar__status {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .uir-filter-bar__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+  }
+
+  @media (forced-colors: active) {
+    .uir-filter-bar .uir-filter-bar__options > .uir-filter-bar__option.uir-button[data-pressed] {
+      background-color: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

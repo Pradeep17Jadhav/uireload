@@ -16,7 +16,7 @@ on a new design, added `classNames` for every part, and raised coverage threshol
 
 ## Done: 0.5.0, page-level pieces
 
-0.5.0 has 44 components and 657 icon modules. It fixes system dark mode and adds what a whole page needs around the
+0.5.0 has 44 components and 666 icon modules. It fixes system dark mode and adds what a whole page needs around the
 components: a Navbar that collapses, `useColorScheme`, `uireload/baseline.css` and `Container`.
 
 ## Now: migrate the two applications
@@ -37,6 +37,11 @@ components: a Navbar that collapses, `useColorScheme`, `uireload/baseline.css` a
 | Virtualised `List` / `Table` body                    | Only when a consumer's row count makes rendering every row measurable.              |
 | Responsive `spacing` / `direction` on Grid and Stack | Per-breakpoint objects, if inline media queries in consumers keep appearing.        |
 | `Autocomplete` with chips (multi-value)              | `Combobox` is single-value; multi-value selection uses `Select multiple` for now.   |
+
+## Secondary components
+
+`[Unreleased]` adds the first 10. Suggestions for the next ones, in order, with the reason for each, are in
+[`secondary-components.md`](./secondary-components.md).
 
 ## Deferred by design
 

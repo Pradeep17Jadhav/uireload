@@ -44,6 +44,8 @@ export {
 export { partProps, type PartClassNames, type PartSlotProps } from "./slots";
 export { useDefaultProps, getDefaultsContext, type DefaultsMap } from "./defaults";
 export { statusGlyph } from "./status-icon";
+export { glyph, type GlyphName } from "./glyphs";
+export { isRenderable } from "./renderable";
 export { getFieldContext, useFieldContext, useSafeId, type FieldContextValue } from "./field";
 export {
   addDays,

@@ -1,0 +1,86 @@
+/* StepCards. */
+
+@layer uireload.components {
+  .uir-step-cards {
+    --_columns: 1;
+    /* Resolved here, because each Tile sets its own tone for everything below it. */
+    --_tint: var(--uir-step-cards-number-color, var(--uir-tone-text));
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: grid;
+    gap: var(--uir-step-cards-gap, var(--uir-space-16));
+    /*
+     * As many columns as fit, never more than `columns`: a column is at least the readable minimum,
+     * and at least its share of the row, so there is no room for one too many. It follows the width
+     * of the list, not of the screen, with no media query.
+     */
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(
+          100%,
+          max(
+            var(--uir-step-cards-item-min, calc(var(--uir-size-xs) * 1.25)),
+            (100% - (var(--_columns) - 1) * var(--uir-step-cards-gap, var(--uir-space-16))) /
+              var(--_columns)
+          )
+        ),
+        1fr
+      )
+    );
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .uir-step-cards[data-columns="2"] {
+    --_columns: 2;
+  }
+
+  .uir-step-cards[data-columns="3"] {
+    --_columns: 3;
+  }
+
+  .uir-step-cards[data-columns="4"] {
+    --_columns: 4;
+  }
+
+  .uir-step-cards__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-6);
+  }
+
+  .uir-step-cards__marker {
+    align-items: center;
+    color: var(--_tint);
+    display: flex;
+    justify-content: space-between;
+    margin-block-end: var(--uir-space-10);
+  }
+
+  .uir-step-cards__number {
+    font-family: var(--uir-font-family-mono);
+    font-size: var(--uir-font-size-sm);
+    font-weight: var(--uir-font-weight-semibold);
+    letter-spacing: var(--uir-letter-spacing-wide);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-step-cards__icon {
+    display: inline-flex;
+    font-size: var(--uir-font-size-xl);
+  }
+
+  .uir-step-cards .uir-step-cards__description.uir-text {
+    font-size: var(--uir-font-size-sm);
+    text-wrap: pretty;
+  }
+
+  @media (forced-colors: active) {
+    .uir-step-cards__marker {
+      color: CanvasText;
+    }
+  }
+}

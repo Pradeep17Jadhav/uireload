@@ -1,0 +1,94 @@
+/* SectionHeader. */
+
+@layer uireload.components {
+  .uir-section-header {
+    --_title-size: var(--uir-font-size-2xl);
+    --_description-size: var(--uir-font-size-md);
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-20);
+    min-inline-size: 0;
+  }
+
+  .uir-section-header[data-size="sm"] {
+    --_title-size: var(--uir-font-size-lg);
+    --_description-size: var(--uir-font-size-sm);
+
+    gap: var(--uir-space-14);
+  }
+
+  .uir-section-header[data-size="lg"] {
+    /* Grows with the screen, between the largest heading step and a third more. */
+    --_title-size: clamp(var(--uir-font-size-3xl), 4.5vw, calc(var(--uir-font-size-3xl) * 1.375));
+    --_description-size: var(--uir-font-size-lg);
+
+    gap: var(--uir-space-28);
+  }
+
+  .uir-section-header__copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-8);
+    min-inline-size: 0;
+  }
+
+  .uir-section-header[data-size="lg"] .uir-section-header__copy {
+    gap: var(--uir-space-14);
+  }
+
+  .uir-section-header[data-align="center"],
+  .uir-section-header[data-align="center"] .uir-section-header__copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .uir-section-header .uir-section-header__eyebrow.uir-text {
+    color: var(--uir-section-header-eyebrow, var(--uir-tone-text));
+    text-align: inherit;
+  }
+
+  .uir-section-header .uir-section-header__title.uir-text {
+    font-family: var(--uir-font-family-heading);
+    font-size: var(--uir-section-header-title-size, var(--_title-size));
+    font-weight: var(--uir-font-weight-bold);
+    letter-spacing: var(--uir-heading-letter-spacing);
+    line-height: var(--uir-line-height-tight);
+    text-align: inherit;
+    text-wrap: balance;
+  }
+
+  .uir-section-header .uir-section-header__description.uir-text {
+    font-size: var(--_description-size);
+    /* Long lines are hard to track back from, however wide the section is. */
+    max-inline-size: var(--uir-section-header-measure, calc(var(--uir-measure) * 1.4));
+    text-align: inherit;
+    text-wrap: pretty;
+  }
+
+  .uir-section-header__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-12);
+  }
+
+  .uir-section-header[data-align="center"] .uir-section-header__actions {
+    justify-content: center;
+  }
+
+  @media (min-width: 600px) {
+    .uir-section-header[data-layout="split"] {
+      align-items: flex-end;
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    .uir-section-header[data-layout="split"] .uir-section-header__actions {
+      flex: none;
+      max-inline-size: 50%;
+    }
+  }
+}

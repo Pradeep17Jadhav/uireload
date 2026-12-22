@@ -1,0 +1,75 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CallToActionStories from "./call-to-action.stories";
+
+<Meta of={CallToActionStories} />
+
+# CallToAction
+
+```tsx
+import { CallToAction } from "uireload/components/call-to-action";
+```
+
+The band that asks for the next step.
+
+A secondary component, built on `Tile` and `SectionHeader`.
+
+## Usage
+
+```tsx
+<CallToAction
+  title="Try it on your next email"
+  description="Download it, hold the shortcut and say what you want to write."
+  actions={
+    <Button variant="solid" tone="primary">
+      Download
+    </Button>
+  }
+  footnote="No account needed"
+/>
+```
+
+- `title` is required. `eyebrow`, `description`, `actions` and `footnote` leave no element behind when they are empty.
+- `layout` is `stacked` (the default), centred, or `split`, with the actions at the end of the row from 600px up.
+- `variant` is how much the band stands out: `ghost`, `outline`, `soft` (the default) or `solid`. On `solid`, use buttons that show against the fill, such as `variant="soft"`.
+- One per page is usually enough.
+
+## Examples
+
+### Default
+
+<Canvas of={CallToActionStories.Default} />
+
+### Split
+
+<Canvas of={CallToActionStories.Split} />
+
+### With footnote
+
+<Canvas of={CallToActionStories.WithFootnote} />
+
+### Variants
+
+<Canvas of={CallToActionStories.Variants} />
+
+## Props
+
+<ArgTypes of={CallToActionStories} />
+
+## Styling
+
+Every part has a stable class and a matching `classNames` key:
+
+- `root` — `.uir-call-to-action`
+- `body` — `.uir-call-to-action__body`
+- `header` — `.uir-call-to-action__header`
+- `footnote` — `.uir-call-to-action__footnote`
+
+State is exposed as `data-layout`, `data-variant`, `data-size`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-call-to-action-fill`, `--uir-call-to-action-pad-block`, `--uir-call-to-action-pad-inline`, `--uir-call-to-action-radius`.
+
+## Accessibility
+
+- A `<section>` named by its title, so it is a landmark. Pass `aria-label` or `aria-labelledby` to name it differently.
+- The title is a heading, `h2` by default. Change the rank with `titleAs`.
+- Text on each fill uses the tone's own contrast colour.

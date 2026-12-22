@@ -54,7 +54,7 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ["Introduction", "Foundations", "Components"],
+        order: ["Introduction", "Foundations", "Components", "Secondary components"],
       },
     },
   },

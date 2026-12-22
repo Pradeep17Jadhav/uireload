@@ -1,0 +1,126 @@
+# uireload (UIReload) - AI agent guide
+
+> Clean, accessible React component library. No runtime dependencies besides React.
+> Package: `uireload` (React >=18.2). ESM/CJS, tree-shakeable (`sideEffects:false`).
+> Source of truth for API details: TypeScript types/JSDoc in published `.d.ts` (and source in repo).
+
+## Use this first
+
+- Prefer importing from `uireload` or per-component subpaths: `import { Button } from "uireload/components/button";`
+- Always load styles once in app root: `import "uireload/styles.css";`
+- Types are the contract. Most props have JSDoc + `@default` in `*.types.ts`; use IDE/LSP hover/autocomplete.
+- No `sx`/CSS-in-JS/theme provider. Theming is CSS custom properties (`--uir-*`) via `createTheme()` or plain CSS.
+- `UIReloadConfigProvider` sets default *props* only (not theme): `<UIReloadConfigProvider defaults={{ Button: { variant: "solid" } }}>`.
+
+## Core conventions (apply across components)
+
+- **Visual props:** `variant` = emphasis (`ghost | outline | soft | solid`), `tone` = intent (`primary | secondary | success | warning | danger | info | neutral`), `size` = `sm | md | lg` (where supported).
+- **Common props:** `className`, `style` on root; `ref` forwarded to the relevant root/control element.
+- **Slots/parts styling:** many components expose `classNames` and/or `slotProps` keyed by part names (e.g. Button parts: `root,label,startIcon,endIcon,loading`). Stable classes follow `uir-<component>` / `uir-<component>__<part>`; state uses `data-*` attributes.
+- **Polymorphic rendering:** components that can render as another element/component accept `as` (e.g. Button, Link, Text, Box, Grid, Stack, Table, Tile, IconButton, List). Native attributes of the chosen element are forwarded.
+- **Controlled/uncontrolled:** stateful controls generally support `value` + `onChange` and/or `defaultValue`/`defaultOpen`/`defaultChecked` style props. Check the specific component type.
+- **Forms:** `Textbox`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `DateField`, `MonthPicker`, `Combobox` integrate with labels/form semantics; use `FormField`/`Label`/`HelperText` when composing custom fields.
+- **Accessibility:** components follow WAI-ARIA APG patterns where applicable. Prefer semantic props (`label`, `aria-*`, `title` for icon-only actions) over visual-only usage.
+
+## Quick import patterns
+
+```tsx
+import "uireload/styles.css";
+import { Button, Textbox, Select, Dialog } from "uireload";
+
+// or per component (preferred for clarity/tree-shaking boundaries)
+import { Button } from "uireload/components/button";
+import Add from "uireload/icons/Add";
+
+<Button variant="solid" tone="primary" startIcon={<Add />}>Save</Button>
+<Textbox label="Name" value={name} onChange={(v) => setName(v)} />
+```
+
+## Component selection guide (use when)
+
+### Actions
+- `Button`: trigger an action. Supports `variant/tone/size`, icons, loading, `fullWidth`, `as`/`href` (renders link when appropriate).
+- `IconButton`: icon-only action button; requires accessible name (`aria-label`/`title` pattern as documented by type).
+- `ToggleButton`: pressed/not-pressed button (two-state).
+- `ToggleButtonGroup`: grouped toggle buttons; single or multiple selection.
+- `Link`: real anchor (`<a>`) with tone/underline/external-link handling.
+
+### Forms / inputs
+- `Textbox`: single-line or multiline text input with label/description/adornments/counter.
+- `Select`: choose option(s) from a listbox popup (button trigger). Use for predefined options; supports groups, single/multiple.
+- `Combobox`: editable text input that filters/options-searches (autocomplete/typeahead/async search patterns).
+- `Checkbox`: form boolean / mixed state (`checked`/`indeterminate` semantics per type). Takes effect on submit.
+- `RadioGroup`: choose exactly one option from a small set.
+- `Switch`: immediate on/off setting (not a submit-later form checkbox).
+- `Slider`: pick numeric value/range by pointer or keyboard; supports marks/steps/range.
+- `FormField`, `Label`, `HelperText`: compose accessible label/description/error wiring for controls.
+
+### Dates (native Date/Intl, no date library)
+- `DateField`: typed date input with calendar popup; ISO string values.
+- `Calendar`: inline calendar/month grid for day/month selection.
+- `MonthPicker`: month+year picker (month granularity).
+
+### Overlays / menus
+- `Dialog` (+ `DialogTitle`, `DialogContent`, `DialogActions`): modal interruption/confirmation/form; focus trap + scroll lock. Use `urgency="alert"` only for urgent destructive confirmations (alertdialog semantics).
+- `Drawer`: edge panel (modal or non-modal depending on props).
+- `Popover`: anchored positioned surface for supplementary content/small forms.
+- `Menu`: action menu (`role="menu"`) for commands, not value selection.
+- `Tooltip`: short hover/focus description (not interactive content).
+- `Snackbar`: transient viewport message in live region.
+
+### Display / feedback
+- `Text`: typography roles/headings/body/truncation/clamping.
+- `Alert`: persistent status message (tone/variant, dismissible).
+- `Avatar`: image/initials/icon with fallback.
+- `Chip`: compact label/tag; selectable/removable/clickable depending on props.
+- `Divider`: visual/semantic separator.
+- `Skeleton`: loading placeholder shaped like content.
+- `Spinner`: indeterminate busy indicator (unknown duration/progress).
+- `Loader`: determinate or indeterminate progress bar (measurable work when value known).
+- `Tile`: raised/grouping surface.
+- `Icon`: SVG wrapper; `createIcon` for custom glyph components.
+
+### Data / lists / tables
+- `Table` (+ `TableHead`, `TableBody`, `TableFoot`, `TableRow`, `TableCell`, `TableContainer`, `TableSortLabel`): styled native table; sticky/sort patterns as supported.
+- `List` (+ `ListItem`, `ListItemButton`, `ListItemIcon`, `ListItemText`, `ListSubheader`): plain/interactive/selectable lists.
+
+### Layout
+- `Grid`: responsive 12-column grid (`container`/item props as typed).
+- `Stack`: 1D flex layout with gap/dividers.
+- `Container`: centered max-width page content.
+- `Box`: small layout/style shorthands (`p/m/gap/display/...`); escape hatch is `style`/class, no runtime style engine.
+- `Collapse`: animated show/hide.
+
+### Navigation
+- `Navbar`: navigation landmark/app bar.
+- `TabBar`: tabs (`role="tablist"`) with APG keyboard behavior.
+- `Pagination`: page navigation with current-page announcement.
+- `Stepper`: progress sequence.
+- `Accordion`: expandable sections (single or multiple).
+
+### Icons
+- 600+ icons as individual modules: `import Search from "uireload/icons/Search";`
+- Per-icon import keeps bundles small. Pass `title` when icon is the sole accessible content.
+
+## Theming and config
+
+- Color scheme: set `data-uir-scheme="light"|"dark"|"high-contrast"` on `<html>` (or let system decide). `useColorScheme()` + `colorSchemeScript()` help with persisted toggling / no-flash.
+- Density: `data-uir-density="compact"|"comfortable"`.
+- Tokens: override `--uir-*` CSS vars in CSS. `createTheme()` generates token declarations/css/style objects.
+- Direction/i18n: RTL supported; locale/messages utilities exported (`formatMessage`, `resolveMessage`, `BASE_MESSAGES`, etc.).
+
+## Decision notes (common mistakes)
+
+- Use `Select` for choosing from known options; `Combobox` when user can type/filter/search; `Menu` for actions.
+- Use `Switch` for immediate effect; `Checkbox` for form-submitted choice.
+- Use `Spinner` for unknown progress; `Loader` for measurable/known progress.
+- Use `Dialog` for modal blocking tasks; `Drawer` for edge panel; `Popover` for anchored non-modal surface.
+- Do not add `sx`/theme-provider patterns; use `className`, `style`, `classNames`, `slotProps`, and `--uir-*` tokens.
+- For icon-only controls, provide an accessible name.
+
+## Where to look for full details
+
+- Types/JSDoc: `uireload/src/index.ts`, `uireload/src/types.ts`, `uireload/src/foundations.ts`, `uireload/src/components/*/*.types.ts`
+- Per-component behavior/keyboard/CSS contract: `uireload/src/components/*/README.md` (repo)
+- Theming/customization: `uireload/docs/theming.md`, `uireload/docs/customizing.md`
+- Examples: `uireload/src/components/*/*.stories.tsx`, tests

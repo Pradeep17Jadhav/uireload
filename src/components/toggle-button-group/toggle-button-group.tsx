@@ -21,7 +21,14 @@
  * selection, so individually-tabbable pressed buttons are the right answer there.
  */
 
-import { Children, isValidElement, useEffect, useRef, type ReactElement } from "react";
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  useEffect,
+  useRef,
+  type ReactElement,
+} from "react";
 import {
   composeHandlers,
   composeRefs,
@@ -184,7 +191,7 @@ export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
   /*
    * Members must be `ToggleButton` elements passed directly.
    *
-   * The group rebuilds each member rather than rendering `children` as-is, so it needs
+   * The group adds selection props to each member rather than rendering `children` as-is, so it needs
    * each member's `value` — which only a `ToggleButton` prop can supply. A child that is
    * a *component* (`<Members />`) or a fragment wraps the real buttons one level deeper,
    * and this collapses them into a single valueless button with an empty label. That is
@@ -258,6 +265,8 @@ export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
            * ignored rather than merged, which would let the two disagree.
            */
           pressed: isPressed(value),
+          defaultPressed: undefined,
+          onPressedChange: undefined,
           disabled: disabled || child.props.disabled,
           "data-uir-value": value,
           // Read back by `useRovingFocus`'s `onNavigate`, and by consumer CSS to style
@@ -285,6 +294,13 @@ export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
           }
           select(value);
         }, child.props.onClick);
+
+        /*
+         * Cloned, so everything else the member was given survives: `className`, `style`, `ref`,
+         * `aria-label`, `startIcon`, `data-*`. An icon-only segment takes its name from `aria-label`,
+         * so dropping these left it with no accessible name at all.
+         */
+        if (child.type === ToggleButton) return cloneElement(child, overrides);
 
         return (
           <ToggleButton key={child.key ?? value ?? index} {...overrides} ref={undefined}>
