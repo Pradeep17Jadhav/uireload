@@ -13,6 +13,7 @@ import {
 import {
   cx,
   glyph,
+  idPart,
   isRenderable,
   partProps,
   Portal,
@@ -206,7 +207,7 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
     const isCurrent = item.id === current;
     const isOpen = isParent && !iconOnly && expanded.includes(item.id);
     const disabled = item.disabled === true;
-    const listId = `${id}-${item.id}`;
+    const listId = `${id}-${idPart(item.id)}`;
 
     const content = (
       <>
@@ -407,7 +408,7 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
     }
     if (!isGroup(entry)) return renderItem(entry, 0, false);
 
-    const labelId = `${id}-${entry.id}-label`;
+    const labelId = `${id}-${idPart(entry.id)}-label`;
     const open = entry.collapsible !== true || collapsed || expanded.includes(entry.id);
     const heading = partProps(
       "group-label",
@@ -504,6 +505,12 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
                 }
               }}
               onPointerLeave={hideTip}
+              onFocus={(event) => {
+                if (collapsed && event.currentTarget.matches(":focus-visible")) {
+                  showTip(event.currentTarget, collapseName);
+                }
+              }}
+              onBlur={hideTip}
             >
               <span className="uir-side-nav__icon" aria-hidden="true">
                 {glyph("sidebar-toggle")}

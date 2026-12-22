@@ -216,12 +216,16 @@ export function computeOverlayPosition({
     return { top: anchorRect.top, left };
   };
 
-  /** Does a candidate stay inside the viewport on both axes? */
-  const fits = ({ top, left }: { top: number; left: number }): boolean =>
-    top >= viewportPadding &&
-    left >= viewportPadding &&
-    top + surfaceHeight <= viewportHeight - viewportPadding &&
-    left + surfaceWidth <= viewportWidth - viewportPadding;
+  /**
+   * Does a candidate stay inside the viewport on the axis the side is on?
+   *
+   * The cross axis is left out on purpose. It is the same for both sides, so a flip cannot mend it: the
+   * clamp below does. Testing it too meant a wide surface near the bottom edge never opened upwards.
+   */
+  const fits = (at: PhysicalSide, { top, left }: { top: number; left: number }): boolean =>
+    at === "top" || at === "bottom"
+      ? top >= viewportPadding && top + surfaceHeight <= viewportHeight - viewportPadding
+      : left >= viewportPadding && left + surfaceWidth <= viewportWidth - viewportPadding;
 
   let side = requested;
   let position = candidate(requested);
@@ -231,9 +235,9 @@ export function computeOverlayPosition({
    * common case for a popover near a screen edge and the reason a dropdown at the bottom of
    * a short viewport opens upwards instead of being squashed.
    */
-  if (!fits(position)) {
+  if (!fits(requested, position)) {
     const flipped = candidate(opposite);
-    if (fits(flipped)) {
+    if (fits(opposite, flipped)) {
       side = opposite;
       position = flipped;
     }
@@ -283,7 +287,7 @@ export function computeOverlayPosition({
   }
 
   // A surface narrower than twice the arrow's inset can only centre the arrow.
-  const limit = 100 - ARROW_EDGE_MARGIN_PERCENT * 2;
+  const limit = 100 - ARROW_EDGE_MARGIN_PERCENT;
   arrowStartPercent = clamp(arrowStartPercent, ARROW_EDGE_MARGIN_PERCENT, limit);
 
   return {

@@ -48,25 +48,37 @@ Use `currentColor` in a consumer SVG so the icon follows every tone and state. A
 
 ### Default
 
+A button with only an icon. It has no visible text, so always say what it does in `aria-label`.
+
 <Canvas of={IconButtonStories.Default} />
 
 ### Variants
+
+`ghost` suits toolbars and is the default. Use `outline` or `solid` when the button stands alone and has to be noticed.
 
 <Canvas of={IconButtonStories.Variants} />
 
 ### Sizes
 
+The button and its icon grow together. `md` lines up with other medium controls, and `sm` fits dense rows.
+
 <Canvas of={IconButtonStories.Sizes} />
 
 ### In a toolbar
+
+`edge` lines the icon up with the edge of the content, instead of leaving the button's own padding there.
 
 <Canvas of={IconButtonStories.InToolbar} />
 
 ### Disabled
 
+Use `disabled` when the action is not available, such as undo with nothing to undo.
+
 <Canvas of={IconButtonStories.Disabled} />
 
 ### Loading
+
+`loading` shows a spinner in place of the icon while the action runs, and keeps the button from being pressed again.
 
 <Canvas of={IconButtonStories.Loading} />
 

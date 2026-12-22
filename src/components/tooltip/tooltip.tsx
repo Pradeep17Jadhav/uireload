@@ -17,13 +17,17 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import {
+  composeHandlers,
   composeRefs,
   computeOverlayPosition,
   cx,
   Portal,
+  portalDirection,
   readDirection,
   useControllableState,
+  useDismiss,
   useIsomorphicLayoutEffect,
+  useRepositionOnChange,
   type OverlayPlacement,
   useDefaultProps,
 } from "../../internal";
@@ -93,6 +97,13 @@ export function Tooltip(inProps: TooltipProps) {
     className,
     style,
     ref,
+    onPointerEnter,
+    onPointerLeave,
+    onPointerDown,
+    onPointerUp,
+    onPointerCancel,
+    onFocus,
+    onBlur,
     ...rest
   } = props;
 
@@ -113,6 +124,7 @@ export function Tooltip(inProps: TooltipProps) {
     left: number;
     side: string;
     arrow: number;
+    dir: "ltr" | "rtl" | undefined;
   } | null>(null);
 
   const clearTimers = useCallback(() => {
@@ -161,17 +173,26 @@ export function Tooltip(inProps: TooltipProps) {
   /* ---- Keyboard ------------------------------------------------------ */
 
   /**
-   * Escape dismisses.
+   * Escape dismisses, wherever focus is.
    *
-   * A tooltip is not dismissable content, so it takes no focus and traps nothing — but a user who
-   * dismisses a tooltip they are reading wants it gone, not waiting out the grace period. Without this
-   * the only way to dismiss it is to move the pointer, which a keyboard user cannot do.
+   * A tooltip takes no focus and traps nothing, but a user who wants it out of the way wants it gone, not
+   * waiting out the grace period. That is as true of one opened by the pointer, where focus is somewhere
+   * else entirely. Inside a dialog the key closes the tooltip and leaves the dialog open.
+   *
+   * A tooltip that is held open and tells no one has no way to close, so it leaves the key alone.
    */
-  const onKeyDown = (event: React.KeyboardEvent<HTMLSpanElement>): void => {
-    if (event.key !== "Escape") return;
-    clearTimers();
-    setOpen(false);
-  };
+  useDismiss({
+    active: open && isRenderable(label) && (openProp === undefined || onOpenChange !== undefined),
+    onDismiss: () => {
+      clearTimers();
+      setOpen(false);
+    },
+    containerRef: surfaceRef,
+    outsidePress: false,
+  });
+
+  /** Whether the pointer is on the tooltip itself, which keeps it open when the trigger loses focus. */
+  const onSurface = useRef(false);
 
   /* ---- Position ------------------------------------------------------ */
 
@@ -224,7 +245,12 @@ export function Tooltip(inProps: TooltipProps) {
       top: next.top,
       left: next.left,
       side: next.placement,
-      arrow: next.arrowStartPercent,
+      // Measured from the left edge or the top one. The stylesheet counts along the reading direction.
+      arrow:
+        direction === "rtl" && (next.placement === "top" || next.placement === "bottom")
+          ? 100 - next.arrowStartPercent
+          : next.arrowStartPercent,
+      dir: portalDirection(trigger, surface),
     });
   }, [offset, placement]);
 
@@ -258,25 +284,12 @@ export function Tooltip(inProps: TooltipProps) {
   }, [measure, open]);
 
   /*
-   * Re-measure when the page scrolls or resizes.
+   * Re-measure when the page scrolls or resizes, or either box changes size.
    *
    * A tooltip is positioned once on open and then belongs to the viewport, so a scroll moves it away
-   * from the thing it describes — and it would follow nothing, because nothing about the trigger
-   * changed and React has no reason to re-render.
+   * from the thing it describes, and a longer label would run past the edge it was measured against.
    */
-  useEffect(() => {
-    if (!open) return;
-
-    const view = surfaceRef.current?.ownerDocument.defaultView ?? window;
-
-    view.addEventListener("scroll", measure, true);
-    view.addEventListener("resize", measure);
-
-    return () => {
-      view.removeEventListener("scroll", measure, true);
-      view.removeEventListener("resize", measure);
-    };
-  }, [measure, open]);
+  useRepositionOnChange([triggerRef, surfaceRef], open, measure);
 
   const hasLabel = isRenderable(label);
   const tooltipId = `${baseId}-tooltip`;
@@ -320,26 +333,27 @@ export function Tooltip(inProps: TooltipProps) {
          * so hover handlers would flash the tooltip on every press; touch instead opens on a long
          * press and lingers after the finger lifts, so it can be read.
          */
-        onPointerEnter={(event) => {
+        onPointerEnter={composeHandlers<React.PointerEvent<HTMLSpanElement>>((event) => {
           if (event.pointerType !== "touch") show(false);
-        }}
-        onPointerLeave={(event) => {
+        }, onPointerEnter)}
+        onPointerLeave={composeHandlers<React.PointerEvent<HTMLSpanElement>>((event) => {
           if (event.pointerType !== "touch") hide();
-        }}
-        onPointerDown={(event) => {
+        }, onPointerLeave)}
+        onPointerDown={composeHandlers<React.PointerEvent<HTMLSpanElement>>((event) => {
           if (event.pointerType !== "touch") return;
           clearTimers();
           openTimer.current = setTimeout(() => setOpen(true), touchDelay);
-        }}
-        onPointerUp={(event) => {
+        }, onPointerDown)}
+        onPointerUp={composeHandlers<React.PointerEvent<HTMLSpanElement>>((event) => {
           if (event.pointerType === "touch") hide(touchHideDelay);
-        }}
-        onPointerCancel={(event) => {
+        }, onPointerUp)}
+        onPointerCancel={composeHandlers<React.PointerEvent<HTMLSpanElement>>((event) => {
           if (event.pointerType === "touch") hide(touchHideDelay);
-        }}
-        onFocus={() => show(true)}
-        onBlur={() => hide()}
-        onKeyDown={onKeyDown}
+        }, onPointerCancel)}
+        onFocus={composeHandlers<React.FocusEvent<HTMLSpanElement>>(() => show(true), onFocus)}
+        onBlur={composeHandlers<React.FocusEvent<HTMLSpanElement>>(() => {
+          if (!onSurface.current) hide();
+        }, onBlur)}
       >
         {children}
       </span>
@@ -359,7 +373,19 @@ export function Tooltip(inProps: TooltipProps) {
             id={tooltipId}
             role="tooltip"
             className="uir-tooltip"
-            data-placement={position?.side ?? placement}
+            dir={position?.dir}
+            // The grace period lets the pointer get here; resting on the text is what then keeps it open.
+            onPointerEnter={(event) => {
+              if (event.pointerType === "touch") return;
+              onSurface.current = true;
+              clearTimers();
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "touch") return;
+              onSurface.current = false;
+              hide();
+            }}
+            data-placement={position?.side ?? toOverlay(placement)}
             data-arrow={arrow ? "" : undefined}
             hidden={!open}
             style={

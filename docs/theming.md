@@ -71,6 +71,10 @@ It returns:
 | `style`                                | The light variables as a React style object, for one subtree.                                                                                                                                    |
 | `vars`, `darkVars`, `highContrastVars` | The raw records.                                                                                                                                                                                 |
 
+High contrast keeps its own colours and shadows: `css()` gives it only the theme's shape, type,
+spacing and motion. To change its colours too, set them under `highContrast`. `style` cannot tell
+schemes apart, so it applies everywhere.
+
 Install `css()` once, at build time or in a `<style>` in the document head, so the first
 paint is already themed. `contrastRatio(a, b)` is exported for checking a palette.
 

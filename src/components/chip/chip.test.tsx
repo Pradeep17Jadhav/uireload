@@ -6,8 +6,8 @@
  * renders the wrong element for its intent looks right and is unusable with a keyboard.
  */
 
-import { useState } from "react";
-import { render, screen } from "@testing-library/react";
+import { useState, createRef } from "react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -404,5 +404,20 @@ describe("Chip: direction and scheme", () => {
       expect(screen.getByText("Weekly"), scheme).toBeInTheDocument();
       unmount();
     }
+  });
+});
+
+describe("Chip: ref and keys on every intent", () => {
+  it.each(["none", "button", "remove"] as const)("forwards both with intent %s", (intent) => {
+    const ref = createRef<HTMLElement>();
+    const onKeyDown = vi.fn();
+    render(
+      <Chip ref={ref} intent={intent} onRemove={() => undefined} onKeyDown={onKeyDown}>
+        Paid
+      </Chip>
+    );
+    expect(ref.current).toHaveClass("uir-chip");
+    fireEvent.keyDown(ref.current!, { key: "a" });
+    expect(onKeyDown).toHaveBeenCalledOnce();
   });
 });

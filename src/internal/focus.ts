@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
-import { isBrowser, useIsomorphicLayoutEffect } from "./use-media-query";
+import { layersAboveNode } from "./layers";
+import { useIsomorphicLayoutEffect } from "./use-media-query";
 
 /** Selector for elements that can receive keyboard focus. */
 export const FOCUSABLE_SELECTOR = [
@@ -9,7 +10,11 @@ export const FOCUSABLE_SELECTOR = [
   "select:not([disabled])",
   "textarea:not([disabled])",
   "[tabindex]:not([tabindex='-1'])",
-  "[contenteditable='true']",
+  "[contenteditable]:not([contenteditable='false'])",
+  "details > summary:first-of-type",
+  "iframe",
+  "audio[controls]",
+  "video[controls]",
 ].join(",");
 
 /**
@@ -26,10 +31,32 @@ function isVisible(element: HTMLElement): boolean {
   return !element.hasAttribute("hidden") && element.getAttribute("aria-hidden") !== "true";
 }
 
+/** Whether Tab really stops here: the selector alone cannot see an ancestor, or a style. */
+function isTabbable(element: HTMLElement): boolean {
+  if (Number(element.getAttribute("tabindex") ?? 0) < 0) return false;
+  if (element.closest("[hidden], [inert]") !== null || element.matches(":disabled")) return false;
+  // Not in every engine, and not in jsdom.
+  if (typeof element.checkVisibility === "function") {
+    return element.checkVisibility({ visibilityProperty: true });
+  }
+  return true;
+}
+
+/** An unchecked radio is not a tab stop once another one in its group is checked. */
+function isSkippedRadio(element: HTMLElement, container: HTMLElement): boolean {
+  if (!(element instanceof HTMLInputElement) || element.type !== "radio") return false;
+  if (element.checked || element.name === "") return false;
+  return Array.from(container.querySelectorAll<HTMLInputElement>("input[type='radio']")).some(
+    (other) => other.name === element.name && other.form === element.form && other.checked
+  );
+}
+
 /** All tabbable descendants of a container, in DOM order. */
 export function getTabbableElements(container: HTMLElement | null): HTMLElement[] {
   if (!container) return [];
-  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(isVisible);
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (element) => isVisible(element) && isTabbable(element) && !isSkippedRadio(element, container)
+  );
 }
 
 /**
@@ -58,7 +85,7 @@ export function focusElement(element: HTMLElement | null, options?: FocusOptions
  * ------------------------------------------------------------------ */
 
 export interface RovingFocusOptions {
-  /** Orientation of the composite widget. `horizontal` maps to ArrowLeft/ArrowRight. */
+  /** Orientation of the composite widget. `horizontal` maps to ArrowLeft/ArrowRight, in RTL too, as native radios do. */
   orientation?: "horizontal" | "vertical" | "both";
   /** Loop from last to first and back. Default `true`, matching WAI-ARIA APG. */
   loop?: boolean;
@@ -208,12 +235,20 @@ export function useRovingFocus({
  * ------------------------------------------------------------------ */
 
 export interface FocusTrapOptions {
-  /** Whether the trap is currently active. */
+  /**
+   * Whether the trap is currently active.
+   *
+   * May turn true before the container exists. A surface in a portal arrives a commit later, and what had
+   * focus is recorded at the start, before an `autoFocus` inside the surface can move it.
+   */
   active: boolean;
-  /** The element that contains the trapped focus. */
+  /** The element that contains the trapped focus. Pass a new ref object when the node arrives. */
   containerRef: RefObject<HTMLElement | null>;
-  /** Element to focus on activation. Defaults to the first tabbable descendant. */
-  initialFocus?: RefObject<HTMLElement | null> | (() => HTMLElement | null) | undefined;
+  /**
+   * Element to focus on activation. Defaults to whatever inside already took focus, then to the first
+   * tabbable descendant. `false` leaves focus where it is.
+   */
+  initialFocus?: RefObject<HTMLElement | null> | (() => HTMLElement | null) | false | undefined;
   /**
    * Restore focus to the previously focused element on deactivation. Default
    * `true`. Disable only when the consumer takes over focus management itself.
@@ -238,12 +273,27 @@ export function useFocusTrap({
 }: FocusTrapOptions): void {
   const previouslyFocused = useRef<Element | null>(null);
 
+  // Read when the trap starts, never a reason to start it again: an inline function is a new value on
+  // every render, and re-running would pull focus back to the start while the user is typing.
+  const initialFocusRef = useRef(initialFocus);
+  initialFocusRef.current = initialFocus;
+  const restoreFocusRef = useRef(restoreFocus);
+  restoreFocusRef.current = restoreFocus;
+
+  useIsomorphicLayoutEffect(() => {
+    if (active) previouslyFocused.current = document.activeElement;
+  }, [active]);
+
   useIsomorphicLayoutEffect(() => {
     if (!active) return;
     const container = containerRef.current;
     if (!container) return;
+    const doc = container.ownerDocument;
 
-    previouslyFocused.current = isBrowser() ? (document.activeElement ?? null) : null;
+    const focusContainer = (): void => {
+      if (!container.hasAttribute("tabindex")) container.tabIndex = -1;
+      focusElement(container);
+    };
 
     // A container with nothing tabbable still needs to be focusable, otherwise Tab
     // would escape the dialog entirely on the very first press.
@@ -252,31 +302,40 @@ export function useFocusTrap({
       container.tabIndex = -1;
     }
 
-    const requested =
-      typeof initialFocus === "function"
-        ? initialFocus()
-        : (initialFocus?.current ?? items[0] ?? container);
+    const wanted = initialFocusRef.current;
+    if (wanted !== false) {
+      const requested = typeof wanted === "function" ? wanted() : wanted?.current;
+      if (requested) focusElement(requested);
 
-    focusElement(requested);
+      // Nothing was asked for, or it could not take focus: a disabled button, say. Focus left on the page
+      // behind would put the user outside the surface they were just moved to.
+      if (!container.contains(doc.activeElement)) focusElement(items[0] ?? null);
+      if (!container.contains(doc.activeElement)) focusContainer();
+    }
 
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key !== "Tab") return;
+      if (event.key !== "Tab" || event.defaultPrevented) return;
+
+      const current = doc.activeElement;
+      const above = layersAboveNode(container);
+      // A surface opened from this one, such as a dropdown list, handles its own Tab.
+      if (above.some((layer) => layer.modal || layer.node()?.contains(current) === true)) return;
 
       const tabbable = getTabbableElements(container);
       if (tabbable.length === 0) {
         event.preventDefault();
-        focusElement(container);
+        focusContainer();
         return;
       }
 
       const first = tabbable[0] as HTMLElement;
       const last = tabbable[tabbable.length - 1] as HTMLElement;
-      const current = container.ownerDocument.activeElement;
+      const outside = !container.contains(current);
 
-      if (event.shiftKey && (current === first || !container.contains(current))) {
+      if (event.shiftKey && (current === first || current === container || outside)) {
         event.preventDefault();
         focusElement(last);
-      } else if (!event.shiftKey && current === last) {
+      } else if (!event.shiftKey && (current === last || outside)) {
         event.preventDefault();
         focusElement(first);
       }
@@ -284,21 +343,21 @@ export function useFocusTrap({
 
     // Capture phase: we must see Tab before it moves focus, and before any consumer
     // handler can stop propagation on an inner element.
-    const doc = container.ownerDocument;
     doc.addEventListener("keydown", onKeyDown, true);
 
     return () => {
       doc.removeEventListener("keydown", onKeyDown, true);
     };
-  }, [active, containerRef, initialFocus]);
+  }, [active, containerRef]);
 
+  // Give focus back, in the cleanup so it also happens when the whole surface unmounts while open.
   useEffect(() => {
-    if (active) return;
-
-    const previous = previouslyFocused.current;
-    if (restoreFocus && previous instanceof HTMLElement && previous.isConnected) {
-      focusElement(previous);
-    }
-    previouslyFocused.current = null;
-  }, [active, restoreFocus]);
+    if (!active) return;
+    return () => {
+      const previous = previouslyFocused.current as HTMLElement | null;
+      previouslyFocused.current = null;
+      if (!restoreFocusRef.current || !previous?.isConnected) return;
+      if (typeof previous.focus === "function") focusElement(previous);
+    };
+  }, [active]);
 }

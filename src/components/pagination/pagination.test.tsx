@@ -335,3 +335,10 @@ describe("the rendered row across page changes", () => {
     }
   });
 });
+
+describe("Pagination: name", () => {
+  it("uses the aria-label it is given", () => {
+    render(<Pagination pageCount={3} aria-label="Invoice pages" />);
+    expect(screen.getByRole("navigation", { name: "Invoice pages" })).toBeInTheDocument();
+  });
+});

@@ -56,13 +56,19 @@ When `children` is a function, `FormField` passes the field props to spread onto
 
 ### Default
 
+The field joins a label and a help text to the input inside it, so you do not have to connect them by hand.
+
 <Canvas of={FormFieldStories.Default} />
 
 ### With Select
 
+It works the same way around a `Select`, a `Combobox` or a `DateField`.
+
 <Canvas of={FormFieldStories.WithSelect} />
 
 ### Custom control
+
+For any other control, pass a function and spread the props it receives. Here they go on the browser's own colour input.
 
 <Canvas of={FormFieldStories.CustomControl} />
 

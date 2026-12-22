@@ -8,7 +8,7 @@ npm run test:watch    # watch
 npm run test:coverage # with thresholds
 ```
 
-## Two kinds of test
+## Kinds of test
 
 ### 1. Component tests
 
@@ -54,7 +54,20 @@ The CSS rules are additionally enforced by `scripts/check-css.mjs`, which runs i
 `npm run build` rather than only in `verify`. A test-only check would let an `uir-`-prefix leak reach `dist/index.css` first. `scripts/css-rules.test.ts` tests the rules themselves,
 since the build gate is only as trustworthy as they are.
 
-### 3. Published-package tests
+### 3. Checks that cover every component
+
+These read the component folders and their stories, so a new component is covered with nothing to register:
+
+| File                             | What it does                                                                                  |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| `tests/stories-server.test.ts`   | Renders every story in Node, with no `window`, `document` or `CSS`.                           |
+| `tests/stories-browser.test.tsx` | Hydrates every story over its server markup, fails on anything React logs, and runs axe.      |
+| `tests/component-guards.test.ts` | Looks in the source for mistakes made before. The full list is in section 5.6 of `AGENTS.md`. |
+
+An exception is listed by name in the file with its reason, and fails once it is no longer needed.
+`tests/narrow-layout.test.ts` holds layout rules found in a browser, one declaration each.
+
+### 4. Published-package tests
 
 `tests/published-package.test.ts` creates a scratch consumer project whose
 `node_modules/uireload` points at the repository, then resolves imports through
@@ -151,6 +164,51 @@ reaches. Raise them as coverage rises; never lower them to land a change.
 
 `src/index.ts` and the `_template` folder are excluded: the barrel is re-exports
 only, and the template is covered by its own file-level tests.
+
+## The browser check
+
+jsdom has no layout, so an overlap, a clipped label or a page that scrolls sideways passes every test. Start
+Storybook, open `http://localhost:8999/iframe.html` and paste this into the console. It opens every story at
+375px and lists the ones that fail to render or are wider than the screen. Set `only` to one component to
+check just that. A full run takes about two minutes. The icon gallery is left out, because it loads every icon.
+
+```js
+const only = ""; // "stepper"
+const { entries } = await (await fetch("/index.json")).json();
+const ids = Object.values(entries)
+  .filter(({ type, id }) => type === "story" && !id.startsWith("icons-") && id.includes(only))
+  .map((entry) => entry.id);
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const failed = [];
+const wide = [];
+
+const worker = async () => {
+  for (let id = ids.shift(); id !== undefined; id = ids.shift()) {
+    // A new frame each time. One frame kept for hundreds of stories runs out of memory.
+    const frame = document.createElement("iframe");
+    frame.style.cssText = "width:375px;height:700px;position:absolute;inset:0;opacity:0.01";
+    frame.src = `/iframe.html?viewMode=story&id=${id}`;
+    document.body.append(frame);
+    let ready = false;
+    for (let tries = 0; tries < 100 && !ready; tries += 1) {
+      await wait(120);
+      const page = frame.contentDocument;
+      if (/errordisplay|nopreview/.test(page?.body?.className)) break;
+      ready = Boolean(page?.querySelector("#storybook-root")?.childElementCount);
+    }
+    await wait(120);
+    if (!ready) failed.push(id);
+    else if (frame.contentDocument.documentElement.scrollWidth > 376) wide.push(id);
+    frame.remove();
+  }
+};
+
+await Promise.all([1, 2, 3, 4].map(worker));
+console.log({ failed, wide });
+```
+
+Some stories are wide on purpose, such as a row of every tone. For the others, find what is wide and fix it.
+Do not run a build at the same time: it replaces the stylesheet Storybook is serving, and stories fail.
 
 ## What is not automated
 

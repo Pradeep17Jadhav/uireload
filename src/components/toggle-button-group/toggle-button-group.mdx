@@ -40,25 +40,37 @@ Pass `ToggleButton` elements with a `value` directly as children. The group rebu
 
 ### Single selection
 
+Pick exactly one, such as how a list is shown. It is one stop for Tab, and the arrow keys move between the options.
+
 <Canvas of={ToggleButtonGroupStories.SingleSelection} />
 
 ### Multiple selection
+
+`selectionMode="multiple"` lets each button be on or off by itself, such as bold and italic.
 
 <Canvas of={ToggleButtonGroupStories.MultipleSelection} />
 
 ### Vertical
 
+`orientation="vertical"` stacks the buttons, for a narrow toolbar. The up and down arrows move between them.
+
 <Canvas of={ToggleButtonGroupStories.Vertical} />
 
 ### Sizes
+
+Set the size on the group, and every button in it follows.
 
 <Canvas of={ToggleButtonGroupStories.Sizes} />
 
 ### Labelled by visible text
 
+When a text on the page already names the group, point to it with `aria-labelledby` instead of writing a `label`.
+
 <Canvas of={ToggleButtonGroupStories.LabelledByVisibleText} />
 
 ### Disabled
+
+`disabled` on the group turns off every button in it.
 
 <Canvas of={ToggleButtonGroupStories.Disabled} />
 

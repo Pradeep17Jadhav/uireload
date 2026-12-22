@@ -6,6 +6,7 @@
  * to be applied imperatively and can silently fail to apply at all.
  */
 
+import { FormField } from "uireload/components/form-field";
 import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -356,4 +357,33 @@ it("ties the label to the control without an id", async () => {
   const control = screen.getByRole("checkbox", { name: "Send me a copy" });
   await userEvent.click(screen.getByText("Send me a copy"));
   expect(control).toBeChecked();
+});
+
+describe("Checkbox: in a FormField", () => {
+  it("is the field's control when it has no label of its own", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    render(
+      <FormField label="Updates" helperText="Once a month" required disabled>
+        <Checkbox />
+      </FormField>
+    );
+    const control = screen.getByRole("checkbox", { name: /Updates/ });
+    expect(control).toHaveAccessibleDescription("Once a month");
+    expect(control).toBeRequired();
+    expect(control).toBeDisabled();
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it("keeps its own label and id when it has them", () => {
+    render(
+      <FormField label="Updates">
+        <Checkbox label="By email" />
+        <Checkbox label="By post" />
+      </FormField>
+    );
+    const ids = screen.getAllByRole("checkbox").map((control) => control.id);
+    expect(new Set(ids).size).toBe(2);
+    expect(screen.getByRole("checkbox", { name: "By email" })).toBeInTheDocument();
+  });
 });

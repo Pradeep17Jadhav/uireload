@@ -158,6 +158,8 @@ type-checked, linted and tested in CI, so it cannot rot.
 | i18n          | All user-visible strings live in `src/i18n/base-messages.ts` under a `<component>.*` namespace.                                                                                                                                                                        |
 | Ids           | A label, title or helper text is connected when no `id` is passed: generate one with `useSafeId`. The caller's `id` wins.                                                                                                                                              |
 | Accessibility | WAI-ARIA APG pattern is followed, keyboard support is complete, and tests assert roles and keyboard paths.                                                                                                                                                             |
+| Form controls | Read `useFieldContext()` for the id, name, description, `required`, `invalid` and `disabled` they were not given.                                                                                                                                                      |
+| Surfaces      | Close through `useDismiss`, which closes one surface at a time.                                                                                                                                                                                                        |
 | SSR           | No DOM reads during render. Effects use `useIsomorphicLayoutEffect`.                                                                                                                                                                                                   |
 | Exports       | Run `npm run sync:exports` after creating the folder.                                                                                                                                                                                                                  |
 
@@ -178,3 +180,5 @@ type-checked, linted and tested in CI, so it cannot rot.
    no physical direction properties.
 9. The comments follow "Comments for people and agents", and the example renders with no warnings.
 10. Nothing is copied from another library, an application or a screenshot.
+11. It has been checked against "Mistakes made before" (section 5.6 of [`AGENTS.md`](../../AGENTS.md)), and its
+    stories have been looked at in a browser, at phone width too.

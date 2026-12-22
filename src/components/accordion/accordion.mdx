@@ -32,37 +32,55 @@ Other behaviour to plan for:
 
 ### Default
 
+One section open at a time: opening another closes the first. Good for a list of questions where people read one answer.
+
 <Canvas of={AccordionStories.Default} />
 
 ### Multiple panels
+
+`selectionMode="multiple"` lets several sections stay open. Use it when people may want to compare answers.
 
 <Canvas of={AccordionStories.Multiple} />
 
 ### One panel always open
 
+With `allowAllClosed={false}` the open section cannot be closed, only swapped for another. Use it when something must always be showing, such as the current step of a guide.
+
 <Canvas of={AccordionStories.OneAlwaysOpen} />
 
 ### Controlled
+
+Here `value` and `onExpandedChange` are held outside the accordion, so other buttons on the page can open and close its sections.
 
 <Canvas of={AccordionStories.Controlled} />
 
 ### Disabled item
 
+Set `disabled` on an item that is not available. It stays visible, but cannot be opened or reached with Tab.
+
 <Canvas of={AccordionStories.WithADisabledItem} />
 
 ### Item tones
+
+`tone` on a single item draws attention to it, for example a section that holds an error.
 
 <Canvas of={AccordionStories.WithItemTones} />
 
 ### With form controls
 
+A section can hold fields, links and buttons. While it is closed, Tab skips everything inside.
+
 <Canvas of={AccordionStories.WithFormControls} />
 
 ### Lazy content
 
+With `lazy`, the content of a section is first rendered when it is opened. Use it for content that is slow to draw, such as a chart.
+
 <Canvas of={AccordionStories.Lazy} />
 
 ### Sizes and variants
+
+`outlined` draws a frame and `plain` leaves it out, for an accordion that already sits inside a card. Each comes in three sizes.
 
 <Canvas of={AccordionStories.SizesAndVariants} />
 

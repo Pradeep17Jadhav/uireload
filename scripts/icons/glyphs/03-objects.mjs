@@ -209,6 +209,16 @@ export default [
     [S(rect(3, 4, 18, 12, 2)), L(line(12, 16, 12, 20)), L(line(8, 20, 16, 20))],
     ["Computer", "DesktopWindows", "Monitor"]
   ),
+  // The UIReload logo: a U whose right arm is an i, with an upward triangle for its dot.
+  g(
+    "UIReloadLogo",
+    [
+      S(rect(2.4, 2.4, 19.2, 19.2, 5.4)),
+      KF("M6.1 6.5h3v5.75a2.5 2.5 0 0 0 5 0V11.2h3v1.05a5.5 5.5 0 0 1-11 0Z"),
+      KF(poly(15.6, 5.2, 18.4, 9.7, 12.8, 9.7)),
+    ],
+    ["UIReload"]
+  ),
   g(
     "Chrome",
     [

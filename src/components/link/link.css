@@ -90,7 +90,7 @@
     text-decoration: none;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .uir-link[data-underline="hover"]:hover {
       text-decoration: underline;
       text-underline-offset: var(--uir-underline-offset);

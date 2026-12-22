@@ -631,3 +631,23 @@ describe("Stepper: direction and scheme", () => {
     }
   });
 });
+
+describe("Stepper: what a step says", () => {
+  const FORM: StepperStep[] = [
+    { label: "Account", description: "Who you are", optional: true, errorText: "Email missing" },
+    { label: "Payment" },
+  ];
+
+  it("names the list and announces an optional step, its description and its error", () => {
+    render(<Stepper label="Checkout" steps={FORM} active={1} classNames={{ step: "mine" }} />);
+    expect(screen.getByRole("group", { name: "Checkout" })).toBeInTheDocument();
+    const step = screen.getByRole("button", { name: /1: Account, Optional/ });
+    expect(step).toHaveAccessibleDescription("Who you are Email missing");
+    expect(step).toHaveClass("mine");
+  });
+
+  it("puts the tone on the marker, which is what the stylesheet reads", () => {
+    const { container } = render(<Stepper steps={[{ label: "Pay", tone: "danger" }]} />);
+    expect(container.querySelector(".uir-stepper__marker")).toHaveAttribute("data-tone", "danger");
+  });
+});

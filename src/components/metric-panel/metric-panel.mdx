@@ -39,21 +39,31 @@ A secondary component, built on `Tile`, `Text` and `Chip`.
 
 ### Default
 
+One figure that matters most, how it has changed, and the numbers it is made of.
+
 <Canvas of={MetricPanelStories.Default} />
 
 ### Solid
+
+`solid` makes the panel stand out. Use it for one figure at the top of a dashboard.
 
 <Canvas of={MetricPanelStories.Solid} />
 
 ### Variants
 
+From `ghost` to `solid`, each variant stands out more. Use the quieter ones when several panels share a page.
+
 <Canvas of={MetricPanelStories.Variants} />
 
 ### Trend tone
 
+Up is green and down is red unless you say otherwise. Set the trend's `tone` for figures such as costs, where up is bad news.
+
 <Canvas of={MetricPanelStories.TrendTone} />
 
 ### With content
+
+`children` go under the figure, such as a progress bar towards a goal.
 
 <Canvas of={MetricPanelStories.WithContent} />
 

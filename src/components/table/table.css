@@ -110,24 +110,25 @@
     z-index: var(--uir-z-index-raised);
   }
 
+  /* The row's colour is a variable, so a cell that covers the row, such as a sticky one, can paint it too. */
+  .uir-table__row {
+    --_row: transparent;
+
+    background-color: var(--_row);
+  }
+
   .uir-table[data-striped] .uir-table__body .uir-table__row:nth-child(even) {
-    background-color: var(
-      --uir-table-stripe,
-      color-mix(in srgb, var(--uir-neutral-wash) 45%, transparent)
-    );
+    --_row: var(--uir-table-stripe, color-mix(in srgb, var(--uir-neutral-wash) 45%, transparent));
   }
 
   @media (hover: hover) and (pointer: fine) {
     .uir-table[data-hover] .uir-table__body .uir-table__row:hover {
-      background-color: var(--uir-table-hover, var(--uir-neutral-wash));
+      --_row: var(--uir-table-hover, var(--uir-neutral-wash));
     }
   }
 
   .uir-table__row[data-selected] {
-    background-color: var(
-      --uir-table-selected,
-      color-mix(in srgb, var(--uir-primary) 9%, transparent)
-    );
+    --_row: var(--uir-table-selected, color-mix(in srgb, var(--uir-primary) 9%, transparent));
   }
 
   /* ---- Sort label ------------------------------------------------------ */

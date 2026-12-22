@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -130,5 +130,34 @@ describe("DateRangeField", () => {
     await userEvent.click(screen.getByRole("button", { name: "Clear dates" }));
     expect(onValueChange).toHaveBeenCalledWith(null);
     expect(data().get("from")).toBe("");
+  });
+});
+
+describe("DateRangeField: limits", () => {
+  it("allows every day of the last month when max is a month", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <DateRangeField
+        label="Period"
+        format="DD/MM/YYYY"
+        max="2026-03"
+        onValueChange={onValueChange}
+      />
+    );
+    await userEvent.type(start(), "09/03/2026");
+    await userEvent.type(end(), "20/03/2026");
+    await userEvent.tab();
+    expect(onValueChange).toHaveBeenLastCalledWith(VALUE);
+  });
+});
+
+describe("DateRangeField: an input method", () => {
+  it("does not commit on the Enter that accepts composed text", async () => {
+    render(<DateRangeField label="Period" format="DD/MM/YYYY" />);
+    await userEvent.type(start(), "99/99/2026");
+    fireEvent.keyDown(start(), { key: "Enter", isComposing: true });
+    expect(start()).not.toHaveAttribute("aria-invalid", "true");
+    fireEvent.keyDown(start(), { key: "Enter" });
+    expect(start()).toHaveAttribute("aria-invalid", "true");
   });
 });

@@ -16,7 +16,7 @@
     display: inline-flex;
     flex-direction: column;
     font-family: var(--uir-font-family);
-    gap: calc(var(--uir-space) * 0.375);
+    gap: var(--uir-space-6);
     max-inline-size: 100%;
     min-inline-size: var(--uir-control-min-width);
   }

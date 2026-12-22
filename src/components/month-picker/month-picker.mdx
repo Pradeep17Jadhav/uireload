@@ -32,9 +32,13 @@ A month input with a month-grid popup: a date field at month granularity. Values
 
 ### Default
 
+Type a month, such as "sep 2025", or pick one from the grid. Your code gets it as `YYYY-MM`.
+
 <Canvas of={MonthPickerStories.Default} />
 
 ### Opening on the year view
+
+`openTo="year"` asks for the year first, which is quicker when the month may be years back. `max` stops people from picking a later month.
 
 <Canvas of={MonthPickerStories.OpenToYear} />
 

@@ -14,6 +14,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  composeHandlers,
   composeRefs,
   cssLength,
   cx,
@@ -117,6 +118,8 @@ function MultiComboboxInner<T>(
     id: idProp,
     placeholder,
     onKeyDown,
+    onClick,
+    onPaste,
     onFocus,
     onBlur,
     ...rest
@@ -532,6 +535,11 @@ function MultiComboboxInner<T>(
         {...partProps("control", "uir-multi-combobox__control", classNames, slotProps)}
         ref={controlRef}
         data-filled={value.length > 0 ? "" : undefined}
+        /* The chips count as the field too: folding them away while one has focus would lose it. */
+        onFocus={() => setFocused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+        }}
         onPointerDown={(event) => {
           /* The space around the chips belongs to the field, so it behaves like the input. */
           if (event.target instanceof Element && event.target.closest("button, input") === null) {
@@ -626,23 +634,21 @@ function MultiComboboxInner<T>(
             placeholder={value.length === 0 ? placeholder : undefined}
             value={inputValue}
             onChange={(event) => type(event.target.value)}
-            onPaste={paste}
+            onPaste={composeHandlers(paste, onPaste)}
             onFocus={(event) => {
               onFocus?.(event);
-              setFocused(true);
               if (openOnFocus) openList();
             }}
             onBlur={(event) => {
               onBlur?.(event);
-              setFocused(false);
               const to = event.relatedTarget as Node | null;
               if (to !== null && listRef.current?.contains(to)) return;
               closeList();
               if (inputValue !== "") setInputValue("");
             }}
-            onClick={() => {
+            onClick={composeHandlers(() => {
               if (!open) openList();
-            }}
+            }, onClick)}
             onKeyDown={handleKeyDown}
           />
         </span>

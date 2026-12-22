@@ -181,7 +181,8 @@
   }
   .uir-chip:not([data-tone="neutral"]) {
     --uir-chip-fill: color-mix(in srgb, var(--uir-tone) 12%, var(--uir-surface-raised));
-    --uir-chip-text: var(--uir-tone-text);
+    /* Moved toward the body text, because the tone's own text shade is chosen for a plain surface. */
+    --uir-chip-text: color-mix(in srgb, var(--uir-tone-text) 80%, var(--uir-text));
     --uir-chip-ring: var(--uir-tone);
     --uir-chip-hover: color-mix(in srgb, var(--uir-tone) 18%, var(--uir-surface-raised));
     --uir-chip-active: color-mix(in srgb, var(--uir-tone) 24%, var(--uir-surface-raised));

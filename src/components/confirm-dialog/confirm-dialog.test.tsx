@@ -93,3 +93,42 @@ describe("ConfirmDialog", () => {
     expect(onConfirm).toHaveBeenCalledOnce();
   });
 });
+
+describe("ConfirmDialog: answers that take a while", () => {
+  it("waits for anything with a then", async () => {
+    let done = (): void => undefined;
+    const thenable = { then: (resolve: () => void) => void (done = resolve) };
+    render(
+      <ConfirmDialog
+        defaultOpen
+        title="Delete?"
+        confirmLabel="Delete"
+        onConfirm={() => thenable as unknown as Promise<void>}
+      />
+    );
+    await userEvent.click(await screen.findByRole("button", { name: "Delete" }));
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    act(() => done());
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+  });
+
+  it("does not let an answer from an earlier opening close a later one", async () => {
+    let done = (): void => undefined;
+    const onOpenChange = vi.fn();
+    const props = {
+      title: "Delete?",
+      confirmLabel: "Delete",
+      onOpenChange,
+      onConfirm: () => new Promise<void>((resolve) => void (done = resolve)),
+    };
+    const { rerender } = render(<ConfirmDialog {...props} open />);
+    await userEvent.click(await screen.findByRole("button", { name: "Delete" }));
+    rerender(<ConfirmDialog {...props} open={false} />);
+    rerender(<ConfirmDialog {...props} open />);
+    await act(async () => {
+      done();
+      await Promise.resolve();
+    });
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+});

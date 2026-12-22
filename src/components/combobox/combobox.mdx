@@ -42,9 +42,13 @@ The default option shape is `ComboboxOption`, with `value`, `label`, optional `d
 
 ### Default
 
+Type to narrow the list, then pick a country. Use it instead of a `Select` when the list is too long to scan.
+
 <Canvas of={ComboboxStories.Default} />
 
 ### Async search
+
+Results that come from a server: `loading` shows a message while they load, and `renderOption` draws each row. With `allowCustomValue`, text that matches nothing is kept.
 
 <Canvas of={ComboboxStories.AsyncSearch} />
 

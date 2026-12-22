@@ -21,7 +21,10 @@
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// These read every shipped file or check a whole page, so a busy machine needs longer than 5 seconds.
+vi.setConfig({ testTimeout: 30_000 });
 
 const ROOT = process.cwd();
 

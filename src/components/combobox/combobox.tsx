@@ -21,6 +21,7 @@ import {
   type ReactElement,
 } from "react";
 import {
+  composeHandlers,
   composeRefs,
   cx,
   partProps,
@@ -114,6 +115,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     id: idProp,
     placeholder,
     onKeyDown,
+    onClick,
     onFocus,
     onBlur,
     ...rest
@@ -227,11 +229,10 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
   const commit = useCallback(
     (option: T | null) => {
       setValue(option);
-      lastValueKey.current = option === null ? null : keyOf(option);
       setInputValue(option === null ? "" : labelOf(option), option === null ? "clear" : "select");
       closeList();
     },
-    [closeList, keyOf, labelOf, setInputValue, setValue]
+    [closeList, labelOf, setInputValue, setValue]
   );
 
   /* On leaving, put the selected label back unless custom text is allowed. */
@@ -262,7 +263,8 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event);
-    if (event.defaultPrevented) return;
+    // Enter while composing accepts the composed text, not the highlighted option.
+    if (event.defaultPrevented || event.nativeEvent.isComposing) return;
 
     switch (event.key) {
       case "ArrowDown": {
@@ -327,6 +329,15 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
   const activeId = open && active >= 0 ? `${id}-option-${active}` : undefined;
   const showClear = clearable && !disabled && !readOnly && inputValue !== "";
 
+  /* The list has the field's name, wherever that comes from. */
+  const listLabel = typeof label === "string" ? label : rest["aria-label"];
+  const listLabelledBy =
+    listLabel !== undefined
+      ? undefined
+      : isRenderable(label)
+        ? `${id}-label`
+        : (rest["aria-labelledby"] ?? field?.labelId);
+
   const emptyText = loading
     ? (loadingText ?? resolveMessage(undefined, BASE_MESSAGES, "common.loading"))
     : (noOptionsText ?? resolveMessage(undefined, BASE_MESSAGES, "combobox.noOptions"));
@@ -343,7 +354,11 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
       data-loading={loading ? "" : undefined}
     >
       {isRenderable(label) ? (
-        <label {...partProps("label", "uir-combobox__label", classNames, slotProps)} htmlFor={id}>
+        <label
+          {...partProps("label", "uir-combobox__label", classNames, slotProps)}
+          id={`${id}-label`}
+          htmlFor={id}
+        >
           {label}
           {required ? (
             <>
@@ -411,9 +426,9 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
             if (next !== null && listRef.current?.contains(next)) return;
             settle();
           }}
-          onClick={() => {
+          onClick={composeHandlers(() => {
             if (!open) openList();
-          }}
+          }, onClick)}
           onKeyDown={handleKeyDown}
         />
         {showClear ? (
@@ -474,17 +489,20 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
         closeOnEscape={false}
         className={cx("uir-combobox__popover", popupClassName, classNames?.popup)}
         label={
-          typeof label === "string"
-            ? label
-            : resolveMessage(undefined, BASE_MESSAGES, "combobox.toggle")
+          listLabel ??
+          (listLabelledBy === undefined
+            ? resolveMessage(undefined, BASE_MESSAGES, "combobox.toggle")
+            : undefined)
         }
+        aria-labelledby={listLabelledBy}
       >
         <ul
           {...partProps("listbox", "uir-combobox__listbox", classNames, slotProps)}
           ref={listRef}
           id={listboxId}
           role="listbox"
-          aria-label={typeof label === "string" ? label : undefined}
+          aria-label={listLabel}
+          aria-labelledby={listLabelledBy}
           style={
             menuMaxHeight === undefined
               ? slotProps?.listbox?.style
@@ -495,61 +513,60 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
                 }
           }
         >
-          {filtered.length === 0 || (loading && filtered.length === 0) ? (
-            <li className="uir-combobox__empty" role="presentation">
-              {emptyText}
-            </li>
-          ) : (
-            filtered.map((option, index) => {
-              const optionDisabled = getOptionDisabled(option);
-              const selected = selectedKey !== null && keyOf(option) === selectedKey;
-              const isActive = index === active;
-              const description = defaultDescription(option);
-              return (
-                <li
-                  {...partProps("option", "uir-combobox__option", classNames, slotProps)}
-                  key={keyOf(option)}
-                  id={`${id}-option-${index}`}
-                  role="option"
-                  aria-selected={selected}
-                  aria-disabled={optionDisabled || undefined}
-                  data-index={index}
-                  data-active={isActive ? "" : undefined}
-                  data-selected={selected ? "" : undefined}
-                  data-disabled={optionDisabled ? "" : undefined}
-                  onPointerDown={(event) => event.preventDefault()}
-                  onPointerMove={() => {
-                    if (!optionDisabled && active !== index) setActive(index);
-                  }}
-                  onClick={() => {
-                    if (!optionDisabled) commit(option);
-                  }}
-                >
-                  {renderOption ? (
-                    renderOption(option, {
-                      selected,
-                      active: isActive,
-                      disabled: optionDisabled,
-                      inputValue,
-                    })
-                  ) : (
-                    <>
-                      <span className="uir-combobox__option-label">{labelOf(option)}</span>
-                      {description === undefined ? null : (
-                        <span className="uir-combobox__option-description">{description}</span>
-                      )}
-                    </>
-                  )}
-                </li>
-              );
-            })
-          )}
-          {loading && filtered.length > 0 ? (
-            <li className="uir-combobox__empty" role="presentation" data-loading="">
-              {emptyText}
-            </li>
-          ) : null}
+          {filtered.map((option, index) => {
+            const optionDisabled = getOptionDisabled(option);
+            const selected = selectedKey !== null && keyOf(option) === selectedKey;
+            const isActive = index === active;
+            const description = defaultDescription(option);
+            return (
+              <li
+                {...partProps("option", "uir-combobox__option", classNames, slotProps)}
+                key={keyOf(option)}
+                id={`${id}-option-${index}`}
+                role="option"
+                aria-selected={selected}
+                aria-disabled={optionDisabled || undefined}
+                data-index={index}
+                data-active={isActive ? "" : undefined}
+                data-selected={selected ? "" : undefined}
+                data-disabled={optionDisabled ? "" : undefined}
+                onPointerDown={(event) => event.preventDefault()}
+                onPointerMove={() => {
+                  if (!optionDisabled && active !== index) setActive(index);
+                }}
+                onClick={() => {
+                  if (!optionDisabled) commit(option);
+                }}
+              >
+                {renderOption ? (
+                  renderOption(option, {
+                    selected,
+                    active: isActive,
+                    disabled: optionDisabled,
+                    inputValue,
+                  })
+                ) : (
+                  <>
+                    <span className="uir-combobox__option-label">{labelOf(option)}</span>
+                    {description === undefined ? null : (
+                      <span className="uir-combobox__option-description">{description}</span>
+                    )}
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ul>
+        {/* Beside the list, not in it: a listbox holds options, and a status is announced. */}
+        {loading || filtered.length === 0 ? (
+          <div
+            className="uir-combobox__empty"
+            role="status"
+            data-loading={loading ? "" : undefined}
+          >
+            {emptyText}
+          </div>
+        ) : null}
       </Popover>
     </div>
   );

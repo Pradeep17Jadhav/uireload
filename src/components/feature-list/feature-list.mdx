@@ -34,17 +34,25 @@ A secondary component, built on `List`, `Tile`, `Avatar` and `Text`.
 
 ### Default
 
+An icon, a title and a line of text for each point, for a page that introduces a product.
+
 <Canvas of={FeatureListStories.Default} />
 
 ### Cards
+
+`layout="card"` puts each point in its own tile. Use it when the points should stand apart from each other.
 
 <Canvas of={FeatureListStories.Cards} />
 
 ### One column
 
+`columns={1}` stacks the points, for a sidebar or beside a picture.
+
 <Canvas of={FeatureListStories.OneColumn} />
 
 ### Tones
+
+`tone` colours the icons and leaves the text as it is.
 
 <Canvas of={FeatureListStories.Tones} />
 

@@ -9,14 +9,16 @@
  * than one that does not, because the user cannot reach the navigation item they opened it to change.
  */
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  composeHandlers,
   composeRefs,
   cx,
+  isRenderable,
   Portal,
   useControllableState,
+  useDismiss,
   useFocusTrap,
+  useSafeId,
   useScrollLock,
   useDefaultProps,
 } from "../../internal";
@@ -27,14 +29,10 @@ import {
  * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
  */
 
+import { BASE_MESSAGES, resolveMessage } from "../../i18n";
 import { IconButton } from "../icon-button";
 
 import type { DrawerProps, DrawerCloseReason } from "./drawer.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * A panel that slides in from an edge of the screen.
@@ -89,7 +87,6 @@ export function Drawer(inProps: DrawerProps) {
     className,
     style,
     ref,
-    onKeyDown,
     ...rest
   } = props;
 
@@ -98,60 +95,61 @@ export function Drawer(inProps: DrawerProps) {
     defaultValue: defaultOpen,
   });
 
-  const baseId = useId();
-  const panelRef = useRef<HTMLDivElement>(null);
+  const baseId = useSafeId("uir-drawer");
   const titleId = `${baseId}-title`;
 
   /*
-   * Focus the panel when it attaches, if the drawer is not modal.
+   * The panel as state rather than a ref.
    *
-   * A callback ref rather than an effect, and the reason is `Portal`: it renders `null` on its first
-   * pass so the server and client markup match, which means `panelRef.current` is still `null` when
-   * every layout effect on mount runs. An effect keyed on `[modal, open]` would fire once against an
-   * empty ref and never fire again — the drawer would open with focus still on the page behind it, and
-   * a keyboard user could not get in. A callback ref fires when the node actually arrives.
+   * `Portal` renders `null` on its first pass so the server and client markup match, which means the
+   * panel does not exist yet when the effects of the opening commit run. Keying the effects below on the
+   * node runs them when it arrives, and only then: re-running them on a later render would pull focus
+   * back to the panel while the user is typing in it.
+   */
+  const [panel, setPanel] = useState<HTMLDivElement | null>(null);
+  const panelRef = useMemo(() => ({ current: panel }), [panel]);
+  const attachPanel = useMemo(() => composeRefs<HTMLDivElement>(setPanel, ref), [ref]);
+
+  /*
+   * Focus a non-modal panel when it opens, and give focus back when it closes.
    *
    * The modal path is the focus trap's job, and is deliberately skipped here: focusing the panel
-   * *and* trapping would fight over the same element.
+   * *and* trapping would fight over the same element. Focus goes back only if it was still in the panel.
+   * The page stays usable beside a non-modal drawer, so the user may well be somewhere else by then.
    */
-  const attachPanel = useCallback(
-    (node: HTMLDivElement | null) => {
-      panelRef.current = node;
-      if (node === null || modal) return;
-
-      const previouslyFocused = document.activeElement as HTMLElement | null;
-      node.focus({ preventScroll: true });
-      restoreFocusTo.current = previouslyFocused;
-    },
-    [modal]
-  );
-
-  /** Where focus goes when the drawer closes, if the drawer moved it. */
-  const restoreFocusTo = useRef<HTMLElement | null>(null);
-
+  const movesFocus = !modal && initialFocus !== "none";
   useEffect(() => {
+    if (panel === null || !movesFocus) return;
+    const doc = panel.ownerDocument;
+    const previous = doc.activeElement as HTMLElement | null;
+    if (!panel.contains(previous)) panel.focus({ preventScroll: true });
+
     return () => {
-      restoreFocusTo.current?.focus?.({ preventScroll: true });
-      restoreFocusTo.current = null;
+      const current = doc.activeElement;
+      if (current !== null && current !== doc.body && !panel.contains(current)) return;
+      previous?.focus?.({ preventScroll: true });
     };
-  }, [open]);
+  }, [movesFocus, panel]);
 
   /*
    * Ask to close, once.
    *
    * The `closed` ref is what makes Escape and a backdrop press landing in the same tick safe: a
-   * consumer that navigates on `onDismiss` would otherwise navigate twice.
+   * consumer that navigates on `onDismiss` would otherwise navigate twice. It is cleared by the next
+   * render rather than by `open` changing, so a parent that keeps the drawer open is asked again.
    */
   const closed = useRef(false);
+  const [, rerender] = useState(0);
 
   useEffect(() => {
     closed.current = false;
-  }, [open]);
+  });
 
   const requestClose = useCallback(
     (reason: DrawerCloseReason) => {
       if (closed.current) return;
       closed.current = true;
+      rerender((count) => count + 1);
 
       onClose?.(reason);
       /*
@@ -180,27 +178,23 @@ export function Drawer(inProps: DrawerProps) {
      * focus where it was, which is the consumer's problem and their choice.
      */
     initialFocus:
-      initialFocus === "none"
-        ? () => null
-        : initialFocus === "container"
-          ? () => panelRef.current
-          : undefined,
+      initialFocus === "none" ? false : initialFocus === "container" ? panelRef : undefined,
   });
-
-  /*
-   * Focus the panel when it is **not** modal.
-   *
-   * Handled in `attachPanel` above rather than here, because `Portal` renders `null` on its first pass
-   * and an effect would fire against an empty ref exactly once.
-   */
 
   /* ---- Input --------------------------------------------------------- */
 
-  const handleKeyDown = composeHandlers<React.KeyboardEvent<HTMLDivElement>>((event) => {
-    if (event.key !== "Escape") return;
-    event.preventDefault();
-    requestClose("escape");
-  }, onKeyDown);
+  /*
+   * Beside a non-modal drawer the rest of the page is in use, so Escape is the drawer's only while focus is
+   * in it. A modal one is the only thing in use, wherever focus happens to be.
+   */
+  useDismiss({
+    active: open,
+    onDismiss: () => requestClose("escape"),
+    containerRef: panelRef,
+    escape: modal ? true : "inside",
+    outsidePress: false,
+    modal,
+  });
 
   const onBackdropClick = (): void => {
     if (!dismissOnBackdropClick) return;
@@ -236,7 +230,7 @@ export function Drawer(inProps: DrawerProps) {
     drag.current = null;
     if (state === null) return;
     const distance = Math.max(0, (event.clientY - state.start) * sign);
-    const height = panelRef.current?.getBoundingClientRect().height ?? 0;
+    const height = panel?.getBoundingClientRect().height ?? 0;
     const velocity = distance / Math.max(1, event.timeStamp - state.time);
     setDragOffset(0);
     if (distance > height * 0.25 || (distance > 24 && velocity > 0.6)) requestClose("dismiss");
@@ -267,14 +261,14 @@ export function Drawer(inProps: DrawerProps) {
              */
             <div
               className={cx("uir-drawer__backdrop", classNames?.["backdrop"])}
-              onPointerDown={onBackdropClick}
+              onClick={onBackdropClick}
               aria-hidden="true"
             />
           ) : null}
 
           <div
             {...rest}
-            ref={composeRefs<HTMLDivElement>(attachPanel, panelRef, ref)}
+            ref={attachPanel}
             /*
              * `role="dialog"` whether or not it is modal.
              *
@@ -309,7 +303,6 @@ export function Drawer(inProps: DrawerProps) {
             data-vertical={vertical ? "" : undefined}
             data-handle={showHandle && !vertical ? "" : undefined}
             data-dragging={dragOffset === 0 ? undefined : ""}
-            onKeyDown={handleKeyDown}
           >
             {showHandle && !vertical ? (
               <div
@@ -360,10 +353,10 @@ export function Drawer(inProps: DrawerProps) {
                    */
                   <IconButton
                     className={cx("uir-drawer__close", classNames?.["close"])}
-                    aria-label={closeLabel ?? "Close"}
-                    onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(() => {
-                      requestClose("dismiss");
-                    }, undefined)}
+                    aria-label={
+                      closeLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.close")
+                    }
+                    onClick={() => requestClose("dismiss")}
                   >
                     {
                       /*

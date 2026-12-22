@@ -18,8 +18,10 @@ import {
   cx,
   fractionFromPointer,
   nearestThumbIndex,
+  readDirection,
   useControllableState,
   useDefaultProps,
+  useFieldContext,
 } from "../../internal";
 
 /*
@@ -71,8 +73,10 @@ function snap(value: number, min: number, max: number, step: number | null): num
   }
 
   const steps = Math.round((clamped - min) / step);
+  /* `3 * 0.1` is `0.30000000000000004`: written with as many decimals as the step and the minimum have. */
+  const exact = Number((min + steps * step).toFixed(Math.max(decimalsOf(step), decimalsOf(min))));
   /* The second clamp covers `max` not being a whole number of steps from `min`. */
-  return Math.min(Math.max(min + steps * step, min), max);
+  return Math.min(Math.max(exact, min), max);
 }
 
 /**
@@ -95,7 +99,9 @@ function normalize(
    * control change shape mid-gesture, and would leave an uncontrolled slider permanently stuck at
    * one thumb.
    */
-  return values.map((value) => snap(value, min, max, step)).sort((a, b) => a - b);
+  return (values.length === 0 ? [min] : values)
+    .map((value) => snap(value, min, max, step))
+    .sort((a, b) => a - b);
 }
 
 /** A value as a fraction of the range, guarding a zero-width range. */
@@ -129,6 +135,7 @@ function fraction(value: number, min: number, max: number): number {
  * ```
  */
 export function Slider(inProps: SliderProps) {
+  const field = useFieldContext();
   const props = useDefaultProps("Slider", inProps);
   const {
     id,
@@ -146,7 +153,7 @@ export function Slider(inProps: SliderProps) {
     valueLabelDisplay = "off",
     orientation = "horizontal",
     track: trackProp = "normal",
-    disabled = false,
+    disabled = field?.disabled ?? false,
     tone = "primary",
     size = "md",
     snapToStep = true,
@@ -159,6 +166,9 @@ export function Slider(inProps: SliderProps) {
     ref,
     onChange,
     onKeyDown: onKeyDownProp,
+    // The name belongs on the inputs, which are the sliders. The root has no role to carry one.
+    "aria-label": ariaLabel,
+    "aria-labelledby": ariaLabelledBy,
     ...rest
   } = props;
 
@@ -172,23 +182,22 @@ export function Slider(inProps: SliderProps) {
    * value mistake, not a reason to take the page down.
    */
   const effectiveStep = step === 0 ? 1 : step;
+  /** The grid values land on. `snapToStep={false}` has none, and keeps `step` for the keyboard. */
+  const grid = snapToStep ? effectiveStep : null;
 
   const initial = useMemo(
-    () => normalize(defaultValue ?? [min], min, max, effectiveStep),
+    () => normalize(defaultValue ?? [min], min, max, grid),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- mount-only by design, like every default* prop
     []
   );
 
   const [raw, setRaw] = useControllableState<number[]>({
-    value: valueProp === undefined ? undefined : normalize(valueProp, min, max, effectiveStep),
+    value: valueProp === undefined ? undefined : normalize(valueProp, min, max, grid),
     defaultValue: initial,
     onChange: onValueChange,
   });
 
-  const values = useMemo(
-    () => normalize(raw, min, max, effectiveStep),
-    [raw, min, max, effectiveStep]
-  );
+  const values = useMemo(() => normalize(raw, min, max, grid), [raw, min, max, grid]);
 
   /*
    * The thumb count comes from the normalised value, and nowhere else.
@@ -197,11 +206,10 @@ export function Slider(inProps: SliderProps) {
    * the array, and every consumer would have to keep the two in step. Deriving it means a range
    * slider is a single-thumb slider with two values, which is also how the platform treats it.
    *
-   * `Math.max(1, ...)` rather than trusting the array: an empty `value={[]}` is a mistake, and a
-   * slider with no thumb has no value to report and no element to focus. One thumb at `min` is the
-   * recoverable reading.
+   * Never zero: `normalize` reads an empty `value={[]}`, which is a mistake, as one thumb at `min`. A
+   * slider with no thumb has no value to report and no element to focus.
    */
-  const thumbCount = Math.max(1, values.length);
+  const thumbCount = values.length;
 
   /* ---- Derived geometry ---------------------------------------------- */
 
@@ -277,9 +285,20 @@ export function Slider(inProps: SliderProps) {
   /** The real inputs, so a gesture can focus the thumb it owns. */
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
+  /**
+   * The value as of the last event, which can be ahead of the last render: a release can arrive before
+   * the move that came just before it has been drawn.
+   */
+  const live = useRef(values);
+  live.current = values;
+
   const emit = useCallback(
     (next: number[], phase: "change" | "commit") => {
-      setRaw(next);
+      // A drag along one step reports the same value over and over, and that is not a change.
+      if (!sameValues(next, live.current)) {
+        live.current = next;
+        setRaw(next);
+      }
       if (phase === "commit") onValueCommit?.(next);
     },
     [onValueCommit, setRaw]
@@ -297,13 +316,7 @@ export function Slider(inProps: SliderProps) {
     (index: number, next: number, phase: "change" | "commit") => {
       if (disabled) return;
 
-      /*
-       * Snap to the step grid unless `snapToStep` is off, in which case only the two-decimal
-       * rounding in `snap` applies. `step={null}` already routes to the same place, so
-       * `snapToStep={false}` is the version of "continuous" that keeps a nominal step around for
-       * `PageUp` and for the input's own `step` attribute.
-       */
-      const grid = effectiveStep === null ? null : snapToStep ? effectiveStep : null;
+      const values = live.current;
       const target = snap(next, min, max, grid);
 
       /*
@@ -322,13 +335,13 @@ export function Slider(inProps: SliderProps) {
 
       emit(ordered, phase);
     },
-    [disabled, effectiveStep, emit, max, min, snapToStep, values]
+    [disabled, emit, grid, max, min]
   );
 
   /** A drag or key sequence has begun. */
   const beginInteraction = useCallback(() => {
-    beforeInteraction.current = values;
-  }, [values]);
+    beforeInteraction.current = live.current;
+  }, []);
 
   const handleKeyDown = composeHandlers<React.KeyboardEvent<HTMLDivElement>>((event) => {
     if (disabled) return;
@@ -377,8 +390,10 @@ export function Slider(inProps: SliderProps) {
          * Restore the value from before the interaction began.
          *
          * Not a cancel of the whole component — just of the drag or key sequence in progress. It is
-         * the only way back from a value the user passed through and did not mean to keep.
+         * the only way back from a value the user passed through and did not mean to keep. With nothing
+         * to restore the key is left alone, because it may be meant for a dialog around the slider.
          */
+        if (sameValues(beforeInteraction.current, live.current)) return;
         event.preventDefault();
         emit(beforeInteraction.current, "commit");
         return;
@@ -408,7 +423,7 @@ export function Slider(inProps: SliderProps) {
     const vertical = orientation === "vertical";
 
     /*
-     * Measured from the end the orientation implies: the inline start for a horizontal rail, and the
+     * Measured from the end the orientation implies: the inline start for a horizontal rail (its right end in RTL), and the
      * **bottom** for a vertical one, because a vertical slider's minimum is at the bottom. Reading the
      * block axis from the top is the obvious transcription and it transposes the two ends — which is why a
      * vertical slider used to snap between its extremes instead of tracking the pointer.
@@ -417,7 +432,11 @@ export function Slider(inProps: SliderProps) {
      * environment cannot deliver a pointer gesture to a component at all — `jsdom` has no
      * `PointerEvent` and no `setPointerCapture`. See `src/internal/track.ts`.
      */
-    const position = vertical ? box.bottom - event.clientY : event.clientX - box.left;
+    const position = vertical
+      ? box.bottom - event.clientY
+      : readDirection(railRef.current) === "rtl"
+        ? box.right - event.clientX
+        : event.clientX - box.left;
 
     const fraction = fractionFromPointer(
       /*
@@ -545,13 +564,15 @@ export function Slider(inProps: SliderProps) {
 
     if (event.type === "pointercancel") return;
 
-    emit(values, "commit");
+    emit(live.current, "commit");
   };
   /* ---- A11y wiring --------------------------------------------------- */
 
   const baseId = id ?? generatedId;
   const labelId = `${baseId}-label`;
   const helperId = `${baseId}-helper`;
+  /** The first thumb takes the `FormField`'s id, which is what its label points at. */
+  const firstId = id === undefined && field !== null ? field.id : `${baseId}-0`;
 
   const hasHelper = isRenderable(helperText);
 
@@ -596,7 +617,7 @@ export function Slider(inProps: SliderProps) {
         <label
           className={cx("uir-slider__label", classNames?.["label"])}
           id={labelId}
-          htmlFor={`${baseId}-0`}
+          htmlFor={firstId}
         >
           {label}
         </label>
@@ -670,14 +691,18 @@ export function Slider(inProps: SliderProps) {
                 // Later thumbs get no consumer ref: one ref has to mean one thing.
                 index === 0 ? ref : undefined
               )}
-              id={`${baseId}-${index}`}
+              id={index === 0 ? firstId : `${baseId}-${index}`}
               type="range"
               className={cx("uir-slider__input", classNames?.["input"])}
-              aria-labelledby={labelId}
-              aria-describedby={hasHelper ? helperId : undefined}
+              aria-label={isRenderable(label) ? undefined : ariaLabel}
+              aria-labelledby={isRenderable(label) ? labelId : ariaLabelledBy}
+              aria-describedby={cx(hasHelper && helperId, field?.helperId) || undefined}
               min={min}
               max={max}
-              step={effectiveStep ?? "any"}
+              // Off the grid the platform would round the value it reports to the nearest step.
+              step={grid ?? "any"}
+              // Escape goes back to the value the thumb had when it was reached.
+              onFocus={beginInteraction}
               value={thumb.value}
               disabled={disabled}
               name={name === undefined ? undefined : thumbCount > 1 ? `${name}[${index}]` : name}
@@ -757,4 +782,15 @@ function thumbIndexFrom(target: EventTarget | null): number {
   if (!(target instanceof HTMLInputElement)) return -1;
   const dash = target.id.lastIndexOf("-");
   return dash === -1 ? -1 : Number(target.id.slice(dash + 1));
+}
+
+/** How many decimals a number is written with, `1e-7` included. */
+function decimalsOf(value: number): number {
+  const [digits = "", exponent = "0"] = String(value).split("e");
+  const places = (digits.split(".")[1] ?? "").length - Number(exponent);
+  return Math.min(Math.max(places, 0), 20);
+}
+
+function sameValues(a: readonly number[], b: readonly number[]): boolean {
+  return a.length === b.length && a.every((value, index) => value === b[index]);
 }

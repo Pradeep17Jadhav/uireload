@@ -1,0 +1,47 @@
+import { Meta, Story } from "@storybook/blocks";
+import * as IconsStories from "./icons.stories";
+
+<Meta of={IconsStories} />
+
+# Icons
+
+Click an icon to copy its import line, then paste it into your React or Next.js code.
+
+```tsx
+import HomeOutlined from "uireload/icons/HomeOutlined";
+
+<HomeOutlined />;
+```
+
+Each icon is its own file, so your app loads only the ones it uses. In Next.js, icons work in both server and client components.
+
+## All icons
+
+<Story of={IconsStories.AllIcons} />
+
+## Styles
+
+Most icons come in two styles, and the style is part of the name: `HomeFilled` and `HomeOutlined`. Icons made only of lines, such as `Add` and `ChevronDown`, come in one style and have no ending.
+
+## Size and color
+
+An icon is as tall as the text around it and takes its color. To change the size, set `size` to `"sm"`, `"md"`, `"lg"` or any CSS length.
+
+```tsx
+<HomeOutlined size="lg" />
+<HomeOutlined size="2rem" style={{ color: "var(--uir-primary)" }} />
+```
+
+## Accessibility
+
+An icon is hidden from screen readers unless it has a `title`. Beside a visible label, leave the title out. When the icon carries the meaning alone, add one.
+
+```tsx
+<WarningOutlined title="Warning" />
+```
+
+For a button that shows only an icon, use [IconButton](?path=/docs/components-iconbutton--docs) and name the button with `aria-label`.
+
+## Your own icons
+
+Use `createIcon` from [Icon](?path=/docs/components-icon--docs) to turn your own SVG into an icon that takes the same props.

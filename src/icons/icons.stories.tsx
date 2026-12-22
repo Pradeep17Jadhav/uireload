@@ -5,17 +5,30 @@
  * is not "is `AddFilled` correct" - the unit tests answer that - it is "does this set look like
  * one set". A category shelf answers that without mounting the whole set at once.
  *
+ * `AllIcons` is the exception: it is the searchable list on the docs page (`icons.mdx`), for a reader
+ * looking for one icon. Each icon is mounted there once, at one size. Every tile, there and on the
+ * shelves, is a button that copies the icon's import line.
+ *
  * No stylesheet is imported: `.storybook/preview.tsx` loads the assembled
  * `dist/index.css`, so what this renders is what a consumer gets.
  */
 
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
+import { SearchField } from "uireload/components/search-field";
+import { Tile } from "uireload/components/tile";
+import { toast, Toaster } from "uireload/components/toaster";
+import { ToggleButton } from "uireload/components/toggle-button";
+import { ToggleButtonGroup } from "uireload/components/toggle-button-group";
+
 import { SIZES } from "../foundations";
-import { ICON_NAMES, ICON_SET } from "./_set";
+import { ICON_NAMES, ICON_SET, type IconName } from "./_set";
 
 const meta = {
-  title: "Icons/Gallery",
+  title: "Icons",
+  // The website links to these stories, so the id does not follow the title.
+  id: "icons-gallery",
   parameters: {
     docs: {
       description: {
@@ -79,7 +92,7 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Media and devices",
     match:
-      /^Play$|^Pause$|^Stop$|^Skip|^Fast|Music|Album|Movie|^Video$|Camera|^Mic|^Mute$|Volume|Headphones|^Tv$|^Cast$|ScreenShare|Computer|Laptop|Smartphone|Devices|Keyboard|Mouse|Battery|Bluetooth|Wifi|^Power$|Bolt|Vibration|Robot|AISparkle|^Chrome$/,
+      /^Play$|^Pause$|^Stop$|^Skip|^Fast|Music|Album|Movie|^Video$|Camera|^Mic|^Mute$|Volume|Headphones|^Tv$|^Cast$|ScreenShare|Computer|Laptop|Smartphone|Devices|Keyboard|Mouse|Battery|Bluetooth|Wifi|^Power$|Bolt|Vibration|Robot|AISparkle|^Chrome$|^UIReloadLogo$/,
   },
 ];
 
@@ -90,49 +103,69 @@ function categoryOf(name: string): string {
   return CATEGORIES.find((category) => category.match.test(base))?.title ?? "Places and life";
 }
 
-const iconsIn = (title: string) => ICON_NAMES.filter((name) => categoryOf(name) === title);
+const CATEGORY_TITLES = [...CATEGORIES.map((category) => category.title), "Places and life"];
+
+const importLine = (name: IconName): string => `import ${name} from "uireload/icons/${name}";`;
+
+/** Copies an icon's import line and says so. One toast is reused, so quick clicks do not queue. */
+async function copyImport(name: IconName): Promise<void> {
+  const line = importLine(name);
+  const code = <code style={{ overflowWrap: "anywhere" }}>{line}</code>;
+  try {
+    await navigator.clipboard.writeText(line);
+    toast("Import copied", { id: "icon-import", tone: "success", description: code });
+  } catch {
+    // The clipboard is blocked on plain http and in some embedded pages. Show the line instead.
+    toast("Could not copy. Select the line below.", {
+      id: "icon-import",
+      tone: "danger",
+      description: code,
+    });
+  }
+}
 
 /** One icon on a tile, large enough to read, with its module name underneath. */
-function tile(name: keyof typeof ICON_SET) {
+function IconTile({ name }: { name: IconName }) {
   const Icon = ICON_SET[name];
-  if (Icon === undefined) return null;
 
   return (
-    <figure
-      key={name}
-      style={{
-        alignItems: "center",
-        border: "1px solid var(--uir-border)",
-        borderRadius: "10px",
-        display: "flex",
-        flexDirection: "column",
-        gap: "0.625rem",
-        margin: 0,
-        padding: "1rem 0.5rem 0.75rem",
-        background: "var(--uir-surface-raised)",
-      }}
+    <Tile
+      interactive
+      fullHeight
+      padding="sm"
+      aria-label={`Copy import for ${name}`}
+      onClick={() => void copyImport(name)}
     >
-      <Icon size="2rem" />
-      <figcaption
+      <span
         style={{
-          color: "var(--uir-text-muted)",
-          fontSize: "0.6875rem",
-          overflowWrap: "anywhere",
-          textAlign: "center",
+          alignItems: "center",
+          display: "flex",
+          flexDirection: "column",
+          gap: "0.625rem",
         }}
       >
-        {name}
-      </figcaption>
-    </figure>
+        <Icon size="2rem" />
+        <span
+          style={{
+            color: "var(--uir-text-muted)",
+            fontSize: "0.6875rem",
+            overflowWrap: "anywhere",
+            textAlign: "center",
+          }}
+        >
+          {name}
+        </span>
+      </span>
+    </Tile>
   );
 }
 
-function Shelf({ title }: { title: string }) {
-  const names = iconsIn(title);
+function Shelf({ title, names }: { title: string; names: readonly IconName[] }) {
   return (
     <section>
       <h3 style={{ margin: "0 0 1rem", fontSize: "0.9375rem", fontWeight: 600 }}>
-        {title} <span style={{ color: "var(--uir-text-muted)", fontWeight: 400 }}>({names.length})</span>
+        {title}{" "}
+        <span style={{ color: "var(--uir-text-muted)", fontWeight: 400 }}>({names.length})</span>
       </h3>
       <div
         style={{
@@ -141,13 +174,81 @@ function Shelf({ title }: { title: string }) {
           gridTemplateColumns: "repeat(auto-fill, minmax(8.5rem, 1fr))",
         }}
       >
-        {names.map((name) => tile(name))}
+        {names.map((name) => (
+          <IconTile key={name} name={name} />
+        ))}
       </div>
     </section>
   );
 }
 
-const shelf = (title: string): Story => ({ name: title, render: () => <Shelf title={title} /> });
+type IconStyle = "all" | "Filled" | "Outlined";
+
+/** Whether an icon has every typed word in its name, and is not the other style of a pair. */
+function matches(name: IconName, words: readonly string[], style: IconStyle): boolean {
+  if (style === "Filled" && name.endsWith("Outlined")) return false;
+  if (style === "Outlined" && name.endsWith("Filled")) return false;
+  const lower = name.toLowerCase();
+  return words.every((word) => lower.includes(word));
+}
+
+function IconBrowser() {
+  const [query, setQuery] = useState("");
+  const [style, setStyle] = useState<IconStyle>("all");
+
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = ICON_NAMES.filter((name) => matches(name, words, style));
+
+  return (
+    <div style={{ display: "grid", gap: "2rem" }}>
+      <div style={{ alignItems: "end", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+        <div style={{ flex: "1 1 16rem" }}>
+          <SearchField
+            fullWidth
+            label="Search icons"
+            placeholder="Arrow left"
+            value={query}
+            onValueChange={setQuery}
+          />
+        </div>
+        <ToggleButtonGroup
+          label="Style"
+          value={style}
+          onValueChange={(next) => setStyle((next ?? "all") as IconStyle)}
+        >
+          <ToggleButton value="all">All</ToggleButton>
+          <ToggleButton value="Filled">Filled</ToggleButton>
+          <ToggleButton value="Outlined">Outlined</ToggleButton>
+        </ToggleButtonGroup>
+      </div>
+
+      <p role="status" style={{ color: "var(--uir-text-muted)", margin: 0 }}>
+        {found.length === 0
+          ? `No icon has "${query.trim()}" in its name.`
+          : `${found.length} ${found.length === 1 ? "icon" : "icons"}`}
+      </p>
+
+      {CATEGORY_TITLES.map((title) => {
+        const names = found.filter((name) => categoryOf(name) === title);
+        return names.length === 0 ? null : <Shelf key={title} title={title} names={names} />;
+      })}
+      <Toaster />
+    </div>
+  );
+}
+
+/** Every icon, with search. Click one to copy its import line. */
+export const AllIcons: Story = { name: "All icons", render: () => <IconBrowser /> };
+
+const shelf = (title: string): Story => ({
+  name: title,
+  render: () => (
+    <>
+      <Shelf title={title} names={ICON_NAMES.filter((name) => categoryOf(name) === title)} />
+      <Toaster />
+    </>
+  ),
+});
 
 export const TradingAndCharts = shelf("Trading and charts");
 export const FinanceAndCommerce = shelf("Finance and commerce");

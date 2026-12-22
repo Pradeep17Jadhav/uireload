@@ -141,3 +141,36 @@ describe("NumberField", () => {
     expect(screen.getByRole("button", { name: "Increase" })).toBeDisabled();
   });
 });
+
+describe("NumberField: a button that reaches its limit while held", () => {
+  afterEach(() => void vi.useRealTimers());
+
+  it("stops when the pointer is let go anywhere", () => {
+    vi.useFakeTimers();
+    const onValueChange = vi.fn();
+    render(<NumberField label="Guests" defaultValue={1} onValueChange={onValueChange} />);
+    const plus = screen.getByRole("button", { name: /increase|increment/i });
+    /* jsdom drops `button` from a pointer event. */
+    fireEvent(plus, new MouseEvent("pointerdown", { bubbles: true, button: 0 }));
+    fireEvent.pointerUp(window);
+    act(() => void vi.advanceTimersByTime(3000));
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+
+    // The press is over, so a click from assistive technology counts again.
+    fireEvent.click(plus);
+    expect(onValueChange).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("NumberField: an input method", () => {
+  it("does not commit on the Enter that accepts composed text", async () => {
+    const onValueChange = vi.fn();
+    render(<NumberField label="Guests" onValueChange={onValueChange} />);
+    const input = screen.getByRole("spinbutton", { name: "Guests" });
+    await userEvent.type(input, "3");
+    onValueChange.mockClear();
+    fireEvent.keyDown(input, { key: "ArrowUp", isComposing: true });
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+});

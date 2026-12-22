@@ -92,7 +92,6 @@
      * The fill grows from the inline start, which is what makes it mirror in RTL and
      * in a vertical writing mode without a second rule.
      */
-    transform-origin: inline-start;
   }
 
   /*
@@ -109,6 +108,21 @@
   .uir-loader:not([data-determinate]) .uir-loader__fill {
     animation: uir-loader-slide var(--uir-duration-loop) var(--uir-easing) infinite;
     inline-size: 33.333%;
+  }
+
+  /* Transforms have no logical form, so the bar travels the other way in a right-to-left page. */
+  [dir="rtl"] .uir-loader:not([data-determinate]) .uir-loader__fill {
+    animation-name: uir-loader-slide-rtl;
+  }
+
+  @keyframes uir-loader-slide-rtl {
+    from {
+      transform: translateX(100%);
+    }
+
+    to {
+      transform: translateX(calc(-200% - var(--uir-loader-height) * 6));
+    }
   }
 
   @keyframes uir-loader-slide {

@@ -28,6 +28,7 @@
 
   .uir-label {
     color: var(--uir-label-color, var(--uir-text));
+    font-family: var(--uir-font-family);
     font-size: var(--uir-label-font-size, var(--uir-control-font-size-sm));
     font-weight: var(--uir-label-font-weight, var(--uir-control-font-weight));
     line-height: var(--uir-line-height);
@@ -43,6 +44,7 @@
 
   .uir-helper-text {
     color: var(--uir-helper-text-color, var(--uir-text-muted));
+    font-family: var(--uir-font-family);
     font-size: var(--uir-control-font-size-sm);
     line-height: var(--uir-line-height);
     min-block-size: 0;

@@ -15,6 +15,7 @@ import {
   composeHandlers,
   composeRefs,
   cx,
+  idPart,
   useControllableState,
   useDefaultProps,
 } from "../../internal";
@@ -101,11 +102,18 @@ export function TabBar(inProps: TabBarProps) {
    */
   const fallback = reachable[0] ?? "";
 
-  const [selected, setSelected] = useControllableState<string>({
+  const [stored, setSelected] = useControllableState<string>({
     value: valueProp,
     defaultValue: defaultValue ?? fallback,
     onChange: onValueChange,
   });
+
+  /*
+   * Left to itself, the bar always has a selected tab: the first one when the items arrive after the bar
+   * does, or when the selected one is taken away. A `value` from outside is shown as it is.
+   */
+  const selected =
+    valueProp === undefined && !items.some((item) => item.value === stored) ? fallback : stored;
 
   /* ---- Focus ---------------------------------------------------------- */
 
@@ -122,8 +130,14 @@ export function TabBar(inProps: TabBarProps) {
     const node = stripRef.current?.querySelector<HTMLElement>(
       `[data-uir-value="${CSS.escape(value)}"]`
     );
-    node?.focus({ preventScroll: true });
+    // Scrolling is left on: a tab past the edge of the strip would otherwise take focus out of sight.
+    node?.focus();
   }, []);
+
+  /* The one tab `Tab` reaches: the focused one, else the selected one, else the first that can be reached. */
+  const tabStop = [focused, selected].find((value) => reachable.includes(value ?? "")) ?? fallback;
+
+  const stripRefs = useMemo(() => composeRefs(stripRef, ref), [ref]);
 
   /**
    * Select a tab, moving focus with it.
@@ -156,9 +170,7 @@ export function TabBar(inProps: TabBarProps) {
     (activation === "automatic" && orientation === "vertical");
 
   const step = useCallback(
-    (delta: number) => {
-      if (reachable.length === 0) return;
-
+    (from: number, delta: number) => {
       /*
        * Move from **focus**, not from the selection.
        *
@@ -167,8 +179,7 @@ export function TabBar(inProps: TabBarProps) {
        * they did not navigate to — the strip would appear to ignore the arrow keys after the first
        * one.
        */
-      const from = focused !== undefined ? reachable.indexOf(focused) : 0;
-      const next = reachable[(Math.max(from, 0) + delta + reachable.length) % reachable.length];
+      const next = reachable[(from + delta + reachable.length) % reachable.length];
       if (next === undefined) return;
 
       if (autoActivate) {
@@ -179,7 +190,7 @@ export function TabBar(inProps: TabBarProps) {
       setFocused(next);
       focusTab(next);
     },
-    [autoActivate, focusTab, focused, reachable, select, setFocused]
+    [autoActivate, focusTab, reachable, select, setFocused]
   );
 
   const goTo = useCallback(
@@ -211,16 +222,17 @@ export function TabBar(inProps: TabBarProps) {
     const index = reachable.indexOf(value);
     if (index === -1) return;
 
+    // Only the arrows of the strip's own axis. The others belong to the page, which scrolls with them.
+    const vertical = orientation === "vertical";
+
     switch (event.key) {
-      case "ArrowRight":
-      case "ArrowDown":
+      case vertical ? "ArrowDown" : "ArrowRight":
         event.preventDefault();
-        step(1);
+        step(index, 1);
         return;
-      case "ArrowLeft":
-      case "ArrowUp":
+      case vertical ? "ArrowUp" : "ArrowLeft":
         event.preventDefault();
-        step(-1);
+        step(index, -1);
         return;
       case "Home":
         event.preventDefault();
@@ -288,7 +300,7 @@ export function TabBar(inProps: TabBarProps) {
         vertical case states it, and the arrow keys follow the same axis.
       */}
       <div
-        ref={composeRefs(stripRef, ref)}
+        ref={stripRefs}
         role="tablist"
         className={cx("uir-tab-bar__strip", classNames?.["strip"])}
         aria-label={label}
@@ -317,7 +329,7 @@ export function TabBar(inProps: TabBarProps) {
                * This is the `data-uir-*` namespace doing its job — it is read by `step`, not styled.
                */
               data-uir-value={item.value}
-              id={`${baseId}-tab-${CSS.escape(item.value)}`}
+              id={`${baseId}-tab-${idPart(item.value)}`}
               type="button"
               role="tab"
               className={cx("uir-tab-bar__tab", classNames?.["tab"])}
@@ -331,7 +343,7 @@ export function TabBar(inProps: TabBarProps) {
                * reads the tab's `id` from the DOM and associates it themselves.
                */
               aria-controls={
-                isRenderable(item.panel) ? `${baseId}-panel-${CSS.escape(item.value)}` : undefined
+                isRenderable(item.panel) ? `${baseId}-panel-${idPart(item.value)}` : undefined
               }
               aria-label={text}
               disabled={isDisabled}
@@ -344,7 +356,7 @@ export function TabBar(inProps: TabBarProps) {
                * Exactly one tab is tabbable, so Tab enters the strip once and leaves on the next press.
                * Every tab being tabbable would make a five-tab strip cost six Tab presses to cross.
                */
-              tabIndex={isFocused && !isDisabled ? 0 : -1}
+              tabIndex={item.value === tabStop && !isDisabled ? 0 : -1}
               onFocus={() => {
                 if (isDisabled) return;
                 setFocused(item.value);
@@ -402,10 +414,10 @@ export function TabBar(inProps: TabBarProps) {
         return (
           <div
             key={`panel-${item.value}`}
-            id={`${baseId}-panel-${CSS.escape(item.value)}`}
+            id={`${baseId}-panel-${idPart(item.value)}`}
             role="tabpanel"
             className={cx("uir-tab-bar__panel", classNames?.["panel"])}
-            aria-labelledby={`${baseId}-tab-${CSS.escape(item.value)}`}
+            aria-labelledby={`${baseId}-tab-${idPart(item.value)}`}
             tabIndex={0}
             hidden={item.value !== selected}
           >

@@ -34,17 +34,25 @@ A secondary component, built on `List`, `Tile` and `Text`.
 
 ### Default
 
+Three numbered cards that explain how something works, in order.
+
 <Canvas of={StepCardsStories.Default} />
 
 ### With icons
+
+Each step can have an `icon` at the end of the row with its number.
 
 <Canvas of={StepCardsStories.WithIcons} />
 
 ### Continued
 
+`start` sets the first number, for a sequence that is split over two parts of a page.
+
 <Canvas of={StepCardsStories.Continued} />
 
 ### Two columns
+
+`columns={2}` gives each card more room, for steps with longer descriptions.
 
 <Canvas of={StepCardsStories.TwoColumns} />
 

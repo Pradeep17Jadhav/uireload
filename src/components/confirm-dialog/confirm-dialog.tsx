@@ -21,6 +21,11 @@ import { Text } from "../text";
 import { Textbox } from "../textbox";
 import type { ConfirmDialogCancelReason, ConfirmDialogProps } from "./confirm-dialog.types";
 
+/** Anything with a `then`: a promise from another realm or library is not an `instanceof Promise`. */
+function isThenable(value: unknown): value is PromiseLike<unknown> {
+  return typeof (value as { then?: unknown } | null | undefined)?.then === "function";
+}
+
 /**
  * A ready-made question before a step that matters, with a confirm and a cancel button.
  *
@@ -107,8 +112,10 @@ export const ConfirmDialog = forwardRef<HTMLDivElement, ConfirmDialogProps>(
         mounted.current = false;
       };
     }, []);
-    /* Every opening asks afresh. */
+    /* Every opening asks afresh, and an answer that belongs to an earlier one no longer counts. */
+    const opening = useRef(0);
     useEffect(() => {
+      opening.current += 1;
       if (!open) return;
       setWorking(false);
       setFailure(null);
@@ -122,19 +129,21 @@ export const ConfirmDialog = forwardRef<HTMLDivElement, ConfirmDialogProps>(
       if (busy || blocked) return;
       setFailure(null);
       const result = onConfirm?.();
-      if (!(result instanceof Promise)) {
+      if (!isThenable(result)) {
         setOpen(false);
         return;
       }
       setWorking(true);
+      const mine = opening.current;
+      const stale = (): boolean => !mounted.current || opening.current !== mine;
       result.then(
         () => {
-          if (!mounted.current) return;
+          if (stale()) return;
           setWorking(false);
           setOpen(false);
         },
         (error: unknown) => {
-          if (!mounted.current) return;
+          if (stale()) return;
           setWorking(false);
           setFailure({ error });
         }
@@ -212,7 +221,7 @@ export const ConfirmDialog = forwardRef<HTMLDivElement, ConfirmDialogProps>(
                 onValueChange={setTyped}
                 disabled={busy}
                 onKeyDown={(event) => {
-                  if (event.key === "Enter") confirm();
+                  if (event.key === "Enter" && !event.nativeEvent.isComposing) confirm();
                 }}
               />
             )}

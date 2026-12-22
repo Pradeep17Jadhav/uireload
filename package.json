@@ -1,7 +1,7 @@
 {
   "name": "uireload",
   "version": "0.6.0",
-  "description": "Accessible, themeable React components and icons with no runtime dependencies: 66 components, 666 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
+  "description": "Accessible, themeable React components and icons with no runtime dependencies: 66 components, 668 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",
     "react-components",
@@ -2762,6 +2762,12 @@
       ],
       "icons/TvOutlined": [
         "./dist/icons/TvOutlined.d.ts"
+      ],
+      "icons/UIReloadLogoFilled": [
+        "./dist/icons/UIReloadLogoFilled.d.ts"
+      ],
+      "icons/UIReloadLogoOutlined": [
+        "./dist/icons/UIReloadLogoOutlined.d.ts"
       ],
       "icons/UmbrellaFilled": [
         "./dist/icons/UmbrellaFilled.d.ts"

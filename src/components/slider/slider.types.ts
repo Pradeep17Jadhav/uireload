@@ -148,7 +148,7 @@ export interface SliderOwnProps {
    */
   track?: "normal" | "inverted" | undefined;
 
-  /** Not actionable. Native `disabled` on every thumb, so all of them leave the tab order. @default false */
+  /** Not actionable. Native `disabled` on every thumb, so all of them leave the tab order. Read from a `FormField` when unset. @default false */
   disabled?: boolean | undefined;
 
   /** Advisory intent of the filled track. @default "primary" */

@@ -64,6 +64,9 @@ These are checked in CI, not left to review:
 | Export map generator is correct                  | `scripts/build-exports.test.ts`      |
 | Version bump and changelog rewrite are correct   | `scripts/release.test.ts`            |
 | CSS lint rules are correct                       | `scripts/css-rules.test.ts`          |
+| Every story renders on a server                  | `tests/stories-server.test.ts`       |
+| Every story hydrates cleanly and passes axe      | `tests/stories-browser.test.tsx`     |
+| Mistakes made before are not repeated            | `tests/component-guards.test.ts`     |
 | Bundle size budget                               | `npm run size`                       |
 | Every message key namespaced and documented      | `src/i18n/catalog.test.ts`           |
 
@@ -110,6 +113,14 @@ Before the first release: an npm automation token (not a personal token) as the
 `NPM_TOKEN` repository secret. The workflow declares no GitHub environment, so that is
 the only credential. Trusted publishing via OIDC replaces the token if you would rather
 not hold one.
+
+### The website
+
+The [website](https://github.com/Pradeep17Jadhav/uireload-ui) looks for a new version on npm every six hours, then
+opens a pull request in its own repository that updates the package and rebuilds the documentation from this
+repository's `v<version>` tag. A version published by hand needs that tag pushed too, or the website cannot update.
+The manual steps are in the
+[website's README](https://github.com/Pradeep17Jadhav/uireload-ui#update-to-a-new-version-of-the-library).
 
 ### Why the command does not call `npm publish`
 
@@ -180,3 +191,5 @@ A component is done when:
 5. `axe` reports zero violations.
 6. No new runtime dependency.
 7. Under its size budget.
+8. It has been checked against "Mistakes made before" (section 5.6 of `AGENTS.md`), and every story has been
+   looked at in a browser, at phone width too ("The browser check" in [`docs/testing.md`](./docs/testing.md)).

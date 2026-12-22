@@ -123,7 +123,8 @@ with different content and a keyboard contract the caller owns.
 | `Escape`                      | Closes without committing and restores the highlight to the selection.                             |
 | `Tab`                         | Closes. Focus is **not** prevented, so it continues to the next control.                           |
 | `F4`, `Alt`+`ArrowUp`/`Down`  | Toggles the list. UI5's two documented spellings.                                                  |
-| A printable character         | Typeahead: selects the first match without opening.                                                |
+| A printable character, closed | Typeahead: selects the first match without opening.                                                |
+| A printable character, open   | Moves the highlight to the match. The same letter again goes to the next one.                      |
 
 Not implemented, and recorded rather than approximated: `PageUp`/`PageDown` (UI5 has neither),
 `Alt`+`Home`/`End`, and any `multiple` selection.

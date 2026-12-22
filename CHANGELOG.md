@@ -7,6 +7,90 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **An Icons page in the docs** that lists every icon, with search. Click an icon to copy its import line.
+- **The UIReload logo as an icon:** `UIReloadLogoFilled` and `UIReloadLogoOutlined`, which makes 668 icons.
+- **A short note with every example in the docs**, on all 66 component pages: what it shows and when to use it.
+
+### Fixed
+
+- **`Menu` keyboard focus.** The first time a menu opened, focus stayed on its trigger, so the arrow keys scrolled the
+  page. Closing it with Escape, Tab or an action now returns focus to the trigger, as documented.
+- **`createTheme` in high contrast.** A theme's light colors and shadows replaced the high-contrast ones. High contrast
+  now takes only the theme's shape, type, spacing and motion, and `highContrast` still changes its colors.
+- **`Select` for screen readers.** The trigger was announced by its label alone. The chosen value is now its description.
+- **`TabBar`, and `RadioGroup` with an `id`, on a server.** Both threw while rendering, because Node has no `CSS`.
+- **`DateField`, `MonthPicker` and `Combobox` labels** sat 3px lower than those of the fields beside them.
+- **`Chip` text contrast.** The green, amber and some custom tones were below 4.5:1 on their own fill.
+- **`Tile`:** the tone bar stood clear of large rounded corners, and `padding="none"` also removed the padding of tiles
+  inside it.
+- **`ToggleButtonGroup`** wraps instead of running past the edge of a narrow screen.
+
+A review of every component found and fixed these too.
+
+Surfaces:
+
+- **Escape closes one surface at a time.** It used to close a `Dialog` together with the list, menu or tooltip open
+  inside it. A press in an upper surface no longer closes the ones below it either.
+- **`Select`, `Popover` and `Menu` opened in a `Dialog` or `Drawer`** are drawn above it.
+- **`Drawer`:** typing in it no longer moves focus back to its first control. A `modal` drawer with `defaultOpen` keeps
+  focus inside.
+- **`Popover`:** its `ref` works, it reads right to left like its anchor, and Escape returns focus to the anchor when it
+  is not modal.
+- **`Menu`:** `closeOnSelect={false}` works on plain items, and the menu follows its trigger when the page scrolls.
+- **`Tooltip`:** Escape closes it wherever focus is, the pointer can move onto it, and handlers on it are called.
+- **`Snackbar`:** `dismissOnClickOutside` works, and your `id` and handlers are kept.
+- **`Dialog`:** selecting text and letting go outside no longer closes it.
+- **`ConfirmDialog`:** a slow answer from an earlier opening cannot close a later one.
+
+Fields:
+
+- **`Select`:** typing in the open list moves the highlight and no longer changes the value. Disabled options are
+  skipped, and choosing the current option is not reported as a change.
+- **Enter while composing Japanese, Chinese or Korean text** no longer picks an option in `Combobox` and
+  `MultiCombobox`, or commits the value of a `DateField`, `DateRangeField` or `NumberField`.
+- **`Slider`:** dragging works in right-to-left pages, `snapToStep={false}` is honoured, stepped values have no rounding
+  noise, and a value that did not change is not reported.
+- **`RadioGroup`:** labels work without an `id`, a `clearable` group no longer reports `null` before the new value, and a
+  disabled selected option does not make the group unreachable.
+- **`RadioGroup`, `Checkbox`, `Switch` and `SearchField`** take their name and state from a `FormField`, whose label
+  and description now use the theme's font everywhere.
+- **`Slider`** takes its description and disabled state from a `FormField`.
+- **`DateField`, `MonthPicker` and `DateRangeField`:** no error on text nobody typed, months at the edge of the limits
+  are accepted, and month names are right in Persian, Thai, Arabic and Japanese.
+- **`FileUpload`:** a drop on a disabled field no longer leaves the page, `directory` keeps every file, `accept="*/*"`
+  accepts everything, and an `upload` that throws shows as failed.
+- **`NumberField`** stops repeating when a held button reaches its limit.
+- **A limit of one** reads "one day" and "one file" in `DateRangeField` and `FileUpload`.
+
+Everything else:
+
+- **`TabBar`:** a tab scrolled out of sight comes into view when it gets focus, and one tab can always be reached.
+- **`Button` with `href` or `as`:** `onClick` no longer runs while it is disabled or loading. One test said otherwise,
+  against the documentation, and was corrected.
+- **`Button` and `IconButton`:** the padding beside an icon, and `edge`, are right in the small and large sizes.
+- **`Avatar`** keeps its name when the image fails.
+- **`Stepper`** announces optional steps, descriptions and its own label, the danger tone colours the marker, and an
+  error no longer lifts its marker off the line. With labels beside the markers, steps that do not fit
+  wrap to another row, where they used to overlap.
+- **`Tile`:** nothing in it can be focused while it is loading.
+- **`DataTable`:** pinned cells show the row's hover and selected colours, columns that mix text and numbers sort, and
+  the page size in use is always in the list.
+- **`Accordion`:** a stopped header click no longer hides the next click, and lazy panels are never empty when opened.
+- **`Chip`** passes on `ref` and `onKeyDown` for every `intent`.
+- **`Navbar`, `Pagination`, `Divider`, `Stepper` and `TableContainer`** respect the `aria-label` they are given, and
+  `Divider` is named by a label that is not text.
+- **`Loader`** moves the right way in right-to-left pages, a `rounded` `Skeleton` with no height is visible, a
+  `circular` one takes the size it is given, and a pressed
+  `ToggleButton` can be read in forced colours.
+
+### Changed
+
+- **`TabBar`** uses the arrows of its own axis only, as documented: left and right when horizontal, up and down when
+  vertical. The others scroll the page.
+- **`Drawer`:** the backdrop closes it on a click, not as soon as the pointer goes down.
+
 ## [0.6.0] - 2026-12-22
 
 0.6.0 adds the everyday components most products need, 12 of them, and 10 ready-made blocks: 66 components in all. It

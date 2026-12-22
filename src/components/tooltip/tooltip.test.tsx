@@ -501,3 +501,25 @@ describe("Tooltip: touch and arrow", () => {
     expect(screen.getByRole("tooltip")).not.toHaveAttribute("data-arrow");
   });
 });
+
+describe("Tooltip: hover and handlers", () => {
+  it("stays while the pointer is on the tooltip itself", () => {
+    render(
+      <Tooltip label="Explain" delay={0} hideDelay={100}>
+        Trigger
+      </Tooltip>
+    );
+    fireEvent.pointerEnter(trigger(), { pointerType: "mouse" });
+    act(() => void vi.advanceTimersByTime(10));
+    expect(surface()).not.toHaveAttribute("hidden");
+
+    fireEvent.pointerLeave(trigger(), { pointerType: "mouse" });
+    fireEvent.pointerEnter(surface()!, { pointerType: "mouse" });
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(surface()).not.toHaveAttribute("hidden");
+
+    fireEvent.pointerLeave(surface()!, { pointerType: "mouse" });
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(surface()).toHaveAttribute("hidden");
+  });
+});

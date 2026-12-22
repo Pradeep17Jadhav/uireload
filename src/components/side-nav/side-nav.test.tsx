@@ -87,3 +87,19 @@ describe("SideNav", () => {
     expect(screen.getByText("short")).toBeInTheDocument();
   });
 });
+
+describe("SideNav: ids", () => {
+  it("points at the list of an item whose id has a space", async () => {
+    render(
+      <SideNav
+        items={[
+          { id: "my team", label: "Team", items: [{ id: "x", label: "People", href: "/p" }] },
+        ]}
+      />
+    );
+    const button = screen.getByRole("button", { name: "Team" });
+    await userEvent.click(button);
+    const list = document.getElementById(button.getAttribute("aria-controls") ?? "");
+    expect(list).toHaveTextContent("People");
+  });
+});

@@ -16,19 +16,21 @@ import {
   createContext,
   forwardRef,
   isValidElement,
-  useCallback,
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import {
   Portal,
+  composeRefs,
   cx,
   useControllableState,
   useDismiss,
   useFocusTrap,
+  useIsomorphicLayoutEffect,
   useScrollLock,
   useSafeId,
   useDefaultProps,
@@ -167,9 +169,14 @@ export function Dialog(inProps: DialogProps) {
   const [surfaceNode, setSurfaceNode] = useState<HTMLDivElement | null>(null);
   const generatedId = useSafeId("uir-dialog");
 
-  const attachSurface = useCallback((node: HTMLDivElement | null) => {
-    setSurfaceNode(node);
-  }, []);
+  // Memoised: a ref callback with a new identity is detached and reattached on every render.
+  const surfaceRefCallback = useMemo(() => composeRefs<HTMLDivElement>(setSurfaceNode, ref), [ref]);
+
+  /*
+   * The id of a mounted `DialogTitle`, reported by the title itself. It can sit anywhere, inside a form
+   * for instance, and carry an `id` of its own, and neither can be seen by looking at `children`.
+   */
+  const [partTitleId, setPartTitleId] = useState<string | null>(null);
 
   /*
    * A ref object built from `surfaceNode` rather than a mutable one, so `useFocusTrap`'s effect
@@ -210,10 +217,11 @@ export function Dialog(inProps: DialogProps) {
     containerRef: trapContainerRef,
     escape: closeOnEscape,
     outsidePress: false,
+    modal: true,
   });
 
   useFocusTrap({
-    active: open && surfaceNode !== null,
+    active: open,
     containerRef: trapContainerRef,
     initialFocus:
       initialFocus === "container"
@@ -230,6 +238,7 @@ export function Dialog(inProps: DialogProps) {
   const isNamed =
     isRenderable(title) ||
     hasTitlePart ||
+    partTitleId !== null ||
     (label ?? rest["aria-label"] ?? rest["aria-labelledby"]) !== undefined;
 
   /*
@@ -240,13 +249,19 @@ export function Dialog(inProps: DialogProps) {
    */
   useEffect(() => {
     if (process.env.NODE_ENV === "production" || !open) return;
-    if (isNamed) return;
+    // The title part, if there is one, has reported itself once the surface is there.
+    if (isNamed || surfaceNode === null) return;
 
     console.warn(
       "Dialog: no accessible name. Pass a `DialogTitle`, `title` or `label`. " +
         'A `role="dialog"` with no name is announced as "dialog" and nothing else.'
     );
-  }, [open, isNamed]);
+  }, [open, isNamed, surfaceNode]);
+
+  const titleContext = useMemo(
+    () => ({ id: `${id ?? generatedId}-title`, report: setPartTitleId }),
+    [generatedId, id]
+  );
 
   if (!open) return null;
 
@@ -256,7 +271,8 @@ export function Dialog(inProps: DialogProps) {
       (child) => isValidElement(child) && PARTS.has(child.type as unknown as object)
     );
   const hasTitle = isRenderable(title);
-  const titleId = hasTitle || hasTitlePart ? `${id ?? generatedId}-title` : undefined;
+  const ownTitleId = `${id ?? generatedId}-title`;
+  const titleId = hasTitle ? ownTitleId : (partTitleId ?? (hasTitlePart ? ownTitleId : undefined));
 
   /*
    * The surface's accessible name.
@@ -306,7 +322,7 @@ export function Dialog(inProps: DialogProps) {
       >
         <div
           {...rest}
-          ref={mergeRefs(attachSurface, ref)}
+          ref={surfaceRefCallback}
           id={id}
           className={cx("uir-dialog", classNames?.root, className)}
           style={style}
@@ -365,7 +381,7 @@ export function Dialog(inProps: DialogProps) {
             </div>
           )}
 
-          <DialogContext.Provider value={titleId ?? null}>
+          <DialogContext.Provider value={titleContext}>
             {usesParts ? (
               children
             ) : (
@@ -382,29 +398,11 @@ export function Dialog(inProps: DialogProps) {
   );
 }
 
-/**
- * Merge the callback ref and the consumer's ref.
- *
- * Written out rather than using `composeRefs`, because `useCallback` on the consumer's side is not
- * something this component controls and `composeRefs` already handles the `undefined` case — the
- * only reason to inline it here would have been brevity, and brevity is not worth a second
- * identity to reason about when the ref object must be rebuilt on every render.
- */
-function mergeRefs(
-  attach: (node: HTMLDivElement | null) => void,
-  consumer: React.Ref<HTMLDivElement> | undefined
-): (node: HTMLDivElement | null) => void {
-  return (node: HTMLDivElement | null) => {
-    attach(node);
-    if (typeof consumer === "function") consumer(node);
-    else if (consumer !== null && consumer !== undefined) {
-      (consumer as { current: HTMLDivElement | null }).current = node;
-    }
-  };
-}
-
-/** The title id, shared with `DialogTitle`. */
-const DialogContext = createContext<string | null>(null);
+/** Gives a `DialogTitle` its id, and tells the dialog which id it ended up with. */
+const DialogContext = createContext<{
+  id: string;
+  report: (id: string | null) => void;
+} | null>(null);
 
 /**
  * In `scroll="body"` mode the overlay itself scrolls, so the surface sits in a full-viewport
@@ -421,12 +419,20 @@ function Scroller({
   onBackdropPress: () => void;
   children: ReactNode;
 }) {
+  // Selecting text and letting go outside the surface is a click on the scroller too. Only a press that
+  // also began there closes the dialog.
+  const pressBeganInside = useRef(false);
+
   if (!body) return <>{children}</>;
   return (
     <div
       className={cx("uir-dialog__scroller", classNames?.["scroller"])}
+      onPointerDown={(event) => {
+        pressBeganInside.current = event.target !== event.currentTarget;
+      }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onBackdropPress();
+        if (event.target === event.currentTarget && !pressBeganInside.current) onBackdropPress();
+        pressBeganInside.current = false;
       }}
     >
       {children}
@@ -456,12 +462,21 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(func
   { className, id, ...rest },
   ref
 ) {
-  const titleId = useContext(DialogContext);
+  const context = useContext(DialogContext);
+  const titleId = id ?? context?.id;
+  const report = context?.report;
+
+  useIsomorphicLayoutEffect(() => {
+    if (report === undefined || titleId === undefined) return;
+    report(titleId);
+    return () => report(null);
+  }, [report, titleId]);
+
   return (
     <h2
       {...rest}
       ref={ref}
-      id={id ?? titleId ?? undefined}
+      id={titleId}
       className={cx("uir-dialog__title", "uir-dialog__title-part", className)}
     />
   );

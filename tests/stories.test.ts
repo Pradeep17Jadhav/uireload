@@ -332,6 +332,11 @@ describe("component docs pages", () => {
         }
       }
 
+      // Each example says what it shows and when to use it, between its heading and its canvas.
+      for (const match of text.matchAll(/^### (.+)\n+<Canvas /gm)) {
+        problems.push(`${name}: no text above the example "${match[1]}"`);
+      }
+
       const prose = text.replace(/```[\s\S]*?```/g, "");
       if (/^\s*\|.*\|\s*$/m.test(prose)) {
         problems.push(`${name}: pipe table outside a code fence`);

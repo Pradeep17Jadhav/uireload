@@ -37,9 +37,13 @@ The layout is pure CSS: spans are written to custom properties and the styleshee
 
 ### Default
 
+Twelve columns to share out. Sizes are set per screen width, so items that sit side by side on a desktop stack on a phone.
+
 <Canvas of={GridStories.Default} />
 
 ### Legacy shorthand
+
+The older `item xs` way of writing sizes still works, to make moving existing code easier. Use `size` in new code.
 
 <Canvas of={GridStories.LegacyShorthand} />
 

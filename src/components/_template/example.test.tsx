@@ -9,6 +9,11 @@ import { renderWithProviders } from "uireload-test";
 // when you copy the folder.
 import { Example } from "./example";
 
+/*
+ * Also go through "Mistakes made before" (section 5.6 of `AGENTS.md`) and add a test for each row that
+ * applies: a surface inside a `Dialog`, a control inside a `FormField`, Enter while composing text, the
+ * edges of a value, and so on. This template has no input and no surface, so it cannot show them.
+ */
 describe("Example (template)", () => {
   it("renders its children and forwards native attributes", () => {
     render(
@@ -59,6 +64,15 @@ describe("Example (template)", () => {
     expect(onOpenChange).toHaveBeenCalledWith(true);
     // React remains the source of truth: we report, the consumer decides.
     expect(screen.getByTestId("root")).toHaveAttribute("data-state", "closed");
+  });
+
+  it("reports each change once", async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(<Example data-testid="root" onOpenChange={onOpenChange} />);
+
+    await user.click(screen.getByTestId("root"));
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
   });
 
   it("lets a consumer prevent the default behaviour", async () => {

@@ -61,41 +61,61 @@ A disabled link keeps its `href` and gets `aria-disabled="true"`; navigation is 
 
 ### Default
 
+The main links of a site in a row. `current` marks the page that is open.
+
 <Canvas of={NavbarStories.Default} />
 
 ### No current page
+
+On a page that is not in the list, leave `current` out. No link is marked, which is better than marking the wrong one.
 
 <Canvas of={NavbarStories.NoCurrentPage} />
 
 ### Controlled
 
+Keep the current page in your own state when a router or a tab decides what is open.
+
 <Canvas of={NavbarStories.Controlled} />
 
 ### Vertical
+
+`orientation="vertical"` makes a sidebar. There is room for a `description` under each link.
 
 <Canvas of={NavbarStories.Vertical} />
 
 ### Mixed items
 
+An item with an `href` is a link, an item with `onSelect` is a button, and an item with neither is plain text.
+
 <Canvas of={NavbarStories.MixedItems} />
 
 ### With a disabled item
+
+A disabled link stays in the bar and is announced as unavailable, so people know that the page exists.
 
 <Canvas of={NavbarStories.WithADisabledItem} />
 
 ### Brand and actions
 
+Your logo or product name goes in `brand`, and buttons such as sign-in or an account menu go in `actions`.
+
 <Canvas of={NavbarStories.WithBrandAndActions} />
 
 ### Collapsible
+
+`collapseBelow` moves the links and actions behind a menu button on small screens. Make the window narrower to see it.
 
 <Canvas of={NavbarStories.Collapsible} />
 
 ### Positions
 
+`static` scrolls away with the page. `sticky` stays at the top, which suits long pages.
+
 <Canvas of={NavbarStories.Positions} />
 
 ### Two named landmarks
+
+When a page has two navigation bars, give each its own `label`. Screen reader users can then tell them apart.
 
 <Canvas of={NavbarStories.TwoLandmarks} />
 

@@ -91,9 +91,14 @@
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .uir-menu__item:hover:not([data-disabled]),
   .uir-menu__item:focus-visible {
     background-color: var(--uir-menu-hover, var(--uir-neutral-soft));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-menu__item:hover:not([data-disabled]) {
+      background-color: var(--uir-menu-hover, var(--uir-neutral-soft));
+    }
   }
 
   .uir-menu__item:active:not([data-disabled]) {

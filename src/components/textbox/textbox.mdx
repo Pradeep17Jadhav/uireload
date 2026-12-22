@@ -54,37 +54,55 @@ Set `multiline` to render a `textarea`; `type` is dropped. `rows` fixes the heig
 
 ### Default
 
+A label above a box, for one line of text. The label is needed: a placeholder does not replace it.
+
 <Canvas of={TextboxStories.Default} />
 
 ### Variants
+
+Four styles, each empty and filled in. In `simple` the label stays above the box, and in the others it moves up when the field is in use. Pick one for the whole form.
 
 <Canvas of={TextboxStories.Variants} />
 
 ### Sizes
 
+Fields of the same size have the same height in every variant, so they line up in a row.
+
 <Canvas of={TextboxStories.Sizes} />
 
 ### Tones
+
+The tone colours the border, the focus ring and the help text. For a wrong value use `invalid`, not `danger`.
 
 <Canvas of={TextboxStories.Tones} />
 
 ### Validation
 
+`invalid` marks the field in red, and `helperText` says how to fix it. Always use the two together.
+
 <Canvas of={TextboxStories.Validation} />
 
 ### Interaction states
+
+A `disabled` field cannot be used and is not sent with the form. A `readOnly` one cannot be changed, but can be copied and is sent.
 
 <Canvas of={TextboxStories.InteractionStates} />
 
 ### Controlled and uncontrolled
 
+With `value` your code decides what the field shows. With `defaultValue` the field looks after itself, and you only set the start.
+
 <Canvas of={TextboxStories.ControlledVsUncontrolled} />
 
 ### Adornments
 
+An icon or a unit in the field helps people see what to type. These are decoration, so a button such as "show password" goes beside the field.
+
 <Canvas of={TextboxStories.Adornments} />
 
 ### Multiline
+
+`multiline` is for longer text. Set `rows` to about the length of the answer you expect.
 
 <Canvas of={TextboxStories.Multiline} />
 

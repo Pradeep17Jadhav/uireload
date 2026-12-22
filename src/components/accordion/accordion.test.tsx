@@ -593,3 +593,32 @@ describe("Accordion", () => {
     expect(region).toHaveAttribute("aria-labelledby", button.id);
   });
 });
+
+describe("Accordion: events and lazy panels", () => {
+  const TWO: AccordionItem[] = [
+    { id: "a", title: "First", children: <a href="#x">Read more</a> },
+    { id: "b", title: "Second", children: "Second body" },
+  ];
+
+  it("reports a click in a panel after a header click that was stopped", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn((event: React.MouseEvent) => event.stopPropagation());
+    render(<Accordion items={TWO} onClick={onClick} />);
+    await user.click(screen.getByRole("button", { name: "First" }));
+    await user.click(screen.getByRole("link", { name: "Read more" }));
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it("fills a lazy panel in the same render that opens it", () => {
+    const seen: (string | null)[] = [];
+    function Probe() {
+      seen.push("body");
+      return null;
+    }
+    const items = [{ id: "a", title: "First", children: <Probe /> }];
+    const { rerender } = render(<Accordion items={items} lazy value={null} />);
+    expect(seen).toHaveLength(0);
+    rerender(<Accordion items={items} lazy value="a" />);
+    expect(seen.length).toBeGreaterThan(0);
+  });
+});

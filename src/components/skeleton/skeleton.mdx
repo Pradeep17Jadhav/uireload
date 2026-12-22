@@ -37,37 +37,55 @@ A placeholder shaped like the content it replaces, so the page does not jump whe
 
 ### Default
 
+A grey line where a line of text is about to appear. Use it when the shape of the content is known before the content is.
+
 <Canvas of={SkeletonStories.Default} />
 
 ### Multiline
+
+Set `lines` to about the length of the real text. The last line is shorter, as in a real paragraph.
 
 <Canvas of={SkeletonStories.Multiline} />
 
 ### Rounded
 
+A block for a picture, a chart or a card. Give it the size of the real thing, so that nothing moves when it arrives.
+
 <Canvas of={SkeletonStories.Rounded} />
 
 ### Circular
+
+A circle for an avatar or a round icon.
 
 <Canvas of={SkeletonStories.Circular} />
 
 ### Variants
 
+The three shapes together: `text`, `rounded` and `circular`.
+
 <Canvas of={SkeletonStories.Variants} />
 
 ### Loading card
+
+Combine shapes to match the real layout. Here an avatar sits beside a name and some text.
 
 <Canvas of={SkeletonStories.Card} />
 
 ### Static
 
+`animate={false}` keeps the placeholder still, which is calmer when many are on the page.
+
 <Canvas of={SkeletonStories.Static} />
 
 ### Custom label
 
+Say what is loading in `label`. Screen readers read it, and it tells more than "Loading".
+
 <Canvas of={SkeletonStories.CustomLabel} />
 
 ### Loading table
+
+One row of placeholders for each row that you expect in the table.
 
 <Canvas of={SkeletonStories.Table} />
 

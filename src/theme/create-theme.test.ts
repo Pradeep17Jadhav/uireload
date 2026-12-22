@@ -86,6 +86,7 @@ describe("createTheme", () => {
 
   it("emits light, dark, auto-dark and high-contrast blocks for :root", () => {
     const theme = createTheme({
+      shape: 0.5,
       background: "#fafafa",
       colors: { primary: "#123456" },
       dark: { background: "#000000", colors: { primary: "#88aaff" } },
@@ -101,8 +102,32 @@ describe("createTheme", () => {
     expect(theme.darkVars["--uir-primary-contrast"]).toBe("#111111");
   });
 
+  it("keeps light colours and shadows out of high contrast, and everything else in", () => {
+    const css = createTheme({
+      shape: 0.5,
+      colors: { primary: "#123456" },
+      borderColor: "#eeeeee",
+      shadows: { sm: "0 1px 2px red" },
+      vars: { "--uir-custom": 3 },
+    }).css();
+    const [shared = "", colors = ""] = css.split("}\n");
+
+    expect(shared).toContain(':root, [data-uir-scheme="light"] {');
+    expect(shared).toContain("--uir-shape: 0.5;");
+    expect(shared).toContain("--uir-custom: 3;");
+    expect(colors).toContain(':root:where(:not([data-uir-scheme="high-contrast"]))');
+    expect(colors).toContain("--uir-primary: #123456;");
+    expect(colors).toContain("--uir-border: #eeeeee;");
+    expect(colors).toContain("--uir-shadow-sm: 0 1px 2px red;");
+    expect(shared).not.toContain("--uir-primary");
+  });
+
   it("scopes the stylesheet to a selector", () => {
-    const theme = createTheme({ colors: { primary: "#123456" }, dark: { background: "#000" } });
+    const theme = createTheme({
+      shape: 0.5,
+      colors: { primary: "#123456" },
+      dark: { background: "#000" },
+    });
     const css = theme.css(".brand");
     expect(css).toContain(".brand {");
     expect(css).toContain('.brand[data-uir-scheme="dark"], .brand [data-uir-scheme="dark"] {');

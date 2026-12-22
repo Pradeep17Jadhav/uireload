@@ -76,6 +76,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     ...rest
   } = props;
 
+  const optionalWord = resolveMessage(undefined, BASE_MESSAGES, "common.optional");
   const noun = stepLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.step");
 
   /*
@@ -141,10 +142,11 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
    * step's own text and the status region carry the meaning. A screen reader describing "a circle
    * with a tick in it" has told the user nothing about where they are in a wizard.
    */
-  const marker = (index: number, state: string): React.ReactNode => (
+  const marker = (item: StepperStep, index: number, state: string): React.ReactNode => (
     <span
       className={cx("uir-stepper__marker", classNames?.["marker"])}
       data-state={state}
+      data-tone={item.tone ?? "neutral"}
       aria-hidden="true"
     >
       {state === "completed" ? (
@@ -158,21 +160,22 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
 
   const body = (item: StepperStep, index: number, state: string): React.ReactNode => (
     <>
-      {marker(index, state)}
+      {marker(item, index, state)}
       <span className={cx("uir-stepper__text", classNames?.["text"])}>
         <span className={cx("uir-stepper__label", classNames?.["label"])}>{item.label}</span>
         {item.description === undefined ? null : (
-          <span className={cx("uir-stepper__description", classNames?.["description"])}>
+          <span
+            className={cx("uir-stepper__description", classNames?.["description"])}
+            id={`${baseId}-description-${index}`}
+          >
             {item.description}
           </span>
         )}
         {item.optional === true ? (
-          /* `aria-hidden` because "optional" is a claim about the *rule*, not about this step; it is
-             already in the header's accessible name. */
-          <span
-            className={cx("uir-stepper__optional", classNames?.["optional"])}
-            aria-hidden="true"
-          />
+          /* A drawn mark, so the word is there for whoever cannot see it. */
+          <span className={cx("uir-stepper__optional", classNames?.["optional"])}>
+            <span className="uir-visually-hidden">{optionalWord}</span>
+          </span>
         ) : null}
       </span>
     </>
@@ -204,9 +207,16 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
      * worse name than none — so the node falls back to the number alone.
      */
     const name =
-      typeof item.label === "string"
+      (typeof item.label === "string"
         ? `${noun} ${index + 1}: ${item.label}`
-        : `${noun} ${index + 1}`;
+        : `${noun} ${index + 1}`) + (item.optional === true ? `, ${optionalWord}` : "");
+    /* The name replaces the button's content, so the rest of that content is its description. */
+    const describedBy = [
+      item.description === undefined ? "" : `${baseId}-description-${index}`,
+      item.errorText === undefined ? "" : errorId,
+    ]
+      .filter((part) => part !== "")
+      .join(" ");
 
     const shared = {
       "data-state": state,
@@ -245,7 +255,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
       <button
         key={item.id ?? index}
         type="button"
-        className="uir-stepper__step uir-stepper__step--actionable"
+        className={cx("uir-stepper__step", "uir-stepper__step--actionable", classNames?.["step"])}
         {...shared}
         aria-current={current_}
         aria-label={name}
@@ -255,7 +265,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
          * A step in an error state that a screen reader cannot hear about is an error a screen reader
          * user cannot fix, which is the one failure a wizard cannot afford.
          */
-        aria-describedby={item.errorText === undefined ? undefined : errorId}
+        aria-describedby={describedBy === "" ? undefined : describedBy}
         onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(() => go(index), undefined)}
       >
         {body(item, index, state)}
@@ -274,7 +284,9 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
       ref={ref}
       className={cx("uir-stepper", classNames?.root, className)}
       style={style}
-      aria-label={label}
+      /* A plain `div` cannot carry a name, so one that has a name is a group. */
+      role={label === undefined ? rest.role : "group"}
+      aria-label={label ?? rest["aria-label"]}
       data-orientation={orientation}
       data-navigation={navigation}
       data-label-placement={labelPlacement}

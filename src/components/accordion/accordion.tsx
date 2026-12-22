@@ -176,14 +176,15 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
      * handler so that `preventDefault()` can still opt out of it, and the header is the event's target, so
      * its handler runs first.
      *
-     * The two are reconciled with a flag rather than with `stopPropagation`, which would also suppress a
+     * The two are reconciled by remembering the event rather than with `stopPropagation`, which would also suppress a
      * consumer's own capture-phase handler and break delegation they may have set up on an ancestor:
      *
      *  - a header click calls the consumer handler once, from the header, then toggles;
-     *  - the same event then bubbles to the root, which sees the flag and stays quiet;
-     *  - any other click reaches the root and calls the handler there, with nothing pending.
+     *  - the same event then bubbles to the root, which recognises it and stays quiet;
+     *  - any other click reaches the root and calls the handler there, even when an earlier one
+     *    was stopped on its way here.
      */
-    const headerClickHandled = useRef(false);
+    const headerClick = useRef<Event | null>(null);
 
     return (
       <div
@@ -195,11 +196,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
         data-size={size}
         data-variant={variant}
         onClick={(event) => {
-          if (headerClickHandled.current) {
-            headerClickHandled.current = false;
-            return;
-          }
-          onClick?.(event);
+          if (headerClick.current !== event.nativeEvent) onClick?.(event);
         }}
       >
         {items.map((item, index) => {
@@ -254,11 +251,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
                       onClick as ((event: { defaultPrevented: boolean }) => void) | undefined
                     )(event);
 
-                    /*
-                     * Marked only once the consumer handler has had its turn, so a `preventDefault()` that
-                     * vetoed the toggle does not also swallow the root-level call the event is about to make.
-                     */
-                    headerClickHandled.current = true;
+                    headerClick.current = event.nativeEvent;
                   }}
                 >
                   <span className={cx("uir-accordion__title", classNames?.["title"])}>
@@ -298,7 +291,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
                  */
                 hidden={!isOpen}
               >
-                {lazy && !visited.has(item.id) ? null : item.children}
+                {lazy && !isOpen && !visited.has(item.id) ? null : item.children}
               </div>
             </div>
           );

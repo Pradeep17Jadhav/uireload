@@ -35,21 +35,31 @@ A secondary component, built on `Tile`, `Avatar`, `Text` and `Link`.
 
 ### Default
 
+With `href` the whole card is a link, so people can click anywhere on it, not only on the title.
+
 <Canvas of={ActionCardStories.Default} />
 
 ### Row
+
+Cards in a grid row share one height, even when their descriptions differ in length.
 
 <Canvas of={ActionCardStories.Row} />
 
 ### Vertical
 
+`orientation="vertical"` puts the icon above the text, which suits narrow cards in a wide row.
+
 <Canvas of={ActionCardStories.Vertical} />
 
 ### As button
 
+Without `href` the card is a button. Use `onClick` for something that happens on this page, such as opening a dialog.
+
 <Canvas of={ActionCardStories.AsButton} />
 
 ### With content
+
+Anything passed as `children` goes under the description, such as a chip with the reading time.
 
 <Canvas of={ActionCardStories.WithContent} />
 

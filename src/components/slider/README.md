@@ -105,7 +105,8 @@ thumb twice per press and land on a value neither the step nor the user asked fo
 
 `Escape` restores the value from before the current interaction — not a cancel of the component, just
 of the drag or key sequence in progress. It is the only way back from a value the user passed through
-and did not mean to keep.
+and did not mean to keep. A key sequence begins when the thumb takes focus. With nothing to restore, the
+key is left alone, so it can close a dialog around the slider.
 
 ## `onValueChange` and `onValueCommit`
 
@@ -213,6 +214,8 @@ marks and the bubbles all read the same property, so they cannot disagree about 
   the first input is what a browser and a screen reader both understand.
 - Every thumb is its own tab stop, so a range slider is two stops and not one.
 - `helperText` is wired to `aria-describedby` on each thumb.
+- Inside a `FormField` it takes the field's description and disabled state, and the field's label focuses the
+  first thumb. It still needs its own `label`.
 - `getAriaValueText` covers both the announced value and the displayed readout, so "40 dollars" is
   announced as well as shown. Without it a price slider announces "40".
 - The rail, the thumbs, the marks and the bubbles are all `aria-hidden`: each is a picture of a value

@@ -38,37 +38,55 @@ Options are supplied as data rather than children, so `options` can be filtered 
 
 ### Default
 
+Pick one of a few options, all in view. For more than about seven, a `Select` takes less space.
+
 <Canvas of={RadioGroupStories.Default} />
 
 ### With selection
+
+Set `defaultValue` when one answer is right for most people. Tab goes straight to the chosen option.
 
 <Canvas of={RadioGroupStories.WithSelection} />
 
 ### Disabled options
 
+Options that cannot be chosen stay visible, and the arrow keys skip them.
+
 <Canvas of={RadioGroupStories.WithDisabledOptions} />
 
 ### Horizontal
+
+`orientation="horizontal"` puts the options in a row. Use it for two or three short labels.
 
 <Canvas of={RadioGroupStories.Horizontal} />
 
 ### Clearable
 
+With `clearable`, clicking the chosen option again clears it. Use it for a question that people may leave unanswered.
+
 <Canvas of={RadioGroupStories.Clearable} />
 
 ### Required
+
+`required` marks a question that has to be answered before the form can be sent.
 
 <Canvas of={RadioGroupStories.Required} />
 
 ### Tones
 
+The tone colours only the chosen option. `primary` suits most forms.
+
 <Canvas of={RadioGroupStories.Tones} />
 
 ### With option detail
 
+A second line under an option explains what choosing it means, such as the delivery time.
+
 <Canvas of={RadioGroupStories.WithOptionDetail} />
 
 ### Controlled
+
+Keep the answer in your own state with `value` and `onValueChange` when the rest of the form depends on it.
 
 <Canvas of={RadioGroupStories.Controlled} />
 

@@ -297,3 +297,22 @@ describe("Avatar: 0.4.0 sizing, fit and fallbacks", () => {
     expect(screen.getByTestId("a")).not.toHaveAttribute("data-fit");
   });
 });
+
+describe("Avatar: names", () => {
+  it("keeps its name when the image fails or there is none", () => {
+    const { container, rerender } = render(<Avatar src="/x.png" alt="Ada" initials="AL" />);
+    fireEvent.error(container.querySelector("img")!);
+    expect(screen.getByRole("img", { name: "Ada" })).toHaveTextContent("AL");
+    rerender(<Avatar key="none" alt="Grace" initials="GH" />);
+    expect(screen.getByRole("img", { name: "Grace" })).toBeInTheDocument();
+  });
+
+  it("names a button whose image failed", () => {
+    render(<Avatar interactive alt="Ada" initials="AL" />);
+    expect(screen.getByRole("button", { name: "Ada" })).toBeInTheDocument();
+  });
+
+  it("does not cut a letter in half", () => {
+    expect(initialsFrom("𝒜da 𝓛ovelace")).toBe("𝒜𝓛");
+  });
+});

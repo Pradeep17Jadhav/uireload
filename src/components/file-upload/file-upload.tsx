@@ -86,7 +86,7 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
       upload,
       accept,
       multiple = false,
-      maxFiles = multiple ? undefined : 1,
+      maxFiles: maxFilesProp,
       maxSize,
       minSize,
       validate,
@@ -126,6 +126,9 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
       defaultValue,
       onChange: (next) => onValueChange?.([...next]),
     });
+    /* A folder holds several files, so choosing one is choosing several. */
+    const many = multiple || directory;
+    const maxFiles = maxFilesProp ?? (many ? undefined : 1);
     const [rejections, setRejections] = useState<readonly FileUploadRejection[]>([]);
     const [dragging, setDragging] = useState(false);
     const inputRef = useRef<HTMLInputElement | null>(null);
@@ -162,12 +165,15 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
         running.current.delete(itemId);
         if (!signal.aborted) patch(itemId, change);
       };
-      upload(file, {
-        signal,
-        onProgress: (percent) => {
-          if (!signal.aborted) patch(itemId, { progress: Math.min(100, Math.max(0, percent)) });
-        },
-      }).then(
+      const start = async (): Promise<{ url?: string | undefined } | undefined> =>
+        (await upload(file, {
+          signal,
+          onProgress: (percent) => {
+            if (!signal.aborted) patch(itemId, { progress: Math.min(100, Math.max(0, percent)) });
+          },
+        })) as { url?: string | undefined } | undefined;
+      /* An `async` function, so an `upload` that throws right away is a failure like any other. */
+      start().then(
         (result) =>
           finish({
             status: "done",
@@ -191,8 +197,9 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
       const accepted: FileUploadItem[] = [];
       const refused: FileUploadRejection[] = [];
       /* A single field swaps its file for the new one instead of being full. */
-      const replacing = !multiple;
-      const room = replacing ? 1 : (maxFiles ?? Number.POSITIVE_INFINITY) - items.length;
+      const replacing = !many;
+      const limit = replacing ? 1 : (maxFiles ?? Number.POSITIVE_INFINITY);
+      const room = replacing ? 1 : limit - items.length;
 
       for (const file of files) {
         const refuse = (reason: FileUploadRejectReason, message: string): void => {
@@ -217,7 +224,10 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
         } else if (problem !== undefined && problem !== null) {
           refuse("custom", problem);
         } else if (accepted.length >= room) {
-          refuse("too-many", t("fileUpload.tooMany", { max: maxFiles ?? 1 }));
+          refuse(
+            "too-many",
+            limit === 1 ? t("fileUpload.tooManyOne") : t("fileUpload.tooMany", { max: limit })
+          );
         } else {
           accepted.push({
             id: `${id}-file-${(count.current += 1)}`,
@@ -274,8 +284,7 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
       input.files = transfer.files;
     }, [items, name, rejections]);
 
-    const hasFiles = (event: DragEvent): boolean =>
-      [...event.dataTransfer.types].includes("Files") && !disabled;
+    const hasFiles = (event: DragEvent): boolean => [...event.dataTransfer.types].includes("Files");
     const depth = useRef(0);
 
     const problems = rejections.map((rejection) => rejection.message);
@@ -291,7 +300,6 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
     ]
       .filter((part) => part !== undefined)
       .join(" ");
-    const many = multiple || directory;
     const button = variant === "button";
     const promptText =
       prompt ??
@@ -335,14 +343,17 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
         data-invalid={invalid ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
         onDragEnter={(event) => {
-          if (!hasFiles(event)) return;
+          if (!hasFiles(event) || disabled) return;
           event.preventDefault();
           /* Enter and leave also fire for the elements inside, so they are counted. */
           depth.current += 1;
           setDragging(true);
         }}
         onDragOver={(event) => {
-          if (hasFiles(event)) event.preventDefault();
+          if (!hasFiles(event)) return;
+          /* Taken while disabled as well. The browser would otherwise leave the page to open the file. */
+          event.preventDefault();
+          if (disabled) event.dataTransfer.dropEffect = "none";
         }}
         onDragLeave={() => {
           depth.current = Math.max(0, depth.current - 1);

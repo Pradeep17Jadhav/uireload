@@ -1,3 +1,4 @@
+import { FormField } from "uireload/components/form-field";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -83,5 +84,24 @@ describe("SearchField", () => {
     render(<SearchField loading label="Customers" />);
     expect(screen.getByRole("searchbox", { name: "Customers" })).toBeInTheDocument();
     expect(screen.getAllByRole("status")[0]).toHaveTextContent(/loading/i);
+  });
+});
+
+describe("SearchField: name and shortcut", () => {
+  it("takes its name from a FormField", () => {
+    render(
+      <FormField label="Find an invoice">
+        <SearchField />
+      </FormField>
+    );
+    expect(screen.getByRole("searchbox", { name: "Find an invoice" })).toBeInTheDocument();
+  });
+
+  it("writes the shortcut the way ARIA spells keys", () => {
+    render(<SearchField label="Find" shortcut="mod+k" />);
+    expect(screen.getByRole("searchbox")).toHaveAttribute(
+      "aria-keyshortcuts",
+      expect.stringMatching(/^(Control|Meta)\+K$/)
+    );
   });
 });

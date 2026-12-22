@@ -153,3 +153,15 @@ describe("Divider: direction and scheme", () => {
     }
   });
 });
+
+describe("Divider: where the name comes from", () => {
+  it("uses a label that is not text", () => {
+    render(<Divider label={<strong>Or</strong>} />);
+    expect(screen.getByRole("separator", { name: "Or" })).toBeInTheDocument();
+  });
+
+  it("lets the caller name it", () => {
+    render(<Divider aria-label="End of results" />);
+    expect(screen.getByRole("separator", { name: "End of results" })).toBeInTheDocument();
+  });
+});

@@ -10,7 +10,7 @@
  * is correct.
  */
 
-import { useRef, useState } from "react";
+import { useRef, useState, createRef } from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -466,4 +466,30 @@ it("shows its title and is named by it without an id", () => {
   render(<Popover open anchor={null} title="Share this page" />);
   expect(screen.getByRole("dialog", { name: "Share this page" })).toBeVisible();
   expect(screen.getByRole("heading", { name: "Share this page" })).toBeVisible();
+});
+
+describe("Popover: node and direction", () => {
+  it("attaches the caller's ref", () => {
+    const ref = createRef<HTMLDivElement>();
+    render(<Harness ref={ref} />);
+    expect(ref.current).toBe(screen.getByRole("dialog"));
+  });
+
+  it("reads like the text around its anchor", () => {
+    render(
+      <div dir="rtl">
+        <Harness />
+      </div>
+    );
+    expect(screen.getByRole("dialog")).toHaveAttribute("dir", "rtl");
+  });
+
+  it("returns focus to the anchor on Escape without a modal", async () => {
+    const user = userEvent.setup();
+    render(<Harness modal={false} />);
+    await user.click(screen.getByRole("button", { name: "Inside" }));
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.getByRole("button", { name: "Open" })).toHaveFocus();
+  });
 });

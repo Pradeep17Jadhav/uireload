@@ -40,37 +40,55 @@ A row of page numbers plus a screen-reader announcement of the current position.
 
 ### Default
 
+The first and last page are always there, with the pages around the current one between them.
+
 <Canvas of={PaginationStories.Default} />
 
 ### At the start
+
+On the first page, the buttons that go back are turned off.
 
 <Canvas of={PaginationStories.AtTheStart} />
 
 ### At the end
 
+On the last page, the buttons that go forward are turned off.
+
 <Canvas of={PaginationStories.AtTheEnd} />
 
 ### All pages
+
+`siblingCount="all"` shows every page number. Use it for short lists, because a long row is hard to scan.
 
 <Canvas of={PaginationStories.AllPages} />
 
 ### Without edge controls
 
+`showEdges={false}` leaves out the first, previous, next and last buttons, to save space.
+
 <Canvas of={PaginationStories.WithoutEdges} />
 
 ### Single page
+
+With one page there is nothing to move between, so nothing is drawn. The empty space here is correct.
 
 <Canvas of={PaginationStories.SinglePage} />
 
 ### Disabled
 
+Use `disabled` while a new page is loading, so that people do not ask for two at once.
+
 <Canvas of={PaginationStories.Disabled} />
 
 ### Custom labels
 
+Change the labels when your list is not made of pages, or to translate them.
+
 <Canvas of={PaginationStories.CustomLabels} />
 
 ### In a table footer
+
+Below a table, together with the rows that are showing. `sm` fits the size of most tables.
 
 <Canvas of={PaginationStories.InTableFooter} />
 

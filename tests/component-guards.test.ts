@@ -1,0 +1,83 @@
+/**
+ * Mistakes this library has made before.
+ *
+ * Each check is a rule from section 5.6 of `AGENTS.md` that can be read from the source, and runs over
+ * every component folder, so a new one is held to it from its first commit. An exception is listed by
+ * name with its reason, and one that no longer applies fails.
+ */
+
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const COMPONENTS = join(process.cwd(), "src/components");
+
+const strip = (text: string): string =>
+  text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+
+const folders = readdirSync(COMPONENTS, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => {
+    const dir = join(COMPONENTS, entry.name);
+    const sheet = join(dir, `${entry.name === "_template" ? "example" : entry.name}.css`);
+    return {
+      name: entry.name,
+      source: readdirSync(dir)
+        .filter((file) => /\.tsx?$/.test(file) && !/\.(test|stories|types)\./.test(file))
+        .map((file) => strip(readFileSync(join(dir, file), "utf8")))
+        .join("\n"),
+      css: existsSync(sheet) ? strip(readFileSync(sheet, "utf8")) : "",
+    };
+  });
+
+/** Components that break a rule. They must be exactly the ones listed as exceptions. */
+const breaking = (test: (folder: (typeof folders)[number]) => boolean): string[] =>
+  folders.filter(test).map((folder) => folder.name);
+
+describe("mistakes made before", () => {
+  it("leaves Enter alone while an input method is composing", () => {
+    // Enter accepts the composed text in Japanese, Chinese and Korean. It must not also submit it.
+    expect(
+      breaking(
+        ({ source }) =>
+          source.includes("<input") &&
+          /(===|case) "Enter"/.test(source) &&
+          !source.includes("isComposing")
+      )
+    ).toEqual([]);
+  });
+
+  it("closes surfaces through useDismiss, so Escape closes one at a time", () => {
+    const exceptions = [
+      "side-nav", // A name beside a collapsed item, which closes with hover and focus.
+      "snackbar", // A message, which must not take Escape from the surface in use.
+      "toaster", // The same.
+    ];
+    expect(
+      breaking(({ source }) => source.includes("<Portal") && !source.includes("useDismiss("))
+    ).toEqual(exceptions);
+  });
+
+  it("reads the FormField around it", () => {
+    expect(
+      breaking(
+        ({ source }) =>
+          /<input|role="(combobox|radiogroup|switch|slider)"/.test(source) &&
+          !source.includes("useFieldContext(")
+      )
+    ).toEqual([]);
+  });
+
+  it("formats dates through src/internal, which fixes the calendar", () => {
+    // A bare formatter follows the locale's calendar, so Persian and Thai get other months and years.
+    expect(breaking(({ source }) => source.includes("Intl.DateTimeFormat"))).toEqual([]);
+  });
+
+  it("sets the font family wherever a primary component sets a font size", () => {
+    // A secondary component takes its text from primaries, which `secondary-components.test.ts` checks.
+    const secondary = ["call-to-action", "check-list", "confirm-dialog", "feature-list"];
+    expect(
+      breaking(({ css }) => /font-size\s*:/.test(css) && !/font-family\s*:|font\s*:/.test(css))
+    ).toEqual(secondary);
+  });
+});

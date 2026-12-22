@@ -176,10 +176,12 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
     return (
       <span
         {...rest}
+        ref={ref}
         className={cx("uir-chip", classNames?.root, className)}
         style={style}
         {...data}
         onClick={onClick}
+        onKeyDown={onKeyDown}
       >
         {content}
       </span>
@@ -233,10 +235,12 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
   return (
     <span
       {...rest}
+      ref={ref}
       className={cx("uir-chip", classNames?.root, className)}
       style={style}
       {...data}
       onClick={onClick}
+      onKeyDown={onKeyDown}
     >
       {content}
     </span>

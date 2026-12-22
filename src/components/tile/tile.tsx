@@ -6,8 +6,8 @@
  * only correct way to express it is with the element that means it.
  */
 
-import { forwardRef } from "react";
-import { cx, useDefaultProps } from "../../internal";
+import { forwardRef, useRef } from "react";
+import { cx, useDefaultProps, useIsomorphicLayoutEffect } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./tile.css".
@@ -77,6 +77,15 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
    */
   const interactive = interactiveProp ?? href !== undefined;
 
+  /*
+   * While loading, nothing in the body can be reached. `aria-hidden` alone would leave its links and
+   * buttons in the tab order with no name. Set by hand because React 18 and 19 spell `inert` differently.
+   */
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useIsomorphicLayoutEffect(() => {
+    bodyRef.current?.toggleAttribute("inert", loading);
+  }, [loading]);
+
   const numericElevation = typeof elevation === "number";
   const shadowStep = numericElevation ? Math.min(5, Math.max(0, Math.round(elevation))) : undefined;
   const namedRadius = radius === "none" || radius === "sm" || radius === "md" || radius === "lg";
@@ -131,6 +140,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
         cannot see is stale. `aria-busy` on the root says the region is loading.
         */}
       <div
+        ref={bodyRef}
         className={cx("uir-tile__body", classNames?.["body"])}
         data-uir-part="body"
         aria-hidden={loading || undefined}

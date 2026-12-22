@@ -48,37 +48,55 @@ Every close reports a `SnackbarCloseReason` of `"timeout"`, `"dismiss"` or `"esc
 
 ### Default
 
+A short message at the edge of the screen, to confirm that something worked. It does not interrupt what people are doing.
+
 <Canvas of={SnackbarStories.Default} />
 
 ### With action
+
+One short `action`, such as "Undo". Do not make it the only way to do something, because the message goes away.
 
 <Canvas of={SnackbarStories.WithAction} />
 
 ### Auto dismiss
 
+`duration` closes the message after a while, five seconds at the least. The time stops while the pointer or the focus is on it.
+
 <Canvas of={SnackbarStories.AutoDismiss} />
 
 ### Tones
+
+The tone shows whether it went well or not. The seven are stacked only for this page: show one at a time in your app.
 
 <Canvas of={SnackbarStories.Tones} />
 
 ### Placements
 
+Six places on the screen. Pick one and use it for the whole app, so that people know where to look.
+
 <Canvas of={SnackbarStories.Placements} />
 
 ### Close reasons
+
+`onClose` tells you why the message closed: the time ran out, someone dismissed it, or Escape was pressed.
 
 <Canvas of={SnackbarStories.CloseReasons} />
 
 ### Permanent message
 
+`duration={null}` keeps the message until it is closed. Use it for errors that people have to act on.
+
 <Canvas of={SnackbarStories.Permanent} />
 
 ### Assertive
 
+`live="assertive"` interrupts a screen reader to read the message at once. Keep it for urgent problems, such as a failed payment.
+
 <Canvas of={SnackbarStories.Assertive} />
 
 ### Right-to-left and high contrast
+
+In a right-to-left language the icon, the text and the buttons swap sides by themselves. High contrast keeps the edges clear.
 
 <Canvas of={SnackbarStories.HighContrastRtl} />
 

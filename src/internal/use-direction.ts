@@ -22,6 +22,18 @@ export function readDirection(element: Element | null | undefined): Direction {
 }
 
 /**
+ * The `dir` a portalled surface needs so its content reads like its anchor's.
+ *
+ * A portal moves the surface out of the anchor's subtree, so it stops inheriting a `dir` set below
+ * `<body>`. `undefined` when the two already agree, so nothing is written in the usual case.
+ */
+export function portalDirection(anchor: Element | null, surface: Element): Direction | undefined {
+  if (anchor === null) return undefined;
+  const direction = readDirection(anchor);
+  return direction === readDirection(surface.parentElement) ? undefined : direction;
+}
+
+/**
  * Track the effective direction of the given root element.
  *
  * Returns `defaultDirection` for the first render (and on the server) so markup is

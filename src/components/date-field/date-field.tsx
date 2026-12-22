@@ -97,7 +97,8 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     const generated = useSafeId(month ? "uir-month" : "uir-date");
     const id = idProp ?? field?.id ?? generated;
 
-    const minDate = fromISO(min);
+    // A month field compares months, so a lower bound in the middle of one still allows that month.
+    const minDate = fromISO(month ? min?.slice(0, 7) : min);
     const maxDate = fromISOUpper(max);
 
     const [value, setValue] = useControllableState<string | null>({
@@ -141,6 +142,9 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     const buttonRef = useRef<HTMLButtonElement | null>(null);
 
     const commitText = () => {
+      // Nothing was typed, so there is nothing to read back. A name the parser cannot take apart, or a
+      // value outside the limits, is not the user's mistake.
+      if (!editing.current) return;
       editing.current = false;
       if (text.trim() === "") {
         setBadText(false);
@@ -165,13 +169,13 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       setText(formatDate(date, pattern, locale));
       if (closeOnSelect) {
         setOpen(false);
-        inputRef.current?.focus();
+        inputRef.current?.focus({ preventScroll: true });
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
       onKeyDown?.(event);
-      if (event.defaultPrevented) return;
+      if (event.defaultPrevented || event.nativeEvent.isComposing) return;
       if (event.key === "ArrowDown" && event.altKey && !disabled && !readOnly) {
         event.preventDefault();
         setOpen(true);
@@ -237,7 +241,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
             id={id}
             className={cx("uir-date-field__input", classNames?.input, slotProps?.input?.className)}
             type="text"
-            inputMode={month ? "text" : "numeric"}
+            inputMode={pattern.includes("MMM") ? "text" : "numeric"}
             autoComplete="off"
             placeholder={placeholder ?? pattern.toLowerCase()}
             value={text}
@@ -292,13 +296,15 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
           </div>
         ) : null}
 
-        {name === undefined ? null : <input type="hidden" name={name} value={value ?? ""} />}
+        {name === undefined ? null : (
+          <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />
+        )}
 
         <Popover
           open={open}
           onOpenChange={(next) => {
             setOpen(next);
-            if (!next) buttonRef.current?.focus();
+            if (!next) buttonRef.current?.focus({ preventScroll: true });
           }}
           anchor={controlRef}
           placement="bottom"

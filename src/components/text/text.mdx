@@ -42,37 +42,55 @@ Choose a `variant` for the type style; the variant also chooses the element.
 
 ### Default
 
+Body text, which is what most of a page is made of. Without a `variant` you get a paragraph.
+
 <Canvas of={TextStories.Default} />
 
 ### Scale
+
+Six heading levels and body text. Each is the real HTML element, so the outline of the page matches what people see.
 
 <Canvas of={TextStories.Scale} />
 
 ### Tones
 
+Use `muted` for text that supports the main text, and `subtle` for the least important. `inherit` takes the colour around it.
+
 <Canvas of={TextStories.Tones} />
 
 ### Outline
+
+Headings in order, without skipping a level. Screen reader users move through a page by its headings.
 
 <Canvas of={TextStories.Outline} />
 
 ### Measure
 
+`measure` keeps lines short enough to read comfortably. `long` suits articles and `short` suits captions.
+
 <Canvas of={TextStories.Measure} />
 
 ### Truncated
+
+`noWrap` cuts text that does not fit on one line. Make sure that the full text can be read somewhere else.
 
 <Canvas of={TextStories.Truncated} />
 
 ### Overline
 
+A small line in capitals above a heading, to say what kind of thing follows.
+
 <Canvas of={TextStories.Overline} />
 
 ### Alignments
 
+`start` and `end` follow the reading direction, so they swap sides in a right-to-left language.
+
 <Canvas of={TextStories.Alignments} />
 
 ### Custom element
+
+`as` changes the HTML element but not the look, for when a heading looks right but has the wrong level.
 
 <Canvas of={TextStories.CustomElement} />
 

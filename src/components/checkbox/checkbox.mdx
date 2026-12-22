@@ -24,37 +24,55 @@ A checkbox wraps a single real `<input type="checkbox">`, so form participation,
 
 ### Default
 
+A single yes or no choice. Clicking the label works as well as clicking the box.
+
 <Canvas of={CheckboxStories.Default} />
 
 ### States
+
+A box can be unchecked, checked or `indeterminate`, which means partly checked. When both `checked` and `indeterminate` are set, it shows as partly checked.
 
 <Canvas of={CheckboxStories.States} />
 
 ### Parent and children
 
+The box at the top checks or clears the whole list, and shows as partly checked when only some items are chosen.
+
 <Canvas of={CheckboxStories.ParentAndChildren} />
 
 ### Sizes
+
+Choose the size that matches the fields around it. Use `sm` for dense lists and tables.
 
 <Canvas of={CheckboxStories.Sizes} />
 
 ### Label before the box
 
+`labelPosition="start"` puts the label first, for a settings list with the boxes lined up at the end.
+
 <Canvas of={CheckboxStories.LabelBefore} />
 
 ### With helper text
+
+`helperText` explains the choice under the label, and screen readers read it with the box.
 
 <Canvas of={CheckboxStories.WithHelperText} />
 
 ### Disabled
 
+A disabled box still shows its value, but cannot be changed.
+
 <Canvas of={CheckboxStories.Disabled} />
 
 ### Required
 
+`required` marks a box that must be checked before the form can be sent, such as accepting terms.
+
 <Canvas of={CheckboxStories.Required} />
 
 ### Controlled
+
+Keep the value in your own state with `checked` and `onCheckedChange` when something else on the page depends on it.
 
 <Canvas of={CheckboxStories.Controlled} />
 

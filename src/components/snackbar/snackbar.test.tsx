@@ -653,3 +653,26 @@ describe("Snackbar: direction and scheme", () => {
     }
   });
 });
+
+describe("Snackbar: outside presses and pausing", () => {
+  it("closes on a press elsewhere when asked, and not on one inside", () => {
+    const onClose = vi.fn();
+    render(
+      <Snackbar open dismissOnClickOutside onClose={onClose}>
+        Saved
+      </Snackbar>
+    );
+    act(() => void vi.advanceTimersByTime(10));
+    fireEvent.pointerDown(bar());
+    fireEvent.click(bar());
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent.pointerDown(document.body);
+    fireEvent.click(document.body);
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the caller's id", () => {
+    render(<Snackbar id="saved">Saved</Snackbar>);
+    expect(document.getElementById("saved")).not.toBeNull();
+  });
+});

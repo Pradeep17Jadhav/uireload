@@ -52,8 +52,8 @@ role, which is asserted directly in the tests for that reason.
 their contents. The text inside the rule is _not_ its accessible name, however obviously it looks like
 one on screen.
 
-So a **string** label is also written to `aria-label`. A `ReactNode` cannot be, and is rendered as
-decoration only — `String(node)` is `"[object Object]"`, which is a worse name than none.
+So a **string** label is also written to `aria-label`. Any other node is
+pointed at with `aria-labelledby` instead. An `aria-label` or `aria-labelledby` of your own wins.
 
 ## `aria-orientation` is stated only when vertical
 
@@ -112,7 +112,7 @@ follows the element's box in both writing directions without a direction-specifi
 
 - `role="separator"` unless `decorative`, in which case `role="presentation"`.
 - `aria-orientation="vertical"` only when vertical.
-- `aria-label` from a string `label`, because a structure role is not named from its contents.
+- `aria-label` from a string `label`, `aria-labelledby` from any other, because a structure role is not named from its contents.
 - `forced-colors` needs no special case: the rule is a background colour, and `CanvasText` /
   `Canvas` are restated so a theme that does not know the token still shows a line rather than
   nothing.

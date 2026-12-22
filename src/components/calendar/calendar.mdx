@@ -23,17 +23,25 @@ Use `Calendar` when the date grid is part of the page. It is built on `Intl` wit
 
 ### Default
 
+A month of days with one chosen. Click the heading to jump to another year.
+
 <Canvas of={CalendarStories.Default} />
 
 ### With range and disabled days
+
+`min` and `max` limit the dates, and `shouldDisableDate` turns off single days, such as holidays. Here the 14th is off.
 
 <Canvas of={CalendarStories.WithRange} />
 
 ### Months
 
+With `granularity="month"` people pick a whole month instead of a day, for example for a statement.
+
 <Canvas of={CalendarStories.Months} />
 
 ### Controlled
+
+Keep the date in your own state with `value` and `onChange` when the rest of the page depends on it.
 
 <Canvas of={CalendarStories.Controlled} />
 

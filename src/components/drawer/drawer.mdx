@@ -54,29 +54,43 @@ The panel does not animate; add a `transition` on your own wrapper if you need o
 
 ### Default
 
+A panel at the edge for navigation. The page beside it can still be used while it is open.
+
 <Canvas of={DrawerStories.Default} />
 
 ### Modal
+
+`modal` blocks the page until the drawer is closed. Use it for a task that has to be finished first.
 
 <Canvas of={DrawerStories.Modal} />
 
 ### Placements
 
+The drawer can open from any of the four edges. `inline-start` is the left in English, and the right in a right-to-left language.
+
 <Canvas of={DrawerStories.Placements} />
 
 ### Bottom sheet
+
+`placement="block-end"` slides up from the bottom, which is easy to reach on a phone. Drag the handle down to close it.
 
 <Canvas of={DrawerStories.BottomSheet} />
 
 ### With header and footer
 
+`header` and `footer` stay in place while the content between them scrolls.
+
 <Canvas of={DrawerStories.WithHeaderAndFooter} />
 
 ### Labelled without a title
 
+Without a visible `title`, name the drawer with `aria-label` so that screen readers can say what opened.
+
 <Canvas of={DrawerStories.LabelledWithoutTitle} />
 
 ### Dismissal reasons
+
+`onClose` tells you how the drawer was closed: with Escape, or with the close button or the backdrop.
 
 <Canvas of={DrawerStories.DismissReasons} />
 
@@ -90,7 +104,7 @@ The panel does not animate; add a `transition` on your own wrapper if you need o
 - `Escape` — calls `onClose("escape")`. The handler is composed, so `preventDefault()` on your own key handler opts out.
 - `Enter` — the platform's behaviour for whatever control has focus.
 
-Escape is handled on the panel rather than on `document`, so a consumer's own `onKeyDown` can call `preventDefault()` to keep the drawer open.
+A modal drawer answers Escape wherever focus is, and a non-modal one only while focus is inside it. A surface opened from the drawer, such as a `Select` list, closes first.
 
 ## Styling
 

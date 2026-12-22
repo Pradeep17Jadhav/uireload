@@ -10,7 +10,13 @@ export { cx, uirName, PREFIX, type ClassValue } from "./classnames";
 export { composeHandlers, type ComposeOptions, type CancellableEvent } from "./compose-handlers";
 export { composeRefs, type PossibleRef } from "./compose-refs";
 export { useControllableState, type ControllableState } from "./use-controllable-state";
-export { useDirection, readDirection, opposite, type Direction } from "./use-direction";
+export {
+  useDirection,
+  readDirection,
+  portalDirection,
+  opposite,
+  type Direction,
+} from "./use-direction";
 export { useIsomorphicLayoutEffect, useMediaQuery, isBrowser } from "./use-media-query";
 export {
   Portal,
@@ -48,6 +54,7 @@ export { glyph, type GlyphName } from "./glyphs";
 export { isRenderable } from "./renderable";
 export { translator, type Translate } from "./translate";
 export { cssLength } from "./css-length";
+export { idPart } from "./id-part";
 export { getFieldContext, useFieldContext, useSafeId, type FieldContextValue } from "./field";
 export {
   addDays,

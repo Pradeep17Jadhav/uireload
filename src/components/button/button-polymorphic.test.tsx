@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import type { AnchorHTMLAttributes } from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Button } from "uireload/components/button";
@@ -50,8 +50,9 @@ describe("Button: polymorphism", () => {
     expect(link).toHaveAttribute("tabindex", "-1");
     expect(link).toHaveAttribute("data-disabled");
     await userEvent.click(link);
-    expect(onClick).toHaveBeenCalledTimes(1);
-    expect(onClick.mock.calls[0]?.[0].defaultPrevented).toBe(true);
+    // The handler used to run here, unlike on a disabled native button, which never gets a click.
+    expect(onClick).not.toHaveBeenCalled();
+    expect(fireEvent.click(link)).toBe(false);
   });
 
   it("gives a non-interactive root button semantics and keyboard activation", async () => {

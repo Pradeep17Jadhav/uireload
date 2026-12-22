@@ -68,19 +68,25 @@
   .uir-button[data-size="sm"] {
     block-size: var(--uir-button-height, var(--uir-control-height-sm));
     font-size: var(--uir-button-font-size, var(--uir-control-font-size-sm));
-    padding-inline: var(--uir-button-padding-inline, var(--uir-control-pad-inline-sm));
+    --_pad: var(--uir-button-padding-inline, var(--uir-control-pad-inline-sm));
+
+    padding-inline: var(--_pad);
   }
 
   .uir-button[data-size="md"] {
     block-size: var(--uir-button-height, var(--uir-control-height-md));
     font-size: var(--uir-button-font-size, var(--uir-control-font-size-md));
-    padding-inline: var(--uir-button-padding-inline, var(--uir-control-pad-inline-md));
+    --_pad: var(--uir-button-padding-inline, var(--uir-control-pad-inline-md));
+
+    padding-inline: var(--_pad);
   }
 
   .uir-button[data-size="lg"] {
     block-size: var(--uir-button-height, var(--uir-control-height-lg));
     font-size: var(--uir-button-font-size, var(--uir-control-font-size-lg));
-    padding-inline: var(--uir-button-padding-inline, var(--uir-control-pad-inline-lg));
+    --_pad: var(--uir-button-padding-inline, var(--uir-control-pad-inline-lg));
+
+    padding-inline: var(--_pad);
   }
 
   /* ---- Intent -------------------------------------------------------- */
@@ -316,15 +322,11 @@
 
   /* Optical balance: an icon beside a label sits a touch closer to the edge than text does. */
   .uir-button:has(.uir-button__icon--start):has(.uir-button__label:not(:empty)) {
-    padding-inline-start: calc(
-      var(--uir-button-padding-inline, var(--uir-control-pad-inline-md)) * 0.75
-    );
+    padding-inline-start: calc(var(--_pad) * 0.75);
   }
 
   .uir-button:has(.uir-button__icon--end):has(.uir-button__label:not(:empty)) {
-    padding-inline-end: calc(
-      var(--uir-button-padding-inline, var(--uir-control-pad-inline-md)) * 0.75
-    );
+    padding-inline-end: calc(var(--_pad) * 0.75);
   }
 
   /* An empty label takes no space, so an icon-only button stays centred. */

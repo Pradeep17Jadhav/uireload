@@ -29,6 +29,8 @@
     font-family: var(--uir-font-family);
     font-size: var(--uir-font-size);
     line-height: var(--uir-line-height);
+    /* A long word wraps instead of running past the edge. */
+    overflow-wrap: anywhere;
     padding: var(--uir-space);
     border: var(--uir-border-width) solid var(--uir-border);
     border-radius: var(--uir-radius);

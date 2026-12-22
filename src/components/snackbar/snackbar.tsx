@@ -14,14 +14,16 @@
  *    very hard to see.
  */
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   composeHandlers,
+  composeRefs,
   cx,
   Portal,
   statusGlyph,
   useControllableState,
   useDefaultProps,
+  useIsomorphicLayoutEffect,
 } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
@@ -106,7 +108,12 @@ export function Snackbar(inProps: SnackbarProps) {
     className,
     style,
     ref,
+    id,
     onKeyDown,
+    onPointerEnter,
+    onPointerLeave,
+    onFocus,
+    onBlur,
     ...rest
   } = props;
 
@@ -116,6 +123,8 @@ export function Snackbar(inProps: SnackbarProps) {
   });
 
   const baseId = useId();
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const attachRoot = useMemo(() => composeRefs<HTMLDivElement>(rootRef, ref), [ref]);
   const closeName = closeLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.close");
 
   /*
@@ -173,6 +182,10 @@ export function Snackbar(inProps: SnackbarProps) {
     (reason: SnackbarCloseReason) => {
       if (closed.current) return;
       closed.current = true;
+      // Only the same moment counts as twice. An owner that keeps the message up is asked again later.
+      setTimeout(() => {
+        closed.current = false;
+      });
       clear();
       const { onClose, onDismiss, openProp, setOpen } = latest.current;
 
@@ -219,17 +232,21 @@ export function Snackbar(inProps: SnackbarProps) {
 
   /* ---- Open state ---------------------------------------------------- */
 
+  /** What is keeping the countdown frozen. Either one is enough, so both have to let go. */
+  const held = useRef({ pointer: false, focus: false });
+
   useEffect(() => {
     if (!open) {
       // A closed snackbar's timer state must not survive into the next open, or a re-opened message
       // would resume a countdown that was already spent.
       clear();
-      remaining.current = null;
       closed.current = false;
+      remaining.current = null;
+      held.current = { pointer: false, focus: false };
+      setPaused(false);
       return;
     }
 
-    closed.current = false;
     start(total ?? MIN_DURATION);
 
     return clear;
@@ -244,23 +261,43 @@ export function Snackbar(inProps: SnackbarProps) {
    * throttled by a background tab resumes from where it actually was rather than from where the throttled
    * callbacks got to.
    */
-  const pause = useCallback(() => {
-    if (!pauseOnHover) return;
-    if (timer.current === null || remaining.current === null) return;
+  const pause = useCallback(
+    (by: "pointer" | "focus") => {
+      held.current[by] = true;
+      if (!pauseOnHover) return;
+      if (timer.current === null || remaining.current === null) return;
 
-    clear();
-    remaining.current = Math.max(remaining.current - (Date.now() - startedAt.current), 0);
-    setPaused(true);
-  }, [clear, pauseOnHover]);
+      clear();
+      remaining.current = Math.max(remaining.current - (Date.now() - startedAt.current), 0);
+      setPaused(true);
+    },
+    [clear, pauseOnHover]
+  );
 
-  const resume = useCallback(() => {
-    if (!pauseOnHover) return;
-    // Nothing to resume when the timer never started: `duration={null}` is not paused.
-    if (remaining.current === null) return;
+  const resume = useCallback(
+    (by: "pointer" | "focus") => {
+      held.current[by] = false;
+      if (!pauseOnHover || held.current.pointer || held.current.focus) return;
+      // Nothing to resume when the timer never started: `duration={null}` is not paused.
+      if (remaining.current === null) return;
 
-    setPaused(false);
-    start(remaining.current);
-  }, [pauseOnHover, start]);
+      setPaused(false);
+      start(remaining.current);
+    },
+    [pauseOnHover, start]
+  );
+
+  /*
+   * Where focus was before it came into the message. The message is hidden when it closes, and focus left
+   * in it would fall to the page.
+   */
+  const focusedBefore = useRef<Element | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const root = rootRef.current;
+    if (open || root === null || !root.contains(root.ownerDocument.activeElement)) return;
+    (focusedBefore.current as HTMLElement | null)?.focus?.({ preventScroll: true });
+  }, [open]);
 
   /* ---- Keyboard ------------------------------------------------------ */
 
@@ -282,10 +319,18 @@ export function Snackbar(inProps: SnackbarProps) {
 
   /* ---- Click away ---------------------------------------------------- */
 
-  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
-    if (!dismissOnClickOutside) return;
-    if (!event.currentTarget.contains(event.target as Node)) requestClose("dismiss");
-  };
+  useEffect(() => {
+    if (!open || !dismissOnClickOutside) return;
+    const doc = rootRef.current?.ownerDocument ?? document;
+
+    // On the document, because a press outside never reaches the message.
+    const onPointerDown = (event: PointerEvent): void => {
+      if (!(event.target instanceof Node) || rootRef.current?.contains(event.target)) return;
+      requestClose("dismiss");
+    };
+    doc.addEventListener("pointerdown", onPointerDown, true);
+    return () => doc.removeEventListener("pointerdown", onPointerDown, true);
+  }, [dismissOnClickOutside, open, requestClose]);
 
   return (
     /*
@@ -300,7 +345,7 @@ export function Snackbar(inProps: SnackbarProps) {
     <Portal>
       <div
         {...rest}
-        ref={ref}
+        ref={attachRoot}
         className={cx("uir-snackbar", classNames?.root, className)}
         style={style}
         data-placement={placement}
@@ -323,23 +368,35 @@ export function Snackbar(inProps: SnackbarProps) {
          */
         aria-live={live === "off" ? undefined : live}
         aria-atomic="true"
-        id={baseId}
+        id={id ?? baseId}
         onKeyDown={handleKeyDown}
-        onPointerDown={onPointerDown}
         /*
          * The hover pair.
          *
          * `onPointerLeave` rather than `onMouseLeave`, because a touch pointer fires neither and would
          * leave the timer paused forever after the first tap.
          */
-        onPointerEnter={pause}
-        onPointerLeave={resume}
+        onPointerEnter={composeHandlers<React.PointerEvent<HTMLDivElement>>(
+          () => pause("pointer"),
+          onPointerEnter
+        )}
+        onPointerLeave={composeHandlers<React.PointerEvent<HTMLDivElement>>(
+          () => resume("pointer"),
+          onPointerLeave
+        )}
         /*
          * `focus` / `blur` bubble, so a tab into the action inside the snackbar pauses the timer through
          * the same pair. That is the case the pause exists for.
          */
-        onFocus={pause}
-        onBlur={resume}
+        onFocus={composeHandlers<React.FocusEvent<HTMLDivElement>>((event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            focusedBefore.current = event.relatedTarget;
+          }
+          pause("focus");
+        }, onFocus)}
+        onBlur={composeHandlers<React.FocusEvent<HTMLDivElement>>((event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) resume("focus");
+        }, onBlur)}
       >
         {/*
         The tone glyph.

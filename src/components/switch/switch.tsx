@@ -16,6 +16,7 @@ import {
   cx,
   useControllableState,
   useDefaultProps,
+  useFieldContext,
   useSafeId,
 } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
@@ -75,6 +76,7 @@ function isRenderable(node: unknown): boolean {
  * ```
  */
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(inProps, ref) {
+  const field = useFieldContext();
   const props = useDefaultProps("Switch", inProps);
   const {
     id: idProp,
@@ -82,8 +84,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     checked: checkedProp,
     defaultChecked = false,
     onCheckedChange,
-    disabled = false,
-    required = false,
+    disabled = field?.disabled ?? false,
+    required = field?.required ?? false,
     size = "md",
     tone = "primary",
     labelPosition = "end",
@@ -97,7 +99,10 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   // A label and a description are both tied to the control by id, so there is always one when either is
   // given. `useSafeId` keeps it usable in a CSS selector.
   const generatedId = useSafeId("uir-switch");
-  const id = idProp ?? (isRenderable(label) ? generatedId : undefined);
+  // In a `FormField` a switch with no label of its own is the field's control. One that has a label may be
+  // one of several, so it keeps an id of its own.
+  const inField = field !== null && !isRenderable(label);
+  const id = idProp ?? (inField ? field.id : isRenderable(label) ? generatedId : undefined);
 
   /*
    * `readOnly` is destructured and dropped.
@@ -155,14 +160,14 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
    */
   useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
-    if (hasLabel || labelledBy !== undefined) return;
+    if (hasLabel || inField || labelledBy !== undefined) return;
 
     console.warn(
       "Switch: no accessible name. Pass `label`, `aria-label` or `aria-labelledby`. " +
         'A `role="switch"` with `aria-checked` says what the control is, but never what it ' +
         'is for, so it is announced as "switch, on" and nothing more.'
     );
-  }, [hasLabel, labelledBy]);
+  }, [hasLabel, inField, labelledBy]);
 
   return (
     <span
@@ -192,6 +197,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         disabled={disabled}
         required={required}
         aria-checked={checked}
+        aria-describedby={rest["aria-describedby"] ?? (inField ? field.helperId : undefined)}
         onChange={composeHandlers(handleChange, onChange)}
       />
 

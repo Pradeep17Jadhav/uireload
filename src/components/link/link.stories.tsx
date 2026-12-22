@@ -59,7 +59,7 @@ export const Underlines: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem", maxWidth: "40rem" }}>
       {(["inline", "hover", "always", "none"] as const).map((underline) => (
-        <p key={underline}>
+        <div key={underline}>
           <Text variant="h4" gutterBottom>
             {underline}
           </Text>
@@ -72,7 +72,7 @@ export const Underlines: Story = {
             another one
           </Link>{" "}
           so the difference is visible in running text.
-        </p>
+        </div>
       ))}
     </div>
   ),

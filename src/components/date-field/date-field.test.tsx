@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -140,5 +140,64 @@ describe("MonthPicker", () => {
     await userEvent.click(screen.getByRole("button", { name: "November 2025" }));
     expect(onChange).toHaveBeenLastCalledWith("2025-11");
     expect(field(/Month/)).toHaveValue("November 2025");
+  });
+});
+
+describe("DateField: edge cases", () => {
+  it("does not judge text nobody typed", async () => {
+    render(<DateField label="Date" defaultValue="2020-01-01" min="2026-01-01" />);
+    await userEvent.click(field());
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(screen.queryByText("Date is out of range")).toBeNull();
+  });
+
+  it("accepts a month whose first day is before the minimum", async () => {
+    const onChange = vi.fn();
+    render(<MonthPicker label="Date" min="2026-03-15" format="MM/YYYY" onChange={onChange} />);
+    await userEvent.type(field(), "03/2026");
+    await userEvent.tab();
+    expect(onChange).toHaveBeenLastCalledWith("2026-03");
+    expect(screen.queryByText("Date is out of range")).toBeNull();
+  });
+
+  it("asks for a keyboard with letters when the format has month names", () => {
+    const { rerender } = render(<DateField label="Date" format="D MMM YYYY" />);
+    expect(field()).toHaveAttribute("inputmode", "text");
+    rerender(<DateField label="Date" format="DD/MM/YYYY" />);
+    expect(field()).toHaveAttribute("inputmode", "numeric");
+  });
+
+  it("leaves a disabled field out of a form", () => {
+    const { container } = render(
+      <form>
+        <DateField label="Date" name="due" defaultValue="2026-03-07" disabled />
+      </form>
+    );
+    expect(new FormData(container.querySelector("form")!).has("due")).toBe(false);
+  });
+
+  it("moves in the calendar from the day that has focus", async () => {
+    render(<DateField label="Date" defaultValue="2026-03-10" max="2026-03-12" />);
+    await userEvent.click(screen.getByRole("button"));
+    const day = (number: number) =>
+      screen
+        .getAllByRole("button")
+        .find((button) => button.textContent === String(number)) as HTMLElement;
+    await userEvent.click(day(20));
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(day(19)).toHaveFocus();
+  });
+});
+
+describe("DateField: an input method", () => {
+  it("does not commit on the Enter that accepts composed text", async () => {
+    render(<DateField label="Date" format="DD/MM/YYYY" />);
+    const input = screen.getByLabelText("Date");
+    await userEvent.type(input, "99/99/2026");
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    expect(input).not.toHaveAttribute("aria-invalid", "true");
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(input).toHaveAttribute("aria-invalid", "true");
   });
 });

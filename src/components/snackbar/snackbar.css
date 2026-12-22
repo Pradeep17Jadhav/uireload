@@ -44,7 +44,7 @@
     max-inline-size: min(var(--uir-size-xl), calc(100vw - 2 * var(--uir-space)));
     padding: var(--uir-snackbar-pad);
     position: fixed;
-    z-index: var(--uir-z-index-overlay);
+    z-index: var(--uir-z-index-toast);
   }
 
   /*
@@ -104,8 +104,9 @@
   }
 
   .uir-snackbar[data-placement$="-center"] {
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
+    inline-size: fit-content;
+    inset-inline: 0;
+    margin-inline: auto;
   }
 
   /* ---- Tone ---------------------------------------------------------- */

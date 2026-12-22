@@ -88,6 +88,9 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
     />
   ));
 
+  // A circle given only a height is as wide as it is high. The stylesheet covers the other way round.
+  const inlineSize = width ?? (variant === "circular" ? height : undefined);
+
   return (
     <div
       {...rest}
@@ -120,7 +123,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
        */
       style={{
         ...style,
-        ...(width === undefined ? {} : { inlineSize: toLength(width) }),
+        ...(inlineSize === undefined ? {} : { inlineSize: toLength(inlineSize) }),
         ...(height === undefined ? {} : { blockSize: toLength(height) }),
       }}
       data-variant={variant}

@@ -110,3 +110,10 @@ describe("Table", () => {
     expect(screen.getByRole("cell")).toHaveAttribute("data-padding", "checkbox");
   });
 });
+
+describe("TableContainer: label", () => {
+  it("is a named region whether or not it scrolls", () => {
+    render(<TableContainer label="Orders" />);
+    expect(screen.getByRole("region", { name: "Orders" })).not.toHaveAttribute("tabindex");
+  });
+});

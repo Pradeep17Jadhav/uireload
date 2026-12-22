@@ -48,15 +48,17 @@ accidentally trigger it.
 
 ## Keyboard
 
-| Key      | Behaviour                                                         |
-| -------- | ----------------------------------------------------------------- |
-| `Tab`    | Reaches the trigger. The wrapper is `tabIndex={0}`.               |
-| `Escape` | Dismisses immediately, skipping the grace period.                 |
-| `Space`  | The platform's — which may activate a control inside the trigger. |
+| Key      | Behaviour                                                            |
+| -------- | -------------------------------------------------------------------- |
+| `Tab`    | Reaches the trigger. The wrapper is `tabIndex={0}`.                  |
+| `Escape` | Dismisses immediately, skipping the grace period, wherever focus is. |
+| `Space`  | The platform's — which may activate a control inside the trigger.    |
 
 `Escape` is not decoration. A tooltip is not dismissable content: it takes no focus and traps nothing.
 But a user who dismisses a tooltip they are reading wants it gone, and the only other way to dismiss
 one is to move the pointer — which a keyboard user cannot do.
+
+The pointer can also move onto the tooltip without closing it, so long text can be read at high zoom.
 
 ## The trigger wrapper is focusable, and that is a cost
 

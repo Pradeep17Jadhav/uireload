@@ -22,8 +22,8 @@ import {
   composeHandlers,
   useSafeId,
   cx,
+  isRenderable,
   useControllableState,
-  useRovingFocus,
   useDefaultProps,
   useFieldContext,
   partProps,
@@ -55,11 +55,6 @@ import {
  */
 const OPTION_SELECTOR = '[role="option"]';
 
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
-
 /**
  * The text announced for an option or group.
  *
@@ -69,6 +64,12 @@ function isRenderable(node: unknown): boolean {
 function announce(node: ReactNode, explicit: string | undefined): string {
   if (explicit !== undefined) return explicit;
   return typeof node === "string" ? node : "";
+}
+
+/** One printable character, and not a shortcut or part of a composition. */
+function isPrintable(event: React.KeyboardEvent): boolean {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.nativeEvent.isComposing) return false;
+  return [...event.key].length === 1;
 }
 
 /** Flatten options and groups into one list, remembering group membership for rendering. */
@@ -156,7 +157,7 @@ export function Select(inProps: SelectProps) {
     popupClassName,
     classNames,
     slotProps,
-    placeholder = "Select an option",
+    placeholder = resolveMessage(undefined, BASE_MESSAGES, "select.placeholder"),
     helperText,
     size = "md",
     variant = "outline",
@@ -175,16 +176,14 @@ export function Select(inProps: SelectProps) {
     className,
     style,
     ref,
+    onKeyDown,
     ...rest
   } = props;
 
-  // A label and a description are both tied to the control by id, so there is always one when either is
-  // given. `useSafeId` keeps it usable in a CSS selector.
+  // The value, the list, a label and a description are all tied to the control by id, so there is always
+  // one. `useSafeId` keeps it usable in a CSS selector.
   const generatedId = useSafeId("uir-select");
-  const id =
-    idProp ??
-    field?.id ??
-    (isRenderable(label) || isRenderable(helperText) ? generatedId : undefined);
+  const id = idProp ?? field?.id ?? generatedId;
 
   const flat = useMemo(() => flatten(options), [options]);
 
@@ -261,15 +260,21 @@ export function Select(inProps: SelectProps) {
       (target as { current: HTMLButtonElement | null }).current = node;
     }
   }, []);
-  /** The index the list had when it opened, so Escape can restore the highlight. */
-  const indexBeforeOpen = useRef(-1);
   const typeaheadRef = useRef<{ text: string; at: number }>({ text: "", at: 0 });
 
   const selectedIndex = flat.findIndex((entry) => entry.option.value === selected);
   const hasLabel = isRenderable(label);
   const hasHelper = isRenderable(helperText);
-  const helperId = hasHelper && id !== undefined ? `${id}-helper` : undefined;
-  const describedBy = rest["aria-describedby"] ?? helperId ?? field?.helperId;
+  const helperId = hasHelper ? `${id}-helper` : undefined;
+  /*
+   * The chosen value is the first part of the description. A labelled button is announced by its label
+   * alone, so without this a screen reader never says what is selected.
+   */
+  const valueId = `${id}-value`;
+  const describedBy =
+    [valueId, rest["aria-describedby"] ?? helperId ?? field?.helperId]
+      .filter((part) => part !== undefined)
+      .join(" ") || undefined;
 
   /*
    * The trigger's accessible name.
@@ -284,10 +289,13 @@ export function Select(inProps: SelectProps) {
    * only in browsers that support labelling buttons at all, and `aria-labelledby` is explicit and
    * universal.
    */
-  const labelId = hasLabel && id !== undefined ? `${id}-label` : undefined;
+  const labelId = hasLabel ? `${id}-label` : undefined;
   const restAriaLabel = rest["aria-label"];
   const restAriaLabelledBy = rest["aria-labelledby"];
   const labelledBy = labelId ?? restAriaLabelledBy;
+  // The list repeats the trigger's name. In a `FormField` that name is the field's label, which reaches the
+  // trigger through its `for` and so has to be pointed at here.
+  const listLabelledBy = labelledBy ?? (restAriaLabel === undefined ? field?.labelId : undefined);
 
   /** Every option that can actually be reached. Disabled ones are skipped by every path. */
   const enabledIndexes = useMemo(
@@ -301,6 +309,14 @@ export function Select(inProps: SelectProps) {
       if (enabledIndexes.length === 0) return -1;
 
       const at = enabledIndexes.indexOf(from);
+      if (at === -1 && from >= 0) {
+        // On a disabled option, which a click can focus: go on from there rather than to an edge.
+        const beyond =
+          delta > 0
+            ? enabledIndexes.find((index) => index > from)
+            : enabledIndexes.filter((index) => index < from).at(-1);
+        if (beyond !== undefined) return beyond;
+      }
       if (at === -1) {
         // From an unhighlighted state, any direction lands on an edge: an arrow into a closed list
         // goes to the first or last option, which is what APG specifies.
@@ -311,6 +327,23 @@ export function Select(inProps: SelectProps) {
       return enabledIndexes[next] as number;
     },
     [enabledIndexes]
+  );
+
+  /**
+   * Close, and hand focus back to the trigger when it is in the list.
+   *
+   * The list unmounts on close, so focus left in it would fall to the page. An outside press still moves
+   * focus to whatever was pressed, a moment later.
+   */
+  const closeList = useCallback(
+    (highlight: number) => {
+      const active = listboxNode?.ownerDocument.activeElement ?? null;
+      if (listboxNode?.contains(active) === true)
+        triggerRef.current?.focus({ preventScroll: true });
+      setOpen(false);
+      setActiveIndex(highlight);
+    },
+    [listboxNode]
   );
 
   const select = useCallback(
@@ -327,13 +360,14 @@ export function Select(inProps: SelectProps) {
                 .map((item) => item.option.value)
                 .filter((value) => value === chosen || selectedValues.includes(value))
         );
-      } else {
+      } else if (chosen !== selected) {
+        // Choosing what is already chosen is not a change.
         setSelectedValues([chosen]);
       }
-      setActiveIndex(index);
-      if (closeOnSelect) setOpen(false);
+      if (closeOnSelect) closeList(index);
+      else setActiveIndex(index);
     },
-    [closeOnSelect, flat, multiple, selectedValues, setSelectedValues]
+    [closeList, closeOnSelect, flat, multiple, selected, selectedValues, setSelectedValues]
   );
 
   /* ---- Opening ------------------------------------------------------- */
@@ -361,16 +395,12 @@ export function Select(inProps: SelectProps) {
      */
     const start = selectedIndex === -1 ? (enabledIndexes[0] ?? -1) : selectedIndex;
 
-    indexBeforeOpen.current = selectedIndex;
     setActiveIndex(start);
     setOpen(true);
   }, [disabled, enabledIndexes, selectedIndex]);
 
-  const closeList = useCallback(() => {
-    setOpen(false);
-    // The highlight goes back to the selection, so reopening lands where the user left it.
-    setActiveIndex(selectedIndex);
-  }, [selectedIndex]);
+  // The highlight goes back to the selection, so reopening lands where the user left it.
+  const dismiss = useCallback(() => closeList(selectedIndex), [closeList, selectedIndex]);
 
   /*
    * Move focus to the highlighted option whenever the highlight moves, and when the listbox itself
@@ -393,23 +423,16 @@ export function Select(inProps: SelectProps) {
     option?.scrollIntoView({ block: "nearest" });
   }, [activeIndex, listboxNode, open]);
 
-  /* ---- Roving focus -------------------------------------------------- */
-
-  const { handleKeyDown } = useRovingFocus({
-    orientation: "vertical",
-    // No looping. A listbox that wraps from the last option to the first is disorienting when the
-    // list is long, and APG only specifies looping for radio groups.
-    loop: false,
-    itemSelector: OPTION_SELECTOR,
-  });
-
   /**
-   * Typeahead: select the first option matching what the user typed, without opening the list.
+   * Typeahead: go to the next option matching what the user typed.
    *
    * Characters accumulate within `typeaheadDelay` and reset after it, so "to" finds "Tokyo" and
-   * typing "t", pausing, then "o" starts a new search rather than looking for "to". Repeated
-   * characters cycle through the options starting with them, which is what every native select does
-   * and what makes a long alphabet list navigable.
+   * typing "t", pausing, then "o" starts a new search rather than looking for "to". The same letter
+   * again walks through the options starting with it, which is what every native select does and what
+   * makes a long alphabet list navigable.
+   *
+   * On the closed trigger it commits, because that is the one way to change the value without opening
+   * anything. In the open list it only moves the highlight, like every other key there.
    */
   const runTypeahead = useCallback(
     (character: string) => {
@@ -417,18 +440,17 @@ export function Select(inProps: SelectProps) {
 
       const now = Date.now();
       const burst = typeaheadRef.current;
-
-      // Repeated identical characters cycle: "aaa" walks through the three options starting with a.
-      const repeat = burst.text.length > 0 && [...burst.text].every((c) => c === burst.text[0]);
-
-      const text = now - burst.at > typeaheadDelay || repeat ? character : burst.text + character;
+      const text = now - burst.at > typeaheadDelay ? character : burst.text + character;
       typeaheadRef.current = { text, at: now };
 
-      const needle = text.toLowerCase();
+      const repeated = [...text].every((letter) => letter === text[0]);
+      const needle = (repeated ? character : text).toLowerCase();
 
-      const match = enabledIndexes.find((index) => {
-        const entry = flat[index];
-        if (entry === undefined) return false;
+      // One letter moves on from where the user is. A longer prefix may still match that very option.
+      const from = open ? activeIndex : selectedIndex;
+      const ahead = enabledIndexes.filter((index) => (repeated ? index > from : index >= from));
+      const match = [...ahead, ...enabledIndexes].find((index) => {
+        const entry = flat[index] as FlatOption;
         return announce(entry.option.label, entry.option.textValue)
           .toLowerCase()
           .startsWith(needle);
@@ -436,26 +458,17 @@ export function Select(inProps: SelectProps) {
 
       if (match === undefined) return;
 
-      // Typing commits a single value; with several selectable it only moves the highlight.
-      if (multiple) {
-        indexBeforeOpen.current = selectedIndex;
+      if (multiple || open) {
         setActiveIndex(match);
         setOpen(true);
         return;
       }
 
-      setSelectedValues([flat[match]?.option.value ?? ""]);
+      if (match !== selectedIndex) setSelectedValues([(flat[match] as FlatOption).option.value]);
       setActiveIndex(match);
-      if (open) closeList();
     },
-    /*
-     * `setSelected` is stable for as long as `value` is — `useControllableState` documents that
-     * its setter identity is safe in dependency arrays — so it is deliberately absent. Every other
-     * dependency here is a value this callback actually reads.
-     */
-
     [
-      closeList,
+      activeIndex,
       disabled,
       enabledIndexes,
       flat,
@@ -469,7 +482,7 @@ export function Select(inProps: SelectProps) {
   );
 
   /**
-   * Open the list and move the highlight to an option near `from`, without committing it.
+   * Open the list with the highlight on an option, without committing it.
    *
    * This is the single path for every "browse" key on a closed select — arrows, `Home` and `End` —
    * and it deliberately does **not** call `setSelected`. The APG listbox pattern says a `Down Arrow`
@@ -481,15 +494,10 @@ export function Select(inProps: SelectProps) {
    * opening the list. That is fine, because typeahead is the fast path and is on by default — see
    * the split documented on {@link SelectOwnProps.typeahead}.
    */
-  const browse = useCallback(
-    (from: number, delta: number) => {
-      const next = step(from, delta);
-      indexBeforeOpen.current = selectedIndex;
-      setActiveIndex(next);
-      setOpen(true);
-    },
-    [selectedIndex, step]
-  );
+  const browse = useCallback((to: number) => {
+    setActiveIndex(to);
+    setOpen(true);
+  }, []);
 
   /* ---- Keyboard ------------------------------------------------------ */
 
@@ -506,6 +514,19 @@ export function Select(inProps: SelectProps) {
      * keydown handling at all.
      */
 
+    /*
+     * Alt+Arrow has to be tested *before* the bare arrows: `event.key` is still `ArrowDown` with
+     * `altKey` set, so an arrow branch above this one would swallow it and open the list instead of
+     * toggling it. This is the second of the two documented open/close spellings
+     * ("[F4] / [Alt] + [Up] / [Alt] + [Down] / [Space] or [Enter] - Opens/closes the drop-down").
+     */
+    if (event.altKey && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+      event.preventDefault();
+      if (open) dismiss();
+      else openList();
+      return;
+    }
+
     // APG listbox: a browse key on a closed select opens the list and moves the highlight.
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
@@ -520,23 +541,15 @@ export function Select(inProps: SelectProps) {
        * walk the list once it is open. On an empty select it lands on the first (or last) enabled
        * option anyway, because `step(-1, 1)` returns the first enabled index.
        */
-      browse(selectedIndex, event.key === "ArrowDown" ? 1 : -1);
+      browse(step(selectedIndex, event.key === "ArrowDown" ? 1 : -1));
       return;
     }
 
     if (event.key === "Home" || event.key === "End") {
       event.preventDefault();
 
-      if (open) {
-        setActiveIndex(
-          event.key === "Home" ? (enabledIndexes[0] ?? -1) : (enabledIndexes.at(-1) ?? -1)
-        );
-        return;
-      }
-
-      // Same rule as the arrows: browse, do not commit. A step of the full enabled length lands on
-      // the opposite edge from wherever the highlight already is.
-      browse(selectedIndex, event.key === "Home" ? -enabledIndexes.length : enabledIndexes.length);
+      // Same rule as the arrows: browse, do not commit.
+      browse((event.key === "Home" ? enabledIndexes[0] : enabledIndexes.at(-1)) ?? -1);
       return;
     }
 
@@ -546,24 +559,13 @@ export function Select(inProps: SelectProps) {
      * `Popover`'s own Escape handling is disabled (`closeOnEscape={false}`) so the *listbox* can
      * restore its highlight, and the listbox only sees Escape when focus has moved into it. Without
      * this, opening with Space and pressing Escape leaves the list open — the one dismissal that
-     * does not work from the position the user opened it from.
+     * does not work from the position the user opened it from. With the list closed the key is left
+     * alone, because it may be meant for a dialog around the field.
      */
     if (event.key === "Escape") {
+      if (!open) return;
       event.preventDefault();
-      closeList();
-      return;
-    }
-
-    /*
-     * Alt+Arrow has to be tested *before* the bare arrows: `event.key` is still `ArrowDown` with
-     * `altKey` set, so an arrow branch above this one would swallow it and open the list instead of
-     * toggling it. This is the second of the two documented open/close spellings
-     * ("[F4] / [Alt] + [Up] / [Alt] + [Down] / [Space] or [Enter] - Opens/closes the drop-down").
-     */
-    if (event.altKey && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
-      event.preventDefault();
-      if (open) closeList();
-      else openList();
+      dismiss();
       return;
     }
 
@@ -576,37 +578,40 @@ export function Select(inProps: SelectProps) {
      * focus on the trigger; letting it through moves focus onward, which is what Tab means.
      */
     if (event.key === "Tab") {
-      closeList();
+      if (open) dismiss();
       return;
     }
 
     if (event.key === "F4") {
       event.preventDefault();
-      if (open) closeList();
+      if (open) dismiss();
       else openList();
       return;
     }
 
-    // A single printable character, and not a modifier combination.
-    if (!event.ctrlKey && !event.metaKey && event.key.length === 1 && !open) {
+    // A single printable character, and not a modifier combination. Space is the button's own key.
+    if (isPrintable(event) && event.key !== " " && !open) {
       runTypeahead(event.key);
     }
   };
 
   const onListboxKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
-    if (event.key === "Escape") {
-      // Close and put the highlight back, rather than committing whatever was highlighted.
+    // Close and put the highlight back, rather than committing whatever was highlighted.
+    if (event.key === "Escape" || event.key === "F4" || (event.altKey && event.key === "ArrowUp")) {
       event.preventDefault();
-      setActiveIndex(indexBeforeOpen.current);
-      setOpen(false);
-      triggerRef.current?.focus();
+      dismiss();
       return;
     }
 
-    if (event.key === "Enter" || event.key === " ") {
+    // In the middle of typing "in review" a space is part of the text, not a choice.
+    const typing =
+      typeahead &&
+      typeaheadRef.current.text !== "" &&
+      Date.now() - typeaheadRef.current.at <= typeaheadDelay;
+
+    if (event.key === "Enter" || (event.key === " " && !typing)) {
       event.preventDefault();
       if (activeIndex >= 0) select(activeIndex);
-      if (!multiple || event.key === "Enter") triggerRef.current?.focus();
       return;
     }
 
@@ -614,8 +619,7 @@ export function Select(inProps: SelectProps) {
       // Tab closes rather than being trapped. Trapping it inside a dropdown is what makes a list of
       // forty options impossible to leave with a keyboard.
       event.preventDefault();
-      closeList();
-      triggerRef.current?.focus();
+      dismiss();
       return;
     }
 
@@ -629,36 +633,33 @@ export function Select(inProps: SelectProps) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const from = event.currentTarget.ownerDocument.activeElement;
-      const index = from instanceof HTMLElement ? enabledIndexes.indexOf(numberOf(from, flat)) : -1;
+      const index = from instanceof HTMLElement ? numberOf(from, flat) : -1;
       setActiveIndex(step(index, event.key === "ArrowDown" ? 1 : -1));
       return;
     }
 
-    if (!event.ctrlKey && !event.metaKey && event.key.length === 1) {
+    if (isPrintable(event)) {
       event.preventDefault();
       runTypeahead(event.key);
-      return;
     }
-
-    // Everything else — PageUp, PageDown, and anything else — falls through to the roving handler,
-    // which implements Home/End and loops. Home/End are handled above so they do not loop.
-    handleKeyDown(event);
   };
 
   /* ---- Development warnings ------------------------------------------ */
 
+  const inField = field !== null;
+
   useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
 
-    if (id === undefined) return;
-
-    if (!hasLabel && restAriaLabel === undefined && restAriaLabelledBy === undefined) {
+    const named =
+      hasLabel || inField || restAriaLabel !== undefined || restAriaLabelledBy !== undefined;
+    if (!named) {
       console.warn(
         "Select: no accessible name. Pass `label`, `aria-label` or `aria-labelledby`. A button " +
           'with `aria-haspopup="listbox"` and no name announces only "button, collapsed".'
       );
     }
-  }, [hasLabel, id, restAriaLabel, restAriaLabelledBy]);
+  }, [hasLabel, inField, restAriaLabel, restAriaLabelledBy]);
 
   /* ---- Rendering ----------------------------------------------------- */
 
@@ -745,12 +746,12 @@ export function Select(inProps: SelectProps) {
         aria-labelledby={labelledBy}
         onClick={composeHandlers(
           () => {
-            if (open) closeList();
+            if (open) dismiss();
             else openList();
           },
           rest.onClick as ((event: React.MouseEvent<HTMLButtonElement>) => void) | undefined
         )}
-        onKeyDown={onTriggerKeyDown}
+        onKeyDown={composeHandlers(onTriggerKeyDown, onKeyDown)}
       >
         {isRenderable(startAdornment) ? (
           <span className="uir-select__adornment uir-select__adornment--start" aria-hidden="true">
@@ -758,7 +759,7 @@ export function Select(inProps: SelectProps) {
           </span>
         ) : null}
 
-        <span {...partProps("value", "uir-select__value", classNames, slotProps)}>
+        <span {...partProps("value", "uir-select__value", classNames, slotProps)} id={valueId}>
           {displayText}
         </span>
 
@@ -810,18 +811,19 @@ export function Select(inProps: SelectProps) {
           // `Popover` closes on Escape and on an outside press; the listbox handles Escape itself so
           // it can restore the highlight, so it only needs to react to a dismissal it did not
           // initiate.
-          if (!next) closeList();
+          if (!next) dismiss();
         }}
         anchor={triggerRef}
         placement="bottom"
         align="stretch"
-        id={id === undefined ? undefined : `${id}-listbox`}
+        id={`${id}-listbox`}
         className={cx("uir-select__popover", popupClassName, classNames?.popup)}
         closeOnEscape={false}
         closeOnOutsidePress={closeOnOutsidePress}
         closeOnAnchorOutOfView
         title={undefined}
         label={typeof label === "string" ? label : restAriaLabel}
+        aria-labelledby={typeof label === "string" ? undefined : listLabelledBy}
       >
         <div
           {...partProps("listbox", "uir-select__listbox", classNames, slotProps)}
@@ -833,8 +835,8 @@ export function Select(inProps: SelectProps) {
           ref={attachListbox}
           role="listbox"
           aria-multiselectable={multiple || undefined}
-          aria-label={labelledBy === undefined ? restAriaLabel : undefined}
-          aria-labelledby={labelledBy}
+          aria-label={listLabelledBy === undefined ? restAriaLabel : undefined}
+          aria-labelledby={listLabelledBy}
           onKeyDown={onListboxKeyDown}
           onClick={(event) => {
             // Committing on the listbox's own click means a press anywhere on an option selects it,
@@ -850,17 +852,23 @@ export function Select(inProps: SelectProps) {
         >
           {options.map((item, itemIndex) => {
             if (isOptionGroup(item)) {
-              const groupId = id === undefined ? undefined : `${id}-group-${itemIndex}`;
+              const groupId = `${id}-group-${itemIndex}`;
+              const groupName = announce(item.label, item.textValue);
 
               return (
                 <div
-                  key={groupId ?? itemIndex}
+                  key={groupId}
                   className="uir-select__group"
                   role="group"
-                  aria-label={announce(item.label, item.textValue)}
+                  aria-label={groupName === "" ? undefined : groupName}
+                  aria-labelledby={groupName === "" ? `${groupId}-label` : undefined}
                   id={groupId}
                 >
-                  <div className="uir-select__group-label" aria-hidden="true">
+                  <div
+                    className="uir-select__group-label"
+                    id={`${groupId}-label`}
+                    aria-hidden="true"
+                  >
                     {item.label}
                   </div>
                   {item.options.map((option) => renderOption(option))}

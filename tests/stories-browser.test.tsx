@@ -1,0 +1,76 @@
+/**
+ * Every story, hydrated over its server markup and checked with axe.
+ *
+ * Fails on anything React logs (a hydration mismatch, invalid nesting, a missing key, an unknown
+ * prop) and on any axe violation. A new component is covered as soon as it has stories.
+ */
+
+import { act } from "@testing-library/react";
+import axe from "axe-core";
+import { hydrateRoot, type Root } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+
+import { STORIES } from "./story-list";
+
+vi.setConfig({ testTimeout: 30_000 });
+
+/** Rules about a whole page, which a story showing one component several times is not. */
+const PAGE_RULES = [
+  "region",
+  "page-has-heading-one",
+  "landmark-one-main",
+  "landmark-unique",
+  "heading-order",
+];
+
+const OPTIONS: axe.RunOptions = {
+  rules: Object.fromEntries(
+    // jsdom computes no colours. `contrast.test.ts` measures those.
+    [...PAGE_RULES, "color-contrast"].map((rule) => [rule, { enabled: false }])
+  ),
+};
+
+/**
+ * Violations that are known, by story. Adding one is a decision: say why here, and record a fault in
+ * the component in `docs/roadmap.md`. An entry that no longer happens fails, so none outlives its fix.
+ */
+const KNOWN: Record<string, string[]> = {
+  // Shows what to avoid: a field with a placeholder and no label.
+  "textbox PlaceholderAndLabel": ["label-title-only"],
+  // `describe="label"` names the wrapper and not the control in it. See `docs/roadmap.md`.
+  "tooltip AsLabel": ["aria-prohibited-attr"],
+};
+
+describe("in a browser", () => {
+  it.each(STORIES.map((story) => [story.component, story.name, story] as const))(
+    "%s %s",
+    async (component, name, story) => {
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+      const host = document.createElement("main");
+      document.body.append(host);
+      host.innerHTML = renderToString(story.element());
+
+      let root: Root | undefined;
+      await act(async () => {
+        root = hydrateRoot(host, story.element());
+        await Promise.resolve();
+      });
+
+      const logged = consoleError.mock.calls.map((call) => call.map(String).join(" "));
+      consoleError.mockRestore();
+
+      // The body rather than the host, because surfaces are portalled out of it.
+      const { violations } = await axe.run(document.body, OPTIONS);
+      act(() => root?.unmount());
+
+      expect(logged, "React logged an error").toEqual([]);
+
+      const known = KNOWN[`${component} ${name}`] ?? [];
+      expect(
+        violations.map((violation) => violation.id),
+        violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" ")}`).join("\n")
+      ).toEqual(known);
+    }
+  );
+});

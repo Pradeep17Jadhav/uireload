@@ -85,7 +85,8 @@
     padding-block-start: var(--uir-space-6);
   }
 
-  .uir-side-nav__group-label {
+  /* Not on a collapsed nav's hidden label: this width would win there and scroll the page sideways. */
+  .uir-side-nav__group-label:not(.uir-visually-hidden) {
     align-items: center;
     appearance: none;
     background: none;

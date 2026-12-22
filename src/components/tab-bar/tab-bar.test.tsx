@@ -8,7 +8,8 @@
  */
 
 import { useState } from "react";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, within, act } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -508,5 +509,50 @@ describe("TabBar: direction and scheme", () => {
       expect(within(screen.getByRole("tablist")).getAllByRole("tab"), scheme).toHaveLength(2);
       unmount();
     }
+  });
+
+  it("renders on a server, which has no `CSS` object", () => {
+    vi.stubGlobal("CSS", undefined);
+    const html = renderToString(
+      <TabBar label="Sections" items={[{ value: "a b", label: "One", panel: "p" }]} />
+    );
+    vi.unstubAllGlobals();
+
+    expect(html).toContain("-tab-a_20b");
+  });
+});
+
+describe("TabBar: reachability", () => {
+  it("leaves the arrows of the other axis to the page", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<TabBar label="Sections" items={ITEMS} />);
+    act(() => tab(0).focus());
+    await user.keyboard("{ArrowDown}");
+    expect(tab(0)).toHaveFocus();
+    unmount();
+
+    render(<TabBar label="Sections" items={ITEMS} orientation="vertical" />);
+    act(() => tab(0).focus());
+    await user.keyboard("{ArrowRight}");
+    expect(tab(0)).toHaveFocus();
+  });
+
+  it("keeps one tab stop when the selected tab is disabled or unknown", () => {
+    const { rerender } = render(<TabBar label="Sections" items={ITEMS} value="gone" />);
+    expect(tab(0)).toHaveAttribute("tabindex", "0");
+    rerender(
+      <TabBar
+        label="Sections"
+        value="overview"
+        items={ITEMS.map((entry, index) => ({ ...entry, disabled: index === 0 }))}
+      />
+    );
+    expect(tab(1)).toHaveAttribute("tabindex", "0");
+  });
+
+  it("selects the first tab when the items arrive later", () => {
+    const { rerender } = render(<TabBar label="Sections" items={[]} />);
+    rerender(<TabBar label="Sections" items={ITEMS} />);
+    expect(tab(0)).toHaveAttribute("aria-selected", "true");
   });
 });

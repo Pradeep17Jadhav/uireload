@@ -5,6 +5,7 @@ import {
   formatDate,
   fromISO,
   makeDate,
+  monthNames,
   parseDate,
   toISO,
   toISOMonth,
@@ -53,5 +54,22 @@ describe("date helpers", () => {
   it("orders weekday names from the week start", () => {
     expect(weekdayNames("en", "short", 1)[0]).toBe("Mon");
     expect(weekdayNames("en", "short", 0)[0]).toBe("Sun");
+  });
+});
+
+describe("dates in locales with a calendar of their own", () => {
+  it.each(["fa", "ar-SA", "th"])("names Gregorian months in %s", (locale) => {
+    const january = monthNames(locale, "long")[0] as string;
+    const gregorian = new Intl.DateTimeFormat(locale, {
+      calendar: "gregory",
+      month: "long",
+      timeZone: "UTC",
+    });
+    expect(january).toBe(gregorian.format(Date.UTC(2026, 0, 15)));
+  });
+
+  it("reads back a month name of two characters", () => {
+    const text = formatDate(makeDate(2026, 0, 7), "D MMM YYYY", "ja");
+    expect(toISO(parseDate(text, "D MMM YYYY", "ja")!)).toBe("2026-01-07");
   });
 });

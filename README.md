@@ -10,7 +10,7 @@ React.
 
 - **66 components:** 53 primary ones, such as buttons, forms, dates, dialogs and tables, and 13 secondary
   ones, ready-made blocks built from them.
-- **666 icons**, each in its own file, so your app only loads the ones you use.
+- **668 icons**, each in its own file, so your app only loads the ones you use.
 - **Light, dark and high-contrast themes**, switched with one attribute.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.

@@ -99,15 +99,19 @@
     padding-inline-end: 0;
   }
 
-  .uir-icon-button[data-edge="start"][data-size="sm"],
-  .uir-icon-button[data-edge="end"][data-size="sm"] {
+  .uir-icon-button[data-edge="start"][data-size="sm"] {
     margin-inline-start: calc(-1 * var(--uir-control-pad-inline-sm));
+  }
+
+  .uir-icon-button[data-edge="end"][data-size="sm"] {
     margin-inline-end: calc(-1 * var(--uir-control-pad-inline-sm));
   }
 
-  .uir-icon-button[data-edge="start"][data-size="lg"],
-  .uir-icon-button[data-edge="end"][data-size="lg"] {
+  .uir-icon-button[data-edge="start"][data-size="lg"] {
     margin-inline-start: calc(-1 * var(--uir-control-pad-inline-lg));
+  }
+
+  .uir-icon-button[data-edge="end"][data-size="lg"] {
     margin-inline-end: calc(-1 * var(--uir-control-pad-inline-lg));
   }
 }

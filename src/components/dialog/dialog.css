@@ -56,7 +56,8 @@
     max-inline-size: var(--uir-dialog-width-md);
     overflow: hidden;
     position: fixed;
-    z-index: calc(var(--uir-z-index-overlay) + var(--uir-z-index-raised));
+    /* The backdrop's layer, painted later. A list opened in the dialog is on it too, later still. */
+    z-index: var(--uir-z-index-overlay);
   }
 
   .uir-dialog > * {
@@ -123,7 +124,7 @@
     overflow-y: auto;
     padding-block: var(--uir-space-32);
     position: fixed;
-    z-index: calc(var(--uir-z-index-overlay) + var(--uir-z-index-raised));
+    z-index: var(--uir-z-index-overlay);
   }
 
   .uir-dialog[data-scroll="body"] {

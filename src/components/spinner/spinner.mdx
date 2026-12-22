@@ -38,37 +38,55 @@ The ring is drawn as two elements: a full-circle track and a half arc that turns
 
 ### Default
 
+Shows that something is happening when you cannot tell how long it will take. If you can, use a `Loader`.
+
 <Canvas of={SpinnerStories.Default} />
 
 ### Labelled
+
+`label` is what screen readers read. Set it when no text on the page says what is loading.
 
 <Canvas of={SpinnerStories.Labelled} />
 
 ### Decorative versus labelled
 
+The two look the same. Without a `label` screen readers skip the spinner, and with one they announce it.
+
 <Canvas of={SpinnerStories.DecorativeVersusLabelled} />
 
 ### Inline
+
+Beside a line of text that says what is going on. The text does the explaining, so the spinner needs no `label`.
 
 <Canvas of={SpinnerStories.Inline} />
 
 ### Sizes
 
+Use `sm` inside text and controls, `md` on its own, and `lg` for a whole panel or page.
+
 <Canvas of={SpinnerStories.Sizes} />
 
 ### Thickness
+
+`thickness` makes the ring lighter or heavier. It scales with the size, so the gap in the ring stays visible.
 
 <Canvas of={SpinnerStories.Thickness} />
 
 ### Tones
 
+`primary` suits most places. Use `neutral` when a colour could be mistaken for a status.
+
 <Canvas of={SpinnerStories.Tones} />
 
 ### In a card
 
+In the middle of a card that is loading. Give the card the height of its content, so that it does not jump when the content arrives.
+
 <Canvas of={SpinnerStories.InACard} />
 
 ### Right-to-left and high contrast
+
+The spinner works in right-to-left pages and in high contrast without any extra settings.
 
 <Canvas of={SpinnerStories.HighContrastRtl} />
 

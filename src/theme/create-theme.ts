@@ -525,6 +525,9 @@ export function createTheme(config: ThemeConfig = {}): Theme {
   set("--uir-focus-ring-color", ring?.color);
 
   schemeVars(config, false, vars);
+  // Set for a light page. High contrast keeps its own colours, so `css()` withholds these from it.
+  const lightOnly: ThemeVars = {};
+  schemeVars({ ...config, vars: undefined }, false, lightOnly);
 
   for (const [component, tokens] of Object.entries(config.components ?? {})) {
     for (const [token, value] of Object.entries(tokens ?? {})) {
@@ -551,7 +554,17 @@ export function createTheme(config: ThemeConfig = {}): Theme {
         ? `[data-uir-scheme="${scheme}"]`
         : `${selector}[data-uir-scheme="${scheme}"], ${selector} [data-uir-scheme="${scheme}"]`;
 
-    let out = block(root ? `:root, [data-uir-scheme="light"]` : selector, vars);
+    const entries = Object.entries(vars);
+    const shared = Object.fromEntries(entries.filter(([name]) => !(name in lightOnly)));
+    const colors = Object.fromEntries(entries.filter(([name]) => name in lightOnly));
+
+    let out = block(root ? `:root, [data-uir-scheme="light"]` : selector, shared);
+    out += block(
+      root
+        ? `:root:where(:not([data-uir-scheme="high-contrast"])), [data-uir-scheme="light"]`
+        : `${selector}:where(:not([data-uir-scheme="high-contrast"], [data-uir-scheme="high-contrast"] *))`,
+      colors
+    );
     out += block(scoped("dark"), darkVars);
     if (root && Object.keys(darkVars).length > 0) {
       out += `@media (prefers-color-scheme: dark) {\n${block(

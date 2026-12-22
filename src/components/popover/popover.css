@@ -119,14 +119,14 @@
    * `pointer-events: auto` backdrop that does nothing, would let a click land on the page and
    * then close the surface, losing whatever the user was doing.
    *
-   * `z-index` one below the surface, and the surface is a later sibling, so the stacking order
-   * needs no `+ 1` arithmetic that could drift.
+   * On the same layer as the surface, which is a later sibling and so paints above it. One layer lower
+   * would put it behind a dialog the popover was opened from, and leave that dialog usable.
    */
   .uir-popover__backdrop {
     background-color: var(--uir-backdrop);
     inset: 0;
     position: fixed;
-    z-index: calc(var(--uir-z-index-overlay) - var(--uir-z-index-raised));
+    z-index: var(--uir-z-index-overlay);
   }
 
   /* ---- Arrow --------------------------------------------------------- */
@@ -162,12 +162,11 @@
   }
 
   /*
-   * One rule per placement, so the arrow sits on the correct edge with no `top` / `bottom`
-   * arithmetic and no reliance on the consumer's direction.
+   * One rule per placement, so the arrow sits on the edge facing the anchor. Its place along that edge
+   * is measured and set inline.
    *
-   * `inset-inline-start` on the arrow, so the measured percentage resolves against the reading
-   * direction: an arrow at 25% sits a quarter along the surface from its start edge, which is
-   * the left in LTR and the right in RTL.
+   * Beside the anchor the triangle is drawn on its side with logical borders, rather than rotated, so it
+   * mirrors in RTL together with the edge it is on.
    */
   .uir-popover[data-placement="bottom"] .uir-popover__arrow {
     border-block-end-color: var(--uir-surface-raised);
@@ -183,17 +182,19 @@
   }
 
   .uir-popover[data-placement="end"] .uir-popover__arrow {
-    border-block-end-color: var(--uir-surface-raised);
-    border-inline-end: none;
+    border-block: var(--uir-popover-arrow-size) solid transparent;
+    border-inline-end-color: var(--uir-surface-raised);
+    border-inline-start: none;
     inset-inline-start: calc(-1 * var(--uir-popover-arrow-size));
-    transform: translateY(-50%) rotate(-90deg);
+    transform: translateY(-50%);
   }
 
   .uir-popover[data-placement="start"] .uir-popover__arrow {
-    border-block-end-color: var(--uir-surface-raised);
-    border-inline-start: none;
+    border-block: var(--uir-popover-arrow-size) solid transparent;
+    border-inline-end: none;
+    border-inline-start-color: var(--uir-surface-raised);
     inset-inline-end: calc(-1 * var(--uir-popover-arrow-size));
-    transform: translateY(-50%) rotate(90deg);
+    transform: translateY(-50%);
   }
 
   /* ---- Regions ------------------------------------------------------- */

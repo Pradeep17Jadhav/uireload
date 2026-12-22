@@ -235,6 +235,20 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       };
       stop();
       timer.current = setTimeout(repeat, REPEAT_DELAY);
+
+      /* On the window: at a limit the button turns itself off, and a disabled button hears no release. */
+      const view = event.currentTarget.ownerDocument.defaultView ?? window;
+      const release = (): void => {
+        stop();
+        view.removeEventListener("pointerup", release);
+        view.removeEventListener("pointercancel", release);
+        /* After the click this release makes, if it makes one. */
+        setTimeout(() => {
+          pressed.current = false;
+        });
+      };
+      view.addEventListener("pointerup", release);
+      view.addEventListener("pointercancel", release);
     };
     /* A click with no press before it comes from assistive technology. */
     const click = (amount: number) => (event: MouseEvent<HTMLButtonElement>) => {
@@ -258,8 +272,8 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
 
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
       onKeyDown?.(event);
-      if (event.defaultPrevented || locked || event.ctrlKey || event.metaKey || event.altKey)
-        return;
+      if (event.defaultPrevented || locked || event.nativeEvent.isComposing) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       const amount = event.shiftKey ? largeStep : step;
       switch (event.key) {
         case "ArrowUp":
@@ -326,9 +340,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
           aria-controls={id}
           disabled={locked || atLimit}
           onPointerDown={hold(amount)}
-          onPointerUp={stop}
           onPointerLeave={stop}
-          onPointerCancel={stop}
           onContextMenu={(event) => event.preventDefault()}
           onClick={click(amount)}
         >

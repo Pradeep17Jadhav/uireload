@@ -101,18 +101,26 @@
     inline-size: var(--uir-skeleton-shape-size, var(--uir-space-40));
   }
 
+  .uir-skeleton[data-variant="rounded"] {
+    /* The shape fills the root, so with no `height` the root has to state one or there is nothing to see. */
+    block-size: var(--uir-skeleton-shape-size);
+  }
+
   .uir-skeleton[data-variant="rounded"] .uir-skeleton__shape {
     aspect-ratio: auto;
     inline-size: 100%;
   }
 
-  .uir-skeleton[data-variant="circular"] .uir-skeleton__shape {
-    border-radius: 50%;
+  .uir-skeleton[data-variant="circular"] {
+    /* One size for both sides, which `width` or `height` replaces. The shape fills it. */
+    aspect-ratio: 1;
+    inline-size: var(--uir-skeleton-shape-size);
   }
 
-  .uir-skeleton[data-variant="circular"] {
-    /* A circle's size is its height, so the root must not be full width. */
-    inline-size: auto;
+  .uir-skeleton[data-variant="circular"] .uir-skeleton__shape {
+    aspect-ratio: auto;
+    border-radius: 50%;
+    inline-size: 100%;
   }
 
   /*

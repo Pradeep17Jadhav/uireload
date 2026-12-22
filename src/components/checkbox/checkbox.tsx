@@ -16,6 +16,7 @@ import {
   useControllableState,
   useIsomorphicLayoutEffect,
   useDefaultProps,
+  useFieldContext,
   useSafeId,
 } from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
@@ -72,6 +73,7 @@ function isRenderable(node: unknown): boolean {
  */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(inProps, ref) {
+    const field = useFieldContext();
     const props = useDefaultProps("Checkbox", inProps);
     const {
       id: idProp,
@@ -80,8 +82,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       defaultChecked = false,
       onCheckedChange,
       indeterminate = false,
-      disabled = false,
-      required = false,
+      disabled = field?.disabled ?? false,
+      required = field?.required ?? false,
       tone = "primary",
       size = "md",
       labelPosition = "end",
@@ -98,8 +100,16 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     // A label and a description are both tied to the control by id, so there is always one when either is
     // given. `useSafeId` keeps it usable in a CSS selector.
     const generatedId = useSafeId("uir-checkbox");
+    // In a `FormField` a checkbox with no label of its own is the field's control. One that has a label may
+    // be one of several, so it keeps an id of its own.
+    const inField = field !== null && !isRenderable(label);
     const id =
-      idProp ?? (isRenderable(label) || isRenderable(helperText) ? generatedId : undefined);
+      idProp ??
+      (inField
+        ? field.id
+        : isRenderable(label) || isRenderable(helperText)
+          ? generatedId
+          : undefined);
 
     /*
      * `readOnly` is destructured and dropped; see the long note on it in `checkbox.types.ts`.
@@ -114,7 +124,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const hasLabel = isRenderable(label);
     const hasHelper = isRenderable(helperText);
     const labelledBy = rest["aria-label"] ?? rest["aria-labelledby"];
-    const helperId = hasHelper && id !== undefined ? `${id}-helper` : undefined;
+    const helperId =
+      hasHelper && id !== undefined ? `${id}-helper` : inField ? field.helperId : undefined;
     const labelId = hasLabel && id !== undefined ? `${id}-label` : undefined;
 
     /*
@@ -160,14 +171,14 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
      */
     useEffect(() => {
       if (process.env.NODE_ENV === "production") return;
-      if (hasLabel || labelledBy !== undefined) return;
+      if (hasLabel || inField || labelledBy !== undefined) return;
 
       console.warn(
         "Checkbox: no accessible name. Pass `label`, `aria-label` or `aria-labelledby`. " +
           "A checkbox with `aria-checked` says what the control is, but never what it is for, " +
           'so it is announced as "checkbox, checked" and nothing more.'
       );
-    }, [hasLabel, labelledBy]);
+    }, [hasLabel, inField, labelledBy]);
 
     return (
       <span

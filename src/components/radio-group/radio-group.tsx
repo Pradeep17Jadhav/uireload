@@ -11,7 +11,15 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { composeHandlers, cx, useControllableState, useDefaultProps } from "../../internal";
+import {
+  composeHandlers,
+  cx,
+  idPart,
+  useControllableState,
+  useDefaultProps,
+  useFieldContext,
+  useSafeId,
+} from "../../internal";
 import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
@@ -78,16 +86,17 @@ function selectable(options: readonly RadioOption[]): string[] {
  */
 export function RadioGroup(inProps: RadioGroupProps) {
   const props = useDefaultProps("RadioGroup", inProps);
+  const field = useFieldContext();
   const {
-    id,
+    id: idProp,
     label,
     options,
     value: valueProp,
     defaultValue,
     onValueChange,
     labelId,
-    disabled = false,
-    required = false,
+    disabled = field?.disabled ?? false,
+    required = field?.required ?? false,
     orientation = "vertical",
     size = "md",
     tone = "primary",
@@ -102,6 +111,10 @@ export function RadioGroup(inProps: RadioGroupProps) {
     onChange,
     ...rest
   } = props;
+
+  // Always one: an option's label, the legend and the native grouping all hang on it.
+  const generatedId = useSafeId("uir-radio-group");
+  const id = idProp ?? generatedId;
 
   /*
    * `onClick` and `onChange` are handled on the fieldset, not on each input, and the input they
@@ -133,9 +146,12 @@ export function RadioGroup(inProps: RadioGroupProps) {
    *
    * Derived, not stored: the selected option, or the first selectable one when nothing is
    * selected. Deriving is what makes "Tab enters the group once, at the current answer" true by
-   * construction rather than by a synchronisation effect that can drift.
+   * construction rather than by a synchronisation effect that can drift. A selected option that is
+   * disabled cannot take focus, so it does not hold the tab stop: Tab would pass the group by.
    */
-  const selectedIndex = options.findIndex((option) => option.value === selected);
+  const selectedIndex = options.findIndex(
+    (option) => option.value === selected && option.disabled !== true
+  );
   const tabStop =
     selectedIndex !== -1 ? selectedIndex : options.findIndex((o) => o.disabled !== true);
 
@@ -238,26 +254,32 @@ export function RadioGroup(inProps: RadioGroupProps) {
 
   const hasLabel = isRenderable(label);
   const hasHelper = isRenderable(helperText);
-  const legendId = hasLabel && id !== undefined ? `${id}-label` : undefined;
-  const helperId = hasHelper && id !== undefined ? `${id}-helper` : undefined;
+  const legendId = hasLabel ? `${id}-label` : undefined;
+  const helperId = hasHelper ? `${id}-helper` : field?.helperId;
+
+  const labelledBy =
+    legendId ??
+    labelId ??
+    rest["aria-labelledby"] ??
+    (rest["aria-label"] === undefined ? field?.labelId : undefined);
+  const named = labelledBy !== undefined || rest["aria-label"] !== undefined;
 
   useEffect(() => {
-    if (process.env.NODE_ENV === "production") return;
-    if (hasLabel || labelId !== undefined || rest["aria-label"] !== undefined) return;
+    if (process.env.NODE_ENV === "production" || named) return;
 
     console.warn(
       "RadioGroup: no accessible name. Pass `label` (rendered as a visible legend), `labelId`, " +
         '`aria-label` or `aria-labelledby`. A `role="radiogroup"` with no name is announced as ' +
         '"radio group" with no indication of what the choices are for.'
     );
-  }, [hasLabel, labelId, rest]);
+  }, [named]);
 
   /*
    * `name` defaults from `id` so that two groups on one page are two groups, with no call site
    * having to remember a unique `name`. The platform needs a shared `name` for its own radio
    * grouping; ours is built on it rather than re-implemented.
    */
-  const groupName = name ?? (id === undefined ? undefined : `uir-radio-${id}`);
+  const groupName = name ?? `uir-radio-${id}`;
 
   /** The option an event came from, if it came from one at all. */
   const optionFrom = (event: React.SyntheticEvent<HTMLFieldSetElement>): string | null =>
@@ -272,13 +294,13 @@ export function RadioGroup(inProps: RadioGroupProps) {
      * group and `clearable` would be a prop that silently does nothing. `click` is the only event
      * that fires in both directions.
      *
-     * Guarded on `checked`, because an unchecked option's click reaches here too and reporting
-     * `null` for it would be wrong.
+     * Guarded on the selection, because an unselected option's click reaches here too and reporting
+     * `null` for it would be wrong. Not on `checked`: the platform has already checked it by now.
      */
     const value = optionFrom(event);
     if (value === null) return;
 
-    if (clearable && (event.target as HTMLInputElement).checked) select(null);
+    if (clearable && value === selected) select(null);
   }, onClick);
 
   const handleChange = composeHandlers<React.ChangeEvent<HTMLFieldSetElement>>((event) => {
@@ -304,7 +326,7 @@ export function RadioGroup(inProps: RadioGroupProps) {
        * announcement and for the arrow-key expectation the role implies.
        */
       role="radiogroup"
-      aria-labelledby={legendId ?? labelId ?? rest["aria-labelledby"]}
+      aria-labelledby={labelledBy}
       aria-describedby={rest["aria-describedby"] ?? helperId}
       aria-orientation={orientation}
       aria-required={required || undefined}
@@ -339,7 +361,7 @@ export function RadioGroup(inProps: RadioGroupProps) {
             classNames={classNames}
             key={option.value}
             option={option}
-            id={id === undefined ? undefined : `${id}-${CSS.escape(option.value)}`}
+            id={`${id}-${idPart(option.value)}`}
             groupName={groupName}
             checked={option.value === selected}
             disabled={disabled || option.disabled === true}
@@ -360,8 +382,8 @@ export function RadioGroup(inProps: RadioGroupProps) {
 
 interface OptionProps {
   option: RadioOption;
-  id: string | undefined;
-  groupName: string | undefined;
+  id: string;
+  groupName: string;
   checked: boolean;
   disabled: boolean;
   required: boolean;
@@ -388,6 +410,9 @@ function Option({
   isTabStop,
   classNames,
 }: OptionProps) {
+  // `aria-label` leaves the detail out of the name, so it is pointed at as the description.
+  const hasDetail = isRenderable(option.children);
+  const detailId = `${id}-detail`;
   const name = option.textValue ?? (typeof option.label === "string" ? option.label : undefined);
 
   return (
@@ -416,6 +441,7 @@ function Option({
         required={required}
         aria-checked={checked}
         aria-label={name}
+        aria-describedby={hasDetail && name !== undefined ? detailId : undefined}
         /*
          * The roving tabindex: exactly one option is tabbable, so Tab enters the group once and
          * leaves on the next. Tab is not trapped — the arrows move within the group, which is what
@@ -431,8 +457,11 @@ function Option({
         htmlFor={id}
       >
         {option.label}
-        {isRenderable(option.children) ? (
-          <span className={cx("uir-radio-group__option-detail", classNames?.["option-detail"])}>
+        {hasDetail ? (
+          <span
+            className={cx("uir-radio-group__option-detail", classNames?.["option-detail"])}
+            id={detailId}
+          >
             {option.children}
           </span>
         ) : null}

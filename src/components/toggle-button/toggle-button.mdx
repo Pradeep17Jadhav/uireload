@@ -33,21 +33,31 @@ A consumer `onClick` handler runs before the toggle and can call `preventDefault
 
 ### Default
 
+A button that stays on until it is pressed again, such as bold in a text editor.
+
 <Canvas of={ToggleButtonStories.Default} />
 
 ### Pressed
+
+`defaultPressed` starts it switched on. The border changes as well as the colour, so the state is clear without seeing colour.
 
 <Canvas of={ToggleButtonStories.Pressed} />
 
 ### Variants
 
+Use `ghost` in a toolbar with many buttons, and `outline` or `solid` when the button stands more on its own.
+
 <Canvas of={ToggleButtonStories.Variants} />
 
 ### Icon only
 
+With only an icon, say what the button does in `aria-label`.
+
 <Canvas of={ToggleButtonStories.IconOnly} />
 
 ### Disabled
+
+Use `disabled` when the option does not apply, such as formatting when no text is selected.
 
 <Canvas of={ToggleButtonStories.Disabled} />
 

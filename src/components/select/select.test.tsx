@@ -10,6 +10,7 @@
  * where the surface lands.
  */
 
+import { FormField } from "uireload/components/form-field";
 import { useState } from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -300,14 +301,35 @@ describe("Select: states", () => {
     render(<Harness invalid helperText="Pick one" />);
 
     expect(trigger()).toHaveAttribute("aria-invalid", "true");
-    expect(trigger()).toHaveAccessibleDescription("Pick one");
+    expect(trigger()).toHaveAccessibleDescription(/Pick one$/);
   });
 
   it("announces the description through aria-describedby", () => {
     render(<Harness helperText="Pick one" />);
 
-    const describedBy = trigger().getAttribute("aria-describedby");
-    expect(document.getElementById(describedBy as string)).toHaveTextContent("Pick one");
+    const ids = trigger().getAttribute("aria-describedby")?.split(" ") ?? [];
+    expect(document.getElementById(ids.at(-1) as string)).toHaveTextContent("Pick one");
+  });
+
+  it("describes the trigger with the chosen value, because its name is only the label", async () => {
+    const user = userEvent.setup();
+    render(
+      <Select
+        label="Venue"
+        options={[
+          { value: "quay", label: "Old Quay" },
+          { value: "mill", label: "Mill Yard" },
+        ]}
+        defaultValue="quay"
+      />
+    );
+
+    const venue = screen.getByRole("button", { name: "Venue" });
+    expect(venue).toHaveAccessibleDescription("Old Quay");
+
+    await user.click(venue);
+    await user.click(screen.getByRole("option", { name: "Mill Yard" }));
+    expect(venue).toHaveAccessibleDescription("Mill Yard");
   });
 
   it("uses the native disabled attribute, so it leaves the tab order", async () => {
@@ -909,5 +931,59 @@ describe("Select: multiple, rich content and slots", () => {
     render(<Select aria-label="Rows" options={LIST} multiple={false} />);
     await userEvent.click(screen.getByRole("button", { name: /Rows/ }));
     expect(screen.getByRole("listbox", { name: "Rows" })).toBeInTheDocument();
+  });
+});
+
+describe("Select: keyboard details", () => {
+  const trigger = () => screen.getByRole("button", { name: "Status" });
+
+  it("only moves the highlight while typing in the open list", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Harness defaultValue="draft" onChange={onChange} />);
+    await user.click(trigger());
+    await user.keyboard("p");
+    expect(await screen.findByRole("option", { name: "Published" })).toHaveFocus();
+    expect(onChange).not.toHaveBeenCalled();
+    await user.keyboard("{Enter}");
+    expect(onChange).toHaveBeenCalledExactlyOnceWith("published");
+  });
+
+  it("does not report choosing what is chosen already", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Harness defaultValue="draft" onChange={onChange} />);
+    await user.click(trigger());
+    await user.click(await screen.findByRole("option", { name: "Draft" }));
+    expect(onChange).not.toHaveBeenCalled();
+    expect(trigger()).toHaveFocus();
+  });
+
+  it("steps over a disabled option", async () => {
+    const user = userEvent.setup();
+    render(
+      <Harness
+        defaultValue="a"
+        options={[
+          { value: "a", label: "Alpha" },
+          { value: "b", label: "Beta", disabled: true },
+          { value: "c", label: "Gamma" },
+        ]}
+      />
+    );
+    await user.click(trigger());
+    await user.keyboard("{ArrowDown}");
+    expect(await screen.findByRole("option", { name: "Gamma" })).toHaveFocus();
+  });
+
+  it("takes its name from a FormField", async () => {
+    const user = userEvent.setup();
+    render(
+      <FormField label="Plan">
+        <Select options={OPTIONS} />
+      </FormField>
+    );
+    await user.click(screen.getByRole("button", { name: "Plan" }));
+    expect(await screen.findByRole("listbox", { name: "Plan" })).toBeInTheDocument();
   });
 });

@@ -39,8 +39,9 @@ export function sortRows<Row>(
       const missingA = isMissing(a.value);
       const missingB = isMissing(b.value);
       if (missingA || missingB) return Number(missingA) - Number(missingB);
-      if (typeof a.value === "string" && typeof b.value === "string") {
-        return text.compare(a.value, b.value) * flip;
+      /* A column that mixes text and numbers sorts as text. As numbers "n/a" would compare to nothing. */
+      if (typeof a.value === "string" || typeof b.value === "string") {
+        return text.compare(String(a.value), String(b.value)) * flip;
       }
       return (Number(a.value) - Number(b.value)) * flip;
     })

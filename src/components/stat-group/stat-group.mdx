@@ -35,21 +35,31 @@ A secondary component, built on `Tile` and `Text`.
 
 ### Default
 
+A few figures side by side, for the top of a dashboard or below the heading of a page.
+
 <Canvas of={StatGroupStories.Default} />
 
 ### With icons
+
+An `icon` and a `description` give each figure some context, such as the period it covers.
 
 <Canvas of={StatGroupStories.WithIcons} />
 
 ### Plain
 
+`layout="plain"` leaves out the frame, for figures inside a card that already has one.
+
 <Canvas of={StatGroupStories.Plain} />
 
 ### Sizes
 
+Use `sm` above a table or in a sidebar, and `lg` when the figures are the main thing on the page.
+
 <Canvas of={StatGroupStories.Sizes} />
 
 ### Narrow
+
+The figures wrap to fit the space they get. An odd one at the end takes a row of its own.
 
 <Canvas of={StatGroupStories.Narrow} />
 

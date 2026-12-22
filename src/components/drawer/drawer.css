@@ -76,7 +76,8 @@
      */
     overflow: hidden;
     position: fixed;
-    z-index: calc(var(--uir-z-index-overlay) + var(--uir-z-index-raised));
+    /* The backdrop's layer, painted later. A list opened in the panel is on it too, later still. */
+    z-index: var(--uir-z-index-overlay);
   }
 
   .uir-drawer[data-vertical] {

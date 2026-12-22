@@ -56,7 +56,7 @@ dist/docs/             generated docs for AI coding agents; never edited by hand
 | `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                     |
 | `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                      |
 
-**The build needs an 8 GB heap.** Type declarations for 666 icon entry points and 66
+**The build needs an 8 GB heap.** Type declarations for 668 icon entry points and 66
 components exhaust Node's default heap, so `build` and `build:js` run tsup with
 `--max-old-space-size=8192`. On a machine with less memory, close other processes or build
 the JS on CI.

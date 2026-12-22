@@ -296,6 +296,34 @@ describe("Menu", () => {
       await waitFor(() => expect(screen.getByRole("menuitem", { name: /Cut/ })).toHaveFocus());
     });
 
+    it("stays focusable before it is measured", () => {
+      // A `visibility: hidden` row refuses focus in a browser, though not in jsdom.
+      const seen: string[] = [];
+      const focus = vi.spyOn(HTMLElement.prototype, "focus").mockImplementation(function (
+        this: HTMLElement
+      ) {
+        seen.push(this.closest<HTMLElement>("[role=menu]")?.style.visibility ?? "");
+      });
+      render(<Harness />);
+      focus.mockRestore();
+
+      expect(seen).not.toHaveLength(0);
+      expect(seen).not.toContain("hidden");
+    });
+
+    it.each([
+      ["Escape", "{Escape}"],
+      ["an action", "{Enter}"],
+    ])("returns focus to the trigger after %s", async (_name, keys) => {
+      const user = userEvent.setup();
+      render(<Harness />);
+      await waitFor(() => expect(screen.getByRole("menuitem", { name: /Cut/ })).toHaveFocus());
+
+      await user.keyboard(keys);
+      expect(screen.queryByRole("menu")).toBeNull();
+      expect(screen.getByRole("button", { name: "Edit" })).toHaveFocus();
+    });
+
     it("focuses the last item when initialFocus is last", async () => {
       render(<Harness initialFocus="last" />);
 
@@ -592,5 +620,16 @@ describe("positioning", () => {
     });
     expect(menu.style.left).not.toBe("");
     expect(menu.style.visibility).toBe("");
+  });
+});
+
+describe("Menu: staying open", () => {
+  it("keeps open after an action that says so", async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(<Harness items={[{ id: "add", label: "Add one", closeOnSelect: false, onSelect }]} />);
+    await user.click(await screen.findByRole("menuitem", { name: "Add one" }));
+    await user.click(screen.getByRole("menuitem", { name: "Add one" }));
+    expect(onSelect).toHaveBeenCalledTimes(2);
   });
 });

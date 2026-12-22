@@ -92,7 +92,12 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     onPointerDownCapture,
     ...rest
   } = useDefaultProps("Navbar", inProps);
-  const accessibleName = label ?? resolveMessage(undefined, BASE_MESSAGES, "common.mainNavigation");
+  const accessibleName =
+    label ??
+    rest["aria-label"] ??
+    (rest["aria-labelledby"] === undefined
+      ? resolveMessage(undefined, BASE_MESSAGES, "common.mainNavigation")
+      : undefined);
 
   const collapsible = collapseBelow !== undefined && orientation === "horizontal";
   const [open, setOpen] = useState(false);

@@ -31,37 +31,55 @@ Labels truncate with an ellipsis rather than wrapping.
 
 ### Default
 
+A plain label for a category or a status. It cannot be clicked or focused.
+
 <Canvas of={ChipStories.Default} />
 
 ### Activatable
+
+`intent="button"` makes the chip a real button. Use it for a filter or a shortcut.
 
 <Canvas of={ChipStories.Activatable} />
 
 ### Removable
 
+`intent="remove"` adds a cross that people can press, for something they added themselves.
+
 <Canvas of={ChipStories.Removable} />
 
 ### Intents
+
+The three kinds side by side: a label, a button, and a chip that can be removed.
 
 <Canvas of={ChipStories.Intents} />
 
 ### Tones
 
+A tone colours the chip lightly, so that a row of them stays calm. Use it to say what a status means.
+
 <Canvas of={ChipStories.Tones} />
 
 ### Variants
+
+`filled` has a light fill and `outlined` only a border. Prefer `outlined` when there are many chips and the colour says nothing.
 
 <Canvas of={ChipStories.Variants} />
 
 ### With icon
 
+A small mark before the text. It is hidden from screen readers, so the text has to make sense without it.
+
 <Canvas of={ChipStories.WithIcon} />
 
 ### Filter row
 
+Chips as filters that can be on or off. Set `aria-pressed` so that screen readers also know which ones are on.
+
 <Canvas of={ChipStories.FilterRow} />
 
 ### Removable list
+
+The chip does not remove itself: `onRemove` tells you to update your list. Give each one its own `removeLabel`, so the buttons can be told apart.
 
 <Canvas of={ChipStories.RemovableList} />
 

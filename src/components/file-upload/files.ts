@@ -6,7 +6,7 @@ export function accepts(file: File, accept: string | undefined): boolean {
     .split(",")
     .map((kind) => kind.trim().toLowerCase())
     .filter((kind) => kind !== "");
-  if (kinds.length === 0) return true;
+  if (kinds.length === 0 || kinds.includes("*/*") || kinds.includes("*")) return true;
   const name = file.name.toLowerCase();
   const type = file.type.toLowerCase();
   return kinds.some((kind) => {

@@ -2,8 +2,9 @@
 
 Field primitives for any control. `FormField` renders a real `<label for>`, a description
 announced through `aria-describedby`, and shares the `invalid`, `required` and `disabled`
-flags with the control inside it. `Textbox`, `Select`, `Combobox` and `DateField` read those
-flags automatically, but their own props win.
+flags with the control inside it. Every field of the library reads those
+flags automatically, but its own props win. A `Checkbox` or `Switch` with a `label` of its own takes only
+`required` and `disabled`, because it may be one of several.
 
 ```tsx
 <FormField label="Email" helperText="We never share it" required>

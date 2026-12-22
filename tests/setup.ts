@@ -150,5 +150,6 @@ if (typeof globalThis.requestAnimationFrame !== "function") {
 afterEach(() => {
   // Every test renders into `document.body`. Leaking nodes between tests causes
   // false positives in `getByRole` queries, so reset explicitly.
-  document.body.innerHTML = "";
+  // A test in the `node` environment has no document.
+  if (typeof document !== "undefined") document.body.innerHTML = "";
 });

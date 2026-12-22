@@ -10,6 +10,7 @@ import {
   translator,
   useControllableState,
   useDefaultProps,
+  useFieldContext,
 } from "../../internal";
 import { Spinner } from "../spinner";
 import { Textbox, type TextboxElement } from "../textbox";
@@ -101,6 +102,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
       ...rest
     } = useDefaultProps("SearchField", inProps);
     const t = translator(messages);
+    const field = useFieldContext();
 
     const [value, setValue] = useControllableState<string>({
       value: valueProp,
@@ -148,10 +150,22 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
 
     /* The key's name depends on the platform, which a server cannot know, so it appears on mount. */
     const [hint, setHint] = useState<string>();
+    const [ariaKeys, setAriaKeys] = useState<string>();
     useEffect(() => {
       if (shortcut === undefined) return;
       const wanted = parseShortcut(shortcut);
       const apple = isApple();
+      const keyName = wanted.key.charAt(0).toUpperCase() + wanted.key.slice(1);
+      setAriaKeys(
+        [
+          wanted.mod ? (apple ? "Meta" : "Control") : "",
+          wanted.alt ? "Alt" : "",
+          wanted.shift ? "Shift" : "",
+          keyName === "+" ? "Plus" : keyName,
+        ]
+          .filter((part) => part !== "")
+          .join("+")
+      );
       setHint(
         [
           wanted.mod ? (apple ? "⌘" : "Ctrl") : "",
@@ -188,10 +202,9 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
 
     return (
       <Textbox
-        aria-label={isRenderable(label) ? undefined : t("searchField.label")}
-        aria-keyshortcuts={
-          shortcut === undefined ? undefined : shortcut.replace(/mod/i, "Control").toUpperCase()
-        }
+        /* In a `FormField` the field's label is the name, and an `aria-label` would replace it. */
+        aria-label={isRenderable(label) || field !== null ? undefined : t("searchField.label")}
+        aria-keyshortcuts={shortcut === undefined ? undefined : ariaKeys}
         enterKeyHint="search"
         autoComplete="off"
         {...rest}

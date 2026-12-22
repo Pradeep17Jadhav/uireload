@@ -7,6 +7,7 @@
  * `checked` while announcing something else is worse than a plain checkbox.
  */
 
+import { FormField } from "uireload/components/form-field";
 import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -513,4 +514,33 @@ it("ties the label to the control without an id", async () => {
   const control = screen.getByRole("switch", { name: "Send me a copy" });
   await userEvent.click(screen.getByText("Send me a copy"));
   expect(control).toBeChecked();
+});
+
+describe("Switch: in a FormField", () => {
+  it("is the field's control when it has no label of its own", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    render(
+      <FormField label="Updates" helperText="Once a month" required disabled>
+        <Switch />
+      </FormField>
+    );
+    const control = screen.getByRole("switch", { name: /Updates/ });
+    expect(control).toHaveAccessibleDescription("Once a month");
+    expect(control).toBeRequired();
+    expect(control).toBeDisabled();
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it("keeps its own label and id when it has them", () => {
+    render(
+      <FormField label="Updates">
+        <Switch label="By email" />
+        <Switch label="By post" />
+      </FormField>
+    );
+    const ids = screen.getAllByRole("switch").map((control) => control.id);
+    expect(new Set(ids).size).toBe(2);
+    expect(screen.getByRole("switch", { name: "By email" })).toBeInTheDocument();
+  });
 });

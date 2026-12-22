@@ -22,7 +22,7 @@ A rule that separates content. The same visuals can be announced to assistive te
 
 `label` renders content in the middle of the rule. It is valid only on a horizontal divider: the types forbid a `label` with `orientation="vertical"`, and if the two are combined at runtime the component coerces the divider to horizontal rather than throwing. If you need a vertical labelled rule, place the elements side by side yourself.
 
-A string `label` is also written to `aria-label`, because `role="separator"` is a structure role and does not take its accessible name from its contents. A non-string `ReactNode` label cannot be used as a name and is rendered as decoration only.
+A string `label` is also written to `aria-label`, because `role="separator"` is a structure role and does not take its accessible name from its contents. Any other node is pointed at with `aria-labelledby` instead. An `aria-label` of your own wins.
 
 ### Decorative vs semantic
 
@@ -37,33 +37,49 @@ Both variants render identically, so choose deliberately at each call site:
 
 ### Default
 
+A thin line between two parts of a page. Screen readers announce it as a separator.
+
 <Canvas of={DividerStories.Default} />
 
 ### Decorative
+
+`decorative` looks the same but is skipped by screen readers. Use it when the line is only there for looks.
 
 <Canvas of={DividerStories.Decorative} />
 
 ### Labelled
 
+Text in the middle of the line, such as the one between two ways to sign in.
+
 <Canvas of={DividerStories.Labelled} />
 
 ### Vertical
+
+`orientation="vertical"` separates things that sit side by side, such as links in a row.
 
 <Canvas of={DividerStories.Vertical} />
 
 ### Labelled divider forced horizontal
 
+A label needs a horizontal line, so a vertical divider with a `label` is drawn horizontally.
+
 <Canvas of={DividerStories.LabelledForcesHorizontal} />
 
 ### Thick
+
+`weight="thick"` marks a bigger break, such as the start of a new part of the page.
 
 <Canvas of={DividerStories.Thick} />
 
 ### Matrix
 
+Both weights in both directions, then one with a label and one that is only decoration.
+
 <Canvas of={DividerStories.Matrix} />
 
 ### Form sections
+
+Lines between the sections of a long form or settings page. The last one separates nothing, so it is `decorative`.
 
 <Canvas of={DividerStories.FormSections} />
 
@@ -96,5 +112,5 @@ The rule is drawn with a background colour on a sized box rather than a border, 
 
 - `role="separator"` unless `decorative` is set, in which case `role="presentation"`.
 - `aria-orientation="vertical"` only when vertical.
-- `aria-label` comes from a string `label`, because a structure role is not named from its contents.
+- `aria-label` comes from a string `label` and `aria-labelledby` from any other, because a structure role is not named from its contents.
 - Under forced colours the rule remains a background colour, with `CanvasText` and `Canvas` restated so a line still appears even when a theme does not know the token.

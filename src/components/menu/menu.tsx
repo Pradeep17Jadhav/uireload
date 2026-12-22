@@ -39,10 +39,12 @@ import {
   computeOverlayPosition,
   cx,
   Portal,
+  portalDirection,
   readDirection,
   useControllableState,
   useDismiss,
   useIsomorphicLayoutEffect,
+  useRepositionOnChange,
   useRovingFocus,
   type PositionedOverlay,
   useDefaultProps,
@@ -138,6 +140,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
   const surfaceRef = useRef<HTMLDivElement | null>(null);
   const anchorRef = useRef<Element | null>(null);
   const [position, setPosition] = useState<PositionedOverlay | null>(null);
+  const [direction, setDirection] = useState<"ltr" | "rtl" | undefined>(undefined);
 
   /* Resolve the anchor, which may be an element or a ref, into a node we can read. */
   const resolveAnchor = useCallback((): Element | null => {
@@ -146,9 +149,10 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
     return anchor.current ?? null;
   }, [anchor]);
 
-  useEffect(() => {
+  // After every render: a ref keeps its identity while the element in it changes.
+  useIsomorphicLayoutEffect(() => {
     anchorRef.current = resolveAnchor();
-  }, [resolveAnchor]);
+  });
 
   /* ---- Positioning ---------------------------------------------------- */
 
@@ -169,7 +173,6 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
             width: 0,
             height: 0,
           };
-    const box = surface.getBoundingClientRect();
 
     /*
      * The *owning* window, not the global one. A menu rendered inside an iframe measures against that
@@ -179,8 +182,9 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
 
     const next = computeOverlayPosition({
       anchorRect,
-      surfaceWidth: box.width,
-      surfaceHeight: box.height,
+      // The layout size: the opening animation scales the surface, and a rectangle would be the scaled one.
+      surfaceWidth: surface.offsetWidth,
+      surfaceHeight: surface.offsetHeight,
       viewportWidth: view.innerWidth,
       viewportHeight: view.innerHeight,
       placement: anchorPosition === null ? placement : "bottom",
@@ -196,6 +200,8 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
       align: anchorPosition === null ? "center" : "start",
       direction: readDirection(element ?? surface),
     });
+
+    setDirection(portalDirection(element, surface));
 
     /*
      * State is set only when the result actually differs.
@@ -258,6 +264,8 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
     if (open && hasSurface) measure();
   }, [measure, open, hasSurface, items, label]);
 
+  useRepositionOnChange([surfaceRef, anchorRef], open && hasSurface, measure);
+
   /* ---- Focus management ----------------------------------------------- */
 
   const itemEntries = useMemo(() => items.filter((entry) => !isSeparator(entry)), [items]);
@@ -294,18 +302,44 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
    * `initialFocus` is deliberately not a dependency. It chooses *which* end to land on at the moment the menu
    * opens; re-running on a later change would yank focus back while the user was moving through the list.
    */
+  const focusedBefore = useRef<Element | null>(null);
+
   useEffect(() => {
-    if (open && hasSurface) focusItem(initialFocus);
+    if (!open || !hasSurface) return;
+    focusedBefore.current = surfaceRef.current?.ownerDocument.activeElement ?? null;
+    focusItem(initialFocus);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, hasSurface]);
 
   /* ---- Dismissal ------------------------------------------------------ */
 
-  const close = useCallback(() => setOpen(false), [setOpen]);
+  /**
+   * Close, and hand focus back to the anchor when it was inside the menu.
+   *
+   * The surface unmounts on close, so focus left in it would fall to the page. Focus that has already
+   * moved somewhere else, such as a field an action opened, stays there. A menu opened at a point has no
+   * anchor, and goes back to whatever had focus before it.
+   */
+  const close = useCallback(() => {
+    const surface = surfaceRef.current;
+    const element = anchorRef.current ?? focusedBefore.current;
+    const active = surface?.ownerDocument.activeElement ?? null;
+    if (
+      surface?.contains(active) === true &&
+      (element instanceof HTMLElement || element instanceof SVGElement)
+    ) {
+      element.focus({ preventScroll: true });
+    }
+    setOpen(false);
+  }, [setOpen]);
 
   useDismiss({
     active: open,
-    onDismiss: close,
+    // An outside press moves focus by itself, to whatever was pressed.
+    onDismiss: (reason) => {
+      if (reason === "escape") close();
+      else setOpen(false);
+    },
     containerRef: surfaceRef,
     ignoreRef: anchorRef,
     escape: closeOnEscape,
@@ -358,9 +392,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
        * checkable roles, because someone adjusting three switches expects to adjust three switches and
        * not to be thrown out of the menu after each one.
        */
-      const shouldClose =
-        (item.closeOnSelect ?? item.role === undefined) || item.role === "menuitem";
-      if (shouldClose) close();
+      if (item.closeOnSelect ?? (item.role === undefined || item.role === "menuitem")) close();
     },
     [close, onAction]
   );
@@ -405,13 +437,13 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
     const query = bufferRef.current;
 
     /*
-     * A fresh buffer searches from the top; a repeat continues from the focused row.
-     *
-     * This is what makes repeated characters cycle. Searching from the focused row on the *first* press
-     * would skip the very first match, and typing `s` three times over "Save / Share / Sign out" would
-     * reach Share first and never come back to Save without cycling round.
+     * Where the search starts. A fresh buffer starts at the top, so the first match is never skipped. The
+     * same letter again moves on from the focused row, which is what makes repeated letters cycle. A longer
+     * prefix starts at the focused row itself, because the row one letter found may well match two.
      */
-    const from = wasEmpty ? 0 : rows.indexOf(document.activeElement as HTMLElement) + 1;
+    const at = Math.max(rows.indexOf(document.activeElement as HTMLElement), 0);
+    const repeated = query.length > 1 && [...query].every((letter) => letter === query[0]);
+    const from = wasEmpty ? 0 : repeated ? at + 1 : at;
     const ordered = [...rows.slice(from), ...rows.slice(0, from)];
 
     /*
@@ -489,15 +521,15 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(inProps,
       <div
         {...rest}
         ref={surfaceRefCallback}
+        dir={rest.dir ?? direction}
         className={cx("uir-menu", classNames?.root, className)}
         /*
-         * The measured coordinates, applied inline. Until the first measurement the surface is laid out but not
-         * painted, so it cannot flash at the viewport's corner before it moves onto its anchor.
+         * The measured coordinates, applied inline. Until the first measurement the surface is transparent, so
+         * it cannot flash at the viewport's corner before it moves onto its anchor. Not `visibility: hidden`: a
+         * hidden row cannot take focus, and focus moves into the menu before the measured position renders.
          */
         style={{
-          ...(position === null
-            ? { visibility: "hidden" as const }
-            : { top: position.top, left: position.left }),
+          ...(position === null ? { opacity: 0 } : { top: position.top, left: position.left }),
           ...style,
         }}
         /*

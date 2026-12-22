@@ -16,6 +16,7 @@ import {
   cssLength,
   cx,
   glyph,
+  idPart,
   isRenderable,
   translator,
   useControllableState,
@@ -245,7 +246,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     const detail = renderDetail?.(row);
     const hasDetail = isRenderable(detail);
     const isOpen = hasDetail && expanded.includes(rowId);
-    const detailId = `${id}-detail-${rowId}`;
+    const detailId = `${id}-detail-${idPart(rowId)}`;
     /* What the buttons of this row are called: the row's own name when it is text, else its number. */
     const nameValue = nameColumn === undefined ? undefined : valueOf(row, nameColumn);
     const name = isRenderable(nameValue)
@@ -538,7 +539,11 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
               <Select
                 size="sm"
                 aria-label={t("dataTable.rowsPerPage")}
-                options={pageSizeOptions.map((option) => ({
+                /* The current size is always a choice, or the list would show none as chosen. */
+                options={(pageSizeOptions.includes(pageSize)
+                  ? pageSizeOptions
+                  : [...pageSizeOptions, pageSize].sort((a, b) => a - b)
+                ).map((option) => ({
                   value: String(option),
                   label: String(option),
                 }))}
@@ -547,7 +552,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                   const nextSize = Number(next);
                   setPageSize(nextSize);
                   /* Stays on the row that was at the top. */
-                  setPage(Math.floor((page * pageSize) / nextSize));
+                  setPage(nextSize > 0 ? Math.floor((page * pageSize) / nextSize) : 0);
                 }}
               />
             </div>

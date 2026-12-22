@@ -44,41 +44,61 @@ Do not place an interactive control inside an interactive tile. A button inside 
 
 ### Default
 
+A frame around things that belong together. It has a border and no shadow, which suits most pages.
+
 <Canvas of={TileStories.Default} />
 
 ### Elevations
+
+`raised` and `floating` lift the tile off the page with a shadow. Use them sparingly, because a page full of shadows looks busy.
 
 <Canvas of={TileStories.Elevations} />
 
 ### Full height
 
+`fullHeight` makes the tiles in a row equally tall, with their footers at the bottom.
+
 <Canvas of={TileStories.FullHeight} />
 
 ### Interactive
+
+`interactive` makes the whole tile one button. Do not put other buttons or links inside it.
 
 <Canvas of={TileStories.Interactive} />
 
 ### Link
 
+With `href` the whole tile is a link. The second one opens in a new tab, so its text says so.
+
 <Canvas of={TileStories.Link} />
 
 ### Tones
+
+The tone is a bar along the top edge, and the background stays the same. Use it to show a status at a glance.
 
 <Canvas of={TileStories.Tones} />
 
 ### With header and footer
 
+`header` and `footer` are set apart by thin lines. Put the title in one and the buttons in the other.
+
 <Canvas of={TileStories.WithHeaderAndFooter} />
 
 ### Loading
+
+`loading` shows a placeholder instead of the content, and keeps the header in view.
 
 <Canvas of={TileStories.Loading} />
 
 ### In a list
 
+`as` changes the HTML element. Here each tile is an `article` inside a list item, so screen readers can count the items.
+
 <Canvas of={TileStories.InAList} />
 
 ### Bounded
+
+`maxHeight` makes long content scroll inside the tile, such as a log.
 
 <Canvas of={TileStories.Bounded} />
 

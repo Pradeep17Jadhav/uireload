@@ -101,3 +101,18 @@ describe("useControllableState", () => {
     expect(result.current[0]).toBe(7);
   });
 });
+
+describe("useControllableState: a refused change", () => {
+  it("reports the same value again, and keeps one setter", () => {
+    const onChange = vi.fn();
+    const { result, rerender } = renderHook(() =>
+      useControllableState({ value: "a", defaultValue: "a", onChange })
+    );
+    const first = result.current[1];
+    act(() => result.current[1]("b"));
+    act(() => result.current[1]("b"));
+    rerender();
+    expect(onChange.mock.calls).toEqual([["b"], ["b"]]);
+    expect(result.current[1]).toBe(first);
+  });
+});

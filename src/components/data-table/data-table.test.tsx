@@ -200,3 +200,51 @@ describe("DataTable", () => {
     expect(screen.queryByText("Customer")).toBeNull();
   });
 });
+
+describe("DataTable: ids, sorting and page sizes", () => {
+  type Item = { id: string; name: string; size: string | number };
+  const ITEMS: Item[] = [
+    { id: "a b", name: "One", size: "n/a" },
+    { id: "c d", name: "Two", size: 10 },
+    { id: "e f", name: "Three", size: 9 },
+  ];
+  const COLS: DataTableColumn<Item>[] = [
+    { id: "name", header: "Name" },
+    { id: "size", header: "Size", sortable: true },
+  ];
+
+  it("points at the details of a row whose id has a space", () => {
+    render(
+      <DataTable
+        label="Files"
+        columns={COLS}
+        rows={ITEMS}
+        getRowId={(row) => row.id}
+        renderDetail={(row) => `About ${row.name}`}
+        defaultExpanded={["a b"]}
+      />
+    );
+    const button = screen.getAllByRole("button", { expanded: true })[0] as HTMLElement;
+    const target = document.getElementById(button.getAttribute("aria-controls") ?? "");
+    expect(target).toHaveTextContent("About One");
+  });
+
+  it("orders a column that mixes text and numbers", () => {
+    const sorted = sortRows(ITEMS, COLS, { id: "size", direction: "asc" }, "en");
+    expect(sorted.map((row) => row.size)).toEqual([9, 10, "n/a"]);
+  });
+
+  it("offers the current page size even when the options leave it out", () => {
+    render(
+      <DataTable
+        label="Files"
+        columns={COLS}
+        rows={ITEMS}
+        getRowId={(row) => row.id}
+        defaultPageSize={2}
+        pageSizeOptions={[5, 10]}
+      />
+    );
+    expect(screen.getByRole("button", { name: "Rows per page" })).toHaveTextContent("2");
+  });
+});

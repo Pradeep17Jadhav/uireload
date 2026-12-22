@@ -350,3 +350,29 @@ describe("Tile: dividers", () => {
     );
   });
 });
+
+describe("Tile: loading and padding", () => {
+  it("takes the body out of reach while loading", () => {
+    const { container, rerender } = render(
+      <Tile loading>
+        <button type="button">Edit</button>
+      </Tile>
+    );
+    const body = container.querySelector(".uir-tile__body");
+    expect(body).toHaveAttribute("inert");
+    rerender(
+      <Tile>
+        <button type="button">Edit</button>
+      </Tile>
+    );
+    expect(body).not.toHaveAttribute("inert");
+  });
+
+  it("limits padding=none to its own parts, not to tiles inside it", () => {
+    const sheet = readFileSync(join(process.cwd(), "src/components/tile/tile.css"), "utf8").replace(
+      /\/\*[\s\S]*?\*\//g,
+      ""
+    );
+    expect(sheet).not.toMatch(/\[data-padding="none"\]\s+\.uir-tile__/);
+  });
+});

@@ -61,37 +61,55 @@ Submenus and a menubar are not part of this component: `Menu` is a single-level 
 
 ### Default
 
+A list of actions that opens from a button. Use a `Select` instead when people choose a value for a form.
+
 <Canvas of={MenuStories.Default} />
 
 ### Open
+
+The same menu, open from the start so that you can see it here.
 
 <Canvas of={MenuStories.Open} />
 
 ### Checkable items
 
+Items that can be switched on and off, and items where one of a group is chosen. The menu stays open, so several can be changed in one go.
+
 <Canvas of={MenuStories.CheckableItems} />
 
 ### With a disabled item
+
+A disabled item can still be reached with the arrow keys, so that people know it exists.
 
 <Canvas of={MenuStories.WithADisabledItem} />
 
 ### With separators
 
+Separators put related actions together. Three or four groups are easier to scan than one long list.
+
 <Canvas of={MenuStories.WithSeparators} />
 
 ### With icons and descriptions
+
+`icon` helps people find an action, and `description` explains it. Use a description only when the label is not enough.
 
 <Canvas of={MenuStories.WithIconsAndDescriptions} />
 
 ### Placements
 
+The menu opens on the side you ask for, and moves to the opposite side when there is no room.
+
 <Canvas of={MenuStories.Placements} />
 
 ### Initial focus on the last row
 
+`initialFocus="last"` starts at the bottom of the list, which is what people expect after opening a menu with the up arrow.
+
 <Canvas of={MenuStories.InitialFocusLast} />
 
 ### Context menu at the pointer
+
+Right-click in the box to open the menu where the pointer is. Offer the same actions somewhere else too, because not everyone finds a right-click menu.
 
 <Canvas of={MenuStories.AtPointer} />
 

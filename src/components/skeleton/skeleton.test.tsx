@@ -200,3 +200,13 @@ describe("Skeleton: direction and scheme", () => {
     }
   });
 });
+
+describe("Skeleton: circle size", () => {
+  it("is as wide as it is high when only the height is given", () => {
+    const { container } = render(<Skeleton variant="circular" height={64} />);
+    expect(container.querySelector(".uir-skeleton")).toHaveStyle({
+      inlineSize: "64px",
+      blockSize: "64px",
+    });
+  });
+});

@@ -31,37 +31,55 @@ The component derives both `role` and `urgency` from `tone`: `tone="danger"` bec
 
 ### Default
 
+A short message that stays on the page. Screen readers read it when they are next idle, without interrupting.
+
 <Canvas of={AlertStories.Default} />
 
 ### Danger
+
+Use `danger` when something failed or needs attention now. It is the only tone that interrupts a screen reader by default.
 
 <Canvas of={AlertStories.Danger} />
 
 ### Tones
 
+Pick the tone from what the message means, not from the colour you want. Each status has its own icon, so colour is never the only sign.
+
 <Canvas of={AlertStories.Tones} />
 
 ### Variants
+
+`soft` suits most messages and `outlined` is quieter. Keep `solid` for the one message on the page that must not be missed.
 
 <Canvas of={AlertStories.Variants} />
 
 ### With title
 
+Add a `title` when the message is longer than a line. It is a real heading, so screen reader users can jump to it.
+
 <Canvas of={AlertStories.WithTitle} />
 
 ### With action
+
+Put the button that fixes the problem in `action`, so the message and its solution stay together.
 
 <Canvas of={AlertStories.WithAction} />
 
 ### Dismissible
 
+`dismissible` adds a close button. The alert does not remove itself: `onDismiss` tells you to stop rendering it.
+
 <Canvas of={AlertStories.Dismissible} />
 
 ### Custom icon
 
+Pass your own `icon`, or `false` for none. The icon is decoration, so the text still has to say what happened.
+
 <Canvas of={AlertStories.CustomIcon} />
 
 ### Contradictory urgency
+
+`role` and `urgency` follow from `tone`, so you rarely set them. This example sets two that disagree, which logs a warning during development.
 
 <Canvas of={AlertStories.ContradictoryUrgency} />
 

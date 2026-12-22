@@ -160,3 +160,44 @@ describe("FileUpload", () => {
     expect(screen.queryByRole("listitem")).toBeNull();
   });
 });
+
+describe("FileUpload: edge cases", () => {
+  it("accepts everything for */*", () => {
+    expect(accepts(file("a.png", 1, "image/png"), "*/*")).toBe(true);
+    expect(accepts(file("a", 1, ""), "*/*")).toBe(true);
+  });
+
+  it("keeps every file of a folder", () => {
+    const { container } = render(<FileUpload label="Files" directory />);
+    choose(container, file("a.pdf"), file("b.pdf"));
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+
+  it("stops a drop on a disabled field from opening the file, and adds nothing", () => {
+    const { container } = render(<FileUpload label="Files" disabled />);
+    const zone = container.querySelector(".uir-file-upload__zone, [data-dragging], label")!;
+    const dataTransfer = { types: ["Files"], files: [file("a.pdf")], dropEffect: "copy" };
+    expect(fireEvent.dragOver(zone, { dataTransfer })).toBe(false);
+    expect(fireEvent.drop(zone, { dataTransfer })).toBe(false);
+    expect(screen.queryByRole("listitem")).toBeNull();
+  });
+
+  it("treats an upload that throws at once as a failure", async () => {
+    const { container } = render(
+      <FileUpload
+        label="Files"
+        upload={() => {
+          throw new Error("no network");
+        }}
+      />
+    );
+    choose(container, file("a.pdf"));
+    expect(await screen.findByRole("button", { name: "Try a.pdf again" })).toBeInTheDocument();
+  });
+
+  it("says one file, not 1 files", () => {
+    const { container } = render(<FileUpload label="Files" multiple maxFiles={1} />);
+    choose(container, file("a.pdf"), file("b.pdf"));
+    expect(container.textContent).not.toMatch(/1 files/);
+  });
+});

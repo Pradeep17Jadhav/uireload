@@ -143,7 +143,7 @@ describe("Drawer: backdrop", () => {
       </Drawer>
     );
 
-    fireEvent.pointerDown(document.querySelector(".uir-drawer__backdrop") as Element);
+    fireEvent.click(document.querySelector(".uir-drawer__backdrop") as Element);
 
     expect(onClose).toHaveBeenCalledWith("dismiss");
   });
@@ -156,7 +156,7 @@ describe("Drawer: backdrop", () => {
       </Drawer>
     );
 
-    fireEvent.pointerDown(document.querySelector(".uir-drawer__backdrop") as Element);
+    fireEvent.click(document.querySelector(".uir-drawer__backdrop") as Element);
 
     expect(onClose).not.toHaveBeenCalled();
   });
@@ -467,5 +467,45 @@ describe("Drawer: bottom sheet handle", () => {
       </Drawer>
     );
     expect(screen.getByRole("dialog")).not.toHaveAttribute("data-handle");
+  });
+});
+
+describe("Drawer: focus and Escape", () => {
+  it("leaves the caret alone when it renders again", async () => {
+    const user = userEvent.setup();
+    function Harness() {
+      const [text, setText] = useState("");
+      return (
+        <Drawer open title="Edit" ref={() => undefined}>
+          <button type="button">First</button>
+          <input aria-label="Name" value={text} onChange={(event) => setText(event.target.value)} />
+        </Drawer>
+      );
+    }
+    render(<Harness />);
+    const input = screen.getByRole("textbox", { name: "Name" });
+    await user.click(input);
+    await user.keyboard("Ada");
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue("Ada");
+  });
+
+  it("answers Escape without a modal only when focus is inside", async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(
+      <>
+        <button type="button">Outside</button>
+        <Drawer open modal={false} title="Edit" onClose={onClose}>
+          <button type="button">Inside</button>
+        </Drawer>
+      </>
+    );
+    await user.click(screen.getByRole("button", { name: "Outside" }));
+    await user.keyboard("{Escape}");
+    expect(onClose).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Inside" }));
+    await user.keyboard("{Escape}");
+    expect(onClose).toHaveBeenCalledOnce();
   });
 });

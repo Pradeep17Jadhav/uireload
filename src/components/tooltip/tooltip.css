@@ -58,7 +58,7 @@
      * Above everything, because a tooltip that renders behind the thing it describes is worse than no
      * tooltip: it is a tooltip the user cannot read and no way to know why.
      */
-    z-index: var(--uir-z-index-overlay);
+    z-index: var(--uir-z-index-tooltip);
   }
 
   /*

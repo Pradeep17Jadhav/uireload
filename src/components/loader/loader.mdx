@@ -43,37 +43,55 @@ The fill grows from the inline start, so it mirrors in RTL with no second rule. 
 
 ### Default
 
+Pass `value` when you know how far the work is, such as an upload. `showValue` writes the percentage beside the bar.
+
 <Canvas of={LoaderStories.Default} />
 
 ### Indeterminate
+
+Leave `value` out when you cannot tell how long it will take. The bar moves without claiming any progress.
 
 <Canvas of={LoaderStories.Indeterminate} />
 
 ### Determinate versus indeterminate
 
+The same bar with and without a `value`. Below each one is what a screen reader is told.
+
 <Canvas of={LoaderStories.DeterminateVersusIndeterminate} />
 
 ### With a value label
+
+`valueLabel` says what is happening now, which often helps more than a percentage.
 
 <Canvas of={LoaderStories.WithValueLabel} />
 
 ### Custom maximum
 
+Set `max` to count in your own units, such as 3 of 12 files.
+
 <Canvas of={LoaderStories.CustomMax} />
 
 ### Out of range
+
+A value above the maximum or below zero is drawn and announced as the nearest end.
 
 <Canvas of={LoaderStories.OutOfRange} />
 
 ### Sizes
 
+`size` changes the height of the bar. Use `sm` at the edge of a card, and `lg` when the progress is the main thing on the page.
+
 <Canvas of={LoaderStories.Sizes} />
 
 ### Tones
 
+Use `primary` while work is going on, and `success` or `danger` to show how it ended.
+
 <Canvas of={LoaderStories.Tones} />
 
 ### With a caption
+
+Text under the bar for anything else that helps people wait, such as how long it usually takes.
 
 <Canvas of={LoaderStories.WithCaption} />
 

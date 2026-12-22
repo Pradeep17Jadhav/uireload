@@ -41,17 +41,25 @@ The typed text is the source of truth while the user types:
 
 ### Default
 
+Type a date or pick one from the calendar. Your code always gets it as `YYYY-MM-DD`, whatever is shown.
+
 <Canvas of={DateFieldStories.Default} />
 
 ### Empty
+
+With no date chosen, the field shows the format it expects.
 
 <Canvas of={DateFieldStories.Empty} />
 
 ### ISO format
 
+`format` changes how the date is written in the field. It does not change the value you get.
+
 <Canvas of={DateFieldStories.IsoFormat} />
 
 ### Invalid
+
+Set `invalid` and say what is wrong in `helperText`. A date that cannot be read is marked for you when the user leaves the field.
 
 <Canvas of={DateFieldStories.Invalid} />
 

@@ -41,17 +41,25 @@ A secondary component, built on `Textbox`, `ToggleButtonGroup`, `ToggleButton` a
 
 ### Default
 
+A search field and a row of categories, to put above a list or a table.
+
 <Canvas of={FilterBarStories.Default} />
 
 ### Controlled
+
+The bar only reports what was typed and chosen, and your code filters the list. `status` says how many results are left, also to screen readers.
 
 <Canvas of={FilterBarStories.Controlled} />
 
 ### With actions
 
+`actions` go at the end of the bar, such as a button that adds a new item.
+
 <Canvas of={FilterBarStories.WithActions} />
 
 ### Narrow
+
+In a narrow space the search field takes its own row and the categories wrap below it.
 
 <Canvas of={FilterBarStories.Narrow} />
 

@@ -71,7 +71,8 @@ export const TableContainer = forwardRef<HTMLDivElement, TableContainerProps>(
          * it is told it scrolls, so an ordinary table adds no stop.
          */
         tabIndex={scrolls ? 0 : rest.tabIndex}
-        role={scrolls && label !== undefined ? "region" : rest.role}
+        /* A name needs a role to belong to, so a labelled box is a region whether or not it scrolls. */
+        role={label !== undefined ? "region" : rest.role}
         aria-label={label ?? rest["aria-label"]}
         data-scroll={scrolls ? "" : undefined}
       />

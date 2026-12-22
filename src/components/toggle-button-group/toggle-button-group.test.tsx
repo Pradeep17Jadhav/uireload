@@ -726,3 +726,23 @@ describe("ToggleButtonGroup: member props", () => {
     expect(screen.getByRole("button", { name: "Bold" })).toHaveClass("mine");
   });
 });
+
+describe("ToggleButtonGroup: reachable and narrow", () => {
+  it("puts the tab stop on an enabled option when the selected one is disabled", () => {
+    render(
+      <ToggleButtonGroup aria-label="View" value="grid" onValueChange={() => undefined}>
+        <ToggleButton value="grid" disabled>
+          Grid
+        </ToggleButton>
+        <ToggleButton value="list">List</ToggleButton>
+      </ToggleButtonGroup>
+    );
+    expect(screen.getByRole("radio", { name: "List" })).toHaveAttribute("tabindex", "0");
+  });
+
+  it("wraps instead of running past the edge", () => {
+    expect(css).toMatch(
+      /\.uir-toggle-button-group\[data-orientation="horizontal"\] \{[^}]*flex-wrap: wrap/
+    );
+  });
+});

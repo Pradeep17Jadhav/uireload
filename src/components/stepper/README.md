@@ -228,7 +228,7 @@ find where they are.
 .uir-stepper__text      the label and description
 .uir-stepper__label
 .uir-stepper__description
-.uir-stepper__optional  a dashed ring, aria-hidden
+.uir-stepper__optional  a dashed ring, with a hidden "Optional"
 .uir-stepper__error     the described error text
 .uir-stepper__content   rendered when showContent
 .uir-stepper__status    the live region; visually hidden
@@ -264,9 +264,10 @@ lines makes the strip unreadable, and truncating it hides _which_ step it is.
   `aria-current`, because the label is what the user is reading. A `ReactNode` has no string form and
   `String(node)` is `"[object Object]"`, a worse name than none, so a node label falls back to the
   number alone.
-- `aria-describedby` onto `errorText` where there is one, with per-instance ids.
+- `aria-describedby` onto the `description` and `errorText` of a clickable step, with per-instance ids.
+- With a `label`, the root is a `role="group"` that carries it.
 - A `role="status"` live region reading "Step 3 of 4", always present.
-- Markers and the optional ring `aria-hidden`.
+- Markers `aria-hidden`. An optional step says so, in its name or its text.
 - Unreachable steps are not focusable, so `Tab` never lands on something inert.
 - `disabled` removes every button rather than marking them unavailable, so a keyboard user still reads
   the whole wizard — the one thing a disabled form should never prevent.

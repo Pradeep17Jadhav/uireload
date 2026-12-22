@@ -184,7 +184,12 @@ export const LockedStep: Story = {
   args: {
     steps: [
       { id: "a", label: "Account" },
-      { id: "b", label: "Identity check", description: "Locked until billing is set" },
+      {
+        id: "b",
+        label: "Identity check",
+        description: "Locked until billing is set",
+        disabled: true,
+      },
       { id: "c", label: "Billing" },
       { id: "d", label: "Review" },
     ],

@@ -57,37 +57,55 @@ An item without a `panel` renders as a tab only and gets no `aria-controls`. In 
 
 ### Default
 
+Switch between views of the same thing without leaving the page. One tab is always chosen.
+
 <Canvas of={TabBarStories.Default} />
 
 ### Manual activation
+
+The arrow keys only move the focus, and Enter opens the tab. This is the default for a row of tabs, so that nothing loads by accident.
 
 <Canvas of={TabBarStories.ManualActivation} />
 
 ### Vertical
 
+`orientation="vertical"` stacks the tabs, for a settings page. Here the arrow keys open each tab as they reach it.
+
 <Canvas of={TabBarStories.Vertical} />
 
 ### Per-tab tones
+
+A tone on one tab says something about its content, such as errors that need attention. A `badge` can hold the number.
 
 <Canvas of={TabBarStories.Tones} />
 
 ### With a disabled tab
 
+A disabled tab stays visible, but cannot be opened. The arrow keys skip it.
+
 <Canvas of={TabBarStories.WithDisabledTab} />
 
 ### Indicator positions
+
+`indicatorPosition` moves the line that marks the chosen tab to another edge, for example when the panel sits above the tabs.
 
 <Canvas of={TabBarStories.IndicatorPositions} />
 
 ### Overflowing tabs
 
+Tabs that do not fit scroll sideways instead of wrapping onto a second line.
+
 <Canvas of={TabBarStories.Overflowing} />
 
 ### Lazy panels
 
+`lazy` renders only the panel that is open. The page is lighter, but its search in the browser finds nothing in the other panels.
+
 <Canvas of={TabBarStories.Lazy} />
 
 ### Disabled
+
+`disabled` turns off every tab, for example while the page is loading.
 
 <Canvas of={TabBarStories.Disabled} />
 
@@ -97,8 +115,8 @@ An item without a `panel` renders as a tab only and gets no `aria-controls`. In 
 
 ## Keyboard
 
-- `ArrowRight` / `↓` — moves to the next selectable tab. Moves focus, and selection too under automatic activation.
-- `ArrowLeft` / `↑` — moves to the previous selectable tab. Wraps at both ends.
+- `ArrowRight`, or `↓` on a vertical bar — moves to the next selectable tab. Moves focus, and selection too under automatic activation.
+- `ArrowLeft`, or `↑` on a vertical bar — moves to the previous selectable tab. Wraps at both ends.
 - `Home` — moves to the first selectable tab.
 - `End` — moves to the last selectable tab.
 - `Enter` / `Space` — selects the focused tab.

@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
+import { isInLayerAbove, ownsEscape, pushLayer, type Layer } from "./layers";
 import { isBrowser } from "./use-media-query";
 
 /* ------------------------------------------------------------------ *
@@ -84,9 +85,10 @@ export function Portal({
  * ## The two things that make this hard
  *
  * 1. **The scrollbar gutter.** `overflow: hidden` on `<html>` removes the scrollbar, so the
- *    page reflows sideways by its width the moment a surface opens. The gutter is measured
- *    *before* the change and applied as `padding-inline-end`, which keeps the content box the
- *    same size. This is the visible half of the "dialog makes my page jump" bug.
+ *    page reflows sideways by its width the moment a surface opens. The content box is measured
+ *    before and after the change, and what it gained is applied as `padding-inline-end`, which keeps
+ *    it the same size. A page that reserves its gutter with `scrollbar-gutter: stable` gains nothing
+ *    and gets no padding. This is the visible half of the "dialog makes my page jump" bug.
  * 2. **Nested modals.** Two dialogs can legitimately be open, and a plain boolean lets the
  *    inner one unlock the page for the outer one. A counter does not: the page unlocks when
  *    the last lock is released, whatever order they were acquired in.
@@ -117,9 +119,9 @@ function acquireScrollLock(): () => void {
   const previousOverflow = element.style.overflow;
   const previousPadding = element.style.paddingInlineEnd;
 
-  const gutter = window.innerWidth - element.clientWidth;
-
+  const widthBefore = element.clientWidth;
   element.style.overflow = "hidden";
+  const gutter = element.clientWidth - widthBefore;
   if (gutter > 0) element.style.paddingInlineEnd = `${gutter}px`;
 
   restorePage = () => {
@@ -157,6 +159,15 @@ export function useScrollLock(active: boolean): void {
  * never triggers it, so "click outside to dismiss" fails in exactly the cases that matter.
  * A document-level capture-phase listener sees the press before anything can intercept it.
  *
+ * Escape is the opposite case. A control inside the surface may want the key first, to clear a
+ * search or close its own list, so it is listened for at the very end of the bubble phase and left
+ * alone once something has called `preventDefault()`.
+ *
+ * ## Why there is a stack
+ *
+ * Only the topmost open surface answers Escape, and a press in a surface above is not a press
+ * outside this one. See `layers.ts`.
+ *
  * ## Why `pointerdown` and not `click`
  *
  * `pointerdown` fires before focus moves, so the surface is still mounted and its geometry
@@ -185,6 +196,7 @@ export function useDismiss({
   ignoreRef,
   escape = true,
   outsidePress = true,
+  modal = false,
 }: {
   active: boolean;
   onDismiss: (reason: "escape" | "outside-press") => void;
@@ -197,8 +209,11 @@ export function useDismiss({
    * element, which is a positioning target but not an `HTMLElement`.
    */
   ignoreRef?: RefObject<Element | null> | undefined;
-  escape?: boolean;
+  /** `"inside"` answers Escape only while focus is in the surface, for one that leaves the page usable. */
+  escape?: boolean | "inside";
   outsidePress?: boolean;
+  /** Whether the surface blocks everything below it, so nothing below reacts while it is open. */
+  modal?: boolean;
 }): void {
   /*
    * Latest-value refs, so the listeners attach once rather than being torn down and
@@ -208,11 +223,36 @@ export function useDismiss({
   dismissRef.current = onDismiss;
 
   const container = containerRef;
+  const latestContainer = useRef(containerRef);
+  latestContainer.current = containerRef;
+
+  /*
+   * This surface's place in the stack. Pushed in an effect that depends on `active` alone, so a prop
+   * change while it is open cannot move it above a surface opened after it.
+   */
+  const [layer] = useState<Layer>(() => ({
+    node: () => latestContainer.current.current,
+    modal,
+    escape: () => false,
+  }));
+  layer.modal = modal;
+  layer.escape = (target) =>
+    escape === "inside"
+      ? target instanceof Node && layer.node()?.contains(target) === true
+      : escape;
+
+  useEffect(() => {
+    if (!active || !isBrowser()) return;
+    return pushLayer(layer);
+  }, [active, layer]);
 
   useEffect(() => {
     if (!active || !isBrowser()) return;
 
     const doc = container.current?.ownerDocument ?? document;
+    // The window rather than the document: a React root mounted on `document` itself listens there too,
+    // and this has to run after it.
+    const view = doc.defaultView ?? window;
 
     const onPointerDown = (event: Event): void => {
       const target = event.target;
@@ -225,27 +265,30 @@ export function useDismiss({
        */
       if (ignoreRef?.current?.contains(target)) return;
       if (container.current?.contains(target)) return;
+      if (isInLayerAbove(layer, target)) return;
 
       dismissRef.current("outside-press");
     };
 
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key !== "Escape") return;
-      // A modifier means the browser was asked for something else.
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      // A modifier means the browser was asked for something else, and while text is being composed
+      // Escape belongs to the input method.
+      if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+      if (!ownsEscape(layer, event.target)) return;
 
-      event.stopPropagation();
+      event.preventDefault();
       dismissRef.current("escape");
     };
 
     if (outsidePress) doc.addEventListener("pointerdown", onPointerDown, true);
-    if (escape) doc.addEventListener("keydown", onKeyDown, true);
+    view.addEventListener("keydown", onKeyDown);
 
     return () => {
       if (outsidePress) doc.removeEventListener("pointerdown", onPointerDown, true);
-      if (escape) doc.removeEventListener("keydown", onKeyDown, true);
+      view.removeEventListener("keydown", onKeyDown);
     };
-  }, [active, container, escape, ignoreRef, outsidePress]);
+  }, [active, container, ignoreRef, layer, outsidePress]);
 }
 
 /* ------------------------------------------------------------------ *
@@ -291,6 +334,19 @@ export function useAnchorInView(
  * Repositioning
  * ------------------------------------------------------------------ */
 
+const elementKeys = new WeakMap<Element, number>();
+let lastElementKey = 0;
+
+/** A number that stays with an element, so two elements of the same kind are still told apart. */
+function elementKey(element: Element): number {
+  let key = elementKeys.get(element);
+  if (key === undefined) {
+    key = ++lastElementKey;
+    elementKeys.set(element, key);
+  }
+  return key;
+}
+
 /**
  * Re-measure whenever an observed element changes size, or the page scrolls or resizes.
  *
@@ -324,7 +380,7 @@ export function useRepositionOnChange(
    *
    * `key` gives the set a stable identity, and `resolvedRef` lets the effect read the elements
    * without depending on them. A null ref that becomes a real element changes `key` from
-   * `empty` to that element's signature, which re-runs the effect — the one transition that
+   * `empty` to that element's number, which re-runs the effect — the one transition that
    * matters, since an observer can only observe what exists when it is attached.
    */
   const resolved: Element[] = refs
@@ -334,7 +390,7 @@ export function useRepositionOnChange(
   const resolvedRef = useRef<Element[]>(resolved);
   resolvedRef.current = resolved;
 
-  const key = resolved.map((element) => `${element.tagName}#${element.id}`).join("|");
+  const key = resolved.map(elementKey).join("|");
 
   useEffect(() => {
     if (!active || !isBrowser()) return;

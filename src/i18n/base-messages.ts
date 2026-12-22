@@ -64,6 +64,7 @@ export const BASE_MESSAGES = {
   "common.of": "of {total}",
 
   /* Combobox and the date components. */
+  "select.placeholder": "Select an option",
   "combobox.noOptions": "No options",
   "combobox.clear": "Clear",
   "combobox.toggle": "Show options",
@@ -119,6 +120,9 @@ export const BASE_MESSAGES = {
   "dateRange.order": "The end date is before the start date",
   "dateRange.tooShort": "Choose at least {count} days",
   "dateRange.tooLong": "Choose at most {count} days",
+  // For a limit of one, where the plural would read wrong.
+  "dateRange.tooShortOne": "Choose at least 1 day",
+  "dateRange.tooLongOne": "Choose at most 1 day",
   "dateRange.unavailable": "The range includes a date that is not available",
   "fileUpload.prompt": "Drop files here, or choose them",
   "fileUpload.promptOne": "Drop a file here, or choose one",
@@ -136,6 +140,7 @@ export const BASE_MESSAGES = {
   "fileUpload.tooLarge": "{name} is larger than {max}",
   "fileUpload.tooSmall": "{name} is smaller than {min}",
   "fileUpload.tooMany": "You can add up to {max} files",
+  "fileUpload.tooManyOne": "You can add only one file",
   "fileUpload.duplicate": "{name} is already added",
 
   /* Feedback. */
@@ -229,6 +234,8 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "dateRange.order": [],
   "dateRange.tooShort": ["count"],
   "dateRange.tooLong": ["count"],
+  "dateRange.tooShortOne": [],
+  "dateRange.tooLongOne": [],
   "dateRange.unavailable": [],
   "fileUpload.prompt": [],
   "fileUpload.promptOne": [],
@@ -246,6 +253,7 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "fileUpload.tooLarge": ["name", "max"],
   "fileUpload.tooSmall": ["name", "min"],
   "fileUpload.tooMany": ["max"],
+  "fileUpload.tooManyOne": [],
   "fileUpload.duplicate": ["name"],
   "toaster.region": [],
   "confirmDialog.confirm": [],
@@ -265,6 +273,7 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "dataTable.range": ["from", "to", "total"],
   "dataTable.pages": [],
   "example.itemSelected": ["count", "total"],
+  "select.placeholder": [],
   "combobox.noOptions": [],
   "combobox.clear": [],
   "combobox.toggle": [],

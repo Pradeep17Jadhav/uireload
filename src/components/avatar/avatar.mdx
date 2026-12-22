@@ -41,37 +41,55 @@ import { Avatar, initialsFrom } from "uireload/components/avatar";
 
 ### Default
 
+Initials stand in when there is no picture. `initialsFrom` makes them from a full name.
+
 <Canvas of={AvatarStories.Default} />
 
 ### With image
+
+Pass the picture as `src` and the person's name as `alt`.
 
 <Canvas of={AvatarStories.WithImage} />
 
 ### Failed image
 
+If the picture cannot be loaded, the avatar shows the initials instead of a broken image.
+
 <Canvas of={AvatarStories.FailedImage} />
 
 ### Decorative
+
+Use `alt=""` when the name is already written beside the avatar, so that screen readers do not read it twice.
 
 <Canvas of={AvatarStories.Decorative} />
 
 ### Empty
 
+With no picture and no initials, the avatar is a blank placeholder, for a record that has no person yet.
+
 <Canvas of={AvatarStories.Empty} />
 
 ### Sizes
+
+Five sizes, from `xs` for dense rows to `xl` for a profile page. `size` also takes a number of pixels or a CSS length.
 
 <Canvas of={AvatarStories.Sizes} />
 
 ### Interactive
 
+`interactive` makes the avatar a real button, for example to open an account menu. Say what it opens in `aria-label`.
+
 <Canvas of={AvatarStories.Interactive} />
 
 ### Interactive and disabled
 
+A disabled avatar button cannot be clicked and is skipped by Tab.
+
 <Canvas of={AvatarStories.InteractiveDisabled} />
 
 ### With badge
+
+`badge` puts a small mark on the corner, such as an unread count. Screen readers skip it, so write a count that matters somewhere else too.
 
 <Canvas of={AvatarStories.WithBadge} />
 

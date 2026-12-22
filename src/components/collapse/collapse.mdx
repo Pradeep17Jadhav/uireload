@@ -27,9 +27,13 @@ Collapsed content is `inert` and `aria-hidden`, so it cannot be focused, tabbed 
 
 ### Default
 
+A button that shows and hides the content below it. Set `aria-expanded` on the button so that screen readers know the state.
+
 <Canvas of={CollapseStories.Default} />
 
 ### Partly collapsed
+
+`collapsedSize` leaves the first part in view as a preview, for example the opening line of a long description.
 
 <Canvas of={CollapseStories.PartlyCollapsed} />
 

@@ -22,9 +22,9 @@
  * (`uireload/components/<name>`), so a broken export map fails here rather than at
  * publish time. The template cannot do that, because the `_` prefix keeps it out of the
  * export map. Change this line when you copy the folder.
- * 2. A story per meaningful state, not per prop combination. Use the toolbar for RTL,
- *    dark, high-contrast and density: those are the axes every component has to
- *    survive, and a global decorator applies them to every story at once.
+ *
+ * Stories are tests too: each one is rendered on a server, hydrated and checked with axe. Do not nest a
+ * heading or a `div` in a `p`, and give every control in a story a name.
  */
 
 import type { Meta, StoryObj } from "@storybook/react";
@@ -109,6 +109,21 @@ export const Sizes: Story = {
       </Example>
       <Example {...args} size="lg">
         large
+      </Example>
+    </div>
+  ),
+};
+
+/**
+ * More content than fits.
+ *
+ * Every component needs this one. It shows whether the text wraps, scrolls or runs over its neighbour.
+ */
+export const LongContentInANarrowSpace: Story = {
+  render: (args) => (
+    <div style={{ inlineSize: "10rem" }}>
+      <Example {...args}>
+        A long label with Donaudampfschifffahrtsgesellschaft in the middle of it
       </Example>
     </div>
   ),

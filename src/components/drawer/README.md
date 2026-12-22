@@ -67,10 +67,10 @@ Without it, `Tab` from the page goes to the next page element and a keyboard use
 inside** a drawer that has opened over the content they were reading. This is the case that gets
 skipped, and it is the reason a non-modal drawer is often unreachable.
 
-It is done in a **callback ref**, not an effect, because `Portal` renders `null` on its first pass so
-the server and client markup match — which means the panel ref is still empty when every layout effect
-on mount runs. An effect keyed on `[modal, open]` would fire once against an empty ref and never fire
-again.
+The panel's node is kept in **state**, and the effect that moves focus depends on it. `Portal` renders
+`null` on its first pass so the server and client markup match, so an effect keyed on `[modal, open]`
+alone would run once against an empty ref. Because it runs once per opening, a drawer that renders again
+while you type never takes the caret away.
 
 ## `onClose` is the request, `onDismiss` is the fact
 
@@ -128,7 +128,7 @@ that is not there is worse than announcing nothing.
 | Role                  | `dialog`, always          | It is a named region to read, modal or not.                      |
 | `aria-modal`          | only when `modal`         | A promise about the rest of the page, kept only when kept.       |
 | Focus on open         | the panel, when not modal | Otherwise `Tab` never gets inside.                               |
-| Focus mechanism       | a callback ref            | `Portal`'s first pass renders nothing for an effect to find.     |
+| Focus mechanism       | the panel node in state   | `Portal`'s first pass renders nothing for an effect to find.     |
 | Closed                | unmounted                 | An unannounced dialog in the tree is worse than none.            |
 | Placement             | logical                   | Mirrors in RTL without a second prop.                            |
 | `onClose`/`onDismiss` | both, with a reason       | A dismissal and a reset are different facts.                     |
@@ -145,9 +145,9 @@ that is not there is worse than announcing nothing.
 | `Escape` | `onClose("escape")`. Composed — `preventDefault()` opts out. |
 | `Enter`  | The platform's, for whatever control has focus.              |
 
-Escape is handled on the panel rather than on `document`, so a consumer's own `onKeyDown` can
-`preventDefault()` to keep the drawer open — the library-wide rule, and the only order in which
-`preventDefault()` means anything.
+A modal drawer answers Escape wherever focus is. A non-modal one answers only while focus is inside it, so
+it does not take the key from the page. Either way `preventDefault()` in your own `onKeyDown` keeps the
+drawer open, and a surface opened from the drawer, such as a `Select` list, closes first.
 
 ## CSS contract
 
@@ -230,8 +230,8 @@ wait for it, and a `prefers-reduced-motion` user should not be the only one for 
 - **A slide-in animation.** Not implemented at all, deliberately, for the reason above. A consumer who
   needs one can add it with `transition` on their own wrapper; adding it here would mean shipping
   motion that `prefers-reduced-motion` has to undo correctly.
-- **Nested drawers.** A second `Drawer` while one is open produces two `role="dialog"` elements and two
-  focus traps. Nothing coordinates them, and the right behaviour is a product decision.
+- **Nested drawers.** A second `Drawer` over the first works: Escape and the focus trap belong to the top
+  one. Nothing shifts the one below aside, and that is a product decision.
 
 ## Styling parts
 

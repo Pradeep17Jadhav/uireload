@@ -7,6 +7,7 @@ import {
   cx,
   formatDate,
   fromISO,
+  fromISOUpper,
   glyph,
   isRenderable,
   outOfRange,
@@ -122,7 +123,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
     const generated = useSafeId("uir-range");
     const id = idProp ?? field?.id ?? generated;
     const minDate = fromISO(min);
-    const maxDate = fromISO(max);
+    const maxDate = fromISOUpper(max);
     const locked = disabled || readOnly;
 
     const [value, setValue] = useControllableState<DateRange | null>({
@@ -168,10 +169,14 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       }
       const days = daysBetween(start, end);
       if (minDays !== undefined && days < minDays) {
-        return t("dateRange.tooShort", { count: minDays });
+        return minDays === 1
+          ? t("dateRange.tooShortOne")
+          : t("dateRange.tooShort", { count: minDays });
       }
       if (maxDays !== undefined && days > maxDays) {
-        return t("dateRange.tooLong", { count: maxDays });
+        return maxDays === 1
+          ? t("dateRange.tooLongOne")
+          : t("dateRange.tooLong", { count: maxDays });
       }
       if (shouldDisableDate !== undefined) {
         const every = allowDisabledInside ? Math.max(1, days - 1) : 1;
@@ -222,7 +227,9 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       setOpen(false);
       setPending(null);
       setHovered(null);
-      (focus === "button" ? buttonRef : focus === "start" ? startRef : endRef).current?.focus();
+      (focus === "button" ? buttonRef : focus === "start" ? startRef : endRef).current?.focus({
+        preventScroll: true,
+      });
     };
     const openAt = (which: End): void => {
       if (locked) return;
@@ -362,6 +369,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
           commit(which);
         }}
         onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
+          if (event.nativeEvent.isComposing) return;
           if (event.key === "ArrowDown" && event.altKey) {
             event.preventDefault();
             openAt(which);

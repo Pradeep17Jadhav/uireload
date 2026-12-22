@@ -247,11 +247,14 @@ export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
   }
 
   /*
-   * Where the single tab stop sits. Derived, not stored: the selected member holds it,
-   * or the first member when nothing is selected yet, so Tab always has exactly one
-   * entry point into the group.
+   * Where the single tab stop sits. Derived, not stored: the selected member holds it, or the first one
+   * when nothing is selected yet. A disabled member cannot take focus, so it never holds the tab stop, or
+   * Tab would pass the whole group by.
    */
-  const anyPressed = members.some((child) => isPressed(child.props.value));
+  const canFocus = (child: ReactElement<MemberProps>): boolean =>
+    !disabled && child.props.disabled !== true;
+  const pressedAt = members.findIndex((child) => canFocus(child) && isPressed(child.props.value));
+  const tabStop = pressedAt === -1 ? members.findIndex(canFocus) : pressedAt;
 
   return (
     <div
@@ -306,7 +309,7 @@ export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
         };
 
         if (isSingle) {
-          overrides["tabIndex"] = isPressed(value) || (!anyPressed && index === 0) ? 0 : -1;
+          overrides["tabIndex"] = index === tabStop ? 0 : -1;
           overrides["onKeyDown"] = composeHandlers(handleKeyDown, child.props.onKeyDown);
         }
 

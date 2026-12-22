@@ -13,6 +13,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "uireload-test";
 
+import { FormField } from "uireload/components/form-field";
 import { Slider } from "uireload/components/slider";
 
 /** Every thumb, by role. */
@@ -690,5 +691,78 @@ describe("Slider: direction and scheme", () => {
       expect(screen.getByRole("slider", { name: "Volume" }), scheme).toBeInTheDocument();
       unmount();
     }
+  });
+});
+
+describe("Slider: pointer, grid and names", () => {
+  const press = (clientX: number, dir: "ltr" | "rtl", props = {}) => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <div dir={dir}>
+        <Slider label="Volume" defaultValue={[50]} onValueChange={onValueChange} {...props} />
+      </div>
+    );
+    const rail = container.querySelector(".uir-slider__rail") as HTMLElement;
+    rail.getBoundingClientRect = () => new DOMRect(0, 0, 200, 4);
+    const event = new MouseEvent("pointerdown", { bubbles: true, cancelable: true, clientX });
+    fireEvent(rail, event);
+    return { onValueChange, rail };
+  };
+
+  it("measures from the right edge in a right-to-left page", () => {
+    expect(press(50, "ltr").onValueChange).toHaveBeenLastCalledWith([25]);
+    expect(press(50, "rtl").onValueChange).toHaveBeenLastCalledWith([75]);
+  });
+
+  it("does not report the same value again while a drag stays on one step", () => {
+    const { onValueChange, rail } = press(100, "ltr", { step: 10 });
+    fireEvent(rail, new MouseEvent("pointermove", { bubbles: true, clientX: 102 }));
+    expect(onValueChange).not.toHaveBeenCalled();
+    fireEvent(rail, new MouseEvent("pointermove", { bubbles: true, clientX: 122 }));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith([60]);
+  });
+
+  it("keeps a value between steps with snapToStep off", () => {
+    render(<Slider label="Volume" defaultValue={[42.5]} step={10} snapToStep={false} />);
+    expect(thumb(0)).toHaveValue("42.5");
+  });
+
+  it("writes stepped values without floating point noise", () => {
+    render(<Slider label="Opacity" defaultValue={[0.31]} step={0.1} min={0} max={1} />);
+    expect(thumb(0)).toHaveValue("0.3");
+    expect(screen.getByText("0.3")).toBeInTheDocument();
+  });
+
+  it("reads an empty value as one thumb at the minimum", () => {
+    render(<Slider label="Volume" value={[]} min={5} />);
+    expect(thumbs()).toHaveLength(1);
+    expect(thumb(0)).toHaveValue("5");
+  });
+
+  it("restores on Escape the value the thumb had when it was reached", async () => {
+    const user = userEvent.setup();
+    render(<Slider label="Volume" defaultValue={[50]} step={5} />);
+    await user.tab();
+    await user.keyboard("{ArrowRight}");
+    await user.tab();
+    await user.tab({ shift: true });
+    await user.keyboard("{ArrowRight}{Escape}");
+    expect(thumb(0)).toHaveValue("55");
+  });
+});
+
+describe("Slider: in a FormField", () => {
+  it("takes the field's description and disabled state, and answers its label", () => {
+    render(
+      <FormField label="Price" helperText="Per night" disabled>
+        <Slider label="Nightly price" defaultValue={[20, 70]} />
+      </FormField>
+    );
+    expect(thumbs()).toHaveLength(2);
+    for (const each of thumbs()) {
+      expect(each).toHaveAccessibleDescription("Per night");
+      expect(each).toBeDisabled();
+    }
+    expect(screen.getByText("Price").closest("label")).toHaveAttribute("for", thumb(0).id);
   });
 });

@@ -29,17 +29,25 @@ A secondary component, built on `List` and `Text`.
 
 ### Default
 
+One tick per line, for what a plan or a product includes.
+
 <Canvas of={CheckListStories.Default} />
 
 ### With descriptions
+
+An item can have a `description` for a second line. With `columns={2}` a longer list takes less height.
 
 <Canvas of={CheckListStories.WithDescriptions} />
 
 ### Horizontal
 
+`orientation="horizontal"` puts short points on one line, such as the small print under a button.
+
 <Canvas of={CheckListStories.Horizontal} />
 
 ### Custom icon
+
+`icon` replaces the tick and `tone` colours it, for a list that is not about what is included.
 
 <Canvas of={CheckListStories.CustomIcon} />
 

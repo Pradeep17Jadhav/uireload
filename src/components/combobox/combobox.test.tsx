@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -169,5 +169,29 @@ describe("Combobox", () => {
     render(<Combobox id="f" label="Fruit" options={FRUIT} disabled />);
     expect(input()).toBeDisabled();
     expect(screen.queryByRole("listbox")).toBeNull();
+  });
+});
+
+describe("Combobox: composition and empty results", () => {
+  const CITIES: ComboboxOption[] = [
+    { value: "p", label: "Pune" },
+    { value: "d", label: "Delhi" },
+  ];
+
+  it("ignores Enter while an input method is composing", async () => {
+    const onChange = vi.fn();
+    render(<Combobox label="City" options={CITIES} onChange={onChange} />);
+    const input = screen.getByRole("combobox", { name: "City" });
+    await userEvent.type(input, "Pu");
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("says that nothing matched outside the listbox, which may hold only options", async () => {
+    render(<Combobox label="City" options={CITIES} />);
+    await userEvent.type(screen.getByRole("combobox", { name: "City" }), "zzz");
+    const statuses = screen.getAllByRole("status");
+    expect(statuses.some((status) => status.textContent !== "")).toBe(true);
+    for (const status of statuses) expect(status.closest('[role="listbox"]')).toBeNull();
   });
 });

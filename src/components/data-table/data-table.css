@@ -110,9 +110,13 @@
     background-color: var(--uir-data-table-detail-fill, var(--uir-surface-sunken));
   }
 
-  /* Sticky cells need a fill of their own, or the columns behind them show through. */
+  /*
+   * Sticky cells need a fill of their own, or the columns behind them show through. That fill also covers
+   * the row's own colour, which `Table` hands down as `--_row`, so the cell paints it over the fill.
+   */
   .uir-data-table__cell[data-sticky] {
     background-color: var(--uir-surface-raised);
+    background-image: linear-gradient(var(--_row, transparent), var(--_row, transparent));
     border-inline-end: var(--uir-border-width) solid var(--uir-border);
     inset-inline-start: 0;
     position: sticky;

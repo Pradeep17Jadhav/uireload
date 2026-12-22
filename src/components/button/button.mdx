@@ -33,37 +33,55 @@ A button can be disabled, loading, full width, or rendered as another element:
 
 ### Default
 
+The button as most pages use it: `outline`, at medium size.
+
 <Canvas of={ButtonStories.Default} />
 
 ### Variants
+
+`variant` sets how much a button stands out. Use `ghost` for minor actions, `outline` for most, and `solid` for the one main action on the screen.
 
 <Canvas of={ButtonStories.Variants} />
 
 ### Tones
 
+`tone` says what kind of action it is, such as `danger` for deleting. Every tone works with every variant.
+
 <Canvas of={ButtonStories.Tones} />
 
 ### Sizes
+
+`md` fits most forms and pages. Use `sm` in toolbars and tables, and `lg` for the main action of a page.
 
 <Canvas of={ButtonStories.Sizes} />
 
 ### With icons
 
+An icon helps people recognise the action faster. Put it before the label with `startIcon`, or after it with `endIcon` when it points onward.
+
 <Canvas of={ButtonStories.WithIcons} />
 
 ### Disabled
+
+Use `disabled` when the action is not available yet. Tab skips the button, so say nearby what is missing.
 
 <Canvas of={ButtonStories.Disabled} />
 
 ### Loading
 
+Set `loading` while the action runs. The button cannot be pressed twice, and it keeps its width so nothing around it moves.
+
 <Canvas of={ButtonStories.Loading} />
 
 ### Full width
 
+`fullWidth` stretches the button across its container, which suits phones and narrow forms.
+
 <Canvas of={ButtonStories.FullWidth} />
 
 ### Long label
+
+A label that does not fit is cut with an ellipsis instead of wrapping. Keep labels to a word or two where you can.
 
 <Canvas of={ButtonStories.LongLabel} />
 

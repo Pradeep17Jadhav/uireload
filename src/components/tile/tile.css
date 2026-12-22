@@ -68,9 +68,9 @@
    * inside it looks like a border, not a header. Padding the parts instead means the root's padding
    * stays zero and each part owns its own inset.
    */
-  .uir-tile[data-padding="none"] .uir-tile__header,
-  .uir-tile[data-padding="none"] .uir-tile__footer,
-  .uir-tile[data-padding="none"] .uir-tile__body {
+  .uir-tile[data-padding="none"] > .uir-tile__header,
+  .uir-tile[data-padding="none"] > .uir-tile__footer,
+  .uir-tile[data-padding="none"] > .uir-tile__body {
     padding: 0;
   }
 
@@ -99,7 +99,7 @@
    * A separator the same width as the border keeps the tile looking like one object instead of three
    * stacked boxes.
    */
-  .uir-tile[data-has-header][data-has-footer] .uir-tile__body {
+  .uir-tile[data-has-header][data-has-footer] > .uir-tile__body {
     padding-block: var(--uir-tile-pad);
   }
 
@@ -165,7 +165,7 @@
   }
 
   .uir-tile[data-radius="none"] {
-    --uir-tile-radius: 0;
+    --uir-tile-radius: 0px;
   }
 
   .uir-tile[data-radius="sm"] {
@@ -225,7 +225,8 @@
     border-start-end-radius: var(--uir-tile-edge-width);
     content: "";
     inline-size: var(--uir-tile-edge-width);
-    inset-block: var(--uir-space-14);
+    /* Never shorter than the corner, or the bar would stand clear of a curve larger than its inset. */
+    inset-block: max(var(--uir-space-14), var(--uir-tile-radius));
     inset-inline-start: calc(-1 * var(--uir-control-border-width));
     position: absolute;
   }

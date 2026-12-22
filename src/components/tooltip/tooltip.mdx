@@ -44,37 +44,55 @@ The surface stays in the DOM at all times with `role="tooltip"` and `hidden` whe
 
 ### Default
 
+A few words about a control, shown when people point at it or focus it. Do not put anything there that they need to finish a task.
+
 <Canvas of={TooltipStories.Default} />
 
 ### On non-focusable content
+
+A tooltip can also sit on a word in a text. It can be reached with Tab, so it works without a mouse.
 
 <Canvas of={TooltipStories.OnNonFocusable} />
 
 ### As the accessible label
 
+With `describe="label"` the tooltip is the name that screen readers use. Use it for a button that has only an icon.
+
 <Canvas of={TooltipStories.AsLabel} />
 
 ### Always open
+
+`open` keeps the tooltip in view, whatever the pointer does.
 
 <Canvas of={TooltipStories.AlwaysOpen} />
 
 ### Placements
 
+The tooltip opens on the side you ask for, and moves to the opposite side when there is no room.
+
 <Canvas of={TooltipStories.Placements} />
 
 ### Zero delay
+
+`delay={0}` shows it at once. Move the pointer along the row to see why the default waits a moment.
 
 <Canvas of={TooltipStories.ZeroDelay} />
 
 ### Controlled by state
 
+Your code decides when the tooltip shows, with `open` and `onOpenChange`.
+
 <Canvas of={TooltipStories.ControlledByState} />
 
 ### Long text
 
+Long text wraps in a narrow column. If you need more than a sentence, use a `Popover`.
+
 <Canvas of={TooltipStories.LongText} />
 
 ### No label
+
+Without a `label` there is nothing to show, so no tooltip appears.
 
 <Canvas of={TooltipStories.NoLabel} />
 

@@ -49,6 +49,9 @@ So `alt=""` is not a missing alt, it is the correct declaration that the image c
 **because the name is already visible beside it**. That is precisely what the consumer declared by
 passing it, so the initials are not rendered either.
 
+When the image fails, or there is no `src`, the initials take its place and its name: they get
+`role="img"` with the `alt` text, so a screen reader still says "Ada Lovelace" and not "AL".
+
 ## `interactive` changes the element, and that is the point
 
 A `<div>` with a click handler gets none of this for free: no tab stop, no Space or Enter, no focus

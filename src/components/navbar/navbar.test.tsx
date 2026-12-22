@@ -541,3 +541,10 @@ describe("Navbar: linkComponent", () => {
     expect(onNavigate).toHaveBeenCalledWith("home");
   });
 });
+
+describe("Navbar: name", () => {
+  it("uses the aria-label it is given", () => {
+    render(<Navbar items={[]} aria-label="Account" />);
+    expect(screen.getByRole("navigation", { name: "Account" })).toBeInTheDocument();
+  });
+});

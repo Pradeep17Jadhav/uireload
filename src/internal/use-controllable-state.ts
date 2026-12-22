@@ -22,6 +22,7 @@
 import {
   useCallback,
   useEffect,
+  useReducer,
   useRef,
   useState,
   type Dispatch,
@@ -70,6 +71,11 @@ export function useControllableState<T>({
   const resolvedRef = useRef(resolved);
   resolvedRef.current = resolved;
 
+  const isControlledRef = useRef(isControlled);
+  isControlledRef.current = isControlled;
+
+  const [, rerender] = useReducer((count: number) => count + 1, 0);
+
   /*
    * Controlled -> uncontrolled is the one transition that needs an effect. The last
    * controlled value becomes the uncontrolled value, so releasing control does not
@@ -88,26 +94,24 @@ export function useControllableState<T>({
     wasControlledRef.current = isControlled;
   }, [isControlled]);
 
-  const setValue = useCallback<Dispatch<SetStateAction<T>>>(
-    (action) => {
-      const current = resolvedRef.current;
-      const next = isUpdater(action) ? action(current) : action;
+  const setValue = useCallback<Dispatch<SetStateAction<T>>>((action) => {
+    const current = resolvedRef.current;
+    const next = isUpdater(action) ? action(current) : action;
 
-      if (Object.is(next, current)) return;
+    if (Object.is(next, current)) return;
 
-      resolvedRef.current = next;
+    resolvedRef.current = next;
 
-      // Internal state only matters while uncontrolled. A controlled component is
-      // expected to push `value` back down; when it does not, we deliberately do not
-      // fight it, so React stays the single source of truth.
-      if (value === undefined) {
-        setUncontrolled(next);
-      }
+    // Internal state only matters while uncontrolled. A controlled component is
+    // expected to push `value` back down; when it does not, we deliberately do not
+    // fight it, so React stays the single source of truth. The render puts `resolvedRef`
+    // back on the real value: a parent that refuses a change does not render, and the
+    // next attempt would otherwise look like no change and never be reported.
+    if (isControlledRef.current) rerender();
+    else setUncontrolled(next);
 
-      onChangeRef.current?.(next);
-    },
-    [value]
-  );
+    onChangeRef.current?.(next);
+  }, []);
 
   return [resolved, setValue];
 }

@@ -52,6 +52,9 @@
 
   .uir-toggle-button-group[data-orientation="horizontal"] {
     flex-direction: row;
+    /* Onto a second line rather than past the edge of a narrow screen. */
+    flex-wrap: wrap;
+    max-inline-size: 100%;
   }
 
   .uir-toggle-button-group[data-orientation="vertical"] {

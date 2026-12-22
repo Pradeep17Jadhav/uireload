@@ -60,37 +60,55 @@ A group is `{ group: true, label, textValue?, options }` and renders as a `role=
 
 ### Default
 
+Pick one option from a list. Use it when there are more options than fit comfortably as radio buttons.
+
 <Canvas of={SelectStories.Default} />
 
 ### Grouped options
+
+Headings split a long list into groups, so that people find the right part first.
 
 <Canvas of={SelectStories.WithGroups} />
 
 ### Disabled options
 
+An option that cannot be chosen is skipped by the mouse and the keyboard. Say why in `helperText`.
+
 <Canvas of={SelectStories.WithDisabledOptions} />
 
 ### Invalid
+
+`invalid` marks the field in red, and `helperText` says how to fix it. Always use the two together.
 
 <Canvas of={SelectStories.Invalid} />
 
 ### Variants and tones
 
+`outline` matches the other fields in a form. Use `ghost` or `soft` in a toolbar, where a border would be too heavy.
+
 <Canvas of={SelectStories.VariantsAndTones} />
 
 ### Disabled
+
+A disabled select keeps its value in view but does not open. Tell people who can change it.
 
 <Canvas of={SelectStories.Disabled} />
 
 ### In a form
 
+Give it a `name` and the chosen value is sent with the form, as with any other field.
+
 <Canvas of={SelectStories.InAForm} />
 
 ### Typeahead
 
+Focus the field and start typing: the first match is chosen without opening the list.
+
 <Canvas of={SelectStories.Typeahead} />
 
 ### Multiple
+
+`multiple` lets people pick several options, and the list stays open while they do. For a long list, use a `MultiCombobox`.
 
 <Canvas of={SelectStories.Multiple} />
 
@@ -107,7 +125,7 @@ A group is `{ group: true, label, textValue?, options }` and renders as a `role=
 - `Escape` — closes without committing and restores the highlight to the selected option.
 - `Tab` — closes the list; focus is not prevented, so it continues to the next control.
 - `F4`, `Alt` + `ArrowUp` / `Alt` + `ArrowDown` — toggles the list.
-- A printable character — typeahead selects the first matching option without opening the list.
+- A printable character — while the list is closed, typeahead selects the first matching option without opening it. While it is open, only the highlight moves, and the same letter again goes to the next match.
 - `PageUp` / `PageDown` and `Alt` + `Home` / `Alt` + `End` are not implemented.
 
 ## Styling

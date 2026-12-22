@@ -412,6 +412,8 @@ export const Multiple: Story = {
 
 /** Rich options: a leading icon per option and a custom trigger rendering. */
 export const RichOptions: Story = {
+  // Storybook's printer follows the icon elements in `options` for ever, so show the source as written.
+  parameters: { docs: { source: { type: "code" } } },
   render: (args) => (
     <div style={{ maxWidth: "24rem", padding: "2rem" }}>
       <SingleSelect

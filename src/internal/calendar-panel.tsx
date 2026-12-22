@@ -165,6 +165,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
   const fullDate = useMemo(
     () =>
       new Intl.DateTimeFormat(locale, {
+        calendar: "gregory",
         weekday: "long",
         day: "numeric",
         month: "long",
@@ -233,38 +234,39 @@ export function CalendarPanel(props: CalendarPanelProps) {
 
   const rtl = () => readDirection(rootRef.current) === "rtl";
 
-  const onDayKey = (event: KeyboardEvent<HTMLElement>) => {
+  /* From the day that has focus, which a click on a day that cannot be chosen moves off the cursor. */
+  const onDayKey = (event: KeyboardEvent<HTMLElement>, from: Date) => {
     const flip = rtl() ? -1 : 1;
     let next: Date | null = null;
     switch (event.key) {
       case "ArrowLeft":
-        next = addDays(cursor, -flip);
+        next = addDays(from, -flip);
         break;
       case "ArrowRight":
-        next = addDays(cursor, flip);
+        next = addDays(from, flip);
         break;
       case "ArrowUp":
-        next = addDays(cursor, -7);
+        next = addDays(from, -7);
         break;
       case "ArrowDown":
-        next = addDays(cursor, 7);
+        next = addDays(from, 7);
         break;
       case "Home":
-        next = addDays(cursor, -((cursor.getUTCDay() - weekStartsOn + 7) % 7));
+        next = addDays(from, -((from.getUTCDay() - weekStartsOn + 7) % 7));
         break;
       case "End":
-        next = addDays(cursor, 6 - ((cursor.getUTCDay() - weekStartsOn + 7) % 7));
+        next = addDays(from, 6 - ((from.getUTCDay() - weekStartsOn + 7) % 7));
         break;
       case "PageUp":
-        next = addMonths(cursor, event.shiftKey ? -12 : -1);
+        next = addMonths(from, event.shiftKey ? -12 : -1);
         break;
       case "PageDown":
-        next = addMonths(cursor, event.shiftKey ? 12 : 1);
+        next = addMonths(from, event.shiftKey ? 12 : 1);
         break;
       case "Enter":
       case " ":
         event.preventDefault();
-        pickDay(cursor);
+        pickDay(from);
         return;
       default:
         return;
@@ -368,9 +370,8 @@ export function CalendarPanel(props: CalendarPanelProps) {
       for (let day = 0; day < 7; day += 1) row.push(addDays(start, week * 7 + day));
       rows.push(row);
     }
-    // Drop a sixth row that is entirely next month.
-    const last = rows[5];
-    if (last?.[0] !== undefined && last[0].getUTCMonth() !== shownMonth) rows.pop();
+    // Drop the rows that are entirely next month: the sixth, and the fifth of a February that fits in four.
+    while (rows.length > 1 && rows.at(-1)?.[0]?.getUTCMonth() !== shownMonth) rows.pop();
     return rows;
   };
 
@@ -447,7 +448,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
                     data-outside={outside ? "" : undefined}
                     data-disabled={disabled ? "" : undefined}
                     onClick={() => pickDay(date)}
-                    onKeyDown={onDayKey}
+                    onKeyDown={(event) => onDayKey(event, date)}
                     onPointerEnter={onDayHover === undefined ? undefined : () => onDayHover(date)}
                     onFocus={onDayHover === undefined ? undefined : () => onDayHover(date)}
                   >

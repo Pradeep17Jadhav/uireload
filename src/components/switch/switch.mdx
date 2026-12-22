@@ -47,37 +47,55 @@ Calling `preventDefault()` on `onChange` does not veto the switch: your handler 
 
 ### Default
 
+Turns one setting on or off, and it applies at once. In a form with a save button, use a `Checkbox`.
+
 <Canvas of={SwitchStories.Default} />
 
 ### Controlled
+
+Your code holds the value and passes it as `checked`. This example never updates it, so the switch stays on.
 
 <Canvas of={SwitchStories.Controlled} />
 
 ### Sizes
 
+Choose the size that matches the text and the controls around it.
+
 <Canvas of={SwitchStories.Sizes} />
 
 ### Tones
+
+The tone shows only while the switch is on. `primary` suits most settings.
 
 <Canvas of={SwitchStories.Tones} />
 
 ### Label before the control
 
+`labelPosition="start"` puts the label first, for a settings page with all switches lined up at the end.
+
 <Canvas of={SwitchStories.LabelBefore} />
 
 ### Controlled and declined
+
+To show a setting that people cannot change, control `checked` and ignore the change. The switch can still be focused and read.
 
 <Canvas of={SwitchStories.ControlledAndDeclined} />
 
 ### Disabled
 
+A disabled switch shows its value, but cannot be reached or changed. Say why, as the label does here.
+
 <Canvas of={SwitchStories.Disabled} />
 
 ### Required
 
+`required` marks a switch that has to be turned on before the form can be sent.
+
 <Canvas of={SwitchStories.Required} />
 
 ### Settings group
+
+Several settings in one list. Give each a short label that says what is on when the switch is on.
 
 <Canvas of={SwitchStories.SettingsGroup} />
 

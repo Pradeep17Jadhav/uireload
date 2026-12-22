@@ -143,7 +143,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
          * A `<nav>` with no name is announced as "navigation" alongside every other `<nav>` on the
          * page, and a user moving between them by landmark has nothing to tell them apart.
          */
-        aria-label={`${noun}s`}
+        aria-label={
+          rest["aria-label"] ?? (rest["aria-labelledby"] === undefined ? `${noun}s` : undefined)
+        }
         className={cx("uir-pagination", classNames?.root, className)}
         style={style}
         data-size={size}

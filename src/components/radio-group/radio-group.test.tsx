@@ -7,6 +7,7 @@
  * wrong, or correct but exhausting to reach.
  */
 
+import { FormField } from "uireload/components/form-field";
 import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -558,5 +559,74 @@ describe("RadioGroup: direction and scheme", () => {
       expect(screen.getByRole("radiogroup", { name: "A" }), scheme).toBeInTheDocument();
       unmount();
     }
+  });
+});
+
+describe("RadioGroup: ids, clearing and fields", () => {
+  const PLANS: RadioOption[] = [
+    { value: "free", label: "Free", children: "For one person" },
+    { value: "pro", label: "Pro" },
+  ];
+  const radio = (name: string) => screen.getByRole("radio", { name });
+
+  it("ties labels and options together without an id", async () => {
+    const user = userEvent.setup();
+    render(<RadioGroup label="Plan" options={PLANS} />);
+    expect(screen.getByRole("radiogroup", { name: "Plan" })).toBeInTheDocument();
+    expect(radio("Free")).toHaveAttribute("name");
+    expect(radio("Free")).toHaveAttribute("name", radio("Pro").getAttribute("name"));
+    await user.click(screen.getByText("Pro"));
+    expect(radio("Pro")).toBeChecked();
+  });
+
+  it("reports only the new option when a clearable group changes", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <RadioGroup
+        label="Plan"
+        options={PLANS}
+        defaultValue="free"
+        clearable
+        onValueChange={onValueChange}
+      />
+    );
+    await user.click(radio("Pro"));
+    expect(onValueChange.mock.calls).toEqual([["pro"]]);
+    await user.click(radio("Pro"));
+    expect(onValueChange.mock.calls).toEqual([["pro"], [null]]);
+  });
+
+  it("stays reachable when the selected option is disabled", async () => {
+    const user = userEvent.setup();
+    render(
+      <RadioGroup
+        label="Plan"
+        options={[
+          { value: "free", label: "Free", disabled: true },
+          { value: "pro", label: "Pro" },
+        ]}
+        defaultValue="free"
+      />
+    );
+    await user.tab();
+    expect(radio("Pro")).toHaveFocus();
+  });
+
+  it("describes an option by its detail", () => {
+    render(<RadioGroup label="Plan" options={PLANS} />);
+    expect(radio("Free")).toHaveAccessibleDescription("For one person");
+  });
+
+  it("reads its name, description and state from a FormField", () => {
+    render(
+      <FormField label="Plan" helperText="Change it later" required disabled>
+        <RadioGroup options={PLANS} />
+      </FormField>
+    );
+    const group = screen.getByRole("radiogroup", { name: /Plan/ });
+    expect(group).toHaveAccessibleDescription("Change it later");
+    expect(group).toHaveAttribute("aria-required", "true");
+    expect(radio("Free")).toBeDisabled();
   });
 });

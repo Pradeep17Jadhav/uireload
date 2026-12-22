@@ -48,41 +48,61 @@ Every thumb is rendered as a real `<input type="range">`, visually hidden behind
 
 ### Default
 
+Drag the handle, or use the arrow keys, to pick a number. Use a slider when the rough position matters more than the exact value.
+
 <Canvas of={SliderStories.Default} />
 
 ### Uncontrolled
+
+With `defaultValue` the slider keeps its own value. This is enough when nothing else on the page has to react.
 
 <Canvas of={SliderStories.Uncontrolled} />
 
 ### Range
 
+Two values give two handles, for a range such as a lowest and highest price. The handles cannot pass each other.
+
 <Canvas of={SliderStories.Range} />
 
 ### With marks
+
+`marks` put labels under the track, so that people can see what the positions mean.
 
 <Canvas of={SliderStories.WithMarks} />
 
 ### Inverted track
 
+With two handles, `track="inverted"` fills the track outward from the middle, for a scale where the middle means no change. With one handle it changes nothing.
+
 <Canvas of={SliderStories.Inverted} />
 
 ### Steps
+
+`step` sets how far each move goes. Here it is 5, then a half, then no fixed step at all.
 
 <Canvas of={SliderStories.Steps} />
 
 ### Vertical
 
+`orientation="vertical"` stands the slider up, as on a volume control. The keyboard works the same way.
+
 <Canvas of={SliderStories.Vertical} />
 
 ### Value label
+
+The value above the handle can show only while the slider is in use (`auto`), always (`on`) or never (`off`).
 
 <Canvas of={SliderStories.ValueLabel} />
 
 ### Tones
 
+The tone colours the filled part of the track.
+
 <Canvas of={SliderStories.Tones} />
 
 ### Disabled
+
+A disabled slider still shows its value. Say in `helperText` why it cannot be changed.
 
 <Canvas of={SliderStories.Disabled} />
 

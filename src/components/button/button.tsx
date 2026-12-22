@@ -73,14 +73,12 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(inPr
       data-loading={loading ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
       aria-busy={loading || undefined}
-      onClick={composeHandlers(
-        (event: MouseEvent<HTMLElement>) => {
-          // A native disabled button never fires this; an anchor or a custom element does, so
-          // the activation is suppressed here, including the navigation of a disabled link.
-          if (inert) event.preventDefault();
-        },
-        onClick as ((event: MouseEvent<HTMLElement>) => void) | undefined
-      )}
+      onClick={(event: MouseEvent<HTMLElement>) => {
+        // A native disabled button never fires this; an anchor or a custom element does, so the
+        // activation is suppressed here: the navigation of a disabled link and the caller's handler.
+        if (inert) event.preventDefault();
+        else (onClick as ((event: MouseEvent<HTMLElement>) => void) | undefined)?.(event);
+      }}
       onKeyDown={composeHandlers(
         (event: KeyboardEvent<HTMLElement>) => {
           // A non-native, non-link root has no built-in keyboard activation.

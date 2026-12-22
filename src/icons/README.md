@@ -30,12 +30,12 @@ halves.
 
 ## Browsing the set
 
-Storybook shows the set as nine category shelves under **Icons/Gallery**, so no page mounts
-all 666 modules at once: Trading and charts, Finance and commerce, Arrows and navigation,
-Actions and editing, Status and feedback, Files and data, Communication and people, Media
-and devices, and Places and life. The Sizes, AccessibleNames, Large and Schemes stories show
-the size ladder, labelling, a large preview and every colour scheme. Categories are a
-browsing aid only; every icon is imported the same way, from `uireload/icons/<Name>`.
+The **Icons** page in Storybook lists every icon, with search. Click one to copy its import line. Each
+category also has its own story, which opens faster than the whole set: Trading and charts, Finance
+and commerce, Arrows and navigation, Actions and editing, Status and feedback, Files and data,
+Communication and people, Media and devices, and Places and life. The Sizes, AccessibleNames, Large
+and Schemes stories show the size ladder, labelling, a large preview and every colour scheme.
+Categories are a browsing aid only; every icon is imported the same way, from `uireload/icons/<Name>`.
 
 ## One drawing, two forms
 
@@ -808,6 +808,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Tune` | `TuneFilled` / `TuneOutlined` |
 | `Tv` | `TvFilled` / `TvOutlined` |
 | `TwoWheeler` | `MotorcycleFilled` / `MotorcycleOutlined` |
+| `UIReload` | `UIReloadLogoFilled` / `UIReloadLogoOutlined` |
 | `Undo` | `Undo` |
 | `UnfoldMore` | `ChevronsUpDown` |
 | `Update` | `History` |

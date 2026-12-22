@@ -49,9 +49,13 @@ The table renders what it is given: there is no built-in pagination, sorting log
 
 ### Default
 
+A plain table with a heading that stays in view, a column that sorts and one selected row. For sorting, pages and selection that are built in, use a `DataTable`.
+
 <Canvas of={TableStories.Default} />
 
 ### Compact
+
+`size="sm"` fits more rows on the screen. Stripes and borders help people follow a row across.
 
 <Canvas of={TableStories.Compact} />
 

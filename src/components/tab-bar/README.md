@@ -129,14 +129,14 @@ with the tab _missing_ lies about what the section contains.
 
 ## Keyboard
 
-| Key                | Behaviour                                                                 |
-| ------------------ | ------------------------------------------------------------------------- |
-| `ArrowRight` / `↓` | Next selectable tab. Focus, and selection too under automatic activation. |
-| `ArrowLeft` / `↑`  | Previous selectable tab. Wraps at both ends.                              |
-| `Home`             | First selectable tab.                                                     |
-| `End`              | Last selectable tab.                                                      |
-| `Enter` / `Space`  | Selects the focused tab.                                                  |
-| `Tab`              | Enters the strip at its one tab stop; the panel is the next stop.         |
+| Key                                | Behaviour                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------- |
+| `ArrowRight`, or `↓` when vertical | Next selectable tab. Focus, and selection too under automatic activation. |
+| `ArrowLeft`, or `↑` when vertical  | Previous selectable tab. Wraps at both ends.                              |
+| `Home`                             | First selectable tab.                                                     |
+| `End`                              | Last selectable tab.                                                      |
+| `Enter` / `Space`                  | Selects the focused tab.                                                  |
+| `Tab`                              | Enters the strip at its one tab stop; the panel is the next stop.         |
 
 ## CSS contract
 

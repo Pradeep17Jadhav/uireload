@@ -9,16 +9,20 @@
  * centred rather than anchored and has a different keyboard contract.
  */
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Portal,
+  composeRefs,
   computeOverlayPosition,
   cx,
+  isRenderable,
+  portalDirection,
   readDirection,
   useAnchorInView,
   useControllableState,
   useDismiss,
   useFocusTrap,
+  useIsomorphicLayoutEffect,
   useRepositionOnChange,
   useScrollLock,
   type PositionedOverlay,
@@ -236,7 +240,11 @@ export function Popover(inProps: PopoverProps) {
     setSurfaceNode(node);
   }, []);
 
+  // Memoised: a ref callback with a new identity is detached and reattached on every render.
+  const surfaceRefCallback = useMemo(() => composeRefs(attachSurface, ref), [attachSurface, ref]);
+
   const [position, setPosition] = useState<PositionedOverlay>(UNMEASURED);
+  const [direction, setDirection] = useState<"ltr" | "rtl" | undefined>(undefined);
 
   /**
    * Re-measure and reposition.
@@ -288,6 +296,7 @@ export function Popover(inProps: PopoverProps) {
       surface.style.setProperty("--uir-popover-anchor-width", `${anchorRect.width}px`);
     }
 
+    setDirection(portalDirection(element, surface));
     setPosition(
       computeOverlayPosition({
         anchorRect,
@@ -314,8 +323,10 @@ export function Popover(inProps: PopoverProps) {
    * Skipped on the server: there is no layout to measure, and the unmeasured position is the
    * correct answer there anyway.
    */
-  useLayoutEffect(() => {
-    if (!open) return;
+  useIsomorphicLayoutEffect(() => {
+    // `surfaceNode` is a dependency because the surface arrives a commit after `open`, and there is
+    // nothing to measure before it does.
+    if (!open || surfaceNode === null) return;
 
     const node = resolveAnchor(anchor);
     anchorRef.current = isPositionSource(node) ? node : null;
@@ -325,9 +336,7 @@ export function Popover(inProps: PopoverProps) {
     anchorElementRef.current = asElement(anchorRef.current);
 
     measure();
-  }, [anchor, measure, open]);
-
-  /* ---- Repositioning ------------------------------------------------- */
+  }, [anchor, measure, open, surfaceNode]);
 
   /* ---- Repositioning ------------------------------------------------- */
 
@@ -343,29 +352,35 @@ export function Popover(inProps: PopoverProps) {
   useScrollLock(open && modal);
 
   /*
-   * A ref object built from `surfaceNode` rather than `surfaceRef`, so `useFocusTrap`'s effect
-   * re-runs when the node actually appears. Its dependency is the ref *identity*, and a ref
-   * whose `.current` changes in place produces no new identity — so passing `surfaceRef`
-   * directly meant the trap activated against a null container and never looked again.
+   * A new ref object for each node rather than `surfaceRef`, so `useFocusTrap`'s effect re-runs when the
+   * node appears. Its dependency is the ref *identity*, and a ref whose `.current` changes in place
+   * produces no new identity.
    */
-  const trapContainerRef = useRef<HTMLDivElement | null>(surfaceNode);
-  trapContainerRef.current = surfaceNode;
+  const trapContainerRef = useMemo(() => ({ current: surfaceNode }), [surfaceNode]);
 
   useFocusTrap({
-    active: open && modal && autoFocus && surfaceNode !== null,
+    active: open && modal,
     containerRef: trapContainerRef,
-    // Only restore focus for a modal surface: a non-modal one never took focus, so restoring it
-    // would move it somewhere it was never asked to go.
-    restoreFocus: modal && restoreFocus,
+    initialFocus: autoFocus ? undefined : false,
+    restoreFocus,
   });
 
   useDismiss({
     active: open,
     onDismiss: (reason) => {
+      /*
+       * Focus that is inside a non-modal surface would fall to the page when the surface goes. Escape
+       * takes it back to the anchor. An outside press moves focus by itself, to whatever was pressed.
+       */
+      const active = surfaceRef.current?.ownerDocument.activeElement ?? null;
+      if (reason === "escape" && !modal && restoreFocus && surfaceRef.current?.contains(active)) {
+        (anchorElementRef.current as HTMLElement | null)?.focus?.({ preventScroll: true });
+      }
       setOpen(false);
       onClose?.(reason);
     },
     containerRef: surfaceRef,
+    modal,
     // A press on the anchor must not count as an outside press, or clicking a trigger while
     // its popover is open closes it and the click immediately reopens it.
     ignoreRef: anchorElementRef,
@@ -381,7 +396,7 @@ export function Popover(inProps: PopoverProps) {
    * technology falls back to nothing — which is worse than having no `aria-labelledby` at all,
    * because the `aria-label` is then suppressed in favour of a dangling reference.
    */
-  const titleId = title !== undefined ? `${id ?? generatedId}-title` : undefined;
+  const titleId = isRenderable(title) ? `${id ?? generatedId}-title` : undefined;
 
   /*
    * The surface's accessible name, and the reason it is resolved here rather than inline.
@@ -402,13 +417,13 @@ export function Popover(inProps: PopoverProps) {
 
   useEffect(() => {
     if (process.env.NODE_ENV === "production" || !open) return;
-    if (title !== undefined || label !== undefined) return;
+    if (labelledBy !== undefined || accessibleName !== undefined) return;
 
     console.warn(
       "Popover: no accessible name. Pass `title` (rendered as a visible heading) or `label`. " +
         'A `role="dialog"` with no name is announced as "dialog" and nothing else.'
     );
-  }, [label, open, title]);
+  }, [accessibleName, labelledBy, open]);
 
   /*
    * Nothing is rendered when closed. Not `display: none`, not an empty portal: a surface in the
@@ -431,7 +446,8 @@ export function Popover(inProps: PopoverProps) {
 
       <div
         {...rest}
-        ref={attachSurface}
+        ref={surfaceRefCallback}
+        dir={rest.dir ?? direction}
         id={id}
         className={cx("uir-popover", classNames?.root, className)}
         style={{
@@ -460,11 +476,16 @@ export function Popover(inProps: PopoverProps) {
           <span
             className={cx("uir-popover__arrow", classNames?.["arrow"])}
             aria-hidden="true"
-            style={{ insetInlineStart: `${position.arrowStartPercent}%` }}
+            // Physical, like the coordinates above: the percentage is measured from the left or top edge.
+            style={
+              position.placement === "top" || position.placement === "bottom"
+                ? { left: `${position.arrowStartPercent}%` }
+                : { top: `${position.arrowStartPercent}%` }
+            }
           />
         ) : null}
 
-        {header !== undefined ? (
+        {isRenderable(header) ? (
           <div className={cx("uir-popover__header", classNames?.["header"])}>{header}</div>
         ) : null}
 
@@ -478,7 +499,7 @@ export function Popover(inProps: PopoverProps) {
 
         <div className={cx("uir-popover__content", classNames?.["content"])}>{children}</div>
 
-        {footer !== undefined ? (
+        {isRenderable(footer) ? (
           <div className={cx("uir-popover__footer", classNames?.["footer"])}>{footer}</div>
         ) : null}
       </div>

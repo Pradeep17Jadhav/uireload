@@ -29,37 +29,55 @@ Visited styling is left to the platform: a page cannot override `:visited` for p
 
 ### Default
 
+A link to another page. It is a real `<a>`, so opening it in a new tab or copying its address works as people expect.
+
 <Canvas of={LinkStories.Default} />
 
 ### Underlines
+
+`inline` is easiest to spot in a text. Use `hover` or `none` only where it is already clear that something is a link, such as a menu.
 
 <Canvas of={LinkStories.Underlines} />
 
 ### External
 
+`external` adds an arrow, so people know that they are about to leave your site.
+
 <Canvas of={LinkStories.External} />
 
 ### Opens in a new tab
+
+Use `target="_blank"` with care, and set `rel="noopener"` with it. The arrow warns people that a new page will open.
 
 <Canvas of={LinkStories.NewTab} />
 
 ### Without an href
 
+Leave `href` out while the address is not known yet. The text stays, but it is not a link and Tab skips it.
+
 <Canvas of={LinkStories.WithoutHref} />
 
 ### With an end icon
+
+`endIcon` puts a small icon after the text. Screen readers skip it, so the text has to be clear without it.
 
 <Canvas of={LinkStories.WithEndIcon} />
 
 ### Disabled
 
+A disabled link does not open, but it can still be reached with Tab and is announced as unavailable.
+
 <Canvas of={LinkStories.Disabled} />
 
 ### Tones
 
+`primary` is right for most links. Use `neutral` where a coloured link would draw too much attention.
+
 <Canvas of={LinkStories.Tones} />
 
 ### Sizes
+
+Match the size to the text around the link.
 
 <Canvas of={LinkStories.Sizes} />
 

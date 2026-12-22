@@ -51,37 +51,55 @@ A surface positioned against an anchor for supplementary content, a small form o
 
 ### Default
 
+A small panel beside the button that opened it, for extra details. The page can still be used while it is open.
+
 <Canvas of={PopoverStories.Default} />
 
 ### Controlled
+
+Keep the open state yourself when other parts of the page need to open or close the popover.
 
 <Canvas of={PopoverStories.Controlled} />
 
 ### Modal
 
+`modal` keeps the focus inside and blocks the page. Use it for a short question that needs an answer.
+
 <Canvas of={PopoverStories.Modal} />
 
 ### Placements
+
+The popover opens on the side you ask for, and moves to the opposite side when there is no room.
 
 <Canvas of={PopoverStories.Placements} />
 
 ### Stretched
 
+`align="stretch"` makes the popover at least as wide as its button, which suits a list of options.
+
 <Canvas of={PopoverStories.Stretched} />
 
 ### With header and footer
+
+A small form with its buttons in `footer`. For more than a few fields, use a `Dialog`.
 
 <Canvas of={PopoverStories.WithHeaderAndFooter} />
 
 ### Tones
 
+`tone` colours the border, to say what kind of message it is.
+
 <Canvas of={PopoverStories.Tones} />
 
 ### Virtual anchor
 
+Point the popover at a position instead of an element, such as a point on a chart or a pin on a map.
+
 <Canvas of={PopoverStories.VirtualAnchor} />
 
 ### Requires an explicit decision
+
+Escape and clicks outside are turned off here, so one of the buttons has to be pressed. Use this only when closing would lose work.
 
 <Canvas of={PopoverStories.RequiresAnExplicitDecision} />
 

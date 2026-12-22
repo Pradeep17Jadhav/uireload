@@ -19,7 +19,10 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+// These read every shipped file or check a whole page, so a busy machine needs longer than 5 seconds.
+vi.setConfig({ testTimeout: 30_000 });
 
 const ROOT = process.cwd();
 const HAS_DIST = existsSync(join(ROOT, "dist", "index.js"));

@@ -47,37 +47,55 @@ The stepper is controlled: `active` is the zero-based index of the current step 
 
 ### Default
 
+Shows how far someone is in a task with several steps. They can go back to an earlier step, but not skip ahead.
+
 <Canvas of={StepperStories.Default} />
 
 ### Non-linear navigation
+
+`navigation="non-linear"` lets people open any step. Use it when the steps do not depend on each other.
 
 <Canvas of={StepperStories.NonLinear} />
 
 ### Vertical
 
+`orientation="vertical"` suits a sidebar, or steps with longer labels.
+
 <Canvas of={StepperStories.Vertical} />
 
 ### Label beside marker
+
+`labelPlacement="inline-end"` puts each label beside its number, which takes less height.
 
 <Canvas of={StepperStories.LabelBesideMarker} />
 
 ### Optional, completed and error states
 
+A finished step, one that may be skipped, and a last one with a problem to fix.
+
 <Canvas of={StepperStories.WithOptionalAndError} />
 
 ### Error state
+
+Mark a step with `tone="danger"` and say what is wrong in `errorText`. Screen readers read it with the step.
 
 <Canvas of={StepperStories.ErrorState} />
 
 ### Locked step
 
+`disabled` on a step keeps people from opening it. Use the `description` to say what has to happen first.
+
 <Canvas of={StepperStories.LockedStep} />
 
 ### With content
 
+`showContent` puts the content of the current step below the strip, so the whole task fits on one page.
+
 <Canvas of={StepperStories.WithContent} />
 
 ### Disabled
+
+With `disabled` the whole strip can be read but not used, for example while the last step is being sent.
 
 <Canvas of={StepperStories.Disabled} />
 
@@ -107,12 +125,12 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `text` — `.uir-stepper__text` — the label and description wrapper.
 - `label` — `.uir-stepper__label` — the step label.
 - `description` — `.uir-stepper__description` — the step description.
-- `optional` — `.uir-stepper__optional` — the dashed optional ring, `aria-hidden`.
+- `optional` — `.uir-stepper__optional` — the dashed optional ring, with a hidden "Optional".
 - `error` — `.uir-stepper__error` — the described error text.
 - `content` — `.uir-stepper__content` — rendered when `showContent` is set.
 - `status` — `.uir-stepper__status` — the visually hidden live region.
 
-State is exposed on the root as `data-orientation`, `data-navigation`, `data-label-placement`, `data-disabled` and `data-has-content`. Each step exposes `data-state` (`completed`, `current` or `upcoming`), `data-optional`, `data-tone` and `data-actionable`; the marker also carries `data-state`.
+State is exposed on the root as `data-orientation`, `data-navigation`, `data-label-placement`, `data-disabled` and `data-has-content`. Each step exposes `data-state` (`completed`, `current` or `upcoming`), `data-optional`, `data-tone` and `data-actionable`; the marker also carries `data-state` and `data-tone`.
 
 ```text
 .uir-stepper            the root; data-orientation, data-navigation,
@@ -126,7 +144,7 @@ State is exposed on the root as `data-orientation`, `data-navigation`, `data-lab
 .uir-stepper__text      the label and description
 .uir-stepper__label     the step label
 .uir-stepper__description  the description
-.uir-stepper__optional  a dashed ring, aria-hidden
+.uir-stepper__optional  a dashed ring, with a hidden "Optional"
 .uir-stepper__error     the described error text
 .uir-stepper__content   rendered when showContent
 .uir-stepper__status    the live region, visually hidden
@@ -152,7 +170,7 @@ The strip is a grid with one equal column per step, which keeps every connector 
 - Actionable headers get an `aria-label` built from the visible label, such as "Step 3: Billing". A non-string `label` falls back to the step number alone.
 - `errorText` is linked to its step header with `aria-describedby`, using per-instance ids so two steppers on one page cannot collide. An unreachable step's error is still rendered and readable.
 - A `role="status"` live region reading "Step 3 of 4" is always present when `announcePosition` is enabled.
-- Markers and the optional ring are `aria-hidden`.
+- Markers are `aria-hidden`. An optional step says so, in its name or its text.
 - Unreachable steps are not focusable, so `Tab` never lands on something inert.
 - `disabled` removes every button instead of marking headers unavailable, so the wizard's structure stays readable.
 - In forced-colors mode completed and current markers use `Highlight` and `HighlightText`, the connector uses `CanvasText`, and an errored marker switches to `LinkText` with a dashed ring rather than relying on hue alone.

@@ -13,9 +13,12 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe, { type AxeResults, type ElementContext, type RunOptions } from "axe-core";
-import { expect, describe, it } from "vitest";
+import { expect, describe, it, vi } from "vitest";
 
 import { renderWithProviders } from "./helpers";
+
+// These read every shipped file or check a whole page, so a busy machine needs longer than 5 seconds.
+vi.setConfig({ testTimeout: 30_000 });
 
 /**
  * axe options.

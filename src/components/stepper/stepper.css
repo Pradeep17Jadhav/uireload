@@ -257,6 +257,33 @@
     grid-row: 1;
   }
 
+  /*
+   * An error goes between the label and the marker. Below the marker it would lift this marker off the
+   * line the others sit on.
+   */
+  .uir-stepper[data-label-placement="block-start"] .uir-stepper__step:has(> .uir-stepper__error) {
+    grid-template-rows: 1fr auto var(--uir-stepper-marker);
+  }
+
+  .uir-stepper[data-label-placement="block-start"]
+    .uir-stepper__step:has(> .uir-stepper__error)
+    .uir-stepper__marker {
+    grid-row: 3;
+  }
+
+  .uir-stepper[data-label-placement="block-start"] .uir-stepper__step .uir-stepper__error {
+    grid-row: 2;
+    margin-block-start: 0;
+  }
+
+  /* Under a centred label the ring is centred too. */
+  .uir-stepper:is([data-label-placement="block-start"], [data-label-placement="block-end"])
+    .uir-stepper__step
+    .uir-stepper__optional {
+    align-self: center;
+    margin-inline-start: 0;
+  }
+
   /* Label below: the mirror image. The marker row is first, so it is pinned to the item's top. */
   .uir-stepper[data-label-placement="block-end"] .uir-stepper__step {
     grid-template-rows: var(--uir-stepper-marker) 1fr;
@@ -463,11 +490,10 @@
   /*
    * The error text.
    *
-   * Spans both grid columns so it sits under the label rather than squeezed beside the marker, and
-   * wraps rather than truncating — an error message that is cut off is worse than none.
+   * Takes the width its label has, on a row of its own, and wraps rather than truncating — an error message that is cut off is worse than none.
    */
   .uir-stepper__error {
-    color: var(--uir-danger);
+    color: var(--uir-danger-text);
     font-size: var(--uir-control-font-size-xs);
     grid-column: 1 / -1;
     line-height: var(--uir-line-height);
@@ -602,7 +628,9 @@
     .uir-stepper__strip {
     align-items: flex-start;
     display: flex;
-    gap: 0;
+    /* Steps that do not fit go to another row. Squeezed onto one, each marker covers a label. */
+    flex-wrap: wrap;
+    gap: var(--uir-space-12) 0;
   }
 
   .uir-stepper[data-orientation="horizontal"][data-label-placement="inline-end"]
@@ -644,6 +672,12 @@
   }
 
   .uir-stepper[data-label-placement="inline-end"] .uir-stepper__step {
-    gap: var(--uir-space-10);
+    column-gap: var(--uir-space-10);
+    row-gap: 0;
+  }
+
+  /* Under the label, not under the marker, where a vertical strip draws its line. */
+  .uir-stepper[data-label-placement="inline-end"] .uir-stepper__error {
+    grid-column: 2;
   }
 }

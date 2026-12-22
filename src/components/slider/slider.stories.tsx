@@ -203,7 +203,7 @@ export const Inverted: Story = {
  *   ever be at those positions, because the value and the drawing are the same number.
  * - `step={0.5}` is a fractional step, which is where floating point would show if the snapping were
  *   done by arithmetic rather than by the platform. The readout proves it: 2.5, not 2.4999999999999996.
- * - `step="any"` is the default and snaps to nothing, so a drag is continuous.
+ * - `step={null}` snaps to nothing, so a drag is continuous.
  *
  * The marks are at multiples of the step in each case, which is what makes a stepped slider usable: the
  * user can see where it will land before they let go.
@@ -234,7 +234,12 @@ export const Steps: Story = {
         step={0.5}
         valueLabelDisplay="on"
       />
-      <Slider label="No step, so a drag is continuous" defaultValue={[37]} valueLabelDisplay="on" />
+      <Slider
+        label="No step, so a drag is continuous"
+        defaultValue={[37]}
+        step={null}
+        valueLabelDisplay="on"
+      />
     </div>
   ),
 };

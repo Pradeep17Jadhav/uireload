@@ -52,37 +52,55 @@ Use the `header` (rendered above the heading) and `footer` (rendered below the c
 
 ### Default
 
+Opens over the page and keeps the focus inside until it is closed. Close it with Escape or a click outside.
+
 <Canvas of={DialogStories.Default} />
 
 ### Destructive confirmation
+
+Before something that cannot be undone, use `tone="danger"` with `urgency="alert"`. Clicking outside is turned off here, so the dialog is not lost by accident.
 
 <Canvas of={DialogStories.DestructiveConfirmation} />
 
 ### With a form
 
+A short form that does not need its own page. The buttons in `footer` stay in view when the content scrolls.
+
 <Canvas of={DialogStories.WithAForm} />
 
 ### Sizes
+
+`size` changes only the widest the dialog can be. Use `sm` for a question and `lg` for a form.
 
 <Canvas of={DialogStories.Sizes} />
 
 ### Tones
 
+`tone` colours the dialog by meaning. It does not make it urgent: that is what `urgency` is for.
+
 <Canvas of={DialogStories.Tones} />
 
 ### Non-urgent notice
+
+News that can wait. It keeps the default `urgency`, and a single button to close it.
 
 <Canvas of={DialogStories.NonUrgentNotice} />
 
 ### Requires an explicit decision
 
+Escape and clicks outside are both turned off, so one of the buttons has to be pressed. Use this rarely, for a step where closing would lose work.
+
 <Canvas of={DialogStories.RequiresAnExplicitDecision} />
 
 ### Composed from parts
 
+Build the dialog from `DialogTitle`, `DialogContent` and `DialogActions` when you need more control. Only the content scrolls.
+
 <Canvas of={DialogStories.Parts} />
 
 ### Full screen
+
+`fullScreen` covers the whole window, for a phone or for a task that needs all the space.
 
 <Canvas of={DialogStories.FullScreen} />
 

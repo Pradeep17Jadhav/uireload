@@ -37,10 +37,13 @@ function initialsFrom(name: string): string {
   if (words.length === 1) {
     const only = words[0] as string;
     // A single word that is already an abbreviation is used as-is.
-    return only.slice(0, only.length >= 2 ? 2 : 1).toUpperCase();
+    return [...only].slice(0, 2).join("").toUpperCase();
   }
 
-  return `${(words[0] as string)[0] ?? ""}${(words[words.length - 1] as string)[0] ?? ""}`.toUpperCase();
+  // Spread, not indexed: a letter outside the basic plane is two units, and half of one is a broken glyph.
+  const first = [...(words[0] as string)][0] ?? "";
+  const last = [...(words[words.length - 1] as string)][0] ?? "";
+  return `${first}${last}`.toUpperCase();
 }
 
 /**
@@ -108,6 +111,23 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
     setFailed(false);
   }, [src]);
 
+  /*
+   * An image in server-rendered markup can fail before React listens for it, and `error` does not fire
+   * again. `decode` tells a broken image from an SVG with no size of its own, which is also 0 wide.
+   */
+  const imageRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const image = imageRef.current;
+    if (image === null || !image.complete || image.naturalWidth > 0) return;
+    let live = true;
+    image.decode?.().catch(() => {
+      if (live) setFailed(true);
+    });
+    return () => {
+      live = false;
+    };
+  }, [src]);
+
   const showImage = src !== undefined && !failed;
   const text = initials ?? "";
   const imgProps = slotProps?.img;
@@ -117,6 +137,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
       {showImage ? (
         <img
           {...imgProps}
+          ref={imageRef}
           className={cx("uir-avatar__image", classNames?.["image"], imgProps?.className)}
           src={src}
           alt={alt}
@@ -128,7 +149,9 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
       ) : (
         <span
           className={cx("uir-avatar__initials", classNames?.["initials"])}
-          aria-hidden={alt === "" ? undefined : "true"}
+          /* What stands in for the picture has the picture's name: "AL" alone names nobody. */
+          role={alt === "" ? undefined : "img"}
+          aria-label={alt === "" ? undefined : alt}
         >
           {text !== "" ? (
             text

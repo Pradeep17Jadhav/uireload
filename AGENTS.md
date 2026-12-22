@@ -237,7 +237,8 @@ The mapping between the two paradigms, one line each:
 ## 5. Playbooks
 
 Five playbooks: adding a component, changing one, adding icons, the theme checklist every
-stylesheet is held to, and adding a secondary component. Each step names the file or command that does it. `DEVELOPMENT.md` has the
+stylesheet is held to, and adding a secondary component. Two checklists follow them: mistakes made
+before (5.6), and the browser check (5.7). Each step names the file or command that does it. `DEVELOPMENT.md` has the
 same workflow for people; this section is the version for agents and does not skip steps.
 
 ### 5.1 Adding a component
@@ -279,13 +280,20 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
 7. **Schemes and direction:** check the CSS works in `light`, `dark` and `high-contrast`, under both
    densities and in `dir="rtl"`; a chevron or slide that points one way needs an RTL rule.
 8. **Tests** (`thing.test.tsx`): rendering, every prop, keyboard paths, controlled and uncontrolled
-   state, ARIA, RTL, and `classNames` reaching each part. The suites in `tests/` run axe, SSR,
-   contrast and target-size checks over it automatically.
+   state, ARIA, RTL, `classNames` reaching each part, and every row of section 5.6 that applies. Your
+   stories are tests too: `tests/stories-server.test.ts` renders each one without a browser, and
+   `tests/stories-browser.test.tsx` hydrates each one and runs axe. Contrast and target size are not
+   automatic: add the component to `tests/contrast.test.ts` or `tests/target-size.test.ts` if it brings
+   a new colour pair or a small target.
 9. **Stories** (`thing.stories.tsx`): one per state that matters (every variant, tone and size,
-   disabled, invalid, loading, open), importing from `uireload/components/thing`.
+   disabled, invalid, loading, open), importing from `uireload/components/thing`. On the docs page
+   (`thing.mdx`), give each example one or two short sentences above it: what it shows and when to use it.
 10. **Render the example** from the comment, in a story or a scratch test, and look for console warnings,
     axe violations and missing parts. Compiling is not enough: rendering the examples is what exposed
     labels that were not connected and a title that did not show.
+    Then look at every story in a real browser (section 5.7). jsdom lays nothing out, so no test sees
+    an overlap, a clipped label or a page that scrolls sideways.
+
 11. **README** (`README.md` beside it): props table matching the types, parts and `classNames` keys,
     `data-*` attributes, component variables, keyboard, accessibility notes and gaps. No reference
     library names.
@@ -311,6 +319,9 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
 4. **Test the change first:** a failing test that reproduces the bug or pins the new behaviour, then
    the fix. Never loosen an existing assertion to make a change pass; if one is wrong, say why in the
    commit.
+   Read the rows of section 5.6 that match what you touch. If the bug is of a kind not listed there, look
+   for it in the other components, and add a row.
+
 5. **Update everything that describes it:** README (props, defaults, parts, variables, keyboard), the
    component's comment and its example, prop comments and `@default`s, the `.mdx` page, stories, and a CHANGELOG entry (`Fixed`, `Changed`, or `Breaking` with a
    migration note).
@@ -397,6 +408,81 @@ next is in `docs/secondary-components.md`.
    and put its stories under `Secondary components/`.
 6. **Move it from Next to Built** in `docs/secondary-components.md`. Ideas you had on the way go in Next.
 
+### 5.6 Mistakes made before
+
+A review of all 66 components found the same few mistakes again and again. Check a new component against
+every row that applies, and write a test for it. Rows marked **(tested)** fail the build by themselves, in
+`tests/component-guards.test.ts` or the story suites. The rest are yours to check.
+
+**Surfaces and focus**
+
+| Do                                                                                                                                                   | Because                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Close a surface with `useDismiss`, never with your own Escape or outside-press listener. Pass `modal` when it blocks the page. **(tested)**          | It keeps the stack of open surfaces. Without it, one Escape closed a `Dialog` and the list open inside it. |
+| Try the component inside a `Dialog` and a `Drawer`, and with a `Select` open inside it. Use the `--uir-z-index-*` layers as they are, with no `+ 1`. | Lists were drawn behind the surface they opened from.                                                      |
+| Give focus back to what opened the surface, however it closes, and move focus in once, on opening.                                                   | Focus was lost after an action, or jumped to the first control on every key typed.                         |
+| Give a portalled surface `dir={portalDirection(anchor, surface)}`.                                                                                   | A portal leaves the anchor's subtree and loses its direction.                                              |
+| Call `.focus({ preventScroll: true })`, except on an item that must scroll into view, such as a tab.                                                 | The page jumped, or a focused tab stayed out of sight.                                                     |
+| In a roving group, always leave one item in the tab order, also when the selected one is disabled, missing or arrives later.                         | The whole group could not be reached.                                                                      |
+| Handle only the arrow keys of the component's own axis, and let the others scroll.                                                                   | A horizontal `TabBar` took the up and down arrows.                                                         |
+
+**Names and descriptions**
+
+| Do                                                                                                                                                 | Because                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Let the caller's `aria-label` and `aria-labelledby` win over a built-in name, and put them on the element that has the role.                       | They were overwritten, or landed on a root with no role, where nothing reads them. |
+| Read `useFieldContext()` in every form control: id, label, description, `required`, `invalid`, `disabled`. Own props win. **(tested)**             | Five controls ignored the `FormField` around them, so they had no name.            |
+| Give words that only sighted users see (optional, an error, a chosen value) to screen readers too, as part of the name or with `aria-describedby`. | `Stepper` and `Select` showed them and announced nothing.                          |
+| Keep the name when content is swapped: an image that fails, a loading state, a collapsed label.                                                    | `Avatar` lost its name with its image.                                             |
+| Make content that is covered or loading `inert`.                                                                                                   | Links under a loading `Tile` still took focus.                                     |
+
+**Events and values**
+
+| Do                                                                                                                                                          | Because                                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Ignore keys while `event.nativeEvent.isComposing` in anything with a text input. **(tested)**                                                               | Enter accepts composed Japanese, Chinese and Korean text. It also submitted it. |
+| Report a change only when the value changed, once, and never `null` on the way to a new value.                                                              | Callers saved the same value again, or cleared it.                              |
+| Put `disabled` and `loading` in front of every path: click, keyboard, drop, and a component rendered as a link.                                             | A disabled link ran `onClick`, and a drop on a disabled upload left the page.   |
+| Forward `ref`, `id` and every native handler in every branch that returns markup. Compose handlers with `composeHandlers` and refs with `composeRefs`.      | `Chip`, `Popover` and `Snackbar` dropped them in some of their forms.           |
+| Validate after the user has typed or left the field, not before.                                                                                            | Fields showed an error on text nobody typed.                                    |
+| Listen on the window for the end of a press or drag, and stop timers at a limit and on unmount.                                                             | A `NumberField` button held at its limit went on repeating.                     |
+| Ignore an answer from an earlier opening, and handle a caller's promise that rejects or callback that throws.                                               | A slow `ConfirmDialog` answer closed the next dialog.                           |
+| Test the edges: an empty list, one item, no value, `min` equal to `max`, `0`, a decimal step, all items disabled, items that arrive or go while it is open. | Most of the wrong values were at an edge.                                       |
+
+**Servers, languages and direction**
+
+| Do                                                                                                                  | Because                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Read no browser global while rendering, `CSS.escape` included. Build an id from a value with `idPart`. **(tested)** | `TabBar` and `RadioGroup` threw on a server.                                                      |
+| Format and parse dates only with `src/internal/date.ts`. **(tested)**                                               | A bare `Intl.DateTimeFormat` uses the locale's calendar, so Persian and Thai showed other months. |
+| Mirror the pointer in right-to-left: measure from the right edge, and flip an animation that moves along the line.  | Dragging a `Slider` moved it the wrong way.                                                       |
+| Give a message with a number in it a separate form for one.                                                         | "1 files".                                                                                        |
+
+**Styles**
+
+| Do                                                                                                                                                          | Because                                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Set `font-family: var(--uir-font-family)` wherever you set a font size. **(tested)**                                                                        | `FormField` labels showed in the page's own font.                                            |
+| Give a part no size or padding while it has `uir-visually-hidden`: use `:not(.uir-visually-hidden)`.                                                        | Component rules win over that class. A hidden label 100% wide made the page scroll sideways. |
+| Decide what happens when the content does not fit: wrap, scroll inside the component, or truncate.                                                          | `Stepper` markers sat on top of the labels.                                                  |
+| Check that a part which appears now and then (an error, a hint, a count) does not move its neighbours.                                                      | An error lifted one `Stepper` marker off the line.                                           |
+| Make a painted cell or cover, such as a pinned column, take the hover and selected colours of what it covers.                                               | The pinned cell stayed plain in a selected row.                                              |
+| Make every size prop reach the element that is drawn, alone and together (`width`, `height`, each `size` and `variant`), and give the shape a default size. | A 64px circular `Skeleton` was drawn at 40px, and a `rounded` one had no height.             |
+| Give each state that is shown by colour a shape, border or `forced-colors` rule as well.                                                                    | A pressed `ToggleButton` could not be read in high contrast.                                 |
+
+### 5.7 The browser check
+
+Do this for every new component, and for every change to a stylesheet or to where something is placed. How
+to run it, with a script that opens every story at phone width, is in "The browser check" in
+`docs/testing.md`.
+
+1. `npm run build:css`, then check that Storybook shows your change. It can go on serving the old
+   stylesheet after a reload. If it does, restart it.
+2. Every story renders, with no error page, and none scrolls sideways at 375px.
+3. Each story looks right in light, dark and high contrast, in right-to-left, and in both densities.
+4. A component that opens something works inside a `Dialog` and at every edge of the screen.
+5. Tab through it, and use it with the keyboard alone.
+
 ## 6. Definition of done
 
 The standard list from `CONTRIBUTING.md`, all enforced in CI:
@@ -442,6 +528,9 @@ Additionally, because of the rule in section 1:
 
 13. **Nothing is copied** from a reference library, an application or a screenshot (section 4).
 
+14. **Every row of section 5.6 that applies has been checked**, with a test where one can be written, and
+    the browser check in section 5.7 has been done. If you could not do it, say so.
+
 ---
 
 ## 7. Rules for agents
@@ -471,6 +560,12 @@ Additionally, because of the rule in section 1:
     what you find here, not there.
 12. **Report what you found and did not fix.** Put it in `docs/roadmap.md` with the reason, rather than
     leaving it in a chat.
+13. **Turn a bug into a rule.** After you fix one, ask whether a new component could repeat it. If a test
+    can catch it in every component, add it to `tests/component-guards.test.ts`. If not, add a row to
+    section 5.6.
+14. **Do not silence a shared check.** An exception in `tests/component-guards.test.ts` or in `KNOWN` in
+    `tests/stories-browser.test.tsx` needs its reason beside it, and a fault needs a row in
+    `docs/roadmap.md`.
 
 ---
 
@@ -506,13 +601,13 @@ Follow "Comments for people and agents" in `src/components/README.md`: what it i
 
 Run from `uireload/`. Full list in `DEVELOPMENT.md`.
 
-| Command                        | Use                                                                      |
-| ------------------------------ | ------------------------------------------------------------------------ |
-| `npm run verify`               | The whole gate. Must pass before work is done.                           |
-| `npm run storybook`            | Storybook on port 8999 (builds the CSS first).                           |
-| `npm run build:css`            | Rebuild `dist/index.css` after a stylesheet edit, then reload Storybook. |
-| `npx vitest run <path>`        | One test file.                                                           |
-| `npm run sync:exports`         | After adding a component or an icon.                                     |
-| `npm run build:docs`           | Rebuild `dist/docs/` from the built types. Part of `npm run build`.      |
-| `node scripts/icons/build.mjs` | Regenerate icons from `scripts/icons/glyphs/`.                           |
-| `npm run format`               | Prettier; `verify` runs `format:check`.                                  |
+| Command                        | Use                                                                                            |
+| ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `npm run verify`               | The whole gate. Must pass before work is done.                                                 |
+| `npm run storybook`            | Storybook on port 8999 (builds the CSS first).                                                 |
+| `npm run build:css`            | Rebuild `dist/index.css` after a stylesheet edit, then reload Storybook (section 5.7, step 1). |
+| `npx vitest run <path>`        | One test file.                                                                                 |
+| `npm run sync:exports`         | After adding a component or an icon.                                                           |
+| `npm run build:docs`           | Rebuild `dist/docs/` from the built types. Part of `npm run build`.                            |
+| `node scripts/icons/build.mjs` | Regenerate icons from `scripts/icons/glyphs/`.                                                 |
+| `npm run format`               | Prettier; `verify` runs `format:check`.                                                        |

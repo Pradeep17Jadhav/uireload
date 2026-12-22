@@ -110,9 +110,18 @@ export function outOfRange(date: Date, min: Date | null, max: Date | null): bool
 
 const TOKENS = /YYYY|YY|MMMM|MMM|MM|M|DD|D/g;
 
-/** Month names in a locale, January first. */
+/**
+ * Month names in a locale, January first.
+ *
+ * Always the Gregorian calendar, which is what every date here is counted in. Persian and Saudi Arabic
+ * name another calendar's months by default, and Thai counts years from another start.
+ */
 export function monthNames(locale: string | undefined, width: "long" | "short"): string[] {
-  const format = new Intl.DateTimeFormat(locale, { month: width, timeZone: "UTC" });
+  const format = new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    month: width,
+    timeZone: "UTC",
+  });
   return Array.from({ length: 12 }, (_, month) => format.format(makeDate(2021, month, 1)));
 }
 
@@ -122,7 +131,11 @@ export function weekdayNames(
   width: "long" | "short" | "narrow",
   weekStartsOn: number
 ): string[] {
-  const format = new Intl.DateTimeFormat(locale, { weekday: width, timeZone: "UTC" });
+  const format = new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    weekday: width,
+    timeZone: "UTC",
+  });
   // 3 January 2021 was a Sunday.
   return Array.from({ length: 7 }, (_, index) =>
     format.format(makeDate(2021, 0, 3 + ((index + weekStartsOn) % 7)))
@@ -163,9 +176,12 @@ function foldText(text: string): string {
 /** A month name (long or short, any case, accents ignored, prefix of 3+ letters) to 0-11. */
 function monthFromName(word: string, locale: string | undefined): number {
   const needle = foldText(word);
-  if (needle.length < 3) return -1;
   const long = monthNames(locale, "long").map(foldText);
   const short = monthNames(locale, "short").map(foldText);
+  // A whole name counts at any length: "3\u6708" is two characters. Only a shortened one needs three.
+  const whole = [long.indexOf(needle), short.indexOf(needle)].find((month) => month !== -1);
+  if (whole !== undefined) return whole;
+  if (needle.length < 3) return -1;
   for (let month = 0; month < 12; month += 1) {
     if ((long[month] ?? "").startsWith(needle) || needle.startsWith(short[month] ?? "\u0000")) {
       return month;

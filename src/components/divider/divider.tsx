@@ -8,7 +8,7 @@
  * should be announced and is not looks exactly the same on screen as one that should not be.
  */
 
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
 import { cx, useDefaultProps } from "../../internal";
 
 /*
@@ -55,13 +55,16 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
   } = props;
 
   const hasLabel = isRenderable(label);
+  const labelId = useId();
+  const ownName = rest["aria-label"] ?? rest["aria-labelledby"];
 
   /*
    * The label, when it can be named.
    *
-   * `role="separator"` is a structure role, and structure roles take their name from `aria-label` and
-   * nothing else — the text inside the rule is *not* its accessible name, however obviously it looks
-   * like one. So a string label is stated explicitly, and a `ReactNode` is decoration.
+   * `role="separator"` is a structure role, and structure roles do not take their name from their
+   * contents — the text inside the rule is *not* its accessible name, however obviously it looks like
+   * one. So a string label is stated explicitly, and any other node is pointed at by its id. A name the
+   * consumer gives wins over both.
    */
   const labelText = typeof label === "string" ? label : undefined;
 
@@ -96,15 +99,15 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
        */
       role={decorative ? "presentation" : "separator"}
       aria-orientation={resolvedOrientation === "vertical" ? "vertical" : undefined}
-      /*
-       * The label as an `aria-label`, and only when it is a string.
-       *
-       * `role="separator"` is a **structure** role, and structure roles do not take their name from
-       * their contents — the text inside the rule is not its accessible name, however obviously it
-       * looks like one on screen. A string label therefore has to be stated explicitly; a `ReactNode`
-       * cannot be, and is rendered as decoration only.
-       */
-      aria-label={decorative ? undefined : labelText}
+      aria-label={
+        decorative ? undefined : (rest["aria-label"] ?? (ownName ? undefined : labelText))
+      }
+      aria-labelledby={
+        decorative
+          ? undefined
+          : (rest["aria-labelledby"] ??
+            (hasLabel && labelText === undefined && ownName === undefined ? labelId : undefined))
+      }
     >
       {hasLabel ? (
         /*
@@ -114,7 +117,9 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
          * in a sibling element would be loose text on the page that a screen reader meets before the
          * rule it belongs to.
          */
-        <span className={cx("uir-divider__label", classNames?.["label"])}>{label}</span>
+        <span className={cx("uir-divider__label", classNames?.["label"])} id={labelId}>
+          {label}
+        </span>
       ) : null}
     </div>
   );

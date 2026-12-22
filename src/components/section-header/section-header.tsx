@@ -74,6 +74,8 @@ export const SectionHeader = forwardRef<HTMLDivElement, SectionHeaderProps>(
           </Text>
           {isRenderable(description) ? (
             <Text
+              /* Not a `p`, which cannot hold a list or another paragraph. */
+              as="div"
               tone="muted"
               className={cx("uir-section-header__description", classNames?.description)}
             >
