@@ -66,4 +66,5 @@ const wide = useMediaQuery(up("md")); // BREAKPOINTS: xs 0, sm 600, md 900, lg 1
 
 **`as`.** Layout and text components (`Box`, `Container`, `Stack`, `Grid`, `Text`, `Tile`, `List`, `Table`)
 and `Button`, `IconButton` and `Link` take an `as` prop to render a different element or
-component, such as a router link.
+component, such as a router link. `Navbar`, `SideNav` and `Breadcrumbs` draw their own links, so they take a
+`linkComponent` instead.

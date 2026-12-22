@@ -35,7 +35,8 @@ src/
 tests/                 architecture, packaging, SSR, accessibility and convention suites
 scripts/               build, export-map, CSS lint, size, release and icon generators
 .storybook/            Storybook config, theme presets and toolbars
-docs/                  architecture, foundations, theming, i18n, RTL, accessibility, testing
+docs/                  architecture, foundations, theming, i18n, RTL, accessibility, testing, roadmap,
+                       references, and the lists of components to build next
 dist/docs/             generated docs for AI coding agents; never edited by hand
 ```
 
@@ -55,7 +56,7 @@ dist/docs/             generated docs for AI coding agents; never edited by hand
 | `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                     |
 | `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                      |
 
-**The build needs an 8 GB heap.** Type declarations for 666 icon entry points and 54
+**The build needs an 8 GB heap.** Type declarations for 666 icon entry points and 66
 components exhaust Node's default heap, so `build` and `build:js` run tsup with
 `--max-old-space-size=8192`. On a machine with less memory, close other processes or build
 the JS on CI.
@@ -68,6 +69,8 @@ cp -r src/components/_template src/components/thing
 npm run sync:exports
 npm run storybook
 ```
+
+What to build next is in [`docs/new-components.md`](./docs/new-components.md).
 
 Then follow the step-by-step playbook in [`AGENTS.md`](./AGENTS.md) section 5.1 (section 5.2 for
 changing a component, 5.3 for icons, 5.5 for a secondary component). In short:
@@ -155,7 +158,7 @@ The a11y addon runs with `test: "error"`, so an axe violation fails the story.
 For a public scoped package:
 
 ```bash
-npm publish --access public
+npm publish --access public --provenance=false
 ```
 
 Release checklist:

@@ -124,7 +124,8 @@ function autosize(node: HTMLTextAreaElement, minRows: number, maxRows: number): 
  *
  * **Use when** the user types free text, a number, an email, a password or a search.
  *
- * **Use instead:** `Select` or `Combobox` to pick from known options, `DateField` for a date.
+ * **Use instead:** `NumberField` for a number, `SearchField` for a search, `Select` or `Combobox` to
+ * pick from known options, `DateField` for a date.
  *
  * **Note:** `onValueChange` receives the string; `onChange` is the native event. There is no
  * `error` prop: set `invalid` and put the message in `helperText`.

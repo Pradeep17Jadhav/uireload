@@ -30,22 +30,22 @@ Copy the shape from `src/components/_template/example.test.tsx`.
 `tests/conventions.test.ts` and `tests/package-structure.test.ts`. These encode
 rules that are easy to violate and expensive to notice late:
 
-| Assertion                              | Requirement it protects         |
-| -------------------------------------- | ------------------------------- |
-| No runtime dependencies                | "Lightweight"                   |
-| `sideEffects: ["*.css"]`               | Tree shaking                    |
-| One export entry per component         | Independent consumption         |
-| `types` before `default`, dual ESM/CJS | Correct types for CJS consumers |
-| CSS classes prefixed `uir-`            | CSS isolation                   |
-| Logical properties only                | RTL                             |
-| No `!important` (one exception)        | Consumer CSS can always win     |
-| No CSS imported from JavaScript        | Tree shaking                    |
-| Component CSS in the component layer   | Predictable cascade             |
-| Every token in `TOKENS` defined in CSS | Theming contract stability      |
-| No runtime style injection             | CSP and SSR                     |
-| No cross-component imports             | Architectural boundaries        |
-| `src/internal` not publicly exported   | Internal API can change freely  |
-| No DOM access during render            | SSR safety                      |
+| Assertion                                      | Requirement it protects         |
+| ---------------------------------------------- | ------------------------------- |
+| No runtime dependencies                        | "Lightweight"                   |
+| `sideEffects: ["*.css"]`                       | Tree shaking                    |
+| One export entry per component                 | Independent consumption         |
+| `types` before `default`, dual ESM/CJS         | Correct types for CJS consumers |
+| CSS classes prefixed `uir-`                    | CSS isolation                   |
+| Logical properties only                        | RTL                             |
+| No `!important` (one exception)                | Consumer CSS can always win     |
+| No CSS imported from JavaScript                | Tree shaking                    |
+| Component CSS in the component layer           | Predictable cascade             |
+| Every token in `TOKENS` defined in CSS         | Theming contract stability      |
+| No runtime style injection                     | CSP and SSR                     |
+| Imports between components only as `../<name>` | Architectural boundaries        |
+| `src/internal` not publicly exported           | Internal API can change freely  |
+| No DOM access during render                    | SSR safety                      |
 
 These are not meta-tests to be pruned. Each corresponds to a requirement in the
 project brief, and several caught real defects during setup.
@@ -146,8 +146,8 @@ library for one component. Put fixtures in the component's folder.
 
 ## Coverage
 
-Thresholds start low (60–70%) because the library is currently infrastructure. Raise
-them deliberately as components land rather than letting coverage drift down.
+Thresholds are 85% for lines, branches and statements and 90% for functions, a few points under what the suite
+reaches. Raise them as coverage rises; never lower them to land a change.
 
 `src/index.ts` and the `_template` folder are excluded: the barrel is re-exports
 only, and the template is covered by its own file-level tests.

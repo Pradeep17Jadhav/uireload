@@ -1,0 +1,338 @@
+/* FileUpload. The input covers the drop area with no paint of its own, so the area shows its focus. */
+
+@layer uireload.components {
+  .uir-file-upload {
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-control-font-size-md);
+    gap: var(--uir-space-6);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-file-upload__label {
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-file-upload__required {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-file-upload__dropzone {
+    align-items: center;
+    background-color: var(--uir-file-upload-fill, var(--uir-surface-raised));
+    border: var(--uir-border-width-medium) dashed
+      var(--uir-file-upload-border, var(--uir-border-strong));
+    border-radius: var(--uir-file-upload-radius, var(--uir-radius-lg));
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-4);
+    justify-content: center;
+    padding: var(--uir-file-upload-pad, var(--uir-space-24)) var(--uir-space-16);
+    position: relative;
+    text-align: center;
+    transition:
+      background-color var(--uir-duration-fast) var(--uir-easing),
+      border-color var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  .uir-file-upload[data-size="sm"] .uir-file-upload__dropzone {
+    flex-flow: row wrap;
+    font-size: var(--uir-control-font-size-sm);
+    gap: var(--uir-space-2) var(--uir-space-8);
+    padding: var(--uir-file-upload-pad, var(--uir-space-12)) var(--uir-space-12);
+  }
+
+  .uir-file-upload[data-size="lg"] .uir-file-upload__dropzone {
+    padding: var(--uir-file-upload-pad, var(--uir-space-48)) var(--uir-space-24);
+  }
+
+  .uir-file-upload__input {
+    block-size: 100%;
+    cursor: pointer;
+    font-size: 0;
+    inline-size: 100%;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute;
+  }
+
+  .uir-file-upload__input::file-selector-button {
+    cursor: pointer;
+  }
+
+  .uir-file-upload__icon {
+    color: var(--uir-file-upload-icon, var(--uir-tone-text));
+    display: inline-flex;
+    font-size: var(--uir-font-size-2xl);
+  }
+
+  .uir-file-upload[data-size="sm"] .uir-file-upload__icon {
+    font-size: var(--uir-icon-size-lg);
+  }
+
+  .uir-file-upload__prompt {
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-file-upload__hint,
+  .uir-file-upload__helper,
+  .uir-file-upload__problems {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-file-upload__problems {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+    overflow-wrap: anywhere;
+  }
+
+  .uir-file-upload__problems:empty {
+    display: none;
+  }
+
+  .uir-file-upload[data-invalid] .uir-file-upload__helper {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-file-upload[data-variant="button"] .uir-file-upload__dropzone {
+    align-self: flex-start;
+    background-color: var(--uir-file-upload-fill, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid
+      var(--uir-file-upload-border, var(--uir-border-strong));
+    border-radius: var(--uir-file-upload-radius, var(--uir-control-radius));
+    flex-flow: row nowrap;
+    font-weight: var(--uir-control-font-weight);
+    gap: var(--uir-control-gap);
+    min-block-size: var(--uir-control-height-md);
+    padding: 0 var(--uir-control-pad-inline-md);
+  }
+
+  .uir-file-upload[data-variant="button"][data-size="sm"] .uir-file-upload__dropzone {
+    min-block-size: var(--uir-control-height-sm);
+    padding-inline: var(--uir-control-pad-inline-sm);
+  }
+
+  .uir-file-upload[data-variant="button"][data-size="lg"] .uir-file-upload__dropzone {
+    font-size: var(--uir-control-font-size-lg);
+    min-block-size: var(--uir-control-height-lg);
+    padding-inline: var(--uir-control-pad-inline-lg);
+  }
+
+  .uir-file-upload[data-variant="button"] .uir-file-upload__icon {
+    color: inherit;
+    font-size: var(--uir-icon-size-md);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-file-upload:not([data-disabled]) .uir-file-upload__dropzone:hover {
+      background-color: var(--uir-file-upload-hover, var(--uir-neutral-wash));
+    }
+  }
+
+  .uir-file-upload[data-invalid] .uir-file-upload__dropzone {
+    border-color: var(--uir-danger);
+  }
+
+  .uir-file-upload[data-dragging] .uir-file-upload__dropzone {
+    background-color: var(--uir-file-upload-active, var(--uir-tone-soft));
+    border-color: var(--uir-tone-border);
+    border-style: solid;
+  }
+
+  .uir-file-upload__dropzone:has(.uir-file-upload__input:focus-visible) {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-file-upload[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-file-upload[data-disabled] .uir-file-upload__input {
+    cursor: not-allowed;
+  }
+
+  .uir-file-upload__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-8);
+    list-style: none;
+    margin: var(--uir-space-4) 0 0;
+    padding: 0;
+  }
+
+  .uir-file-upload__item {
+    align-items: center;
+    background-color: var(--uir-surface-raised);
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-file-upload-item-radius, var(--uir-radius-md));
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--uir-space-10);
+    min-inline-size: 0;
+    padding: var(--uir-space-8) var(--uir-space-10);
+  }
+
+  .uir-file-upload__item[data-status="error"] {
+    border-color: var(--uir-danger-border);
+  }
+
+  .uir-file-upload__preview {
+    align-items: center;
+    background-color: var(--uir-neutral-wash);
+    block-size: var(--uir-file-upload-preview-size, var(--uir-space-40));
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-lg);
+    inline-size: var(--uir-file-upload-preview-size, var(--uir-space-40));
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .uir-file-upload__item[data-status="done"] .uir-file-upload__preview {
+    color: var(--uir-success-text);
+  }
+
+  .uir-file-upload__item[data-status="error"] .uir-file-upload__preview {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-file-upload__preview > img {
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+
+  .uir-file-upload__copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--uir-space-2);
+    min-inline-size: 0;
+  }
+
+  .uir-file-upload__name {
+    font-size: var(--uir-control-font-size-md);
+    font-weight: var(--uir-font-weight-medium);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .uir-file-upload__name > a {
+    border-radius: var(--uir-radius-2xs);
+    color: var(--uir-primary-text);
+    text-underline-offset: var(--uir-underline-offset);
+  }
+
+  .uir-file-upload__meta {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .uir-file-upload__item[data-status="error"] .uir-file-upload__meta {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-file-upload__progress {
+    inline-size: 100%;
+    margin-block-start: var(--uir-space-2);
+  }
+
+  .uir-file-upload__list[data-layout="grid"] {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--uir-file-upload-tile-min, calc(var(--uir-column-min) / 2))), 1fr)
+    );
+  }
+
+  .uir-file-upload__list[data-layout="grid"] .uir-file-upload__item {
+    align-items: stretch;
+    flex-direction: column;
+    padding: var(--uir-space-8);
+    position: relative;
+  }
+
+  .uir-file-upload__list[data-layout="grid"] .uir-file-upload__preview {
+    aspect-ratio: 4 / 3;
+    block-size: auto;
+    inline-size: 100%;
+  }
+
+  .uir-file-upload__list[data-layout="grid"] .uir-file-upload__action {
+    background-color: var(--uir-surface-raised);
+    box-shadow: var(--uir-shadow-sm);
+    inset-block-start: var(--uir-space-12);
+    inset-inline-end: var(--uir-space-12);
+    position: absolute;
+  }
+
+  .uir-file-upload__list[data-layout="grid"] .uir-file-upload__action:not([data-remove]) {
+    inset-inline-end: var(--uir-space-48);
+  }
+
+  .uir-file-upload__action {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    block-size: var(--uir-space-28);
+    border: 0;
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: var(--uir-icon-size-md);
+    inline-size: var(--uir-space-28);
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-file-upload__action:not(:disabled):hover {
+      background-color: var(--uir-neutral-wash);
+      color: var(--uir-text);
+    }
+  }
+
+  .uir-file-upload__action:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  .uir-file-upload__action:disabled {
+    cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-file-upload__name > a:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-file-upload__dropzone {
+      transition-duration: 0ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-file-upload[data-dragging] .uir-file-upload__dropzone {
+      border-color: Highlight;
+    }
+  }
+}

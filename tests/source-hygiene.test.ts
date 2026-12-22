@@ -155,7 +155,9 @@ describe("CSS data attributes", () => {
       if (!existsSync(path)) continue;
 
       const css = strip(readFileSync(path, "utf8"));
-      const dead = [...new Set([...css.matchAll(/data-([a-z0-9-]+)/g)].map((m) => m[1] as string))]
+      const dead = [
+        ...new Set([...css.matchAll(/\[data-([a-z0-9-]+)/g)].map((m) => m[1] as string)),
+      ]
         .filter((attribute) => !EMITTED_ANYWHERE.has(attribute))
         .sort();
 

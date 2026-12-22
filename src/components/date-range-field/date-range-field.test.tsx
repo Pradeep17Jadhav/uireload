@@ -1,0 +1,134 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+import { DateRangeField } from "uireload/components/date-range-field";
+
+const VALUE = { start: "2026-03-09", end: "2026-03-20" };
+const start = () => screen.getByRole("textbox", { name: "Start date" });
+const end = () => screen.getByRole("textbox", { name: "End date" });
+const open = () => userEvent.click(screen.getByRole("button", { name: "Choose dates" }));
+/** A day of March 2026, by its number. */
+const day = (number: number) => {
+  const month = within(screen.getByRole("dialog")).getAllByRole("grid")[0] as HTMLElement;
+  return within(month)
+    .getAllByRole("button")
+    .find((button) => button.textContent === String(number)) as HTMLElement;
+};
+
+describe("DateRangeField", () => {
+  it("shows both dates in the format", () => {
+    render(<DateRangeField label="Period" defaultValue={VALUE} format="DD/MM/YYYY" />);
+    expect(screen.getByRole("group", { name: "Period" })).toBeInTheDocument();
+    expect(start()).toHaveValue("09/03/2026");
+    expect(end()).toHaveValue("20/03/2026");
+  });
+
+  it("reports a typed range only when it is whole", async () => {
+    const onValueChange = vi.fn();
+    render(<DateRangeField label="Period" format="DD/MM/YYYY" onValueChange={onValueChange} />);
+    await userEvent.type(start(), "09/03/2026");
+    await userEvent.tab();
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.type(end(), "20/03/2026");
+    await userEvent.tab();
+    expect(onValueChange).toHaveBeenLastCalledWith(VALUE);
+  });
+
+  it("explains a range the wrong way round and does not report it", async () => {
+    const onValueChange = vi.fn();
+    render(<DateRangeField label="Period" format="DD/MM/YYYY" onValueChange={onValueChange} />);
+    await userEvent.type(start(), "20/03/2026");
+    await userEvent.type(end(), "09/03/2026");
+    await userEvent.tab();
+    expect(screen.getByText("The end date is before the start date")).toBeInTheDocument();
+    expect(end()).toBeInvalid();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("picks a range from the calendar, in either order, and closes", async () => {
+    const onValueChange = vi.fn();
+    render(<DateRangeField label="Period" defaultValue={VALUE} onValueChange={onValueChange} />);
+    await open();
+    await userEvent.click(day(18));
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.click(day(11));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith({
+      start: "2026-03-11",
+      end: "2026-03-18",
+    });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("throws away half a choice when it is closed", async () => {
+    render(<DateRangeField label="Period" defaultValue={VALUE} format="DD/MM/YYYY" />);
+    await open();
+    await userEvent.click(day(18));
+    await userEvent.keyboard("{Escape}");
+    expect(start()).toHaveValue("09/03/2026");
+    expect(end()).toHaveValue("20/03/2026");
+  });
+
+  it("holds the choice for the Apply button", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <DateRangeField
+        label="Period"
+        defaultValue={VALUE}
+        months={1}
+        requireApply
+        onValueChange={onValueChange}
+      />
+    );
+    await open();
+    await userEvent.click(day(11));
+    await userEvent.click(day(18));
+    expect(onValueChange).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "Apply" }));
+    expect(onValueChange).toHaveBeenCalledWith({ start: "2026-03-11", end: "2026-03-18" });
+  });
+
+  it("takes a preset, worked out when it is pressed", async () => {
+    const onValueChange = vi.fn();
+    const range = vi.fn(() => ({ start: "2026-01-01", end: "2026-03-31" }));
+    render(
+      <DateRangeField
+        label="Period"
+        presets={[{ label: "First quarter", range }]}
+        onValueChange={onValueChange}
+      />
+    );
+    await open();
+    await userEvent.click(screen.getByRole("button", { name: "First quarter" }));
+    expect(onValueChange).toHaveBeenCalledWith({ start: "2026-01-01", end: "2026-03-31" });
+  });
+
+  it("does not let the length limit be broken", async () => {
+    render(<DateRangeField label="Leave" defaultValue={VALUE} maxDays={3} />);
+    expect(screen.getByText("Choose at most 3 days")).toBeInTheDocument();
+    await open();
+    await userEvent.click(day(10));
+    expect(day(12)).not.toHaveAttribute("aria-disabled", "true");
+    expect(day(13)).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("clears to null and submits ISO dates", async () => {
+    const onValueChange = vi.fn();
+    const { container } = render(
+      <form>
+        <DateRangeField
+          label="Period"
+          defaultValue={VALUE}
+          startName="from"
+          endName="to"
+          onValueChange={onValueChange}
+        />
+      </form>
+    );
+    const data = () => new FormData(container.querySelector("form") as HTMLFormElement);
+    expect([data().get("from"), data().get("to")]).toEqual(["2026-03-09", "2026-03-20"]);
+    await userEvent.click(screen.getByRole("button", { name: "Clear dates" }));
+    expect(onValueChange).toHaveBeenCalledWith(null);
+    expect(data().get("from")).toBe("");
+  });
+});

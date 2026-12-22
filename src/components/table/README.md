@@ -97,4 +97,4 @@ Tokens (read, never declared): `--uir-table-border`, `--uir-table-head-fill`,
 ## Gaps
 
 - No built-in pagination, sorting logic, selection state or virtualisation: the table renders
-  what it is given. Use `Pagination` beside it.
+  what it is given. `DataTable` adds all but virtualisation.

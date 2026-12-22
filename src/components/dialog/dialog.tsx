@@ -84,7 +84,7 @@ function isRenderable(node: unknown): boolean {
  * item.
  *
  * **Use instead:** `Drawer` for longer side content, `Popover` for content beside a control,
- * `Alert` or `Snackbar` for a message.
+ * `ConfirmDialog` for a yes or no question, `Alert` or `Snackbar` for a message.
  *
  * **Note:** It has no trigger of its own: keep `open` in state. Name it with `DialogTitle`,
  * `title` or `label`.
@@ -215,7 +215,12 @@ export function Dialog(inProps: DialogProps) {
   useFocusTrap({
     active: open && surfaceNode !== null,
     containerRef: trapContainerRef,
-    initialFocus: initialFocus === "container" ? trapContainerRef : undefined,
+    initialFocus:
+      initialFocus === "container"
+        ? trapContainerRef
+        : initialFocus === "auto"
+          ? undefined
+          : initialFocus,
     restoreFocus,
   });
 

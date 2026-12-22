@@ -1,0 +1,175 @@
+/* DataTable. The table is the Table's; this is what surrounds it. */
+
+@layer uireload.components {
+  .uir-data-table {
+    color: var(--uir-text);
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-data-table-gap, var(--uir-space-12));
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  /* As tall as a control, so the table does not move when the selection takes the heading's place. */
+  .uir-data-table__header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8) var(--uir-space-16);
+    justify-content: space-between;
+    min-block-size: var(--uir-control-height-md);
+  }
+
+  .uir-data-table__heading {
+    min-inline-size: 0;
+  }
+
+  .uir-data-table__heading[hidden] {
+    display: none;
+  }
+
+  .uir-data-table .uir-data-table__description.uir-text,
+  .uir-data-table .uir-data-table__footer-text.uir-text {
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-data-table__actions,
+  .uir-data-table__selection {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+  }
+
+  .uir-data-table__selection {
+    background-color: var(--uir-data-table-selection-fill, var(--uir-primary-soft));
+    border-radius: var(--uir-radius-md);
+    box-sizing: border-box;
+    color: var(--uir-data-table-selection-text, var(--uir-primary-on-soft));
+    inline-size: 100%;
+    min-block-size: var(--uir-control-height-md);
+    padding: var(--uir-space-4) var(--uir-space-12);
+  }
+
+  .uir-data-table .uir-data-table__count.uir-text {
+    color: inherit;
+    font-size: var(--uir-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-data-table__frame {
+    min-inline-size: 0;
+    position: relative;
+  }
+
+  .uir-data-table .uir-data-table__loader {
+    inset-block-start: 0;
+    inset-inline: 0;
+    position: absolute;
+    z-index: var(--uir-z-index-focus);
+  }
+
+  /* As narrow as the control in it, and in line with the text of the first column of a plain table. */
+  .uir-data-table .uir-data-table__control.uir-table__cell {
+    inline-size: 0;
+    padding-inline: var(--uir-space-12) 0;
+  }
+
+  .uir-data-table__row[data-clickable] {
+    cursor: pointer;
+  }
+
+  .uir-data-table .uir-data-table__open {
+    appearance: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    margin: 0;
+    padding: 0;
+    text-align: start;
+  }
+
+  .uir-data-table__expand svg {
+    transition: rotate var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  .uir-data-table__expand svg:dir(rtl) {
+    rotate: 180deg;
+  }
+
+  .uir-data-table__row[data-open] .uir-data-table__expand svg,
+  .uir-data-table__row[data-open] .uir-data-table__expand svg:dir(rtl) {
+    rotate: 90deg;
+  }
+
+  .uir-data-table__detail {
+    background-color: var(--uir-data-table-detail-fill, var(--uir-surface-sunken));
+  }
+
+  /* Sticky cells need a fill of their own, or the columns behind them show through. */
+  .uir-data-table__cell[data-sticky] {
+    background-color: var(--uir-surface-raised);
+    border-inline-end: var(--uir-border-width) solid var(--uir-border);
+    inset-inline-start: 0;
+    position: sticky;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  .uir-data-table__head .uir-data-table__cell[data-sticky] {
+    background-color: var(--uir-table-head-fill, var(--uir-surface));
+    z-index: var(--uir-z-index-focus);
+  }
+
+  .uir-data-table__footer {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8) var(--uir-space-20);
+    justify-content: flex-end;
+  }
+
+  .uir-data-table__page-size {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-8);
+  }
+
+  .uir-data-table .uir-data-table__footer-text.uir-text {
+    color: var(--uir-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @container (width < 600px) {
+    .uir-data-table__cell[data-hide-below="sm"] {
+      display: none;
+    }
+  }
+
+  @container (width < 900px) {
+    .uir-data-table__cell[data-hide-below="md"] {
+      display: none;
+    }
+  }
+
+  @container (width < 1200px) {
+    .uir-data-table__cell[data-hide-below="lg"] {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-data-table__expand svg {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-data-table__selection {
+      border: var(--uir-border-width) solid CanvasText;
+    }
+  }
+}

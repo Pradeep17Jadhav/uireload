@@ -51,7 +51,8 @@ round a list of figures. A secondary component:
 - Copies nothing: no CSS, wording or names from an application or another library, in code or in examples.
 - Has its stories under `Secondary components/`.
 
-What to build next is in [`docs/secondary-components.md`](../../docs/secondary-components.md).
+What to build next is in [`docs/secondary-components.md`](../../docs/secondary-components.md), and the order for all
+components, primary ones included, is in [`docs/new-components.md`](../../docs/new-components.md).
 
 ## Stylesheets
 
@@ -148,7 +149,7 @@ type-checked, linted and tested in CI, so it cannot rot.
 | Parts         | Every styled element has a `uir-<component>__<part>` class and a key in the `<Name>Part` union; `classNames?: PartClassNames<NamePart>` adds classes per part.                                                                                                         |
 | Tokens        | Every design value comes from a `--uir-*` token; `npm run lint:css` rejects literals outside `src/theme/tokens.css`. Component variables are read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared. Which token to use: `AGENTS.md` section 5.4. |
 | Tones         | `tone` takes the seven `TONES` and `variant` the four `VARIANTS` from `src/foundations.ts`; never a local list.                                                                                                                                                        |
-| `as`          | Components that can be links or layout wrappers take `as` (Box, Button, Grid, IconButton, Link, List, Stack, Table, Text, Tile).                                                                                                                                       |
+| `as`          | Components that can be links or layout wrappers take `as` (Box, Button, Container, Grid, IconButton, Link, List, Stack, Table, Text, Tile).                                                                                                                            |
 | Direction     | Logical properties only (`margin-inline-start`, `inset-inline-end`). Enforced by `npm run lint:css`.                                                                                                                                                                   |
 | Refs          | Forwarded to the root element for single-element components. Document the element type.                                                                                                                                                                                |
 | Styling props | `className` and `style` on the root. No `sx`.                                                                                                                                                                                                                          |

@@ -561,7 +561,8 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
  *
  * **Use when** the list is long, or the options come from a server.
  *
- * **Use instead:** `Select` for a short fixed list, `Textbox` for free text with no suggestions.
+ * **Use instead:** `MultiCombobox` to pick several, `Select` for a short fixed list, `Textbox` for
+ * free text with no suggestions.
  *
  * **Note:** `value` and `onChange` carry the whole option object, or `null`. For options without
  * `label` and `value`, pass `getOptionLabel` and `getOptionKey`. For server search, pass

@@ -36,9 +36,12 @@ const DIST = "dist";
  *
  * index: 7 -> 8 in 0.5.0. `useColorScheme` and `colorSchemeScript`, the saved theme choice every
  * application with a theme switch otherwise writes itself. Unused, they tree-shake away.
+ *
+ * index: 8 -> 9 in 0.6.0, for its 12 new components. Every export adds its name to the barrel, and the
+ * English strings of the new components are part of `BASE_MESSAGES`.
  */
 const BUDGETS = {
-  index: 8,
+  index: 9,
   "components/*": 5,
   "icons/*": 1,
 };

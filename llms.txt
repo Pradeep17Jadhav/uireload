@@ -22,13 +22,14 @@
 - **Slots/parts styling:** many components expose `classNames` and/or `slotProps` keyed by part names (e.g. Button parts: `root,label,startIcon,endIcon,loading`). Stable classes follow `uir-<component>` / `uir-<component>__<part>`; state uses `data-*` attributes.
 - **Polymorphic rendering:** components that can render as another element/component accept `as` (e.g. Button, Link, Text, Box, Grid, Stack, Table, Tile, IconButton, List). Native attributes of the chosen element are forwarded.
 - **Controlled/uncontrolled:** pass a value and its callback, or a `default...` prop, never both. Callback names differ:
-  - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`
+  - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`
   - `onChange` (receives the value): `Select`, `Combobox`, `DateField`, `MonthPicker`, `Calendar`
   - `onCheckedChange`: `Checkbox`, `Switch`
-  - `onOpenChange`: `Dialog`, `Popover`, `Menu`, `Tooltip`; `onClose`: `Drawer`, `Snackbar`
+  - `DataTable` has one per state: `onSortChange`, `onSelectedChange`, `onPageChange`, `onExpandedChange`
+  - `onOpenChange`: `Dialog`, `ConfirmDialog`, `Popover`, `Menu`, `Tooltip`; `onClose`: `Drawer`, `Snackbar`
   - On `Textbox`, `Checkbox` and `Switch`, `onChange` is the native event, not the value.
 - **Labels:** `label` and `helperText` are connected to the control without an `id`. Your own `id` wins.
-- **Forms:** `Textbox`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `DateField`, `MonthPicker`, `Combobox` integrate with labels/form semantics; use `FormField`/`Label`/`HelperText` when composing custom fields.
+- **Forms:** `Textbox`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `DateField`, `MonthPicker`, `Combobox` integrate with labels/form semantics; use `FormField`/`Label`/`HelperText` when composing custom fields.
 - **Accessibility:** components follow WAI-ARIA APG patterns where applicable. Prefer semantic props (`label`, `aria-*`, `title` for icon-only actions) over visual-only usage.
 
 ## Quick import patterns
@@ -58,6 +59,11 @@ import Add from "uireload/icons/Add";
 - `Textbox`: single-line or multiline text input with label/helper text/adornments/counter.
 - `Select`: choose option(s) from a listbox popup (button trigger). Use for predefined options; supports groups, single/multiple.
 - `Combobox`: editable text input that filters/options-searches (autocomplete/typeahead/async search patterns).
+- `MultiCombobox`: type to pick several options, shown as chips; can create options.
+- `NumberField`: number with steps, limits and `Intl` formats; value is `number | null`.
+- `SearchField`: search input; `onSearch` on Enter, on clear, and after `searchDelay`.
+- `FileUpload`: choose/drop/paste files with checks; `upload` sends each with progress.
+- `DateRangeField`: `{ start, end }` ISO dates or `null`, with presets.
 - `Checkbox`: form boolean / mixed state (`checked`/`indeterminate` semantics per type). Takes effect on submit.
 - `RadioGroup`: choose exactly one option from a small set.
 - `Switch`: immediate on/off setting (not a submit-later form checkbox).
@@ -76,12 +82,14 @@ import Add from "uireload/icons/Add";
 - `Menu`: action menu (`role="menu"`) for commands, not value selection.
 - `Tooltip`: short hover/focus description (not interactive content).
 - `Snackbar`: transient viewport message in live region.
+- `Toaster` + `toast()`: messages sent from anywhere in code; stacked, queued, can follow a promise. Render `<Toaster />` once.
 
 ### Display / feedback
 - `Text`: typography roles/headings/body/truncation/clamping.
 - `Alert`: persistent status message (tone/variant, dismissible).
 - `Avatar`: image/initials/icon with fallback.
 - `Chip`: compact label/tag; selectable/removable/clickable depending on props.
+- `Badge`: count, word or dot, alone or on the corner of `children`.
 - `Divider`: visual/semantic separator.
 - `Skeleton`: loading placeholder shaped like content.
 - `Spinner`: indeterminate busy indicator (unknown duration/progress).
@@ -102,6 +110,8 @@ import Add from "uireload/icons/Add";
 
 ### Navigation
 - `Navbar`: navigation landmark/app bar.
+- `SideNav`: app sidebar with groups, nested items and an icon-only mode.
+- `Breadcrumbs`: path to the current page; `maxItems` (or `"auto"`) collapses the middle.
 - `TabBar`: tabs (`role="tablist"`) with APG keyboard behavior.
 - `Pagination`: page navigation with current-page announcement.
 - `Stepper`: progress sequence.
@@ -118,6 +128,9 @@ import Add from "uireload/icons/Add";
 - `CallToAction`: a banner asking the reader to take the next step.
 - `PageFooter`: the footer of a site: brand, link groups, legal text.
 - `MetricPanel`: one main figure with supporting details.
+- `DataTable`: `columns` + `rows` with sorting, selection, pages, row details, loading and empty states; client or server side.
+- `EmptyState`: what is missing, why, and an action.
+- `ConfirmDialog`: confirm/cancel question; a promise from `onConfirm` keeps it busy.
 
 ### Icons
 - 600+ icons as individual modules: `import Search from "uireload/icons/Search";`
@@ -135,7 +148,9 @@ import Add from "uireload/icons/Add";
 - Use `Select` for choosing from known options; `Combobox` when user can type/filter/search; `Menu` for actions.
 - Use `Switch` for immediate effect; `Checkbox` for form-submitted choice.
 - Use `Spinner` for unknown progress; `Loader` for measurable/known progress.
-- Use `Dialog` for modal blocking tasks; `Drawer` for edge panel; `Popover` for anchored non-modal surface.
+- Use `Table` for your own layout and `DataTable` for records to sort, select and page through.
+- Use `Toaster` for messages sent from code, `Snackbar` for one you place and control, `Alert` for one that stays.
+- Use `ConfirmDialog` for a yes/no question; `Dialog` for modal blocking tasks; `Drawer` for edge panel; `Popover` for anchored non-modal surface.
 - Do not add `sx`/theme-provider patterns; use `className`, `style`, `classNames`, `slotProps`, and `--uir-*` tokens.
 - For icon-only controls, provide an accessible name.
 

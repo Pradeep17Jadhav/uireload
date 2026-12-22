@@ -33,6 +33,7 @@ import {
   sameDay,
   sameMonth,
   today,
+  toISOMonth,
   weekdayNames,
   weekStartFor,
 } from "./date";
@@ -51,6 +52,14 @@ export interface CalendarPanelProps extends Omit<
   mode: "date" | "month";
   value: Date | null;
   onSelect: (date: Date) => void;
+  /** Paints the days between two ends. `value` is then only the end that the calendar follows. */
+  range?: { start: Date | null; end: Date | null } | undefined;
+  /** The day under the pointer or the keyboard cursor, and `null` when there is none. */
+  onDayHover?: ((date: Date | null) => void) | undefined;
+  /** Words added to a day's accessible name, such as "start date". */
+  dayNote?: ((date: Date) => string | undefined) | undefined;
+  /** How many months the day view shows side by side. */
+  monthsShown?: number | undefined;
   min?: Date | null | undefined;
   max?: Date | null | undefined;
   isDisabled?: ((date: Date) => boolean) | undefined;
@@ -81,6 +90,10 @@ export function CalendarPanel(props: CalendarPanelProps) {
     mode,
     value,
     onSelect,
+    range,
+    onDayHover,
+    dayNote,
+    monthsShown = 1,
     min = null,
     max = null,
     isDisabled,
@@ -123,6 +136,21 @@ export function CalendarPanel(props: CalendarPanelProps) {
 
   const year = cursor.getUTCFullYear();
   const month = cursor.getUTCMonth();
+
+  /*
+   * The first month on show. With one month it is the cursor's. With more it only moves when the
+   * cursor leaves the months on show, so a click in the second month does not shuffle them.
+   */
+  const several = monthsShown > 1;
+  const cursorMonth = makeDate(year, month, 1);
+  const [firstShown, setFirstShown] = useState(cursorMonth);
+  let first = several ? firstShown : cursorMonth;
+  if (cursorMonth.getTime() < first.getTime()) first = cursorMonth;
+  else if (cursorMonth.getTime() > addMonths(first, monthsShown - 1).getTime()) {
+    first = addMonths(cursorMonth, 1 - monthsShown);
+  }
+  if (several && first.getTime() !== firstShown.getTime()) setFirstShown(first);
+  const lastShown = addMonths(first, monthsShown - 1);
   const todayDate = useMemo(() => today(), []);
   const months = useMemo(() => monthNames(locale, "short"), [locale]);
   const longMonths = useMemo(() => monthNames(locale, "long"), [locale]);
@@ -170,8 +198,10 @@ export function CalendarPanel(props: CalendarPanelProps) {
   const yearPageStart = year - (((year % YEAR_PAGE) + YEAR_PAGE) % YEAR_PAGE);
 
   const step = (direction: 1 | -1) => {
-    if (view === "day") setCursor(addMonths(cursor, direction));
-    else if (view === "month") setCursor(addMonths(cursor, direction * 12));
+    if (view === "day") {
+      setCursor(addMonths(cursor, direction));
+      setFirstShown(addMonths(first, direction));
+    } else if (view === "month") setCursor(addMonths(cursor, direction * 12));
     else setCursor(addMonths(cursor, direction * 12 * YEAR_PAGE));
   };
 
@@ -289,7 +319,9 @@ export function CalendarPanel(props: CalendarPanelProps) {
 
   const title =
     view === "day"
-      ? formatDate(cursor, "MMMM YYYY", locale)
+      ? several
+        ? `${formatDate(first, "MMM YYYY", locale)} – ${formatDate(lastShown, "MMM YYYY", locale)}`
+        : formatDate(cursor, "MMMM YYYY", locale)
       : view === "month"
         ? String(year)
         : `${yearPageStart} – ${yearPageStart + YEAR_PAGE - 1}`;
@@ -312,24 +344,24 @@ export function CalendarPanel(props: CalendarPanelProps) {
   const previousDisabled =
     min !== null &&
     (view === "day"
-      ? makeDate(year, month, 0).getTime() < min.getTime()
+      ? addDays(first, -1).getTime() < min.getTime()
       : view === "month"
         ? year - 1 < min.getUTCFullYear()
         : yearPageStart - 1 < min.getUTCFullYear());
   const nextDisabled =
     max !== null &&
     (view === "day"
-      ? makeDate(year, month + 1, 1).getTime() > max.getTime()
+      ? addMonths(lastShown, 1).getTime() > max.getTime()
       : view === "month"
         ? year + 1 > max.getUTCFullYear()
         : yearPageStart + YEAR_PAGE > max.getUTCFullYear());
 
   /* ---- Day grid ------------------------------------------------------ */
 
-  const weeks = useMemo(() => {
-    const first = makeDate(year, month, 1);
-    const lead = (first.getUTCDay() - weekStartsOn + 7) % 7;
-    const start = addDays(first, -lead);
+  const weeksOf = (shown: Date): Date[][] => {
+    const shownMonth = shown.getUTCMonth();
+    const lead = (shown.getUTCDay() - weekStartsOn + 7) % 7;
+    const start = addDays(shown, -lead);
     const rows: Date[][] = [];
     for (let week = 0; week < 6; week += 1) {
       const row: Date[] = [];
@@ -338,9 +370,97 @@ export function CalendarPanel(props: CalendarPanelProps) {
     }
     // Drop a sixth row that is entirely next month.
     const last = rows[5];
-    if (last !== undefined && last[0] !== undefined && last[0].getUTCMonth() !== month) rows.pop();
+    if (last?.[0] !== undefined && last[0].getUTCMonth() !== shownMonth) rows.pop();
     return rows;
-  }, [month, weekStartsOn, year]);
+  };
+
+  const renderMonth = (shown: Date): ReactNode => (
+    <table
+      key={shown.getTime()}
+      className="uir-calendar__grid"
+      role="grid"
+      aria-labelledby={several ? `${titleId}-${toISOMonth(shown)}` : titleId}
+      onPointerLeave={onDayHover === undefined ? undefined : () => onDayHover(null)}
+    >
+      {several ? (
+        <caption className="uir-calendar__caption" id={`${titleId}-${toISOMonth(shown)}`}>
+          {formatDate(shown, "MMMM YYYY", locale)}
+        </caption>
+      ) : null}
+      <thead>
+        <tr>
+          {weekdays.map((name, index) => (
+            <th
+              key={weekdaysLong[index]}
+              scope="col"
+              abbr={weekdaysLong[index]}
+              className="uir-calendar__weekday"
+            >
+              {name}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {weeksOf(shown).map((week) => (
+          <tr key={week[0]?.getTime()}>
+            {week.map((date) => {
+              const outside = date.getUTCMonth() !== shown.getUTCMonth();
+              const isStart = range !== undefined && sameDay(date, range.start);
+              const isEnd = range !== undefined && sameDay(date, range.end);
+              const selected = range === undefined ? sameDay(date, value) : isStart || isEnd;
+              const inRange =
+                range !== undefined &&
+                range.start !== null &&
+                range.end !== null &&
+                !outOfRange(date, range.start, range.end);
+              const disabled = dayDisabled(date);
+              const isCursor = sameDay(date, cursor);
+              /* Two months side by side would show the days between them twice. */
+              if (outside && (!showOutsideDays || several)) {
+                return <td key={date.getTime()} role="presentation" />;
+              }
+              const note = dayNote?.(date);
+              return (
+                <td
+                  key={date.getTime()}
+                  role="gridcell"
+                  aria-selected={selected || inRange || undefined}
+                  data-in-range={inRange ? "" : undefined}
+                  data-range-start={inRange && isStart ? "" : undefined}
+                  data-range-end={inRange && isEnd ? "" : undefined}
+                >
+                  <button
+                    type="button"
+                    className="uir-calendar__day"
+                    tabIndex={isCursor ? 0 : -1}
+                    aria-label={
+                      note === undefined
+                        ? fullDate.format(date)
+                        : `${fullDate.format(date)}, ${note}`
+                    }
+                    aria-current={sameDay(date, todayDate) ? "date" : undefined}
+                    aria-disabled={disabled || undefined}
+                    data-cursor={isCursor ? "" : undefined}
+                    data-selected={selected ? "" : undefined}
+                    data-today={sameDay(date, todayDate) ? "" : undefined}
+                    data-outside={outside ? "" : undefined}
+                    data-disabled={disabled ? "" : undefined}
+                    onClick={() => pickDay(date)}
+                    onKeyDown={onDayKey}
+                    onPointerEnter={onDayHover === undefined ? undefined : () => onDayHover(date)}
+                    onFocus={onDayHover === undefined ? undefined : () => onDayHover(date)}
+                  >
+                    {date.getUTCDate()}
+                  </button>
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
 
   return (
     <div
@@ -349,6 +469,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
       className={cx("uir-calendar", className)}
       data-view={view}
       data-mode={mode}
+      data-months={several ? "" : undefined}
     >
       <div className="uir-calendar__header">
         <button
@@ -400,58 +521,15 @@ export function CalendarPanel(props: CalendarPanelProps) {
       </div>
 
       {view === "day" ? (
-        <table className="uir-calendar__grid" role="grid" aria-labelledby={titleId}>
-          <thead>
-            <tr>
-              {weekdays.map((name, index) => (
-                <th
-                  key={weekdaysLong[index]}
-                  scope="col"
-                  abbr={weekdaysLong[index]}
-                  className="uir-calendar__weekday"
-                >
-                  {name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {weeks.map((week) => (
-              <tr key={week[0]?.getTime()}>
-                {week.map((date) => {
-                  const outside = date.getUTCMonth() !== month;
-                  const selected = sameDay(date, value);
-                  const disabled = dayDisabled(date);
-                  const isCursor = sameDay(date, cursor);
-                  if (outside && !showOutsideDays) {
-                    return <td key={date.getTime()} role="presentation" />;
-                  }
-                  return (
-                    <td key={date.getTime()} role="gridcell" aria-selected={selected || undefined}>
-                      <button
-                        type="button"
-                        className="uir-calendar__day"
-                        tabIndex={isCursor ? 0 : -1}
-                        aria-label={fullDate.format(date)}
-                        aria-current={sameDay(date, todayDate) ? "date" : undefined}
-                        aria-disabled={disabled || undefined}
-                        data-cursor={isCursor ? "" : undefined}
-                        data-selected={selected ? "" : undefined}
-                        data-today={sameDay(date, todayDate) ? "" : undefined}
-                        data-outside={outside ? "" : undefined}
-                        data-disabled={disabled ? "" : undefined}
-                        onClick={() => pickDay(date)}
-                        onKeyDown={onDayKey}
-                      >
-                        {date.getUTCDate()}
-                      </button>
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        several ? (
+          <div className="uir-calendar__months">
+            {Array.from({ length: monthsShown }, (_, index) =>
+              renderMonth(addMonths(first, index))
+            )}
+          </div>
+        ) : (
+          renderMonth(first)
+        )
       ) : view === "month" ? (
         <div className="uir-calendar__cells" role="group" aria-labelledby={titleId}>
           {months.map((name, m) => {

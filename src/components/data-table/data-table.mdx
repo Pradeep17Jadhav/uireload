@@ -1,0 +1,143 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as DataTableStories from "./data-table.stories";
+
+<Meta of={DataTableStories} />
+
+# DataTable
+
+```tsx
+import { DataTable } from "uireload/components/data-table";
+```
+
+A table from columns and rows, with sorting, selection, pages, row details, and loading and empty states.
+
+A secondary component, built on `Table`, `Checkbox`, `Pagination`, `Select`, `EmptyState`, `Skeleton`, `Loader`, `IconButton`, `Link`, `Button` and `Text`.
+
+## Usage
+
+```tsx
+<DataTable
+  title="Orders"
+  rows={orders}
+  columns={[
+    { id: "customer", header: "Customer", sortable: true },
+    { id: "total", header: "Total", align: "end", sortable: true },
+  ]}
+  selectionMode="multiple"
+  selectionActions={(ids) => <Button onClick={() => remove(ids)}>Delete</Button>}
+  defaultPageSize={10}
+/>
+```
+
+- A column reads the property named like its `id`. `value` reads something else, and `cell` draws it.
+- Pressing a heading sorts one way, then the other, then not at all. Text sorts by language, "Item 9" comes before "Item 10", and missing values go last. `compare` sorts in your own way.
+- Rows need an identity that lasts, for selection and details: an `id`, or `getRowId`.
+- Selected rows stay selected on other pages. The box in the heading takes the rows of this page. `selectionActions` replace the title while there is a selection.
+- When a server does the work, set `sortMode="server"` and `rowCount`, pass one page of `rows`, and fetch on `onSortChange` and `onPageChange`.
+- `loading` shows placeholder rows the first time and a bar over the old rows after that. `empty` and `error` take the place of the rows.
+- `renderDetail` puts content under a row. `onRowClick` opens a row, and turns its name into a button for the keyboard.
+- `hideBelow` drops a column when the table is narrow. `maxHeight` keeps the headings in view, and `stickyFirstColumn` the first column.
+- Filtering is yours: pass fewer `rows`. A `SearchField` in `actions` fits.
+- Keep `columns` outside the component or in `useMemo`, so that rows are not sorted on every render.
+- For a layout it does not cover, use `Table` and its parts.
+
+## Examples
+
+### Default
+
+Columns and rows in; sorting and pages come with it.
+
+<Canvas of={DataTableStories.Default} />
+
+### Selection
+
+Rows to select, and what to do with them in the place of the heading.
+
+<Canvas of={DataTableStories.Selection} />
+
+### With search
+
+A filter of your own above the table.
+
+<Canvas of={DataTableStories.WithSearch} />
+
+### Details
+
+A second line of detail under a row, a total, and rows that can be clicked.
+
+<Canvas of={DataTableStories.Details} />
+
+### States
+
+The first load, a later one, nothing to show, and a failure.
+
+<Canvas of={DataTableStories.States} />
+
+### From a server
+
+`sortMode="server"` with `rowCount`: the table asks, and you fetch one page.
+
+<Canvas of={DataTableStories.FromAServer} />
+
+### Dense
+
+Dense, striped, with headings that stay in view.
+
+<Canvas of={DataTableStories.Dense} />
+
+## Props
+
+<ArgTypes of={DataTableStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` goes through the headings that sort, the boxes, the details and the pages.
+- `Enter` or `Space` presses them. With `onRowClick`, the name in each row is a button.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-data-table`
+- `.uir-data-table__cell`
+- `.uir-data-table__row`
+- `.uir-data-table__control`
+- `.uir-data-table__expand`
+- `.uir-data-table__open`
+- `.uir-data-table__detail-row`
+- `.uir-data-table__detail`
+- `.uir-data-table__header`
+- `.uir-data-table__heading`
+- `.uir-data-table__title`
+- `.uir-data-table__description`
+- `.uir-data-table__selection`
+- `.uir-data-table__count`
+- `.uir-data-table__actions`
+- `.uir-data-table__frame`
+- `.uir-data-table__loader`
+- `.uir-data-table__container`
+- `.uir-data-table__table`
+- `.uir-data-table__head`
+- `.uir-data-table__empty-row`
+- `.uir-data-table__empty`
+- `.uir-data-table__footer`
+- `.uir-data-table__page-size`
+- `.uir-data-table__footer-text`
+- `.uir-data-table__range`
+- `.uir-data-table__pagination`
+
+`classNames` has a key for each of these parts: `root`, `header`, `heading`, `title`, `description`, `actions`, `selection`, `container`, `table`, `head`, `row`, `cell`, `detail`, `empty`, `footer`, `page-size`, `range`, `pagination`.
+
+State is exposed as `data-clickable`, `data-hide-below`, `data-loading`, `data-open`, `data-size`, `data-sticky`.
+
+Set these on the component or any ancestor: `--uir-data-table-detail-fill`, `--uir-data-table-gap`, `--uir-data-table-selection-fill`, `--uir-data-table-selection-text`.
+
+## Accessibility
+
+- It is a real `table`. Its name is `label`, or the title.
+- The first column names its row, so a screen reader says whose cell it is on. Mark another with `rowHeader`.
+- A sorted heading has `aria-sort`. The boxes are named after their row: "Select row Asha Rao".
+- Loading and an empty table are read out once, and not row by row.
+- It is not a `grid`: cells have no keyboard focus of their own, and the browser's table keys work.

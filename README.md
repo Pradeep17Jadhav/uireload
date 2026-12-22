@@ -8,7 +8,7 @@ React.
 
 ## Features
 
-- **54 components:** 44 primary ones, such as buttons, forms, dates, dialogs and tables, and 10 secondary
+- **66 components:** 53 primary ones, such as buttons, forms, dates, dialogs and tables, and 13 secondary
   ones, ready-made blocks built from them.
 - **666 icons**, each in its own file, so your app only loads the ones you use.
 - **Light, dark and high-contrast themes**, switched with one attribute.
@@ -77,37 +77,43 @@ Most components take the same three options:
 
 ### Forms
 
-| Component                          | What it is                                                          |
-| ---------------------------------- | ------------------------------------------------------------------- |
-| `FormField`, `Label`, `HelperText` | Wires a label, helper and error text to any control.                |
-| `Textbox`                          | Text input and multi-line text area, with adornments and a counter. |
-| `Select`                           | A single-select listbox, with rich options and groups.              |
-| `Combobox`                         | An editable listbox with filtering and async search.                |
-| `Checkbox`                         | Checked, unchecked and mixed, with a label and helper text.         |
-| `RadioGroup`                       | A group of radios with arrow-key navigation.                        |
-| `Switch`                           | An on/off switch with `role="switch"`.                              |
-| `Slider`                           | One or two thumbs, marks, steps, value labels, vertical.            |
+| Component                          | What it is                                                           |
+| ---------------------------------- | -------------------------------------------------------------------- |
+| `FormField`, `Label`, `HelperText` | Wires a label, helper and error text to any control.                 |
+| `Textbox`                          | Text input and multi-line text area, with adornments and a counter.  |
+| `NumberField`                      | A number with step buttons, limits and any `Intl` format.            |
+| `SearchField`                      | A search input with a delay, a shortcut, a clear button and loading. |
+| `Select`                           | A single-select listbox, with rich options and groups.               |
+| `Combobox`                         | An editable listbox with filtering and async search.                 |
+| `MultiCombobox`                    | Type to pick several options, shown as chips.                        |
+| `Checkbox`                         | Checked, unchecked and mixed, with a label and helper text.          |
+| `RadioGroup`                       | A group of radios with arrow-key navigation.                         |
+| `Switch`                           | An on/off switch with `role="switch"`.                               |
+| `Slider`                           | One or two thumbs, marks, steps, value labels, vertical.             |
+| `FileUpload`                       | Choose, drop or paste files, check them, and follow each upload.     |
 
 ### Dates
 
 Native `Date` and `Intl`, no date library.
 
-| Component     | What it is                                         |
-| ------------- | -------------------------------------------------- |
-| `DateField`   | A typed date input with a calendar popup.          |
-| `Calendar`    | A month grid with day, month and year views.       |
-| `MonthPicker` | A month-and-year field for statements and billing. |
+| Component        | What it is                                         |
+| ---------------- | -------------------------------------------------- |
+| `DateField`      | A typed date input with a calendar popup.          |
+| `DateRangeField` | A start and an end date, with named ranges.        |
+| `Calendar`       | A month grid with day, month and year views.       |
+| `MonthPicker`    | A month-and-year field for statements and billing. |
 
 ### Overlays
 
-| Component                                                    | What it is                                             |
-| ------------------------------------------------------------ | ------------------------------------------------------ |
-| `Dialog` (+ `DialogTitle`, `DialogContent`, `DialogActions`) | A modal dialog with a focus trap and scroll lock.      |
-| `Drawer`                                                     | An edge panel, modal or not, on any logical edge.      |
-| `Popover`                                                    | An anchored, positioned, dismissible surface.          |
-| `Menu`                                                       | An action menu with keyboard navigation and typeahead. |
-| `Tooltip`                                                    | A hover and focus description.                         |
-| `Snackbar`                                                   | A transient message that pauses on hover and focus.    |
+| Component                                                    | What it is                                               |
+| ------------------------------------------------------------ | -------------------------------------------------------- |
+| `Dialog` (+ `DialogTitle`, `DialogContent`, `DialogActions`) | A modal dialog with a focus trap and scroll lock.        |
+| `Drawer`                                                     | An edge panel, modal or not, on any logical edge.        |
+| `Popover`                                                    | An anchored, positioned, dismissible surface.            |
+| `Menu`                                                       | An action menu with keyboard navigation and typeahead.   |
+| `Tooltip`                                                    | A hover and focus description.                           |
+| `Snackbar`                                                   | A transient message that pauses on hover and focus.      |
+| `Toaster`, `toast`                                           | Messages sent from anywhere in code, stacked and queued. |
 
 ### Display
 
@@ -117,6 +123,7 @@ Native `Date` and `Intl`, no date library.
 | `Alert`    | A status message in every tone and variant, dismissible.       |
 | `Avatar`   | An image, initials or icon, with a fallback.                   |
 | `Chip`     | A compact label: selectable, removable or clickable.           |
+| `Badge`    | A count or a dot, alone or on a corner.                        |
 | `Divider`  | A horizontal or vertical separator, with an optional label.    |
 | `Skeleton` | A loading placeholder.                                         |
 | `Spinner`  | An indeterminate progress indicator.                           |
@@ -143,13 +150,15 @@ Native `Date` and `Intl`, no date library.
 
 ### Navigation
 
-| Component    | What it is                                                      |
-| ------------ | --------------------------------------------------------------- |
-| `Navbar`     | An application bar with links, actions and the current page.    |
-| `TabBar`     | Tabs with automatic or manual activation.                       |
-| `Pagination` | Page numbers with a fixed-width window and first/last controls. |
-| `Stepper`    | A horizontal or vertical progress sequence.                     |
-| `Accordion`  | Expandable sections, single or multiple open.                   |
+| Component     | What it is                                                      |
+| ------------- | --------------------------------------------------------------- |
+| `Navbar`      | An application bar with links, actions and the current page.    |
+| `SideNav`     | A sidebar with groups, nested items and an icon-only mode.      |
+| `Breadcrumbs` | The path to this page, shortened to fit.                        |
+| `TabBar`      | Tabs with automatic or manual activation.                       |
+| `Pagination`  | Page numbers with a fixed-width window and first/last controls. |
+| `Stepper`     | A horizontal or vertical progress sequence.                     |
+| `Accordion`   | Expandable sections, single or multiple open.                   |
 
 ### Secondary components
 
@@ -159,6 +168,7 @@ layout, the headings and the list semantics.
 | Component       | What it is                                                         |
 | --------------- | ------------------------------------------------------------------ |
 | `SectionHeader` | Eyebrow, heading, description and actions at the top of a section. |
+| `DataTable`     | Columns and rows in; sorting, selection and pages come with it.    |
 | `StatGroup`     | A strip of short figures, each with a label.                       |
 | `MetricPanel`   | One headline figure, its change, and the figures behind it.        |
 | `FeatureList`   | A grid of points: icon, title and description.                     |
@@ -167,6 +177,8 @@ layout, the headings and the list semantics.
 | `CheckList`     | Ticked lines that say what is included.                            |
 | `FilterBar`     | A search field and category pills above a list.                    |
 | `CallToAction`  | The band that asks for the next step.                              |
+| `EmptyState`    | What to show where there is nothing yet.                           |
+| `ConfirmDialog` | A question before a step that matters.                             |
 | `PageFooter`    | Brand, columns of links and a last row.                            |
 
 ## Icons

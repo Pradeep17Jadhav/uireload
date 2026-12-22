@@ -23,7 +23,8 @@ npm run storybook
 ```
 
 For a ready-made block built from existing components, read "Primary and secondary components" in
-`src/components/README.md` first.
+`src/components/README.md` first. What to build next, and what was turned down, is in
+[`docs/new-components.md`](./docs/new-components.md).
 
 Then work through the definition of done in `src/components/README.md`. Every styled part
 gets a `uir-thing__part` class and an entry in a `ThingPart` union for `classNames`; every

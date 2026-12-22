@@ -1,0 +1,108 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ToasterStories from "./toaster.stories";
+
+<Meta of={ToasterStories} />
+
+# Toaster
+
+```tsx
+import { Toaster, toast } from "uireload/components/toaster";
+```
+
+Short messages about something that just happened, shown in a corner and sent from anywhere with `toast`.
+
+## Usage
+
+```tsx
+// Once, near the root of the app.
+<Toaster />;
+
+// Anywhere, inside or outside a component.
+toast.success("Report saved");
+toast("Report archived", { action: { label: "Undo", onClick: restore } });
+void toast.promise(save(), {
+  loading: "Saving",
+  success: "Saved",
+  error: "Could not save",
+});
+```
+
+- `toast(message, options)` returns an id. `toast.success`, `toast.error`, `toast.warning`, `toast.info` and `toast.loading` set the tone. `toast.dismiss(id)` closes one, and without an id all of them.
+- Calling `toast` with an `id` that is on screen updates it in place. `toast.promise` does that for you.
+- `max` are on screen at once and the rest wait their turn, so nothing is lost.
+- A toast closes after 7 seconds. `duration` changes that, on the `Toaster` or on one toast, down to 5 seconds. `null` keeps it until it is closed.
+- For a second place on the page, give a `Toaster` a `toasterId` and pass the same one to `toast`.
+- Do not put anything in a toast that people must act on or read later. Use `Alert` on the page or `ConfirmDialog` for that. To place one message by hand, use `Snackbar`.
+
+## Examples
+
+### Default
+
+`toast` is a function: call it from anywhere.
+
+<Canvas of={ToasterStories.Default} />
+
+### Follows a promise
+
+One toast that follows a promise from start to end.
+
+<Canvas of={ToasterStories.FollowsAPromise} />
+
+### Tones
+
+The tones, one above the other.
+
+<Canvas of={ToasterStories.Tones} />
+
+### Tinted
+
+`tinted` paints the whole toast.
+
+<Canvas of={ToasterStories.Tinted} />
+
+### Progress
+
+`showProgress` shows the time left. It stops under the pointer.
+
+<Canvas of={ToasterStories.Progress} />
+
+## Props
+
+<ArgTypes of={ToasterStories} />
+
+`className`, `style`, `ref` and native attributes reach the region. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `F8` moves the focus to the newest toast, from anywhere. `hotkey` changes the key.
+- `Escape` closes the toast that has the focus, and `Tab` goes through its buttons.
+- The focus returns to where it was when the last toast is left.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-toaster`
+- `.uir-toaster__toast`
+- `.uir-toaster__list`
+- `.uir-toaster__glyph`
+- `.uir-toaster__icon`
+- `.uir-toaster__copy`
+- `.uir-toaster__message`
+- `.uir-toaster__description`
+- `.uir-toaster__action`
+- `.uir-toaster__close`
+- `.uir-toaster__progress`
+
+`classNames` has a key for each of these parts: `root`, `list`, `toast`, `icon`, `copy`, `message`, `description`, `action`, `close`, `progress`.
+
+State is exposed as `data-id`, `data-paused`, `data-placement`, `data-swiping`, `data-tinted`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-toaster-border`, `--uir-toaster-fill`, `--uir-toaster-gap`, `--uir-toaster-inset`, `--uir-toaster-radius`, `--uir-toaster-swipe`, `--uir-toaster-text`, `--uir-toaster-width`, `--uir-toaster-z-index`.
+
+## Accessibility
+
+- The region is always on the page and is named "Notifications". New toasts are read out without moving the focus.
+- A danger toast interrupts. The others wait for the screen reader to finish. `live` changes that for one toast.
+- The countdown stops while the pointer or the focus is on the stack, and while the tab is in the background.
+- An action such as "Undo" should also be possible elsewhere, because a toast goes away.

@@ -1,0 +1,103 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as BreadcrumbsStories from "./breadcrumbs.stories";
+
+<Meta of={BreadcrumbsStories} />
+
+# Breadcrumbs
+
+```tsx
+import { Breadcrumbs } from "uireload/components/breadcrumbs";
+```
+
+The path from the top of the site to this page.
+
+## Usage
+
+```tsx
+<Breadcrumbs
+  maxItems="auto"
+  items={[
+    { id: "home", label: "Home", href: "/" },
+    { id: "reports", label: "Reports", href: "/reports" },
+    { id: "march", label: "March" },
+  ]}
+/>
+```
+
+- The last item is the current page. Set `current` on another when the path goes on below it.
+- An item with `href` is a link, one with `onSelect` is a button, and one with neither is text.
+- `maxItems` puts the middle steps behind a button once there are more. `"auto"` does so when they do not fit, and measures again when the width changes.
+- `collapseTo="menu"` lists the hidden steps in a popover. `"expand"` opens the path in place.
+- `linkComponent` takes your router's link. It gets `href`, `className`, `onClick` and the content.
+- `separator` takes text or an icon. A direction-aware chevron by default.
+
+## Examples
+
+### Default
+
+The whole path. The last step is the current page.
+
+<Canvas of={BreadcrumbsStories.Default} />
+
+### Collapsed
+
+`maxItems` puts the middle steps behind a button that lists them.
+
+<Canvas of={BreadcrumbsStories.Collapsed} />
+
+### Expand
+
+`collapseTo="expand"` opens the path in place.
+
+<Canvas of={BreadcrumbsStories.Expand} />
+
+### Fits its width
+
+`maxItems="auto"` collapses what does not fit. Drag the corner to try it.
+
+<Canvas of={BreadcrumbsStories.FitsItsWidth} />
+
+### Separators and sizes
+
+Any text or icon as the separator, and the three sizes.
+
+<Canvas of={BreadcrumbsStories.SeparatorsAndSizes} />
+
+## Props
+
+<ArgTypes of={BreadcrumbsStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Tab` goes through the links and the button for the hidden steps.
+- `Enter` or `Space` on that button opens the list, and `Escape` closes it.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-breadcrumbs`
+- `.uir-breadcrumbs__icon`
+- `.uir-breadcrumbs__label`
+- `.uir-breadcrumbs__link`
+- `.uir-breadcrumbs__separator`
+- `.uir-breadcrumbs__list`
+- `.uir-breadcrumbs__item`
+- `.uir-breadcrumbs__more`
+- `.uir-breadcrumbs__popup`
+- `.uir-breadcrumbs__menu`
+
+`classNames` has a key for each of these parts: `root`, `list`, `item`, `link`, `icon`, `label`, `separator`, `more`, `popup`, `menu`.
+
+State is exposed as `data-current`, `data-custom`, `data-nowrap`, `data-size`, `data-static`, `data-underline`.
+
+Set these on the component or any ancestor: `--uir-breadcrumbs-current`, `--uir-breadcrumbs-gap`, `--uir-breadcrumbs-item-max`, `--uir-breadcrumbs-link`, `--uir-breadcrumbs-link-hover`, `--uir-breadcrumbs-radius`, `--uir-breadcrumbs-separator`.
+
+## Accessibility
+
+- The root is a `nav` named "Breadcrumb". Pass `label` if the page has more than one.
+- The current page has `aria-current="page"` and is not a link.
+- Separators are hidden from screen readers. The list says how many steps there are.
+- After `collapseTo="expand"` the focus moves to the first step, because the button that had it is gone.

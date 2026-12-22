@@ -10,7 +10,7 @@
  * axe is a **dev** dependency. Nothing here ships.
  */
 
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe, { type AxeResults, type ElementContext, type RunOptions } from "axe-core";
 import { expect, describe, it } from "vitest";
@@ -1386,6 +1386,186 @@ describe("colour schemes", () => {
     }
   });
 });
+
+describe("the 12 components added in 0.6.0", () => {
+  it("Badge", async () => {
+    const { Badge } = await import("uireload/components/badge");
+    const { container } = render(
+      <>
+        <Badge content={3} label="3 unread">
+          <button type="button">Inbox</button>
+        </Badge>
+        <Badge dot label="Online" />
+        <Badge content="New" variant="soft" />
+      </>
+    );
+    await expectNoViolations(container);
+  });
+
+  it("Breadcrumbs, with the list of hidden steps open", async () => {
+    const { Breadcrumbs } = await import("uireload/components/breadcrumbs");
+    const items = ["Home", "Finance", "Reports", "March"].map((label) => ({
+      id: label,
+      label,
+      href: `#${label}`,
+    }));
+    const { baseElement } = render(<Breadcrumbs items={items} maxItems={2} />);
+    await userEvent.click(screen.getByRole("button", { name: "Show 2 more" }));
+    await expectNoViolations(baseElement);
+  });
+
+  it("NumberField and SearchField", async () => {
+    const { NumberField } = await import("uireload/components/number-field");
+    const { SearchField } = await import("uireload/components/search-field");
+    const { container } = render(
+      <>
+        <NumberField label="Seats" defaultValue={2} min={0} max={5} helperText="Up to 5" required />
+        <NumberField label="Rows" defaultValue={9} max={5} clamp={false} controls="split" />
+        <SearchField defaultValue="asha" submitButton shortcut="/" />
+        <SearchField label="Orders" loading />
+      </>
+    );
+    await expectNoViolations(container);
+  });
+
+  it("MultiCombobox, open and with chips", async () => {
+    const { MultiCombobox } = await import("uireload/components/multi-combobox");
+    const options = [
+      { value: "a", label: "Asha", group: "Design" },
+      { value: "b", label: "Vikram", group: "Finance", description: "On leave" },
+    ];
+    const { baseElement } = render(
+      <MultiCombobox
+        label="People"
+        options={options}
+        defaultValue={options.slice(0, 1)}
+        showSelectAll
+      />
+    );
+    await expectNoViolations(baseElement);
+    await userEvent.click(screen.getByRole("combobox"));
+    await expectNoViolations(baseElement);
+    await userEvent.type(screen.getByRole("combobox"), "zzz");
+    await expectNoViolations(baseElement);
+  });
+
+  it("DateRangeField, with the calendar open", async () => {
+    const { DateRangeField } = await import("uireload/components/date-range-field");
+    const range = { start: "2026-03-09", end: "2026-04-14" };
+    const { baseElement } = render(
+      <DateRangeField
+        label="Period"
+        defaultValue={range}
+        presets={[{ label: "Spring", range }]}
+        requireApply
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Choose dates" }));
+    await expectNoViolations(baseElement);
+  });
+
+  it("FileUpload, with a file in every state", async () => {
+    const { FileUpload } = await import("uireload/components/file-upload");
+    const { container } = render(
+      <FileUpload
+        label="Files"
+        hint="PDF only"
+        multiple
+        defaultValue={[
+          { id: "1", name: "a.pdf", size: 10, status: "done", url: "#a" },
+          { id: "2", name: "b.pdf", size: 10, status: "uploading", progress: 40 },
+          { id: "3", name: "c.pdf", size: 10, status: "error", error: "Failed" },
+        ]}
+      />
+    );
+    await expectNoViolations(container);
+  });
+
+  it("Toaster", async () => {
+    const { toast, Toaster } = await import("uireload/components/toaster");
+    const { baseElement } = render(<Toaster showProgress />);
+    act(() => {
+      toast.success("Saved", { description: "Everyone can see it" });
+      toast.error("Failed", { action: { label: "Retry", onClick: () => undefined } });
+    });
+    await expectNoViolations(baseElement);
+    act(() => void toast.dismiss());
+  });
+
+  it("SideNav, open and as icons", async () => {
+    const { SideNav } = await import("uireload/components/side-nav");
+    const { baseElement, rerender } = render(
+      <SideNav items={SIDE_ITEMS} current="active" collapsible />
+    );
+    await expectNoViolations(baseElement);
+    rerender(<SideNav items={SIDE_ITEMS} current="active" collapsible collapsed />);
+    await userEvent.click(screen.getByRole("button", { name: "Projects" }));
+    await expectNoViolations(baseElement);
+  });
+
+  it("DataTable, with everything on, loading, and empty", async () => {
+    const { DataTable } = await import("uireload/components/data-table");
+    const columns = [
+      { id: "name", header: "Name", sortable: true },
+      { id: "total", header: "Total", sortable: true, footer: "3" },
+    ];
+    const rows = [
+      { id: "1", name: "Asha", total: 1 },
+      { id: "2", name: "Mei", total: 2 },
+    ];
+    const { container } = render(
+      <>
+        <DataTable
+          title="Orders"
+          columns={columns}
+          rows={rows}
+          selectionMode="multiple"
+          defaultSelected={["1"]}
+          defaultExpanded={["1"]}
+          renderDetail={(row) => row.name}
+          onRowClick={() => undefined}
+          defaultSort={{ id: "name", direction: "asc" }}
+          pageSizeOptions={[1, 2]}
+          maxHeight={200}
+        />
+        <DataTable label="Loading" columns={columns} rows={[]} loading />
+        <DataTable label="Empty" columns={columns} rows={[]} />
+      </>
+    );
+    await expectNoViolations(container);
+  });
+
+  it("EmptyState and ConfirmDialog", async () => {
+    const { EmptyState } = await import("uireload/components/empty-state");
+    const { ConfirmDialog } = await import("uireload/components/confirm-dialog");
+    const { baseElement, unmount } = render(
+      <EmptyState
+        announce
+        title="Nothing yet"
+        description="Add one"
+        actions={<button>Add</button>}
+      />
+    );
+    await expectNoViolations(baseElement);
+    unmount();
+    const view = render(
+      <ConfirmDialog open tone="danger" title="Delete?" description="For good" requireText="yes" />
+    );
+    await expectNoViolations(view.baseElement);
+  });
+});
+
+const SIDE_ITEMS = [
+  { id: "home", label: "Home", href: "#home" },
+  {
+    type: "group" as const,
+    id: "work",
+    label: "Work",
+    items: [
+      { id: "projects", label: "Projects", items: [{ id: "active", label: "Active", href: "#a" }] },
+    ],
+  },
+];
 
 describe("axe itself", () => {
   it("is wired up, not silently passing", async () => {

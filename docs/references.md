@@ -986,6 +986,94 @@ commands to understand is one that can be read. A cubic may appear, but nothing 
 follow it in the same subpath, because the parser reads `C`/`S`/`Q` as bare point lists without
 advancing the current point; the drawn-out curves in the set are arcs, which advance correctly.
 
+### Badge - `src/components/badge/`
+
+| Choice             | Source                                                                                                    |
+| ------------------ | --------------------------------------------------------------------------------------------------------- |
+| Count, limit, zero | `@mui/material/Badge/Badge.d.ts` - `badgeContent`, `max` (99), `showZero`, `invisible`                    |
+| Where it sits      | `@mui/material/Badge/Badge.d.ts` - `overlap`, `anchorOrigin`; ours is one `placement` in logical words    |
+| Dot                | `@mui/material/Badge/Badge.d.ts` - `variant="dot"`; `@ui5/webcomponents/dist/ButtonBadge.d.ts` - `design` |
+
+`pulse`, `ring` and a spoken `label` are our own.
+
+### Breadcrumbs - `src/components/breadcrumbs/`
+
+| Choice                             | Source                                                                                                                            |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Collapsing                         | `@mui/material/Breadcrumbs/Breadcrumbs.d.ts` - `maxItems`, `itemsBeforeCollapse`, `itemsAfterCollapse`, `expandText`, `separator` |
+| Collapse to what fits, into a list | `@ui5/webcomponents/dist/Breadcrumbs.d.ts` - overflow into a popover, `item-click`                                                |
+| Item shape                         | `@ui5/webcomponents/dist/BreadcrumbsItem.d.ts` - `href`, `accessibleName`                                                         |
+| ARIA                               | WAI-ARIA APG, breadcrumb                                                                                                          |
+
+### NumberField - `src/components/number-field/`
+
+| Choice                                 | Source                                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Value and limits                       | `@ui5/webcomponents/dist/StepInput.d.ts` - `value`, `min`, `max`, `step`, `valuePrecision` |
+| Keys, wheel, buttons off at the limits | `@ui5/webcomponents/dist/StepInput.d.ts` - arrow and page keys, wheel, disabled buttons    |
+| ARIA                                   | WAI-ARIA APG, spinbutton                                                                   |
+
+Library A has no number field. Formats go through `Intl.NumberFormat`, and `null` is an empty field.
+
+### SearchField - `src/components/search-field/`
+
+| Choice                  | Source                                                                                                                                              |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clear, loading, submit  | `@ui5/webcomponents-fiori/dist/SearchField.d.ts` - `showClearIcon`, `value`, `placeholder`; `@ui5/webcomponents-fiori/dist/Search.d.ts` - `loading` |
+| Controls inside the box | `@mui/material/InputBase/InputBase.d.ts` - `startAdornment`, `endAdornment`                                                                         |
+
+Scopes are left out: put a `Select` in `endAction`. The delay and the shortcut are our own.
+
+### MultiCombobox - `src/components/multi-combobox/`
+
+| Choice               | Source                                                                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Options of any type  | `@mui/material/useAutocomplete/useAutocomplete.d.ts` - `multiple`, `getOptionLabel`, `getOptionKey`, `getOptionDisabled`, `groupBy`, `filterSelectedOptions`, `freeSolo` |
+| Folding chips        | `@mui/material/Autocomplete/Autocomplete.d.ts` - `limitTags`, `getLimitTagsText`                                                                                         |
+| Select all, clear    | `@ui5/webcomponents/dist/MultiComboBox.d.ts` - `showSelectAll`, `showClearIcon`, `selection-change`                                                                      |
+| Moving through chips | `@ui5/webcomponents/dist/Tokenizer.d.ts` - `token-delete`, arrow keys                                                                                                    |
+| ARIA                 | WAI-ARIA APG, combobox with a multi-select listbox                                                                                                                       |
+
+The list stays open after a choice. Library A closes it unless told not to.
+
+### DateRangeField - `src/components/date-range-field/`
+
+| Choice                | Source                                                                                                          |
+| --------------------- | --------------------------------------------------------------------------------------------------------------- |
+| One field, two months | `@ui5/webcomponents/dist/DateRangePicker.d.ts` - `delimiter`, `showTwoMonths`, `startDateValue`, `endDateValue` |
+| Presets               | `@ui5/webcomponents/dist/DynamicDateRange.d.ts` - named ranges                                                  |
+| Limits                | `@ui5/webcomponents/dist/DatePicker.d.ts` - `minDate`, `maxDate`                                                |
+
+Rejected: one input with both dates as text. Two inputs can each be named, checked and corrected. Library A has none in its core package.
+
+### FileUpload - `src/components/file-upload/`
+
+| Choice                | Source                                                                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Choosing and checking | `@ui5/webcomponents/dist/FileUploader.d.ts` - `accept`, `multiple`, `maxFileSize`, `file-size-exceed`                                  |
+| Item states           | `@ui5/webcomponents-fiori/dist/UploadCollectionItem.d.ts` - `fileName`, `progress`, `uploadState`, retry, terminate, delete, thumbnail |
+
+Library A has none. The upload itself, with an `AbortSignal`, is our own.
+
+### Toaster - `src/components/toaster/`
+
+| Choice                      | Source                                                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------------------- |
+| Placement and time          | `@ui5/webcomponents/dist/Toast.d.ts` - `duration`, `placement`, `open`, `close`                     |
+| Queue, pause, close reasons | `@mui/material/Snackbar/Snackbar.d.ts` - one at a time, `autoHideDuration`, `onClose` with a reason |
+
+`toast()` from anywhere, the shared queue and following a promise are our own.
+
+### SideNav - `src/components/side-nav/`
+
+| Choice                       | Source                                                                                                                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Structure                    | `@ui5/webcomponents-fiori/dist/SideNavigation.d.ts` - `items`, `fixedItems`, `header`, `collapsed`; `@ui5/webcomponents-fiori/dist/SideNavigationGroup.d.ts` - `expanded` |
+| Item shape                   | `@ui5/webcomponents-fiori/dist/SideNavigationItem.d.ts` - `text`, `icon`, `href`, `items`, `expanded`, `disabled`                                                         |
+| Density and the selected row | `@mui/material/ListItemButton/ListItemButton.d.ts` - `selected`, `dense`                                                                                                  |
+
+Rejected: `role="tree"`, which library B uses. A list of links with disclosure buttons keeps the keys people know from every other page.
+
 ## Secondary components
 
 Built from primary components, so most behaviour is already covered above. These entries cover the API of the
@@ -1070,6 +1158,34 @@ Neither library has a site footer. The layout is our own.
 | Header | `@ui5/webcomponents/dist/CardHeader.d.ts` - `titleText`, `additionalText`, `action`; `@mui/material/CardHeader/CardHeader.d.ts` - `title`, `subheader`, `action` |
 
 The trend and the supporting figures are our own.
+
+### DataTable - `src/components/data-table/`
+
+| Choice    | Source                                                                                                                                                                          |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pages     | `@mui/material/TablePagination/TablePagination.d.ts` - `count`, `page`, `rowsPerPage`, `rowsPerPageOptions`, `labelDisplayedRows`                                               |
+| Sorting   | `@mui/material/TableSortLabel/TableSortLabel.d.ts` - `active`, `direction`; `@ui5/webcomponents/dist/TableHeaderCell.d.ts` - `sortIndicator`, `width`, `minWidth`, `importance` |
+| Selection | `@ui5/webcomponents/dist/TableSelectionMulti.d.ts` - `selected`, `headerSelector`                                                                                               |
+| States    | `@ui5/webcomponents/dist/Table.d.ts` - `noDataText`, `loading`, `alternateRowColors`, `row-click`                                                                               |
+
+Neither installed package has this component: they have the parts. A native table is kept, and not the ARIA grid of library B.
+
+### EmptyState - `src/components/empty-state/`
+
+| Choice | Source                                                                                                                 |
+| ------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Slots  | `@ui5/webcomponents-fiori/dist/IllustratedMessage.d.ts` - `titleText`, `subtitleText`, `design`, actions, `decorative` |
+
+No illustrations are shipped: `icon` or your own `media`.
+
+### ConfirmDialog - `src/components/confirm-dialog/`
+
+| Choice         | Source                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------- |
+| Frame and role | As `Dialog`: `alertdialog`                                                                                      |
+| Initial focus  | `@ui5/webcomponents/dist/Popup.d.ts` - `initialFocus`; WAI-ARIA APG, alert dialog: the least destructive action |
+
+The promise, the failure text and the typed word are our own.
 
 ## Versions
 

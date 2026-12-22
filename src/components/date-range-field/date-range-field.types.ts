@@ -1,0 +1,116 @@
+import type { HTMLAttributes, ReactNode, Ref } from "react";
+import type { Messages } from "../../i18n";
+import type { Size } from "../../foundations";
+import type { PartClassNames, PartSlotProps } from "../../types";
+
+/** Two ISO dates, `YYYY-MM-DD`, both included. */
+export interface DateRange {
+  /** First day, as an ISO date such as `"2026-03-09"`. */
+  start: string;
+  /** Last day, as an ISO date. It is part of the range. */
+  end: string;
+}
+
+/** A named range offered beside the calendar. */
+export interface DateRangePreset {
+  /** The button's text, such as "Last 7 days". */
+  label: ReactNode;
+  /** The range. A function is run when it is needed, so that "today" is today. */
+  range: DateRange | (() => DateRange);
+  /** React key. The label is used when it is text. */
+  id?: string | undefined;
+}
+
+/** Inner parts of a date range field, for `classNames` and `slotProps`. */
+export type DateRangeFieldPart =
+  | "root"
+  | "label"
+  | "control"
+  | "input"
+  | "separator"
+  | "clear"
+  | "button"
+  | "helper"
+  | "popup"
+  | "presets"
+  | "preset"
+  | "calendar"
+  | "footer";
+
+export interface DateRangeFieldOwnProps {
+  /** The range, when controlled. `null` for none. */
+  value?: DateRange | null | undefined;
+  /** The range to start with, when uncontrolled. */
+  defaultValue?: DateRange | null | undefined;
+  /** Called with a complete, valid range, or `null` when it is cleared. Never with half a range. */
+  onValueChange?: ((value: DateRange | null) => void) | undefined;
+  /** How dates are written, from `YYYY`, `MM`, `MMM`, `DD` and the like. @default "DD/MM/YYYY" */
+  format?: string | undefined;
+  /** Earliest date allowed, as `YYYY-MM-DD`. */
+  min?: string | undefined;
+  /** Latest date allowed, as `YYYY-MM-DD`. */
+  max?: string | undefined;
+  /** Fewest days in the range, counting both ends. */
+  minDays?: number | undefined;
+  /** Most days in the range, counting both ends. */
+  maxDays?: number | undefined;
+  /** Turns single dates off, given as `YYYY-MM-DD`. A range cannot include one either. */
+  shouldDisableDate?: ((date: string) => boolean) | undefined;
+  /** Lets a range run over dates that `shouldDisableDate` turns off, as long as its ends do not. @default false */
+  allowDisabledInside?: boolean | undefined;
+  /** Named ranges beside the calendar, such as "Last 7 days". */
+  presets?: readonly DateRangePreset[] | undefined;
+  /** Months shown side by side. A narrow screen always shows one. @default 2 */
+  months?: 1 | 2 | undefined;
+  /** Holds the choice until an Apply button is pressed, for a page that reloads on every change. @default false */
+  requireApply?: boolean | undefined;
+  /** Closes the calendar once both dates are chosen. @default true */
+  closeOnSelect?: boolean | undefined;
+  /** Shows a clear button while there is a range. @default true */
+  clearable?: boolean | undefined;
+  /** Locale for month and day names. The browser's by default. */
+  locale?: string | undefined;
+  /** First day of the week, from 0 for Sunday. The locale's by default. */
+  weekStartsOn?: number | undefined;
+  /** Visible label for the pair. */
+  label?: ReactNode | undefined;
+  /** Accessible name of the first date. @default "Start date" */
+  startLabel?: string | undefined;
+  /** Accessible name of the second date. @default "End date" */
+  endLabel?: string | undefined;
+  /** Placeholder of the first date. The format by default. */
+  startPlaceholder?: string | undefined;
+  /** Placeholder of the second date. The format by default. */
+  endPlaceholder?: string | undefined;
+  /** What stands between the dates. A dash by default. */
+  separator?: ReactNode | undefined;
+  /** Help or error text under the field. */
+  helperText?: ReactNode | undefined;
+  /** Marks the field as having a problem. @default false */
+  invalid?: boolean | undefined;
+  /** Marks the field as required. @default false */
+  required?: boolean | undefined;
+  /** Turns the field off. @default false */
+  disabled?: boolean | undefined;
+  /** Shows the range without letting it change. @default false */
+  readOnly?: boolean | undefined;
+  /** Submits the first date under this name, as `YYYY-MM-DD`. */
+  startName?: string | undefined;
+  /** Submits the second date under this name, as `YYYY-MM-DD`. */
+  endName?: string | undefined;
+  /** Size of the field. @default "md" */
+  size?: Size | undefined;
+  /** Fills the width of the container. @default false */
+  fullWidth?: boolean | undefined;
+  /** Replaces the built-in strings, by key. */
+  messages?: Messages | undefined;
+  /** Extra class names per inner part. */
+  classNames?: PartClassNames<DateRangeFieldPart> | undefined;
+  /** Extra props per inner part. */
+  slotProps?: PartSlotProps<DateRangeFieldPart> | undefined;
+  /** Forwarded to the first `<input>`. */
+  ref?: Ref<HTMLInputElement> | undefined;
+}
+
+export type DateRangeFieldProps = DateRangeFieldOwnProps &
+  Omit<HTMLAttributes<HTMLDivElement>, keyof DateRangeFieldOwnProps | "children">;

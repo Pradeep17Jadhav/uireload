@@ -1,0 +1,131 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as MultiComboboxStories from "./multi-combobox.stories";
+
+<Meta of={MultiComboboxStories} />
+
+# MultiCombobox
+
+```tsx
+import { MultiCombobox } from "uireload/components/multi-combobox";
+```
+
+A field to choose several options from a list, by typing. The choices show as chips.
+
+## Usage
+
+```tsx
+<MultiCombobox
+  label="Reviewers"
+  options={[
+    { value: "asha", label: "Asha Rao", group: "Design" },
+    { value: "vikram", label: "Vikram Shah", group: "Engineering" },
+  ]}
+  value={reviewers}
+  onValueChange={setReviewers}
+/>
+```
+
+- `value` is an array of options and not of ids. Any kind of option works: `getOptionLabel`, `getOptionKey`, `getOptionDisabled` and `getOptionGroup` read it.
+- The list filters by label and description. To search on a server, pass `filterOptions={(options) => options}`, listen to `onInputValueChange` and set `loading`.
+- `onCreateOption` turns text into a new option. With `separators={[","]}` a comma adds it, and a pasted list adds each part.
+- `maxSelected` stops at a number. `maxVisibleChips` replaces the rest with "+3 more" while the field is not in use.
+- `showSelectAll` adds a row that chooses everything listed. `hideSelected` leaves chosen options out of the list.
+- `renderOption` and `renderChip` draw the content. The roles and keys stay.
+- For one choice use `Combobox`, for a handful of options a few `Checkbox`es.
+
+## Examples
+
+### Default
+
+Options under headings, with a second line that is searched too.
+
+<Canvas of={MultiComboboxStories.Default} />
+
+### Select all
+
+A row that chooses everything listed.
+
+<Canvas of={MultiComboboxStories.SelectAll} />
+
+### Tags
+
+`onCreateOption` accepts new text, and `separators` takes a pasted list.
+
+<Canvas of={MultiComboboxStories.Tags} />
+
+### Limits
+
+At most three, and a count in place of the chips that do not fit while the field is not in use.
+
+<Canvas of={MultiComboboxStories.Limits} />
+
+### Custom content
+
+`renderOption` and `renderChip` draw the content; the roles and the keyboard stay as they are.
+
+<Canvas of={MultiComboboxStories.CustomContent} />
+
+### Sizes and states
+
+The three sizes and the states.
+
+<Canvas of={MultiComboboxStories.SizesAndStates} />
+
+## Props
+
+<ArgTypes of={MultiComboboxStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `ArrowDown` and `ArrowUp` move through the list, and open it. `Home` and `End` move in the text.
+- `Enter` chooses or takes out the active option. While typing, the best match is active.
+- `Backspace` in an empty field removes the last chip.
+- `ArrowLeft` at the start of the text goes to the chips. There, the arrow keys move and `Backspace` or `Delete` removes.
+- `Escape` closes the list, and `Tab` leaves the field.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-multi-combobox`
+- `.uir-multi-combobox__check`
+- `.uir-multi-combobox__option-label`
+- `.uir-multi-combobox__plus`
+- `.uir-multi-combobox__option-copy`
+- `.uir-multi-combobox__option-description`
+- `.uir-multi-combobox__option`
+- `.uir-multi-combobox__label`
+- `.uir-multi-combobox__required`
+- `.uir-multi-combobox__control`
+- `.uir-multi-combobox__adornment`
+- `.uir-multi-combobox__values`
+- `.uir-multi-combobox__chips`
+- `.uir-multi-combobox__chip`
+- `.uir-multi-combobox__chip-label`
+- `.uir-multi-combobox__chip-remove`
+- `.uir-multi-combobox__more`
+- `.uir-multi-combobox__input`
+- `.uir-multi-combobox__actions`
+- `.uir-multi-combobox__button`
+- `.uir-multi-combobox__toggle`
+- `.uir-multi-combobox__helper`
+- `.uir-multi-combobox__popover`
+- `.uir-multi-combobox__listbox`
+- `.uir-multi-combobox__group`
+- `.uir-multi-combobox__group-label`
+- `.uir-multi-combobox__status`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `chips`, `chip`, `chip-remove`, `more`, `input`, `clear`, `toggle`, `helper`, `popup`, `listbox`, `group`, `option`.
+
+State is exposed as `data-active`, `data-chip-remove`, `data-disabled`, `data-filled`, `data-full-width`, `data-index`, `data-invalid`, `data-kind`, `data-loading`, `data-open`, `data-selected`, `data-size`, `data-state`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-multi-combobox-active`, `--uir-multi-combobox-border`, `--uir-multi-combobox-border-hover`, `--uir-multi-combobox-chip-fill`, `--uir-multi-combobox-chip-radius`, `--uir-multi-combobox-chip-text`, `--uir-multi-combobox-fill`, `--uir-multi-combobox-input-min`, `--uir-multi-combobox-menu-max-height`, `--uir-multi-combobox-radius`, `--uir-multi-combobox-ring`.
+
+## Accessibility
+
+- The input is a `combobox` and the list a `listbox` that takes more than one choice. The focus stays in the input.
+- The chips are a list, and each has a button to remove it.
+- After each change the number of chosen options is read out.
+- Inside a `FormField` it takes the label, the error and the required mark from it.

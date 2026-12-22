@@ -1,0 +1,180 @@
+/* Badge. The mark is centred on a corner point, so it grows evenly however long its text is. */
+
+@layer uireload.components {
+  .uir-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    position: relative;
+    vertical-align: middle;
+  }
+
+  .uir-badge__mark {
+    --_badge-size: var(--uir-space-20);
+    --_badge-dot: var(--uir-space-10);
+    --_badge-fill: var(--uir-badge-fill, var(--uir-tone));
+    --_badge-text: var(--uir-badge-text, var(--uir-tone-contrast));
+
+    align-items: center;
+    background-color: var(--_badge-fill);
+    block-size: var(--uir-badge-size, var(--_badge-size));
+    border-radius: var(--uir-badge-radius, var(--uir-radius-pill));
+    box-sizing: border-box;
+    color: var(--_badge-text);
+    display: inline-flex;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+    justify-content: center;
+    line-height: var(--uir-line-height-none);
+    min-inline-size: var(--uir-badge-size, var(--_badge-size));
+    padding-inline: var(--uir-space-6);
+    white-space: nowrap;
+  }
+
+  .uir-badge__mark[data-size="sm"] {
+    --_badge-size: var(--uir-space-16);
+    --_badge-dot: var(--uir-space-8);
+
+    font-size: calc(var(--uir-font-size-xs) * 0.875);
+    padding-inline: var(--uir-space-4);
+  }
+
+  .uir-badge__mark[data-size="lg"] {
+    --_badge-size: var(--uir-space-24);
+    --_badge-dot: var(--uir-space-12);
+
+    font-size: var(--uir-control-font-size-sm);
+    padding-inline: var(--uir-space-8);
+  }
+
+  .uir-badge__mark[data-dot] {
+    block-size: var(--uir-badge-size, var(--_badge-dot));
+    inline-size: var(--uir-badge-size, var(--_badge-dot));
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .uir-badge__mark[data-variant="soft"] {
+    --_badge-fill: var(--uir-badge-fill, var(--uir-tone-soft));
+    --_badge-text: var(--uir-badge-text, var(--uir-tone-on-soft));
+  }
+
+  .uir-badge__mark[data-variant="outline"] {
+    --_badge-fill: var(--uir-badge-fill, var(--uir-surface-raised));
+    --_badge-text: var(--uir-badge-text, var(--uir-tone-text));
+
+    border: var(--uir-border-width) solid var(--uir-tone-border);
+  }
+
+  /* On a corner. `--_badge-inset` is how far in from the corner the centre of the mark sits. */
+  .uir-badge[data-placement] {
+    --_badge-inset: 0%;
+  }
+
+  .uir-badge[data-overlap="circular"] {
+    --_badge-inset: 14%;
+  }
+
+  .uir-badge[data-placement] > .uir-badge__mark {
+    animation: uir-badge-in var(--uir-duration) var(--uir-easing-out);
+    pointer-events: none;
+    position: absolute;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  .uir-badge[data-placement^="top"] > .uir-badge__mark {
+    inset-block-start: var(--uir-badge-offset-block, var(--_badge-inset));
+    translate: var(--_badge-shift) -50%;
+  }
+
+  .uir-badge[data-placement^="bottom"] > .uir-badge__mark {
+    inset-block-end: var(--uir-badge-offset-block, var(--_badge-inset));
+    translate: var(--_badge-shift) 50%;
+  }
+
+  .uir-badge[data-placement$="end"] > .uir-badge__mark {
+    --_badge-shift: 50%;
+
+    inset-inline-end: var(--uir-badge-offset-inline, var(--_badge-inset));
+  }
+
+  .uir-badge[data-placement$="start"] > .uir-badge__mark {
+    --_badge-shift: -50%;
+
+    inset-inline-start: var(--uir-badge-offset-inline, var(--_badge-inset));
+  }
+
+  .uir-badge[data-placement$="end"] > .uir-badge__mark:dir(rtl) {
+    --_badge-shift: -50%;
+  }
+
+  .uir-badge[data-placement$="start"] > .uir-badge__mark:dir(rtl) {
+    --_badge-shift: 50%;
+  }
+
+  .uir-badge__mark[data-ring] {
+    box-shadow: 0 0 0 var(--uir-border-width-thick) var(--uir-badge-ring, var(--uir-background));
+  }
+
+  .uir-badge__mark[data-pulse]::after {
+    animation: uir-badge-pulse var(--uir-duration-loop-slow) var(--uir-easing-out) infinite;
+    background-color: var(--_badge-fill);
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    position: absolute;
+    /* uir-allow-literal: behind the mark, inside its own stacking context */
+    z-index: -1;
+  }
+
+  .uir-badge[data-standalone] > .uir-badge__mark {
+    position: relative;
+  }
+
+  .uir-badge[data-standalone] > .uir-badge__mark[data-pulse] {
+    isolation: isolate;
+  }
+
+  @keyframes uir-badge-in {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
+
+  @keyframes uir-badge-pulse {
+    from {
+      opacity: var(--uir-opacity-60);
+      scale: 1;
+    }
+
+    70%,
+    to {
+      opacity: 0;
+      scale: 2.2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-badge[data-placement] > .uir-badge__mark {
+      animation: none;
+    }
+
+    .uir-badge__mark[data-pulse]::after {
+      animation: none;
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-badge__mark {
+      border: var(--uir-border-width) solid CanvasText;
+    }
+
+    .uir-badge__mark[data-dot] {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

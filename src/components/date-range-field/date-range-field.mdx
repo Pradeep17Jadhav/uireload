@@ -1,0 +1,110 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as DateRangeFieldStories from "./date-range-field.stories";
+
+<Meta of={DateRangeFieldStories} />
+
+# DateRangeField
+
+```tsx
+import { DateRangeField } from "uireload/components/date-range-field";
+```
+
+A start and an end date, typed or picked from a calendar.
+
+## Usage
+
+```tsx
+<DateRangeField
+  label="Period"
+  value={period}
+  onValueChange={setPeriod}
+  presets={[{ label: "First quarter", range: { start: "2026-01-01", end: "2026-03-31" } }]}
+/>
+```
+
+- The value is `{ start, end }` in ISO dates, or `null`. It is reported only when both dates are there and allowed, so you never get half a range.
+- `presets` are ranges by name. Give a function for one that depends on today, such as "Last 7 days".
+- `requireApply` holds the choice until the Apply button is pressed. Use it when each change loads something.
+- `minDays` and `maxDays` limit the length, counting both ends. `min`, `max` and `shouldDisableDate` limit the dates. A range over a disabled date is refused unless `allowDisabledInside` is set.
+- `format` is made of `D`, `DD`, `M`, `MM`, `MMM`, `MMMM`, `YY` and `YYYY`, as in `DateField`.
+- `startName` and `endName` submit ISO dates with a form.
+- For one date, use `DateField`. For a calendar that is always there, use `Calendar`.
+
+## Examples
+
+### Default
+
+Type both dates, or pick them from two months side by side.
+
+<Canvas of={DateRangeFieldStories.Default} />
+
+### Presets
+
+Named ranges beside the calendar.
+
+<Canvas of={DateRangeFieldStories.Presets} />
+
+### With apply
+
+`requireApply` holds the choice until the button is pressed.
+
+<Canvas of={DateRangeFieldStories.WithApply} />
+
+### Limits
+
+Limits on the dates, on the length, and on single days. Weekends are off here.
+
+<Canvas of={DateRangeFieldStories.Limits} />
+
+### Sizes and states
+
+Sizes, formats and states.
+
+<Canvas of={DateRangeFieldStories.SizesAndStates} />
+
+## Props
+
+<ArgTypes of={DateRangeFieldStories} />
+
+`className`, `style` and native attributes reach the root. `ref` is the start input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Alt+ArrowDown` in either date opens the calendar, and so does the button.
+- `Tab` goes from the first date to the second. `Enter` takes what was typed.
+- In the calendar the arrow keys move by day and week, `PageUp` and `PageDown` by month, and `Enter` chooses the start and then the end.
+- `Escape` closes the calendar and throws away half a choice.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-date-range-field`
+- `.uir-date-range-field__input`
+- `.uir-date-range-field__label`
+- `.uir-date-range-field__required`
+- `.uir-date-range-field__control`
+- `.uir-date-range-field__separator`
+- `.uir-date-range-field__actions`
+- `.uir-date-range-field__button`
+- `.uir-date-range-field__helper`
+- `.uir-date-range-field__popover`
+- `.uir-date-range-field__panel`
+- `.uir-date-range-field__presets`
+- `.uir-date-range-field__preset`
+- `.uir-date-range-field__main`
+- `.uir-date-range-field__footer`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `separator`, `clear`, `button`, `helper`, `popup`, `presets`, `preset`, `calendar`, `footer`.
+
+State is exposed as `data-active`, `data-disabled`, `data-full-width`, `data-invalid`, `data-open`, `data-selected`, `data-size`.
+
+Set these on the component or any ancestor: `--uir-date-range-field-border`, `--uir-date-range-field-border-hover`, `--uir-date-range-field-fill`, `--uir-date-range-field-presets-width`, `--uir-date-range-field-radius`, `--uir-date-range-field-ring`.
+
+## Accessibility
+
+- The two inputs are a `group` named by the label. Each has a name of its own, "Start date" and "End date".
+- After the start is picked, a screen reader hears that the end is next.
+- Days in the range say so, and the two ends are marked as selected.
+- A date that cannot be read, or a range that is not allowed, is explained in words under the field.
+- Inside a `FormField` it takes the label, the error and the required mark from it.

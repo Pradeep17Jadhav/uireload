@@ -102,7 +102,7 @@ Tokens (read, never declared): `--uir-combobox-border`, `--uir-combobox-border-h
 
 ## Gaps
 
-- No multiple selection (chips). Use `Select` with `multiple` for a fixed list.
+- One option only. Use `MultiCombobox` for several.
 - No grouping of options.
 
 ## Styling parts

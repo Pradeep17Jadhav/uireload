@@ -904,4 +904,10 @@ describe("Select: multiple, rich content and slots", () => {
     );
     expect(screen.getByRole("button", { name: /Pick/ })).toHaveTextContent("Any");
   });
+
+  it("names the open list by aria-label when there is no label", async () => {
+    render(<Select aria-label="Rows" options={LIST} multiple={false} />);
+    await userEvent.click(screen.getByRole("button", { name: /Rows/ }));
+    expect(screen.getByRole("listbox", { name: "Rows" })).toBeInTheDocument();
+  });
 });

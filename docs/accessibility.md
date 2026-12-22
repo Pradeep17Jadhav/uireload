@@ -6,7 +6,8 @@ parts that are tedious: the tab stop, the escape key, focus restoration.
 
 ## Names work without an `id`
 
-`Textbox`, `Select`, `Checkbox`, `Switch`, `Combobox`, `DateField` and `Popover` connect their label, title and
+`Textbox`, `NumberField`, `SearchField`, `Select`, `Combobox`, `MultiCombobox`, `DateField`, `DateRangeField`,
+`FileUpload`, `Checkbox`, `Switch`, `Popover` and `ConfirmDialog` connect their label, title and
 helper text when the caller passes no `id`. `useSafeId` generates one, and the caller's own `id` always wins. A
 visible label that is not connected looks right and tells a screen reader nothing, so do not leave it to a
 warning.
@@ -116,6 +117,19 @@ For every component:
    which slows rather than stopping. A stopped spinner reports "not busy", which is
    a lie.
 
+## Announcements
+
+A change that a sighted user sees somewhere else on the page is announced through a live region.
+
+- **Polite by default:** `role="status"` or `aria-live="polite"`. Result counts, chips added and removed, the
+  month on show and toasts wait for the reader to finish.
+- **Assertive only for a failure the user has to act on:** `role="alert"`, as for a refused or failed upload in
+  `FileUpload` and a failed action in `ConfirmDialog`.
+- **The region is there before the message.** Text put into a region that arrives at the same moment is often
+  not read. `Toaster` and `Snackbar` keep theirs in the page.
+- **A message that disappears is never the only place for something.** Toasts wait while they are hovered or
+  focused.
+
 ## Controlled state
 
 Components with open/closed or checked state accept `value`, `defaultValue` and
@@ -169,9 +183,8 @@ test run rather than rendering a warning badge nobody reads.
 ## Known gaps
 
 - **No automated AT testing.** NVDA, JAWS and VoiceOver remain manual checks.
-- **`aria-live` politeness** is not centralised yet. Announcements will need a
-  consistent pattern; deferring until a component actually announces avoids
-  designing it blind.
+- **Live regions are not a shared utility.** Each component that announces has its own, following the rules in
+  [Announcements](#announcements).
 - **Reduced-motion verification is CSS-only.** There is no test that a JS-driven
   animation respects the preference; a component that animates from JavaScript must
   check it manually.

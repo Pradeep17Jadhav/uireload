@@ -583,7 +583,7 @@ the same eleven roles. Defaults shown for `primary`.
 | `--uir-z-index-raised`  | A part above its siblings        | `1`     |
 | `--uir-z-index-focus`   | A focused part above raised ones | `2`     |
 | `--uir-z-index-overlay` | Dialogs, drawers, popovers       | `1000`  |
-| `--uir-z-index-toast`   | Snackbars                        | `1400`  |
+| `--uir-z-index-toast`   | Snackbars and toasts             | `1400`  |
 | `--uir-z-index-tooltip` | Tooltips, above everything       | `1500`  |
 
 ### Opacity

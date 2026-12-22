@@ -821,7 +821,7 @@ export function Select(inProps: SelectProps) {
         closeOnOutsidePress={closeOnOutsidePress}
         closeOnAnchorOutOfView
         title={undefined}
-        label={typeof label === "string" ? label : undefined}
+        label={typeof label === "string" ? label : restAriaLabel}
       >
         <div
           {...partProps("listbox", "uir-select__listbox", classNames, slotProps)}
@@ -833,6 +833,7 @@ export function Select(inProps: SelectProps) {
           ref={attachListbox}
           role="listbox"
           aria-multiselectable={multiple || undefined}
+          aria-label={labelledBy === undefined ? restAriaLabel : undefined}
           aria-labelledby={labelledBy}
           onKeyDown={onListboxKeyDown}
           onClick={(event) => {

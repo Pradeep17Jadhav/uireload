@@ -48,12 +48,13 @@ month shows its days (or, at month granularity, picks it).
 ## CSS contract
 
 ```
-.uir-calendar                  data-view (day | month | year), data-mode (date | month)
+.uir-calendar                  data-view (day | month | year), data-mode (date | month), data-months in DateRangeField
 .uir-calendar__header
 .uir-calendar__title           the heading button; .uir-calendar__caret has data-open in the year view
 .uir-calendar__nav-button      previous / next
 .uir-calendar__grid            role="grid"
 .uir-calendar__weekday         column headers
+.uir-calendar__months          two months side by side, each with a .uir-calendar__caption
 .uir-calendar__day             data-cursor, data-selected, data-today, data-outside, data-disabled
 .uir-calendar__cells           the month or year grid
 .uir-calendar__cell            same attributes as a day
@@ -61,7 +62,9 @@ month shows its days (or, at month granularity, picks it).
 ```
 
 Tokens (read, never declared): `--uir-calendar-cell-size`, `--uir-calendar-selected`,
-`--uir-calendar-on-selected`, `--uir-calendar-today`, `--uir-calendar-radius`.
+`--uir-calendar-on-selected`, `--uir-calendar-today`, `--uir-calendar-radius`. In `DateRangeField` the days between the two ends
+have `data-in-range`, `data-range-start` and `data-range-end` on their cells, painted with
+`--uir-calendar-range` and `--uir-calendar-on-range`.
 
 ## Accessibility
 

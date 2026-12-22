@@ -55,7 +55,8 @@ const DEFAULT_DURATION = 7000;
  *
  * **Use when** confirming something that just happened, often with an undo.
  *
- * **Use instead:** `Alert` for a message that must stay, `Dialog` when an answer is needed.
+ * **Use instead:** `Toaster` to send messages from anywhere in code, `Alert` for one that must stay,
+ * `Dialog` when an answer is needed.
  *
  * **Note:** The shortest `duration` is 5000 ms; `null` keeps it open.
  *

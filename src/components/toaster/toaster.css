@@ -1,0 +1,229 @@
+/* Toaster. The region lets presses through; only the toasts take them. */
+
+@layer uireload.components {
+  .uir-toaster {
+    font-family: var(--uir-font-family);
+    inline-size: min(
+      var(--uir-toaster-width, var(--uir-size-lg)),
+      calc(100vw - 2 * var(--uir-toaster-inset, var(--uir-space-16)))
+    );
+    pointer-events: none;
+    position: fixed;
+    z-index: var(--uir-toaster-z-index, var(--uir-z-index-toast));
+  }
+
+  .uir-toaster[data-placement^="top"] {
+    inset-block-start: var(--uir-toaster-inset, var(--uir-space-16));
+  }
+
+  .uir-toaster[data-placement^="bottom"] {
+    inset-block-end: var(--uir-toaster-inset, var(--uir-space-16));
+  }
+
+  .uir-toaster[data-placement$="start"] {
+    inset-inline-start: var(--uir-toaster-inset, var(--uir-space-16));
+  }
+
+  .uir-toaster[data-placement$="end"] {
+    inset-inline-end: var(--uir-toaster-inset, var(--uir-space-16));
+  }
+
+  .uir-toaster[data-placement$="center"] {
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+
+  .uir-toaster__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-toaster-gap, var(--uir-space-10));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .uir-toaster__toast {
+    align-items: flex-start;
+    animation: uir-toaster-in var(--uir-duration-slow) var(--uir-easing-emphasized);
+    background-color: var(--uir-toaster-fill, var(--uir-surface-raised));
+    border: var(--uir-border-width) solid var(--uir-toaster-border, var(--uir-border));
+    border-radius: var(--uir-toaster-radius, var(--uir-radius-lg));
+    box-shadow: var(--uir-shadow-lg);
+    box-sizing: border-box;
+    color: var(--uir-toaster-text, var(--uir-text));
+    display: flex;
+    font-size: var(--uir-font-size-sm);
+    gap: var(--uir-space-10);
+    line-height: var(--uir-line-height);
+    overflow: hidden;
+    padding: var(--uir-space-12) var(--uir-space-14);
+    pointer-events: auto;
+    position: relative;
+    touch-action: pan-y;
+    translate: var(--uir-toaster-swipe, 0) 0;
+  }
+
+  .uir-toaster__toast[data-swiping] {
+    opacity: var(--uir-opacity-80);
+    user-select: none;
+  }
+
+  .uir-toaster__toast[data-tinted]:not([data-tone="neutral"]) {
+    background-color: var(--uir-toaster-fill, var(--uir-tone-soft));
+    border-color: color-mix(in srgb, var(--uir-tone-border) var(--uir-edge-mix), transparent);
+    color: var(--uir-toaster-text, var(--uir-tone-on-soft));
+  }
+
+  .uir-toaster__icon {
+    align-items: center;
+    /* One line of text tall, so the icon sits on the first line however long the message is. */
+    block-size: calc(1em * var(--uir-line-height));
+    color: var(--uir-tone-text);
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .uir-toaster__toast[data-tinted] .uir-toaster__icon {
+    color: inherit;
+  }
+
+  .uir-toaster__icon > * {
+    block-size: var(--uir-icon-size-md);
+    font-size: var(--uir-icon-size-md);
+    inline-size: var(--uir-icon-size-md);
+  }
+
+  .uir-toaster__copy {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-toaster__message {
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-toaster__description {
+    color: var(--uir-text-muted);
+    margin-block-start: var(--uir-space-2);
+  }
+
+  .uir-toaster__toast[data-tinted] .uir-toaster__description {
+    color: inherit;
+  }
+
+  .uir-toaster__action,
+  .uir-toaster__close {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    font: inherit;
+    justify-content: center;
+    margin: 0;
+    margin-block: calc(-1 * var(--uir-space-2));
+    min-block-size: var(--uir-space-24);
+    min-inline-size: var(--uir-space-24);
+    padding: 0;
+  }
+
+  .uir-toaster__action {
+    border: var(--uir-border-width) solid var(--uir-border-strong);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-control-font-weight);
+    padding-inline: var(--uir-space-8);
+  }
+
+  .uir-toaster__toast[data-tinted] .uir-toaster__action {
+    border-color: currentcolor;
+  }
+
+  .uir-toaster__close {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-icon-size-md);
+    margin-inline-end: calc(-1 * var(--uir-space-4));
+  }
+
+  .uir-toaster__toast[data-tinted] .uir-toaster__close {
+    color: inherit;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-toaster__action:hover,
+    .uir-toaster__close:hover {
+      background-color: color-mix(in srgb, currentcolor 10%, transparent);
+    }
+  }
+
+  .uir-toaster__toast:focus-visible,
+  .uir-toaster__action:focus-visible,
+  .uir-toaster__close:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  .uir-toaster__progress {
+    animation: uir-toaster-progress linear forwards;
+    background-color: var(--uir-tone);
+    block-size: var(--uir-border-width-heavy);
+    inset-block-end: 0;
+    inset-inline: 0;
+    position: absolute;
+    transform-origin: left;
+  }
+
+  .uir-toaster__progress:dir(rtl) {
+    transform-origin: right;
+  }
+
+  .uir-toaster__progress[data-paused] {
+    animation-play-state: paused;
+  }
+
+  @keyframes uir-toaster-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--uir-space-12));
+    }
+  }
+
+  .uir-toaster[data-placement^="top"] .uir-toaster__toast {
+    animation-name: uir-toaster-in-top;
+  }
+
+  @keyframes uir-toaster-in-top {
+    from {
+      opacity: 0;
+      transform: translateY(calc(-1 * var(--uir-space-12)));
+    }
+  }
+
+  @keyframes uir-toaster-progress {
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-toaster .uir-toaster__toast {
+      animation: none;
+    }
+
+    /* A line that shrinks by itself is motion, and the time is not information. */
+    .uir-toaster__progress {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-toaster__progress {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

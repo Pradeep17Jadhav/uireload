@@ -1,0 +1,145 @@
+# DataTable
+
+A table from columns and rows, with sorting, selection, pages, row details, and loading and empty states.
+
+A secondary component, built on `Table`, `Checkbox`, `Pagination`, `Select`, `EmptyState`, `Skeleton`, `Loader`, `IconButton`, `Link`, `Button` and `Text`.
+
+```tsx
+<DataTable
+  title="Orders"
+  rows={orders}
+  columns={[
+    { id: "customer", header: "Customer", sortable: true },
+    { id: "total", header: "Total", align: "end", sortable: true },
+  ]}
+  selectionMode="multiple"
+  selectionActions={(ids) => <Button onClick={() => remove(ids)}>Delete</Button>}
+  defaultPageSize={10}
+/>
+```
+
+## Usage
+
+- A column reads the property named like its `id`. `value` reads something else, and `cell` draws it.
+- Pressing a heading sorts one way, then the other, then not at all. Text sorts by language, "Item 9" comes before "Item 10", and missing values go last. `compare` sorts in your own way.
+- Rows need an identity that lasts, for selection and details: an `id`, or `getRowId`.
+- Selected rows stay selected on other pages. The box in the heading takes the rows of this page. `selectionActions` replace the title while there is a selection.
+- When a server does the work, set `sortMode="server"` and `rowCount`, pass one page of `rows`, and fetch on `onSortChange` and `onPageChange`.
+- `loading` shows placeholder rows the first time and a bar over the old rows after that. `empty` and `error` take the place of the rows.
+- `renderDetail` puts content under a row. `onRowClick` opens a row, and turns its name into a button for the keyboard.
+- `hideBelow` drops a column when the table is narrow. `maxHeight` keeps the headings in view, and `stickyFirstColumn` the first column.
+- Filtering is yours: pass fewer `rows`. A `SearchField` in `actions` fits.
+- Keep `columns` outside the component or in `useMemo`, so that rows are not sorted on every render.
+- For a layout it does not cover, use `Table` and its parts.
+
+## Props
+
+| Prop                | Type                                                                 | Default    | Notes                                                                                          |
+| ------------------- | -------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------- |
+| `columns`           | `readonly DataTableColumn<Row>[]`                                    | —          | The columns, in order.                                                                         |
+| `rows`              | `readonly Row[]`                                                     | —          | The data. With `rowCount` set, only the rows of the current page.                              |
+| `getRowId`          | `((row: Row, index: number) => string)`                              | —          | Identity of a row. Its `id` property by default, or its position.                              |
+| `label`             | `string`                                                             | —          | Accessible name of the table. Needed when there is no `title`.                                 |
+| `title`             | `ReactNode`                                                          | —          | Heading above the table.                                                                       |
+| `description`       | `ReactNode`                                                          | —          | Text under the heading.                                                                        |
+| `actions`           | `ReactNode`                                                          | —          | Controls beside the heading, such as a `SearchField` or a `Button`.                            |
+| `titleAs`           | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6"`                       | `"h2"`     | Element of the heading. Pick the rank the page needs.                                          |
+| `sort`              | `DataTableSort \| null`                                              | —          | The sort, when controlled. `null` keeps the order of `rows`.                                   |
+| `defaultSort`       | `DataTableSort \| null`                                              | —          | The sort to start with, when uncontrolled.                                                     |
+| `onSortChange`      | `((sort: DataTableSort \| null) => void)`                            | —          | Called with the new sort. A third press on a heading gives `null`.                             |
+| `sortMode`          | `"client" \| "server"`                                               | `"client"` | `server` leaves the order of `rows` alone, because you fetch them sorted.                      |
+| `selectionMode`     | `"none" \| "single" \| "multiple"`                                   | `"none"`   | Adds a column of checkboxes. `single` keeps one row at a time.                                 |
+| `selected`          | `readonly string[]`                                                  | —          | Ids of the selected rows, when controlled.                                                     |
+| `defaultSelected`   | `readonly string[]`                                                  | —          | Ids of the rows selected to start with, when uncontrolled.                                     |
+| `onSelectedChange`  | `((selected: string[]) => void)`                                     | —          | Called with the ids of the selected rows. They stay selected across pages.                     |
+| `isRowSelectable`   | `((row: Row) => boolean)`                                            | —          | Whether a row can be selected.                                                                 |
+| `selectionActions`  | `ReactNode \| ((selected: readonly string[]) => ReactNode)`          | —          | Controls for the selected rows. They take the place of the heading while there is a selection. |
+| `pageSize`          | `number`                                                             | —          | Rows per page. Leave it out to show them all. When controlled, pass `onPageSizeChange` too.    |
+| `defaultPageSize`   | `number`                                                             | —          | Rows per page to start with, when uncontrolled.                                                |
+| `onPageSizeChange`  | `((pageSize: number) => void)`                                       | —          | Called with the new number of rows per page.                                                   |
+| `pageSizeOptions`   | `readonly number[]`                                                  | —          | Offers these page sizes in a select.                                                           |
+| `page`              | `number`                                                             | —          | The page, counted from 0, when controlled.                                                     |
+| `defaultPage`       | `number`                                                             | `0`        | The page to start on, counted from 0, when uncontrolled.                                       |
+| `onPageChange`      | `((page: number) => void)`                                           | —          | Called with the new page, counted from 0.                                                      |
+| `rowCount`          | `number`                                                             | —          | Rows on the server. Set it when `rows` holds one page of a longer list.                        |
+| `paginationProps`   | `Partial<PaginationProps>`                                           | —          | Passed on to the `Pagination` under the table.                                                 |
+| `loading`           | `boolean`                                                            | `false`    | Placeholder rows while there is no data yet, a bar over the rows that are there.               |
+| `loadingRows`       | `number`                                                             | —          | Placeholder rows shown while loading. The page size by default, up to 10.                      |
+| `empty`             | `ReactNode`                                                          | —          | Shown in place of the rows when there are none. An `EmptyState` fits.                          |
+| `error`             | `ReactNode`                                                          | —          | Shown in place of the rows when they could not be loaded.                                      |
+| `onRowClick`        | `((row: Row) => void)`                                               | —          | Makes rows clickable. The row's name becomes a button, for the keyboard.                       |
+| `renderDetail`      | `((row: Row) => ReactNode)`                                          | —          | Content under a row, behind a button that opens it. Return `null` for a row without any.       |
+| `expanded`          | `readonly string[]`                                                  | —          | Ids of the rows whose detail is open, when controlled.                                         |
+| `defaultExpanded`   | `readonly string[]`                                                  | —          | Ids of the rows whose detail starts open, when uncontrolled.                                   |
+| `onExpandedChange`  | `((expanded: string[]) => void)`                                     | —          | Called with the ids of the rows whose detail is open.                                          |
+| `getRowProps`       | `((row: Row, index: number) => HTMLAttributes<HTMLTableRowElement>)` | —          | Extra props for a row, such as a `className` or a `data-*` attribute.                          |
+| `hiddenColumns`     | `readonly string[]`                                                  | —          | Ids of columns to leave out, for a column picker of your own.                                  |
+| `size`              | `"sm" \| "md"`                                                       | `"md"`     | Height of the rows.                                                                            |
+| `striped`           | `boolean`                                                            | `false`    | Shades every other row.                                                                        |
+| `hover`             | `boolean`                                                            | `false`    | Shades the row under the pointer. On by itself when rows can be clicked.                       |
+| `bordered`          | `boolean`                                                            | `false`    | Draws lines between columns.                                                                   |
+| `maxHeight`         | `number \| string`                                                   | —          | Tallest the table gets before it scrolls under its headings. A number is pixels.               |
+| `stickyFirstColumn` | `boolean`                                                            | `false`    | Keeps the first column in view when the table scrolls sideways.                                |
+| `locale`            | `string`                                                             | —          | Locale for sorting text and writing numbers. The browser's by default.                         |
+| `messages`          | `Messages`                                                           | —          | Replaces the built-in strings, by key.                                                         |
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Design notes
+
+Provenance is in `docs/references.md`.
+
+- The table parts, the boxes, the pages and the rest are the library's own components, and take their variables.
+- After a filter or a delete the page can be past the end. The table then shows the last one.
+
+## CSS contract
+
+```
+.uir-data-table               data-size, data-loading
+.uir-data-table__cell         data-hide-below, data-sticky
+.uir-data-table__row          data-clickable, data-open
+.uir-data-table__control
+.uir-data-table__expand
+.uir-data-table__open
+.uir-data-table__detail-row
+.uir-data-table__detail
+.uir-data-table__header
+.uir-data-table__heading
+.uir-data-table__title
+.uir-data-table__description
+.uir-data-table__selection
+.uir-data-table__count
+.uir-data-table__actions
+.uir-data-table__frame
+.uir-data-table__loader
+.uir-data-table__container
+.uir-data-table__table
+.uir-data-table__head
+.uir-data-table__empty-row
+.uir-data-table__empty
+.uir-data-table__footer
+.uir-data-table__page-size
+.uir-data-table__footer-text
+.uir-data-table__range
+.uir-data-table__pagination
+```
+
+Variables (read, never declared): `--uir-data-table-detail-fill`, `--uir-data-table-gap`, `--uir-data-table-selection-fill`, `--uir-data-table-selection-text`.
+
+## Keyboard
+
+- `Tab` goes through the headings that sort, the boxes, the details and the pages.
+- `Enter` or `Space` presses them. With `onRowClick`, the name in each row is a button.
+
+## Accessibility
+
+- It is a real `table`. Its name is `label`, or the title.
+- The first column names its row, so a screen reader says whose cell it is on. Mark another with `rowHeader`.
+- A sorted heading has `aria-sort`. The boxes are named after their row: "Select row Asha Rao".
+- Loading and an empty table are read out once, and not row by row.
+- It is not a `grid`: cells have no keyboard focus of their own, and the browser's table keys work.
+
+## Gaps
+
+- No editing in cells, no dragging of columns, and no virtual rows. Use pages for long lists.
+- One sort column at a time. `compare` can break ties.

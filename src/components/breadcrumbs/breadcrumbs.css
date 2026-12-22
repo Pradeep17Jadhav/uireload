@@ -1,0 +1,196 @@
+/* Breadcrumbs. A step truncates before the path gives up a line. */
+
+@layer uireload.components {
+  .uir-breadcrumbs {
+    color: var(--uir-text-muted);
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-control-font-size-md);
+    line-height: var(--uir-line-height-snug);
+    min-inline-size: 0;
+  }
+
+  .uir-breadcrumbs[data-size="sm"] {
+    font-size: var(--uir-control-font-size-xs);
+  }
+
+  .uir-breadcrumbs[data-size="lg"] {
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  .uir-breadcrumbs__list,
+  .uir-breadcrumbs__menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .uir-breadcrumbs__list {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: var(--uir-space-2);
+  }
+
+  .uir-breadcrumbs[data-nowrap] .uir-breadcrumbs__list {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .uir-breadcrumbs__item {
+    align-items: center;
+    display: inline-flex;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-breadcrumbs[data-nowrap] .uir-breadcrumbs__item {
+    flex: none;
+  }
+
+  /* The current page is the longest and last, so it is the one that gives way. */
+  .uir-breadcrumbs[data-nowrap] .uir-breadcrumbs__item:last-child {
+    flex: 0 1 auto;
+    min-inline-size: var(--uir-space-64);
+  }
+
+  .uir-breadcrumbs__link,
+  .uir-breadcrumbs__more {
+    align-items: center;
+    appearance: none;
+    background: none;
+    border: 0;
+    border-radius: var(--uir-breadcrumbs-radius, var(--uir-radius-sm));
+    box-sizing: border-box;
+    color: var(--uir-breadcrumbs-link, inherit);
+    display: inline-flex;
+    font: inherit;
+    gap: var(--uir-space-6);
+    margin: 0;
+    min-block-size: var(--uir-space-24);
+    min-inline-size: 0;
+    padding-block: var(--uir-space-2);
+    padding-inline: var(--uir-space-4);
+    text-align: start;
+    text-decoration: none;
+    text-underline-offset: var(--uir-underline-offset);
+    transition:
+      background-color var(--uir-duration-fast) var(--uir-easing),
+      color var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  :is(a, button).uir-breadcrumbs__link,
+  .uir-breadcrumbs__more {
+    cursor: pointer;
+  }
+
+  .uir-breadcrumbs__label {
+    max-inline-size: var(--uir-breadcrumbs-item-max, var(--uir-size-md));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .uir-breadcrumbs__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: var(--uir-glyph-size-lg);
+  }
+
+  .uir-breadcrumbs__link[data-current] {
+    color: var(--uir-breadcrumbs-current, var(--uir-text));
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-breadcrumbs[data-underline="always"] :is(a, button).uir-breadcrumbs__link {
+    text-decoration-line: underline;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(a, button).uir-breadcrumbs__link:hover,
+    .uir-breadcrumbs__more:hover {
+      color: var(--uir-breadcrumbs-link-hover, var(--uir-text));
+    }
+
+    .uir-breadcrumbs__more:hover {
+      background-color: var(--uir-neutral-wash);
+    }
+
+    .uir-breadcrumbs[data-underline="hover"] :is(a, button).uir-breadcrumbs__link:hover {
+      text-decoration-line: underline;
+    }
+  }
+
+  .uir-breadcrumbs__link:focus-visible,
+  .uir-breadcrumbs__more:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    /* Inside, because the one-line list clips. */
+    outline-offset: calc(-1 * var(--uir-focus-ring-width));
+  }
+
+  .uir-breadcrumbs__more {
+    flex-shrink: 0;
+    justify-content: center;
+    min-inline-size: var(--uir-space-28);
+  }
+
+  .uir-breadcrumbs__more > svg {
+    block-size: var(--uir-glyph-size-lg);
+    inline-size: var(--uir-glyph-size-lg);
+    stroke-width: 2.5;
+  }
+
+  .uir-breadcrumbs__separator {
+    color: var(--uir-breadcrumbs-separator, var(--uir-text-muted));
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-inline: var(--uir-breadcrumbs-gap, var(--uir-space-2));
+    user-select: none;
+  }
+
+  .uir-breadcrumbs__separator:not([data-custom]):dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .uir-breadcrumbs__popup .uir-popover__content {
+    padding: var(--uir-space-4);
+  }
+
+  .uir-breadcrumbs__popup {
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .uir-breadcrumbs__menu {
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-control-font-size-md);
+    min-inline-size: var(--uir-size-2xs);
+  }
+
+  .uir-breadcrumbs__menu .uir-breadcrumbs__link {
+    inline-size: 100%;
+    min-block-size: var(--uir-space-32);
+    padding-inline: var(--uir-space-10);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-breadcrumbs__menu :is(a, button).uir-breadcrumbs__link:hover {
+      background-color: var(--uir-neutral-wash);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-breadcrumbs__link,
+    .uir-breadcrumbs__more {
+      transition-duration: 0ms;
+    }
+  }
+
+  @media (forced-colors: active) {
+    a.uir-breadcrumbs__link {
+      color: LinkText;
+    }
+  }
+}

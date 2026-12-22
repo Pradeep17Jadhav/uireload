@@ -139,30 +139,41 @@ Most UIReload components have a close analogue in both libraries. Read the analo
 before designing. These are the usual starting points (verify the exact filename
 before relying on it):
 
-| UIReload component  | MUI                          | Fiori UI5                                      |
-| ------------------- | ---------------------------- | ---------------------------------------------- |
-| `button`            | `material/Button`            | `webcomponents/dist/Button.d.ts`               |
-| `icon-button`       | `material/IconButton`        | `webcomponents/dist/Button.d.ts` (`icon`)      |
-| `dialog`            | `material/Dialog`            | `webcomponents/dist/Dialog.d.ts`               |
-| `select`            | `material/Select`            | `webcomponents/dist/Select.d.ts`               |
-| `text-input`        | `material/TextField`         | `webcomponents/dist/Input.d.ts`                |
-| `checkbox`          | `material/Checkbox`          | `webcomponents/dist/CheckBox.d.ts`             |
-| `radio-group`       | `material/RadioGroup`        | `webcomponents/dist/RadioButton.d.ts`          |
-| `switch`            | `material/Switch`            | `webcomponents/dist/Switch.d.ts`               |
-| `slider`            | `material/Slider`            | `webcomponents/dist/Slider.d.ts`               |
-| `card`              | `material/Card`              | `webcomponents/dist/Card.d.ts`                 |
-| `accordion`         | `material/Accordion`         | `webcomponents/dist/Panel.d.ts`                |
-| `tabs`              | `material/Tabs`              | search `dist/` for `*Tab*.d.ts`                |
-| `popover` / `menu`  | `material/Popover`, `Menu`   | `webcomponents/dist/Popover.d.ts`, `Menu.d.ts` |
-| `tooltip`           | `material/Tooltip`           | `webcomponents/dist/Tooltip.d.ts`              |
-| `progress`          | `material/LinearProgress`    | `webcomponents/dist/ProgressIndicator.d.ts`    |
-| `alert` / `banner`  | `material/Alert`             | `webcomponents/dist/MessageStrip.d.ts`         |
-| `text`              | `material/Typography`        | `webcomponents/dist/Title.d.ts`                |
-| `icon`              | `material/SvgIcon`           | `webcomponents/dist/Icon.d.ts`                 |
-| `shell` / `app-bar` | `material/AppBar`, `Toolbar` | `webcomponents-fiori/dist/ShellBar.d.ts`       |
-| `nav`               | `material/Drawer`            | `webcomponents-fiori/dist/SideNavigation.d.ts` |
+| UIReload component           | MUI                                                   | Fiori UI5                                                |
+| ---------------------------- | ----------------------------------------------------- | -------------------------------------------------------- |
+| `button`                     | `material/Button`                                     | `webcomponents/dist/Button.d.ts`                         |
+| `icon-button`                | `material/IconButton`                                 | `webcomponents/dist/Button.d.ts` (`icon`)                |
+| `dialog`                     | `material/Dialog`                                     | `webcomponents/dist/Dialog.d.ts`                         |
+| `select`                     | `material/Select`                                     | `webcomponents/dist/Select.d.ts`                         |
+| `text-input`                 | `material/TextField`                                  | `webcomponents/dist/Input.d.ts`                          |
+| `checkbox`                   | `material/Checkbox`                                   | `webcomponents/dist/CheckBox.d.ts`                       |
+| `radio-group`                | `material/RadioGroup`                                 | `webcomponents/dist/RadioButton.d.ts`                    |
+| `switch`                     | `material/Switch`                                     | `webcomponents/dist/Switch.d.ts`                         |
+| `slider`                     | `material/Slider`                                     | `webcomponents/dist/Slider.d.ts`                         |
+| `card`                       | `material/Card`                                       | `webcomponents/dist/Card.d.ts`                           |
+| `accordion`                  | `material/Accordion`                                  | `webcomponents/dist/Panel.d.ts`                          |
+| `tabs`                       | `material/Tabs`                                       | search `dist/` for `*Tab*.d.ts`                          |
+| `popover` / `menu`           | `material/Popover`, `Menu`                            | `webcomponents/dist/Popover.d.ts`, `Menu.d.ts`           |
+| `tooltip`                    | `material/Tooltip`                                    | `webcomponents/dist/Tooltip.d.ts`                        |
+| `progress`                   | `material/LinearProgress`                             | `webcomponents/dist/ProgressIndicator.d.ts`              |
+| `alert` / `banner`           | `material/Alert`                                      | `webcomponents/dist/MessageStrip.d.ts`                   |
+| `text`                       | `material/Typography`                                 | `webcomponents/dist/Title.d.ts`                          |
+| `icon`                       | `material/SvgIcon`                                    | `webcomponents/dist/Icon.d.ts`                           |
+| `shell` / `app-bar`          | `material/AppBar`, `Toolbar`                          | `webcomponents-fiori/dist/ShellBar.d.ts`                 |
+| `side-nav`                   | `material/ListItemButton`                             | `webcomponents-fiori/dist/SideNavigation.d.ts`           |
+| `breadcrumbs`                | `material/Breadcrumbs`                                | `webcomponents/dist/Breadcrumbs.d.ts`                    |
+| `badge`                      | `material/Badge`                                      | `webcomponents/dist/ButtonBadge.d.ts`                    |
+| `number-field`               | none; `material/InputBase`                            | `webcomponents/dist/StepInput.d.ts`                      |
+| `search-field`               | none; `material/InputBase`                            | `webcomponents-fiori/dist/Search.d.ts`                   |
+| `combobox`, `multi-combobox` | `material/Autocomplete`                               | `webcomponents/dist/ComboBox.d.ts`, `MultiComboBox.d.ts` |
+| `date-range-field`           | none in `material`                                    | `webcomponents/dist/DateRangePicker.d.ts`                |
+| `file-upload`                | none                                                  | `webcomponents/dist/FileUploader.d.ts`                   |
+| `snackbar`, `toaster`        | `material/Snackbar`                                   | `webcomponents/dist/Toast.d.ts`                          |
+| `table`, `data-table`        | `material/Table`, `TableSortLabel`, `TablePagination` | `webcomponents/dist/Table.d.ts`                          |
+| `empty-state`                | none                                                  | `webcomponents-fiori/dist/IllustratedMessage.d.ts`       |
+| `confirm-dialog`             | `material/Dialog`                                     | `webcomponents/dist/Dialog.d.ts`                         |
 
-If a component is not listed, find it in `@mui/material/index.d.ts` and by listing
+If a component is not listed, look in `docs/references.md` for what was read for it, then find it in `@mui/material/index.d.ts` and by listing
 the UI5 `dist` folders. Most MUI components are `PascalCase` folders named after the
 component; most UI5 tags are `PascalCase` `.d.ts` files.
 

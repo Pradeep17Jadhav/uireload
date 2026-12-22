@@ -423,7 +423,8 @@ React logs a warning on mismatch instead of throwing. Those tests spy on
 ## 8. Tree shaking and bundle size
 
 `scripts/report-sizes.mjs` reports raw and gzipped size per entry point and fails
-on a budget: 6 kB gzipped for the barrel, 5 kB per component.
+on a budget: 9 kB gzipped for the barrel and 5 kB per component. The reason for each increase is recorded in the
+script.
 
 "Lightweight" is a requirement, so it has a measurement. Chunks are excluded from
 the entry-point listing and reported separately, since a shared chunk is a
@@ -525,7 +526,8 @@ are now fixed and guarded by tests:
 
 Stated rather than hidden:
 
-- **No component-level CSS splitting.** One stylesheet, ~3 kB gzipped. A consumer
+- **No component-level CSS splitting.** One stylesheet, about 100 kB gzipped, of which
+  about 60 kB is comments that a consumer's minifier removes. A consumer
   who imports one component still downloads all component CSS. Per-file CSS is a
   build change away if bundle data justifies it, and it would need the export map
   to gain per-component stylesheet entries.
@@ -537,8 +539,8 @@ Stated rather than hidden:
   real applications do, works correctly.
 - **The `typesVersions` `*` fallback** covers legacy `moduleResolution: node`
   consumers. That resolution mode is on its way out; the map is a courtesy.
-- **Coverage thresholds start low** (60–70%) because the library is currently
-  infrastructure. Raise them deliberately as components land.
+- **Coverage thresholds sit a few points under what the suite reaches** (85% of lines, branches and statements, 90%
+  of functions). Raise them as coverage rises.
 - **Per-subtree light and dark cannot coexist.** Auto dark mode is decided on
   `:root:not([data-uir-scheme])`, so a `light` pin below the root arrives after those
   values are inherited and cannot undo them. Plain CSS cannot express it. Pin the scheme on

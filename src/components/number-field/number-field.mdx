@@ -1,0 +1,110 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as NumberFieldStories from "./number-field.stories";
+
+<Meta of={NumberFieldStories} />
+
+# NumberField
+
+```tsx
+import { NumberField } from "uireload/components/number-field";
+```
+
+A field for a number, with buttons to step it.
+
+## Usage
+
+```tsx
+<NumberField
+  label="Budget"
+  value={budget}
+  onValueChange={setBudget}
+  min={0}
+  step={500}
+  format={{ style: "currency", currency: "INR", maximumFractionDigits: 0 }}
+/>
+```
+
+- The value is a number, or `null` when the field is empty. It is reported while typing, as soon as the text is a number in range.
+- `format` takes the options of `Intl.NumberFormat`: money, percentages, units. The field shows a plain number while it is in use and the formatted one after. With percent, 0.15 is typed and shown as 15.
+- `clamp` brings a number into `min` and `max` on leaving the field. With `clamp={false}` it stays as typed, and the field turns invalid and says why.
+- `snapToStep` allows only multiples of `step`, counted from `min`.
+- `controls` puts the buttons one above the other at the end, on both sides, or leaves them out.
+- `changeOnWheel` steps with the mouse wheel while the field has the focus. It is off by default because people scroll past fields.
+- For a phone number, a card number or a code, use `Textbox`: those are digits and not amounts.
+
+## Examples
+
+### Default
+
+Type, press the buttons, or use the arrow keys. Hold a button to repeat.
+
+<Canvas of={NumberFieldStories.Default} />
+
+### Controls
+
+Buttons at the end, on both sides, or none.
+
+<Canvas of={NumberFieldStories.Controls} />
+
+### Formats
+
+Money, percentages and units, written the way a locale writes them.
+
+<Canvas of={NumberFieldStories.Formats} />
+
+### Limits
+
+With `clamp={false}` a number out of range stays, and the field says what is wrong.
+
+<Canvas of={NumberFieldStories.Limits} />
+
+### Controlled
+
+Controlled. `null` is an empty field.
+
+<Canvas of={NumberFieldStories.Controlled} />
+
+### Sizes and states
+
+The three sizes, disabled and read only.
+
+<Canvas of={NumberFieldStories.SizesAndStates} />
+
+## Props
+
+<ArgTypes of={NumberFieldStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `ArrowUp` and `ArrowDown` change the value by `step`.
+- `PageUp`, `PageDown` and `Shift` with an arrow key change it by `largeStep`, ten steps by default.
+- `Home` and `End` go to `min` and `max`, when they are set.
+- `Enter` tidies what was typed, and submits the form.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-number-field`
+- `.uir-number-field__button`
+- `.uir-number-field__label`
+- `.uir-number-field__required`
+- `.uir-number-field__control`
+- `.uir-number-field__adornment`
+- `.uir-number-field__input`
+- `.uir-number-field__stack`
+- `.uir-number-field__helper`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `helper`, `startAdornment`, `endAdornment`, `decrement`, `increment`.
+
+State is exposed as `data-action`, `data-align`, `data-controls`, `data-disabled`, `data-full-width`, `data-invalid`, `data-readonly`, `data-size`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-number-field-border`, `--uir-number-field-border-hover`, `--uir-number-field-button-fill`, `--uir-number-field-button-hover`, `--uir-number-field-button-size`, `--uir-number-field-fill`, `--uir-number-field-radius`, `--uir-number-field-ring`.
+
+## Accessibility
+
+- The input is a `spinbutton` with the value, the limits, and the formatted text as `aria-valuetext`.
+- The buttons are out of the tab order, because the arrow keys do the same. They have names, for touch and voice control.
+- Inside a `FormField` it takes the label, the error and the required mark from it.

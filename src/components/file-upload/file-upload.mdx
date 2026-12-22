@@ -1,0 +1,122 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as FileUploadStories from "./file-upload.stories";
+
+<Meta of={FileUploadStories} />
+
+# FileUpload
+
+```tsx
+import { FileUpload } from "uireload/components/file-upload";
+```
+
+Choose files, drop them or paste them, and follow each one until it is uploaded.
+
+## Usage
+
+```tsx
+<FileUpload
+  label="Attachments"
+  hint="PDF, up to 5 MB each"
+  accept="application/pdf"
+  maxSize={5_000_000}
+  multiple
+  upload={async (file, { signal, onProgress }) => {
+    const { url } = await send(file, { signal, onProgress });
+    return { url };
+  }}
+/>
+```
+
+- Without `upload` it collects files: read them from `onValueChange`, or give it a `name` and let the form submit them.
+- With `upload` each file is sent as it is added. Report progress from 0 to 100, stop when `signal` aborts, and return the address if there is one. A rejected promise shows its message and a button to try again.
+- `accept`, `maxSize`, `minSize`, `maxFiles` and `validate` turn files away, each with a reason under the field. `onReject` reports them. Check again on the server: a browser can be told anything.
+- `value` items can be files that are already there: `{ id, name, size, url, status: "done" }`.
+- `layout="grid"` shows tiles, for pictures. `variant="button"` leaves only a button, for a tight form.
+- `directory` chooses a whole folder.
+
+## Examples
+
+### Default
+
+Choose, drop or paste. Files of the wrong kind or size are turned away with a reason.
+
+<Canvas of={FileUploadStories.Default} />
+
+### Uploads
+
+With `upload`, each file is sent as it is added, and can be cancelled or tried again.
+
+<Canvas of={FileUploadStories.Uploads} />
+
+### States
+
+Every state a file can be in.
+
+<Canvas of={FileUploadStories.States} />
+
+### Pictures
+
+Tiles for pictures.
+
+<Canvas of={FileUploadStories.Pictures} />
+
+### Button only
+
+Only a button, for a tight form. It takes dropped files too.
+
+<Canvas of={FileUploadStories.ButtonOnly} />
+
+### Sizes
+
+The three sizes.
+
+<Canvas of={FileUploadStories.Sizes} />
+
+## Props
+
+<ArgTypes of={FileUploadStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Tab` goes to the drop area, then to the controls of each file.
+- `Enter` or `Space` on it opens the system's file chooser.
+- Pasting a file while the field has the focus adds it.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-file-upload`
+- `.uir-file-upload__label`
+- `.uir-file-upload__required`
+- `.uir-file-upload__dropzone`
+- `.uir-file-upload__input`
+- `.uir-file-upload__icon`
+- `.uir-file-upload__button`
+- `.uir-file-upload__prompt`
+- `.uir-file-upload__hint`
+- `.uir-file-upload__problems`
+- `.uir-file-upload__helper`
+- `.uir-file-upload__list`
+- `.uir-file-upload__item`
+- `.uir-file-upload__preview`
+- `.uir-file-upload__copy`
+- `.uir-file-upload__name`
+- `.uir-file-upload__meta`
+- `.uir-file-upload__progress`
+- `.uir-file-upload__action`
+
+`classNames` has a key for each of these parts: `root`, `label`, `dropzone`, `input`, `icon`, `prompt`, `button`, `hint`, `helper`, `list`, `item`, `preview`, `name`, `meta`, `progress`, `action`.
+
+State is exposed as `data-disabled`, `data-dragging`, `data-invalid`, `data-layout`, `data-remove`, `data-size`, `data-status`, `data-tone`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-file-upload-active`, `--uir-file-upload-border`, `--uir-file-upload-fill`, `--uir-file-upload-hover`, `--uir-file-upload-icon`, `--uir-file-upload-item-radius`, `--uir-file-upload-pad`, `--uir-file-upload-preview-size`, `--uir-file-upload-radius`, `--uir-file-upload-tile-min`.
+
+## Accessibility
+
+- The control is the browser's own file input, stretched over the drop area, so dropping is never the only way.
+- Its name is the label and the prompt. The hint and the problems describe it.
+- Files that are turned away, and uploads that fail, are read out at once.
+- The buttons name their file: "Remove contract.pdf". After removing one, the focus goes to the next.

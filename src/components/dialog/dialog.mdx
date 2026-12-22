@@ -37,7 +37,7 @@ A dialog is always modal — there is no `modal` prop. The surface has `role="di
 ### Scrolling, focus and dismissal
 
 - `scroll` defaults to `"paper"`, which keeps the header and footer in view and scrolls the content region. `"body"` lets the dialog grow and scrolls the whole overlay.
-- `initialFocus` defaults to `"auto"`, focusing the first tabbable descendant or the surface when there is none. `"container"` focuses the surface itself, which suits destructive confirmations so the dangerous button is not one keystroke away.
+- `initialFocus` defaults to `"auto"`, focusing the first tabbable descendant or the surface when there is none. `"container"` focuses the surface itself, which suits destructive confirmations so the dangerous button is not one keystroke away. A ref focuses that element.
 - `restoreFocus` defaults to `true`; set it to `false` when the trigger has been removed.
 - `closeOnEscape` and `closeOnBackdropPress` both default to `true`. Turn `closeOnBackdropPress` off for a destructive confirmation so a stray click cannot discard work.
 - `showCloseButton` defaults to `false`; when shown, its name comes from the localisation catalog and can be overridden with `closeButtonLabel`.

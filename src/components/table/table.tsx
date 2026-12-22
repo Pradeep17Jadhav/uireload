@@ -84,7 +84,8 @@ export const TableContainer = forwardRef<HTMLDivElement, TableContainerProps>(
  *
  * **Use when** people compare rows and columns of data.
  *
- * **Use instead:** `List` for one column, `Grid` for page layout.
+ * **Use instead:** `DataTable` for sorting, selection and pages, `List` for one column,
+ * `Grid` for page layout.
  *
  * **Note:** Build it from `TableHead`, `TableBody`, `TableRow` and `TableCell`. It does not sort
  * or page data itself. Wrap it in `TableContainer` so it scrolls on small screens.

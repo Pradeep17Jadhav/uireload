@@ -1,0 +1,120 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SideNavStories from "./side-nav.stories";
+
+<Meta of={SideNavStories} />
+
+# SideNav
+
+```tsx
+import { SideNav } from "uireload/components/side-nav";
+```
+
+The main navigation down the side of an app, with groups, nested items and a mode that shows only icons.
+
+## Usage
+
+```tsx
+<SideNav
+  collapsible
+  current="invoices"
+  items={[
+    { id: "home", label: "Home", icon: <HomeOutlined />, href: "/" },
+    {
+      id: "money",
+      label: "Money",
+      icon: <FolderOutlined />,
+      items: [{ id: "invoices", label: "Invoices", href: "/invoices" }],
+    },
+  ]}
+/>
+```
+
+- `items` are items, groups under a heading (`type: "group"`) and lines (`type: "separator"`). `footerItems` stay at the bottom while the rest scrolls.
+- `current` is the id of the page. The items above it open by themselves.
+- An item with `items` opens and closes them. With an `href` as well, its name is a link and a small button beside it opens the list.
+- `collapsed` shows only icons. Names move into tooltips, and nested items open beside the nav. `collapsible` adds the button for it.
+- `header` and `footer` take content, or a function that is told whether the nav is collapsed.
+- `linkComponent` takes your router's link. It gets `href`, `className`, `onClick` and the content.
+- It takes the height of what it is in. On a phone, put it in a `Drawer`.
+
+## Examples
+
+### Default
+
+Groups, nested items, a badge and a pinned item. The parents of the current item open by themselves.
+
+<Canvas of={SideNavStories.Default} />
+
+### Collapsed
+
+Icons only. Items get a tooltip, and nested ones open beside the nav.
+
+<Canvas of={SideNavStories.Collapsed} />
+
+### Variants
+
+The current item filled softly, strongly, or with a line.
+
+<Canvas of={SideNavStories.Variants} />
+
+### Header and footer
+
+A header and a footer that know whether the nav is collapsed.
+
+<Canvas of={SideNavStories.HeaderAndFooter} />
+
+### Sizes
+
+The three sizes.
+
+<Canvas of={SideNavStories.Sizes} />
+
+## Props
+
+<ArgTypes of={SideNavStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Tab` goes through the items. `Enter` follows a link, and `Enter` or `Space` opens a parent.
+- In the icon mode a parent opens a panel, and `Escape` closes it and goes back to the icon.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-side-nav`
+- `.uir-side-nav__icon`
+- `.uir-side-nav__label`
+- `.uir-side-nav__badge`
+- `.uir-side-nav__link`
+- `.uir-side-nav__caret`
+- `.uir-side-nav__item`
+- `.uir-side-nav__row`
+- `.uir-side-nav__toggle`
+- `.uir-side-nav__sub-list`
+- `.uir-side-nav__flyout`
+- `.uir-side-nav__flyout-body`
+- `.uir-side-nav__group-label`
+- `.uir-side-nav__list`
+- `.uir-side-nav__separator`
+- `.uir-side-nav__group`
+- `.uir-side-nav__header`
+- `.uir-side-nav__content`
+- `.uir-side-nav__footer`
+- `.uir-side-nav__collapse-button`
+- `.uir-side-nav__tip`
+
+`classNames` has a key for each of these parts: `root`, `header`, `content`, `list`, `group`, `group-label`, `item`, `link`, `icon`, `label`, `badge`, `toggle`, `sub-list`, `separator`, `footer`, `collapse-button`, `flyout`, `tip`.
+
+State is exposed as `data-collapsed`, `data-current`, `data-disabled`, `data-guides`, `data-letter`, `data-open`, `data-size`, `data-tone`, `data-variant`, `data-within`.
+
+Set these on the component or any ancestor: `--uir-side-nav-border`, `--uir-side-nav-collapsed-width`, `--uir-side-nav-current-fill`, `--uir-side-nav-current-text`, `--uir-side-nav-fill`, `--uir-side-nav-gap`, `--uir-side-nav-icon`, `--uir-side-nav-indent`, `--uir-side-nav-item-hover`, `--uir-side-nav-item-radius`, `--uir-side-nav-text`, `--uir-side-nav-text-muted`, `--uir-side-nav-tip-fill`, `--uir-side-nav-tip-text`, `--uir-side-nav-width`.
+
+## Accessibility
+
+- The root is a `nav`, and the items are lists inside lists. The current item has `aria-current="page"`.
+- Parents are buttons with `aria-expanded`. It is not a `tree` or a `menu`, whose keys would take over from the browser's own.
+- In the icon mode every item keeps its name for a screen reader. The tooltip is for sight, and shows on focus too.
+- An item without an icon shows its first letter in the icon mode.

@@ -1,0 +1,162 @@
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+import {
+  FileUpload,
+  type FileUploadHandle,
+  type FileUploadItem,
+  type FileUploadRejection,
+} from "uireload/components/file-upload";
+import { accepts, formatSize } from "./files";
+
+const file = (name: string, size = 10, type = "application/pdf") =>
+  new File(["x".repeat(size)], name, { type });
+const input = (root: HTMLElement) => root.querySelector("input[type=file]") as HTMLInputElement;
+const choose = (root: HTMLElement, ...files: File[]) =>
+  act(() => void fireEvent.change(input(root), { target: { files } }));
+
+describe("file helpers", () => {
+  it.each([
+    ["a.pdf", "application/pdf", ".pdf", true],
+    ["a.PDF", "", ".pdf", true],
+    ["a.png", "image/png", "image/*", true],
+    ["a.png", "image/png", "application/pdf, .doc", false],
+    ["a.png", "image/png", undefined, true],
+  ])("%s of type %s against %s is %s", (name, type, accept, expected) => {
+    expect(accepts(file(name, 1, type), accept)).toBe(expected);
+  });
+
+  it("writes sizes for people", () => {
+    expect(formatSize(1_840_000, "en")).toBe("1.8 MB");
+  });
+});
+
+describe("FileUpload", () => {
+  it("lists what is chosen and lets it be removed", async () => {
+    const onValueChange = vi.fn<(items: FileUploadItem[]) => void>();
+    const onRemove = vi.fn();
+    const { container } = render(
+      <FileUpload label="Files" multiple onValueChange={onValueChange} onRemove={onRemove} />
+    );
+    choose(container, file("a.pdf"), file("b.pdf"));
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(onValueChange.mock.lastCall?.[0].map((item) => item.name)).toEqual(["a.pdf", "b.pdf"]);
+    await userEvent.click(screen.getByRole("button", { name: "Remove a.pdf" }));
+    expect(screen.queryByText("a.pdf")).toBeNull();
+    expect(onRemove).toHaveBeenCalledOnce();
+  });
+
+  it("replaces the file when only one is allowed", () => {
+    const { container } = render(<FileUpload label="File" />);
+    choose(container, file("a.pdf"));
+    choose(container, file("b.pdf"));
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getByText("b.pdf")).toBeInTheDocument();
+  });
+
+  it("turns files away with a reason", () => {
+    const onReject = vi.fn<(rejections: FileUploadRejection[]) => void>();
+    const { container } = render(
+      <FileUpload
+        label="Files"
+        multiple
+        accept=".pdf"
+        maxSize={100}
+        minSize={5}
+        maxFiles={2}
+        validate={(candidate) => (candidate.name === "bad.pdf" ? "Not this one" : null)}
+        onReject={onReject}
+      />
+    );
+    choose(
+      container,
+      file("a.pdf"),
+      file("a.pdf"),
+      file("c.png", 10, "image/png"),
+      file("big.pdf", 200),
+      file("tiny.pdf", 1),
+      file("bad.pdf"),
+      file("d.pdf"),
+      file("e.pdf")
+    );
+    const reasons = Object.fromEntries(
+      (onReject.mock.lastCall?.[0] ?? []).map((entry) => [entry.file.name, entry.reason])
+    );
+    expect(reasons).toMatchObject({
+      "c.png": "type",
+      "big.pdf": "too-large",
+      "tiny.pdf": "too-small",
+      "bad.pdf": "custom",
+      "e.pdf": "too-many",
+    });
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.getByRole("alert")).toHaveTextContent("Not this one");
+  });
+
+  it("takes dropped files, and ignores them when disabled", () => {
+    const onFilesAdd = vi.fn();
+    const drop = (root: HTMLElement) =>
+      fireEvent.drop(root.querySelector(".uir-file-upload__dropzone") as HTMLElement, {
+        dataTransfer: { files: [file("a.pdf")], items: [], types: ["Files"] },
+      });
+    const { container, rerender } = render(<FileUpload label="Files" onFilesAdd={onFilesAdd} />);
+    drop(container);
+    expect(onFilesAdd).toHaveBeenCalledOnce();
+    rerender(<FileUpload label="Files" onFilesAdd={onFilesAdd} disabled />);
+    drop(container);
+    expect(onFilesAdd).toHaveBeenCalledOnce();
+  });
+
+  it("uploads, shows progress and ends as done", async () => {
+    let handle: FileUploadHandle | undefined;
+    let finish: (result: { url: string }) => void = () => undefined;
+    const { container } = render(
+      <FileUpload
+        label="Files"
+        upload={(_, given) => {
+          handle = given;
+          return new Promise((resolve) => (finish = resolve));
+        }}
+      />
+    );
+    choose(container, file("a.pdf"));
+    await waitFor(() => expect(handle).toBeDefined());
+    act(() => void handle?.onProgress(40));
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "40");
+    await act(async () => {
+      finish({ url: "/a.pdf" });
+      await Promise.resolve();
+    });
+    expect(screen.getByRole("link", { name: "a.pdf" })).toHaveAttribute("href", "/a.pdf");
+  });
+
+  it("offers another try after a failure", async () => {
+    const upload = vi
+      .fn<() => Promise<void>>()
+      .mockRejectedValueOnce(new Error("Connection lost"))
+      .mockResolvedValueOnce(undefined);
+    const { container } = render(<FileUpload label="Files" upload={upload} />);
+    choose(container, file("a.pdf"));
+    await userEvent.click(await screen.findByRole("button", { name: "Try a.pdf again" }));
+    expect(upload).toHaveBeenCalledTimes(2);
+    expect(await screen.findByText(/Uploaded/)).toBeInTheDocument();
+  });
+
+  it("stops an upload that is cancelled", async () => {
+    let signal: AbortSignal | undefined;
+    const { container } = render(
+      <FileUpload
+        label="Files"
+        upload={(_, handle) => {
+          signal = handle.signal;
+          return new Promise(() => undefined);
+        }}
+      />
+    );
+    choose(container, file("a.pdf"));
+    await userEvent.click(await screen.findByRole("button", { name: "Cancel a.pdf" }));
+    expect(signal?.aborted).toBe(true);
+    expect(screen.queryByRole("listitem")).toBeNull();
+  });
+});

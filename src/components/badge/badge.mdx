@@ -1,0 +1,91 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as BadgeStories from "./badge.stories";
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+```tsx
+import { Badge } from "uireload/components/badge";
+```
+
+A small count, word or dot, on its own or on the corner of something else.
+
+## Usage
+
+```tsx
+<Badge content={unread} label={`${unread} unread notifications`}>
+  <IconButton aria-label="Notifications">
+    <NotificationsOutlined />
+  </IconButton>
+</Badge>
+```
+
+- With `children` it sits on their corner. Without them it is a mark in the text, such as a "New" beside a heading.
+- A number above `max` is written as "99+". `0` is hidden unless `showZero` is set.
+- `dot` drops the text, for "there is something new" when the number does not matter. `pulse` draws attention to a live state.
+- `label` is what a screen reader hears in place of the bare number or dot: "3 unread notifications".
+- Use `overlap="circular"` over an avatar or a round button, so that the mark meets the edge.
+- For something to press, remove or filter by, use `Chip`.
+
+## Examples
+
+### Default
+
+A count on the corner of a button.
+
+<Canvas of={BadgeStories.Default} />
+
+### Standalone
+
+On its own, in every tone and variant.
+
+<Canvas of={BadgeStories.Standalone} />
+
+### Counts
+
+A number above `max` is cut, `0` is hidden unless `showZero` is set, and a dot carries no number.
+
+<Canvas of={BadgeStories.Counts} />
+
+### Placement
+
+Every corner, and `overlap="circular"` for a round edge.
+
+<Canvas of={BadgeStories.Placement} />
+
+### Sizes
+
+The three sizes.
+
+<Canvas of={BadgeStories.Sizes} />
+
+## Props
+
+<ArgTypes of={BadgeStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- None of its own. What it sits on keeps its keyboard behaviour.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-badge`
+- `.uir-badge__mark`
+
+`classNames` has a key for each of these parts: `root`, `mark`.
+
+State is exposed as `data-dot`, `data-overlap`, `data-placement`, `data-pulse`, `data-ring`, `data-size`, `data-standalone`, `data-tone`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-badge-fill`, `--uir-badge-offset-block`, `--uir-badge-offset-inline`, `--uir-badge-radius`, `--uir-badge-ring`, `--uir-badge-size`, `--uir-badge-text`.
+
+## Accessibility
+
+- The mark is text, and is read after what it sits on.
+- With `label`, the label is read and the visible number is not, so nothing is said twice.
+- A dot without a `label` says nothing to a screen reader. Give it one unless the same fact is written nearby.
+- A change is not announced by itself. Put the count in a `role="status"` region if it must be.

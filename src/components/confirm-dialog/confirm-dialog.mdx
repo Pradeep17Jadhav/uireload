@@ -1,0 +1,110 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ConfirmDialogStories from "./confirm-dialog.stories";
+
+<Meta of={ConfirmDialogStories} />
+
+# ConfirmDialog
+
+```tsx
+import { ConfirmDialog } from "uireload/components/confirm-dialog";
+```
+
+A question before a step that matters, with a button to go on and one to go back.
+
+A secondary component, built on `Dialog`, `Button`, `Alert`, `Avatar`, `Text` and `Textbox`.
+
+## Usage
+
+```tsx
+<ConfirmDialog
+  open={open}
+  onOpenChange={setOpen}
+  tone="danger"
+  title="Delete the March report?"
+  description="It is removed for everyone. This cannot be undone."
+  confirmLabel="Delete"
+  onConfirm={() => deleteReport(id)}
+/>
+```
+
+- Name the step in the title and on the button: "Delete", not "Yes".
+- Return a promise from `onConfirm` and the dialog stays open and busy until it settles. If it fails, the dialog shows `errorText` and can be tried again.
+- `requireText` asks for a word to be typed first, for the few things that cannot be brought back.
+- `onCancel` says how it was left: the button, `Escape` or the backdrop.
+- `hideCancel` makes it a notice with one button.
+- Do not ask about things that can be undone. Do them, and offer "Undo" in a `Toaster`. For a form or longer content, use `Dialog`.
+
+## Examples
+
+### Default
+
+A question, a way on and a way out.
+
+<Canvas of={ConfirmDialogStories.Default} />
+
+### Danger
+
+`tone="danger"` starts with the focus on Cancel.
+
+<Canvas of={ConfirmDialogStories.Danger} />
+
+### Waits and fails
+
+A promise keeps the dialog busy. This one fails, and the dialog stays open to try again.
+
+<Canvas of={ConfirmDialogStories.WaitsAndFails} />
+
+### Type to confirm
+
+The name has to be typed first.
+
+<Canvas of={ConfirmDialogStories.TypeToConfirm} />
+
+### Centred
+
+Centred, and with one button for a notice.
+
+<Canvas of={ConfirmDialogStories.Centred} />
+
+## Props
+
+<ArgTypes of={ConfirmDialogStories} />
+
+`className`, `style`, `ref` and native attributes reach the dialog. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Escape` cancels, unless it is busy or `closeOnEscape` is off.
+- `Tab` stays inside the dialog.
+- `Enter` in the text field confirms, once the text is right.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-confirm-dialog`
+- `.uir-confirm-dialog__glyph`
+- `.uir-confirm-dialog__body`
+- `.uir-confirm-dialog__icon`
+- `.uir-confirm-dialog__copy`
+- `.uir-confirm-dialog__title`
+- `.uir-confirm-dialog__description`
+- `.uir-confirm-dialog__content`
+- `.uir-confirm-dialog__require`
+- `.uir-confirm-dialog__error`
+- `.uir-confirm-dialog__actions`
+- `.uir-confirm-dialog__cancel`
+- `.uir-confirm-dialog__confirm`
+
+`classNames` has a key for each of these parts: `root`, `body`, `icon`, `copy`, `title`, `description`, `content`, `require`, `error`, `actions`, `cancel`, `confirm`.
+
+State is exposed as `data-align`.
+
+Set these on the component or any ancestor: `--uir-confirm-dialog-icon-size`.
+
+## Accessibility
+
+- It is an `alertdialog`, named by the title and described by the description, so both are read when it opens.
+- The focus starts on the confirm button, and on Cancel when the tone is `danger`. With `requireText` it starts in the field. `initialFocus` changes that.
+- The focus returns to what opened it.
+- A failure is read out at once.

@@ -7,9 +7,29 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-22
+
+0.6.0 adds the everyday components most products need, 12 of them, and 10 ready-made blocks: 66 components in all. It
+also ships docs for AI coding agents. No API was removed or renamed, but `<Link external>` draws a different arrow.
+
 ### Added
 
-- **10 secondary components**, ready-made blocks built from the existing ones: `StatGroup`, `SectionHeader`,
+- **9 primary components:**
+  - `Badge`: a count, a word or a dot, on its own or on the corner of something else.
+  - `NumberField`: steps, limits, and any `Intl` number format, such as money or percentages.
+  - `SearchField`: a delay for searching while typing, a keyboard shortcut, a clear button and loading.
+  - `MultiCombobox`: type to pick several options, shown as chips. It can create options and take a pasted list.
+  - `DateRangeField`: a start and an end date, typed or picked, with named ranges and limits on the length.
+  - `FileUpload`: choose, drop or paste files, check them, and follow each upload with cancel and retry.
+  - `Toaster` and `toast`: messages sent from anywhere in code, stacked and queued. `toast.promise` follows a
+    promise from start to end.
+  - `SideNav`: groups, nested items, and a mode that shows only icons.
+  - `Breadcrumbs`: a path that collapses its middle, on request or when it does not fit.
+- **3 secondary components on top of them:** `DataTable`, with sorting, selection, pages, row details, and loading, empty
+  and error states, in the browser or with a server; `EmptyState`; and `ConfirmDialog`, which stays busy while
+  a promise runs and can ask for a word to be typed first.
+- `Dialog` takes a ref in `initialFocus`, to start on any element.
+- **10 more secondary components**, ready-made blocks built from the existing ones: `StatGroup`, `SectionHeader`,
   `FeatureList`, `StepCards`, `ActionCard`, `FilterBar`, `CheckList`, `CallToAction`, `PageFooter` and
   `MetricPanel`. Each has its own entry point, such as `uireload/components/stat-group`.
 - **3 tokens:** `--uir-font-size-4xl`, a display size; `--uir-column-min`, the narrowest text column in a
@@ -30,6 +50,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - `Textbox`, `Select`, `Checkbox` and `Switch` tie their `label` and `helperText` to the control when no `id` is
   passed. Before, the label showed but did nothing for screen readers or clicks. Your own `id` still wins.
+- The open list of a `Select` that has only an `aria-label` is named by it. Before, it had no name.
 - `Popover` shows its `title`, and is named by it, when no `id` is passed. Before, the heading was missing.
 - `ListSubheader` keeps its list item role. `role="presentation"` made the list invalid.
 - `Dialog` no longer warns that it has no name when it has a `DialogTitle` or `aria-labelledby`.

@@ -37,7 +37,8 @@ function isRenderable(node: unknown): boolean {
  *
  * **Use when** a form needs one date.
  *
- * **Use instead:** `MonthPicker` for a month, `Calendar` when the calendar should always be
+ * **Use instead:** `DateRangeField` for a start and an end, `MonthPicker` for a month,
+ * `Calendar` when the calendar should always be
  * visible.
  *
  * **Note:** Values are ISO strings (`"2026-03-15"`) or `null`, never `Date` objects. `format`

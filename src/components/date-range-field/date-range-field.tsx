@@ -1,0 +1,571 @@
+/** DateRangeField: a start and an end date in one field, typed or picked from a calendar. */
+
+import { forwardRef, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  CalendarPanel,
+  composeRefs,
+  cx,
+  formatDate,
+  fromISO,
+  glyph,
+  isRenderable,
+  outOfRange,
+  parseDate,
+  partProps,
+  toISO,
+  translator,
+  useControllableState,
+  useDefaultProps,
+  useFieldContext,
+  useMediaQuery,
+  useSafeId,
+} from "../../internal";
+import { breakpointQuery } from "../../foundations";
+import { Button } from "../button";
+import { Popover } from "../popover";
+import type { DateRange, DateRangeFieldProps, DateRangePreset } from "./date-range-field.types";
+
+type End = "start" | "end";
+interface Ends {
+  start: Date | null;
+  end: Date | null;
+}
+
+const DAY = 86_400_000;
+const EMPTY: Ends = { start: null, end: null };
+
+function toEnds(range: DateRange | null): Ends {
+  return range === null ? EMPTY : { start: fromISO(range.start), end: fromISO(range.end) };
+}
+
+function daysBetween(from: Date, to: Date): number {
+  return Math.round((to.getTime() - from.getTime()) / DAY) + 1;
+}
+
+function rangeOf(preset: DateRangePreset): DateRange {
+  return typeof preset.range === "function" ? preset.range() : preset.range;
+}
+
+function sameRange(a: DateRange | null, b: DateRange | null): boolean {
+  return a === b || (a !== null && b !== null && a.start === b.start && a.end === b.end);
+}
+
+/**
+ * A field for a period of time: two dates that can be typed, picked from a calendar or a preset.
+ *
+ * **Use when** a report, a filter or a booking needs a first and a last day.
+ *
+ * **Use instead:** `DateField` for one date, `MonthPicker` for a whole month.
+ *
+ * **Note:** `onValueChange` only gets a complete, valid range, or `null` when it is cleared. Both dates
+ * are included in the range, so one day has the same start and end.
+ *
+ * @example
+ * ```tsx
+ * import { DateRangeField } from "uireload/components/date-range-field";
+ *
+ * <DateRangeField
+ *   label="Period"
+ *   defaultValue={{ start: "2026-04-01", end: "2026-04-30" }}
+ *   maxDays={92}
+ *   presets={[{ label: "Quarter 1", range: { start: "2026-01-01", end: "2026-03-31" } }]}
+ *   onValueChange={(range) => console.log(range?.start, range?.end)}
+ * />;
+ * ```
+ */
+export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
+  function DateRangeField(inProps, ref) {
+    const field = useFieldContext();
+    const {
+      value: valueProp,
+      defaultValue = null,
+      onValueChange,
+      format = "DD/MM/YYYY",
+      min,
+      max,
+      minDays,
+      maxDays,
+      shouldDisableDate,
+      allowDisabledInside = false,
+      presets = [],
+      months = 2,
+      requireApply = false,
+      closeOnSelect = true,
+      clearable = true,
+      locale,
+      weekStartsOn,
+      label,
+      startLabel,
+      endLabel,
+      startPlaceholder,
+      endPlaceholder,
+      separator = "–",
+      helperText,
+      invalid: invalidProp = field?.invalid ?? false,
+      required = field?.required ?? false,
+      disabled = field?.disabled ?? false,
+      readOnly = false,
+      startName,
+      endName,
+      size = "md",
+      fullWidth = false,
+      messages,
+      classNames,
+      slotProps,
+      className,
+      style,
+      id: idProp,
+      ...rest
+    } = useDefaultProps("DateRangeField", inProps);
+    const t = translator(messages);
+
+    const generated = useSafeId("uir-range");
+    const id = idProp ?? field?.id ?? generated;
+    const minDate = fromISO(min);
+    const maxDate = fromISO(max);
+    const locked = disabled || readOnly;
+
+    const [value, setValue] = useControllableState<DateRange | null>({
+      value: valueProp,
+      defaultValue,
+      onChange: onValueChange,
+    });
+
+    /*
+     * `picked` is what the inputs hold, which may be half a range or a wrong one. It follows `value`
+     * whenever that changes, whoever changed it.
+     */
+    const [picked, setPicked] = useState<Ends>(() => toEnds(value));
+    const [followed, setFollowed] = useState(value);
+    const [draft, setDraft] = useState<Record<End, string | null>>({ start: null, end: null });
+    if (!sameRange(value, followed)) {
+      setFollowed(value);
+      setPicked(toEnds(value));
+      setDraft({ start: null, end: null });
+    }
+
+    /* The choice being made in the open calendar. Closing without finishing throws it away. */
+    const [open, setOpen] = useState(false);
+    const [pending, setPending] = useState<Ends | null>(null);
+    const [next, setNext] = useState<End>("start");
+    const [hovered, setHovered] = useState<Date | null>(null);
+    const shown = pending ?? picked;
+
+    const controlRef = useRef<HTMLDivElement | null>(null);
+    const startRef = useRef<HTMLInputElement | null>(null);
+    const endRef = useRef<HTMLInputElement | null>(null);
+    const buttonRef = useRef<HTMLButtonElement | null>(null);
+
+    const write = (date: Date | null): string =>
+      date === null ? "" : formatDate(date, format, locale);
+    const off = (date: Date): boolean => shouldDisableDate?.(toISO(date)) ?? false;
+
+    /** What is wrong with a complete range, or `null` when it can be used. */
+    const problemWith = (start: Date, end: Date): string | null => {
+      if (end.getTime() < start.getTime()) return t("dateRange.order");
+      if (outOfRange(start, minDate, maxDate) || outOfRange(end, minDate, maxDate)) {
+        return t("date.outOfRange");
+      }
+      const days = daysBetween(start, end);
+      if (minDays !== undefined && days < minDays) {
+        return t("dateRange.tooShort", { count: minDays });
+      }
+      if (maxDays !== undefined && days > maxDays) {
+        return t("dateRange.tooLong", { count: maxDays });
+      }
+      if (shouldDisableDate !== undefined) {
+        const every = allowDisabledInside ? Math.max(1, days - 1) : 1;
+        for (let day = 0; day < days; day += every) {
+          if (off(new Date(start.getTime() + day * DAY))) return t("dateRange.unavailable");
+        }
+      }
+      return null;
+    };
+
+    /** Takes over new dates, and reports them when they make a range that can be used. */
+    const settle = (ends: Ends): void => {
+      setPicked(ends);
+      const { start, end } = ends;
+      let range: DateRange | null = null;
+      if (start !== null && end !== null) {
+        if (problemWith(start, end) !== null) return;
+        range = { start: toISO(start), end: toISO(end) };
+      }
+      if (sameRange(range, value)) return;
+      /* Half a range is no range, so a page that filters by it goes back to showing everything. */
+      setFollowed(range);
+      setValue(range);
+    };
+
+    const type = (which: End, text: string): void => {
+      setDraft((current) => ({ ...current, [which]: text }));
+      if (text.trim() === "") {
+        settle({ ...picked, [which]: null });
+        return;
+      }
+      const date = parseDate(text, format, locale, { fullYear: true });
+      if (date !== null) settle({ ...picked, [which]: date });
+    };
+
+    const commit = (which: End): void => {
+      const text = draft[which];
+      if (text === null) return;
+      const date = parseDate(text, format, locale);
+      if (date !== null) settle({ ...picked, [which]: date });
+      /* Text that is not a date stays, so that it can be corrected. */
+      if (date !== null || text.trim() === "") {
+        setDraft((current) => ({ ...current, [which]: null }));
+      }
+    };
+
+    const close = (focus: "start" | "end" | "button"): void => {
+      setOpen(false);
+      setPending(null);
+      setHovered(null);
+      (focus === "button" ? buttonRef : focus === "start" ? startRef : endRef).current?.focus();
+    };
+    const openAt = (which: End): void => {
+      if (locked) return;
+      /* An end cannot be chosen before there is a start. */
+      setNext(which === "end" && picked.start !== null ? "end" : "start");
+      setPending(null);
+      setOpen(true);
+    };
+    const accept = (ends: Ends): void => {
+      setDraft({ start: null, end: null });
+      settle(ends);
+    };
+
+    const pick = (date: Date): void => {
+      if (next === "start" || shown.start === null) {
+        setPending({ start: date, end: null });
+        setNext("end");
+        return;
+      }
+      const backwards = date.getTime() < shown.start.getTime();
+      const ends = backwards
+        ? { start: date, end: shown.start }
+        : { start: shown.start, end: date };
+      setHovered(null);
+      setNext("start");
+      if (requireApply) {
+        setPending(ends);
+        return;
+      }
+      accept(ends);
+      setPending(null);
+      if (closeOnSelect) close("end");
+    };
+
+    const choose = (preset: DateRangePreset): void => {
+      const ends = toEnds(rangeOf(preset));
+      setNext("start");
+      if (requireApply) {
+        setPending(ends);
+        return;
+      }
+      accept(ends);
+      setPending(null);
+      if (closeOnSelect) close("end");
+    };
+
+    /* While the end is being chosen, dates that would break the length limits cannot be picked. */
+    const choosingEnd = next === "end" && shown.start !== null;
+    const dayDisabled = (date: Date): boolean => {
+      if (off(date)) return true;
+      if (!choosingEnd || shown.start === null) return false;
+      const [from, to] =
+        date.getTime() < shown.start.getTime() ? [date, shown.start] : [shown.start, date];
+      return problemWith(from, to) !== null;
+    };
+
+    let band = shown;
+    if (choosingEnd && hovered !== null && shown.start !== null && !dayDisabled(hovered)) {
+      band =
+        hovered.getTime() < shown.start.getTime()
+          ? { start: hovered, end: shown.start }
+          : { start: shown.start, end: hovered };
+    } else if (choosingEnd) {
+      band = { start: shown.start, end: null };
+    }
+
+    const badText = (["start", "end"] as const).some((which) => {
+      const text = draft[which];
+      return text !== null && text.trim() !== "" && parseDate(text, format, locale) === null;
+    });
+    const [touched, setTouched] = useState(false);
+    const problem = badText
+      ? touched
+        ? t("date.invalid", { format })
+        : null
+      : picked.start !== null && picked.end !== null
+        ? problemWith(picked.start, picked.end)
+        : null;
+    const invalid = invalidProp || problem !== null;
+    const helper: ReactNode = problem ?? helperText;
+    const hasHelper = isRenderable(helper);
+    const helperId = hasHelper ? `${id}-helper` : field?.helperId;
+    const hasLabel = isRenderable(label);
+    const names: Record<End, string> = {
+      start: startLabel ?? t("dateRange.start"),
+      end: endLabel ?? t("dateRange.end"),
+    };
+
+    /* One month until the screen is known to have room for two; the calendar only opens on a click. */
+    const wide = useMediaQuery(breakpointQuery("sm"));
+    const canClear =
+      clearable && !locked && (value !== null || picked.start !== null || picked.end !== null);
+    const appliesTo = pending ?? EMPTY;
+    const canApply =
+      appliesTo.start !== null &&
+      appliesTo.end !== null &&
+      problemWith(appliesTo.start, appliesTo.end) === null;
+
+    const input = (which: End) => (
+      <input
+        {...slotProps?.input}
+        ref={which === "start" ? composeRefs(startRef, ref) : endRef}
+        id={which === "start" ? id : `${id}-end`}
+        className={cx(
+          "uir-date-range-field__input",
+          classNames?.input,
+          slotProps?.input?.className
+        )}
+        /* Room for the longest date. "MMMM" is a name, up to nine letters. */
+        style={{
+          inlineSize: `${Math.max(format.length, 8) + (format.includes("MMMM") ? 7 : 1)}ch`,
+          ...slotProps?.input?.style,
+        }}
+        type="text"
+        inputMode={format.includes("MMM") ? "text" : "numeric"}
+        autoComplete="off"
+        placeholder={
+          (which === "start" ? startPlaceholder : endPlaceholder) ?? format.toLowerCase()
+        }
+        value={draft[which] ?? write(shown[which])}
+        required={required}
+        disabled={disabled}
+        readOnly={readOnly}
+        aria-label={names[which]}
+        aria-invalid={invalid ? true : undefined}
+        aria-describedby={helperId}
+        data-active={open && next === which ? "" : undefined}
+        onChange={(event) => {
+          setTouched(false);
+          type(which, event.target.value);
+        }}
+        onFocus={() => {
+          if (open) setNext(which === "end" && shown.start !== null ? "end" : "start");
+        }}
+        onBlur={() => {
+          setTouched(true);
+          commit(which);
+        }}
+        onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
+          if (event.key === "ArrowDown" && event.altKey) {
+            event.preventDefault();
+            openAt(which);
+          } else if (event.key === "Enter") {
+            setTouched(true);
+            commit(which);
+          }
+        }}
+      />
+    );
+
+    return (
+      <div
+        {...rest}
+        {...partProps("root", "uir-date-range-field", classNames, slotProps, className)}
+        style={{ ...slotProps?.root?.style, ...style }}
+        role="group"
+        aria-labelledby={rest["aria-labelledby"] ?? (hasLabel ? `${id}-label` : field?.labelId)}
+        data-size={size}
+        data-open={open ? "" : undefined}
+        data-invalid={invalid ? "" : undefined}
+        data-disabled={disabled ? "" : undefined}
+        data-full-width={fullWidth ? "" : undefined}
+      >
+        {hasLabel ? (
+          <label
+            {...partProps("label", "uir-date-range-field__label", classNames, slotProps)}
+            id={`${id}-label`}
+            htmlFor={id}
+          >
+            {label}
+            {required ? (
+              <>
+                <span aria-hidden="true" className="uir-date-range-field__required">
+                  {" *"}
+                </span>
+                <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
+              </>
+            ) : null}
+          </label>
+        ) : null}
+        <div
+          {...partProps("control", "uir-date-range-field__control", classNames, slotProps)}
+          ref={controlRef}
+        >
+          {input("start")}
+          <span
+            {...partProps("separator", "uir-date-range-field__separator", classNames, slotProps)}
+            aria-hidden="true"
+          >
+            {separator}
+          </span>
+          {input("end")}
+          <span className="uir-date-range-field__actions">
+            {canClear ? (
+              <button
+                {...partProps("clear", "uir-date-range-field__button", classNames, slotProps)}
+                type="button"
+                aria-label={t("dateRange.clear")}
+                onClick={() => {
+                  setPending(null);
+                  accept(EMPTY);
+                  startRef.current?.focus();
+                }}
+              >
+                {glyph("close")}
+              </button>
+            ) : null}
+            <button
+              {...partProps("button", "uir-date-range-field__button", classNames, slotProps)}
+              ref={buttonRef}
+              type="button"
+              aria-label={t("dateRange.choose")}
+              aria-haspopup="dialog"
+              aria-expanded={open}
+              disabled={locked}
+              onClick={() => {
+                if (open) close("button");
+                else openAt("start");
+              }}
+            >
+              {glyph("calendar")}
+            </button>
+          </span>
+        </div>
+        {hasHelper ? (
+          <div
+            {...partProps("helper", "uir-date-range-field__helper", classNames, slotProps)}
+            id={helperId}
+            aria-live={problem === null ? undefined : "polite"}
+          >
+            {helper}
+          </div>
+        ) : null}
+        {startName === undefined ? null : (
+          <input type="hidden" name={startName} value={value?.start ?? ""} disabled={disabled} />
+        )}
+        {endName === undefined ? null : (
+          <input type="hidden" name={endName} value={value?.end ?? ""} disabled={disabled} />
+        )}
+        <Popover
+          open={open}
+          onOpenChange={(isOpen) => {
+            if (!isOpen) close("button");
+          }}
+          anchor={controlRef}
+          placement="bottom"
+          align="start"
+          offset={4}
+          autoFocus={false}
+          restoreFocus={false}
+          className={cx(
+            "uir-date-range-field__popover",
+            classNames?.popup,
+            slotProps?.popup?.className
+          )}
+          label={t("dateRange.choose")}
+        >
+          <div className="uir-date-range-field__panel">
+            {presets.length > 0 ? (
+              <div
+                {...partProps("presets", "uir-date-range-field__presets", classNames, slotProps)}
+                role="group"
+                aria-label={t("dateRange.presets")}
+              >
+                {presets.map((preset, index) => {
+                  const range = rangeOf(preset);
+                  const { start, end } = toEnds(range);
+                  const usable = start !== null && end !== null && problemWith(start, end) === null;
+                  const current =
+                    shown.start !== null &&
+                    shown.end !== null &&
+                    sameRange(range, { start: toISO(shown.start), end: toISO(shown.end) });
+                  return (
+                    <button
+                      {...partProps(
+                        "preset",
+                        "uir-date-range-field__preset",
+                        classNames,
+                        slotProps
+                      )}
+                      key={preset.id ?? (typeof preset.label === "string" ? preset.label : index)}
+                      type="button"
+                      aria-pressed={current}
+                      data-selected={current ? "" : undefined}
+                      disabled={!usable}
+                      onClick={() => choose(preset)}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+            <div className="uir-date-range-field__main">
+              <CalendarPanel
+                className={cx(classNames?.calendar, slotProps?.calendar?.className)}
+                mode="date"
+                value={choosingEnd ? (shown.end ?? shown.start) : shown.start}
+                range={band}
+                onDayHover={setHovered}
+                dayNote={(date) =>
+                  shown.start !== null && date.getTime() === shown.start.getTime()
+                    ? names.start
+                    : shown.end !== null && date.getTime() === shown.end.getTime()
+                      ? names.end
+                      : undefined
+                }
+                monthsShown={wide ? months : 1}
+                onSelect={pick}
+                min={minDate}
+                max={maxDate}
+                isDisabled={dayDisabled}
+                locale={locale}
+                weekStartsOn={weekStartsOn}
+                autoFocus
+              />
+              <div className="uir-visually-hidden" aria-live="polite">
+                {pending !== null && pending.end === null ? t("dateRange.pickEnd") : ""}
+              </div>
+              {requireApply ? (
+                <div
+                  {...partProps("footer", "uir-date-range-field__footer", classNames, slotProps)}
+                >
+                  <Button size="sm" tone="neutral" onClick={() => close("button")}>
+                    {t("dateRange.cancel")}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="solid"
+                    disabled={!canApply}
+                    onClick={() => {
+                      accept(appliesTo);
+                      close("end");
+                    }}
+                  >
+                    {t("dateRange.apply")}
+                  </Button>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        </Popover>
+      </div>
+    );
+  }
+);

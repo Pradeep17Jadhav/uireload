@@ -1,0 +1,101 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SearchFieldStories from "./search-field.stories";
+
+<Meta of={SearchFieldStories} />
+
+# SearchField
+
+```tsx
+import { SearchField } from "uireload/components/search-field";
+```
+
+A search input with a clear button, a keyboard shortcut, a delay for searching while typing, and a loading state.
+
+## Usage
+
+```tsx
+<SearchField
+  placeholder="Search orders"
+  searchDelay={300}
+  loading={isFetching}
+  onSearch={setQuery}
+  shortcut="/"
+/>
+```
+
+- `onValueChange` reports every key. `onSearch` is for the search itself: on Enter, on the button, on clearing, and with `searchDelay` when typing pauses.
+- `submitButton` shows a button at the end: `true` for the icon, or your own text.
+- `shortcut` focuses the field from anywhere on the page. `mod` is Command on a Mac and Ctrl elsewhere. A single key does nothing while someone is typing in another field.
+- `loading` turns the icon into a spinner and is announced.
+- `endAction` holds a control of your own, such as a filter button.
+- To offer results as the user types, use `Combobox`. For a search with a row of categories, use `FilterBar`.
+
+## Examples
+
+### Default
+
+The clear button appears with the first letter.
+
+<Canvas of={SearchFieldStories.Default} />
+
+### Search as you type
+
+`searchDelay` searches when typing pauses, and `loading` shows it at work.
+
+<Canvas of={SearchFieldStories.SearchAsYouType} />
+
+### With button
+
+An icon or text on the button.
+
+<Canvas of={SearchFieldStories.WithButton} />
+
+### Shortcut
+
+Press the key from anywhere on the page to jump to the field.
+
+<Canvas of={SearchFieldStories.Shortcut} />
+
+### Appearance
+
+Shapes, fills and sizes.
+
+<Canvas of={SearchFieldStories.Appearance} />
+
+## Props
+
+<ArgTypes of={SearchFieldStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Enter` searches at once, without waiting for `searchDelay`.
+- `Escape` clears the text. In an empty field it is left alone, so that it still closes a dialog.
+- The `shortcut` key moves the focus here and selects the text.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-search-field`
+- `.uir-search-field__control`
+- `.uir-search-field__input`
+- `.uir-search-field__icon`
+- `.uir-search-field__actions`
+- `.uir-search-field__clear`
+- `.uir-search-field__shortcut`
+- `.uir-search-field__submit`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `helper`, `icon`, `actions`, `clear`, `shortcut`, `submit`.
+
+State is exposed as `data-fill`, `data-loading`, `data-shape`, `data-submit`.
+
+Set these on the component or any ancestor: `--uir-search-field-fill`, `--uir-search-field-radius`, `--uir-search-field-submit-fill`, `--uir-search-field-submit-text`.
+
+## Accessibility
+
+- It is an `input` of type `search`. Its name is `label`, or "Search" when there is none.
+- The shortcut is in `aria-keyshortcuts`, and the visible hint is hidden from screen readers.
+- Clearing moves the focus back to the input, because the clear button disappears.
+- Announce the number of results yourself, in a `role="status"` region.

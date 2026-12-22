@@ -1,0 +1,129 @@
+/* SearchField. The box is the Textbox's; this adds the shape, the fill and the controls inside. */
+
+@layer uireload.components {
+  .uir-search-field.uir-textbox {
+    --uir-textbox-radius: var(--uir-search-field-radius, var(--uir-control-radius));
+    --uir-textbox-bg: var(--uir-search-field-fill, var(--uir-surface-raised));
+  }
+
+  .uir-search-field.uir-textbox[data-shape="pill"] {
+    --uir-textbox-radius: var(--uir-search-field-radius, var(--uir-radius-pill));
+  }
+
+  .uir-search-field .uir-search-field__control {
+    background-color: var(--uir-textbox-bg);
+  }
+
+  .uir-search-field[data-fill] .uir-search-field__control:not(:focus-within) {
+    background-color: var(--uir-search-field-fill, var(--uir-neutral-wash));
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  /* The browser's own clear button would sit next to ours. */
+  .uir-search-field__input::-webkit-search-cancel-button,
+  .uir-search-field__input::-webkit-search-decoration {
+    appearance: none;
+    display: none;
+  }
+
+  .uir-search-field__actions {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--uir-space-4);
+  }
+
+  .uir-search-field__clear {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    block-size: var(--uir-space-24);
+    border: 0;
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: var(--uir-icon-size-md);
+    inline-size: var(--uir-space-24);
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .uir-search-field__shortcut {
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-radius-xs);
+    color: var(--uir-text-muted);
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height-tight);
+    padding: var(--uir-space-2) var(--uir-space-6);
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .uir-search-field[data-submit] .uir-search-field__control {
+    padding-inline-end: 0;
+  }
+
+  .uir-search-field[data-submit] .uir-textbox__action,
+  .uir-search-field[data-submit] .uir-search-field__actions {
+    align-self: stretch;
+    margin-inline-end: 0;
+  }
+
+  .uir-search-field__submit {
+    align-items: center;
+    align-self: stretch;
+    appearance: none;
+    background-color: var(--uir-search-field-submit-fill, var(--uir-tone));
+    border: 0;
+    border-end-end-radius: calc(var(--uir-textbox-radius) - var(--uir-control-border-width));
+    border-start-end-radius: calc(var(--uir-textbox-radius) - var(--uir-control-border-width));
+    color: var(--uir-search-field-submit-text, var(--uir-tone-contrast));
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    font: inherit;
+    font-weight: var(--uir-control-font-weight);
+    justify-content: center;
+    margin: 0;
+    margin-inline-start: var(--uir-space-4);
+    padding-block: 0;
+    padding-inline: var(--uir-space-12);
+    white-space: nowrap;
+  }
+
+  .uir-search-field__submit > svg {
+    block-size: var(--uir-icon-size-md);
+    inline-size: var(--uir-icon-size-md);
+  }
+
+  .uir-search-field__submit:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-search-field__clear:hover {
+      background-color: var(--uir-neutral-wash);
+      color: var(--uir-text);
+    }
+
+    .uir-search-field__submit:not(:disabled):hover {
+      background-color: var(--uir-search-field-submit-fill, var(--uir-tone-hover));
+    }
+  }
+
+  .uir-search-field__clear:focus-visible,
+  .uir-search-field__submit:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  @media (forced-colors: active) {
+    .uir-search-field__submit {
+      border-inline-start: var(--uir-border-width) solid ButtonText;
+    }
+  }
+}

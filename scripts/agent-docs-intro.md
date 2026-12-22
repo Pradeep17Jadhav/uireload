@@ -25,17 +25,21 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
 - **State:** pass a value and its callback to control a component, or a `default…` prop to let it keep its
   own state. Never both.
 - **Callbacks receive the value, not an event:**
-  - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`
+  - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`,
+    `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`
   - `onChange`: `Select`, `Combobox`, `DateField`, `MonthPicker`, `Calendar`
   - `onCheckedChange`: `Checkbox`, `Switch`
-  - `onOpenChange`: `Dialog`, `Popover`, `Menu`, `Tooltip`
+  - `onOpenChange`: `Dialog`, `ConfirmDialog`, `Popover`, `Menu`, `Tooltip`
+  - `DataTable` has one per state: `onSortChange`, `onSelectedChange`, `onPageChange`, `onExpandedChange`
   - `onClose`, with the reason: `Drawer`, `Snackbar`
   - On `Textbox`, `Checkbox` and `Switch`, `onChange` is still the native event.
-- **Counting starts at 0:** `Pagination` `page` and `Stepper` `active`.
+- **Counting starts at 0:** `Pagination` and `DataTable` `page`, and `Stepper` `active`.
 - **Dates are strings:** `"2026-03-15"`, or `"2026-03"` for months. Never `Date` objects.
-- **Lists of things are data:** `Select`, `RadioGroup`, `Menu`, `TabBar`, `Accordion`, `Navbar` and
-  `Stepper` take an `options`, `items` or `steps` array, not child elements.
+- **Lists of things are data:** `Select`, `RadioGroup`, `Menu`, `TabBar`, `Accordion`, `Navbar`,
+  `SideNav`, `Breadcrumbs`, `MultiCombobox`, `DataTable` and `Stepper` take an `options`, `items`, `steps` or
+  `rows` array, not child elements.
 - **Errors on fields:** set `invalid` and put the message in `helperText`.
+- **Toasts:** render `<Toaster />` once at the root, then call `toast("Saved")` from anywhere.
 - **Overlays have no trigger:** keep `open` in state and render your own button.
 - **Names:** a control with no visible text needs `aria-label`.
 - **Shared props:** `className` and `style` go to the root element, `classNames` takes a class per part, and

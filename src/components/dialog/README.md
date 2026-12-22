@@ -28,7 +28,7 @@ Keyboard and focus follow the WAI-ARIA APG Dialog pattern, implemented by `useFo
 | `fullWidth`            | `boolean`                                        | `false`     | Fill the cap instead of shrinking to content.                |
 | `fullScreen`           | `boolean`                                        | `false`     | Cover the viewport; no radius.                               |
 | `scroll`               | `"paper" \| "body"`                              | `"paper"`   | Scroll the content, or the whole overlay.                    |
-| `initialFocus`         | `"auto" \| "container"`                          | `"auto"`    | Where focus lands on open.                                   |
+| `initialFocus`         | `"auto" \| "container" \| RefObject`             | `"auto"`    | Where focus lands on open. A ref names the element.          |
 | `restoreFocus`         | `boolean`                                        | `true`      |                                                              |
 | `closeOnEscape`        | `boolean`                                        | `true`      |                                                              |
 | `closeOnBackdropPress` | `boolean`                                        | `true`      |                                                              |

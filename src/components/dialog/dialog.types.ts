@@ -5,7 +5,7 @@ import type { PartClassNames } from "../../types";
  * The reasoning behind each choice is in `README.md`.
  */
 
-import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode, Ref, RefObject } from "react";
 import type { Size, Tone } from "../../foundations";
 
 /**
@@ -160,11 +160,11 @@ export interface DialogOwnProps {
    * `auto` focuses the first tabbable descendant, or the dialog itself when there is none —
    * which is why an empty dialog is still usable. `container` always focuses the dialog, for the
    * case where focusing the first button would put a keyboard user one keystroke from a
-   * destructive action.
+   * destructive action. A ref focuses that element, such as the Cancel button.
    *
    * @default "auto"
    */
-  initialFocus?: DialogInitialFocus | undefined;
+  initialFocus?: DialogInitialFocus | RefObject<HTMLElement | null> | undefined;
 
   /**
    * Restores focus to the element that had it before the dialog opened.
