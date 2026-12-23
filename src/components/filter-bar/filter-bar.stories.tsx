@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
+import { Checkbox } from "uireload/components/checkbox";
 import { useState } from "react";
 
 import { Button } from "uireload/components/button";
@@ -90,4 +91,28 @@ export const Narrow: Story = {
 /** High contrast and right to left. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
+};
+
+/** `filters` puts finer filters in a panel. The button says how many are set. */
+export const WithAPanel: Story = {
+  render: function Render(args) {
+    const [archived, setArchived] = useState(true);
+    const [mine, setMine] = useState(false);
+    return (
+      <FilterBar
+        {...args}
+        activeFilters={Number(archived) + Number(mine)}
+        onFiltersReset={() => {
+          setArchived(false);
+          setMine(false);
+        }}
+        filters={
+          <>
+            <Checkbox label="Archived too" checked={archived} onCheckedChange={setArchived} />
+            <Checkbox label="Only mine" checked={mine} onCheckedChange={setMine} />
+          </>
+        }
+      />
+    );
+  },
 };

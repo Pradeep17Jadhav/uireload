@@ -26,17 +26,22 @@ components: a Navbar that collapses, `useColorScheme`, `uireload/baseline.css` a
 ways to enter and show data (`TimeField`, `DateTimeField`, `ColorPicker`, `Rating`, `Tree`, `Timeline`), actions in
 groups (`ButtonGroup`, `SplitButton`, `Toolbar`), and submenus in `Menu`.
 
-## Done, not released: the second round of components
+## Done: 0.8.0, the second to the fourth round of components
+
+Twenty-five new components, and advanced tables. In the order they were made:
 
 14 components, `Transition` and nine hooks, found by reading a third component list. The reasons are in
 [`new-components.md`](./new-components.md#the-second-round). The mark of a selection now glides, and Storybook opens on an
 overview of everything.
 
-## Done, not released: the third round of components
-
 `Chat`, `ChatComposer`, `CommandPalette`, `Sparkline` and `ErrorBoundary`, and more in eight components that existed:
 filters, resizing and loading more in `DataTable`, marked days and periods in `Calendar`, and others. The list is in
 [`new-components.md`](./new-components.md#the-third-round).
+
+Then the two apps that will move to this library were read. That gave 31 icons, `TrendValue`, `Meter`,
+`CalendarHeatmap`, `BarList`, `RecordCard` and `PeriodNavigator`, submenus in `Navbar`, a panel of filters in `FilterBar`,
+and a `DataTable` for apps that live in their tables: search, groups, rows in rows, editing, pinned columns, saved views
+and thousands of rows. See [`new-components.md`](./new-components.md#the-fourth-round).
 
 ## Done: 0.7.2, a smaller package
 
@@ -62,9 +67,9 @@ for AI coding agents, are in the same release.
 
 | Candidate                                            | Why                                                                                                                                        |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Virtualised `List`, `Table` and `DataTable` body     | Only when a consumer's row count makes rendering every row measurable.                                                                     |
+| Virtualised `List` and `Table`                       | Only when a consumer's row count makes rendering every row measurable.                                                                     |
 | Responsive `spacing` / `direction` on Grid and Stack | Per-breakpoint objects, if inline media queries in consumers keep appearing.                                                               |
-| Editing cells in `DataTable`                         | A cell can render any field today. Build it in when a consumer needs saving, checking and keyboard movement between cells.                 |
+| Pasting over several cells in `DataTable`            | Cells are edited one at a time. Add it when a consumer moves work from a spreadsheet.                                                      |
 | Split `BASE_MESSAGES` into one per component         | Every component with a built-in string brings all of them, about 2.5 kB gzipped once per app. Splitting them touches every such component. |
 | Times in `DateRangeField`                            | It picks whole days. Add it with `TimeField` when a consumer needs it.                                                                     |
 

@@ -14,36 +14,57 @@ function isMissing(value: DataTableValue): boolean {
   return value === null || value === undefined || value === "" || Number.isNaN(value);
 }
 
-/** Rows in the order of a sort. Rows with equal values keep the order they came in. */
-export function sortRows<Row>(
-  rows: readonly Row[],
-  columns: readonly DataTableColumn<Row>[],
-  sort: DataTableSort | null,
-  locale: string | undefined
-): readonly Row[] {
-  const column = sort === null ? undefined : columns.find((entry) => entry.id === sort.id);
-  if (sort === null || column === undefined) return rows;
-  const flip = sort.direction === "desc" ? -1 : 1;
-
-  if (column.compare !== undefined) {
-    const { compare } = column;
-    return [...rows].sort((a, b) => compare(a, b) * flip);
+/**
+ * Compares two values, ascending, with missing ones last. `flip` turns the order around, but not for missing
+ * values: they are never what is looked for.
+ */
+export function compareValues(
+  a: DataTableValue,
+  b: DataTableValue,
+  text: Intl.Collator,
+  flip = 1
+): number {
+  const missingA = isMissing(a);
+  const missingB = isMissing(b);
+  if (missingA || missingB) return Number(missingA) - Number(missingB);
+  /* A column that mixes text and numbers sorts as text. As numbers "n/a" would compare to nothing. */
+  if (typeof a === "string" || typeof b === "string") {
+    return text.compare(String(a), String(b)) * flip;
   }
+  return (Number(a) - Number(b)) * flip;
+}
 
-  /* `numeric` puts "Item 9" before "Item 10". */
-  const text = new Intl.Collator(locale, { numeric: true, sensitivity: "base" });
-  return rows
-    .map((row) => ({ row, value: valueOf(row, column) }))
+/** `numeric` puts "Item 9" before "Item 10". */
+export const collatorFor = (locale: string | undefined): Intl.Collator =>
+  new Intl.Collator(locale, { numeric: true, sensitivity: "base" });
+
+/**
+ * Rows in the order of a sort, by its first column and then by the next. Rows with equal values keep the
+ * order they came in.
+ */
+export function sortEntries<Row, Entry extends { row: Row }>(
+  entries: readonly Entry[],
+  columns: readonly DataTableColumn<Row>[],
+  sorts: readonly DataTableSort[],
+  locale: string | undefined
+): readonly Entry[] {
+  const keys = sorts.flatMap((sort) => {
+    const column = columns.find((other) => other.id === sort.id);
+    return column === undefined ? [] : [{ column, flip: sort.direction === "desc" ? -1 : 1 }];
+  });
+  if (keys.length === 0) return entries;
+  const text = collatorFor(locale);
+  return entries
+    .map((entry) => ({ entry, values: keys.map(({ column }) => valueOf(entry.row, column)) }))
     .sort((a, b) => {
-      /* Missing values go last in both directions, because they are never what is looked for. */
-      const missingA = isMissing(a.value);
-      const missingB = isMissing(b.value);
-      if (missingA || missingB) return Number(missingA) - Number(missingB);
-      /* A column that mixes text and numbers sorts as text. As numbers "n/a" would compare to nothing. */
-      if (typeof a.value === "string" || typeof b.value === "string") {
-        return text.compare(String(a.value), String(b.value)) * flip;
+      for (const [index, { column, flip }] of keys.entries()) {
+        const order =
+          column.compare === undefined
+            ? compareValues(a.values[index], b.values[index], text, flip)
+            : column.compare(a.entry.row, b.entry.row) * flip;
+        if (order !== 0) return order;
       }
-      return (Number(a.value) - Number(b.value)) * flip;
+      return 0;
     })
-    .map((entry) => entry.row);
+    .map(({ entry }) => entry);
 }

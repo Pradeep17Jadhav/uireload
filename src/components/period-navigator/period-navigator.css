@@ -1,0 +1,50 @@
+/* PeriodNavigator. The words keep their width between two periods of about the same length. */
+@layer uireload.components {
+  .uir-period-navigator {
+    align-items: center;
+    color: var(--uir-text);
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-8) var(--uir-space-12);
+    min-inline-size: 0;
+  }
+
+  .uir-period-navigator__steps {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--uir-space-4);
+  }
+
+  .uir-period-navigator .uir-period-navigator__label.uir-text {
+    font-size: var(--uir-font-size);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+    line-height: var(--uir-line-height-snug);
+    min-inline-size: var(
+      --uir-period-navigator-label-width,
+      calc(var(--uir-size-2xs) + var(--uir-space-48))
+    );
+    text-align: center;
+  }
+
+  .uir-period-navigator[data-size="sm"] .uir-period-navigator__label.uir-text {
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-period-navigator[data-size="lg"] .uir-period-navigator__label.uir-text {
+    font-size: var(--uir-font-size-lg);
+  }
+
+  .uir-period-navigator__previous svg {
+    rotate: 180deg;
+  }
+
+  .uir-period-navigator__previous svg:dir(rtl) {
+    rotate: 0deg;
+  }
+
+  .uir-period-navigator__next svg:dir(rtl) {
+    rotate: 180deg;
+  }
+}

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
+import { Sparkline } from "uireload/components/sparkline";
 import { StatGroup } from "uireload/components/stat-group";
 import { Text } from "uireload/components/text";
 import { Tile } from "uireload/components/tile";
@@ -93,3 +94,35 @@ export const Narrow: Story = {
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
 };
+
+/** `trend` says how much a figure changed, and `chart` puts a small chart under it. */
+export const Trends: Story = {
+  args: {
+    align: "start",
+    items: [
+      {
+        value: "€48k",
+        label: "revenue",
+        trend: 12.4,
+        chart: <Sparkline values={[3, 5, 4, 7, 6, 9]} label="Revenue" fullWidth />,
+      },
+      {
+        value: "€31k",
+        label: "costs",
+        trend: 4.1,
+        lowerIsBetter: true,
+        chart: <Sparkline values={[4, 4, 5, 5, 6, 6]} label="Costs" fullWidth />,
+      },
+      {
+        value: "214",
+        label: "orders",
+        trend: -2.3,
+        tone: "neutral",
+        chart: <Sparkline values={[8, 7, 7, 6, 7, 6]} label="Orders" fullWidth />,
+      },
+    ],
+  },
+};
+
+/** Placeholders until the figures are there. */
+export const Loading: Story = { args: { loading: true } };

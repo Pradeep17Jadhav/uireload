@@ -40,7 +40,10 @@ import {
   composeHandlers,
   composeRefs,
   cx,
+  glyph,
   useDefaultProps,
+  useDismiss,
+  useIsomorphicLayoutEffect,
   useSlidingMark,
   useTranslator,
 } from "../../internal";
@@ -143,7 +146,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     container: navRef,
     selector: ".uir-navbar__item:has(> [data-current])",
     pseudo: "::after",
-    current: current ?? items.find((item) => item.current === true)?.id,
+    current: items.find((item) => holdsCurrent(item, current))?.id,
   });
 
   const list = (
@@ -153,7 +156,8 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
           key={item.id}
           classNames={classNames}
           item={item}
-          current={current === undefined ? item.current === true : current === item.id}
+          current={current}
+          inPlace={orientation === "vertical"}
           disabled={disabled}
           linkComponent={linkComponent}
           onNavigate={onNavigate}
@@ -227,7 +231,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
             className={cx("uir-navbar__panel", classNames?.["panel"])}
             onClick={(event: MouseEvent<HTMLElement>) => {
               if (!expanded || !(event.target instanceof Element)) return;
-              const used = event.target.closest("a, button.uir-navbar__link");
+              const used = event.target.closest("a, button.uir-navbar__link:not([aria-expanded])");
               if (used !== null && used.getAttribute("aria-disabled") !== "true") close();
             }}
           >
@@ -245,32 +249,117 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
   );
 });
 
-/*
- * One destination.
- *
- * Split out so the element choice and the ARIA decision sit in one readable place rather than being spread
- * through the parent's map callback — an `<a>` and a `<button>` differ in more than their tag name, and the
- * differences are the interesting part.
- */
-function NavbarEntry({
-  item,
-  current,
-  disabled,
-  linkComponent: LinkElement,
-  onNavigate,
-  onClick,
-  classNames,
-}: {
+const isCurrent = (item: NavbarItem, current: string | undefined): boolean =>
+  current === undefined ? item.current === true : current === item.id;
+
+/** Whether the current page is this item or one inside it. */
+const holdsCurrent = (item: NavbarItem, current: string | undefined): boolean =>
+  isCurrent(item, current) || (item.items?.some((inner) => isCurrent(inner, current)) ?? false);
+
+interface EntryProps {
   classNames: PartClassNames<NavbarPart> | undefined;
   item: NavbarItem;
-  current: boolean;
+  /** The id of the current page, when the bar was given one. */
+  current: string | undefined;
   disabled: boolean;
+  /** Lists open in the flow of a vertical bar, instead of over the page. */
+  inPlace: boolean;
   linkComponent: ElementType;
   onNavigate: ((id: string) => void) | undefined;
   onClick: MouseEventHandler<HTMLElement> | undefined;
+}
+
+/*
+ * A button and the destinations it opens. A disclosure and not a menu: they are links, reached with `Tab`
+ * like every other link here, and a screen reader hears a list of them.
+ */
+function NavbarGroup({ item, inner, ...shared }: EntryProps & { inner: readonly NavbarItem[] }) {
+  const { classNames, current, disabled, inPlace, onClick } = shared;
+  const holds = holdsCurrent(item, current);
+  /* Beside a page the list stays as the user left it, and shows where they are. */
+  const [open, setOpen] = useState(inPlace && holds);
+  const id = useId();
+  const root = useRef<HTMLLIElement | null>(null);
+  const button = useRef<HTMLButtonElement | null>(null);
+  const panel = useRef<HTMLUListElement | null>(null);
+
+  useDismiss({
+    active: open && !inPlace,
+    onDismiss: () => setOpen(false),
+    containerRef: root,
+    escape: false,
+  });
+
+  /* Under its button, unless it would go past the edge of the screen there. */
+  useIsomorphicLayoutEffect(() => {
+    const node = panel.current;
+    if (!open || node === null) return;
+    delete node.dataset["align"];
+    const { left, right } = node.getBoundingClientRect();
+    if (left < 0 || right > window.innerWidth) node.dataset["align"] = "end";
+  }, [open]);
+
+  return (
+    <li
+      ref={root}
+      className={cx("uir-navbar__item", classNames?.["item"])}
+      data-group=""
+      onKeyDown={(event) => {
+        if (!open || inPlace || event.key !== "Escape") return;
+        /* The menu around it on a phone stays open. */
+        event.preventDefault();
+        event.stopPropagation();
+        setOpen(false);
+        button.current?.focus();
+      }}
+    >
+      <button
+        ref={button}
+        type="button"
+        className={cx("uir-navbar__link", classNames?.["link"])}
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        disabled={disabled || item.disabled === true}
+        data-current={holds ? "" : undefined}
+        data-disabled={disabled || item.disabled === true ? "" : undefined}
+        onClick={composeHandlers(() => setOpen(!open), onClick)}
+      >
+        <NavbarLabel item={item} classNames={classNames} />
+        {glyph("chevron-down", cx("uir-navbar__caret", classNames?.["caret"]))}
+      </button>
+      {open ? (
+        <ul
+          ref={panel}
+          id={id}
+          className={cx("uir-navbar__submenu", classNames?.["submenu"])}
+          data-columns={item.columns ?? 1}
+          onBlur={(event) => {
+            const next = event.relatedTarget;
+            if (!inPlace && next !== null && root.current?.contains(next) !== true) setOpen(false);
+          }}
+          onClick={(event: MouseEvent<HTMLElement>) => {
+            if (inPlace) return;
+            const used = event.target instanceof Element ? event.target.closest("a, button") : null;
+            if (used !== null && used.getAttribute("aria-disabled") !== "true") setOpen(false);
+          }}
+        >
+          {inner.map((entry) => (
+            <NavbarEntry key={entry.id} {...shared} item={{ ...entry, items: undefined }} />
+          ))}
+        </ul>
+      ) : null}
+    </li>
+  );
+}
+
+function NavbarLabel({
+  item,
+  classNames,
+}: {
+  item: NavbarItem;
+  classNames: PartClassNames<NavbarPart> | undefined;
 }) {
-  const isDisabled = disabled || item.disabled === true;
-  const label = (
+  return (
     <>
       {item.icon !== undefined ? (
         <span className={cx("uir-navbar__icon", classNames?.["icon"])} aria-hidden="true">
@@ -285,6 +374,23 @@ function NavbarEntry({
       ) : null}
     </>
   );
+}
+
+/*
+ * One destination.
+ *
+ * Split out so the element choice and the ARIA decision sit in one readable place rather than being spread
+ * through the parent's map callback — an `<a>` and a `<button>` differ in more than their tag name, and the
+ * differences are the interesting part.
+ */
+function NavbarEntry(props: EntryProps) {
+  const { item, linkComponent: LinkElement, onNavigate, onClick, classNames } = props;
+  if (item.items !== undefined && item.items.length > 0) {
+    return <NavbarGroup {...props} inner={item.items} />;
+  }
+  const isDisabled = props.disabled || item.disabled === true;
+  const current = isCurrent(item, props.current);
+  const label = <NavbarLabel item={item} classNames={classNames} />;
 
   /*
    * Quoted keys, and that is not optional.

@@ -1,0 +1,99 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TrendValueStories from "./trend-value.stories";
+
+<Meta of={TrendValueStories} />
+
+# TrendValue
+
+```tsx
+import { TrendValue } from "uireload/components/trend-value";
+```
+
+How much a number went up or down, with a sign and a colour.
+
+## Usage
+
+```tsx
+<TrendValue value={4.2} caption="since May" />
+<TrendValue value={-1250.5} format="currency" currency="EUR" sign="symbol" />
+```
+
+- `value` is the change. Above 0 is up and green, below is down and red, and 0 is grey. `null` draws a dash.
+- `lowerIsBetter` turns the colours round, for costs and errors.
+- `format` writes percent, a plain number, or money in `currency`. `formatValue` writes it in your own way, and gets the amount without its sign.
+- `sign` picks an arrow, a plus or minus, or both. One of them is always there, so the colour is never the only sign.
+- `variant="soft"` puts it on a tinted ground. `size="inherit"` takes the size of the text around it.
+- `StatGroup` draws one from `trend`. For the way a number went over time, use `Sparkline`.
+
+## Examples
+
+### Default
+
+A change in percent, green when it goes up.
+
+<Canvas of={TrendValueStories.Default} />
+
+### Directions
+
+Up, down, no change, and not known.
+
+<Canvas of={TrendValueStories.Directions} />
+
+### Formats
+
+Percent, plain numbers and money, and your own words with `formatValue`.
+
+<Canvas of={TrendValueStories.Formats} />
+
+### Signs
+
+An arrow, a plus or minus, or both.
+
+<Canvas of={TrendValueStories.Signs} />
+
+### Lower is better
+
+`lowerIsBetter` is for costs and errors: down is green.
+
+<Canvas of={TrendValueStories.LowerIsBetter} />
+
+### Soft and sizes
+
+On a tinted ground, and in three sizes.
+
+<Canvas of={TrendValueStories.SoftAndSizes} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={TrendValueStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={TrendValueStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None. It is text.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-trend-value`
+- `.uir-trend-value__icon`
+- `.uir-trend-value__value`
+- `.uir-trend-value__caption`
+
+`classNames` has a key for each of these parts: `root`, `icon`, `value`, `caption`.
+
+State is exposed as `data-direction`, `data-size`, `data-tone`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-trend-value-color`, `--uir-trend-value-fill`.
+
+## Accessibility
+
+- It is read as words: "Up 4.2%", "Down 4.2%", "No change, 0%". The arrow and the figure are hidden from assistive technology, so nothing is read twice.

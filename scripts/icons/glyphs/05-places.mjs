@@ -7,7 +7,7 @@ export default [
   g(
     "Home",
     [S("M4 10.2 12 3.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19Z")],
-    ["Home", "House", "Cottage"]
+    ["Home"]
   ),
   g(
     "HomeWork",
@@ -337,7 +337,7 @@ export default [
       L(line(3, 21, 17, 21)),
       L("M8 3.5c-.6.7-.6 1.6 0 2.3M12 3.5c-.6.7-.6 1.6 0 2.3"),
     ],
-    ["LocalCafe", "FreeBreakfast", "EmojiFoodBeverage"]
+    ["LocalCafe", "EmojiFoodBeverage"]
   ),
   g(
     "Cocktail",

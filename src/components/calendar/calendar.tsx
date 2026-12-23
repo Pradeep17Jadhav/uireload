@@ -53,6 +53,11 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     marks,
     showLegend = true,
     months = 1,
+    layout = "compact",
+    renderDay,
+    renderWeek,
+    weekLabel,
+    onMonthChange,
     granularity = "day",
     min,
     max,
@@ -158,6 +163,11 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
       marks={marks}
       showLegend={showLegend}
       monthsShown={months}
+      layout={layout}
+      renderDay={renderDay}
+      renderWeek={renderWeek}
+      weekLabel={weekLabel}
+      onMonthChange={onMonthChange}
       min={fromISO(min)}
       max={fromISOUpper(max)}
       isDisabled={

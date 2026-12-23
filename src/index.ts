@@ -540,17 +540,26 @@ export type {
   BreadcrumbsPart,
 } from "./components/breadcrumbs";
 export { DataTable } from "./components/data-table";
+export { downloadCsv, toCsv } from "./components/data-table";
 export type {
+  DataTableAggregate,
+  DataTableCellEdit,
   DataTableColumn,
+  DataTableColumnGroup,
+  DataTableEditorProps,
+  DataTableFilterCondition,
+  DataTableFilterOperator,
   DataTableFilterOption,
   DataTableFilterRange,
   DataTableFilters,
   DataTableFilterValue,
   DataTableOwnProps,
   DataTablePart,
+  DataTablePinnedColumns,
   DataTableProps,
   DataTableSort,
   DataTableValue,
+  DataTableView,
 } from "./components/data-table";
 export { DateRangeField } from "./components/date-range-field";
 export type {
@@ -992,6 +1001,45 @@ export type {
   SparklinePoint,
   SparklineProps,
 } from "./components/sparkline";
+
+export { TrendValue } from "./components/trend-value";
+export type { TrendValueOwnProps, TrendValuePart, TrendValueProps } from "./components/trend-value";
+
+export { Meter } from "./components/meter";
+export type { MeterOwnProps, MeterPart, MeterProps, MeterZone } from "./components/meter";
+
+export { CalendarHeatmap } from "./components/calendar-heatmap";
+export type {
+  CalendarHeatmapOwnProps,
+  CalendarHeatmapPart,
+  CalendarHeatmapProps,
+  CalendarHeatmapDay,
+} from "./components/calendar-heatmap";
+
+export { BarList } from "./components/bar-list";
+export type {
+  BarListOwnProps,
+  BarListPart,
+  BarListProps,
+  BarListItem,
+} from "./components/bar-list";
+
+export { RecordCard } from "./components/record-card";
+export type {
+  RecordCardOwnProps,
+  RecordCardPart,
+  RecordCardProps,
+  RecordCardItem,
+} from "./components/record-card";
+
+export { PeriodNavigator } from "./components/period-navigator";
+export type {
+  PeriodNavigatorOwnProps,
+  PeriodNavigatorPart,
+  PeriodNavigatorProps,
+  Period,
+  PeriodUnit,
+} from "./components/period-navigator";
 
 export { ErrorBoundary } from "./components/error-boundary";
 export type {

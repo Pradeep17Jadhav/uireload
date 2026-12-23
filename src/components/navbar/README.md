@@ -30,7 +30,7 @@ recorded in `docs/references.md`, which is not published.
 | `ref`           | `Ref<HTMLElement>`                | —                   |                                                                                                       |
 | `messages`      | `Messages`                        | —                   | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
-`NavbarItem` is `{ id, label, href?, onSelect?, current?, disabled?, icon?, description? }`.
+`NavbarItem` is `{ id, label, href?, onSelect?, current?, disabled?, icon?, description?, items?, columns? }`.
 
 ## The whole accessibility contract is three things
 
@@ -60,6 +60,24 @@ route through it for a screen reader user.
 
 The third case matters: rendered as a link with no `href` it would be a focusable, activatable element that
 does nothing; rendered as a button it would announce a control that performs no action.
+
+## Destinations inside another
+
+```tsx
+<Navbar
+  items={[
+    { id: "home", label: "Home", href: "/" },
+    { id: "products", label: "Products", columns: 2, items: products },
+  ]}
+/>
+```
+
+An item with `items` is a button that opens a panel with them. It is a disclosure and not a `menu`: what it opens
+are links, reached with `Tab`, and a screen reader hears a list of them. `Escape`, a choice, or a press or focus
+outside closes it. In a vertical bar, and in the menu of a small screen, the list opens in place, and in a vertical
+bar it starts open around the current page and stays as people left it.
+
+The panel shows each `description`. One level is all there is: a second would hide places too deep to find.
 
 ## Collapsing on narrow screens
 
@@ -136,12 +154,14 @@ gap to every page that does not need one.
 .uir-navbar__toggle    the menu button, with collapseBelow; aria-expanded
 .uir-navbar__panel     around the list and actions, with collapseBelow
 .uir-navbar__list      the <ul>
-.uir-navbar__item      one <li>
+.uir-navbar__item      one <li>; data-group on one that holds others
 .uir-navbar__link      the <a>, <button> or <span>; data-current, data-disabled
 .uir-navbar__link--static  modifier for the inert entry
 .uir-navbar__icon      leading adornment; aria-hidden
 .uir-navbar__label     the label
 .uir-navbar__description  secondary text; horizontal bars hide it
+.uir-navbar__caret     the arrow of an item that holds others
+.uir-navbar__submenu   the list inside it; data-columns, data-align
 .uir-navbar__actions   after the items
 ```
 
@@ -149,13 +169,14 @@ Component-local tokens: `--uir-navbar-surface`, `--uir-navbar-border`, `--uir-na
 `--uir-navbar-muted`, `--uir-navbar-accent`, `--uir-navbar-accent-wash`, `--uir-navbar-gap`,
 `--uir-navbar-item-padding-block`, `--uir-navbar-item-padding-inline`, `--uir-navbar-font-size`,
 `--uir-navbar-min-block`. Read, never declared: `--uir-navbar-panel-surface`, the collapsed panel's
-background, which stays opaque when the bar is made translucent.
+background, which stays opaque when the bar is made translucent, and `--uir-navbar-submenu-width`, the widest the
+panel of an item gets.
 
 **The current item is a filled block plus a weight change, never a colour alone.** A subtle foreground tint is
 the first thing a monochrome print and a high-contrast theme both discard, and "which page am I on" is the
 single most important thing on the bar.
 
-`description` is only rendered in a vertical bar — a horizontal one has no room for it — so the prop's effect
+`description` is only rendered in a vertical bar and inside another item — a horizontal one has no room for it — so the prop's effect
 depends on `orientation`.
 
 ### Frosted glass is opt-in
@@ -200,6 +221,8 @@ of it, so the library's own rules still apply and yours win by coming later or b
 | `classNames` key | Stable class               |
 | ---------------- | -------------------------- |
 | `root`           | `.uir-navbar`              |
+| `caret`          | `.uir-navbar__caret`       |
+| `submenu`        | `.uir-navbar__submenu`     |
 | `actions`        | `.uir-navbar__actions`     |
 | `brand`          | `.uir-navbar__brand`       |
 | `description`    | `.uir-navbar__description` |

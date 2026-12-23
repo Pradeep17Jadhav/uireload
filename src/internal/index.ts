@@ -6,6 +6,7 @@
  * utility's public surface stays under our control.
  */
 
+export { capitalize } from "./capitalize";
 export { cx, type ClassValue } from "./classnames";
 export { composeHandlers, type ComposeOptions, type CancellableEvent } from "./compose-handlers";
 export { composeRefs, type PossibleRef } from "./compose-refs";

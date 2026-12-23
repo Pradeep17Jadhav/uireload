@@ -1,10 +1,13 @@
 /**
  * FilterBar: a search field and a row of categories above a list of results. Built on `Textbox`,
- * `ToggleButtonGroup`, `ToggleButton` and `Text`.
+ * `ToggleButtonGroup`, `ToggleButton`, `Popover`, `Button`, `Badge` and `Text`.
  */
 
-import { forwardRef } from "react";
+import { forwardRef, useRef, useState } from "react";
 import { cx, glyph, isRenderable, useDefaultProps, useTranslator } from "../../internal";
+import { Badge } from "../badge";
+import { Button } from "../button";
+import { Popover } from "../popover";
 import { Text } from "../text";
 import { Textbox } from "../textbox";
 import { ToggleButton } from "../toggle-button";
@@ -51,6 +54,10 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
       defaultValue,
       onValueChange,
       optionsLabel: optionsLabelProp,
+      filters,
+      activeFilters = 0,
+      onFiltersReset,
+      filtersLabel: filtersLabelProp,
       status,
       actions,
       size = "md",
@@ -62,6 +69,9 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
     } = useDefaultProps("FilterBar", inProps);
     const t = useTranslator(messages);
     const searchLabel = searchLabelProp ?? t("filterBar.search");
+    const filtersLabel = filtersLabelProp ?? t("filterBar.filters");
+    const [open, setOpen] = useState(false);
+    const anchor = useRef<HTMLButtonElement | null>(null);
     const optionsLabel = optionsLabelProp ?? t("filterBar.filter");
 
     return (
@@ -109,6 +119,63 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
               </ToggleButton>
             ))}
           </ToggleButtonGroup>
+        ) : null}
+        {isRenderable(filters) ? (
+          <>
+            <Button
+              ref={anchor}
+              size={size}
+              variant="outline"
+              tone={activeFilters > 0 ? tone : "neutral"}
+              startIcon={glyph("filter")}
+              endIcon={
+                activeFilters > 0 ? (
+                  <Badge
+                    content={activeFilters}
+                    label={t("filterBar.active", { count: activeFilters })}
+                    tone={tone}
+                    size="sm"
+                  />
+                ) : undefined
+              }
+              aria-haspopup="dialog"
+              aria-expanded={open}
+              className={cx("uir-filter-bar__more", classNames?.more)}
+              onClick={() => setOpen(!open)}
+            >
+              {filtersLabel}
+            </Button>
+            <Popover
+              open={open}
+              onOpenChange={setOpen}
+              anchor={anchor}
+              placement="bottom"
+              align="start"
+              title={filtersLabel}
+              autoFocus
+              className={cx("uir-filter-bar__panel", classNames?.panel)}
+              footer={
+                <>
+                  {onFiltersReset === undefined ? null : (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      tone="neutral"
+                      disabled={activeFilters === 0}
+                      onClick={onFiltersReset}
+                    >
+                      {t("filterBar.reset")}
+                    </Button>
+                  )}
+                  <Button size="sm" tone={tone} onClick={() => setOpen(false)}>
+                    {t("filterBar.done")}
+                  </Button>
+                </>
+              }
+            >
+              <div className="uir-filter-bar__fields">{filters}</div>
+            </Popover>
+          </>
         ) : null}
         {/* `null` still renders the region: one that arrives with its text is often not announced. */}
         {status !== undefined || isRenderable(actions) ? (

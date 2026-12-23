@@ -12,7 +12,7 @@ React.
 
 - **95 components:** 67 primary ones, such as buttons, forms, dates, dialogs and tables, and 28 secondary
   ones, ready-made blocks built from them.
-- **668 icons**, each in its own file, so your app only loads the ones you use.
+- **721 icons**, each in its own file, so your app only loads the ones you use.
 - **Light, dark and high-contrast themes**, switched with one attribute.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
@@ -118,14 +118,14 @@ Most components take the same three options:
 
 Native `Date` and `Intl`, no date library.
 
-| Component        | What it is                                            |
-| ---------------- | ----------------------------------------------------- |
-| `DateField`      | A typed date input with a calendar popup.             |
-| `DateRangeField` | A start and an end date, with named ranges.           |
-| `TimeField`      | A typed time with a picker, on a 12 or 24-hour clock. |
-| `DateTimeField`  | A day and a time in one field.                        |
-| `Calendar`       | One day, several or a period, with marked days.       |
-| `MonthPicker`    | A month-and-year field for statements and billing.    |
+| Component        | What it is                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------- |
+| `DateField`      | A typed date input with a calendar popup.                                                 |
+| `DateRangeField` | A start and an end date, with named ranges.                                               |
+| `TimeField`      | A typed time with a picker, on a 12 or 24-hour clock.                                     |
+| `DateTimeField`  | A day and a time in one field.                                                            |
+| `Calendar`       | One day, several or a period, with marked days, or a board with your own content in each. |
+| `MonthPicker`    | A month-and-year field for statements and billing.                                        |
 
 ### Overlays
 
@@ -145,27 +145,30 @@ Native `Date` and `Intl`, no date library.
 
 ### Display
 
-| Component        | What it is                                                     |
-| ---------------- | -------------------------------------------------------------- |
-| `Text`           | Typography roles, truncation and line clamping.                |
-| `Alert`          | A status message in every tone and variant, dismissible.       |
-| `Avatar`         | An image, initials or icon, with a fallback.                   |
-| `AvatarGroup`    | Overlapping avatars that end in "+3".                          |
-| `Chip`           | A compact label: selectable, removable or clickable.           |
-| `Badge`          | A count or a dot, alone or on a corner.                        |
-| `Divider`        | A horizontal or vertical separator, with an optional label.    |
-| `Skeleton`       | A loading placeholder.                                         |
-| `Spinner`        | An indeterminate progress indicator.                           |
-| `Loader`         | A determinate or indeterminate progress bar.                   |
-| `ProgressRing`   | Progress with a known value, as a ring or a gauge.             |
-| `ExpandableText` | Long text cut short, with "Show more".                         |
-| `Carousel`       | Slides to swipe or step through.                               |
-| `ImageViewer`    | Pictures that open large, with zoom and turning.               |
-| `QRCode`         | A code to scan, in your colours and with your logo.            |
-| `Countdown`      | The time left, as a clock, words, boxes or a ring.             |
-| `Sparkline`      | A tiny line, area or bars, for cards and table cells.          |
-| `Tile`           | A raised surface for grouping content.                         |
-| `Icon`           | The generic SVG wrapper, and `createIcon` for your own glyphs. |
+| Component         | What it is                                                     |
+| ----------------- | -------------------------------------------------------------- |
+| `Text`            | Typography roles, truncation and line clamping.                |
+| `Alert`           | A status message in every tone and variant, dismissible.       |
+| `Avatar`          | An image, initials or icon, with a fallback.                   |
+| `AvatarGroup`     | Overlapping avatars that end in "+3".                          |
+| `Chip`            | A compact label: selectable, removable or clickable.           |
+| `Badge`           | A count or a dot, alone or on a corner.                        |
+| `Divider`         | A horizontal or vertical separator, with an optional label.    |
+| `Skeleton`        | A loading placeholder.                                         |
+| `Spinner`         | An indeterminate progress indicator.                           |
+| `Loader`          | A determinate or indeterminate progress bar.                   |
+| `ProgressRing`    | Progress with a known value, as a ring or a gauge.             |
+| `ExpandableText`  | Long text cut short, with "Show more".                         |
+| `Carousel`        | Slides to swipe or step through.                               |
+| `ImageViewer`     | Pictures that open large, with zoom and turning.               |
+| `QRCode`          | A code to scan, in your colours and with your logo.            |
+| `Countdown`       | The time left, as a clock, words, boxes or a ring.             |
+| `TrendValue`      | How much a number went up or down, with a sign and a colour.   |
+| `Meter`           | Where a value lies on a scale: a bar, a mark or a gauge.       |
+| `Sparkline`       | A tiny line, area or bars, for cards and table cells.          |
+| `CalendarHeatmap` | A square for each day, stronger where there was more.          |
+| `Tile`            | A raised surface for grouping content.                         |
+| `Icon`            | The generic SVG wrapper, and `createIcon` for your own glyphs. |
 
 ### Data
 
@@ -189,53 +192,56 @@ Native `Date` and `Intl`, no date library.
 
 ### Navigation
 
-| Component     | What it is                                                      |
-| ------------- | --------------------------------------------------------------- |
-| `Navbar`      | An application bar with links, actions and the current page.    |
-| `SideNav`     | A sidebar with groups, nested items and an icon-only mode.      |
-| `BottomNav`   | Three to five places at the bottom of a phone screen.           |
-| `Breadcrumbs` | The path to this page, shortened to fit.                        |
-| `TabBar`      | Tabs with a line or as pills, and their panels.                 |
-| `Pagination`  | Page numbers with a fixed-width window and first/last controls. |
-| `Stepper`     | A horizontal or vertical progress sequence.                     |
-| `Accordion`   | Expandable sections, single or multiple open.                   |
+| Component     | What it is                                                             |
+| ------------- | ---------------------------------------------------------------------- |
+| `Navbar`      | An application bar with links, submenus, actions and the current page. |
+| `SideNav`     | A sidebar with groups, nested items and an icon-only mode.             |
+| `BottomNav`   | Three to five places at the bottom of a phone screen.                  |
+| `Breadcrumbs` | The path to this page, shortened to fit.                               |
+| `TabBar`      | Tabs with a line or as pills, and their panels.                        |
+| `Pagination`  | Page numbers with a fixed-width window and first/last controls.        |
+| `Stepper`     | A horizontal or vertical progress sequence.                            |
+| `Accordion`   | Expandable sections, single or multiple open.                          |
 
 ### Secondary components
 
 Ready-made blocks for showing a kind of content, each built from the components above. Pass data, get the
 layout, the headings and the list semantics.
 
-| Component          | What it is                                                                               |
-| ------------------ | ---------------------------------------------------------------------------------------- |
-| `AppShell`         | The frame of an app: top bar, sidebar and page. The sidebar becomes a drawer on a phone. |
-| `PageHeader`       | The title of a page with its path, status and actions.                                   |
-| `SectionHeader`    | Eyebrow, heading, description and actions at the top of a section.                       |
-| `DataTable`        | Columns and rows in; sorting, filters, selection and pages come with it.                 |
-| `StatGroup`        | A strip of short figures, each with a label.                                             |
-| `MetricPanel`      | One headline figure, its change, and the figures behind it.                              |
-| `FeatureList`      | A grid of points: icon, title and description.                                           |
-| `StepCards`        | How something works, in numbered cards.                                                  |
-| `ActionCard`       | A card that leads somewhere or does one thing, clickable all over.                       |
-| `CheckList`        | Ticked lines that say what is included.                                                  |
-| `FilterBar`        | A search field and category pills above a list.                                          |
-| `CallToAction`     | The band that asks for the next step.                                                    |
-| `EmptyState`       | What to show where there is nothing yet.                                                 |
-| `ErrorBoundary`    | A message and "Try again" where one part of a page crashed.                              |
-| `ConfirmDialog`    | A question before a step that matters.                                                   |
-| `PageFooter`       | Brand, columns of links and a last row.                                                  |
-| `KeyValueList`     | Lines of label and value, with a total.                                                  |
-| `BreakdownBar`     | Parts of a whole as one bar with a legend.                                               |
-| `Timeline`         | Events in order, each with a marker and a time.                                          |
-| `NotificationList` | Notifications with unread state, time and actions.                                       |
-| `Wizard`           | A task in steps, with a check before the next one.                                       |
-| `SettingRow`       | A label and a description with a control at the end.                                     |
-| `PresetSlider`     | A slider, its number field and preset values in one.                                     |
-| `ThemeSwitch`      | Light, dark and system in one control.                                                   |
-| `UserMenu`         | The account behind a picture: links and "Sign out".                                      |
-| `Callout`          | A tip or a warning inside an article.                                                    |
-| `TableOfContents`  | Links to the headings of a page, with the current one marked.                            |
-| `PricingCard`      | One plan: price, what it has and its button.                                             |
-| `MediaFeature`     | Features with a picture beside the text.                                                 |
+| Component          | What it is                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `AppShell`         | The frame of an app: top bar, sidebar and page. The sidebar becomes a drawer on a phone.                              |
+| `PageHeader`       | The title of a page with its path, status and actions.                                                                |
+| `SectionHeader`    | Eyebrow, heading, description and actions at the top of a section.                                                    |
+| `DataTable`        | Columns and rows in; sorting, filters, search, groups, editing, pinned columns and saved views when you ask for them. |
+| `RecordCard`       | One record as a card: its name, its main figure and facts.                                                            |
+| `StatGroup`        | A strip of short figures, each with a label, its change and a small chart.                                            |
+| `BarList`          | Names with an amount, and a bar behind each to compare them.                                                          |
+| `MetricPanel`      | One headline figure, its change, and the figures behind it.                                                           |
+| `FeatureList`      | A grid of points: icon, title and description.                                                                        |
+| `StepCards`        | How something works, in numbered cards.                                                                               |
+| `ActionCard`       | A card that leads somewhere or does one thing, clickable all over.                                                    |
+| `CheckList`        | Ticked lines that say what is included.                                                                               |
+| `FilterBar`        | A search field, category pills and a panel of filters above a list.                                                   |
+| `PeriodNavigator`  | One day, week, month, quarter or year after the other.                                                                |
+| `CallToAction`     | The band that asks for the next step.                                                                                 |
+| `EmptyState`       | What to show where there is nothing yet.                                                                              |
+| `ErrorBoundary`    | A message and "Try again" where one part of a page crashed.                                                           |
+| `ConfirmDialog`    | A question before a step that matters.                                                                                |
+| `PageFooter`       | Brand, columns of links and a last row.                                                                               |
+| `KeyValueList`     | Lines of label and value, with a total.                                                                               |
+| `BreakdownBar`     | Parts of a whole as one bar with a legend.                                                                            |
+| `Timeline`         | Events in order, each with a marker and a time.                                                                       |
+| `NotificationList` | Notifications with unread state, time and actions.                                                                    |
+| `Wizard`           | A task in steps, with a check before the next one.                                                                    |
+| `SettingRow`       | A label and a description with a control at the end.                                                                  |
+| `PresetSlider`     | A slider, its number field and preset values in one.                                                                  |
+| `ThemeSwitch`      | Light, dark and system in one control.                                                                                |
+| `UserMenu`         | The account behind a picture: links and "Sign out".                                                                   |
+| `Callout`          | A tip or a warning inside an article.                                                                                 |
+| `TableOfContents`  | Links to the headings of a page, with the current one marked.                                                         |
+| `PricingCard`      | One plan: price, what it has and its button.                                                                          |
+| `MediaFeature`     | Features with a picture beside the text.                                                                              |
 
 ## Icons
 

@@ -99,6 +99,12 @@ import type { SideNavProps } from "./components/side-nav";
 import type { SkeletonProps } from "./components/skeleton";
 import type { SliderProps } from "./components/slider";
 import type { SnackbarProps } from "./components/snackbar";
+import type { TrendValueProps } from "./components/trend-value";
+import type { MeterProps } from "./components/meter";
+import type { CalendarHeatmapProps } from "./components/calendar-heatmap";
+import type { BarListProps } from "./components/bar-list";
+import type { RecordCardProps } from "./components/record-card";
+import type { PeriodNavigatorProps } from "./components/period-navigator";
 import type { SparklineProps } from "./components/sparkline";
 import type { SpinnerProps } from "./components/spinner";
 import type { SplitButtonProps } from "./components/split-button";
@@ -142,6 +148,7 @@ export interface ComponentDefaults {
   Avatar?: Partial<AvatarProps> | undefined;
   AvatarGroup?: Partial<AvatarGroupProps> | undefined;
   Badge?: Partial<BadgeProps> | undefined;
+  BarList?: Partial<BarListProps> | undefined;
   BottomNav?: Partial<BottomNavProps> | undefined;
   Box?: Partial<BoxProps> | undefined;
   Breadcrumbs?: Partial<BreadcrumbsProps> | undefined;
@@ -149,6 +156,7 @@ export interface ComponentDefaults {
   Button?: Partial<ButtonProps> | undefined;
   ButtonGroup?: Partial<ButtonGroupProps> | undefined;
   Calendar?: Partial<CalendarProps> | undefined;
+  CalendarHeatmap?: Partial<CalendarHeatmapProps> | undefined;
   CallToAction?: Partial<CallToActionProps> | undefined;
   Callout?: Partial<CalloutProps> | undefined;
   Carousel?: Partial<CarouselProps> | undefined;
@@ -205,6 +213,7 @@ export interface ComponentDefaults {
   MediaFeature?: Partial<MediaFeatureProps> | undefined;
   MentionField?: Partial<MentionFieldProps> | undefined;
   Menu?: Partial<MenuProps> | undefined;
+  Meter?: Partial<MeterProps> | undefined;
   MetricPanel?: Partial<MetricPanelProps> | undefined;
   MonthPicker?: Partial<MonthPickerProps> | undefined;
   MultiCombobox?: Partial<MultiComboboxProps> | undefined;
@@ -216,6 +225,7 @@ export interface ComponentDefaults {
   PageHeader?: Partial<PageHeaderProps> | undefined;
   Pagination?: Partial<PaginationProps> | undefined;
   PasswordField?: Partial<PasswordFieldProps> | undefined;
+  PeriodNavigator?: Partial<PeriodNavigatorProps> | undefined;
   Popover?: Partial<PopoverProps> | undefined;
   PresetSlider?: Partial<PresetSliderProps> | undefined;
   PricingCard?: Partial<PricingCardProps> | undefined;
@@ -223,6 +233,7 @@ export interface ComponentDefaults {
   QRCode?: Partial<QRCodeProps> | undefined;
   RadioGroup?: Partial<RadioGroupProps> | undefined;
   Rating?: Partial<RatingProps> | undefined;
+  RecordCard?: Partial<RecordCardProps> | undefined;
   SearchField?: Partial<SearchFieldProps> | undefined;
   SectionHeader?: Partial<SectionHeaderProps> | undefined;
   Select?: Partial<SelectProps> | undefined;
@@ -263,6 +274,7 @@ export interface ComponentDefaults {
   TransitionGroup?: Partial<TransitionGroupProps> | undefined;
   Tree?: Partial<TreeProps> | undefined;
   TreeSelect?: Partial<TreeSelectProps> | undefined;
+  TrendValue?: Partial<TrendValueProps> | undefined;
   UserMenu?: Partial<UserMenuProps> | undefined;
   Wizard?: Partial<WizardProps> | undefined;
 }

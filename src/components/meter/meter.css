@@ -1,0 +1,261 @@
+/* Meter. A scale with a value on it, straight or as half a circle. */
+@layer uireload.components {
+  .uir-meter {
+    --_height: var(--uir-meter-height, var(--uir-space-8));
+
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-sm);
+    gap: var(--uir-space-6);
+    inline-size: 100%;
+    line-height: var(--uir-line-height-snug);
+    min-inline-size: 0;
+  }
+
+  .uir-meter[data-size="sm"] {
+    --_height: var(--uir-meter-height, var(--uir-space-4));
+  }
+
+  .uir-meter[data-size="lg"] {
+    --_height: var(--uir-meter-height, var(--uir-space-12));
+  }
+
+  .uir-meter__header {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4) var(--uir-space-12);
+    justify-content: space-between;
+  }
+
+  .uir-meter__label {
+    color: var(--uir-text);
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-meter__value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  .uir-meter__range,
+  .uir-meter__caption {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-meter__range {
+    display: flex;
+    font-variant-numeric: tabular-nums;
+    gap: var(--uir-space-12);
+    justify-content: space-between;
+  }
+
+  /* ---- Straight ---------------------------------------------------------- */
+
+  .uir-meter:not([data-variant="gauge"]) .uir-meter__track {
+    background-color: var(--uir-meter-track, var(--uir-neutral-wash-active));
+    block-size: var(--_height);
+    border-radius: var(--uir-radius-pill);
+    position: relative;
+  }
+
+  .uir-meter:not([data-variant="gauge"]) .uir-meter__track[data-zoned] {
+    background-color: transparent;
+  }
+
+  .uir-meter__zone,
+  .uir-meter__fill {
+    border-radius: inherit;
+    inset-block: 0;
+    position: absolute;
+  }
+
+  .uir-meter__zone {
+    background-color: var(--uir-tone);
+    /* A little space between two parts, taken from their insides so that the scale stays true. */
+    background-clip: content-box;
+    border-radius: 0;
+    box-sizing: border-box;
+    opacity: var(--uir-meter-zone-opacity, 0.28);
+    padding-inline-end: var(--uir-space-2);
+  }
+
+  .uir-meter__zone:first-child {
+    border-end-start-radius: inherit;
+    border-start-start-radius: inherit;
+  }
+
+  .uir-meter__zone[data-last] {
+    border-end-end-radius: inherit;
+    border-start-end-radius: inherit;
+    padding: 0;
+  }
+
+  .uir-meter[data-variant="marker"] .uir-meter__zone {
+    opacity: var(--uir-meter-zone-opacity, 0.7);
+  }
+
+  .uir-meter__fill {
+    background-color: var(--uir-meter-color, var(--uir-tone));
+    inset-inline-start: 0;
+    transition: inline-size var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-meter__marker {
+    background-color: var(--uir-meter-color, var(--uir-tone));
+    block-size: calc(var(--_height) + var(--uir-space-6));
+    border-radius: 50%;
+    box-shadow: 0 0 0 var(--uir-border-width-thick)
+      var(--uir-meter-marker-ring, var(--uir-surface-raised));
+    inline-size: calc(var(--_height) + var(--uir-space-6));
+    inset-block-start: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    transition: inset-inline-start var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-meter__marker:dir(rtl) {
+    transform: translate(50%, -50%);
+  }
+
+  .uir-meter__target {
+    background-color: var(--uir-text);
+    border-radius: var(--uir-radius-pill);
+    box-shadow: 0 0 0 var(--uir-border-width)
+      var(--uir-meter-marker-ring, var(--uir-surface-raised));
+    inline-size: var(--uir-border-width-thick);
+    inset-block: calc(-1 * var(--uir-space-4));
+    margin-inline-start: calc(-0.5 * var(--uir-border-width-thick));
+    position: absolute;
+  }
+
+  /* ---- Half a circle ----------------------------------------------------- */
+
+  .uir-meter[data-variant="gauge"] {
+    --_width: var(--uir-meter-gauge-width, var(--uir-size-xs));
+
+    align-items: center;
+    gap: var(--uir-space-4);
+    inline-size: var(--_width);
+    max-inline-size: 100%;
+    text-align: center;
+  }
+
+  .uir-meter[data-variant="gauge"][data-size="sm"] {
+    --_width: var(--uir-meter-gauge-width, var(--uir-size-2xs));
+  }
+
+  .uir-meter[data-variant="gauge"][data-size="lg"] {
+    --_width: var(--uir-meter-gauge-width, var(--uir-size-sm));
+  }
+
+  .uir-meter[data-variant="gauge"] .uir-meter__track {
+    inline-size: 100%;
+  }
+
+  .uir-meter__gauge {
+    display: block;
+    inline-size: 100%;
+  }
+
+  /* It fills the way the text runs, as the straight one does. */
+  .uir-meter__gauge:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .uir-meter__arc {
+    fill: none;
+    stroke: var(--uir-meter-track, var(--uir-neutral-wash-active));
+    stroke-width: 9;
+  }
+
+  .uir-meter__arc[data-tone] {
+    opacity: var(--uir-meter-zone-opacity, 0.28);
+    stroke: var(--uir-tone);
+  }
+
+  .uir-meter__arc:not([data-tone]) {
+    stroke-linecap: round;
+  }
+
+  .uir-meter__arc-value {
+    stroke: var(--uir-meter-color, var(--uir-tone));
+    transition: stroke-dasharray var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-meter__arc-value[data-empty] {
+    stroke-linecap: butt;
+  }
+
+  .uir-meter__gauge-target {
+    stroke: var(--uir-text);
+    stroke-width: 1.5;
+  }
+
+  .uir-meter[data-variant="gauge"] .uir-meter__header {
+    align-items: center;
+    flex-direction: column-reverse;
+    gap: 0;
+    /* Into the open side of the half circle. */
+    margin-block-start: calc(var(--_width) * -0.26);
+  }
+
+  .uir-meter[data-variant="gauge"] .uir-meter__value {
+    font-size: var(--uir-font-size-xl);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-meter[data-variant="gauge"][data-size="sm"] .uir-meter__value {
+    font-size: var(--uir-font-size);
+  }
+
+  .uir-meter[data-variant="gauge"][data-size="lg"] .uir-meter__value {
+    font-size: var(--uir-font-size-3xl);
+  }
+
+  .uir-meter[data-variant="gauge"] .uir-meter__label {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-regular);
+  }
+
+  .uir-meter[data-variant="gauge"] .uir-meter__range {
+    align-self: stretch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-meter__fill,
+    .uir-meter__marker,
+    .uir-meter__arc-value {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-meter:not([data-variant="gauge"]) .uir-meter__track {
+      outline: var(--uir-border-width) solid CanvasText;
+    }
+
+    .uir-meter__fill,
+    .uir-meter__marker {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .uir-meter__target {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .uir-meter__arc {
+      stroke: GrayText;
+    }
+
+    .uir-meter__arc-value {
+      stroke: Highlight;
+    }
+  }
+}

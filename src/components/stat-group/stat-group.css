@@ -108,8 +108,21 @@
     justify-content: center;
   }
 
-  .uir-stat-group[data-tone="neutral"] .uir-stat-group__value.uir-text {
+  .uir-stat-group[data-tone="neutral"]
+    .uir-stat-group__item:not([data-tone])
+    .uir-stat-group__value.uir-text {
     color: var(--uir-stat-group-value-color, var(--uir-text));
+  }
+
+  .uir-stat-group__trend {
+    display: inline-flex;
+    letter-spacing: normal;
+  }
+
+  .uir-stat-group__chart {
+    align-self: stretch;
+    margin: 0;
+    margin-block-start: var(--uir-space-6);
   }
 
   .uir-stat-group__icon {

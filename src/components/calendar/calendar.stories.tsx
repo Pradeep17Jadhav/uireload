@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
+import { TrendValue } from "uireload/components/trend-value";
 import { Calendar, type CalendarMark } from "uireload/components/calendar";
 
 const meta = {
@@ -66,5 +67,34 @@ export const Period: Story = {
     selectionMode: "range",
     defaultRange: { start: "2026-03-23", end: "2026-04-08" },
     months: 2,
+  },
+};
+
+const TOTALS: Record<string, number> = {
+  "2026-03-03": 240,
+  "2026-03-04": -85,
+  "2026-03-10": 1320,
+  "2026-03-17": 60,
+  "2026-03-26": -410,
+};
+
+/** `layout="board"` fills the page, `renderDay` puts something in each day, and `renderWeek` after each week. */
+export const Board: Story = {
+  parameters: { layout: "padded" },
+  args: {
+    layout: "board",
+    defaultValue: "2026-03-10",
+    weekStartsOn: 1,
+    renderDay: (date) => {
+      const total = TOTALS[date];
+      return total === undefined ? null : (
+        <TrendValue value={total} format="number" sign="symbol" variant="soft" size="sm" />
+      );
+    },
+    renderWeek: ({ start, end }) =>
+      Object.entries(TOTALS)
+        .filter(([date]) => date >= start && date <= end)
+        .reduce((sum, [, total]) => sum + total, 0),
+    weekLabel: "Total",
   },
 };

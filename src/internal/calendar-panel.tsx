@@ -23,6 +23,7 @@ import type { Tone } from "../foundations";
 import type { Translate } from "./translate";
 import { cx } from "./classnames";
 import { composeRefs } from "./compose-refs";
+import { isRenderable } from "./renderable";
 import {
   addDays,
   addMonths,
@@ -90,6 +91,15 @@ export interface CalendarPanelProps extends Omit<
   marks?: readonly CalendarMark[] | undefined;
   /** Whether what the marks mean is written under the days. @default true */
   showLegend?: boolean | undefined;
+  /** `board` fills the width, with a tall box for each day. */
+  layout?: "compact" | "board" | undefined;
+  /** Something under the number of a day, `YYYY-MM-DD`. */
+  renderDay?: ((date: string) => ReactNode) | undefined;
+  /** Something after each week, in a column of its own. */
+  renderWeek?: ((week: { start: string; end: string }) => ReactNode) | undefined;
+  weekLabel?: string | undefined;
+  /** Another month is in view. `YYYY-MM-DD`, its first day. */
+  onMonthChange?: ((month: string) => void) | undefined;
   /** How many months the day view shows side by side. */
   monthsShown?: number | undefined;
   min?: Date | null | undefined;
@@ -170,6 +180,11 @@ export function CalendarPanel(props: CalendarPanelProps) {
     marks = NO_MARKS,
     showLegend = true,
     monthsShown = 1,
+    layout = "compact",
+    renderDay,
+    renderWeek,
+    weekLabel,
+    onMonthChange,
     min = null,
     max = null,
     isDisabled,
@@ -228,12 +243,19 @@ export function CalendarPanel(props: CalendarPanelProps) {
   }
   if (several && first.getTime() !== firstShown.getTime()) setFirstShown(first);
   const lastShown = addMonths(first, monthsShown - 1);
+  const inView = toISO(first);
+  const wasInView = useRef(inView);
+  useEffect(() => {
+    if (wasInView.current === inView) return;
+    wasInView.current = inView;
+    onMonthChange?.(inView);
+  }, [inView, onMonthChange]);
   const todayDate = useMemo(() => today(), []);
   const months = useMemo(() => monthNames(locale, "short"), [locale]);
   const longMonths = useMemo(() => monthNames(locale, "long"), [locale]);
   const weekdays = useMemo(
-    () => weekdayNames(locale, "narrow", weekStartsOn),
-    [locale, weekStartsOn]
+    () => weekdayNames(locale, layout === "board" ? "short" : "narrow", weekStartsOn),
+    [layout, locale, weekStartsOn]
   );
   const weekdaysLong = useMemo(
     () => weekdayNames(locale, "long", weekStartsOn),
@@ -464,6 +486,11 @@ export function CalendarPanel(props: CalendarPanelProps) {
               {name}
             </th>
           ))}
+          {renderWeek === undefined ? null : (
+            <th scope="col" className="uir-calendar__weekday">
+              {weekLabel ?? t("calendar.week")}
+            </th>
+          )}
         </tr>
       </thead>
       <tbody>
@@ -492,6 +519,8 @@ export function CalendarPanel(props: CalendarPanelProps) {
               )?.mark;
               const dots = marked.filter(({ mark }) => (mark.look ?? "dot") === "dot");
               const meaning = marked.map(({ mark, note }) => note ?? mark.label);
+              const content = renderDay?.(toISO(date));
+              const contentId = `${titleId}-${date.getTime()}`;
               const words = [fullDate.format(date), dayNote?.(date), ...meaning].filter(Boolean);
               return (
                 <td
@@ -507,6 +536,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
                     className="uir-calendar__day"
                     tabIndex={isCursor ? 0 : -1}
                     aria-label={words.join(", ")}
+                    aria-describedby={isRenderable(content) ? contentId : undefined}
                     title={meaning.length === 0 ? undefined : meaning.join(", ")}
                     aria-current={sameDay(date, todayDate) ? "date" : undefined}
                     aria-disabled={disabled || undefined}
@@ -523,6 +553,11 @@ export function CalendarPanel(props: CalendarPanelProps) {
                     onFocus={onDayHover === undefined ? undefined : () => onDayHover(date)}
                   >
                     {date.getUTCDate()}
+                    {isRenderable(content) ? (
+                      <span id={contentId} className="uir-calendar__content">
+                        {content}
+                      </span>
+                    ) : null}
                     {dots.length === 0 ? null : (
                       <span className="uir-calendar__marks">
                         {/* More than three do not fit, and the name of the day holds them all. */}
@@ -539,6 +574,14 @@ export function CalendarPanel(props: CalendarPanelProps) {
                 </td>
               );
             })}
+            {renderWeek === undefined ? null : (
+              <td className="uir-calendar__week">
+                {renderWeek({
+                  start: toISO(week[0] ?? shown),
+                  end: toISO(week.at(-1) ?? shown),
+                })}
+              </td>
+            )}
           </tr>
         ))}
       </tbody>
@@ -552,6 +595,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
       className={cx("uir-calendar", className)}
       data-view={view}
       data-mode={mode}
+      data-layout={layout}
       data-months={several ? "" : undefined}
     >
       <div className="uir-calendar__header">

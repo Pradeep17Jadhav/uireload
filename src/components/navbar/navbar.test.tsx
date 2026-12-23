@@ -547,4 +547,65 @@ describe("Navbar: name", () => {
     render(<Navbar items={[]} aria-label="Account" />);
     expect(screen.getByRole("navigation", { name: "Account" })).toBeInTheDocument();
   });
+
+  describe("destinations inside another", () => {
+    const GROUPED: readonly NavbarItem[] = [
+      { id: "home", label: "Home", href: "#home" },
+      {
+        id: "products",
+        label: "Products",
+        items: [
+          { id: "lamps", label: "Lamps", href: "#lamps" },
+          { id: "chairs", label: "Chairs", href: "#chairs" },
+        ],
+      },
+    ];
+    const opener = () => screen.getByRole("button", { name: "Products" });
+
+    it("opens them at a press, and closes with Escape and a press outside", async () => {
+      const user = userEvent.setup();
+      render(<Navbar label="Main" items={GROUPED} />);
+      expect(screen.queryByRole("link", { name: "Lamps" })).toBeNull();
+      await user.click(opener());
+      expect(opener()).toHaveAttribute("aria-expanded", "true");
+      await user.tab();
+      expect(screen.getByRole("link", { name: "Lamps" })).toHaveFocus();
+      await user.keyboard("{Escape}");
+      expect(opener()).toHaveFocus();
+      expect(opener()).toHaveAttribute("aria-expanded", "false");
+      await user.click(opener());
+      await user.click(document.body);
+      expect(opener()).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("marks the page, and the item that holds it", async () => {
+      const user = userEvent.setup();
+      render(<Navbar label="Main" items={GROUPED} current="chairs" />);
+      expect(opener()).toHaveAttribute("data-current");
+      expect(opener()).not.toHaveAttribute("aria-current");
+      await user.click(opener());
+      expect(screen.getByRole("link", { name: "Chairs" })).toHaveAttribute("aria-current", "page");
+    });
+
+    it("closes after a choice, and reports it", async () => {
+      const user = userEvent.setup();
+      const onNavigate = vi.fn();
+      render(<Navbar label="Main" items={GROUPED} onNavigate={onNavigate} />);
+      await user.click(opener());
+      await user.click(screen.getByRole("link", { name: "Chairs" }));
+      expect(onNavigate).toHaveBeenCalledWith("chairs");
+      expect(opener()).toHaveAttribute("aria-expanded", "false");
+    });
+
+    it("stays open beside a page, and starts open on the current one", async () => {
+      const user = userEvent.setup();
+      render(<Navbar label="Main" items={GROUPED} current="chairs" orientation="vertical" />);
+      expect(opener()).toHaveAttribute("aria-expanded", "true");
+      await user.click(document.body);
+      await user.click(screen.getByRole("link", { name: "Lamps" }));
+      expect(opener()).toHaveAttribute("aria-expanded", "true");
+      await user.click(opener());
+      expect(opener()).toHaveAttribute("aria-expanded", "false");
+    });
+  });
 });

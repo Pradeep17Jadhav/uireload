@@ -1,0 +1,104 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as PeriodNavigatorStories from "./period-navigator.stories";
+
+<Meta of={PeriodNavigatorStories} />
+
+# PeriodNavigator
+
+```tsx
+import { PeriodNavigator } from "uireload/components/period-navigator";
+```
+
+Goes through days, weeks, months, quarters or years, one at a time.
+
+A secondary component, built on `IconButton`, `Button`, `Text`, `ToggleButtonGroup` and `ToggleButton`.
+
+## Usage
+
+```tsx
+<PeriodNavigator
+  label="Statement"
+  units={["week", "month", "year"]}
+  onValueChange={(_day, period) => load(period.from, period.to)}
+/>
+```
+
+- `onValueChange` gets the first day of the period, and the whole period with its first and last day.
+- `value` can be any day of the period.
+- `units` lets people choose how long a period is. Without it, `defaultUnit` or `unit` sets the length.
+- `min` and `max` stop at the first and the last period there is.
+- `showToday` adds a button that goes to the period of today.
+- `formatPeriod` writes the period in your own way, such as "FY 2026".
+- For any two dates, use a `DateRangeField`.
+
+## Examples
+
+### Default
+
+Month after month.
+
+<Canvas of={PeriodNavigatorStories.Default} />
+
+### Units
+
+`units` lets people choose how long a period is.
+
+<Canvas of={PeriodNavigatorStories.Units} />
+
+### Limits
+
+`min` and `max` stop at the first and the last period there is.
+
+<Canvas of={PeriodNavigatorStories.Limits} />
+
+### Lengths
+
+Days, weeks, months, quarters and years.
+
+<Canvas of={PeriodNavigatorStories.Lengths} />
+
+### Sizes
+
+Three sizes.
+
+<Canvas of={PeriodNavigatorStories.Sizes} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={PeriodNavigatorStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={PeriodNavigatorStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` goes to the buttons and the lengths.
+- The arrow keys choose a length.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-period-navigator`
+- `.uir-period-navigator__steps`
+- `.uir-period-navigator__label`
+- `.uir-period-navigator__today`
+- `.uir-period-navigator__units`
+- `.uir-period-navigator__previous`
+- `.uir-period-navigator__next`
+
+`classNames` has a key for each of these parts: `root`, `previous`, `label`, `next`, `today`, `units`.
+
+State is exposed as `data-size`.
+
+Set these on the component or any ancestor: `--uir-period-navigator-label-width`.
+
+## Accessibility
+
+- It is a group with the name in `label`. The buttons say what they do: "Next month".
+- The new period is read out.

@@ -3,8 +3,8 @@
 The plan for what to add to UIReload, now carried out. It compares the 60 names in the MUI list, the 93 in the UI5 list
 and the suggestions in [`secondary-components.md`](./secondary-components.md) with what is already built.
 
-**All 56 are built:** 35 primary and 21 secondary. The must-haves came in 0.6.0, the rest of the first 41 in 0.7.0, and
-the [second round](#the-second-round) after 0.7.2. The list
+**All 67 are built:** 42 primary and 25 secondary. The must-haves came in 0.6.0, the rest of the first 41 in 0.7.0, and
+the [other rounds](#the-second-round) in 0.8.0. The list
 stays as a record of the reasons, and of what was turned down. A new idea goes through the same questions.
 
 - **Order:** most important first, judged by how many apps need it, how much work it saves and whether another
@@ -112,22 +112,38 @@ All five are built, and in `CHANGELOG.md`.
 | 60  | `Sparkline`      | Primary   | Data display | A direction beside a number. Full charts stay with chart libraries.                   | MiniChart                 |
 | 61  | `ErrorBoundary`  | Secondary | Feedback     | One crash must not take the whole page away.                                          | ErrorFallback             |
 
+### The fourth round
+
+Found by reading two finance apps that are to move to this library: what they draw by hand, or take from another one.
+All six are built, and in `CHANGELOG.md`.
+
+| #   | Component         | Kind      | Category     | What it is and why                                                         | Also called        |
+| --- | ----------------- | --------- | ------------ | -------------------------------------------------------------------------- | ------------------ |
+| 62  | `TrendValue`      | Primary   | Data display | A signed change in a colour, written by hand on almost every page of both. | Delta, PnL         |
+| 63  | `Meter`           | Primary   | Data display | A level on a scale with zones. `Loader` is for a task.                     | Gauge              |
+| 64  | `CalendarHeatmap` | Primary   | Data display | The rhythm of a year at a glance.                                          | Contribution graph |
+| 65  | `BarList`         | Secondary | Data display | Comparing a few amounts by name needs no chart library.                    | –                  |
+| 66  | `RecordCard`      | Secondary | Data display | Accounts, loans and goals in a grid of cards.                              | ObjectCard         |
+| 67  | `PeriodNavigator` | Secondary | Input        | Going from month to month above a statement or a report.                   | –                  |
+
 ## Improve instead of adding
 
-These gaps were better fixed in a component that exists. The first two are done in 0.7.0, and the rest with the third
-round.
+These gaps were better fixed in a component that exists. The first two are done in 0.7.0, and the rest in 0.8.0.
 
-| Component                      | Change                                                                                 |
-| ------------------------------ | -------------------------------------------------------------------------------------- |
-| `Menu`                         | Submenus.                                                                              |
-| `TabBar`                       | A pill look.                                                                           |
-| `DataTable`                    | Filters in the headings, more rows by button or scrolling, columns to resize and hide. |
-| `Calendar` and the date fields | Marked days with a legend, several days, a period.                                     |
-| `DateRangeField`               | Says which preset was chosen, and starts with a saved one.                             |
-| `Chip`                         | A status look: a dot and plain text.                                                   |
-| `Timeline`                     | Groups by date, more events, horizontal.                                               |
-| `Combobox`                     | Options under headings.                                                                |
-| `Textbox`                      | A count of the letters.                                                                |
+| Component                      | Change                                                                                                                                                             |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Menu`                         | Submenus.                                                                                                                                                          |
+| `TabBar`                       | A pill look.                                                                                                                                                       |
+| `DataTable`                    | Filters in the headings, more rows by button or scrolling, columns to resize, hide and pin, groups, rows in rows, editing, search, saved views, thousands of rows. |
+| `Calendar` and the date fields | Marked days with a legend, several days, a period, and your own content in each day.                                                                               |
+| `Navbar`                       | Submenus.                                                                                                                                                          |
+| `FilterBar`                    | A panel for finer filters.                                                                                                                                         |
+| `StatGroup`                    | The change of a figure, and a small chart.                                                                                                                         |
+| `DateRangeField`               | Says which preset was chosen, and starts with a saved one.                                                                                                         |
+| `Chip`                         | A status look: a dot and plain text.                                                                                                                               |
+| `Timeline`                     | Groups by date, more events, horizontal.                                                                                                                           |
+| `Combobox`                     | Options under headings.                                                                                                                                            |
+| `Textbox`                      | A count of the letters.                                                                                                                                            |
 
 ## Will not implement
 
@@ -148,7 +164,7 @@ round.
 | SelectDialog, ViewSettingsDialog, UserSettingsDialog | Specific screens, not building blocks. Use `Dialog` with `List`, `FormField` or `SettingRow`.                                                                  |
 | MessageView, MessageViewButton                       | Lists many system messages in large business apps. `Alert` and `List` are enough elsewhere.                                                                    |
 | Modals                                               | A way to open dialogs from code, not a component. `Dialog` takes `open`.                                                                                       |
-| VariantManagement                                    | Saved table views, specific to large business apps.                                                                                                            |
+| VariantManagement                                    | The list of saved views itself is specific to large business apps. `DataTable` reports a view and takes it back, with `onViewChange` and `view`.               |
 | ProductSwitch                                        | Only useful to a company with many products. `Popover` with `Grid` works.                                                                                      |
 | FlexibleColumnLayout, DynamicSideContent             | Specific page layouts. `AppShell`, `Grid` and `Splitter` cover them.                                                                                           |
 | BarcodeScannerDialog                                 | Needs the camera and a decoding library, and this library adds no dependencies.                                                                                |

@@ -32,6 +32,7 @@ Each item renders the element that matches what it does:
 
 ### Layout and placement
 
+- `items` on an item puts destinations inside it, one level deep. The item becomes a button that opens a panel with them, in up to three `columns`. In a vertical bar, and in the menu of a small screen, they open in place.
 - `orientation` is `"horizontal"` (default) or `"vertical"`. A vertical bar shows each item's `description` line; a horizontal bar hides it.
 - `brand` renders before the items and `actions` after them — a natural place for a product name, a sign-in button or a menu.
 - `icon` renders a leading adornment for an item. Keep it decorative (`aria-hidden`), because `label` is the accessible name.
@@ -119,6 +120,18 @@ When a page has two navigation bars, give each its own `label`. Screen reader us
 
 <Canvas of={NavbarStories.TwoLandmarks} />
 
+### Destinations inside another
+
+`items` puts destinations inside another. The item that holds the current page is marked as well.
+
+<Canvas of={NavbarStories.Submenus} />
+
+### In a vertical bar
+
+In a vertical bar, and in the menu of a small screen, they open in place.
+
+<Canvas of={NavbarStories.VerticalSubmenus} />
+
 ## Props
 
 <ArgTypes of={NavbarStories} />
@@ -127,6 +140,7 @@ When a page has two navigation bars, give each its own `label`. Screen reader us
 
 - `Tab` / `Shift` + `Tab` — moves through the items in order.
 - `Escape` — closes an open collapsed panel and returns focus to its button.
+- `Enter` / `Space` — on an item with `items`, opens and closes them. `Escape` closes them and returns to the button.
 - There is no arrow-key navigation. The bar is a list of links, not a toolbar or menubar, so `Tab` behaves as it does on any other list of links on the page.
 
 ## Styling
@@ -143,6 +157,8 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `link` — `.uir-navbar__link` — the `<a>`, `<button>` or `<span>` for an item; carries `data-current` and `data-disabled`.
 - `list` — `.uir-navbar__list` — the `<ul>`.
 - `panel` — `.uir-navbar__panel` — around the list and actions, with `collapseBelow`.
+- `submenu` — `.uir-navbar__submenu` — the list inside an item; carries `data-columns`.
+- `caret` — `.uir-navbar__caret` — the arrow of an item that holds others.
 - `toggle` — `.uir-navbar__toggle` — the menu button, with `collapseBelow`.
 
 Additional stable classes:
@@ -180,6 +196,7 @@ Component-local tokens can be set on the bar or on any ancestor:
 - `--uir-navbar-font-size` — item font size.
 - `--uir-navbar-min-block` — minimum block size of the bar.
 - `--uir-navbar-panel-surface` — the background of the collapsed panel.
+- `--uir-navbar-submenu-width` — the widest the panel of an item gets.
 - `--uir-navbar-backdrop-filter` — opt-in backdrop filter for a translucent bar.
 
 The bar is opaque by default and uses no backdrop filter. To opt into frosted glass, set both the surface and the filter token:
@@ -196,6 +213,7 @@ The bar is opaque by default and uses no backdrop filter. To opt into frosted gl
 - Renders a `<nav>` with an accessible name (`label`, default `"Main"`).
 - `aria-current="page"` marks the current item, with `data-current` alongside so CSS owns the styling.
 - Each item is rendered as a link, a button or inert text according to what it does.
+- An item with `items` is a button with `aria-expanded`, and what it opens is a list of links, not a `menu`.
 - Icons are `aria-hidden`; `label` is the accessible name, so the two are not announced as one string with an unexplained glyph.
 - One `:focus-visible` outline rule applies to both `<a>` and `<button>`.
 - Under forced colours the current item's wash becomes `Highlight`, so the current page is never marked by nothing at all.

@@ -70,6 +70,14 @@ const PATHS = {
   "arrow-start": "M19 12L5 12M11 6L5 12L11 18",
   columns: "M4 5.5L20 5.5L20 18.5L4 18.5L4 5.5M9.5 5.5L9.5 18.5M14.5 5.5L14.5 18.5",
   filter: "M4 6L20 6L14 13L14 19L10 17L10 13Z",
+  /** Two arrows and the lines of a table: how tall its rows are. */
+  "row-height":
+    "M5.5 4.5L5.5 19.5M3 7L5.5 4.5L8 7M3 17L5.5 19.5L8 17M12 6L21 6M12 12L21 12M12 18L21 18",
+  /** A table with its first column set apart. Mirror it for the last. */
+  "pin-column":
+    "M3 5.5A1.5 1.5 0 0 1 4.5 4H7.5A1.5 1.5 0 0 1 9 5.5V18.5A1.5 1.5 0 0 1 7.5 20H4.5A1.5 1.5 0 0 1 3 18.5ZM12.5 4H19a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-6.5M12.5 12L21 12",
+  "row-group":
+    "M4.6 4H19.4A1.6 1.6 0 0 1 21 5.6V7.4A1.6 1.6 0 0 1 19.4 9H4.6A1.6 1.6 0 0 1 3 7.4V5.6A1.6 1.6 0 0 1 4.6 4ZM5.5 9L5.5 18.5L9 18.5M5.5 13.5L9 13.5M12 13.5L21 13.5M12 18.5L21 18.5",
   warning: "M12 4.5L20.5 19.5L3.5 19.5ZM12 10L12 14M12 16.8L12.01 16.8",
   grip: "M9 6L9.01 6M15 6L15.01 6M9 12L9.01 12M15 12L15.01 12M9 18L9.01 18M15 18L15.01 18",
 } as const;

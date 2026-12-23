@@ -93,16 +93,16 @@
     text-align: start;
   }
 
-  .uir-data-table__expand svg {
+  .uir-data-table__chevron {
     transition: rotate var(--uir-duration-fast) var(--uir-easing);
   }
 
-  .uir-data-table__expand svg:dir(rtl) {
+  .uir-data-table__chevron:dir(rtl) {
     rotate: 180deg;
   }
 
-  .uir-data-table__row[data-open] .uir-data-table__expand svg,
-  .uir-data-table__row[data-open] .uir-data-table__expand svg:dir(rtl) {
+  [aria-expanded="true"] .uir-data-table__chevron,
+  [aria-expanded="true"] .uir-data-table__chevron:dir(rtl) {
     rotate: 90deg;
   }
 
@@ -114,18 +114,196 @@
    * Sticky cells need a fill of their own, or the columns behind them show through. That fill also covers
    * the row's own colour, which `Table` hands down as `--_row`, so the cell paints it over the fill.
    */
-  .uir-data-table__cell[data-sticky] {
+  .uir-data-table__cell[data-sticky],
+  .uir-data-table__table .uir-table__cell[data-pin] {
     background-color: var(--uir-surface-raised);
     background-image: linear-gradient(var(--_row, transparent), var(--_row, transparent));
-    border-inline-end: var(--uir-border-width) solid var(--uir-border);
-    inset-inline-start: 0;
     position: sticky;
     z-index: var(--uir-z-index-raised);
   }
 
-  .uir-data-table__head .uir-data-table__cell[data-sticky] {
+  .uir-data-table__cell[data-sticky] {
+    inset-inline-start: 0;
+  }
+
+  .uir-data-table__cell[data-sticky],
+  .uir-data-table__cell[data-pin="start"][data-pin-edge] {
+    border-inline-end: var(--uir-border-width) solid var(--uir-border);
+  }
+
+  .uir-data-table__cell[data-pin="end"][data-pin-edge] {
+    border-inline-start: var(--uir-border-width) solid var(--uir-border);
+  }
+
+  /* Over the headings that stick, and those are over the pinned cells under them. */
+  .uir-data-table .uir-data-table__head .uir-table__cell[data-section="head"][data-sticky],
+  .uir-data-table .uir-data-table__head .uir-table__cell[data-section="head"][data-pin] {
     background-color: var(--uir-table-head-fill, var(--uir-surface));
     z-index: var(--uir-z-index-focus);
+  }
+
+  .uir-data-table .uir-data-table__row-actions.uir-table__cell {
+    padding-inline: var(--uir-space-4);
+    text-align: end;
+  }
+
+  /* ---- Headings ---------------------------------------------------------- */
+
+  .uir-data-table__column-group.uir-table__cell {
+    color: var(--uir-text);
+    padding-block: var(--uir-space-6);
+  }
+
+  .uir-data-table__column-group:not([data-empty]) + .uir-data-table__column-group {
+    border-inline-start: var(--uir-border-width) solid var(--uir-border);
+  }
+
+  .uir-data-table__column-group[data-empty] {
+    border-block-end-color: transparent;
+  }
+
+  /* The second line of headings stops under the first. */
+  .uir-data-table__table[data-sticky-header] .uir-table__row[data-second] > .uir-table__cell {
+    inset-block-start: var(--_head-1, 0);
+  }
+
+  .uir-data-table__sort-place {
+    color: var(--uir-primary);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-semibold);
+    margin-inline-start: var(--uir-space-2);
+  }
+
+  .uir-data-table__mirror {
+    scale: -1 1;
+  }
+
+  .uir-data-table__upside {
+    rotate: 180deg;
+  }
+
+  .uir-data-table .uir-data-table__search {
+    inline-size: var(--uir-data-table-search-width, var(--uir-size-xs));
+    max-inline-size: 100%;
+  }
+
+  /* ---- Groups and rows in rows ------------------------------------------- */
+
+  .uir-data-table .uir-data-table__group {
+    --_row: var(--uir-data-table-group-fill, var(--uir-surface-sunken));
+
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-data-table__group > .uir-table__cell {
+    font-weight: inherit;
+  }
+
+  .uir-data-table__group-button {
+    align-items: center;
+    appearance: none;
+    background: none;
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    gap: var(--uir-space-8);
+    margin-inline-start: calc(var(--_depth, 0) * var(--uir-space-20));
+    padding: 0;
+    text-align: start;
+  }
+
+  .uir-data-table__group-button:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-data-table__group-count {
+    background-color: var(--uir-neutral-wash);
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-regular);
+    padding-inline: var(--uir-space-8);
+  }
+
+  .uir-data-table__tree {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-4);
+    padding-inline-start: calc(var(--_depth, 0) * var(--uir-space-20));
+  }
+
+  .uir-data-table__tree-content {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .uir-data-table .uir-data-table__tree-button,
+  .uir-data-table__tree-space {
+    block-size: var(--uir-space-24);
+    flex: none;
+    inline-size: var(--uir-space-24);
+    min-block-size: 0;
+  }
+
+  /* ---- Cells ------------------------------------------------------------- */
+
+  .uir-data-table__table[role="grid"] .uir-table__cell {
+    /* The headings lie over the top of the rows, and a cell must not come to rest under them. */
+    scroll-margin-block-start: var(--_head, 0);
+  }
+
+  .uir-data-table__table[role="grid"] .uir-table__cell:focus {
+    outline: none;
+  }
+
+  .uir-data-table__table[role="grid"] .uir-table__cell:focus-visible,
+  .uir-data-table__cell[data-editable]:focus {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: calc(-1 * var(--uir-focus-ring-width));
+  }
+
+  .uir-data-table__cell[data-editable] {
+    cursor: text;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-data-table__cell[data-editable]:not([data-editing], :focus):hover {
+      box-shadow: inset 0 0 0 var(--uir-border-width) var(--uir-border-strong, var(--uir-border));
+    }
+  }
+
+  .uir-data-table .uir-data-table__cell.uir-table__cell[data-editing] {
+    cursor: auto;
+    padding: var(--uir-space-4);
+  }
+
+  .uir-data-table__editor {
+    min-inline-size: var(--uir-data-table-editor-min-width, var(--uir-size-2xs));
+  }
+
+  .uir-data-table__editor[aria-busy] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-data-table__editor-error {
+    color: var(--uir-danger);
+    display: block;
+    font-size: var(--uir-font-size-xs);
+  }
+
+  /* The browser would move the page as rows are swapped for empty space, and the table does that itself. */
+  .uir-data-table__container[data-virtual] {
+    overflow-anchor: none;
+  }
+
+  .uir-data-table__space > td {
+    border: 0;
+    padding: 0;
   }
 
   .uir-data-table__footer {
@@ -215,7 +393,7 @@
     inline-size: var(--uir-space-48);
   }
 
-  .uir-data-table__cell[data-resizable]:not([data-sticky]) {
+  .uir-data-table__cell[data-resizable]:not([data-sticky], [data-pin]) {
     position: relative;
   }
 
@@ -413,8 +591,114 @@
     }
   }
 
+  /* ---- A card for each row, on a phone ----------------------------------- */
+
+  .uir-data-table__card-label {
+    display: none;
+  }
+
+  @container (width < 600px) {
+    .uir-data-table[data-narrow="cards"] .uir-data-table__container {
+      background: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow-x: visible;
+    }
+
+    .uir-data-table[data-narrow="cards"] .uir-data-table__table {
+      display: block;
+      min-inline-size: 0;
+    }
+
+    /* Out of sight and not gone: a screen reader still reads the headings, and sorts by them. */
+    .uir-data-table[data-narrow="cards"] .uir-data-table__head {
+      block-size: var(--uir-border-width);
+      clip-path: inset(50%);
+      inline-size: var(--uir-border-width);
+      overflow: hidden;
+      position: absolute;
+    }
+
+    .uir-data-table[data-narrow="cards"] :is(.uir-table__body, .uir-table__foot) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--uir-space-12);
+    }
+
+    .uir-data-table[data-narrow="cards"] :is(.uir-table__body, .uir-table__foot) > .uir-table__row {
+      background-color: var(--uir-surface-raised);
+      background-image: linear-gradient(var(--_row), var(--_row));
+      border: var(--uir-border-width) solid var(--uir-border);
+      border-radius: var(--uir-radius-lg);
+      display: flex;
+      flex-wrap: wrap;
+      padding-block: var(--uir-space-4);
+      position: relative;
+    }
+
+    .uir-data-table[data-narrow="cards"]
+      :is(.uir-table__body, .uir-table__foot)
+      .uir-table__cell.uir-table__cell {
+      align-items: center;
+      background: none;
+      border: 0;
+      box-sizing: border-box;
+      display: flex;
+      flex: 1 1 100%;
+      gap: var(--uir-space-12);
+      inline-size: 100%;
+      justify-content: space-between;
+      max-inline-size: none;
+      padding-block: var(--uir-space-6);
+      position: static;
+      text-align: end;
+    }
+
+    /* The name of the row is the heading of its card. */
+    .uir-data-table[data-narrow="cards"] .uir-table__body th.uir-table__cell.uir-table__cell {
+      flex: 1 1 0;
+      font-weight: var(--uir-font-weight-semibold);
+      justify-content: flex-start;
+      text-align: start;
+    }
+
+    .uir-data-table[data-narrow="cards"]
+      :is(.uir-table__body, .uir-table__foot)
+      .uir-data-table__control.uir-table__cell.uir-table__cell {
+      flex: none;
+      inline-size: auto;
+      padding-inline: var(--uir-space-12) 0;
+    }
+
+    .uir-data-table[data-narrow="cards"]
+      .uir-table__body
+      .uir-data-table__row-actions.uir-table__cell.uir-table__cell {
+      inset-block-start: var(--uir-space-6);
+      inset-inline-end: var(--uir-space-8);
+      position: absolute;
+    }
+
+    .uir-data-table[data-narrow="cards"] .uir-data-table__cell:empty {
+      display: none;
+    }
+
+    .uir-data-table__card-label {
+      color: var(--uir-text-muted);
+      display: block;
+      flex: none;
+      font-size: var(--uir-font-size-xs);
+      font-weight: var(--uir-font-weight-regular);
+      text-align: start;
+    }
+
+    th > .uir-data-table__card-label {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .uir-data-table__expand svg {
+    .uir-data-table__chevron {
       transition: none;
     }
   }

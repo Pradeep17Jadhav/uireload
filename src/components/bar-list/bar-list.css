@@ -1,0 +1,179 @@
+/* BarList. A list whose rows are as long as their amounts. */
+@layer uireload.components {
+  .uir-bar-list {
+    --_row: var(--uir-control-height-md);
+
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-8);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-bar-list[data-size="sm"] {
+    --_row: var(--uir-control-height-sm);
+  }
+
+  .uir-bar-list[data-size="lg"] {
+    --_row: var(--uir-control-height-lg);
+  }
+
+  .uir-bar-list .uir-bar-list__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-bar-list-gap, var(--uir-space-6));
+  }
+
+  .uir-bar-list[data-variant="below"] .uir-bar-list__list {
+    gap: var(--uir-bar-list-gap, var(--uir-space-12));
+  }
+
+  .uir-bar-list .uir-bar-list__item {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--uir-space-12);
+    min-block-size: var(--_row);
+    padding: 0 var(--uir-space-10);
+    position: relative;
+  }
+
+  .uir-bar-list[data-variant="below"] .uir-bar-list__item {
+    min-block-size: 0;
+    padding: 0 0 var(--uir-space-10);
+  }
+
+  .uir-bar-list__track {
+    border-radius: var(--uir-bar-list-radius, var(--uir-radius-sm));
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+  }
+
+  .uir-bar-list[data-variant="below"] .uir-bar-list__track {
+    background-color: var(--uir-bar-list-track, var(--uir-neutral-wash-active));
+    block-size: var(--uir-space-4);
+    border-radius: var(--uir-radius-pill);
+    inset-block-start: auto;
+  }
+
+  .uir-bar-list__bar {
+    background-color: var(--uir-bar-list-color, var(--uir-tone-soft));
+    block-size: 100%;
+    border-radius: inherit;
+    display: block;
+    transition: inline-size var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-bar-list[data-variant="below"] .uir-bar-list__bar {
+    background-color: var(--uir-bar-list-color, var(--uir-tone));
+  }
+
+  .uir-bar-list__item > :not(.uir-bar-list__track) {
+    position: relative;
+  }
+
+  .uir-bar-list__icon {
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+  }
+
+  .uir-bar-list__copy {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .uir-bar-list .uir-bar-list__label.uir-text,
+  .uir-bar-list .uir-bar-list__value.uir-text,
+  .uir-bar-list .uir-bar-list__share.uir-text {
+    font-size: var(--uir-font-size-sm);
+    line-height: var(--uir-line-height-snug);
+  }
+
+  .uir-bar-list .uir-bar-list__label.uir-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The ring of a link in it must not be cut off with the text. */
+  .uir-bar-list .uir-bar-list__label.uir-text:focus-within {
+    overflow: visible;
+  }
+
+  .uir-bar-list .uir-bar-list__description.uir-text {
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height-snug);
+  }
+
+  .uir-bar-list .uir-bar-list__value.uir-text {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-bar-list .uir-bar-list__share.uir-text {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    min-inline-size: var(--uir-space-48);
+    text-align: end;
+  }
+
+  .uir-bar-list__detail {
+    flex: none;
+  }
+
+  .uir-bar-list .uir-bar-list__link {
+    appearance: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-align: start;
+  }
+
+  /* The whole row is the target, and the name stays the only thing that is read out. */
+  .uir-bar-list__item[data-clickable] .uir-bar-list__copy {
+    position: static;
+  }
+
+  .uir-bar-list .uir-bar-list__link::after {
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  .uir-bar-list__item[data-clickable] > .uir-bar-list__detail {
+    z-index: var(--uir-z-index-raised);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-bar-list__item[data-clickable]:hover .uir-bar-list__track {
+      box-shadow: inset 0 0 0 var(--uir-border-width) var(--uir-tone-border);
+    }
+  }
+
+  .uir-bar-list .uir-bar-list__more {
+    align-self: flex-start;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-bar-list__bar {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-bar-list__bar {
+      border-block-end: var(--uir-border-width-heavy) solid Highlight;
+      box-sizing: border-box;
+    }
+  }
+}

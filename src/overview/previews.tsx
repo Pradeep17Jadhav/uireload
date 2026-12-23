@@ -12,6 +12,12 @@ import { Chat } from "uireload/components/chat";
 import { Sparkline } from "uireload/components/sparkline";
 import { ChatComposer } from "uireload/components/chat-composer";
 import { CommandPalette } from "uireload/components/command-palette";
+import { TrendValue } from "uireload/components/trend-value";
+import { Meter } from "uireload/components/meter";
+import { CalendarHeatmap } from "uireload/components/calendar-heatmap";
+import { BarList } from "uireload/components/bar-list";
+import { RecordCard } from "uireload/components/record-card";
+import { PeriodNavigator } from "uireload/components/period-navigator";
 import { Accordion } from "uireload/components/accordion";
 import { ActionCard } from "uireload/components/action-card";
 import { Alert } from "uireload/components/alert";
@@ -636,6 +642,15 @@ const DATES: OverviewGroup = {
       width: "15rem",
     },
     {
+      name: "PeriodNavigator",
+      description: "One month, week or year after the other.",
+      keywords: "stepper month previous next",
+      secondary: true,
+      preview: (
+        <PeriodNavigator label="Statement" defaultValue="2026-03-14" showToday={false} size="sm" />
+      ),
+    },
+    {
       name: "TimeField",
       description: "Type a time, or pick it from a list.",
       keywords: "timepicker clock",
@@ -644,6 +659,11 @@ const DATES: OverviewGroup = {
     },
   ],
 };
+
+const HEAT = Array.from({ length: 118 }, (_, index) => ({
+  date: new Date(Date.UTC(2026, 0, 1 + index)).toISOString().slice(0, 10),
+  value: (index * index * 7 + index * 3) % 11,
+}));
 
 const DATA: OverviewGroup = {
   title: "Data display",
@@ -702,6 +722,25 @@ const DATA: OverviewGroup = {
       zoom: 1,
     },
     {
+      name: "BarList",
+      description: "Amounts to compare, each with a bar.",
+      keywords: "chart ranking top",
+      secondary: true,
+      preview: (
+        <BarList
+          label="Spending"
+          size="sm"
+          items={[
+            { id: "1", label: "Rent", value: 1450 },
+            { id: "2", label: "Food", value: 620 },
+            { id: "3", label: "Travel", value: 340 },
+          ]}
+        />
+      ),
+      width: "16rem",
+      zoom: 0.8,
+    },
+    {
       name: "BreakdownBar",
       description: "Parts of a whole as one bar with a legend.",
       keywords: "chart",
@@ -718,6 +757,22 @@ const DATA: OverviewGroup = {
       ),
       width: "18rem",
       zoom: 0.7,
+    },
+    {
+      name: "CalendarHeatmap",
+      description: "A year of days, by their colour.",
+      keywords: "contribution activity chart",
+      preview: (
+        <CalendarHeatmap
+          label="Lessons"
+          days={HEAT}
+          from="2026-01-01"
+          to="2026-04-30"
+          showLegend={false}
+        />
+      ),
+      width: "20rem",
+      zoom: 0.8,
     },
     {
       name: "Carousel",
@@ -775,8 +830,8 @@ const DATA: OverviewGroup = {
     },
     {
       name: "DataTable",
-      description: "Columns and rows, with sorting, selection and pages.",
-      keywords: "grid",
+      description: "Sorting, filters, groups, editing, saved views and more.",
+      keywords: "grid spreadsheet pivot",
       secondary: true,
       preview: (
         <DataTable
@@ -864,6 +919,26 @@ const DATA: OverviewGroup = {
       width: "15rem",
     },
     {
+      name: "Meter",
+      description: "Where a value lies on a scale.",
+      keywords: "gauge level score limit",
+      preview: (
+        <Meter
+          label="Storage"
+          value={72}
+          formatValue={(value) => `${value} GB`}
+          target={90}
+          zones={[
+            { upTo: 60, tone: "success" },
+            { upTo: 85, tone: "warning" },
+            { upTo: 100, tone: "danger" },
+          ]}
+        />
+      ),
+      width: "14rem",
+      zoom: 1,
+    },
+    {
       name: "MetricPanel",
       description: "One headline figure, and the figures behind it.",
       keywords: "statistic kpi",
@@ -887,6 +962,26 @@ const DATA: OverviewGroup = {
       description: "A code that a phone scans.",
       keywords: "barcode",
       preview: <QRCode value="https://example.com" size={88} shape="rounded" />,
+    },
+    {
+      name: "RecordCard",
+      description: "One record: its name, figure and facts.",
+      keywords: "account object entity",
+      secondary: true,
+      preview: (
+        <RecordCard
+          title="Everyday account"
+          subtitle="Ends in 4821"
+          titleAs="div"
+          value="€3,240"
+          items={[
+            { label: "Opened", value: "2024" },
+            { label: "Interest", value: "1.2%" },
+          ]}
+        />
+      ),
+      width: "17rem",
+      zoom: 0.65,
     },
     {
       name: "Sparkline",
@@ -1006,6 +1101,17 @@ const DATA: OverviewGroup = {
         />
       ),
       width: "14rem",
+    },
+    {
+      name: "TrendValue",
+      description: "How much a number went up or down.",
+      keywords: "delta change percent profit loss pnl",
+      preview: (
+        <div style={row}>
+          <TrendValue value={4.2} />
+          <TrendValue value={-1.8} variant="soft" />
+        </div>
+      ),
     },
   ],
 };

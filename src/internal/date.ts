@@ -110,6 +110,14 @@ export function outOfRange(date: Date, min: Date | null, max: Date | null): bool
 
 const TOKENS = /YYYY|YY|MMMM|MMM|MM|M|DD|D/g;
 
+/** Which parts of a day are written, and how. */
+export type DateWords = Omit<Intl.DateTimeFormatOptions, "calendar" | "timeZone">;
+
+/** Writes days of this module: in the calendar they are counted in, and in the time zone they are kept in. */
+export function dateFormat(locale: string | undefined, words: DateWords): Intl.DateTimeFormat {
+  return new Intl.DateTimeFormat(locale, { ...words, calendar: "gregory", timeZone: "UTC" });
+}
+
 /**
  * Month names in a locale, January first.
  *
@@ -117,23 +125,19 @@ const TOKENS = /YYYY|YY|MMMM|MMM|MM|M|DD|D/g;
  * name another calendar's months by default, and Thai counts years from another start.
  */
 export function monthNames(locale: string | undefined, width: "long" | "short"): string[] {
-  const format = new Intl.DateTimeFormat(locale, {
-    calendar: "gregory",
+  const format = dateFormat(locale, {
     month: width,
-    timeZone: "UTC",
   });
   return Array.from({ length: 12 }, (_, month) => format.format(makeDate(2021, month, 1)));
 }
 
 /** Writes whole days in words: "Saturday, 14 March 2026". */
 export function longDate(locale: string | undefined): Intl.DateTimeFormat {
-  return new Intl.DateTimeFormat(locale, {
-    calendar: "gregory",
+  return dateFormat(locale, {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
-    timeZone: "UTC",
   });
 }
 
@@ -143,10 +147,8 @@ export function weekdayNames(
   width: "long" | "short" | "narrow",
   weekStartsOn: number
 ): string[] {
-  const format = new Intl.DateTimeFormat(locale, {
-    calendar: "gregory",
+  const format = dateFormat(locale, {
     weekday: width,
-    timeZone: "UTC",
   });
   // 3 January 2021 was a Sunday.
   return Array.from({ length: 7 }, (_, index) =>

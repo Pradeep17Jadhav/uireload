@@ -1,0 +1,161 @@
+/* RecordCard. A Tile with a header, a figure, facts and a footer that stays at the end. */
+@layer uireload.components {
+  .uir-record-card.uir-tile {
+    container-type: inline-size;
+    position: relative;
+  }
+
+  .uir-record-card .uir-record-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--uir-record-card-gap, var(--uir-space-16));
+  }
+
+  .uir-record-card[data-size="sm"] .uir-record-card__body {
+    gap: var(--uir-record-card-gap, var(--uir-space-10));
+  }
+
+  .uir-record-card__header {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-12);
+  }
+
+  .uir-record-card__leading,
+  .uir-record-card__status,
+  .uir-record-card__actions {
+    align-items: center;
+    display: inline-flex;
+    flex: none;
+    gap: var(--uir-space-4);
+  }
+
+  .uir-record-card__heading {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .uir-record-card .uir-record-card__title.uir-text {
+    font-size: var(--uir-font-size);
+    font-weight: var(--uir-font-weight-semibold);
+    line-height: var(--uir-line-height-snug);
+    overflow-wrap: anywhere;
+  }
+
+  .uir-record-card .uir-record-card__subtitle.uir-text,
+  .uir-record-card .uir-record-card__value-label.uir-text {
+    font-size: var(--uir-font-size-sm);
+    line-height: var(--uir-line-height-snug);
+  }
+
+  .uir-record-card .uir-record-card__figure.uir-text {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--uir-record-card-value-size, var(--uir-font-size-2xl));
+    font-variant-numeric: tabular-nums;
+    gap: var(--uir-space-4) var(--uir-space-12);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-record-card[data-size="sm"] .uir-record-card__figure.uir-text {
+    font-size: var(--uir-record-card-value-size, var(--uir-font-size-lg));
+  }
+
+  .uir-record-card__items {
+    display: grid;
+    gap: var(--uir-space-12) var(--uir-space-16);
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .uir-record-card__item > dt {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height-snug);
+  }
+
+  .uir-record-card__item > dd {
+    font-size: var(--uir-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-snug);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-record-card__footer {
+    align-items: center;
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    margin-block-start: auto;
+    padding-block-start: var(--uir-space-12);
+  }
+
+  /* ---- The whole card is pressed through its title ------------------------ */
+
+  .uir-record-card .uir-record-card__link {
+    appearance: none;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-align: start;
+  }
+
+  .uir-record-card .uir-record-card__link::after {
+    border-radius: var(--uir-radius-lg);
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  .uir-record-card .uir-record-card__link:focus-visible {
+    outline: none;
+  }
+
+  .uir-record-card .uir-record-card__link:focus-visible::after {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: calc(-1 * var(--uir-focus-ring-width));
+  }
+
+  .uir-record-card[data-pressable]
+    :is(
+      .uir-record-card__checkbox,
+      .uir-record-card__actions,
+      .uir-record-card__footer,
+      .uir-record-card__content
+    ) {
+    position: relative;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-record-card.uir-tile[data-pressable]:hover {
+      border-color: var(--uir-record-card-hover-border, var(--uir-border-strong));
+    }
+  }
+
+  .uir-record-card.uir-tile[data-selected] {
+    background-image: linear-gradient(var(--uir-primary-wash), var(--uir-primary-wash));
+    border-color: var(--uir-primary);
+  }
+
+  /* Narrow: three or four facts beside one another would break their values. */
+  @container (width < 280px) {
+    .uir-record-card__items {
+      grid-template-columns: repeat(min(var(--_columns), 2), minmax(0, 1fr));
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-record-card.uir-tile[data-selected] {
+      outline: var(--uir-border-width-thick) solid Highlight;
+    }
+  }
+}

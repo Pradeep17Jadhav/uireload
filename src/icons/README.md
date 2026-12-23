@@ -221,6 +221,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Announcement` | `AnnouncementFilled` / `AnnouncementOutlined` |
 | `Apartment` | `ApartmentFilled` / `ApartmentOutlined` |
 | `Apple` | `AppleFilled` / `AppleOutlined` |
+| `Approval` | `StampFilled` / `StampOutlined` |
 | `Apps` | `AppsFilled` / `AppsOutlined` |
 | `Archive` | `ArchiveFilled` / `ArchiveOutlined` |
 | `AreaChart` | `AreaChartFilled` / `AreaChartOutlined` |
@@ -245,6 +246,8 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `AvTimer` | `TimerFilled` / `TimerOutlined` |
 | `Backup` | `CloudUploadFilled` / `CloudUploadOutlined` |
 | `Badge` | `IdCardFilled` / `IdCardOutlined` |
+| `BakeryDining` | `BreadFilled` / `BreadOutlined` |
+| `Balance` | `ScalesFilled` / `ScalesOutlined` |
 | `BarChart` | `BarChartFilled` / `BarChartOutlined` |
 | `Battery20` | `BatteryLow` |
 | `BatteryAlert` | `BatteryLow` |
@@ -263,10 +266,12 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Bookmark` | `BookmarkFilled` / `BookmarkOutlined` |
 | `BookmarkAdd` | `BookmarkAddFilled` / `BookmarkAddOutlined` |
 | `BookmarkBorder` | `BookmarkFilled` / `BookmarkOutlined` |
+| `BreakfastDining` | `BreadFilled` / `BreadOutlined` |
 | `Brightness7` | `SunFilled` / `SunOutlined` |
 | `BrightnessMedium` | `Contrast` |
 | `BrowserChrome` | `ChromeFilled` / `ChromeOutlined` |
 | `Brush` | `BrushFilled` / `BrushOutlined` |
+| `BubbleChart` | `ScatterChart` |
 | `BugReport` | `BugFilled` / `BugOutlined` |
 | `Build` | `BuildFilled` / `BuildOutlined` |
 | `Business` | `BusinessFilled` / `BusinessOutlined` |
@@ -277,6 +282,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `CalendarMonth` | `CalendarMonthFilled` / `CalendarMonthOutlined` |
 | `CalendarToday` | `CalendarTodayFilled` / `CalendarTodayOutlined` |
 | `CalendarViewMonth` | `CalendarMonthFilled` / `CalendarMonthOutlined` |
+| `CalendarViewWeek` | `HeatmapChartFilled` / `HeatmapChartOutlined` |
 | `Call` | `CallFilled` / `CallOutlined` |
 | `CallEnd` | `CallEndFilled` / `CallEndOutlined` |
 | `CallMade` | `ArrowUpRight` |
@@ -327,6 +333,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `ColorLens` | `PaletteFilled` / `PaletteOutlined` |
 | `Comment` | `CommentFilled` / `CommentOutlined` |
 | `Commute` | `CarFilled` / `CarOutlined` |
+| `Compare` | `DiffFilled` / `DiffOutlined` |
 | `CompareArrows` | `CompareArrows` |
 | `Computer` | `ComputerFilled` / `ComputerOutlined` |
 | `ConfirmationNumber` | `TicketFilled` / `TicketOutlined` |
@@ -343,7 +350,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Copyright` | `CopyrightFilled` / `CopyrightOutlined` |
 | `Coronavirus` | `VirusFilled` / `VirusOutlined` |
 | `CorporateFare` | `BusinessFilled` / `BusinessOutlined` |
-| `Cottage` | `HomeFilled` / `HomeOutlined` |
+| `Cottage` | `CottageFilled` / `CottageOutlined` |
 | `Create` | `EditFilled` / `EditOutlined` |
 | `CreateNewFolder` | `FolderAddFilled` / `FolderAddOutlined` |
 | `CreditCard` | `CreditCardFilled` / `CreditCardOutlined` |
@@ -368,12 +375,16 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `DeleteForever` | `DeleteFilled` / `DeleteOutlined` |
 | `DeleteOutline` | `DeleteFilled` / `DeleteOutlined` |
 | `DeliveryDining` | `DeliveryFilled` / `DeliveryOutlined` |
+| `DensityLarge` | `RowHeight` |
+| `DensityMedium` | `RowHeight` |
+| `DensitySmall` | `RowHeight` |
 | `Description` | `FileFilled` / `FileOutlined` |
 | `DesktopWindows` | `ComputerFilled` / `ComputerOutlined` |
 | `DeviceHub` | `LanFilled` / `LanOutlined` |
 | `Devices` | `DevicesFilled` / `DevicesOutlined` |
 | `DevicesOther` | `DevicesFilled` / `DevicesOutlined` |
 | `Diamond` | `DiamondFilled` / `DiamondOutlined` |
+| `Difference` | `DiffFilled` / `DiffOutlined` |
 | `DinnerDining` | `BurgerFilled` / `BurgerOutlined` |
 | `Directions` | `RouteFilled` / `RouteOutlined` |
 | `DirectionsBike` | `Bicycle` |
@@ -438,9 +449,11 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `FileDownload` | `Download` |
 | `FileUpload` | `Upload` |
 | `FilterAlt` | `FilterFilled` / `FilterOutlined` |
+| `FilterAltOff` | `FilterOffFilled` / `FilterOffOutlined` |
 | `FilterCenterFocus` | `CenterFocusFilled` / `CenterFocusOutlined` |
 | `FilterDrama` | `CloudFilled` / `CloudOutlined` |
 | `FilterList` | `FilterList` |
+| `FilterListOff` | `FilterOffFilled` / `FilterOffOutlined` |
 | `FilterTiltShift` | `Crosshair` |
 | `Fingerprint` | `Fingerprint` |
 | `FirstPage` | `FirstPage` |
@@ -456,6 +469,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `FormatAlignRight` | `FormatAlignRight` |
 | `FormatBold` | `FormatBold` |
 | `FormatItalic` | `FormatItalic` |
+| `FormatLineSpacing` | `RowHeight` |
 | `FormatListBulleted` | `ViewListFilled` / `ViewListOutlined` |
 | `FormatListNumbered` | `FormatListNumbered` |
 | `FormatPaint` | `BrushFilled` / `BrushOutlined` |
@@ -463,7 +477,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `FormatUnderlined` | `FormatUnderlined` |
 | `Forum` | `CommentFilled` / `CommentOutlined` |
 | `Forward` | `Forward` |
-| `FreeBreakfast` | `CoffeeFilled` / `CoffeeOutlined` |
+| `FreeBreakfast` | `BreadFilled` / `BreadOutlined` |
 | `Fullscreen` | `Fullscreen` |
 | `FullscreenExit` | `FullscreenExit` |
 | `Functions` | `Functions` |
@@ -476,6 +490,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `GpsNotFixed` | `Crosshair` |
 | `Grade` | `StarFilled` / `StarOutlined` |
 | `Grid3x3` | `Grid` |
+| `Grid4x4` | `HeatmapChartFilled` / `HeatmapChartOutlined` |
 | `GridOn` | `Grid` |
 | `GridView` | `GridViewFilled` / `GridViewOutlined` |
 | `Group` | `UsersFilled` / `UsersOutlined` |
@@ -487,6 +502,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Headset` | `HeadphonesFilled` / `HeadphonesOutlined` |
 | `HeadsetMic` | `SupportAgentFilled` / `SupportAgentOutlined` |
 | `HealthAndSafety` | `MedicalKitFilled` / `MedicalKitOutlined` |
+| `Height` | `RowHeight` |
 | `Help` | `HelpFilled` / `HelpOutlined` |
 | `HelpOutline` | `HelpFilled` / `HelpOutlined` |
 | `Hexagon` | `HexagonFilled` / `HexagonOutlined` |
@@ -501,7 +517,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `HourglassBottom` | `HourglassFilled` / `HourglassOutlined` |
 | `HourglassEmpty` | `HourglassFilled` / `HourglassOutlined` |
 | `HourglassTop` | `HourglassFilled` / `HourglassOutlined` |
-| `House` | `HomeFilled` / `HomeOutlined` |
+| `House` | `CottageFilled` / `CottageOutlined` |
 | `Html` | `Code` |
 | `Https` | `LockFilled` / `LockOutlined` |
 | `Hub` | `WebhookFilled` / `WebhookOutlined` |
@@ -614,8 +630,10 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `NavigateNext` | `ChevronRight` |
 | `Navigation` | `PointerFilled` / `PointerOutlined` |
 | `NearMe` | `CursorFilled` / `CursorOutlined` |
+| `NetworkCheck` | `GaugeFilled` / `GaugeOutlined` |
 | `NetworkWifi` | `Wifi` |
 | `NewReleases` | `VerifiedFilled` / `VerifiedOutlined` |
+| `Newspaper` | `NewspaperFilled` / `NewspaperOutlined` |
 | `Nfc` | `Contactless` |
 | `NightsStay` | `MoonFilled` / `MoonOutlined` |
 | `NoEncryption` | `LockOpenFilled` / `LockOpenOutlined` |
@@ -661,7 +679,9 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Pin` | `PasswordFilled` / `PasswordOutlined` |
 | `Place` | `LocationFilled` / `LocationOutlined` |
 | `PlayArrow` | `PlayFilled` / `PlayOutlined` |
-| `PlayCircle` | `PlayFilled` / `PlayOutlined` |
+| `PlayCircle` | `PlayCircleFilled` / `PlayCircleOutlined` |
+| `PlayCircleOutline` | `PlayCircleFilled` / `PlayCircleOutlined` |
+| `PlaylistAdd` | `RowAddFilled` / `RowAddOutlined` |
 | `PlaylistAddCheck` | `WatchlistFilled` / `WatchlistOutlined` |
 | `Plumbing` | `FaucetFilled` / `FaucetOutlined` |
 | `Poll` | `AnalyticsFilled` / `AnalyticsOutlined` |
@@ -680,6 +700,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `QrCodeScanner` | `Barcode` |
 | `QueryStats` | `QueryStats` |
 | `Quiz` | `HelpFilled` / `HelpOutlined` |
+| `Radar` | `RadarChartFilled` / `RadarChartOutlined` |
 | `RadioButtonChecked` | `RadioChecked` |
 | `RadioButtonUnchecked` | `RadioUnchecked` |
 | `Receipt` | `ReceiptFilled` / `ReceiptOutlined` |
@@ -702,6 +723,8 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Restaurant` | `RestaurantFilled` / `RestaurantOutlined` |
 | `RestaurantMenu` | `RestaurantFilled` / `RestaurantOutlined` |
 | `Restore` | `History` |
+| `Rocket` | `RocketFilled` / `RocketOutlined` |
+| `RocketLaunch` | `RocketFilled` / `RocketOutlined` |
 | `Room` | `LocationFilled` / `LocationOutlined` |
 | `Route` | `RouteFilled` / `RouteOutlined` |
 | `RssFeed` | `RssFeed` |
@@ -709,6 +732,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Sanitizer` | `SanitizerFilled` / `SanitizerOutlined` |
 | `Save` | `SaveFilled` / `SaveOutlined` |
 | `Savings` | `PiggyBankFilled` / `PiggyBankOutlined` |
+| `ScatterPlot` | `ScatterChart` |
 | `Schedule` | `ClockFilled` / `ClockOutlined` |
 | `Schema` | `SchemaFilled` / `SchemaOutlined` |
 | `School` | `SchoolFilled` / `SchoolOutlined` |
@@ -734,6 +758,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `SimCardDownload` | `FileDownloadFilled` / `FileDownloadOutlined` |
 | `SkipNext` | `SkipNextFilled` / `SkipNextOutlined` |
 | `SkipPrevious` | `SkipPreviousFilled` / `SkipPreviousOutlined` |
+| `SmartDisplay` | `PlayCircleFilled` / `PlayCircleOutlined` |
 | `Smartphone` | `SmartphoneFilled` / `SmartphoneOutlined` |
 | `SmartToy` | `RobotFilled` / `RobotOutlined` |
 | `Sms` | `ChatFilled` / `ChatOutlined` |
@@ -745,6 +770,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `SouthWest` | `ArrowDownLeft` |
 | `Spa` | `SpaFilled` / `SpaOutlined` |
 | `SpaceDashboard` | `DashboardFilled` / `DashboardOutlined` |
+| `Speed` | `GaugeFilled` / `GaugeOutlined` |
 | `Spellcheck` | `Spellcheck` |
 | `Sports` | `WhistleFilled` / `WhistleOutlined` |
 | `SportsFootball` | `SportsSoccerFilled` / `SportsSoccerOutlined` |
@@ -784,7 +810,8 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `TextFields` | `TextFields` |
 | `TextFormat` | `TextFormat` |
 | `TextSnippet` | `FileTextFilled` / `FileTextOutlined` |
-| `Theaters` | `MovieFilled` / `MovieOutlined` |
+| `TheaterComedy` | `TheaterMasksFilled` / `TheaterMasksOutlined` |
+| `Theaters` | `TheaterMasksFilled` / `TheaterMasksOutlined` |
 | `ThumbDown` | `ThumbDownFilled` / `ThumbDownOutlined` |
 | `ThumbDownAlt` | `ThumbDownFilled` / `ThumbDownOutlined` |
 | `ThumbUp` | `ThumbUpFilled` / `ThumbUpOutlined` |
@@ -824,7 +851,9 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `VideoLibrary` | `SubscriptionsFilled` / `SubscriptionsOutlined` |
 | `ViewColumn` | `ViewColumnFilled` / `ViewColumnOutlined` |
 | `ViewList` | `ViewListFilled` / `ViewListOutlined` |
+| `ViewSidebar` | `SidebarOpenFilled` / `SidebarOpenOutlined` |
 | `ViewWeek` | `ViewColumnFilled` / `ViewColumnOutlined` |
+| `Villa` | `CottageFilled` / `CottageOutlined` |
 | `Visibility` | `VisibilityFilled` / `VisibilityOutlined` |
 | `VisibilityOff` | `VisibilityOffFilled` / `VisibilityOffOutlined` |
 | `Voicemail` | `VoicemailFilled` / `VoicemailOutlined` |
@@ -838,6 +867,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Warning` | `WarningFilled` / `WarningOutlined` |
 | `WarningAmber` | `WarningFilled` / `WarningOutlined` |
 | `WaterDrop` | `WaterDropFilled` / `WaterDropOutlined` |
+| `WaterfallChart` | `WaterfallChartFilled` / `WaterfallChartOutlined` |
 | `WbSunny` | `SunFilled` / `SunOutlined` |
 | `Webhook` | `WebhookFilled` / `WebhookOutlined` |
 | `Weekend` | `ChairFilled` / `ChairOutlined` |
@@ -850,6 +880,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `WorkHistory` | `WorkHistoryFilled` / `WorkHistoryOutlined` |
 | `WorkOutline` | `WorkFilled` / `WorkOutlined` |
 | `WorkspacePremium` | `BadgeFilled` / `BadgeOutlined` |
+| `Workspaces` | `RowGroupFilled` / `RowGroupOutlined` |
 | `ZoomIn` | `ZoomIn` |
 | `ZoomOut` | `ZoomOut` |
 

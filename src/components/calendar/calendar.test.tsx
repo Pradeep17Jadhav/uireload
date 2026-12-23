@@ -203,4 +203,31 @@ describe("Calendar with more than one day", () => {
     );
     expect(screen.queryByRole("list")).toBeNull();
   });
+
+  it("draws something in each day, and after each week", () => {
+    const renderWeek = vi.fn(({ start, end }: { start: string; end: string }) => `${start} ${end}`);
+    render(
+      <Calendar
+        layout="board"
+        locale="en-GB"
+        weekStartsOn={1}
+        defaultValue="2026-03-07"
+        renderDay={(date) => (date === "2026-03-10" ? "€20" : null)}
+        renderWeek={renderWeek}
+        weekLabel="Total"
+      />
+    );
+    expect(day(/, 10 March 2026/)).toHaveAccessibleDescription("€20");
+    expect(day(/, 11 March 2026/)).not.toHaveAccessibleDescription();
+    expect(screen.getByRole("columnheader", { name: "Total" })).toBeInTheDocument();
+    expect(screen.getByText("2026-03-09 2026-03-15")).toBeInTheDocument();
+  });
+
+  it("says when another month comes into view", async () => {
+    const onMonthChange = vi.fn();
+    render(<Calendar locale="en-GB" defaultValue="2026-03-07" onMonthChange={onMonthChange} />);
+    expect(onMonthChange).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: /next month/i }));
+    expect(onMonthChange).toHaveBeenCalledExactlyOnceWith("2026-04-01");
+  });
 });

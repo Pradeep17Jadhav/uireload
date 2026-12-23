@@ -491,6 +491,9 @@ leaves it to the application. A named breakpoint sits between them: no measuring
 right. The button follows the APG disclosure pattern for navigation. `linkComponent` stands in for
 `component` on the MUI link parts, once for the bar instead of per item.
 
+`items` inside an item (0.8.0): `subItems` in `@ui5/webcomponents-fiori/dist/SideNavigationItem.d.ts`, one level deep as
+there. The panel follows the APG example of a disclosure navigation menu, without its optional arrow keys.
+
 ### Menu - `src/components/menu/`
 
 | Concern               | Source                                                                                                                            |
@@ -850,6 +853,7 @@ reader the position and the count; the explicit attributes would say it twice.
 | Range             | `@ui5/webcomponents/dist/DatePicker.d.ts` — `minDate`, `maxDate`                                 |
 | Week start        | `Intl.Locale` week info; UI5 `firstDayOfWeek` (concept)                                          |
 | Keyboard and ARIA | WAI-ARIA APG date picker dialog: grid, roving tab stop, Page keys                                |
+| Content of a day  | `antd/es/calendar/generateCalendar.d.ts` - `cellRender`, `fullscreen`                            |
 
 ### DateField - `src/components/date-field/`
 
@@ -1342,6 +1346,32 @@ How results are ranked, the lists inside lists and `recent` are our own.
 
 The curve is a monotone cubic, written from the published method, so it never passes the values it joins.
 
+### TrendValue - `src/components/trend-value/`
+
+| Choice         | Source                                                       |
+| -------------- | ------------------------------------------------------------ |
+| What it is for | Two finance apps that will use this library write it by hand |
+
+The signs, the words that are read and the rounding are our own.
+
+### Meter - `src/components/meter/`
+
+| Choice          | Source                                                                                                                       |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Role and values | WAI-ARIA APG, meter                                                                                                          |
+| Gauge           | `@mui/x-charts/Gauge/Gauge.d.ts`, `GaugeReferenceArc.d.ts`, `GaugeValueArc.d.ts`: an arc for the scale and one for the value |
+
+The zones, the target and the marker are our own.
+
+### CalendarHeatmap - `src/components/calendar-heatmap/`
+
+| Choice                  | Source                                                       |
+| ----------------------- | ------------------------------------------------------------ |
+| What it is for          | Two finance apps that will use this library write it by hand |
+| One stop and arrow keys | WAI-ARIA APG, roving focus in a grid                         |
+
+The layout by weeks is a common pattern of the web. The scales and the summary are our own.
+
 ## Secondary components
 
 Built from primary components, so most behaviour is already covered above. These entries cover the API of the
@@ -1391,11 +1421,12 @@ Rejected: wrapping the content in the control. Its name becomes every word on th
 
 ### FilterBar - `src/components/filter-bar/`
 
-| Choice          | Source                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------- |
-| Search field    | `@ui5/webcomponents-fiori/dist/SearchField.d.ts` - `value`, `placeholder`, `accessibleName` |
-| Categories      | `@ui5/webcomponents/dist/SegmentedButton.d.ts` - `selectionMode`, `selection-change`        |
-| Ends of the bar | `@ui5/webcomponents/dist/Bar.d.ts` - `startContent`, `endContent`                           |
+| Choice           | Source                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| Search field     | `@ui5/webcomponents-fiori/dist/SearchField.d.ts` - `value`, `placeholder`, `accessibleName` |
+| Categories       | `@ui5/webcomponents/dist/SegmentedButton.d.ts` - `selectionMode`, `selection-change`        |
+| Ends of the bar  | `@ui5/webcomponents/dist/Bar.d.ts` - `startContent`, `endContent`                           |
+| Panel of filters | WAI-ARIA APG, dialog, as `Popover`                                                          |
 
 ### CheckList - `src/components/check-list/`
 
@@ -1429,14 +1460,23 @@ The trend and the supporting figures are our own.
 
 ### DataTable - `src/components/data-table/`
 
-| Choice    | Source                                                                                                                                                                          |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pages     | `@mui/material/TablePagination/TablePagination.d.ts` - `count`, `page`, `rowsPerPage`, `rowsPerPageOptions`, `labelDisplayedRows`                                               |
-| Sorting   | `@mui/material/TableSortLabel/TableSortLabel.d.ts` - `active`, `direction`; `@ui5/webcomponents/dist/TableHeaderCell.d.ts` - `sortIndicator`, `width`, `minWidth`, `importance` |
-| Selection | `@ui5/webcomponents/dist/TableSelectionMulti.d.ts` - `selected`, `headerSelector`                                                                                               |
-| States    | `@ui5/webcomponents/dist/Table.d.ts` - `noDataText`, `loading`, `alternateRowColors`, `row-click`                                                                               |
+| Choice                 | Source                                                                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pages                  | `@mui/material/TablePagination/TablePagination.d.ts` - `count`, `page`, `rowsPerPage`, `rowsPerPageOptions`, `labelDisplayedRows`                                               |
+| Sorting                | `@mui/material/TableSortLabel/TableSortLabel.d.ts` - `active`, `direction`; `@ui5/webcomponents/dist/TableHeaderCell.d.ts` - `sortIndicator`, `width`, `minWidth`, `importance` |
+| Selection              | `@ui5/webcomponents/dist/TableSelectionMulti.d.ts` - `selected`, `headerSelector`                                                                                               |
+| States                 | `@ui5/webcomponents/dist/Table.d.ts` - `noDataText`, `loading`, `alternateRowColors`, `row-click`                                                                               |
+| Search and filters     | `@mui/x-data-grid/models/gridFilterModel.d.ts` - `quickFilterValues`; `gridFilterOperator.d.ts` - one list of operators for each type                                           |
+| Editing                | `@mui/x-data-grid/models/props/DataGridProps.d.ts` - `processRowUpdate`: a promise, and going back when it fails                                                                |
+| Headings over headings | `@mui/x-data-grid/models/gridColumnGrouping.d.ts`                                                                                                                               |
+| Saved views            | `@mui/x-data-grid/hooks/features/statePersistence/` - the idea of one object to save                                                                                            |
+| Keys in cells          | WAI-ARIA APG, grid pattern, data grid; `aria-rowcount`, `aria-rowindex`                                                                                                         |
+| Row actions            | `@ui5/webcomponents/dist/Table.d.ts` - `rowActionCount`                                                                                                                         |
+| CSV                    | RFC 4180; OWASP, CSV injection                                                                                                                                                  |
 
-Neither installed package has this component: they have the parts. A native table is kept, and not the ARIA grid of library B.
+The two kits have the parts of a table and not the table. The grid package was read for 0.8.0, for its API only. Its groups,
+rows in rows and pinned columns are in a paid package that was not read: those are our own. The table stays a native
+one, and becomes an ARIA grid only when its cells can be reached.
 
 ### EmptyState - `src/components/empty-state/`
 
@@ -1489,6 +1529,33 @@ The strength, the rules, the Caps Lock hint and hiding again are our own.
 | The message | As `EmptyState`; WAI-ARIA, `alert`                                      |
 
 `resetKeys`, the three displays and the details are our own.
+
+### BarList - `src/components/bar-list/`
+
+| Choice             | Source                                                       |
+| ------------------ | ------------------------------------------------------------ |
+| What it is for     | Two finance apps that will use this library write it by hand |
+| Limit and the rest | As `List` and `ExpandableText`                               |
+
+Drawn with our own list and text.
+
+### RecordCard - `src/components/record-card/`
+
+| Choice                   | Source                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Header, content, actions | `@mui/material/CardHeader/CardHeader.d.ts` - `avatar`, `title`, `subheader`, `action` |
+| One target               | As `ActionCard`                                                                       |
+
+The figure, the facts and the checkbox are our own.
+
+### PeriodNavigator - `src/components/period-navigator/`
+
+| Choice           | Source                                                       |
+| ---------------- | ------------------------------------------------------------ |
+| What it is for   | Two finance apps that will use this library write it by hand |
+| Writing a period | ECMA-402, `Intl.DateTimeFormat.prototype.formatRange`        |
+
+The units and the callbacks are our own.
 
 ### KeyValueList - `src/components/key-value-list/`
 

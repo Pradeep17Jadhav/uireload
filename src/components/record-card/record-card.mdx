@@ -1,0 +1,120 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as RecordCardStories from "./record-card.stories";
+
+<Meta of={RecordCardStories} />
+
+# RecordCard
+
+```tsx
+import { RecordCard } from "uireload/components/record-card";
+```
+
+A card for one record: its name, the figure that matters most, and facts about it.
+
+A secondary component, built on `Tile`, `Text`, `Link`, `Checkbox` and `Skeleton`.
+
+## Usage
+
+```tsx
+<RecordCard
+  title="Everyday account"
+  subtitle="Ends in 4821"
+  value="€3,240.50"
+  valueLabel="Balance"
+  items={[
+    { label: "Opened", value: "12 Mar 2024" },
+    { label: "Interest", value: "1.2%" },
+  ]}
+  href="/accounts/4821"
+/>
+```
+
+- For records people compare in a grid: accounts, customers, products. For many of them with the same facts, use a `DataTable`.
+- `leading`, `status` and `actions` are for an `Avatar`, a `Chip` and a menu button in the header.
+- `href` or `onClick` makes the whole card one target. Buttons in it keep working by themselves.
+- `selected` with `onSelectedChange` adds a checkbox.
+- `children` go under the facts, such as a `Meter`, and `footer` under a line at the end.
+- `loading` keeps the shape of the card with placeholders.
+
+## Examples
+
+### Default
+
+A name, the figure that matters, and facts.
+
+<Canvas of={RecordCardStories.Default} />
+
+### Full
+
+A picture, a state, a menu button, more content and a footer.
+
+<Canvas of={RecordCardStories.Full} />
+
+### Clickable
+
+`href` or `onClick` makes the whole card one target. The controls in it keep working.
+
+<Canvas of={RecordCardStories.Clickable} />
+
+### Selectable
+
+`selected` adds a checkbox.
+
+<Canvas of={RecordCardStories.Selectable} />
+
+### Loading
+
+While it loads it keeps its shape.
+
+<Canvas of={RecordCardStories.Loading} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={RecordCardStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={RecordCardStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` goes to the checkbox, the title when it opens something, and the controls in the card.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-record-card`
+- `.uir-record-card__header`
+- `.uir-record-card__checkbox`
+- `.uir-record-card__leading`
+- `.uir-record-card__heading`
+- `.uir-record-card__title`
+- `.uir-record-card__link`
+- `.uir-record-card__subtitle`
+- `.uir-record-card__status`
+- `.uir-record-card__actions`
+- `.uir-record-card__value`
+- `.uir-record-card__value-label`
+- `.uir-record-card__figure`
+- `.uir-record-card__items`
+- `.uir-record-card__item`
+- `.uir-record-card__content`
+- `.uir-record-card__footer`
+- `.uir-record-card__body`
+
+`classNames` has a key for each of these parts: `root`, `body`, `header`, `leading`, `heading`, `title`, `subtitle`, `status`, `value`, `items`, `item`, `content`, `actions`, `footer`.
+
+State is exposed as `data-pressable`, `data-selected`, `data-size`.
+
+Set these on the component or any ancestor: `--uir-record-card-gap`, `--uir-record-card-hover-border`, `--uir-record-card-value-size`.
+
+## Accessibility
+
+- It is an `article` with the title as a heading. Pick its rank with `titleAs`.
+- The facts are a `dl`, so each value is read with its name.
+- The checkbox is named after the record: "Select Everyday account". Pass `textValue` when `title` is not text.

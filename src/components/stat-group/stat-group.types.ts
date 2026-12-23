@@ -14,10 +14,19 @@ export interface StatGroupItem {
   description?: ReactNode | undefined;
   /** A decorative icon before the figure. Hidden from assistive technology. */
   icon?: ReactNode | undefined;
+  /** How much it changed, in percent. Drawn as a `TrendValue`. For anything else, pass a node. */
+  trend?: ReactNode | undefined;
+  /** Down is the good way for `trend`, as for costs. @default false */
+  lowerIsBetter?: boolean | undefined;
+  /** A small chart under the figure, such as a `Sparkline`. */
+  chart?: ReactNode | undefined;
+  /** Colour of this figure, instead of the group's. */
+  tone?: Tone | undefined;
 }
 
 /** Inner parts of a stat group, for `classNames`. */
-export type StatGroupPart = "root" | "list" | "item" | "value" | "label" | "description" | "icon";
+export type StatGroupPart =
+  "root" | "list" | "item" | "value" | "label" | "description" | "icon" | "trend" | "chart";
 
 export interface StatGroupOwnProps {
   /** The figures, in reading order. */
@@ -41,6 +50,10 @@ export interface StatGroupOwnProps {
   size?: Size | undefined;
   /** Colour of the figures. `neutral` is the text colour. @default "neutral" */
   tone?: Tone | undefined;
+  /** Shows placeholders in place of the figures. @default false */
+  loading?: boolean | undefined;
+  /** Locale for writing `trend`. The browser's by default. */
+  locale?: string | undefined;
   /** Extra class names per inner part. */
   classNames?: PartClassNames<StatGroupPart> | undefined;
   /** Forwarded to the root element. */

@@ -1,11 +1,13 @@
 /**
- * StatGroup: a strip of short figures, each with a label. Built on `Tile` and `Text`.
+ * StatGroup: a strip of short figures, each with a label. Built on `Tile`, `Text`, `TrendValue` and `Skeleton`.
  */
 
 import { forwardRef } from "react";
 import { cx, isRenderable, useDefaultProps } from "../../internal";
+import { Skeleton } from "../skeleton";
 import { Text } from "../text";
 import { Tile } from "../tile";
+import { TrendValue } from "../trend-value";
 import type { StatGroupProps } from "./stat-group.types";
 
 /** One row up to four, then rows of three or four, whichever leaves fewer gaps. */
@@ -42,6 +44,8 @@ export const StatGroup = forwardRef<HTMLElement, StatGroupProps>(function StatGr
     align = "center",
     size = "md",
     tone = "neutral",
+    loading = false,
+    locale,
     className,
     classNames,
     ...rest
@@ -58,10 +62,15 @@ export const StatGroup = forwardRef<HTMLElement, StatGroupProps>(function StatGr
       data-columns={columns}
       data-align={align}
       data-size={size}
+      aria-busy={loading || undefined}
     >
       <dl className={cx("uir-stat-group__list", classNames?.list)}>
         {items.map((item, index) => (
-          <div key={item.id ?? index} className={cx("uir-stat-group__item", classNames?.item)}>
+          <div
+            key={item.id ?? index}
+            className={cx("uir-stat-group__item", classNames?.item)}
+            data-tone={item.tone}
+          >
             {/* The term comes first in the source, as a definition list needs; CSS shows it second. */}
             <Text as="dt" tone="muted" className={cx("uir-stat-group__label", classNames?.label)}>
               {item.label}
@@ -72,7 +81,20 @@ export const StatGroup = forwardRef<HTMLElement, StatGroupProps>(function StatGr
                   {item.icon}
                 </span>
               ) : null}
-              {item.value}
+              {loading ? <Skeleton width="4ch" /> : item.value}
+              {isRenderable(item.trend) && !loading ? (
+                <span className={cx("uir-stat-group__trend", classNames?.trend)}>
+                  {typeof item.trend === "number" ? (
+                    <TrendValue
+                      value={item.trend}
+                      lowerIsBetter={item.lowerIsBetter}
+                      locale={locale}
+                    />
+                  ) : (
+                    item.trend
+                  )}
+                </span>
+              ) : null}
             </Text>
             {isRenderable(item.description) ? (
               <Text
@@ -82,6 +104,9 @@ export const StatGroup = forwardRef<HTMLElement, StatGroupProps>(function StatGr
               >
                 {item.description}
               </Text>
+            ) : null}
+            {isRenderable(item.chart) && !loading ? (
+              <dd className={cx("uir-stat-group__chart", classNames?.chart)}>{item.chart}</dd>
             ) : null}
           </div>
         ))}

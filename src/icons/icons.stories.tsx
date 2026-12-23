@@ -57,17 +57,17 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Trading and charts",
     match:
-      /Chart|Analytics|Insights|AutoGraph|QueryStats|Trend|Fib|ParallelChannel|Position|^Ray$|Polyline|Line$|Crosshair|Watchlist|^Target$|Magnet|ShapeRectangle|^Indicator$/,
+      /Chart|Analytics|Insights|AutoGraph|QueryStats|Trend|Fib|ParallelChannel|Position|^Ray$|Polyline|Line$|Crosshair|Watchlist|^Target$|Magnet|ShapeRectangle|^Indicator$|^Gauge$/,
   },
   {
     title: "Finance and commerce",
     match:
-      /Money|Bank|Banknotes|Cash|Coin|Currency|CreditCard|Contactless|Wallet|PiggyBank|Percent|PriceChange|Receipt|Cart|ShoppingBag|Storefront|^Tag$|Gift|Ticket|Calculator|Diamond|Business|^Work|Handshake|Gavel|Subscriptions|Delivery|Truck/,
+      /Money|Bank|Banknotes|Cash|Coin|Currency|CreditCard|Contactless|Wallet|PiggyBank|Percent|PriceChange|Receipt|Cart|ShoppingBag|Storefront|^Tag$|Gift|Ticket|Calculator|Diamond|Business|^Work|Handshake|Gavel|Subscriptions|Delivery|Truck|^Scales$|HandCoin/,
   },
   {
     title: "Arrows and navigation",
     match:
-      /^Arrow|^Chevron|Page$|^Menu|^More(Horiz|Vert)$|^Home$|^Apps$|^Grid|Explore|^Return$|^Forward$|^Reply|Swap|CompareArrows|ExternalLink|Fullscreen|Full$|Log(in|out)|^Redo$|^Undo$|Refresh|^Sync$|^Repeat$|^Replay$|^Sort|DragHandle|Cursor|Pointer/,
+      /^Arrow|^Chevron|Page$|^Menu|^More(Horiz|Vert)$|^Home$|^Apps$|^Grid|Explore|^Return$|^Forward$|^Reply|Swap|CompareArrows|ExternalLink|Fullscreen|Full$|Log(in|out)|^Redo$|^Undo$|Refresh|^Sync$|^Repeat$|^Replay$|^Sort|DragHandle|Cursor|Pointer|^Sidebar/,
   },
   {
     title: "Actions and editing",
@@ -82,7 +82,7 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Files and data",
     match:
-      /File|Folder|Article|^Book|Journal|^Note$|Drafts|Inbox|Database|^Data|^Dns$|^Table$|Schema|^Code|Terminal|Webhook|Functions|Cloud|SdCard|^Usb$|^Image$|Layers|^View|Checklist|FactCheck|Dashboard|^Lan$|Copyright|QrCode|Barcode/,
+      /File|Folder|Article|^Book|Journal|^Note$|Drafts|Inbox|Database|^Data|^Dns$|^Table$|Schema|^Code|Terminal|Webhook|Functions|Cloud|SdCard|^Usb$|^Image$|Layers|^View|^Row|^Column|ListTree|^Diff$|^Stamp$|Newspaper|Checklist|FactCheck|Dashboard|^Lan$|Copyright|QrCode|Barcode/,
   },
   {
     title: "Communication and people",
@@ -92,7 +92,7 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Media and devices",
     match:
-      /^Play$|^Pause$|^Stop$|^Skip|^Fast|Music|Album|Movie|^Video$|Camera|^Mic|^Mute$|Volume|Headphones|^Tv$|^Cast$|ScreenShare|Computer|Laptop|Smartphone|Devices|Keyboard|Mouse|Battery|Bluetooth|Wifi|^Power$|Bolt|Vibration|Robot|AISparkle|^Chrome$|^UIReloadLogo$/,
+      /^Play(Circle)?$|^Pause$|^Stop$|^Skip|^Step|^Fast|Music|Album|Movie|^Video$|Camera|^Mic|^Mute$|Volume|Headphones|^Tv$|^Cast$|ScreenShare|Computer|Laptop|Smartphone|Devices|Keyboard|Mouse|Battery|Bluetooth|Wifi|^Power$|Bolt|Vibration|Robot|AISparkle|^Chrome$|^UIReloadLogo$/,
   },
 ];
 

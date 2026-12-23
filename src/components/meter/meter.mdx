@@ -1,0 +1,119 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as MeterStories from "./meter.stories";
+
+<Meta of={MeterStories} />
+
+# Meter
+
+```tsx
+import { Meter } from "uireload/components/meter";
+```
+
+Where a value lies on a scale with a start and an end: storage used, a score, a price between its lowest and highest.
+
+## Usage
+
+```tsx
+<Meter
+  label="Storage"
+  value={72}
+  formatValue={(value) => `${value} GB`}
+  zones={[
+    { upTo: 60, tone: "success", label: "Healthy" },
+    { upTo: 85, tone: "warning", label: "Nearly full" },
+    { upTo: 100, tone: "danger", label: "Full" },
+  ]}
+/>
+```
+
+- For a level that goes up and down. A task that moves to its end is a `Loader` or a `ProgressRing`, and parts of a whole are a `BreakdownBar`.
+- `variant="marker"` puts a mark on the whole scale instead of filling it, and `gauge` draws half a circle.
+- `zones` give parts of the scale a colour, and the value takes the colour of the part it is in. Give each a `label`, or its meaning is in the colour only.
+- `target` draws a line at a goal or a limit. `targetLabel` says what it is.
+- `showRange` writes the start and the end of the scale under it.
+- A value outside the scale is drawn at its end, and still written as it is.
+
+## Examples
+
+### Default
+
+A level on a scale from 0 to 100.
+
+<Canvas of={MeterStories.Default} />
+
+### Zones
+
+`zones` colour the parts of the scale, and say what each one means.
+
+<Canvas of={MeterStories.Zones} />
+
+### Marker
+
+A mark on the whole scale, here for a price between its lowest and highest.
+
+<Canvas of={MeterStories.Marker} />
+
+### Gauge
+
+Half a circle, for a dashboard.
+
+<Canvas of={MeterStories.Gauge} />
+
+### Target
+
+`target` draws a line, such as a goal or a limit.
+
+<Canvas of={MeterStories.Target} />
+
+### Sizes
+
+Three sizes.
+
+<Canvas of={MeterStories.Sizes} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={MeterStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={MeterStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None. It cannot be changed by the user. Use a `Slider` for that.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-meter__label`
+- `.uir-meter__value`
+- `.uir-meter`
+- `.uir-meter__header`
+- `.uir-meter__track`
+- `.uir-meter__gauge`
+- `.uir-meter__arc`
+- `.uir-meter__arc-value`
+- `.uir-meter__gauge-target`
+- `.uir-meter__zone`
+- `.uir-meter__fill`
+- `.uir-meter__marker`
+- `.uir-meter__target`
+- `.uir-meter__range`
+- `.uir-meter__caption`
+
+`classNames` has a key for each of these parts: `root`, `header`, `label`, `value`, `track`, `zone`, `fill`, `marker`, `target`, `range`, `caption`.
+
+State is exposed as `data-empty`, `data-last`, `data-size`, `data-tone`, `data-variant`, `data-zoned`.
+
+Set these on the component or any ancestor: `--uir-meter-color`, `--uir-meter-gauge-width`, `--uir-meter-height`, `--uir-meter-marker-ring`, `--uir-meter-track`, `--uir-meter-zone-opacity`.
+
+## Accessibility
+
+- It has the role `meter`, with its name, limits and value.
+- The words of the value have the zone and the target in them: "72 GB, Nearly full, Limit: 90 GB".

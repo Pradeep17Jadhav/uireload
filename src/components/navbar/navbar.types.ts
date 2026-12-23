@@ -49,8 +49,17 @@ export interface NavbarItem {
   /** Leading adornment. Give it an `aria-hidden` icon — `label` is the name. */
   icon?: ReactNode | undefined;
 
-  /** Secondary text, for a vertical bar where there is room for it. */
+  /** Secondary text, for a vertical bar where there is room for it, and for the items inside another. */
   description?: ReactNode | undefined;
+
+  /**
+   * Destinations inside this one, one level deep. The item becomes a button that opens a panel with them. It
+   * needs no `href` of its own: put the page it stands for first.
+   */
+  items?: readonly NavbarItem[] | undefined;
+
+  /** Columns of that panel, where there is room. @default 1 */
+  columns?: 1 | 2 | 3 | undefined;
 }
 
 /** Inner parts of a navbar, for `classNames`: each takes a class next to the stable `uir-navbar__<part>` one. */
@@ -58,6 +67,7 @@ export type NavbarPart =
   | "root"
   | "actions"
   | "brand"
+  | "caret"
   | "description"
   | "icon"
   | "item"
@@ -65,6 +75,7 @@ export type NavbarPart =
   | "link"
   | "list"
   | "panel"
+  | "submenu"
   | "toggle";
 
 export interface NavbarOwnProps {

@@ -7,6 +7,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-23
+
+0.8.0 brings 25 new components, advanced tables, and the rest of the icons that dashboards and finance apps need.
+
 ### Added
 
 - **14 new components:**
@@ -23,8 +27,27 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - `CommandPalette` searches pages and actions with Ctrl or Command and K, with lists inside lists.
   - `Sparkline` draws a tiny line, area or bars for cards and table cells.
   - `ErrorBoundary` shows a message and "Try again" where one part of a page crashed.
-- **`DataTable`:** filters in the headings with `filter`, more rows with `onLoadMore`, columns people can hide with
-  `columnMenu`, and pull wider with `resizableColumns`.
+- **6 more, for dashboards and finance:**
+  - `TrendValue` shows how much a number went up or down, `Meter` where a value lies on a scale, as a bar, a mark or a
+    gauge, and `CalendarHeatmap` a year of days by their colour.
+  - `BarList` compares amounts, `RecordCard` shows one record, and `PeriodNavigator` goes from one period to the next.
+- **`DataTable` for apps that live in their tables.** All of it is off until you ask for it:
+  - Finding: filters in the headings with `filter`, a choice of how to compare with `filterOperators`, `searchable`, and
+    several sorted columns with `multiSort`.
+  - Groups with `groupBy`, with sums and averages from `aggregate`, and rows in rows with `getSubRows`.
+  - Editing in the cells with `editable` and `onCellEdit`, with checks, saving and failing. `cellNavigation` moves with
+    the arrow keys.
+  - Columns to pin, hide, resize and group under one heading, with a menu in each heading (`pinnedColumns`,
+    `columnMenu`, `resizableColumns`, `columnGroups`, `headerMenu`).
+  - `onViewChange` and `view` save all of that and bring it back.
+  - `virtualized` for thousands of rows, `onLoadMore`, `rowActions`, a CSV file with `exportFileName`, a choice of row
+    height with `sizeMenu`, selecting a stretch with Shift, and `narrowColumns="cards"` for phones.
+- **31 icons,** for tables, charts, players and money, such as `ColumnPinStart`, `RowGroup`, `HeatmapChart`, `Gauge` and
+  `Stamp`.
+- **`Navbar`:** `items` inside an item, in a panel with up to three columns, or in place in a vertical bar.
+- **`FilterBar`:** `filters` in a panel, with the number that is set and a reset.
+- **`StatGroup`:** `trend`, `chart` and `tone` for each figure, and `loading`.
+- **`Calendar`:** `renderDay` and `renderWeek` put your own content in it, and `layout="board"` fills the page.
 - **`Calendar`:** several days or a period with `selectionMode`, and more than one month with `months`.
 - **`marks` on `Calendar`, `DateField`, `DateTimeField` and `DateRangeField`:** days with a dot, a colour or a ring, and a
   legend.
@@ -70,6 +93,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **A click in a menu that was opened from a row of a `DataTable`** no longer counts as a click on the row.
 - **`Checkbox` in a form that is reset:** with `checked` set by you, it shows the latest value.
 - **`required` on `Select`:** a form is no longer sent without a choice.
 - **Strings that could not be translated:** every built-in string now goes through `messages`.

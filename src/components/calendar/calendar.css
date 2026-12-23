@@ -286,6 +286,70 @@
     border-start-end-radius: var(--uir-calendar-radius, var(--uir-radius-md));
   }
 
+  /* ---- Something in each day, and a board of them ---- */
+
+  .uir-calendar__day:has(.uir-calendar__content) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-2);
+    justify-content: center;
+  }
+
+  .uir-calendar__content {
+    display: block;
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height-tight);
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .uir-calendar__week {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    padding-inline-start: var(--uir-space-8);
+    text-align: end;
+    unicode-bidi: plaintext;
+  }
+
+  .uir-calendar[data-layout="board"] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-calendar[data-layout="board"] .uir-calendar__grid {
+    border-collapse: separate;
+    border-spacing: var(--uir-calendar-board-gap, var(--uir-space-4));
+    inline-size: 100%;
+    table-layout: fixed;
+  }
+
+  .uir-calendar[data-layout="board"] .uir-calendar__day {
+    align-items: stretch;
+    background-color: var(--uir-calendar-board-fill, var(--uir-surface-raised));
+    block-size: auto;
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-4);
+    inline-size: 100%;
+    justify-content: flex-start;
+    min-block-size: var(--uir-calendar-board-height, calc(var(--uir-space-40) * 2));
+    padding: var(--uir-space-6);
+    text-align: start;
+  }
+
+  .uir-calendar[data-layout="board"] .uir-calendar__day[data-outside] {
+    background-color: transparent;
+  }
+
+  .uir-calendar[data-layout="board"] .uir-calendar__day[data-selected] {
+    background-color: var(--uir-primary-soft);
+    border-color: var(--uir-primary);
+    color: var(--uir-primary-on-soft);
+  }
+
   .uir-calendar__cells {
     display: grid;
     gap: var(--uir-space-6);

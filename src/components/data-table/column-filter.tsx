@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import {
+  capitalize,
   cx,
   foldText,
   formatDate,
@@ -18,10 +19,13 @@ import { NumberField } from "../number-field";
 import { Popover } from "../popover";
 import { RadioGroup } from "../radio-group";
 import { SearchField } from "../search-field";
+import { Select } from "../select";
 import { Textbox } from "../textbox";
-import { isRange, isSet } from "./filter";
+import { isCondition, isRange, isSet, needsValue } from "./filter";
 import type {
   DataTableColumn,
+  DataTableFilterCondition,
+  DataTableFilterOperator,
   DataTableFilterOption,
   DataTableFilterRange,
   DataTableFilterValue,
@@ -65,9 +69,69 @@ function Choices<Row>({ name, value, onChange, options }: FilterProps<Row>): Rea
   );
 }
 
+const TEXT_OPERATORS: readonly DataTableFilterOperator[] = [
+  "contains",
+  "notContains",
+  "equals",
+  "startsWith",
+  "endsWith",
+  "empty",
+  "notEmpty",
+];
+
+/** The ways to compare, over the field for what to compare with. */
+function Operators<Row>(props: FilterProps<Row>): ReactElement {
+  const { column, name, value, onChange, t } = props;
+  const isText = column.filter === "text";
+  const condition: DataTableFilterCondition | null =
+    value !== undefined && isCondition(value)
+      ? value
+      : isText
+        ? { operator: "contains", value: typeof value === "string" ? value : "" }
+        : null;
+  const operator = condition?.operator ?? "between";
+  return (
+    <>
+      <Select
+        size="sm"
+        fullWidth
+        aria-label={t("dataTable.operator", { column: name })}
+        options={(isText ? TEXT_OPERATORS : (["between", "empty", "notEmpty"] as const)).map(
+          (entry) => ({ value: entry, label: t(`dataTable.op${capitalize(entry)}`) })
+        )}
+        value={operator}
+        onValueChange={(next) =>
+          onChange(
+            next === "between"
+              ? undefined
+              : { operator: next as DataTableFilterOperator, value: condition?.value ?? "" }
+          )
+        }
+      />
+      {condition === null ? (
+        <Control {...props} column={{ ...column, filterOperators: false }} />
+      ) : needsValue(condition.operator) ? (
+        <Textbox
+          size="sm"
+          fullWidth
+          aria-label={name}
+          value={String(condition.value ?? "")}
+          onValueChange={(next) => onChange({ operator: condition.operator, value: next })}
+        />
+      ) : null}
+    </>
+  );
+}
+
 function Control<Row>(props: FilterProps<Row>): ReactNode {
   const { column, name, value, onChange, t, locale } = props;
   if (column.renderFilter !== undefined) return column.renderFilter({ value, onChange });
+  if (
+    column.filterOperators === true &&
+    (column.filter === "text" || column.filter === "number" || column.filter === "date")
+  ) {
+    return <Operators {...props} />;
+  }
   const range: DataTableFilterRange =
     value !== undefined && isRange(value) ? value : { from: undefined, to: undefined };
   switch (column.filter) {
@@ -202,6 +266,10 @@ export function wordsFor(
 ): string {
   if (typeof value === "string") return `“${value.trim()}”`;
   if (typeof value === "boolean") return t(value ? "dataTable.yes" : "dataTable.no");
+  if (isCondition(value)) {
+    const words = t(`dataTable.op${capitalize(value.operator)}`);
+    return needsValue(value.operator) ? `${words} “${String(value.value).trim()}”` : words;
+  }
   if (!isRange(value)) {
     const names = value.map(
       (entry) => options.find((option) => option.value === entry)?.label ?? entry

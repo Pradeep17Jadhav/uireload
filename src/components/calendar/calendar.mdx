@@ -19,6 +19,7 @@ Use `Calendar` when the date grid is part of the page. It is built on `Intl` wit
 - `showOutsideDays` defaults to `true` and fills the first and last weeks with neighbouring months' days. `autoFocus` defaults to `false` and focuses the current cell on mount.
 - `selectionMode="multiple"` chooses several days, with `dates` and `onDatesChange`, and at most `maxDates`. `selectionMode="range"` chooses a period with two presses, with `range` and `onRangeChange`. `months` shows more than one month side by side.
 - `marks` gives days that mean something a dot, a colour or a ring. A legend says what each mark means, and so does the name of the day. A mark can have a `note` for a single day.
+- `renderDay` draws something under the number of a day, such as its total, and `renderWeek` adds a column after the days. With `layout="board"` the calendar fills the page, with a box for each day. `onMonthChange` says which month to fetch.
 - Other `div` attributes are forwarded to the root.
 
 ## Examples
@@ -65,6 +66,12 @@ Keep the date in your own state with `value` and `onValueChange` when the rest o
 
 <Canvas of={CalendarStories.Period} />
 
+### Board
+
+`layout="board"` fills the page, `renderDay` puts something in each day, and `renderWeek` after each week.
+
+<Canvas of={CalendarStories.Board} />
+
 ## Props
 
 <ArgTypes of={CalendarStories} />
@@ -101,6 +108,8 @@ Stable classes and state attributes:
 .uir-calendar__cell            /* same attributes as a day */
 .uir-calendar__marks           /* the dots under a day; .uir-calendar__mark has data-tone */
 .uir-calendar__legend          /* .uir-calendar__legend-item, .uir-calendar__swatch */
+.uir-calendar__content         /* what renderDay draws */
+.uir-calendar__week            /* what renderWeek draws */
 .uir-calendar__footer
 ```
 
@@ -113,6 +122,7 @@ Tokens are read with fallbacks and never declared, so they can be set at any sco
 - `--uir-calendar-on-selected`
 - `--uir-calendar-today`
 - `--uir-calendar-radius`
+- `--uir-calendar-board-height`, `--uir-calendar-board-gap` and `--uir-calendar-board-fill`, with `layout="board"`
 
 ## Accessibility
 

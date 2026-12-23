@@ -8,6 +8,7 @@ import {
   type DataTableColumn,
   type DataTableProps,
   type DataTableSort,
+  type DataTableView,
 } from "uireload/components/data-table";
 import { EmptyState } from "uireload/components/empty-state";
 import { SearchField } from "uireload/components/search-field";
@@ -316,4 +317,277 @@ export const LoadMore: Story = {
       />
     );
   },
+};
+
+/* ---- Tables that people work in all day ------------------------------------------------------------- */
+
+interface Product {
+  id: string;
+  name: string;
+  brand: string;
+  category: string;
+  status: "Approved" | "In review" | "Draft";
+  price: number;
+  stock: number;
+  updated: string;
+  owner: string;
+}
+
+const KINDS = ["Lamp", "Chair", "Desk", "Shelf", "Rug", "Mirror", "Clock", "Bench"];
+const BRANDS = ["Aurora", "Boreal", "Cedar", "Dune"];
+const STAGES = ["Approved", "In review", "Draft"] as const;
+const STAGE_TONE = { Approved: "success", "In review": "info", Draft: "neutral" } as const;
+
+const makeProducts = (length: number): Product[] =>
+  Array.from({ length }, (_, index) => ({
+    id: `P-${1000 + index}`,
+    name: `${BRANDS[(index * 3) % 4]} ${KINDS[index % 8]} ${index + 1}`,
+    brand: BRANDS[(index * 3) % 4] as string,
+    category: index % 3 === 0 ? "Office" : index % 3 === 1 ? "Living room" : "Garden",
+    status: STAGES[(index * 5) % 3] as Product["status"],
+    price: 900 + ((index * 613) % 7200),
+    stock: (index * 37) % 140,
+    updated: new Date(Date.UTC(2026, 2, 28 - (index % 27))).toISOString().slice(0, 10),
+    owner: NAMES[index % 6] as string,
+  }));
+
+const PRODUCT_COLUMNS: DataTableColumn<Product>[] = [
+  { id: "name", header: "Product", sortable: true, filter: "text", editable: true, minWidth: 200 },
+  {
+    id: "brand",
+    header: "Brand",
+    sortable: true,
+    groupable: true,
+    filter: "select",
+    minWidth: 110,
+  },
+  {
+    id: "category",
+    header: "Category",
+    sortable: true,
+    groupable: true,
+    editable: true,
+    filter: "select",
+    minWidth: 130,
+  },
+  {
+    id: "status",
+    header: "Status",
+    sortable: true,
+    groupable: true,
+    filter: "select",
+    editable: true,
+    minWidth: 120,
+    cell: (product) => (
+      <Chip size="sm" tone={STAGE_TONE[product.status]}>
+        {product.status}
+      </Chip>
+    ),
+  },
+  {
+    id: "price",
+    header: "Price",
+    align: "end",
+    sortable: true,
+    filter: "number",
+    filterOperators: true,
+    editable: true,
+    aggregate: "average",
+    minWidth: 110,
+    validate: (value) =>
+      typeof value === "number" && value > 0 ? null : "The price has to be more than 0",
+  },
+  {
+    id: "stock",
+    header: "Stock",
+    align: "end",
+    sortable: true,
+    filter: "number",
+    editable: true,
+    aggregate: "sum",
+    minWidth: 100,
+  },
+  {
+    id: "updated",
+    header: "Updated",
+    sortable: true,
+    filter: "date",
+    editable: true,
+    minWidth: 130,
+  },
+  { id: "owner", header: "Owner", sortable: true, groupable: true, minWidth: 140 },
+];
+
+function ProductTable({
+  count = 40,
+  ...props
+}: Partial<DataTableProps<Product>> & { count?: number }) {
+  const [rows, setRows] = useState(() => makeProducts(count));
+  return (
+    <DataTable<Product>
+      title="Products"
+      columns={PRODUCT_COLUMNS}
+      rows={rows}
+      locale="en-IN"
+      onCellEdit={({ rowId, columnId, value }) =>
+        setRows((all) => all.map((row) => (row.id === rowId ? { ...row, [columnId]: value } : row)))
+      }
+      {...props}
+    />
+  );
+}
+
+/** Everything a master data app asks for in one table: search, saved views, groups, pinned columns, editing, a menu for each row and heading, and a file to download. */
+export const Workbench: Story = {
+  render: function Workbench() {
+    const [view, setView] = useState<DataTableView>({
+      pinnedColumns: { start: ["name"] },
+      pageSize: 10,
+      sorts: [{ id: "price", direction: "desc" }],
+    });
+    return (
+      <ProductTable
+        view={view}
+        onViewChange={setView}
+        searchable
+        multiSort
+        headerMenu
+        columnMenu
+        sizeMenu
+        resizableColumns
+        exportFileName="products"
+        selectionMode="multiple"
+        selectionActions={<Button size="sm">Approve</Button>}
+        pageSizeOptions={[10, 20, 40]}
+        rowActions={(product) => [
+          { id: "open", label: "Open" },
+          { id: "copy", label: "Duplicate" },
+          { type: "separator" },
+          { id: "delete", label: "Delete", disabled: product.status === "Approved" },
+        ]}
+      />
+    );
+  },
+};
+
+/** Rows with equal values under one line, which counts them and sums them up. Groups go inside groups. */
+export const Grouped: Story = {
+  render: () => (
+    <ProductTable
+      count={18}
+      defaultGroupBy={["brand", "status"]}
+      headerMenu
+      selectionMode="multiple"
+      onCellEdit={undefined}
+    />
+  ),
+};
+
+/** Click a cell twice, or press Enter on it, or start typing. Enter saves and goes down, Tab goes on, and Escape leaves it. A price of 0 is refused. */
+export const Editing: Story = {
+  render: () => <ProductTable count={8} title="Click a cell twice to change it" />,
+};
+
+interface Folder {
+  id: string;
+  name: string;
+  records: number;
+  steward: string;
+  inside?: Folder[];
+}
+
+const DOMAINS: Folder[] = [
+  {
+    id: "customer",
+    name: "Customer",
+    records: 48210,
+    steward: "Asha Rao",
+    inside: [
+      {
+        id: "person",
+        name: "Person",
+        records: 31880,
+        steward: "Mei Tanaka",
+        inside: [
+          { id: "address", name: "Address", records: 40112, steward: "Tom Okafor" },
+          { id: "consent", name: "Consent", records: 29004, steward: "Mei Tanaka" },
+        ],
+      },
+      { id: "company", name: "Company", records: 16330, steward: "Lena Fischer" },
+    ],
+  },
+  {
+    id: "product",
+    name: "Product",
+    records: 9120,
+    steward: "Vikram Shah",
+    inside: [{ id: "material", name: "Material", records: 780, steward: "Vikram Shah" }],
+  },
+  { id: "supplier", name: "Supplier", records: 1260, steward: "Sofía Marín" },
+];
+
+/** Rows inside rows. A search shows what it finds together with the rows around it. */
+export const RowsInRows: Story = {
+  render: () => (
+    <DataTable<Folder>
+      title="Data domains"
+      rows={DOMAINS}
+      getSubRows={(row) => row.inside}
+      defaultOpenRows={["customer", "person"]}
+      searchable
+      columns={[
+        { id: "name", header: "Domain", sortable: true },
+        { id: "records", header: "Records", align: "end", sortable: true },
+        { id: "steward", header: "Steward", sortable: true },
+      ]}
+    />
+  ),
+};
+
+/** Ten thousand rows. Only those in view are drawn. The arrow keys, Page Up and Down, and Ctrl with Home and End move from cell to cell. */
+export const ThousandsOfRows: Story = {
+  render: () => (
+    <ProductTable
+      count={10000}
+      title="10,000 products"
+      virtualized
+      maxHeight={420}
+      searchable
+      striped
+      size="sm"
+      defaultPinnedColumns={{ start: ["name"] }}
+    />
+  ),
+};
+
+/** One heading over several columns, and columns that stay while the others scroll. */
+export const GroupedHeadings: Story = {
+  render: () => (
+    <ProductTable
+      count={12}
+      onCellEdit={undefined}
+      bordered
+      maxHeight={360}
+      defaultPinnedColumns={{ start: ["name"], end: ["owner"] }}
+      columnGroups={[
+        { id: "about", header: "About", columns: ["brand", "category", "status"] },
+        { id: "numbers", header: "Numbers", columns: ["price", "stock"] },
+      ]}
+    />
+  ),
+};
+
+/** On a phone, `narrowColumns="cards"` makes a card of every row, with all of its columns. */
+export const Cards: Story = {
+  render: () => (
+    <div style={{ maxInlineSize: 380 }}>
+      <ProductTable
+        count={3}
+        narrowColumns="cards"
+        selectionMode="multiple"
+        onCellEdit={undefined}
+        rowActions={() => [{ id: "open", label: "Open" }]}
+      />
+    </div>
+  ),
 };

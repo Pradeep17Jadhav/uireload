@@ -11,7 +11,7 @@ import { StatGroup } from "uireload/components/stat-group";
 
 A strip of short figures, each with a label: four numbers under a hero, or the totals above a table.
 
-A secondary component, built on `Tile` and `Text`.
+A secondary component, built on `Tile`, `Text`, `TrendValue` and `Skeleton`.
 
 ## Usage
 
@@ -29,6 +29,8 @@ A secondary component, built on `Tile` and `Text`.
 - `layout` is `joined` (the default), one frame with a hairline between cells, or `plain`, with no frame, for a strip inside another surface.
 - `columns` defaults to the number of items, up to 4. The strip measures its own width, so it also falls back to two columns in a narrow sidebar on a wide screen. An odd last figure then takes a whole row.
 - `tone` colours the figures. The default, `neutral`, is the text colour.
+- `trend` on a figure says how much it changed, as a `TrendValue`. Set `lowerIsBetter` for costs. `chart` puts a small chart under it, such as a `Sparkline`, and `tone` colours one figure.
+- `loading` shows placeholders in place of the figures.
 - For one headline figure with others behind it, use `MetricPanel`.
 
 ## Examples
@@ -63,6 +65,18 @@ The figures wrap to fit the space they get. An odd one at the end takes a row of
 
 <Canvas of={StatGroupStories.Narrow} />
 
+### Trends
+
+`trend` says how much a figure changed, and `chart` puts a small chart under it.
+
+<Canvas of={StatGroupStories.Trends} />
+
+### Loading
+
+Placeholders until the figures are there.
+
+<Canvas of={StatGroupStories.Loading} />
+
 ## Props
 
 <ArgTypes of={StatGroupStories} />
@@ -78,6 +92,8 @@ Every part has a stable class and a matching `classNames` key:
 - `label` — `.uir-stat-group__label`
 - `description` — `.uir-stat-group__description`
 - `icon` — `.uir-stat-group__icon`
+- `trend` — `.uir-stat-group__trend`
+- `chart` — `.uir-stat-group__chart`
 
 State is exposed as `data-layout`, `data-columns`, `data-align`, `data-size`, `data-tone`.
 

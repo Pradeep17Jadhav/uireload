@@ -44,7 +44,7 @@ const BUDGETS = {
   index: 9,
   "components/*": 5,
   "icons/*": 1,
-  "locales/*": 5,
+  "locales/*": 6,
 };
 
 /**
@@ -85,9 +85,11 @@ const TOTALS = {
  *
  * index.css: 64 -> 70 after 0.7.2, for `Chat`, `ChatComposer`, `CommandPalette`, `Sparkline`, and the filters,
  * marks and groups in eight others: 65.9 kB.
+ *
+ * index.css: 70 -> 80 for 0.8.0, for six components and the advanced tables: 70.5 kB.
  */
 const CSS_BUDGETS = {
-  "index.css": 70,
+  "index.css": 80,
 };
 
 const KIB = 1024;

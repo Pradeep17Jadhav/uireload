@@ -1,0 +1,77 @@
+/* TrendValue. A piece of text, so it is as tall as the line it stands in. */
+@layer uireload.components {
+  .uir-trend-value {
+    align-items: center;
+    color: var(--uir-trend-value-color, var(--uir-tone-text));
+    display: inline-flex;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
+    gap: var(--uir-space-2);
+    line-height: var(--uir-line-height-snug);
+    max-inline-size: 100%;
+    vertical-align: baseline;
+  }
+
+  .uir-trend-value[data-size="sm"] {
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-trend-value[data-size="lg"] {
+    font-size: var(--uir-font-size-lg);
+  }
+
+  .uir-trend-value[data-size="inherit"] {
+    font-size: inherit;
+  }
+
+  .uir-trend-value[data-tone="neutral"] {
+    color: var(--uir-trend-value-color, var(--uir-text-muted));
+  }
+
+  .uir-trend-value[data-variant="soft"] {
+    background-color: var(--uir-trend-value-fill, var(--uir-tone-soft));
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-trend-value-color, var(--uir-tone-on-soft));
+    padding: var(--uir-space-2) var(--uir-space-8);
+  }
+
+  .uir-trend-value__icon {
+    display: inline-flex;
+    flex: none;
+    transition: rotate var(--uir-duration-quick) var(--uir-easing);
+  }
+
+  .uir-trend-value[data-direction="down"] .uir-trend-value__icon {
+    rotate: 180deg;
+  }
+
+  .uir-trend-value__value {
+    /* The sign stays in front of a number in right to left text too. */
+    unicode-bidi: plaintext;
+    white-space: nowrap;
+  }
+
+  .uir-trend-value__caption {
+    color: var(--uir-text-muted);
+    font-weight: var(--uir-font-weight-regular);
+    margin-inline-start: var(--uir-space-4);
+  }
+
+  .uir-trend-value[data-variant="soft"] .uir-trend-value__caption {
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-trend-value__icon {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-trend-value[data-variant="soft"] {
+      border: var(--uir-border-width) solid CanvasText;
+    }
+  }
+}

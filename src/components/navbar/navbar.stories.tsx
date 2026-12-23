@@ -308,3 +308,49 @@ export const Collapsible: Story = {
     ),
   },
 };
+
+const GROUPED: readonly NavbarItem[] = [
+  { id: "home", label: "Home", href: "#home" },
+  {
+    id: "products",
+    label: "Products",
+    columns: 2,
+    items: [
+      { id: "lamps", label: "Lamps", href: "#lamps", description: "For desks and ceilings" },
+      { id: "chairs", label: "Chairs", href: "#chairs", description: "For long days" },
+      { id: "desks", label: "Desks", href: "#desks", description: "Up and down" },
+      { id: "shelves", label: "Shelves", href: "#shelves", description: "To fit any wall" },
+    ],
+  },
+  {
+    id: "help",
+    label: "Help",
+    items: [
+      { id: "guides", label: "Guides", href: "#guides" },
+      { id: "contact", label: "Contact", href: "#contact" },
+    ],
+  },
+];
+
+/**
+ * `items` puts destinations inside another. A press opens a panel with them, in up to three `columns`. The
+ * item that holds the current page is marked as well.
+ */
+export const Submenus: Story = {
+  args: { items: GROUPED, current: "chairs", collapseBelow: "sm" },
+  render: (args) => (
+    <div style={{ minBlockSize: "16rem" }}>
+      <Navbar {...args} />
+    </div>
+  ),
+};
+
+/** In a vertical bar, and in the menu of a small screen, they open in place. */
+export const VerticalSubmenus: Story = {
+  args: { items: GROUPED, current: "guides", orientation: "vertical" },
+  render: (args) => (
+    <div style={{ inlineSize: "15rem" }}>
+      <Navbar {...args} />
+    </div>
+  ),
+};

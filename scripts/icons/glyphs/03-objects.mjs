@@ -140,7 +140,7 @@ export default [
       K(line(16.5, 9.5, 21, 9.5)),
       K(line(16.5, 14.5, 21, 14.5)),
     ],
-    ["Movie", "Theaters", "LocalMovies"]
+    ["Movie", "LocalMovies"]
   ),
   g(
     "Music",
@@ -148,7 +148,7 @@ export default [
     ["MusicNote", "LibraryMusic", "Audiotrack"]
   ),
   g("Album", [S(circle(12, 12, 9)), K(circle(12, 12, 2.5))], ["Album"]),
-  g("Play", [S(poly(7, 4.5, 19, 12, 7, 19.5))], ["PlayArrow", "PlayCircle"]),
+  g("Play", [S(poly(7, 4.5, 19, 12, 7, 19.5))], ["PlayArrow"]),
   g("Pause", [S(rect(6, 5, 4, 14, 1)), S(rect(14, 5, 4, 14, 1))], ["Pause", "PauseCircle"]),
   g("Stop", [S(rect(5.5, 5.5, 13, 13, 2))], ["Stop", "StopCircle"]),
   g("SkipNext", [S(poly(5, 5, 15, 12, 5, 19)), L(line(18.5, 5, 18.5, 19))], ["SkipNext"]),

@@ -1,0 +1,108 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CalendarHeatmapStories from "./calendar-heatmap.stories";
+
+<Meta of={CalendarHeatmapStories} />
+
+# CalendarHeatmap
+
+```tsx
+import { CalendarHeatmap } from "uireload/components/calendar-heatmap";
+```
+
+A square for each day, stronger where there was more. It shows the rhythm of a year at a glance.
+
+## Usage
+
+```tsx
+<CalendarHeatmap
+  label="Profit in 2026"
+  days={[
+    { date: "2026-03-02", value: 240 },
+    { date: "2026-03-03", value: -80, label: "2 sales" },
+  ]}
+  scale="diverging"
+  from="2026-01-01"
+  to="2026-12-31"
+/>
+```
+
+- `days` needs only the days that have a value. The others are drawn empty.
+- `from` and `to` set the period. Without them it is the year up to the last day in `days`.
+- `scale="diverging"` has one colour above 0 and one below, for profit and loss.
+- `max` sets the value of the strongest colour. Set it when two of them stand beside each other, so that a colour means the same in both.
+- `onDayClick` makes the days clickable, such as to filter a list.
+- For exact amounts in the days of one month, use a `Calendar` with `layout="board"` and `renderDay`.
+
+## Examples
+
+### Default
+
+A year of days. The stronger the colour, the more.
+
+<Canvas of={CalendarHeatmapStories.Default} />
+
+### Diverging
+
+`diverging` has one colour for more than 0 and one for less, as for profit and loss.
+
+<Canvas of={CalendarHeatmapStories.Diverging} />
+
+### One quarter
+
+One quarter with large squares.
+
+<Canvas of={CalendarHeatmapStories.OneQuarter} />
+
+### Clickable
+
+`onDayClick` makes the days buttons.
+
+<Canvas of={CalendarHeatmapStories.Clickable} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={CalendarHeatmapStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={CalendarHeatmapStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` reaches the days as one stop.
+- The arrow keys go from day to day and from week to week, and are mirrored in right to left text. `Home` and `End` go to the first and the last day.
+- `Enter` or `Space` chooses a day, with `onDayClick`. `Escape` hides its value.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-calendar-heatmap`
+- `.uir-calendar-heatmap__scroller`
+- `.uir-calendar-heatmap__body`
+- `.uir-calendar-heatmap__months`
+- `.uir-calendar-heatmap__month`
+- `.uir-calendar-heatmap__weekdays`
+- `.uir-calendar-heatmap__weekday`
+- `.uir-calendar-heatmap__frame`
+- `.uir-calendar-heatmap__plot`
+- `.uir-calendar-heatmap__day`
+- `.uir-calendar-heatmap__tooltip`
+- `.uir-calendar-heatmap__legend`
+- `.uir-calendar-heatmap__swatch`
+
+`classNames` has a key for each of these parts: `root`, `scroller`, `plot`, `month`, `weekday`, `day`, `tooltip`, `legend`.
+
+State is exposed as `data-above`, `data-active`, `data-clickable`, `data-day`, `data-level`, `data-levels`, `data-months`, `data-side`, `data-size`, `data-tone`, `data-weekdays`.
+
+Set these on the component or any ancestor: `--uir-calendar-heatmap-cell`, `--uir-calendar-heatmap-empty`, `--uir-calendar-heatmap-gap`, `--uir-calendar-heatmap-radius`, `--uir-calendar-heatmap-zero`.
+
+## Accessibility
+
+- It is a group whose name has a summary: how many days have a value, and the period.
+- The day under the arrow keys is read out with its date, value and `label`.
+- The colours have a legend. A value is also written beside its day, under the pointer or with the keys.

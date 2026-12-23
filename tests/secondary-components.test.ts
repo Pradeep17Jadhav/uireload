@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 const SECONDARY = [
   "action-card",
   "app-shell",
+  "bar-list",
   "breakdown-bar",
   "call-to-action",
   "callout",
@@ -25,8 +26,10 @@ const SECONDARY = [
   "page-footer",
   "page-header",
   "password-field",
+  "period-navigator",
   "preset-slider",
   "pricing-card",
+  "record-card",
   "section-header",
   "setting-row",
   "stat-group",

@@ -72,4 +72,31 @@ describe("StatGroup", () => {
     }
     expect(screen.getByText("18")).toHaveClass("uir-stat-group__value", "big");
   });
+
+  it("shows how a figure changed, and a chart under it", () => {
+    render(
+      <StatGroup
+        items={[
+          {
+            value: "31",
+            label: "costs",
+            trend: 4,
+            lowerIsBetter: true,
+            chart: <i data-testid="chart" />,
+          },
+          { value: "12", label: "orders", trend: "new" },
+        ]}
+      />
+    );
+    expect(screen.getByText("Up 4%").parentElement).toHaveAttribute("data-tone", "danger");
+    expect(screen.getByText("new")).toBeInTheDocument();
+    expect(screen.getByTestId("chart").closest("dd")).not.toBeNull();
+  });
+
+  it("shows placeholders while it loads", () => {
+    const { container } = render(<StatGroup items={items} loading />);
+    expect(screen.queryByText("18")).toBeNull();
+    expect(screen.getByText("tools")).toBeInTheDocument();
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+  });
 });

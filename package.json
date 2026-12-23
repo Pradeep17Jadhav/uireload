@@ -1,6 +1,6 @@
 {
   "name": "uireload",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "Accessible, themeable React components and icons with no runtime dependencies: 95 components, 668 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",
@@ -133,6 +133,16 @@
         "default": "./dist/components/badge/index.cjs"
       }
     },
+    "./components/bar-list": {
+      "import": {
+        "types": "./dist/components/bar-list/index.d.ts",
+        "default": "./dist/components/bar-list/index.js"
+      },
+      "require": {
+        "types": "./dist/components/bar-list/index.d.cts",
+        "default": "./dist/components/bar-list/index.cjs"
+      }
+    },
     "./components/bottom-nav": {
       "import": {
         "types": "./dist/components/bottom-nav/index.d.ts",
@@ -201,6 +211,16 @@
       "require": {
         "types": "./dist/components/calendar/index.d.cts",
         "default": "./dist/components/calendar/index.cjs"
+      }
+    },
+    "./components/calendar-heatmap": {
+      "import": {
+        "types": "./dist/components/calendar-heatmap/index.d.ts",
+        "default": "./dist/components/calendar-heatmap/index.js"
+      },
+      "require": {
+        "types": "./dist/components/calendar-heatmap/index.d.cts",
+        "default": "./dist/components/calendar-heatmap/index.cjs"
       }
     },
     "./components/call-to-action": {
@@ -663,6 +683,16 @@
         "default": "./dist/components/menu/index.cjs"
       }
     },
+    "./components/meter": {
+      "import": {
+        "types": "./dist/components/meter/index.d.ts",
+        "default": "./dist/components/meter/index.js"
+      },
+      "require": {
+        "types": "./dist/components/meter/index.d.cts",
+        "default": "./dist/components/meter/index.cjs"
+      }
+    },
     "./components/metric-panel": {
       "import": {
         "types": "./dist/components/metric-panel/index.d.ts",
@@ -773,6 +803,16 @@
         "default": "./dist/components/password-field/index.cjs"
       }
     },
+    "./components/period-navigator": {
+      "import": {
+        "types": "./dist/components/period-navigator/index.d.ts",
+        "default": "./dist/components/period-navigator/index.js"
+      },
+      "require": {
+        "types": "./dist/components/period-navigator/index.d.cts",
+        "default": "./dist/components/period-navigator/index.cjs"
+      }
+    },
     "./components/popover": {
       "import": {
         "types": "./dist/components/popover/index.d.ts",
@@ -841,6 +881,16 @@
       "require": {
         "types": "./dist/components/rating/index.d.cts",
         "default": "./dist/components/rating/index.cjs"
+      }
+    },
+    "./components/record-card": {
+      "import": {
+        "types": "./dist/components/record-card/index.d.ts",
+        "default": "./dist/components/record-card/index.js"
+      },
+      "require": {
+        "types": "./dist/components/record-card/index.d.cts",
+        "default": "./dist/components/record-card/index.cjs"
       }
     },
     "./components/search-field": {
@@ -1193,6 +1243,16 @@
         "default": "./dist/components/tree-select/index.cjs"
       }
     },
+    "./components/trend-value": {
+      "import": {
+        "types": "./dist/components/trend-value/index.d.ts",
+        "default": "./dist/components/trend-value/index.js"
+      },
+      "require": {
+        "types": "./dist/components/trend-value/index.d.cts",
+        "default": "./dist/components/trend-value/index.cjs"
+      }
+    },
     "./components/user-menu": {
       "import": {
         "types": "./dist/components/user-menu/index.d.ts",
@@ -1310,6 +1370,9 @@
       "components/badge": [
         "./dist/components/badge/index.d.ts"
       ],
+      "components/bar-list": [
+        "./dist/components/bar-list/index.d.ts"
+      ],
       "components/bottom-nav": [
         "./dist/components/bottom-nav/index.d.ts"
       ],
@@ -1330,6 +1393,9 @@
       ],
       "components/calendar": [
         "./dist/components/calendar/index.d.ts"
+      ],
+      "components/calendar-heatmap": [
+        "./dist/components/calendar-heatmap/index.d.ts"
       ],
       "components/call-to-action": [
         "./dist/components/call-to-action/index.d.ts"
@@ -1469,6 +1535,9 @@
       "components/menu": [
         "./dist/components/menu/index.d.ts"
       ],
+      "components/meter": [
+        "./dist/components/meter/index.d.ts"
+      ],
       "components/metric-panel": [
         "./dist/components/metric-panel/index.d.ts"
       ],
@@ -1502,6 +1571,9 @@
       "components/password-field": [
         "./dist/components/password-field/index.d.ts"
       ],
+      "components/period-navigator": [
+        "./dist/components/period-navigator/index.d.ts"
+      ],
       "components/popover": [
         "./dist/components/popover/index.d.ts"
       ],
@@ -1522,6 +1594,9 @@
       ],
       "components/rating": [
         "./dist/components/rating/index.d.ts"
+      ],
+      "components/record-card": [
+        "./dist/components/record-card/index.d.ts"
       ],
       "components/search-field": [
         "./dist/components/search-field/index.d.ts"
@@ -1627,6 +1702,9 @@
       ],
       "components/tree-select": [
         "./dist/components/tree-select/index.d.ts"
+      ],
+      "components/trend-value": [
+        "./dist/components/trend-value/index.d.ts"
       ],
       "components/user-menu": [
         "./dist/components/user-menu/index.d.ts"

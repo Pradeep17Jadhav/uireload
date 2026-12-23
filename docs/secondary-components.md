@@ -12,7 +12,7 @@ ones are built.
 `CallToAction`, `PageFooter`, `MetricPanel`, `DataTable`, `EmptyState`, `ErrorBoundary`, `ConfirmDialog`, `ConfirmPopover`,
 `CopyButton`, `PasswordField`,
 `KeyValueList`, `PageHeader`, `AppShell`, `SettingRow`, `ThemeSwitch`, `Timeline`, `UserMenu`, `Wizard`,
-`NotificationList`, `Callout`, `BreakdownBar`, `PresetSlider`, `PricingCard`, `TableOfContents` and
+`NotificationList`, `Callout`, `BreakdownBar`, `BarList`, `RecordCard`, `PeriodNavigator`, `PresetSlider`, `PricingCard`, `TableOfContents` and
 `MediaFeature`.
 
 ## Next

@@ -6,8 +6,9 @@ import {
   DataTable,
   type DataTableColumn,
   type DataTableProps,
+  type DataTableSort,
 } from "uireload/components/data-table";
-import { sortRows } from "./sort";
+import { sortEntries } from "./sort";
 
 interface Order {
   id: string;
@@ -31,7 +32,21 @@ const setup = (props: Partial<DataTableProps<Order>> = {}) =>
 const shown = () => screen.queryAllByRole("rowheader").map((cell) => cell.textContent);
 const heading = (name: string) => screen.getByRole("button", { name });
 
-describe("sortRows", () => {
+/** The rows in order, without the entries around them. */
+const sortRows = <Row,>(
+  rows: readonly Row[],
+  columns: readonly DataTableColumn<Row>[],
+  sort: DataTableSort,
+  locale: string
+): Row[] =>
+  sortEntries(
+    rows.map((row) => ({ row })),
+    columns,
+    [sort],
+    locale
+  ).map((entry) => entry.row);
+
+describe("sorting", () => {
   const sorted = (id: string, direction: "asc" | "desc") =>
     sortRows(ROWS, COLUMNS, { id, direction }, "en").map((row) => row.id);
 
@@ -55,7 +70,7 @@ describe("sortRows", () => {
         .map((row) => row.id)
         .join("")
     ).toBe("4321");
-    expect(sortRows(ROWS, COLUMNS, { id: "gone", direction: "asc" }, "en")).toBe(ROWS);
+    expect(sortRows(ROWS, COLUMNS, { id: "gone", direction: "asc" }, "en")).toEqual(ROWS);
   });
 });
 

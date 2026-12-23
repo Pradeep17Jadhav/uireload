@@ -1,0 +1,112 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as BarListStories from "./bar-list.stories";
+
+<Meta of={BarListStories} />
+
+# BarList
+
+```tsx
+import { BarList } from "uireload/components/bar-list";
+```
+
+Names with an amount, and a bar behind each one, to compare them.
+
+A secondary component, built on `List`, `Text`, `Link` and `Button`.
+
+## Usage
+
+```tsx
+<BarList
+  label="Spending by category"
+  items={[
+    { id: "rent", label: "Rent", value: 1450 },
+    { id: "food", label: "Food", value: 620 },
+  ]}
+  formatValue={(value) => `€${value}`}
+  showShare
+/>
+```
+
+- The largest comes first. `order="none"` keeps your own order.
+- `variant="below"` draws a thin line under each row. It suits rows with an `icon` or a `description`.
+- `limit` shows the first ones, with a button for the rest.
+- `showShare` writes each part of the whole. The whole is the sum of the amounts, or `total`.
+- `href` on an item makes its name a link, and `onItemClick` makes the names buttons.
+- For parts of one whole in a single line, use `BreakdownBar`.
+
+## Examples
+
+### Default
+
+Amounts beside each other, the largest first.
+
+<Canvas of={BarListStories.Default} />
+
+### Below
+
+`variant="below"` draws a thin line under each row, and `showShare` adds its part of the whole.
+
+<Canvas of={BarListStories.Below} />
+
+### Limited
+
+`limit` shows the first ones, with a button for the rest.
+
+<Canvas of={BarListStories.Limited} />
+
+### Rich
+
+With pictures, a second line and a change. `onItemClick` makes the names buttons.
+
+<Canvas of={BarListStories.Rich} />
+
+### Gains and losses
+
+Amounts under 0 are in the `danger` colour.
+
+<Canvas of={BarListStories.GainsAndLosses} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={BarListStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={BarListStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` reaches the names that are links or buttons, and the button for the rest.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-bar-list`
+- `.uir-bar-list__list`
+- `.uir-bar-list__link`
+- `.uir-bar-list__item`
+- `.uir-bar-list__track`
+- `.uir-bar-list__bar`
+- `.uir-bar-list__icon`
+- `.uir-bar-list__copy`
+- `.uir-bar-list__label`
+- `.uir-bar-list__description`
+- `.uir-bar-list__value`
+- `.uir-bar-list__share`
+- `.uir-bar-list__detail`
+- `.uir-bar-list__more`
+
+`classNames` has a key for each of these parts: `root`, `list`, `item`, `bar`, `icon`, `label`, `description`, `value`, `share`, `detail`, `more`.
+
+State is exposed as `data-clickable`, `data-size`, `data-tone`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-bar-list-color`, `--uir-bar-list-gap`, `--uir-bar-list-radius`, `--uir-bar-list-track`.
+
+## Accessibility
+
+- It is a list with the name in `label`. Each amount is text, and the bars are hidden from assistive technology.

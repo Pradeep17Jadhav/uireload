@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactElement, ReactNode, Ref } from "react";
 import type { Messages } from "../../i18n";
 import type { PartClassNames } from "../../types";
+import type { MenuEntry } from "../menu";
 import type { PaginationProps } from "../pagination";
 
 /** A value that can be sorted without help. */
@@ -20,11 +21,22 @@ export interface DataTableFilterRange {
   to?: number | string | undefined;
 }
 
+/** How a value is compared with what was typed. `empty` and `notEmpty` need no value. */
+export type DataTableFilterOperator =
+  "contains" | "notContains" | "equals" | "startsWith" | "endsWith" | "empty" | "notEmpty";
+
+/** A filter with a comparison of its own, from a column with `filterOperators`. */
+export interface DataTableFilterCondition {
+  operator: DataTableFilterOperator;
+  value?: string | number | undefined;
+}
+
 /**
- * What a column is filtered by: a text to contain, the chosen values, yes or no, or a range. Its kind follows
- * the `filter` of the column.
+ * What a column is filtered by: a text to contain, the chosen values, yes or no, a range, or a comparison.
+ * Its kind follows the `filter` of the column.
  */
-export type DataTableFilterValue = string | readonly string[] | boolean | DataTableFilterRange;
+export type DataTableFilterValue =
+  string | readonly string[] | boolean | DataTableFilterRange | DataTableFilterCondition;
 
 /** The filters that are set, by the `id` of their column. */
 export type DataTableFilters = Readonly<Record<string, DataTableFilterValue | undefined>>;
@@ -34,6 +46,76 @@ export interface DataTableFilterOption {
   /** The value in the rows. */
   value: string;
   /** What it is called. */
+  label: string;
+}
+
+/** Ids of columns that stay in view while the others scroll sideways, in the order they stand. */
+export interface DataTablePinnedColumns {
+  /** Ids of the columns kept at the start. */
+  start?: readonly string[] | undefined;
+  /** Ids of the columns kept at the end. */
+  end?: readonly string[] | undefined;
+}
+
+/** Everything a person can set on a table, to save it and to bring it back. It is plain JSON. */
+export interface DataTableView {
+  /** The sorts, the first one first. */
+  sorts?: readonly DataTableSort[] | undefined;
+  /** The filters, by column. */
+  filters?: DataTableFilters | undefined;
+  /** The words searched for. */
+  search?: string | undefined;
+  /** Ids of the columns that are left out. */
+  hiddenColumns?: readonly string[] | undefined;
+  /** Ids of the columns kept in view. */
+  pinnedColumns?: DataTablePinnedColumns | undefined;
+  /** Widths in pixels, by column. */
+  columnWidths?: Readonly<Record<string, number>> | undefined;
+  /** Ids of the columns the rows are grouped by, the outer one first. */
+  groupBy?: readonly string[] | undefined;
+  /** Height of the rows. */
+  size?: "sm" | "md" | undefined;
+  /** Rows per page. */
+  pageSize?: number | undefined;
+}
+
+/** A heading over several columns that stand together. */
+export interface DataTableColumnGroup {
+  /** Stable identity. */
+  id: string;
+  /** The heading. */
+  header: ReactNode;
+  /** Ids of the columns under it. Where they do not stand together, the heading is repeated. */
+  columns: readonly string[];
+}
+
+/** How a group sums up a column: a built-in way, or a function of its rows. */
+export type DataTableAggregate<Row> =
+  "sum" | "average" | "min" | "max" | "count" | ((rows: readonly Row[]) => ReactNode);
+
+/** One cell that was edited. */
+export interface DataTableCellEdit<Row = unknown> {
+  row: Row;
+  rowId: string;
+  columnId: string;
+  /** The new value: text, a number, `YYYY-MM-DD`, or true or false, as the editor gives it. */
+  value: DataTableValue;
+  previous: DataTableValue;
+}
+
+/** What `renderEditor` gets. */
+export interface DataTableEditorProps<Row = unknown> {
+  row: Row;
+  value: DataTableValue;
+  /** Changes the value without saving it. */
+  onChange: (value: DataTableValue) => void;
+  /** Saves a value, or the one of the last `onChange`. */
+  commit: (value?: DataTableValue) => void;
+  /** Leaves the cell as it was. */
+  cancel: () => void;
+  invalid: boolean;
+  saving: boolean;
+  /** Accessible name for the field. */
   label: string;
 }
 
@@ -60,6 +142,12 @@ export interface DataTableColumn<Row = unknown> {
    * `number` and `date` for a range, and `boolean` for yes or no.
    */
   filter?: "text" | "select" | "number" | "date" | "boolean" | undefined;
+  /**
+   * Lets the user pick how to compare, such as "starts with" or "is empty". For `text`, `number` and `date`.
+   *
+   * @default false
+   */
+  filterOperators?: boolean | undefined;
   /** The choices of `select`. The values in the rows by default. Give them when a server filters. */
   filterOptions?: readonly DataTableFilterOption[] | undefined;
   /** Decides whether a row fits, in place of the built-in comparison. */
@@ -71,7 +159,33 @@ export interface DataTableColumn<Row = unknown> {
         onChange: (value: DataTableFilterValue | undefined) => void;
       }) => ReactNode)
     | undefined;
-  /** Whether the user can hide it, with `columnMenu`. The column that names the row stays. @default true */
+  /** Whether `searchable` looks in this column. @default true */
+  searchable?: boolean | undefined;
+  /** Offers "Group by" in the menu of the heading. @default false */
+  groupable?: boolean | undefined;
+  /** The value that rows are grouped by, such as the month of a date. The value of the column by default. */
+  groupValue?: ((row: Row) => DataTableValue) | undefined;
+  /** Draws the name of a group. The value as text by default. */
+  renderGroup?: ((value: DataTableValue, rows: readonly Row[]) => ReactNode) | undefined;
+  /** What the row of a group shows in this column. */
+  aggregate?: DataTableAggregate<Row> | undefined;
+  /** Whether the menu of the heading offers to pin it. @default true */
+  pinnable?: boolean | undefined;
+  /** Whether its cells can be edited. Needs `onCellEdit` on the table. @default false */
+  editable?: boolean | ((row: Row) => boolean) | undefined;
+  /** The field that edits a cell. `text` by default, or the kind of `filter`. */
+  editor?: "text" | "number" | "select" | "date" | "boolean" | undefined;
+  /** The choices of a `select` editor. The `filterOptions` by default. */
+  editorOptions?: readonly DataTableFilterOption[] | undefined;
+  /** Draws an editor of your own. */
+  renderEditor?: ((props: DataTableEditorProps<Row>) => ReactNode) | undefined;
+  /** Says what is wrong with a new value. Nothing is saved while it returns a text. */
+  validate?: ((value: DataTableValue, row: Row) => string | null | undefined) | undefined;
+  /** What a downloaded file says for a row. The value of the column by default. */
+  exportValue?: ((row: Row) => DataTableValue) | undefined;
+  /** Whether a downloaded file has this column. @default true */
+  exportable?: boolean | undefined;
+  /** Whether the user can hide it, with `columnMenu` or `headerMenu`. The column that names the row stays. @default true */
   hideable?: boolean | undefined;
   /** Whether its width can be changed, with `resizableColumns`. @default true */
   resizable?: boolean | undefined;
@@ -102,12 +216,15 @@ export type DataTablePart =
   | "title"
   | "description"
   | "actions"
+  | "search"
   | "selection"
   | "container"
   | "table"
   | "head"
   | "row"
   | "cell"
+  | "column-group"
+  | "group"
   | "below"
   | "detail"
   | "empty"
@@ -142,6 +259,18 @@ export interface DataTableOwnProps<Row = unknown> {
   defaultSort?: DataTableSort | null | undefined;
   /** Called with the new sort. A third press on a heading gives `null`. */
   onSortChange?: ((sort: DataTableSort | null) => void) | undefined;
+  /**
+   * Sorts by several columns. A press on a heading with Shift held adds it to the sort.
+   *
+   * @default false
+   */
+  multiSort?: boolean | undefined;
+  /** Every column of the sort, the first one first, when controlled. In place of `sort`. */
+  sorts?: readonly DataTableSort[] | undefined;
+  /** The sort to start with, when uncontrolled. In place of `defaultSort`. */
+  defaultSorts?: readonly DataTableSort[] | undefined;
+  /** Called with every column of the sort. */
+  onSortsChange?: ((sorts: DataTableSort[]) => void) | undefined;
   /** `server` leaves the order of `rows` alone, because you fetch them sorted. @default "client" */
   sortMode?: "client" | "server" | undefined;
 
@@ -151,7 +280,19 @@ export interface DataTableOwnProps<Row = unknown> {
   defaultFilters?: DataTableFilters | undefined;
   /** Called with all filters when one changes. The table goes back to its first page. */
   onFiltersChange?: ((filters: DataTableFilters) => void) | undefined;
-  /** `server` leaves `rows` alone, because you fetch them filtered. @default "client" */
+  /** Adds a search field above the table, which looks in every column. @default false */
+  searchable?: boolean | undefined;
+  /** The text to search for, when controlled. */
+  search?: string | undefined;
+  /** The text to search for at first, when uncontrolled. */
+  defaultSearch?: string | undefined;
+  /** Called with the text of the search field. */
+  onSearchChange?: ((search: string) => void) | undefined;
+  /**
+   * `server` leaves `rows` alone, because you fetch them filtered and searched.
+   *
+   * @default "client"
+   */
   filterMode?: "client" | "server" | undefined;
   /** Shows the filters that are set above the table, each with a button to remove it. @default true */
   showFilters?: boolean | undefined;
@@ -217,16 +358,55 @@ export interface DataTableOwnProps<Row = unknown> {
   defaultExpanded?: readonly string[] | undefined;
   /** Called with the ids of the rows whose detail is open. */
   onExpandedChange?: ((expanded: string[]) => void) | undefined;
+  /** Actions of a row, in a menu at its end that stays in view. Return an empty list for a row without any. */
+  rowActions?: ((row: Row) => readonly MenuEntry[]) | undefined;
+
+  /** Ids of the columns whose equal values make groups, when controlled. The second groups inside the first. */
+  groupBy?: readonly string[] | undefined;
+  /** Ids of the columns to group by at first, when uncontrolled. */
+  defaultGroupBy?: readonly string[] | undefined;
+  /** Called with the ids of the columns that group the rows. */
+  onGroupByChange?: ((ids: string[]) => void) | undefined;
+  /** Whether groups start open. With pages, a page counts the outermost groups. @default true */
+  defaultGroupsOpen?: boolean | undefined;
+  /** The rows inside a row, for a tree. */
+  getSubRows?: ((row: Row) => readonly Row[] | undefined) | undefined;
+  /** Ids of the rows whose inner rows are shown, when controlled. */
+  openRows?: readonly string[] | undefined;
+  /** Ids of the rows that start open, when uncontrolled, or `"all"`. */
+  defaultOpenRows?: readonly string[] | "all" | undefined;
+  /** Called with the ids of the rows whose inner rows are shown. */
+  onOpenRowsChange?: ((ids: string[]) => void) | undefined;
+
+  /**
+   * Saves the new value of a cell in a column with `editable`. Change your data, and the cell shows it. While
+   * a returned promise runs the cell is busy, and when it is rejected the message of its error is shown.
+   */
+  onCellEdit?: ((edit: DataTableCellEdit<Row>) => void | Promise<unknown>) | undefined;
+  /**
+   * Moves from cell to cell with the arrow keys, as in a spreadsheet. On by itself when cells can be edited.
+   *
+   * @default false
+   */
+  cellNavigation?: boolean | undefined;
+  /**
+   * Draws only the rows in view, for thousands of them. Set `maxHeight` with it.
+   *
+   * @default false
+   */
+  virtualized?: boolean | undefined;
+
   /** Extra props for a row, such as a `className` or a `data-*` attribute. */
   getRowProps?: ((row: Row, index: number) => HTMLAttributes<HTMLTableRowElement>) | undefined;
 
   /**
-   * What happens to columns with `hideBelow` when the table is too narrow for them. `hide` leaves them out,
-   * and `below` shows their values under the row, each with its heading.
+   * What happens when the table is narrow. `hide` leaves out the columns with `hideBelow`, `below` shows
+   * their values under the row, each with its heading, and `cards` makes a card of every row, with all of
+   * its columns, on the width of a phone.
    *
    * @default "hide"
    */
-  narrowColumns?: "hide" | "below" | undefined;
+  narrowColumns?: "hide" | "below" | "cards" | undefined;
   /**
    * Adds a handle to each row, to drag it or to move it with the arrow keys. Called with the ids of all
    * `rows` in their new order. The handles rest while the table is sorted or filtered, because a row has no
@@ -244,6 +424,16 @@ export interface DataTableOwnProps<Row = unknown> {
   defaultHiddenColumns?: readonly string[] | undefined;
   /** Called with the ids of the columns that are left out. */
   onHiddenColumnsChange?: ((ids: string[]) => void) | undefined;
+  /** Headings over several columns. */
+  columnGroups?: readonly DataTableColumnGroup[] | undefined;
+  /** Columns that stay in view while the others scroll sideways, when controlled. */
+  pinnedColumns?: DataTablePinnedColumns | undefined;
+  /** Columns that stay in view at first, when uncontrolled. */
+  defaultPinnedColumns?: DataTablePinnedColumns | undefined;
+  /** Called with the columns that stay in view. */
+  onPinnedColumnsChange?: ((pinned: DataTablePinnedColumns) => void) | undefined;
+  /** Adds a menu to every heading, to sort, pin, group by and hide its column. @default false */
+  headerMenu?: boolean | undefined;
   /** Adds a menu above the table, to show and hide columns. @default false */
   columnMenu?: boolean | undefined;
   /**
@@ -261,6 +451,24 @@ export interface DataTableOwnProps<Row = unknown> {
   onColumnWidthsChange?: ((widths: Record<string, number>) => void) | undefined;
   /** Height of the rows. @default "md" */
   size?: "sm" | "md" | undefined;
+  /** Height of the rows at first, when uncontrolled. */
+  defaultSize?: "sm" | "md" | undefined;
+  /** Called with the new height of the rows. */
+  onSizeChange?: ((size: "sm" | "md") => void) | undefined;
+  /** Lets the user pick the height of the rows. @default false */
+  sizeMenu?: boolean | undefined;
+  /**
+   * Adds a button that downloads the rows as a CSV file with this name. It has every row that fits the
+   * filters, in the order of the sort, and the columns on show.
+   */
+  exportFileName?: string | undefined;
+  /**
+   * Everything the user can set, when controlled: sort, filters, search, hidden and pinned columns, widths,
+   * groups, row height and page size. A prop of its own, such as `filters`, goes before it.
+   */
+  view?: DataTableView | undefined;
+  /** Called with the whole view when any of it changes. Save it, and pass it back as `view`. */
+  onViewChange?: ((view: DataTableView) => void) | undefined;
   /** Shades every other row. @default false */
   striped?: boolean | undefined;
   /** Shades the row under the pointer. On by itself when rows can be clicked. @default false */

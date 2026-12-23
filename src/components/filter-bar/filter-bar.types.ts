@@ -14,7 +14,8 @@ export interface FilterBarOption {
 }
 
 /** Inner parts of a filter bar, for `classNames`. */
-export type FilterBarPart = "root" | "search" | "options" | "option" | "end" | "status" | "actions";
+export type FilterBarPart =
+  "root" | "search" | "options" | "option" | "more" | "panel" | "end" | "status" | "actions";
 
 export interface FilterBarOwnProps {
   /** The search text, when controlled. */
@@ -37,6 +38,14 @@ export interface FilterBarOwnProps {
   onValueChange?: ((value: string) => void) | undefined;
   /** Accessible name of the row of options. @default "Filter" */
   optionsLabel?: string | undefined;
+  /** Fields for finer filters. They are in a panel that a "Filters" button opens. */
+  filters?: ReactNode | undefined;
+  /** How many of those filters are set. Shown on the button. @default 0 */
+  activeFilters?: number | undefined;
+  /** Clears those filters. Adds a button for it to the panel. */
+  onFiltersReset?: (() => void) | undefined;
+  /** The text of the button. @default "Filters" */
+  filtersLabel?: string | undefined;
   /** How many results match, such as "12 articles". Announced when it changes. */
   status?: ReactNode | undefined;
   /** Controls at the end of the bar, such as a sort `Select`. */

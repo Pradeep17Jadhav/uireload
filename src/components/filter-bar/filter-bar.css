@@ -64,6 +64,14 @@
     outline-offset: var(--uir-focus-ring-offset);
   }
 
+  .uir-filter-bar__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-16);
+    inline-size: var(--uir-filter-bar-panel-width, var(--uir-size-sm));
+    max-inline-size: 100%;
+  }
+
   .uir-filter-bar__end {
     align-items: center;
     display: flex;

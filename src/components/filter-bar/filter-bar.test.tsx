@@ -70,4 +70,32 @@ describe("FilterBar", () => {
     expect(region).toHaveTextContent("3 articles");
     expect(screen.getByRole("button", { name: "Sort" })).toBeInTheDocument();
   });
+
+  it("puts finer filters in a panel, and counts them on its button", async () => {
+    const user = userEvent.setup();
+    const onFiltersReset = vi.fn();
+    render(
+      <FilterBar
+        filters={<input aria-label="City" />}
+        activeFilters={2}
+        onFiltersReset={onFiltersReset}
+      />
+    );
+    const button = screen.getByRole("button", { name: /Filters.*2 set/ });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    await user.click(button);
+    expect(await screen.findByRole("dialog", { name: "Filters" })).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "City" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Reset" }));
+    expect(onFiltersReset).toHaveBeenCalledOnce();
+    await user.click(screen.getByRole("button", { name: "Done" }));
+    expect(button).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("has nothing to reset when no filter is set", async () => {
+    const user = userEvent.setup();
+    render(<FilterBar filters="Fields" onFiltersReset={() => undefined} filtersLabel="More" />);
+    await user.click(screen.getByRole("button", { name: "More" }));
+    expect(await screen.findByRole("button", { name: "Reset" })).toBeDisabled();
+  });
 });
