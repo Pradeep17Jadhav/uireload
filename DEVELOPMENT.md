@@ -155,13 +155,51 @@ The a11y addon runs with `test: "error"`, so an axe violation fails the story.
    `v<version>` and pushes. Pushing the tag triggers `.github/workflows/release.yml`, which
    re-runs the checks and publishes with provenance.
 
-For a public scoped package:
+### Publishing with a tag
+
+The release command pushes the tag for you. If the version in `package.json` is already bumped and committed, do not
+run it, because it would bump the version again. Push the tag yourself:
 
 ```bash
-npm publish --access public --provenance=false
+git push origin main
+git tag v<version>
+git push origin v<version>
 ```
 
-Release checklist:
+Pushing the tag starts the Release workflow. It builds the package, runs `verify`, checks that the tag matches
+`package.json`, and publishes. A published version cannot be replaced.
+
+The workflow signs in to npm with the `NPM_TOKEN` repository secret. If the "Publish" step fails because of it:
+
+1. On npm, create a granular access token with read and write access to `uireload` and "Bypass 2FA" turned on.
+2. On GitHub, save it as `NPM_TOKEN` under Settings > Secrets and variables > Actions. Never put the token in a file,
+   an issue or a chat.
+3. Choose "Re-run failed jobs" on the failed run. It does not need a new tag.
+
+### Publishing by hand
+
+Use this when the workflow cannot publish. Provenance works only in the workflow, so it is turned off here.
+
+```bash
+git push origin main
+npm login
+npm run verify
+npm publish --access public --provenance=false
+npm view uireload version
+```
+
+`verify` builds the package first. `npm publish` does not: it uploads whatever is in `dist/`.
+
+Then push the tag, because the website's update workflow looks for it:
+
+```bash
+git tag v<version>
+git push origin v<version>
+```
+
+This starts the Release workflow, which fails at "Publish" because the version is already on npm. Ignore that failure.
+
+### Checklist
 
 - [ ] `npm run verify` passes locally.
 - [ ] The changelog section is complete, including breaking changes and a migration note.
