@@ -525,7 +525,7 @@ are now fixed and guarded by tests:
 
 Stated rather than hidden:
 
-- **No component-level CSS splitting.** One stylesheet, about 50 kB gzipped. A consumer
+- **No component-level CSS splitting.** One stylesheet, about 70 kB gzipped. A consumer
   who imports one component still downloads all component CSS. Per-file CSS is a
   build change away if bundle data justifies it, and it would need the export map
   to gain per-component stylesheet entries.

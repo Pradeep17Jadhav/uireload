@@ -10,14 +10,14 @@ React.
 
 ## Features
 
-- **95 components:** 67 primary ones, such as buttons, forms, dates, dialogs and tables, and 28 secondary
+- **121 components:** 86 primary ones, such as buttons, forms, dates, dialogs and tables, and 35 secondary
   ones, ready-made blocks built from them.
 - **721 icons**, each in its own file, so your app only loads the ones you use.
 - **Light, dark and high-contrast themes**, switched with one attribute.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
 - **Right-to-left and translations** work out of the box.
-- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 50 kB compressed.
+- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 70 kB compressed.
 - **Works with server rendering**, including Next.js.
 
 ## Install
