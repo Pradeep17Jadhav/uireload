@@ -4,7 +4,9 @@ Clean, accessible React components for apps of any size. Light and dark themes a
 almost every color, size and corner can be changed, and there are no extra dependencies beyond
 React.
 
-**Source and full documentation: [github.com/Pradeep17Jadhav/uireload](https://github.com/Pradeep17Jadhav/uireload)**
+- **Website:** [uireload.pradeepjadhav.com](https://uireload.pradeepjadhav.com/)
+- **Documentation:** [uireload.pradeepjadhav.com/documentation](https://uireload.pradeepjadhav.com/documentation/)
+- **Source:** [github.com/Pradeep17Jadhav/uireload](https://github.com/Pradeep17Jadhav/uireload)
 
 ## Features
 
