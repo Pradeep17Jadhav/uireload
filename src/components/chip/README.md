@@ -9,21 +9,23 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop          | Type                             | Default     | Notes                                                                                                 |
-| ------------- | -------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `children`    | `ReactNode`                      | —           | The label.                                                                                            |
-| `intent`      | `"none" \| "button" \| "remove"` | `"none"`    | Decides the rendered element. See below.                                                              |
-| `tone`        | `Tone`                           | `"neutral"` | A wash, not a solid fill.                                                                             |
-| `size`        | `"sm" \| "md" \| "lg"`           | `"md"`      |                                                                                                       |
-| `variant`     | `"filled" \| "outlined"`         | `"filled"`  |                                                                                                       |
-| `icon`        | `ReactNode`                      | —           | Decorative; `aria-hidden`.                                                                            |
-| `removeLabel` | `string`                         | built       | The remove button's accessible name.                                                                  |
-| `onRemove`    | `() => void`                     | —           | Required for the cross to render.                                                                     |
-| `disabled`    | `boolean`                        | `false`     | Native `disabled` where interactive.                                                                  |
-| `buttonLabel` | `string`                         | —           | Accessible name for rich button content.                                                              |
-| `className`   | `string`                         | —           | Merged onto the root.                                                                                 |
-| `ref`         | `Ref<HTMLElement>`               | —           | The button, when there is one.                                                                        |
-| `messages`    | `Messages`                       | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop          | Type                                 | Default     | Notes                                                                                                 |
+| ------------- | ------------------------------------ | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `children`    | `ReactNode`                          | —           | The label.                                                                                            |
+| `intent`      | `"none" \| "button" \| "remove"`     | `"none"`    | Decides the rendered element. See below.                                                              |
+| `tone`        | `Tone`                               | `"neutral"` | A wash, not a solid fill.                                                                             |
+| `size`        | `"sm" \| "md" \| "lg"`               | `"md"`      |                                                                                                       |
+| `variant`     | `"filled" \| "outlined" \| "status"` | `"filled"`  |                                                                                                       |
+| `icon`        | `ReactNode`                          | —           | Decorative; `aria-hidden`.                                                                            |
+| `removeLabel` | `string`                             | built       | The remove button's accessible name.                                                                  |
+| `onRemove`    | `() => void`                         | —           | Required for the cross to render.                                                                     |
+| `disabled`    | `boolean`                            | `false`     | Native `disabled` where interactive.                                                                  |
+| `buttonLabel` | `string`                             | —           | Accessible name for rich button content.                                                              |
+| `className`   | `string`                             | —           | Merged onto the root.                                                                                 |
+| `ref`         | `Ref<HTMLElement>`                   | —           | The button, when there is one.                                                                        |
+| `messages`    | `Messages`                           | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| `dot`         | `boolean`                            | `false`     | A dot of the tone before the text. `status` always has one, unless there is an `icon`.                |
+| `pulse`       | `boolean`                            | `false`     | The dot sends out a ring, for something that is going on right now.                                   |
 
 ## `intent` is the whole component
 
@@ -84,6 +86,12 @@ filters into a colour chart. The wash keeps the text at full contrast while stil
 label beside it, not the raw tone. A border lighter than the label next to it is a shape a low-vision
 user can see and a label they cannot read.
 
+## A status in a table
+
+`variant="status"` has no shape: a dot in the colour of the tone, and plain text. A column of filled chips
+draws the eye away from the rest of the table, and a column of dots does not. `dot` puts the same dot in the
+other looks, and `pulse` sends a ring out of it, for something that is going on now.
+
 ## Reconciled design
 
 | Decision        | Choice                                  | Why                                                                            |
@@ -117,10 +125,12 @@ A static chip has no keyboard interaction at all, by design.
 .uir-chip__label          the text; truncated with an ellipsis
 .uir-chip__remove         the real <button> for intent="remove"; carries the aria-label
 .uir-chip__remove-glyph   the cross, drawn from two rotated borders
+.uir-chip__dot  data-pulse
 ```
 
 Component-local tokens: `--uir-chip-height`, `--uir-chip-pad-inline`, `--uir-chip-gap`,
-`--uir-chip-fill`, `--uir-chip-text`, `--uir-chip-ring`, `--uir-chip-hover`, `--uir-chip-active`.
+`--uir-chip-fill`, `--uir-chip-text`, `--uir-chip-ring`, `--uir-chip-hover`, `--uir-chip-active`,
+`--uir-chip-dot`, `--uir-chip-status-text`.
 
 `data-intent="button"` gates the hover rule. Hovering a static label that does nothing tells the
 user it is clickable, which it is not — so only a chip that does something changes on hover.

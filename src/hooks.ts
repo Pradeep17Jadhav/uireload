@@ -371,17 +371,19 @@ export interface UseInViewOptions {
   margin?: string | undefined;
   /** Stays true once it has been seen. @default false */
   once?: boolean | undefined;
+  /** Whether to look. Set it once the element is there, when it is not always. @default true */
+  enabled?: boolean | undefined;
 }
 
 /** Whether an element is on the screen. For showing something as it is scrolled to, or loading more. */
 export function useInView(
   ref: RefObject<Element | null>,
-  { amount = 0, margin, once = false }: UseInViewOptions = {}
+  { amount = 0, margin, once = false, enabled = true }: UseInViewOptions = {}
 ): boolean {
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const node = ref.current;
-    if (node === null) return;
+    if (!enabled || node === null) return;
     if (typeof IntersectionObserver === "undefined") {
       setInView(true);
       return;
@@ -396,7 +398,7 @@ export function useInView(
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [ref, amount, margin, once]);
+  }, [ref, amount, margin, once, enabled]);
   return inView;
 }
 
@@ -522,4 +524,19 @@ export function useStoredState<T>(
   }, [key]);
 
   return [value, set, remove];
+}
+
+/**
+ * Hands an error to the nearest `ErrorBoundary`. React only finds errors that are thrown while drawing, and
+ * not those of an event, a timer or a request.
+ *
+ * `const throwError = useThrowError(); load().catch(throwError);`
+ */
+export function useThrowError(): (error: unknown) => void {
+  const [, update] = useState<null>(null);
+  return useCallback((error: unknown) => {
+    update(() => {
+      throw error;
+    });
+  }, []);
 }

@@ -71,6 +71,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       min,
       max,
       shouldDisableDate,
+      marks,
       locale: localeProp,
       weekStartsOn,
       openTo,
@@ -335,6 +336,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
         >
           <CalendarPanel
             t={t}
+            marks={marks}
             className={cx(classNames?.calendar, slotProps?.calendar?.className)}
             mode={month ? "month" : "date"}
             value={fromISO(value)}

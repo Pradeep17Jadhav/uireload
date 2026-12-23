@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
 
 import { Timeline } from "uireload/components/timeline";
 
@@ -55,5 +56,42 @@ describe("Timeline", () => {
     expect(now).toHaveAttribute("aria-current", "step");
     expect(later).not.toHaveAttribute("aria-current");
     expect(later).toHaveTextContent("Later (upcoming)");
+  });
+});
+
+describe("Timeline in groups", () => {
+  const items = [
+    { title: "One", dateTime: "2026-03-15T10:00" },
+    { title: "Two", dateTime: "2026-03-15" },
+    { title: "Three", dateTime: "2026-02-01" },
+  ];
+
+  it("puts a heading over each day or month, or over groups of the app's own", () => {
+    const { container, rerender } = render(
+      <Timeline label="Log" items={items} groupBy="day" locale="en-GB" />
+    );
+    const groups = () =>
+      [...container.querySelectorAll(".uir-timeline__group")].map((node) => node.textContent);
+    expect(groups()).toEqual(["15 March 2026", "1 February 2026"]);
+    rerender(<Timeline label="Log" items={items} groupBy="month" locale="en-GB" />);
+    expect(groups()).toEqual(["March 2026", "February 2026"]);
+    rerender(
+      <Timeline
+        label="Log"
+        items={items}
+        groupBy={(item) => (item.title === "Two" ? "Later" : null)}
+      />
+    );
+    expect(groups()).toEqual(["Later"]);
+  });
+
+  it("asks for more, and is horizontal", async () => {
+    const onLoadMore = vi.fn();
+    const { rerender } = render(<Timeline label="Log" items={items} onLoadMore={onLoadMore} />);
+    await userEvent.click(screen.getByRole("button", { name: "Load more" }));
+    expect(onLoadMore).toHaveBeenCalledTimes(1);
+    rerender(<Timeline label="Log" items={items} orientation="horizontal" />);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByRole("list")).toHaveAttribute("data-orientation", "horizontal");
   });
 });

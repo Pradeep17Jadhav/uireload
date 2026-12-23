@@ -125,6 +125,18 @@ export function monthNames(locale: string | undefined, width: "long" | "short"):
   return Array.from({ length: 12 }, (_, month) => format.format(makeDate(2021, month, 1)));
 }
 
+/** Writes whole days in words: "Saturday, 14 March 2026". */
+export function longDate(locale: string | undefined): Intl.DateTimeFormat {
+  return new Intl.DateTimeFormat(locale, {
+    calendar: "gregory",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 /** Weekday names in a locale, starting from `weekStartsOn` (0 is Sunday). */
 export function weekdayNames(
   locale: string | undefined,

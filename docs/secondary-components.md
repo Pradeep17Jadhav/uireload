@@ -9,7 +9,7 @@ ones are built.
 ## Built
 
 `StatGroup`, `SectionHeader`, `FeatureList`, `StepCards`, `ActionCard`, `FilterBar`, `CheckList`,
-`CallToAction`, `PageFooter`, `MetricPanel`, `DataTable`, `EmptyState`, `ConfirmDialog`, `ConfirmPopover`,
+`CallToAction`, `PageFooter`, `MetricPanel`, `DataTable`, `EmptyState`, `ErrorBoundary`, `ConfirmDialog`, `ConfirmPopover`,
 `CopyButton`, `PasswordField`,
 `KeyValueList`, `PageHeader`, `AppShell`, `SettingRow`, `ThemeSwitch`, `Timeline`, `UserMenu`, `Wizard`,
 `NotificationList`, `Callout`, `BreakdownBar`, `PresetSlider`, `PricingCard`, `TableOfContents` and

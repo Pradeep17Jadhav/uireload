@@ -153,25 +153,143 @@
       grid-template-columns: minmax(0, 1fr) var(--_marker) minmax(0, 1fr);
     }
 
-    .uir-timeline[data-layout="alternate"] .uir-timeline__item.uir-list__item:nth-child(even) {
+    .uir-timeline[data-layout="alternate"]
+      .uir-timeline__item.uir-list__item:nth-child(even of .uir-timeline__item) {
       grid-template-areas: "copy rail .";
     }
 
-    .uir-timeline[data-layout="alternate"] .uir-timeline__item:nth-child(even) {
+    .uir-timeline[data-layout="alternate"]
+      .uir-timeline__item:nth-child(even of .uir-timeline__item) {
       text-align: end;
     }
 
     .uir-timeline[data-layout="alternate"]
-      .uir-timeline__item:nth-child(even)
+      .uir-timeline__item:nth-child(even of .uir-timeline__item)
       :is(.uir-timeline__title, .uir-timeline__description, .uir-timeline__time).uir-text {
       text-align: inherit;
     }
 
     .uir-timeline[data-layout="alternate"]
-      .uir-timeline__item:nth-child(even)
+      .uir-timeline__item:nth-child(even of .uir-timeline__item)
       .uir-timeline__heading {
       justify-content: flex-end;
     }
+  }
+
+  /* ---- Groups and more --------------------------------------------------- */
+
+  .uir-timeline .uir-timeline__group.uir-list__item {
+    display: block;
+    padding-block: 0 var(--uir-space-12);
+  }
+
+  .uir-timeline .uir-timeline__item + .uir-timeline__group.uir-list__item {
+    padding-block-start: var(--uir-space-8);
+  }
+
+  .uir-timeline .uir-timeline__group-label.uir-text {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  /* The line ends with the last event of a group, and before the button. */
+  .uir-timeline__item:has(+ :is(.uir-timeline__group, .uir-timeline__more))
+    .uir-timeline__rail::after {
+    content: none;
+  }
+
+  .uir-timeline .uir-timeline__more.uir-list__item {
+    display: flex;
+    justify-content: center;
+    padding-block: var(--uir-space-4) 0;
+  }
+
+  /* ---- Side by side ------------------------------------------------------ */
+
+  .uir-timeline.uir-list[data-orientation="horizontal"] {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* Room for the ring of the current event, which the edge would cut off. */
+    padding: var(--uir-space-6);
+    scroll-snap-type: x proximity;
+  }
+
+  .uir-timeline[data-orientation="horizontal"]:focus-visible {
+    border-radius: var(--uir-radius-md);
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+  }
+
+  .uir-timeline[data-orientation="horizontal"] .uir-timeline__item.uir-list__item {
+    align-content: start;
+    flex: 1 0 var(--uir-timeline-item-width, var(--uir-size-xs));
+    grid-template-areas:
+      "rail"
+      "copy";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--_marker) auto;
+    inline-size: auto;
+    min-inline-size: 0;
+    padding-block-end: 0;
+    padding-inline-end: var(--uir-space-16);
+    row-gap: var(--uir-space-4);
+    scroll-snap-align: start;
+  }
+
+  .uir-timeline[data-orientation="horizontal"] .uir-timeline__rail {
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .uir-timeline[data-orientation="horizontal"] .uir-timeline__marker.uir-avatar[data-dot] {
+    margin-block-start: 0;
+  }
+
+  .uir-timeline[data-orientation="horizontal"]
+    .uir-timeline__item:not(:last-child)
+    .uir-timeline__rail::after {
+    block-size: var(--uir-border-width-thick);
+    inline-size: auto;
+    inset-block: calc(50% - var(--uir-border-width)) auto;
+    inset-inline: calc(var(--_marker) + var(--uir-space-2))
+      calc(-1 * var(--uir-space-16) + var(--uir-space-2));
+  }
+
+  .uir-timeline[data-orientation="horizontal"]
+    .uir-timeline__item:has(> .uir-timeline__rail > [data-dot])
+    .uir-timeline__rail::after {
+    inset-inline-start: calc(var(--_dot) + var(--uir-space-6));
+  }
+
+  .uir-timeline[data-orientation="horizontal"]
+    .uir-timeline__item:has(+ [data-state="upcoming"])
+    .uir-timeline__rail::after {
+    border-block-start: var(--uir-border-width-thick) dashed
+      var(--uir-timeline-line, var(--uir-border));
+    border-inline-start: 0;
+  }
+
+  .uir-timeline[data-orientation="horizontal"] .uir-timeline__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .uir-timeline[data-orientation="horizontal"] .uir-timeline__group.uir-list__item {
+    align-self: stretch;
+    border-inline-start: var(--uir-border-width) solid var(--uir-border);
+    flex: none;
+    inline-size: auto;
+    margin-inline-end: var(--uir-space-12);
+    padding-block: 0;
+    padding-inline: var(--uir-space-8) 0;
+  }
+
+  .uir-timeline[data-orientation="horizontal"] .uir-timeline__more.uir-list__item {
+    align-self: center;
+    flex: none;
+    inline-size: auto;
+    padding: 0;
   }
 
   @media (forced-colors: active) {

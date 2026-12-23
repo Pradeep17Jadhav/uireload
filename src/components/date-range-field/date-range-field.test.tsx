@@ -161,3 +161,32 @@ describe("DateRangeField: an input method", () => {
     expect(start()).toHaveAttribute("aria-invalid", "true");
   });
 });
+
+describe("DateRangeField with a saved preset", () => {
+  const presets = [
+    { id: "march", label: "March", range: () => ({ start: "2026-03-01", end: "2026-03-31" }) },
+    { label: "April", range: { start: "2026-04-01", end: "2026-04-30" } },
+  ];
+
+  it("starts with it, and says which one is chosen", async () => {
+    const onPresetChange = vi.fn();
+    const { container } = render(
+      <DateRangeField
+        label="Period"
+        locale="en-GB"
+        presets={presets}
+        defaultPreset="march"
+        presetName="period"
+        showPreset
+        onPresetChange={onPresetChange}
+      />
+    );
+    const submitted = () => container.querySelector<HTMLInputElement>("input[name=period]")?.value;
+    expect(submitted()).toBe("march");
+    expect(container.querySelector(".uir-date-range-field__chosen")).toHaveTextContent("March");
+    await userEvent.click(screen.getAllByRole("button").at(-1) as HTMLElement);
+    await userEvent.click(await screen.findByRole("button", { name: "April" }));
+    expect(onPresetChange).toHaveBeenLastCalledWith("April");
+    expect(submitted()).toBe("April");
+  });
+});

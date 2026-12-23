@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode, Ref } from "react";
+import type { CalendarMark } from "../../internal/calendar-panel";
 import type { Messages } from "../../i18n";
 import type { Size, FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
@@ -17,7 +18,7 @@ export interface DateRangePreset {
   label: ReactNode;
   /** The range. A function is run when it is needed, so that "today" is today. */
   range: DateRange | (() => DateRange);
-  /** React key. The label is used when it is text. */
+  /** What it is called in `defaultPreset` and `onPresetChange`. The label is used when it is text. */
   id?: string | undefined;
 }
 
@@ -28,6 +29,7 @@ export type DateRangeFieldPart =
   | "control"
   | "input"
   | "separator"
+  | "chosen"
   | "clear"
   | "button"
   | "helper"
@@ -54,12 +56,28 @@ export interface DateRangeFieldOwnProps {
   minDays?: number | undefined;
   /** Most days in the range, counting both ends. */
   maxDays?: number | undefined;
+  /** Days that mean something, such as holidays, with a dot or a colour in the calendar. */
+  marks?: readonly CalendarMark[] | undefined;
   /** Turns single dates off, given as `YYYY-MM-DD`. A range cannot include one either. */
   shouldDisableDate?: ((date: string) => boolean) | undefined;
   /** Lets a range run over dates that `shouldDisableDate` turns off, as long as its ends do not. @default false */
   allowDisabledInside?: boolean | undefined;
   /** Named ranges beside the calendar, such as "Last 7 days". */
   presets?: readonly DateRangePreset[] | undefined;
+  /**
+   * The preset to start with, by its `id`, in place of `defaultValue`. Its range is worked out then, so a
+   * saved "Last 7 days" is the last 7 days whenever the page is opened.
+   */
+  defaultPreset?: string | undefined;
+  /**
+   * Called when a preset is chosen, with its `id`, and with `null` when the dates are changed by hand or
+   * cleared. Save it to open the page with the same preset. It comes before `onValueChange`.
+   */
+  onPresetChange?: ((preset: string | null) => void) | undefined;
+  /** Submits the `id` of the chosen preset under this name. */
+  presetName?: string | undefined;
+  /** Writes the name of the chosen preset in the field, before the dates. @default false */
+  showPreset?: boolean | undefined;
   /** Months shown side by side. A narrow screen always shows one. @default 2 */
   months?: 1 | 2 | undefined;
   /** Holds the choice until an Apply button is pressed, for a page that reloads on every change. @default false */

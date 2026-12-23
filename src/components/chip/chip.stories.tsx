@@ -23,7 +23,7 @@ const meta = {
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
     },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    variant: { control: "inline-radio", options: ["filled", "outlined"] },
+    variant: { control: "inline-radio", options: ["filled", "outlined", "status"] },
     disabled: { control: "boolean" },
   },
   args: {
@@ -272,6 +272,32 @@ export const HighContrastRtl: Story = {
         onRemove={() => undefined}
       >
         أسبوعي
+      </Chip>
+    </div>
+  ),
+};
+
+/** `variant="status"` is a dot and plain text, for the cells of a table. `pulse` is for what goes on now. */
+export const Status: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "1.25rem" }}>
+      <Chip {...args} variant="status" tone="success">
+        Paid
+      </Chip>
+      <Chip {...args} variant="status" tone="warning">
+        Due soon
+      </Chip>
+      <Chip {...args} variant="status" tone="danger">
+        Failed
+      </Chip>
+      <Chip {...args} variant="status" tone="info" pulse>
+        Running
+      </Chip>
+      <Chip {...args} variant="status">
+        Draft
+      </Chip>
+      <Chip {...args} dot tone="success">
+        Dot in a filled chip
       </Chip>
     </div>
   ),

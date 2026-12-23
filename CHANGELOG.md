@@ -17,10 +17,26 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   - Asking and guiding: `ConfirmPopover` beside the button that was pressed, and `Tour` through the parts of a page.
   - Showing: `ImageViewer` with zoom and turning, `QRCode` drawn without a service, `Countdown`, `CopyButton` and
     `LoadingOverlay`.
+- **5 more components:**
+  - `Chat` stays at the newest message, groups messages, names the days and loads earlier ones. `ChatComposer` is the
+    field under it, with files, ready answers, and a button that stops an answer.
+  - `CommandPalette` searches pages and actions with Ctrl or Command and K, with lists inside lists.
+  - `Sparkline` draws a tiny line, area or bars for cards and table cells.
+  - `ErrorBoundary` shows a message and "Try again" where one part of a page crashed.
+- **`DataTable`:** filters in the headings with `filter`, more rows with `onLoadMore`, columns people can hide with
+  `columnMenu`, and pull wider with `resizableColumns`.
+- **`Calendar`:** several days or a period with `selectionMode`, and more than one month with `months`.
+- **`marks` on `Calendar`, `DateField`, `DateTimeField` and `DateRangeField`:** days with a dot, a colour or a ring, and a
+  legend.
+- **`DateRangeField`:** `onPresetChange` says which preset was chosen, and `defaultPreset` starts with a saved one.
+- **`Chip`:** `variant="status"` is a dot and plain text, with `dot` and `pulse`.
+- **`Timeline`:** `groupBy` day, month or year, `onLoadMore`, and `orientation="horizontal"`.
+- **`Combobox`:** options under headings, with `group` or `getOptionGroup`.
+- **`Textbox`:** `showCount`, with `allowOver` and `getCount`.
 - **`Transition` and `TransitionGroup`:** fade, grow, zoom, slide, blur or flip anything in and out, and let the items of
   a list come, go and change places. Nothing moves for people who asked for less motion.
 - **Hooks:** `useClipboard`, `useCountdown`, `useInterval`, `useDebouncedValue`, `useClickAway`, `useElementSize`,
-  `useInView`, `useHotkey` and `useStoredState`.
+  `useInView`, `useHotkey`, `useStoredState` and `useThrowError`.
 - **An overview of all components** in Storybook, with a picture of each and a search.
 - **Other languages:** `UIReloadConfigProvider` takes `locale` and `messages` for the whole app, with packs for Arabic,
   French, German, Hindi, Japanese and Spanish in `uireload/locales/<code>`. No native speaker has reviewed the packs yet.

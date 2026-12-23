@@ -17,6 +17,8 @@ Use `Calendar` when the date grid is part of the page. It is built on `Intl` wit
 - `locale` sets month and weekday names (defaults to the browser's locale). `weekStartsOn` sets the first weekday, where `0` is Sunday; by default it comes from `Intl.Locale` week info, or Monday when unavailable.
 - `openTo` chooses the initial view: `"day"`, `"month"` or `"year"` (defaults to the first view for the granularity). The heading button switches to the year view; picking a year shows its months, and picking a month shows its days, or picks the month at month granularity.
 - `showOutsideDays` defaults to `true` and fills the first and last weeks with neighbouring months' days. `autoFocus` defaults to `false` and focuses the current cell on mount.
+- `selectionMode="multiple"` chooses several days, with `dates` and `onDatesChange`, and at most `maxDates`. `selectionMode="range"` chooses a period with two presses, with `range` and `onRangeChange`. `months` shows more than one month side by side.
+- `marks` gives days that mean something a dot, a colour or a ring. A legend says what each mark means, and so does the name of the day. A mark can have a `note` for a single day.
 - Other `div` attributes are forwarded to the root.
 
 ## Examples
@@ -44,6 +46,24 @@ With `granularity="month"` people pick a whole month instead of a day, for examp
 Keep the date in your own state with `value` and `onValueChange` when the rest of the page depends on it.
 
 <Canvas of={CalendarStories.Controlled} />
+
+### Marks
+
+`marks` gives days a dot, a colour or a ring, and writes what each one means under the days.
+
+<Canvas of={CalendarStories.Marks} />
+
+### Several days
+
+`selectionMode="multiple"` chooses several days.
+
+<Canvas of={CalendarStories.SeveralDays} />
+
+### Period
+
+`selectionMode="range"` chooses a period, here over two months side by side.
+
+<Canvas of={CalendarStories.Period} />
 
 ## Props
 
@@ -79,6 +99,8 @@ Stable classes and state attributes:
 .uir-calendar__day             /* data-cursor, data-selected, data-today, data-outside, data-disabled */
 .uir-calendar__cells           /* the month or year grid */
 .uir-calendar__cell            /* same attributes as a day */
+.uir-calendar__marks           /* the dots under a day; .uir-calendar__mark has data-tone */
+.uir-calendar__legend          /* .uir-calendar__legend-item, .uir-calendar__swatch */
 .uir-calendar__footer
 ```
 

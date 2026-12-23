@@ -202,6 +202,55 @@
     border-color: color-mix(in srgb, var(--uir-chip-text) 40%, transparent);
   }
 
+  /* A dot and plain text. As tall as the others, so that both can stand in one row. */
+  .uir-chip[data-variant="status"] {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-chip-status-text, var(--uir-text));
+    font-weight: var(--uir-font-weight-regular);
+    padding-inline: 0;
+  }
+
+  .uir-chip[data-variant="status"][data-intent="button"] {
+    padding-inline: var(--uir-space-6);
+  }
+
+  .uir-chip[data-variant="status"] .uir-chip__icon {
+    color: var(--uir-tone-text);
+  }
+
+  .uir-chip__dot {
+    background-color: var(--uir-chip-dot, var(--uir-tone));
+    block-size: var(--uir-space-8);
+    border-radius: 50%;
+    flex: none;
+    inline-size: var(--uir-space-8);
+    position: relative;
+  }
+
+  .uir-chip__dot[data-pulse]::after {
+    animation: uir-chip-pulse var(--uir-duration-loop-slow) var(--uir-easing-out) infinite;
+    border-radius: inherit;
+    box-shadow: 0 0 0 var(--uir-border-width-thick) var(--uir-chip-dot, var(--uir-tone));
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  @keyframes uir-chip-pulse {
+    from {
+      opacity: var(--uir-opacity-80);
+      scale: 1;
+    }
+
+    80%,
+    to {
+      opacity: 0;
+      scale: 2.4;
+    }
+  }
+
   /* ---- States -------------------------------------------------------- */
 
   /*
@@ -260,9 +309,14 @@
   /* ---- Reduced motion ------------------------------------------------ */
 
   /*
-   * A chip has no motion. The reduced-motion block exists only to state that: nothing above sets a
-   * `transition`, so nothing has to be undone here, and adding an empty rule would imply otherwise.
+   * The ring of the dot is the only thing that moves. The dot stays.
    */
+  @media (prefers-reduced-motion: reduce) {
+    .uir-chip__dot[data-pulse]::after {
+      animation: none;
+      content: none;
+    }
+  }
 
   /* ---- Forced colours ------------------------------------------------ */
 
@@ -286,6 +340,14 @@
 
     .uir-chip[data-variant="filled"] {
       border-color: CanvasText;
+    }
+
+    .uir-chip[data-variant="status"] {
+      border-color: transparent;
+    }
+
+    .uir-chip__dot {
+      background-color: CanvasText;
     }
 
     .uir-chip[data-intent="button"]:focus-visible,

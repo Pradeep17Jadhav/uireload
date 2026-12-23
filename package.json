@@ -243,6 +243,26 @@
         "default": "./dist/components/cascade-select/index.cjs"
       }
     },
+    "./components/chat": {
+      "import": {
+        "types": "./dist/components/chat/index.d.ts",
+        "default": "./dist/components/chat/index.js"
+      },
+      "require": {
+        "types": "./dist/components/chat/index.d.cts",
+        "default": "./dist/components/chat/index.cjs"
+      }
+    },
+    "./components/chat-composer": {
+      "import": {
+        "types": "./dist/components/chat-composer/index.d.ts",
+        "default": "./dist/components/chat-composer/index.js"
+      },
+      "require": {
+        "types": "./dist/components/chat-composer/index.d.cts",
+        "default": "./dist/components/chat-composer/index.cjs"
+      }
+    },
     "./components/check-list": {
       "import": {
         "types": "./dist/components/check-list/index.d.ts",
@@ -311,6 +331,16 @@
       "require": {
         "types": "./dist/components/combobox/index.d.cts",
         "default": "./dist/components/combobox/index.cjs"
+      }
+    },
+    "./components/command-palette": {
+      "import": {
+        "types": "./dist/components/command-palette/index.d.ts",
+        "default": "./dist/components/command-palette/index.js"
+      },
+      "require": {
+        "types": "./dist/components/command-palette/index.d.cts",
+        "default": "./dist/components/command-palette/index.cjs"
       }
     },
     "./components/confirm-dialog": {
@@ -451,6 +481,16 @@
       "require": {
         "types": "./dist/components/empty-state/index.d.cts",
         "default": "./dist/components/empty-state/index.cjs"
+      }
+    },
+    "./components/error-boundary": {
+      "import": {
+        "types": "./dist/components/error-boundary/index.d.ts",
+        "default": "./dist/components/error-boundary/index.js"
+      },
+      "require": {
+        "types": "./dist/components/error-boundary/index.d.cts",
+        "default": "./dist/components/error-boundary/index.cjs"
       }
     },
     "./components/expandable-text": {
@@ -883,6 +923,16 @@
         "default": "./dist/components/snackbar/index.cjs"
       }
     },
+    "./components/sparkline": {
+      "import": {
+        "types": "./dist/components/sparkline/index.d.ts",
+        "default": "./dist/components/sparkline/index.js"
+      },
+      "require": {
+        "types": "./dist/components/sparkline/index.d.cts",
+        "default": "./dist/components/sparkline/index.cjs"
+      }
+    },
     "./components/spinner": {
       "import": {
         "types": "./dist/components/spinner/index.d.ts",
@@ -1293,6 +1343,12 @@
       "components/cascade-select": [
         "./dist/components/cascade-select/index.d.ts"
       ],
+      "components/chat": [
+        "./dist/components/chat/index.d.ts"
+      ],
+      "components/chat-composer": [
+        "./dist/components/chat-composer/index.d.ts"
+      ],
       "components/check-list": [
         "./dist/components/check-list/index.d.ts"
       ],
@@ -1313,6 +1369,9 @@
       ],
       "components/combobox": [
         "./dist/components/combobox/index.d.ts"
+      ],
+      "components/command-palette": [
+        "./dist/components/command-palette/index.d.ts"
       ],
       "components/confirm-dialog": [
         "./dist/components/confirm-dialog/index.d.ts"
@@ -1355,6 +1414,9 @@
       ],
       "components/empty-state": [
         "./dist/components/empty-state/index.d.ts"
+      ],
+      "components/error-boundary": [
+        "./dist/components/error-boundary/index.d.ts"
       ],
       "components/expandable-text": [
         "./dist/components/expandable-text/index.d.ts"
@@ -1484,6 +1546,9 @@
       ],
       "components/snackbar": [
         "./dist/components/snackbar/index.d.ts"
+      ],
+      "components/sparkline": [
+        "./dist/components/sparkline/index.d.ts"
       ],
       "components/spinner": [
         "./dist/components/spinner/index.d.ts"

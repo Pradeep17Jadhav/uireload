@@ -1249,3 +1249,32 @@ export const Statuses: Story = {
     </div>
   ),
 };
+
+/** `showCount` counts under the box. `allowOver` lets people write on, and marks the field instead. */
+export const Count: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem", maxInlineSize: "24rem" }}>
+      <Textbox
+        id="count-title"
+        label="Title"
+        showCount
+        maxLength={60}
+        defaultValue="Sales in March"
+        helperText="Shown at the top of the page"
+        fullWidth
+      />
+      <Textbox
+        id="count-about"
+        label="About you"
+        multiline
+        rows={3}
+        showCount
+        allowOver
+        maxLength={40}
+        defaultValue="I look after the shop in Pune, and the one in Delhi."
+        fullWidth
+      />
+      <Textbox id="count-note" label="Note" showCount defaultValue="No limit" fullWidth />
+    </div>
+  ),
+};

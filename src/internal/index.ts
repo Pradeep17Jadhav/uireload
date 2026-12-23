@@ -32,6 +32,7 @@ export {
   type ComputePositionOptions,
 } from "./positioning";
 export {
+  getTabbableElements,
   useFocusTrap,
   useRovingFocus,
   type FocusTrapOptions,
@@ -51,6 +52,8 @@ export { glyph, type GlyphName } from "./glyphs";
 export { isRenderable } from "./renderable";
 export { useLocale, useTranslator, type Translate } from "./translate";
 export { elementRef } from "./element-ref";
+export { useAutoLoad } from "./use-auto-load";
+export { accepts, formatSize, sameFile } from "./files";
 export { useNodeRef } from "./use-node-ref";
 export { cssLength } from "./css-length";
 export { idPart } from "./id-part";
@@ -64,8 +67,15 @@ export {
   toISO,
   toISOMonth,
   today,
+  longDate,
 } from "./date";
-export { CalendarPanel, type CalendarPanelProps, type CalendarView } from "./calendar-panel";
+export {
+  CalendarPanel,
+  type CalendarMark,
+  type CalendarMarkDate,
+  type CalendarPanelProps,
+  type CalendarView,
+} from "./calendar-panel";
 export { formatTime, fromISOTime, parseTime, toISOTime, usesHour12, type TimeFormat } from "./time";
 export {
   foldText,

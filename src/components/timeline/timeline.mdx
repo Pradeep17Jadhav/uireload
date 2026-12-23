@@ -33,6 +33,9 @@ A secondary component, built on `Avatar`, `List` and `Text`.
 - `layout="split"` puts the time before the line, and `alternate` goes from side to side. Both look like `start` in a narrow place.
 - `content` takes anything: a list of changes, a picture, buttons.
 - For the steps of a task in progress, use `Stepper`. For messages to act on, use `NotificationList`.
+- `groupBy` puts a heading over the events of each day, month or year, from `dateTime`.
+- `onLoadMore` adds a button for more events, or asks by itself near the end with `loadMore="scroll"`.
+- `orientation="horizontal"` puts a few events side by side.
 
 ## Examples
 
@@ -60,6 +63,18 @@ Plain dots in small type, and faces in place of markers.
 
 <Canvas of={TimelineStories.DotsAndMarkers} />
 
+### Groups
+
+`groupBy` puts a heading over each day, month or year. `onLoadMore` brings the ones before.
+
+<Canvas of={TimelineStories.Groups} />
+
+### Horizontal
+
+`orientation="horizontal"` puts the events side by side, and scrolls when they do not fit.
+
+<Canvas of={TimelineStories.Horizontal} />
+
 ## Props
 
 <ArgTypes of={TimelineStories} />
@@ -84,6 +99,9 @@ These classes are stable:
 - `.uir-timeline__title`
 - `.uir-timeline__description`
 - `.uir-timeline__content`
+- `.uir-timeline__group`
+- `.uir-timeline__group-label`
+- `.uir-timeline__more`
 
 `classNames` has a key for each of these parts: `root`, `item`, `rail`, `marker`, `copy`, `heading`, `title`, `time`, `description`, `content`.
 

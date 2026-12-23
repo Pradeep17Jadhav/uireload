@@ -1,0 +1,166 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ChatStories from "./chat.stories";
+
+<Meta of={ChatStories} />
+
+# Chat
+
+```tsx
+import { Chat, type ChatMessage } from "uireload/components/chat";
+```
+
+A conversation that stays at its newest message, from people or from an assistant.
+
+## Usage
+
+```tsx
+<Chat
+  label="Chat with support"
+  height={480}
+  items={[
+    { id: "1", from: "other", author: "Asha", content: "How can I help?", time: "14:30" },
+    { id: "2", from: "me", content: "Where is my order?", time: "14:31", status: "read" },
+  ]}
+  typing="Asha is typing"
+  composer={<ChatComposer onSend={({ text }) => send(text)} />}
+/>
+```
+
+- `items` are the messages, oldest first, and each needs an `id` that lasts. The words of the component itself are `messages`, as everywhere.
+- `from` says whose side a message is on: `me`, `other`, or `system` for a line in the middle.
+- `renderMessage` draws the content your way, such as Markdown with a library of your own. `renderActions` adds buttons to each message.
+- It follows the newest message while the reader is at the end. Once they scroll up it stays where they are, and a button takes them back and counts what came in.
+- `onLoadEarlier` is called near the top, and what is on the screen stays where it is. Leave it out when there is nothing earlier.
+- `typing` draws moving dots, with your words beside them. For an answer that arrives word by word, set `streaming` on its message instead.
+- `variant="assistant"` draws answers as plain text over the whole width, and `contentWidth` keeps the lines short.
+- `unreadFrom` puts a line above the first message that was not read, and `onAtLatestChange` says when the reader has seen the end.
+- It fills its container. Give it a `height`, or a container that has one.
+
+## Examples
+
+### Default
+
+Messages in groups, a line for each day, and how far your own have come.
+
+<Canvas of={ChatStories.Default} />
+
+### Live
+
+Write something. The chat follows the newest message, and answers after a moment.
+
+<Canvas of={ChatStories.Live} />
+
+### Assistant
+
+`variant="assistant"`: answers as plain text over the whole width, arriving word by word.
+
+<Canvas of={ChatStories.Assistant} />
+
+### Variants
+
+The same messages in a frame, and with no shapes at all, one under the other.
+
+<Canvas of={ChatStories.Variants} />
+
+### States
+
+Sending, sent, delivered, read and failed. A message that failed can be sent again.
+
+<Canvas of={ChatStories.States} />
+
+### Earlier messages
+
+Scroll up for earlier messages. What is on the screen stays where it is.
+
+<Canvas of={ChatStories.EarlierMessages} />
+
+### Files and reactions
+
+Files inside a message, a note under it, a picture and a colour of its own.
+
+<Canvas of={ChatStories.FilesAndReactions} />
+
+### Typing
+
+Dots while somebody is writing.
+
+<Canvas of={ChatStories.Typing} />
+
+### Loading
+
+Before the first messages are there.
+
+<Canvas of={ChatStories.Loading} />
+
+### Empty
+
+With no messages, `empty` says what to do.
+
+<Canvas of={ChatStories.Empty} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={ChatStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={ChatStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Tab` reaches the messages, and the arrow keys, `Page Up`, `Page Down`, `Home` and `End` scroll them.
+- The buttons of a message show when `Tab` reaches them.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-chat__day`
+- `.uir-chat__unread`
+- `.uir-chat__system`
+- `.uir-chat__meta`
+- `.uir-chat__message`
+- `.uir-chat__avatar`
+- `.uir-chat__column`
+- `.uir-chat__author`
+- `.uir-chat__line`
+- `.uir-chat__bubble`
+- `.uir-chat__text`
+- `.uir-chat__cursor`
+- `.uir-chat__attachments`
+- `.uir-chat__actions`
+- `.uir-chat__footer`
+- `.uir-chat__error`
+- `.uir-chat__status`
+- `.uir-chat__waiting`
+- `.uir-chat`
+- `.uir-chat__header`
+- `.uir-chat__frame`
+- `.uir-chat__scroller`
+- `.uir-chat__list`
+- `.uir-chat__earlier`
+- `.uir-chat__empty`
+- `.uir-chat__section`
+- `.uir-chat__typing`
+- `.uir-chat__dots`
+- `.uir-chat__typing-text`
+- `.uir-chat__latest-place`
+- `.uir-chat__latest`
+- `.uir-chat__composer`
+
+`classNames` has a key for each of these parts: `root`, `header`, `scroller`, `list`, `day`, `unread`, `system`, `message`, `avatar`, `author`, `bubble`, `text`, `meta`, `error`, `actions`, `footer`, `typing`, `earlier`, `empty`, `latest`, `composer`.
+
+State is exposed as `data-ends`, `data-fresh`, `data-from`, `data-layout`, `data-plain`, `data-shown`, `data-size`, `data-starts`, `data-status`, `data-streaming`, `data-tone`, `data-uir-said`, `data-uir-value`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-chat-bubble-border`, `--uir-chat-content-width`, `--uir-chat-fill`, `--uir-chat-message-width`, `--uir-chat-other-fill`, `--uir-chat-other-text`, `--uir-chat-own-fill`, `--uir-chat-own-text`, `--uir-chat-radius`.
+
+## Accessibility
+
+- The messages are a region with the name in `label`.
+- New messages of others are read out, and so are the dots, by name. The user's own are not. A message with `streaming` is read once it is whole.
+- Who wrote a message is always there to hear, also where the side alone shows it.
+- How far a message has come is a word as well as a sign.

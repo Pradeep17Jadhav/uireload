@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { DateRangeField } from "uireload/components/date-range-field";
@@ -6,6 +7,12 @@ const PRESETS = [
   { label: "First quarter", range: { start: "2026-01-01", end: "2026-03-31" } },
   { label: "March", range: { start: "2026-03-01", end: "2026-03-31" } },
   { label: "Two weeks", range: { start: "2026-03-09", end: "2026-03-22" } },
+];
+
+const NAMED = [
+  { ...PRESETS[0]!, id: "quarter" },
+  { ...PRESETS[1]!, id: "march" },
+  { ...PRESETS[2]!, id: "two-weeks" },
 ];
 
 const meta = {
@@ -80,4 +87,24 @@ export const SizesAndStates: Story = {
 export const HighContrastRtl: Story = {
   args: { presets: PRESETS },
   globals: { scheme: "high-contrast", direction: "rtl" },
+};
+
+/** `onPresetChange` says which preset it is, so save its `id`. `defaultPreset` works its dates out again. */
+export const SavedPreset: Story = {
+  render: function SavedPreset(args) {
+    const [saved, setSaved] = useState<string | null>("march");
+    return (
+      <div style={{ display: "grid", gap: "0.75rem", justifyItems: "start" }}>
+        <DateRangeField
+          {...args}
+          presets={NAMED}
+          defaultValue={undefined}
+          defaultPreset="march"
+          showPreset
+          onPresetChange={setSaved}
+        />
+        <span>Saved: {saved ?? "dates of your own"}</span>
+      </div>
+    );
+  },
 };

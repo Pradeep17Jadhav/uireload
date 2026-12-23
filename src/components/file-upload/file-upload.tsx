@@ -23,9 +23,11 @@ import {
   useSafeId,
   useFormReset,
   useLocale,
+  accepts,
+  formatSize,
+  sameFile,
 } from "../../internal";
 import { Loader } from "../loader";
-import { accepts, formatSize, sameFile } from "./files";
 import type {
   FileUploadItem,
   FileUploadProps,

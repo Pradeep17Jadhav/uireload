@@ -16,22 +16,37 @@ The day view is the WAI-ARIA APG date picker grid: a `role="grid"` table named b
 heading, weekday column headers with the full name in `abbr`, and one roving tab stop.
 Provenance is recorded in `docs/references.md`.
 
+`selectionMode` chooses one day, several days (`dates`) or a period (`range`). `marks` gives days a dot, a
+colour or a ring. The colour is never the only sign: the legend names each mark, and the name of a day ends
+with its marks, such as "Tuesday, 10 March 2026, Rent".
+
 ## Props
 
-| Prop                     | Type                         | Default    | Notes                                                                                                 |
-| ------------------------ | ---------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
-| `value` / `defaultValue` | `string \| null`             | `null`     | ISO day, or `YYYY-MM` at month granularity.                                                           |
-| `onValueChange`          | `(value: string) => void`    | —          | Same form as `value`.                                                                                 |
-| `onChange`               | `(value: string) => void`    | —          | Deprecated: the old name of `onValueChange`, with the same value. Both are called.                    |
-| `granularity`            | `"day" \| "month"`           | `"day"`    | `month` stops at the month grid.                                                                      |
-| `min` / `max`            | `string`                     | —          | ISO. A `YYYY-MM` `max` includes that whole month.                                                     |
-| `shouldDisableDate`      | `(iso: string) => boolean`   | —          | Disables single days.                                                                                 |
-| `locale`                 | `string`                     | browser    | Month and weekday names.                                                                              |
-| `weekStartsOn`           | `number` (0 = Sunday)        | locale's   | From `Intl.Locale` week info, else Monday.                                                            |
-| `openTo`                 | `"day" \| "month" \| "year"` | first view |                                                                                                       |
-| `showOutsideDays`        | `boolean`                    | `true`     | Neighbouring months' days in the first and last week.                                                 |
-| `autoFocus`              | `boolean`                    | `false`    | Focuses the current cell on mount.                                                                    |
-| `messages`               | `Messages`                   | —          | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop                     | Type                                | Default    | Notes                                                                                                 |
+| ------------------------ | ----------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
+| `value` / `defaultValue` | `string \| null`                    | `null`     | ISO day, or `YYYY-MM` at month granularity.                                                           |
+| `onValueChange`          | `(value: string) => void`           | —          | Same form as `value`.                                                                                 |
+| `onChange`               | `(value: string) => void`           | —          | Deprecated: the old name of `onValueChange`, with the same value. Both are called.                    |
+| `granularity`            | `"day" \| "month"`                  | `"day"`    | `month` stops at the month grid.                                                                      |
+| `min` / `max`            | `string`                            | —          | ISO. A `YYYY-MM` `max` includes that whole month.                                                     |
+| `shouldDisableDate`      | `(iso: string) => boolean`          | —          | Disables single days.                                                                                 |
+| `locale`                 | `string`                            | browser    | Month and weekday names.                                                                              |
+| `weekStartsOn`           | `number` (0 = Sunday)               | locale's   | From `Intl.Locale` week info, else Monday.                                                            |
+| `openTo`                 | `"day" \| "month" \| "year"`        | first view |                                                                                                       |
+| `showOutsideDays`        | `boolean`                           | `true`     | Neighbouring months' days in the first and last week.                                                 |
+| `autoFocus`              | `boolean`                           | `false`    | Focuses the current cell on mount.                                                                    |
+| `messages`               | `Messages`                          | —          | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| `selectionMode`          | `"single" \| "multiple" \| "range"` | `"single"` | How much can be chosen. `single` uses `value`, `multiple` uses `dates`, and `range` uses `range`.     |
+| `dates`                  | `readonly string[]`                 | —          | The days chosen with `multiple`, when controlled, each `YYYY-MM-DD`.                                  |
+| `defaultDates`           | `readonly string[]`                 | —          | The days chosen at first with `multiple`, when they are not controlled.                               |
+| `onDatesChange`          | `((dates: string[]) => void)`       | —          | Called with all days chosen with `multiple`, earliest first.                                          |
+| `maxDates`               | `number`                            | —          | Most days with `multiple`. The others cannot be chosen once there are as many.                        |
+| `range`                  | `CalendarRange \| null`             | —          | The period chosen with `range`, when controlled.                                                      |
+| `defaultRange`           | `CalendarRange \| null`             | —          | The period chosen at first with `range`, when it is not controlled.                                   |
+| `onRangeChange`          | `((range: CalendarRange) => void)`  | —          | Called with a period once both of its ends are chosen.                                                |
+| `marks`                  | `readonly CalendarMark[]`           | —          | Days that mean something, such as holidays, with a dot or a colour.                                   |
+| `showLegend`             | `boolean`                           | `true`     | Writes what the marks mean under the days.                                                            |
+| `months`                 | `number`                            | `1`        | Months side by side.                                                                                  |
 
 Other `div` attributes go to the root.
 
@@ -61,6 +76,12 @@ month shows its days (or, at month granularity, picks it).
 .uir-calendar__cells           the month or year grid
 .uir-calendar__cell            same attributes as a day
 .uir-calendar__footer
+.uir-calendar__chevron
+.uir-calendar__marks
+.uir-calendar__mark
+.uir-calendar__legend
+.uir-calendar__legend-item
+.uir-calendar__swatch
 ```
 
 Tokens (read, never declared): `--uir-calendar-cell-size`, `--uir-calendar-selected`,

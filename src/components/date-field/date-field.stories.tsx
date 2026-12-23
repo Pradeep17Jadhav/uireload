@@ -34,3 +34,14 @@ export const Invalid: Story = {
   ...Default,
   args: { invalid: true, helperText: "Payment date is required" },
 };
+
+/** Days that mean something are marked in the calendar, with a legend under it. */
+export const Marks: Story = {
+  ...Default,
+  args: {
+    marks: [
+      { label: "Holiday", tone: "danger", look: "fill", dates: ["2026-03-04", "2026-03-19"] },
+      { label: "Payday", tone: "success", dates: ["2026-03-31"] },
+    ],
+  },
+};

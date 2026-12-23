@@ -11,7 +11,8 @@
  * agrees with.
  */
 
-import { forwardRef, useCallback, useRef, type ChangeEvent } from "react";
+import { forwardRef, useCallback, useEffect, useRef, type ChangeEvent } from "react";
+import { announce } from "../../announce";
 import {
   composeHandlers,
   useSafeId,
@@ -21,6 +22,7 @@ import {
   useDefaultProps,
   useFieldContext,
   useIsomorphicLayoutEffect,
+  useLocale,
   useFormReset,
   useTranslator,
   withStatus,
@@ -166,6 +168,10 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     minRows,
     maxRows,
     reserveHelperSpace = false,
+    showCount = false,
+    allowOver = false,
+    getCount,
+    maxLength,
     startAdornment,
     endAdornment,
     startAction,
@@ -252,7 +258,33 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    * and a wrong order is worse than one that is merely not ours.
    */
   const helperId = hasHelper && id !== undefined ? `${id}-helper` : undefined;
-  const describedBy = rest["aria-describedby"] ?? helperId ?? field?.helperId;
+  const countId = showCount ? `${generatedId}-count` : undefined;
+  const described = rest["aria-describedby"] ?? helperId ?? field?.helperId;
+  const describedBy = [described, countId].filter(Boolean).join(" ") || undefined;
+
+  const locale = useLocale(undefined);
+  const count = showCount ? (getCount?.(value) ?? value.length) : 0;
+  const left = maxLength === undefined ? undefined : maxLength - count;
+  const over = showCount && left !== undefined && left < 0;
+  /*
+   * Said near the end only, and after a pause: a number after every letter would drown the letters
+   * themselves.
+   */
+  const near = showCount && left !== undefined && left <= Math.max(10, count / 10);
+  const lastCount = useRef(count);
+  useEffect(() => {
+    if (lastCount.current === count) return;
+    lastCount.current = count;
+    if (!near || left === undefined) return;
+    const timer = setTimeout(
+      () =>
+        announce(
+          left < 0 ? t("textbox.over", { count: -left }) : t("textbox.left", { count: left })
+        ),
+      1000
+    );
+    return () => clearTimeout(timer);
+  }, [count, left, near, t]);
 
   /*
    * `aria-invalid` is derived from `invalid`, so a field cannot look invalid to a
@@ -260,7 +292,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    * still applies when `invalid` is false, because that is the consumer describing
    * server-side state this component cannot know about.
    */
-  const ariaInvalid = invalid ? true : rest["aria-invalid"];
+  const ariaInvalid = invalid || over ? true : rest["aria-invalid"];
 
   const handleChange = (event: ChangeEvent<TextboxElement>): void => {
     setValue(event.target.value);
@@ -305,6 +337,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     disabled,
     readOnly,
     required,
+    maxLength: showCount && allowOver ? undefined : maxLength,
     "aria-describedby": describedBy,
     "aria-invalid": ariaInvalid,
     onChange: composeHandlers(handleChange, onChange),
@@ -334,6 +367,18 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     </label>
   ) : null;
 
+  const helperNode = hasHelper ? (
+    <div {...partProps("helper", "uir-textbox__helper", classNames, slotProps)} id={helperId}>
+      {helper}
+    </div>
+  ) : reserveHelperSpace ? (
+    <div
+      {...partProps("helper", "uir-textbox__helper", classNames, slotProps)}
+      data-reserved=""
+      aria-hidden="true"
+    />
+  ) : null;
+
   return (
     <div
       {...partProps("root", "uir-textbox", classNames, slotProps, className)}
@@ -341,7 +386,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
       data-size={size}
       data-variant={variant}
       data-tone={tone}
-      data-invalid={invalid ? "" : undefined}
+      data-invalid={invalid || over ? "" : undefined}
       data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-readonly={readOnly ? "" : undefined}
@@ -446,17 +491,25 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
         ) : null}
       </div>
 
-      {hasHelper ? (
-        <div {...partProps("helper", "uir-textbox__helper", classNames, slotProps)} id={helperId}>
-          {helper}
+      {showCount ? (
+        <div className="uir-textbox__foot">
+          {helperNode}
+          <div
+            {...partProps("count", "uir-textbox__count", classNames, slotProps)}
+            id={countId}
+            data-over={over ? "" : undefined}
+          >
+            {maxLength === undefined
+              ? count.toLocaleString(locale)
+              : t("textbox.count", {
+                  count: count.toLocaleString(locale),
+                  max: maxLength.toLocaleString(locale),
+                })}
+          </div>
         </div>
-      ) : reserveHelperSpace ? (
-        <div
-          {...partProps("helper", "uir-textbox__helper", classNames, slotProps)}
-          data-reserved=""
-          aria-hidden="true"
-        />
-      ) : null}
+      ) : (
+        helperNode
+      )}
     </div>
   );
 });

@@ -32,6 +32,12 @@ groups (`ButtonGroup`, `SplitButton`, `Toolbar`), and submenus in `Menu`.
 [`new-components.md`](./new-components.md#the-second-round). The mark of a selection now glides, and Storybook opens on an
 overview of everything.
 
+## Done, not released: the third round of components
+
+`Chat`, `ChatComposer`, `CommandPalette`, `Sparkline` and `ErrorBoundary`, and more in eight components that existed:
+filters, resizing and loading more in `DataTable`, marked days and periods in `Calendar`, and others. The list is in
+[`new-components.md`](./new-components.md#the-third-round).
+
 ## Done: 0.7.2, a smaller package
 
 0.7.2 cuts the download from 2.1 MB to 0.9 MB by publishing without source maps and internal comments. `npm run size`

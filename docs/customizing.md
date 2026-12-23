@@ -77,6 +77,7 @@ And the small things that every application writes again:
 | `useInView(ref)`                  | Whether an element is on the screen, such as to load more or to play a `Transition`. |
 | `useHotkey("mod+k", callback)`    | A shortcut. `mod` is Cmd on a Mac and Ctrl elsewhere.                                |
 | `useStoredState(key, initial)`    | State that is still there after a reload, and the same in every tab.                 |
+| `useThrowError()`                 | Hands an error of an event or a request to the nearest `ErrorBoundary`.              |
 
 **`as`.** Layout and text components (`Box`, `Container`, `Stack`, `Grid`, `Text`, `Tile`, `List`, `Table`)
 and `Button`, `IconButton` and `Link` take an `as` prop to render a different element or

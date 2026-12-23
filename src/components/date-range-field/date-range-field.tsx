@@ -50,6 +50,10 @@ function rangeOf(preset: DateRangePreset): DateRange {
   return typeof preset.range === "function" ? preset.range() : preset.range;
 }
 
+function idOf(preset: DateRangePreset): string | undefined {
+  return preset.id ?? (typeof preset.label === "string" ? preset.label : undefined);
+}
+
 function sameRange(a: DateRange | null, b: DateRange | null): boolean {
   return a === b || (a !== null && b !== null && a.start === b.start && a.end === b.end);
 }
@@ -82,7 +86,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
     const field = useFieldContext();
     const {
       value: valueProp,
-      defaultValue = null,
+      defaultValue: defaultValueProp = null,
       onValueChange,
       format = "DD/MM/YYYY",
       min,
@@ -90,8 +94,13 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       minDays,
       maxDays,
       shouldDisableDate,
+      marks,
       allowDisabledInside = false,
       presets = [],
+      defaultPreset,
+      onPresetChange,
+      presetName,
+      showPreset = false,
       months = 2,
       requireApply = false,
       closeOnSelect = true,
@@ -131,6 +140,16 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
     const maxDate = fromISOUpper(max);
     const locked = disabled || readOnly;
 
+    /* Worked out once, so that a page left open over midnight does not change by itself. */
+    const [firstPreset] = useState(() => {
+      const found = presets.find((entry) => idOf(entry) === defaultPreset);
+      return found === undefined || defaultPreset === undefined
+        ? null
+        : { id: defaultPreset, range: rangeOf(found) };
+    });
+    const defaultValue = firstPreset === null ? defaultValueProp : firstPreset.range;
+    /* The preset with the range it gave. Another range, whoever set it, is no longer that preset. */
+    const [chosen, setChosen] = useState(firstPreset);
     const [value, setValue, resetValue] = useControllableState<DateRange | null>({
       value: valueProp,
       defaultValue,
@@ -153,6 +172,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
     /* The choice being made in the open calendar. Closing without finishing throws it away. */
     const [open, setOpen] = useState(false);
     const [pending, setPending] = useState<Ends | null>(null);
+    const [pendingPreset, setPendingPreset] = useState<string | null>(null);
     const [next, setNext] = useState<End>("start");
     const [hovered, setHovered] = useState<Date | null>(null);
     const shown = pending ?? picked;
@@ -192,8 +212,11 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       return null;
     };
 
+    const active = chosen !== null && sameRange(chosen.range, value) ? chosen : null;
+    const activePreset = presets.find((entry) => active !== null && idOf(entry) === active.id);
+
     /** Takes over new dates, and reports them when they make a range that can be used. */
-    const settle = (ends: Ends): void => {
+    const settle = (ends: Ends, preset: string | null = null): void => {
       setPicked(ends);
       const { start, end } = ends;
       let range: DateRange | null = null;
@@ -201,6 +224,9 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
         if (problemWith(start, end) !== null) return;
         range = { start: toISO(start), end: toISO(end) };
       }
+      if (preset === null && sameRange(range, value)) return;
+      if (preset !== (active?.id ?? null)) onPresetChange?.(preset);
+      setChosen(preset === null || range === null ? null : { id: preset, range });
       if (sameRange(range, value)) return;
       /* Half a range is no range, so a page that filters by it goes back to showing everything. */
       setFollowed(range);
@@ -243,12 +269,13 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       setPending(null);
       setOpen(true);
     };
-    const accept = (ends: Ends): void => {
+    const accept = (ends: Ends, preset: string | null = null): void => {
       setDraft({ start: null, end: null });
-      settle(ends);
+      settle(ends, preset);
     };
 
     const pick = (date: Date): void => {
+      setPendingPreset(null);
       if (next === "start" || shown.start === null) {
         setPending({ start: date, end: null });
         setNext("end");
@@ -274,9 +301,10 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       setNext("start");
       if (requireApply) {
         setPending(ends);
+        setPendingPreset(idOf(preset) ?? null);
         return;
       }
-      accept(ends);
+      accept(ends, idOf(preset) ?? null);
       setPending(null);
       if (closeOnSelect) close("end");
     };
@@ -313,6 +341,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       setDraft({ start: null, end: null });
       setPending(null);
       setTouched(false);
+      setChosen(firstPreset);
       resetValue();
     });
     const problem = badText
@@ -371,7 +400,11 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
         readOnly={readOnly}
         aria-label={names[which]}
         aria-invalid={invalid ? true : undefined}
-        aria-describedby={helperId}
+        aria-describedby={
+          showPreset && activePreset !== undefined
+            ? [`${id}-chosen`, helperId].filter(Boolean).join(" ")
+            : helperId
+        }
         data-active={open && next === which ? "" : undefined}
         onChange={(event) => {
           setTouched(false);
@@ -432,6 +465,14 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
           {...partProps("control", "uir-date-range-field__control", classNames, slotProps)}
           ref={controlRef}
         >
+          {showPreset && activePreset !== undefined ? (
+            <span
+              {...partProps("chosen", "uir-date-range-field__chosen", classNames, slotProps)}
+              id={`${id}-chosen`}
+            >
+              {activePreset.label}
+            </span>
+          ) : null}
           {input("start")}
           <span
             {...partProps("separator", "uir-date-range-field__separator", classNames, slotProps)}
@@ -481,6 +522,9 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
             {helper}
           </div>
         ) : null}
+        {presetName === undefined ? null : (
+          <input type="hidden" name={presetName} value={active?.id ?? ""} disabled={disabled} />
+        )}
         {startName === undefined ? null : (
           <input type="hidden" name={startName} value={value?.start ?? ""} disabled={disabled} />
         )}
@@ -516,7 +560,10 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
                   const range = rangeOf(preset);
                   const { start, end } = toEnds(range);
                   const usable = start !== null && end !== null && problemWith(start, end) === null;
+                  /* Two presets can give the same dates. The one that was pressed is meant then. */
+                  const known = pending === null ? (active?.id ?? null) : pendingPreset;
                   const current =
+                    (known === null || known === idOf(preset)) &&
                     shown.start !== null &&
                     shown.end !== null &&
                     sameRange(range, { start: toISO(shown.start), end: toISO(shown.end) });
@@ -544,6 +591,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
             <div className="uir-date-range-field__main">
               <CalendarPanel
                 t={t}
+                marks={marks}
                 className={cx(classNames?.calendar, slotProps?.calendar?.className)}
                 mode="date"
                 value={choosingEnd ? (shown.end ?? shown.start) : shown.start}
@@ -580,7 +628,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
                     variant="solid"
                     disabled={!canApply}
                     onClick={() => {
-                      accept(appliesTo);
+                      accept(appliesTo, pendingPreset);
                       close("end");
                     }}
                   >

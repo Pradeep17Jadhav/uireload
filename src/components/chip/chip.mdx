@@ -21,6 +21,7 @@ Appearance props:
 
 - `tone` defaults to `"neutral"` and accepts the full tone palette. Tones are painted as a wash with matching dark text, not a solid fill.
 - `variant` is `"filled"` (default, a wash of the tone) or `"outlined"` (the surface with a border matching the label colour). Prefer `outlined` for dense sets where colour carries no information.
+- `variant="status"` has no shape, only a dot in the colour of the tone and plain text, for the cells of a table. `dot` puts the same dot in the other looks, and `pulse` sends a ring out of it, for something that is going on now.
 - `size` is `"sm"`, `"md"` (default) or `"lg"`.
 - `icon` is a decorative leading icon and is `aria-hidden`. When an icon carries meaning the text does not, put that meaning in the text instead.
 - `disabled` disables the whole chip, including its remove control, using the native attribute where interactive.
@@ -83,6 +84,12 @@ The chip does not remove itself: `onRemove` tells you to update your list. Give 
 
 <Canvas of={ChipStories.RemovableList} />
 
+### Status
+
+`variant="status"` is a dot and plain text, for the cells of a table. `pulse` is for what goes on now.
+
+<Canvas of={ChipStories.Status} />
+
 ## Props
 
 <ArgTypes of={ChipStories} />
@@ -110,6 +117,7 @@ State is exposed as `data-intent`, `data-tone`, `data-size`, `data-variant` and 
 ```css
 .uir-chip                  /* root */
 .uir-chip__icon            /* decorative leading icon; aria-hidden */
+.uir-chip__dot             /* the dot; aria-hidden, data-pulse */
 .uir-chip__label           /* text; truncated with an ellipsis */
 .uir-chip__remove          /* remove button; carries the aria-label */
 .uir-chip__remove-glyph    /* cross, drawn from two rotated borders */
@@ -125,6 +133,8 @@ Component tokens can be set at any scope:
 - `--uir-chip-ring`
 - `--uir-chip-hover`
 - `--uir-chip-active`
+- `--uir-chip-dot`
+- `--uir-chip-status-text`
 
 ## Accessibility
 

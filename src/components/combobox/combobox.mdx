@@ -21,6 +21,7 @@ The default option shape is `ComboboxOption`, with `value`, `label`, optional `d
 
 - The default filter is a case- and accent-insensitive "contains" match on the label and `description`. Pass `filterOptions` to narrow the options yourself, or return the list unchanged when the server has already filtered it.
 - `renderOption` customises the content of each row and receives `(option, state)`, where `state` carries `selected`, `active`, `disabled` and `inputValue`. The option element and its ARIA attributes stay owned by the component.
+- `group` on an option puts it under that heading, or `getOptionGroup` reads one from your own objects. Options with the same heading are drawn together, and a heading with nothing left under it goes away.
 - `loading` shows `loadingText` instead of `noOptionsText` while results are fetched.
 - `allowCustomValue` keeps the typed text when the field loses focus instead of restoring the selected option's label. Read the text through `onInputChange`.
 
@@ -36,7 +37,6 @@ The default option shape is `ComboboxOption`, with `value`, `label`, optional `d
 ### Limitations
 
 - One option only. Use `MultiCombobox` for several.
-- No grouping of options.
 
 ## Examples
 
@@ -51,6 +51,12 @@ Type to narrow the list, then pick a country. Use it instead of a `Select` when 
 Results that come from a server: `loading` shows a message while they load, and `renderOption` draws each row. With `allowCustomValue`, text that matches nothing is kept.
 
 <Canvas of={ComboboxStories.AsyncSearch} />
+
+### Groups
+
+Options with a `group` stand under its heading. `getOptionGroup` reads it from data of your own.
+
+<Canvas of={ComboboxStories.Groups} />
 
 ## Props
 
@@ -78,7 +84,8 @@ Every styled part has a stable class and a matching `classNames` key. Classes pa
 - `listbox` — `.uir-combobox__listbox` — the list with `role="listbox"`.
 - `option` — `.uir-combobox__option` — an option with `role="option"`.
 
-The clear and toggle buttons (`.uir-combobox__clear` and `.uir-combobox__toggle`) stay out of the tab order. Options also render `.uir-combobox__option-label` and `.uir-combobox__option-description`, and the empty or loading row uses `.uir-combobox__empty`.
+The clear and toggle buttons (`.uir-combobox__clear` and `.uir-combobox__toggle`) stay out of the tab order. Options also render `.uir-combobox__option-label` and `.uir-combobox__option-description`, and the empty or loading row uses `.uir-combobox__group              /* role="group"; .uir-combobox__group-label is its heading */
+.uir-combobox__empty`.
 
 ```css
 .uir-combobox                     data-size, data-open, data-invalid, data-disabled,

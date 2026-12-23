@@ -68,6 +68,13 @@ function defaultDisabled(option: unknown): boolean {
   );
 }
 
+function defaultGroup(option: unknown): string | undefined {
+  if (typeof option === "object" && option !== null && "group" in option) {
+    return typeof option.group === "string" ? option.group : undefined;
+  }
+  return undefined;
+}
+
 function defaultDescription(option: unknown): string | undefined {
   if (typeof option === "object" && option !== null && "description" in option) {
     const value = option.description;
@@ -90,6 +97,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     getOptionLabel = defaultLabel,
     getOptionKey,
     getOptionDisabled = defaultDisabled,
+    getOptionGroup = defaultGroup,
     isOptionEqualToValue,
     filterOptions,
     renderOption,
@@ -184,7 +192,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
   const [filtering, setFiltering] = useState(false);
   const [active, setActive] = useState(-1);
 
-  const filtered = useMemo<readonly T[]>(() => {
+  const matches = useMemo<readonly T[]>(() => {
     const text = filtering ? inputValue : "";
     if (filterOptions) return filterOptions(options, text);
     if (text.trim() === "") return options;
@@ -194,6 +202,20 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
       return haystack.includes(needle);
     });
   }, [filterOptions, filtering, inputValue, labelOf, options]);
+
+  /* Groups keep the order in which they first appear, and so do the options in them. */
+  const groups = useMemo(() => {
+    const byName = new Map<string | undefined, T[]>();
+    for (const option of matches) {
+      const group = getOptionGroup(option);
+      const members = byName.get(group);
+      if (members === undefined) byName.set(group, [option]);
+      else members.push(option);
+    }
+    return [...byName];
+  }, [getOptionGroup, matches]);
+  /* The options in the order they are drawn, which is the order the arrow keys go. */
+  const filtered = useMemo<readonly T[]>(() => groups.flatMap(([, members]) => members), [groups]);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const controlRef = useRef<HTMLDivElement | null>(null);
@@ -363,6 +385,53 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
   const emptyText = loading
     ? (loadingText ?? t("common.loading"))
     : (noOptionsText ?? t("combobox.noOptions"));
+
+  let place = -1;
+  const drawOption = (option: T) => {
+    place += 1;
+    const index = place;
+    const optionDisabled = getOptionDisabled(option);
+    const selected = selectedKey !== null && keyOf(option) === selectedKey;
+    const isActive = index === active;
+    const description = defaultDescription(option);
+    return (
+      <li
+        {...partProps("option", "uir-combobox__option", classNames, slotProps)}
+        key={keyOf(option)}
+        id={`${id}-option-${index}`}
+        role="option"
+        aria-selected={selected}
+        aria-disabled={optionDisabled || undefined}
+        data-index={index}
+        data-active={isActive ? "" : undefined}
+        data-selected={selected ? "" : undefined}
+        data-disabled={optionDisabled ? "" : undefined}
+        onPointerDown={(event) => event.preventDefault()}
+        onPointerMove={() => {
+          if (!optionDisabled && active !== index) setActive(index);
+        }}
+        onClick={() => {
+          if (!optionDisabled) commit(option);
+        }}
+      >
+        {renderOption ? (
+          renderOption(option, {
+            selected,
+            active: isActive,
+            disabled: optionDisabled,
+            inputValue,
+          })
+        ) : (
+          <>
+            <span className="uir-combobox__option-label">{labelOf(option)}</span>
+            {description === undefined ? null : (
+              <span className="uir-combobox__option-description">{description}</span>
+            )}
+          </>
+        )}
+      </li>
+    );
+  };
 
   return (
     <div
@@ -550,49 +619,25 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
                 }
           }
         >
-          {filtered.map((option, index) => {
-            const optionDisabled = getOptionDisabled(option);
-            const selected = selectedKey !== null && keyOf(option) === selectedKey;
-            const isActive = index === active;
-            const description = defaultDescription(option);
-            return (
+          {groups.map(([group, members]) =>
+            group === undefined ? (
+              members.map(drawOption)
+            ) : (
               <li
-                {...partProps("option", "uir-combobox__option", classNames, slotProps)}
-                key={keyOf(option)}
-                id={`${id}-option-${index}`}
-                role="option"
-                aria-selected={selected}
-                aria-disabled={optionDisabled || undefined}
-                data-index={index}
-                data-active={isActive ? "" : undefined}
-                data-selected={selected ? "" : undefined}
-                data-disabled={optionDisabled ? "" : undefined}
-                onPointerDown={(event) => event.preventDefault()}
-                onPointerMove={() => {
-                  if (!optionDisabled && active !== index) setActive(index);
-                }}
-                onClick={() => {
-                  if (!optionDisabled) commit(option);
-                }}
+                {...partProps("group", "uir-combobox__group", classNames, slotProps)}
+                key={`group-${group}`}
+                role="group"
+                aria-label={group}
               >
-                {renderOption ? (
-                  renderOption(option, {
-                    selected,
-                    active: isActive,
-                    disabled: optionDisabled,
-                    inputValue,
-                  })
-                ) : (
-                  <>
-                    <span className="uir-combobox__option-label">{labelOf(option)}</span>
-                    {description === undefined ? null : (
-                      <span className="uir-combobox__option-description">{description}</span>
-                    )}
-                  </>
-                )}
+                <span className="uir-combobox__group-label" aria-hidden="true">
+                  {group}
+                </span>
+                <ul role="presentation" className="uir-combobox__group-list">
+                  {members.map(drawOption)}
+                </ul>
               </li>
-            );
-          })}
+            )
+          )}
         </ul>
         {/* Beside the list, not in it: a listbox holds options, and a status is announced. */}
         {loading || filtered.length === 0 ? (

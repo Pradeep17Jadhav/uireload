@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { Calendar } from "uireload/components/calendar";
+import { Calendar, type CalendarMark } from "uireload/components/calendar";
 
 const meta = {
   title: "Components/Calendar",
@@ -35,5 +35,36 @@ export const Controlled: Story = {
         </p>
       </div>
     );
+  },
+};
+
+const MARKS: CalendarMark[] = [
+  { label: "Holiday", tone: "danger", look: "fill", dates: ["2026-03-04", "2026-03-19"] },
+  {
+    label: "Bills due",
+    tone: "warning",
+    dates: [{ date: "2026-03-10", note: "Rent" }, "2026-03-25"],
+  },
+  { label: "Office closed", tone: "info", look: "ring", dates: ["2026-03-28"] },
+];
+
+/** `marks` gives days a dot, a colour or a ring, and writes what each one means under the days. */
+export const Marks: Story = { args: { marks: MARKS } };
+
+/** `selectionMode="multiple"` chooses several days. */
+export const SeveralDays: Story = {
+  args: {
+    selectionMode: "multiple",
+    defaultDates: ["2026-03-03", "2026-03-12", "2026-03-17"],
+    maxDates: 5,
+  },
+};
+
+/** `selectionMode="range"` chooses a period, here over two months side by side. */
+export const Period: Story = {
+  args: {
+    selectionMode: "range",
+    defaultRange: { start: "2026-03-23", end: "2026-04-08" },
+    months: 2,
   },
 };

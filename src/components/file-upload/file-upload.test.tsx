@@ -8,7 +8,7 @@ import {
   type FileUploadItem,
   type FileUploadRejection,
 } from "uireload/components/file-upload";
-import { accepts, formatSize } from "./files";
+import { accepts, formatSize } from "../../internal";
 
 const file = (name: string, size = 10, type = "application/pdf") =>
   new File(["x".repeat(size)], name, { type });

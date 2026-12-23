@@ -1,5 +1,6 @@
 import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, FieldStatus } from "../../foundations";
+import type { CalendarMark } from "../../internal/calendar-panel";
 import type { Messages } from "../../i18n";
 import type { PartClassNames, PartSlotProps } from "../../types";
 
@@ -38,6 +39,8 @@ export interface DateTimeFieldOwnProps {
   max?: string | undefined;
   /** The time given to a day that is picked while the field is empty. @default "09:00" */
   defaultTime?: string | undefined;
+  /** Days that mean something, such as holidays, with a dot or a colour in the calendar. */
+  marks?: readonly CalendarMark[] | undefined;
   /** Turns single days off. It gets the date as `"YYYY-MM-DD"`. */
   shouldDisableDate?: ((date: string) => boolean) | undefined;
   /** Language of the calendar, of AM and PM, and of the clock when `hour12` is not set. */

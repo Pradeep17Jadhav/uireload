@@ -1,9 +1,46 @@
 import type { HTMLAttributes, Ref } from "react";
+import type { CalendarMark } from "../../internal/calendar-panel";
 import type { Messages } from "../../i18n";
+
+export type { CalendarMark, CalendarMarkDate } from "../../internal/calendar-panel";
 
 export type CalendarView = "day" | "month" | "year";
 
+/** The first and last day of a period, `YYYY-MM-DD`, both included. */
+export interface CalendarRange {
+  /** First day, as an ISO date. */
+  start: string;
+  /** Last day, as an ISO date. It is part of the period. */
+  end: string;
+}
+
 export interface CalendarOwnProps {
+  /**
+   * How much can be chosen. `single` uses `value`, `multiple` uses `dates`, and `range` uses `range`.
+   *
+   * @default "single"
+   */
+  selectionMode?: "single" | "multiple" | "range" | undefined;
+  /** The days chosen with `multiple`, when controlled, each `YYYY-MM-DD`. */
+  dates?: readonly string[] | undefined;
+  /** The days chosen at first with `multiple`, when they are not controlled. */
+  defaultDates?: readonly string[] | undefined;
+  /** Called with all days chosen with `multiple`, earliest first. */
+  onDatesChange?: ((dates: string[]) => void) | undefined;
+  /** Most days with `multiple`. The others cannot be chosen once there are as many. */
+  maxDates?: number | undefined;
+  /** The period chosen with `range`, when controlled. */
+  range?: CalendarRange | null | undefined;
+  /** The period chosen at first with `range`, when it is not controlled. */
+  defaultRange?: CalendarRange | null | undefined;
+  /** Called with a period once both of its ends are chosen. */
+  onRangeChange?: ((range: CalendarRange) => void) | undefined;
+  /** Days that mean something, such as holidays, with a dot or a colour. */
+  marks?: readonly CalendarMark[] | undefined;
+  /** Writes what the marks mean under the days. @default true */
+  showLegend?: boolean | undefined;
+  /** Months side by side. @default 1 */
+  months?: number | undefined;
   /** Controlled value: `YYYY-MM-DD`, or `YYYY-MM` when `granularity` is `month`. */
   value?: string | null | undefined;
   /** Uncontrolled initial value, in the same form. @default null */

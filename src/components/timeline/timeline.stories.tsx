@@ -1,9 +1,10 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Avatar } from "uireload/components/avatar";
 import { CheckList } from "uireload/components/check-list";
 import { Chip } from "uireload/components/chip";
-import { Timeline } from "uireload/components/timeline";
+import { Timeline, type TimelineItem } from "uireload/components/timeline";
 import CartOutlined from "uireload/icons/CartOutlined";
 import CheckIcon from "uireload/icons/Check";
 import CreditCardOutlined from "uireload/icons/CreditCardOutlined";
@@ -119,3 +120,38 @@ export const DotsAndMarkers: Story = {
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
 };
+
+const ACTIVITY: TimelineItem[] = [
+  { title: "Asha closed the ticket", time: "16:20", dateTime: "2026-03-15T16:20" },
+  { title: "Ben sent a new part", time: "11:05", dateTime: "2026-03-15T11:05" },
+  { title: "Mia wrote a note", time: "17:45", dateTime: "2026-03-14T17:45" },
+  { title: "Ben took over", time: "09:30", dateTime: "2026-03-14T09:30" },
+  { title: "Zoe opened the ticket", time: "15:10", dateTime: "2026-03-12T15:10" },
+];
+
+/** `groupBy` puts a heading over each day, month or year. `onLoadMore` brings the ones before. */
+export const Groups: Story = {
+  args: { label: "Activity", items: ACTIVITY, groupBy: "day", locale: "en-GB" },
+  render: function Groups(args) {
+    const [count, setCount] = useState(3);
+    const [loading, setLoading] = useState(false);
+    const more = () => {
+      setLoading(true);
+      setTimeout(() => {
+        setCount(ACTIVITY.length);
+        setLoading(false);
+      }, 900);
+    };
+    return (
+      <Timeline
+        {...args}
+        items={ACTIVITY.slice(0, count)}
+        loadingMore={loading}
+        onLoadMore={count < ACTIVITY.length ? more : undefined}
+      />
+    );
+  },
+};
+
+/** `orientation="horizontal"` puts the events side by side, and scrolls when they do not fit. */
+export const Horizontal: Story = { args: { orientation: "horizontal" } };

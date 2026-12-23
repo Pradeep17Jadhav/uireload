@@ -86,6 +86,7 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
       max: maxProp,
       defaultTime = "09:00",
       shouldDisableDate,
+      marks,
       locale: localeProp,
       weekStartsOn,
       label,
@@ -193,6 +194,7 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
               <div {...partProps("picker", "uir-date-time-field__picker", classNames, slotProps)}>
                 <CalendarPanel
                   t={t}
+                  marks={marks}
                   className={cx(classNames?.calendar, slotProps?.calendar?.className)}
                   mode="date"
                   value={day}

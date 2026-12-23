@@ -94,7 +94,7 @@ Most components take the same three options:
 | `MentionField`                     | A text where `@` or `#` opens a list.                                |
 | `EditableText`                     | Text that is changed where it stands.                                |
 | `Select`                           | A single-select listbox, with rich options and groups.               |
-| `Combobox`                         | An editable listbox with filtering and async search.                 |
+| `Combobox`                         | An editable listbox with filtering, groups and async search.         |
 | `MultiCombobox`                    | Type to pick several options, shown as chips.                        |
 | `TreeSelect`                       | One or several options out of a tree, with search and chips.         |
 | `CascadeSelect`                    | A choice in steps: country, state, city.                             |
@@ -107,6 +107,13 @@ Most components take the same three options:
 | `ColorPicker`                      | A colour from an area, from swatches or by its hex code.             |
 | `FileUpload`                       | Choose, drop or paste files, check them, and follow each upload.     |
 
+### Chat
+
+| Component      | What it is                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| `Chat`         | A conversation that stays at its newest message, with typing, loading and earlier messages. |
+| `ChatComposer` | The field under it, which grows, with buttons to attach, send and stop.                     |
+
 ### Dates
 
 Native `Date` and `Intl`, no date library.
@@ -117,7 +124,7 @@ Native `Date` and `Intl`, no date library.
 | `DateRangeField` | A start and an end date, with named ranges.           |
 | `TimeField`      | A typed time with a picker, on a 12 or 24-hour clock. |
 | `DateTimeField`  | A day and a time in one field.                        |
-| `Calendar`       | A month grid with day, month and year views.          |
+| `Calendar`       | One day, several or a period, with marked days.       |
 | `MonthPicker`    | A month-and-year field for statements and billing.    |
 
 ### Overlays
@@ -132,6 +139,7 @@ Native `Date` and `Intl`, no date library.
 | `Tooltip`                                                    | A hover and focus description.                                   |
 | `Snackbar`                                                   | A transient message that pauses on hover and focus.              |
 | `Toaster`, `toast`                                           | Messages sent from anywhere in code, stacked and queued.         |
+| `CommandPalette`                                             | A search for pages and actions, with Ctrl or Command and K.      |
 | `Tour`                                                       | Lights up one part of the page after another and explains it.    |
 | `LoadingOverlay`                                             | Covers a part or all of the page while it loads.                 |
 
@@ -155,6 +163,7 @@ Native `Date` and `Intl`, no date library.
 | `ImageViewer`    | Pictures that open large, with zoom and turning.               |
 | `QRCode`         | A code to scan, in your colours and with your logo.            |
 | `Countdown`      | The time left, as a clock, words, boxes or a ring.             |
+| `Sparkline`      | A tiny line, area or bars, for cards and table cells.          |
 | `Tile`           | A raised surface for grouping content.                         |
 | `Icon`           | The generic SVG wrapper, and `createIcon` for your own glyphs. |
 
@@ -201,7 +210,7 @@ layout, the headings and the list semantics.
 | `AppShell`         | The frame of an app: top bar, sidebar and page. The sidebar becomes a drawer on a phone. |
 | `PageHeader`       | The title of a page with its path, status and actions.                                   |
 | `SectionHeader`    | Eyebrow, heading, description and actions at the top of a section.                       |
-| `DataTable`        | Columns and rows in; sorting, selection and pages come with it.                          |
+| `DataTable`        | Columns and rows in; sorting, filters, selection and pages come with it.                 |
 | `StatGroup`        | A strip of short figures, each with a label.                                             |
 | `MetricPanel`      | One headline figure, its change, and the figures behind it.                              |
 | `FeatureList`      | A grid of points: icon, title and description.                                           |
@@ -211,6 +220,7 @@ layout, the headings and the list semantics.
 | `FilterBar`        | A search field and category pills above a list.                                          |
 | `CallToAction`     | The band that asks for the next step.                                                    |
 | `EmptyState`       | What to show where there is nothing yet.                                                 |
+| `ErrorBoundary`    | A message and "Try again" where one part of a page crashed.                              |
 | `ConfirmDialog`    | A question before a step that matters.                                                   |
 | `PageFooter`       | Brand, columns of links and a last row.                                                  |
 | `KeyValueList`     | Lines of label and value, with a total.                                                  |

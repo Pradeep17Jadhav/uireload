@@ -1,0 +1,115 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as SparklineStories from "./sparkline.stories";
+
+<Meta of={SparklineStories} />
+
+# Sparkline
+
+```tsx
+import { Sparkline } from "uireload/components/sparkline";
+```
+
+A tiny chart without axes, to show which way a number goes, beside it in a card or a table.
+
+## Usage
+
+```tsx
+<Sparkline label="Orders" values={[12, 18, 14, 22, 19, 27]} type="area" dots="last" />
+```
+
+- `type` is `line`, `area` or `bar`. Bars start at zero, and lines at their lowest value. `min` and `max` set the scale, so that several can be compared.
+- `tone="trend"` is green when it ends higher than it started, and red when lower. `lowerIsBetter` turns that round, for costs.
+- `null` in `values` leaves a gap.
+- `showValue` writes the last value beside it, and `formatValue` says how.
+- `interactive` shows each value under the pointer and with the arrow keys. In a table leave it off, or every row is a stop for `Tab`.
+- `fullWidth` fills a card. Otherwise it is 96 by 28 pixels.
+- It shows a direction, not exact numbers. Use a chart library where people need to read values off.
+
+## Examples
+
+### Default
+
+As small as a word, to stand beside a number.
+
+<Canvas of={SparklineStories.Default} />
+
+### Types
+
+A line, a filled area and bars.
+
+<Canvas of={SparklineStories.Types} />
+
+### Trend
+
+`tone="trend"` is green when it goes the good way. For costs, `lowerIsBetter` turns that round.
+
+<Canvas of={SparklineStories.Trend} />
+
+### Curves and dots
+
+Smooth, straight and in steps, with dots on the last value, on the lowest and highest, or on all.
+
+<Canvas of={SparklineStories.CurvesAndDots} />
+
+### Interactive
+
+`interactive` shows each value under the pointer and with the arrow keys. A missing one leaves a gap.
+
+<Canvas of={SparklineStories.Interactive} />
+
+### In acard
+
+In a card.
+
+<Canvas of={SparklineStories.InACard} />
+
+### In atable
+
+In the cells of a table.
+
+<Canvas of={SparklineStories.InATable} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={SparklineStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={SparklineStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- Only with `interactive`: the arrow keys go from value to value, `Home` and `End` to the first and the last, and `Escape` hides the value.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-sparkline`
+- `.uir-sparkline__plot`
+- `.uir-sparkline__svg`
+- `.uir-sparkline__from`
+- `.uir-sparkline__to`
+- `.uir-sparkline__bar`
+- `.uir-sparkline__area`
+- `.uir-sparkline__line`
+- `.uir-sparkline__baseline`
+- `.uir-sparkline__dot`
+- `.uir-sparkline__tooltip`
+- `.uir-sparkline__value`
+
+`classNames` has a key for each of these parts: `root`, `plot`, `line`, `area`, `bar`, `baseline`, `dot`, `tooltip`, `value`.
+
+State is exposed as `data-active`, `data-animate`, `data-extreme`, `data-full-width`, `data-last`, `data-side`, `data-tone`, `data-type`.
+
+Set these on the component or any ancestor: `--uir-sparkline-area-opacity`, `--uir-sparkline-bar-opacity`, `--uir-sparkline-baseline`, `--uir-sparkline-color`, `--uir-sparkline-dot-ring`, `--uir-sparkline-duration`.
+
+## Accessibility
+
+- It is an image named after `label` and a summary: "Orders: from 12 to 27, lowest 12, highest 27".
+- With `interactive` it is a group with that name, and each value is read out.
+- Colour is not the only sign of `trend`: the line shows it, and the summary says it.

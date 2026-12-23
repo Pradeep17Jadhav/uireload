@@ -62,7 +62,11 @@ describe("in a browser", () => {
       const { violations } = await axe.run(document.body, OPTIONS);
       act(() => root?.unmount());
 
-      expect(logged, "React logged an error").toEqual([]);
+      // React always logs what an `ErrorBoundary` catches, and its examples crash on purpose.
+      const unexpected = logged.filter(
+        (text) => component !== "error-boundary" || !text.includes("Cannot read the sales of March")
+      );
+      expect(unexpected, "React logged an error").toEqual([]);
 
       const known = KNOWN[`${component} ${name}`]?.rules ?? [];
       expect(

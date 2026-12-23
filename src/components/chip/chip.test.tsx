@@ -421,3 +421,22 @@ describe("Chip: ref and keys on every intent", () => {
     expect(onKeyDown).toHaveBeenCalledOnce();
   });
 });
+
+describe("Chip as a status", () => {
+  it("is a dot and plain text", () => {
+    const { container, rerender } = render(
+      <Chip variant="status" tone="success" pulse>
+        Running
+      </Chip>
+    );
+    const chip = container.firstChild as HTMLElement;
+    expect(chip).toHaveAttribute("data-variant", "status");
+    expect(chip.querySelector(".uir-chip__dot")).toHaveAttribute("data-pulse");
+    expect(chip.querySelector(".uir-chip__dot")).toHaveAttribute("aria-hidden", "true");
+    expect(chip).toHaveTextContent("Running");
+    rerender(<Chip>Plain</Chip>);
+    expect(container.querySelector(".uir-chip__dot")).toBeNull();
+    rerender(<Chip dot>Dot</Chip>);
+    expect(container.querySelector(".uir-chip__dot")).toBeInTheDocument();
+  });
+});

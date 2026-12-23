@@ -11,7 +11,7 @@ import type { Size, Tone } from "../../foundations";
 import type { Messages } from "../../i18n";
 
 /** Inner parts of a chip, for `classNames`: each takes a class next to the stable `uir-chip__<part>` one. */
-export type ChipPart = "root" | "icon" | "label" | "remove" | "remove-glyph";
+export type ChipPart = "root" | "dot" | "icon" | "label" | "remove" | "remove-glyph";
 
 export interface ChipOwnProps {
   /** What the chip says. The only required prop. */
@@ -54,9 +54,18 @@ export interface ChipOwnProps {
    * for a set where colour carries no information and the chips would otherwise read as a wall of
    * colour — outlined is quieter at the same contrast.
    *
+   * `status` is a dot of the tone and plain text, with no shape around them, for the state of a thing in a
+   * table or a list: "● Active".
+   *
    * @default "filled"
    */
-  variant?: "filled" | "outlined" | undefined;
+  variant?: "filled" | "outlined" | "status" | undefined;
+
+  /** A dot of the tone before the text. `status` always has one, unless there is an `icon`. @default false */
+  dot?: boolean | undefined;
+
+  /** The dot sends out a ring, for something that is going on right now. @default false */
+  pulse?: boolean | undefined;
 
   /**
    * Leading adornment, decorative.

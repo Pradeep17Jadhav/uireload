@@ -82,9 +82,12 @@ const TOTALS = {
  *
  * index.css: 55 -> 64 after 0.7.2, for 14 new components and `Transition`: 60.4 kB. The two pickers with a
  * popup and the two viewers that cover the page are the large ones.
+ *
+ * index.css: 64 -> 70 after 0.7.2, for `Chat`, `ChatComposer`, `CommandPalette`, `Sparkline`, and the filters,
+ * marks and groups in eight others: 65.9 kB.
  */
 const CSS_BUDGETS = {
-  "index.css": 64,
+  "index.css": 70,
 };
 
 const KIB = 1024;

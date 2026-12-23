@@ -39,6 +39,7 @@ Every variant renders exactly one `label`. Integrated variants keep it inside th
 
 - `fullWidth` fills the containing block; otherwise the field is only as wide as its label or value. `fullWidth` is the only layout-affecting prop.
 - `helperText` occupies a line below the control and adds to the field's height. The line is not reserved when absent: `helperText=" "` does not reserve it, while `reserveHelperSpace` keeps the row's height, or `helperText={"\u00a0"}` reserves the line but announces a blank description.
+- `showCount` counts the letters under the box, and says "14 / 60" with a `maxLength`. `allowOver` lets people type past the limit and marks the field instead, so that a pasted text is not cut. `getCount` counts something else, such as words.
 - `startAdornment` and `endAdornment` are decorative and `aria-hidden`. Use `startAction` and `endAction` for interactive content that must stay in the accessibility tree and carry its own accessible name; a reveal or clear button can also sit beside the field as a sibling.
 - `className` and `style` always land on the root wrapper. Every other native attribute — `name`, `form`, `placeholder`, `autoComplete`, `maxLength`, `inputMode`, `enterKeyHint`, `data-*`, `aria-*` and `on*` handlers — is forwarded to the `input` or `textarea`. `ref` reaches the `input`, or the `textarea` when `multiline`.
 - Choose `type="text"` with `inputMode="decimal"` for decimal numbers instead of `type="number"`. A number field silently discards input it cannot parse (`1,5`, surrounding whitespace), accepts scientific notation such as `1e5`, and is affected by stepper clicks. Validate the text value yourself and report failure through `invalid` and `helperText`.
@@ -112,6 +113,12 @@ An icon or a unit in the field helps people see what to type. These are decorati
 
 <Canvas of={TextboxStories.Statuses} />
 
+### Count
+
+`showCount` counts under the box. `allowOver` lets people write on, and marks the field instead.
+
+<Canvas of={TextboxStories.Count} />
+
 ## Props
 
 <ArgTypes of={TextboxStories} />
@@ -147,6 +154,7 @@ Every styled part has a stable class and a matching `classNames` key. Added clas
 .uir-textbox__input                     /* the native input / textarea */
 .uir-textbox__adornment--start          /* decorative, aria-hidden */
 .uir-textbox__adornment--end            /* decorative, aria-hidden */
+.uir-textbox__count                     /* "14 / 60"; data-over when there are too many */
 .uir-textbox__helper                    /* description, carries the announced id */
 ```
 

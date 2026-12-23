@@ -142,6 +142,19 @@
     flex: none;
   }
 
+  .uir-date-range-field__chosen {
+    background-color: var(--uir-neutral-soft);
+    border-radius: var(--uir-radius-sm);
+    flex: 0 1 auto;
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-medium);
+    min-inline-size: 0;
+    overflow: hidden;
+    padding: var(--uir-space-2) var(--uir-space-8);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .uir-date-range-field__actions {
     display: inline-flex;
     flex: none;

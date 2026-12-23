@@ -1306,6 +1306,42 @@ A button that opens a dialog with a search and a tree, and not a combobox, becau
 
 The columns are one tree, drawn sideways.
 
+### Chat - `src/components/chat/`
+
+| Choice                                  | Source                                                  |
+| --------------------------------------- | ------------------------------------------------------- |
+| The parts: messages, waiting, following | The public component table and stories at reltio.design |
+| Keyboard and region                     | WAI-ARIA APG, scrollable region; WCAG 2.1.1             |
+
+The groups, the days, the counting button and reading out are our own. No code of the source was read, only its published pages.
+
+### ChatComposer - `src/components/chat-composer/`
+
+| Choice                       | Source          |
+| ---------------------------- | --------------- |
+| Files, suggestions, stopping | As `Chat`       |
+| Files                        | As `FileUpload` |
+
+Built on `Textbox`. Keeping a text that is too long is our own choice.
+
+### CommandPalette - `src/components/command-palette/`
+
+| Choice         | Source                                      |
+| -------------- | ------------------------------------------- |
+| Roles and keys | WAI-ARIA APG, combobox with a listbox popup |
+| The dialog     | As `Dialog`                                 |
+
+How results are ranked, the lists inside lists and `recent` are our own.
+
+### Sparkline - `src/components/sparkline/`
+
+| Choice           | Source                                                  |
+| ---------------- | ------------------------------------------------------- |
+| What it is for   | The public component table and stories at reltio.design |
+| Naming a picture | WAI-ARIA, `img`; WAI-ARIA Graphics                      |
+
+The curve is a monotone cubic, written from the published method, so it never passes the values it joins.
+
 ## Secondary components
 
 Built from primary components, so most behaviour is already covered above. These entries cover the API of the
@@ -1444,6 +1480,15 @@ The field and fetching the text on press are our own.
 | `aria-pressed`, `autocomplete` | WAI-ARIA, `button`; HTML, `current-password` and `new-password`  |
 
 The strength, the rules, the Caps Lock hint and hiding again are our own.
+
+### ErrorBoundary - `src/components/error-boundary/`
+
+| Choice      | Source                                                                  |
+| ----------- | ----------------------------------------------------------------------- |
+| Catching    | React documentation, `getDerivedStateFromError` and `componentDidCatch` |
+| The message | As `EmptyState`; WAI-ARIA, `alert`                                      |
+
+`resetKeys`, the three displays and the details are our own.
 
 ### KeyValueList - `src/components/key-value-list/`
 

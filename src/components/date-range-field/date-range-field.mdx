@@ -29,6 +29,8 @@ A start and an end date, typed or picked from a calendar.
 - `format` is made of `D`, `DD`, `M`, `MM`, `MMM`, `MMMM`, `YY` and `YYYY`, as in `DateField`.
 - `startName` and `endName` submit ISO dates with a form.
 - For one date, use `DateField`. For a calendar that is always there, use `Calendar`.
+- `onPresetChange` says which preset was chosen. Save its `id`, and pass it as `defaultPreset` next time: a saved "Last 7 days" is then the last 7 days of that day.
+- `marks` gives days a dot, a colour or a ring, with a legend under the calendar.
 
 ## Examples
 
@@ -62,6 +64,12 @@ The sizes, other date formats, and the states a field in a form can be in.
 
 <Canvas of={DateRangeFieldStories.SizesAndStates} />
 
+### Saved preset
+
+`onPresetChange` says which preset it is, so save its `id`. `defaultPreset` works its dates out again.
+
+<Canvas of={DateRangeFieldStories.SavedPreset} />
+
 ## Props
 
 <ArgTypes of={DateRangeFieldStories} />
@@ -94,6 +102,7 @@ These classes are stable:
 - `.uir-date-range-field__preset`
 - `.uir-date-range-field__main`
 - `.uir-date-range-field__footer`
+- `.uir-date-range-field__chosen`
 
 `classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `separator`, `clear`, `button`, `helper`, `popup`, `presets`, `preset`, `calendar`, `footer`.
 

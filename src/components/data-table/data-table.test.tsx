@@ -248,3 +248,106 @@ describe("DataTable: ids, sorting and page sizes", () => {
     expect(screen.getByRole("button", { name: "Rows per page" })).toHaveTextContent("2");
   });
 });
+
+describe("DataTable filters", () => {
+  const FILTERED: DataTableColumn<Order>[] = [
+    { id: "customer", header: "Customer", filter: "text" },
+    { id: "total", header: "Total", filter: "number" },
+  ];
+  const open = (name: string) =>
+    userEvent.click(screen.getByRole("button", { name: `Filter ${name}` }));
+
+  it("filters by text, says so over the table, and takes it off again", async () => {
+    const onFiltersChange = vi.fn();
+    setup({ columns: FILTERED, onFiltersChange });
+    await open("Customer");
+    const field = await screen.findByRole("textbox", { name: "Contains" });
+    expect(field).toHaveFocus();
+    await userEvent.type(field, "emi");
+    expect(shown()).toEqual(["Émile"]);
+    expect(onFiltersChange).toHaveBeenLastCalledWith({ customer: "emi" });
+    await userEvent.keyboard("{Escape}");
+    await userEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(shown()).toHaveLength(4);
+  });
+
+  it("filters numbers from and to, and leaves out what has none", () => {
+    setup({ columns: FILTERED, defaultFilters: { total: { from: 3, to: 20 } } });
+    expect(shown()).toEqual(["Mei", "Émile"]);
+  });
+
+  it("offers the values there are, and filters by several", async () => {
+    setup({
+      columns: [
+        { id: "customer", header: "Customer", filter: "select" },
+        { id: "total", header: "Total" },
+      ],
+    });
+    await open("Customer");
+    await userEvent.click(await screen.findByRole("checkbox", { name: "Tom" }));
+    await userEvent.click(screen.getByRole("checkbox", { name: "Mei" }));
+    expect(shown()).toEqual(["Mei", "Tom"]);
+  });
+
+  it("leaves the work to a server, and takes a test of the app's own", () => {
+    const { unmount } = setup({
+      columns: FILTERED,
+      filters: { customer: "zzz" },
+      filterMode: "server",
+    });
+    expect(shown()).toHaveLength(4);
+    unmount();
+    setup({
+      columns: [
+        {
+          id: "customer",
+          header: "Customer",
+          filter: "text",
+          filterWith: (row, value) => row.id === value,
+        },
+      ],
+      filters: { customer: "3" },
+    });
+    expect(shown()).toEqual(["Tom"]);
+  });
+});
+
+describe("DataTable columns and more rows", () => {
+  it("hides and shows columns from a menu, but never the first", async () => {
+    const onHiddenColumnsChange = vi.fn();
+    setup({ columnMenu: true, onHiddenColumnsChange });
+    await userEvent.click(screen.getByRole("button", { name: "Columns" }));
+    expect(await screen.findByRole("menuitemcheckbox", { name: "Customer" })).toHaveAttribute(
+      "aria-disabled",
+      "true"
+    );
+    await userEvent.click(screen.getByRole("menuitemcheckbox", { name: "Total" }));
+    expect(onHiddenColumnsChange).toHaveBeenLastCalledWith(["total"]);
+    expect(screen.queryByRole("columnheader", { name: /Total/ })).toBeNull();
+  });
+
+  it("changes the width of a column with the arrow keys", async () => {
+    const onColumnWidthsChange = vi.fn();
+    setup({
+      resizableColumns: true,
+      defaultColumnWidths: { customer: 200 },
+      onColumnWidthsChange,
+    });
+    const handle = screen.getByRole("separator", { name: "Width of Customer" });
+    expect(handle).toHaveAttribute("aria-valuenow", "200");
+    handle.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    const widths = onColumnWidthsChange.mock.lastCall?.[0] as Record<string, number>;
+    expect(widths["customer"]).toBeGreaterThan(200);
+  });
+
+  it("asks for more rows, and says how many there are", async () => {
+    const onLoadMore = vi.fn();
+    const { rerender } = setup({ onLoadMore });
+    expect(screen.getByText("Rows shown: 4")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Load more" }));
+    expect(onLoadMore).toHaveBeenCalledTimes(1);
+    rerender(<DataTable label="Orders" rows={ROWS} columns={COLUMNS} />);
+    expect(screen.queryByRole("button", { name: "Load more" })).toBeNull();
+  });
+});

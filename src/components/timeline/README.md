@@ -24,18 +24,27 @@ A secondary component, built on `Avatar`, `List` and `Text`.
 - `layout="split"` puts the time before the line, and `alternate` goes from side to side. Both look like `start` in a narrow place.
 - `content` takes anything: a list of changes, a picture, buttons.
 - For the steps of a task in progress, use `Stepper`. For messages to act on, use `NotificationList`.
+- `groupBy` puts a heading over the events of each day, month or year, from `dateTime`.
+- `onLoadMore` adds a button for more events, or asks by itself near the end with `loadMore="scroll"`.
+- `orientation="horizontal"` puts a few events side by side.
 
 ## Props
 
-| Prop       | Type                                | Default     | Notes                                                                                                                                                                     |
-| ---------- | ----------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`    | `readonly TimelineItem[]`           | —           | The events, in the order they are shown.                                                                                                                                  |
-| `label`    | `string`                            | —           | What the events are about: "Order history". The list's accessible name.                                                                                                   |
-| `layout`   | `"start" \| "split" \| "alternate"` | `"start"`   | `start` puts everything after the line. `split` puts the time before it. `alternate` goes from side to side. The last two need width, and look like `start` without it. * |
-| `tone`     | `Tone`                              | `"primary"` | Colour of the markers that do not set their own.                                                                                                                          |
-| `size`     | `Size`                              | `"md"`      | Text size and space.                                                                                                                                                      |
-| `titleAs`  | `ElementType`                       | `"div"`     | Element of the titles. Pick a heading rank if they are part of the page's outline.                                                                                        |
-| `messages` | `Messages`                          | —           | Replaces the built-in strings, for translation.                                                                                                                           |
+| Prop          | Type                                                                     | Default      | Notes                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`       | `readonly TimelineItem[]`                                                | —            | The events, in the order they are shown.                                                                                                                                  |
+| `label`       | `string`                                                                 | —            | What the events are about: "Order history". The list's accessible name.                                                                                                   |
+| `layout`      | `"start" \| "split" \| "alternate"`                                      | `"start"`    | `start` puts everything after the line. `split` puts the time before it. `alternate` goes from side to side. The last two need width, and look like `start` without it. * |
+| `tone`        | `Tone`                                                                   | `"primary"`  | Colour of the markers that do not set their own.                                                                                                                          |
+| `size`        | `Size`                                                                   | `"md"`       | Text size and space.                                                                                                                                                      |
+| `titleAs`     | `ElementType`                                                            | `"div"`      | Element of the titles. Pick a heading rank if they are part of the page's outline.                                                                                        |
+| `messages`    | `Messages`                                                               | —            | Replaces the built-in strings, for translation.                                                                                                                           |
+| `orientation` | `"vertical" \| "horizontal"`                                             | `"vertical"` | `horizontal` puts the events side by side, and scrolls when they do not fit. `layout` is for `vertical`.                                                                  |
+| `groupBy`     | `"day" \| "month" \| "year" \| ((item: TimelineItem) => string \| null)` | —            | A heading over the events of each day, month or year, from `dateTime`. A function names the group of an event itself, and `null` leaves it in the one before.             |
+| `onLoadMore`  | `(() => void)`                                                           | —            | Fetches more events. Leave it out when there are no more.                                                                                                                 |
+| `loadingMore` | `boolean`                                                                | `false`      | More events are on their way.                                                                                                                                             |
+| `loadMore`    | `"button" \| "scroll"`                                                   | `"button"`   | `scroll` also asks for more as the end comes into view.                                                                                                                   |
+| `locale`      | `string`                                                                 | —            | Locale of the headings. The browser's by default.                                                                                                                         |
 
 `className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
 
@@ -46,7 +55,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-timeline               data-layout, data-size
+.uir-timeline               data-layout, data-size, data-orientation
 .uir-timeline__time
 .uir-timeline__item         data-state, data-tone
 .uir-timeline__rail
@@ -56,9 +65,12 @@ Provenance is in `docs/references.md`.
 .uir-timeline__title
 .uir-timeline__description
 .uir-timeline__content
+.uir-timeline__group
+.uir-timeline__group-label
+.uir-timeline__more
 ```
 
-Variables (read, never declared): `--uir-timeline-gap`, `--uir-timeline-halo`, `--uir-timeline-line`, `--uir-timeline-marker-size`, `--uir-timeline-time-width`.
+Variables (read, never declared): `--uir-timeline-gap`, `--uir-timeline-halo`, `--uir-timeline-line`, `--uir-timeline-marker-size`, `--uir-timeline-time-width`, `--uir-timeline-item-width`.
 
 ## Keyboard
 

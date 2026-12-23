@@ -1,6 +1,7 @@
 import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
+import type { CalendarMark } from "../../internal/calendar-panel";
 import type { Messages } from "../../i18n";
 
 export type DateFieldPart =
@@ -31,6 +32,8 @@ export interface DateFieldOwnProps {
   min?: string | undefined;
   /** Latest allowed value, ISO. A `YYYY-MM` bound includes that whole month. */
   max?: string | undefined;
+  /** Days that mean something, such as holidays, with a dot or a colour in the calendar. */
+  marks?: readonly CalendarMark[] | undefined;
   /** Disable individual days, given as `YYYY-MM-DD`. */
   shouldDisableDate?: ((date: string) => boolean) | undefined;
   /** BCP 47 locale for month and weekday names. */

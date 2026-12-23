@@ -5,7 +5,7 @@
  * time zones. Built on the platform's `Intl`; there is no date library.
  */
 
-import { forwardRef, useCallback } from "react";
+import { forwardRef, useCallback, useState } from "react";
 import {
   CalendarPanel,
   fromISO,
@@ -17,16 +17,17 @@ import {
   useLocale,
   useTranslator,
 } from "../../internal";
-import type { CalendarProps } from "./calendar.types";
+import type { CalendarProps, CalendarRange } from "./calendar.types";
 
 /**
- * A calendar that is always visible, for picking a day or a month.
+ * A calendar that is always visible, for picking a day, several days, a period or a month.
  *
  * **Use when** the calendar is the main thing on screen, such as booking a slot.
  *
  * **Use instead:** `DateField` or `MonthPicker` in a form, which open this calendar in a popup.
  *
- * **Note:** Values are ISO strings: `"YYYY-MM-DD"`, or `"YYYY-MM"` with `granularity="month"`.
+ * **Note:** Values are ISO strings: `"YYYY-MM-DD"`, or `"YYYY-MM"` with `granularity="month"`. Each
+ * `selectionMode` has props of its own: `value`, `dates` or `range`.
  *
  * @example
  * ```tsx
@@ -41,6 +42,17 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     defaultValue = null,
     onChange,
     onValueChange,
+    selectionMode = "single",
+    dates: datesProp,
+    defaultDates = [],
+    onDatesChange,
+    maxDates = Number.POSITIVE_INFINITY,
+    range: rangeProp,
+    defaultRange = null,
+    onRangeChange,
+    marks,
+    showLegend = true,
+    months = 1,
     granularity = "day",
     min,
     max,
@@ -67,10 +79,59 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     },
   });
 
+  const [dates, setDates] = useControllableState<readonly string[]>({
+    value: datesProp,
+    defaultValue: defaultDates,
+    onChange: (next) => onDatesChange?.([...next]),
+  });
+  const [range, setRange] = useControllableState<CalendarRange | null>({
+    value: rangeProp,
+    defaultValue: defaultRange,
+    onChange: (next) => {
+      if (next !== null) onRangeChange?.(next);
+    },
+  });
+  const byDay = granularity === "day";
+  const several = byDay && selectionMode === "multiple";
+  const spans = byDay && selectionMode === "range";
+
+  /* A period being chosen: its first end, and the day that the pointer or the keyboard is at. */
+  const [from, setFrom] = useState<Date | null>(null);
+  const [hovered, setHovered] = useState<Date | null>(null);
+  /* Only where it opens. The first of several days changes as they are chosen, and must not move the view. */
+  const [opensAt] = useState(() => fromISO(dates[0] ?? null));
+
   const isDisabled = useCallback(
     (date: Date) => shouldDisableDate?.(toISO(date)) ?? false,
     [shouldDisableDate]
   );
+  const full = several && dates.length >= maxDates;
+
+  const pick = (date: Date): void => {
+    const iso = toISO(date);
+    if (several) {
+      setDates(
+        dates.includes(iso) ? dates.filter((other) => other !== iso) : [...dates, iso].sort()
+      );
+    } else if (spans) {
+      if (from === null) {
+        setFrom(date);
+        return;
+      }
+      const [start, end] = date.getTime() < from.getTime() ? [date, from] : [from, date];
+      setFrom(null);
+      setRange({ start: toISO(start), end: toISO(end) });
+    } else setValue(byDay ? iso : toISOMonth(date));
+  };
+
+  const other = hovered ?? from;
+  const band = !spans
+    ? undefined
+    : from === null || other === null
+      ? { start: fromISO(range?.start), end: fromISO(range?.end) }
+      : other.getTime() < from.getTime()
+        ? { start: other, end: from }
+        : { start: from, end: other };
 
   return (
     <CalendarPanel
@@ -79,11 +140,33 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
       panelRef={ref}
       className={className}
       mode={granularity === "month" ? "month" : "date"}
-      value={fromISO(value)}
-      onSelect={(date) => setValue(granularity === "month" ? toISOMonth(date) : toISO(date))}
+      value={several ? opensAt : spans ? (from ?? fromISO(range?.start)) : fromISO(value)}
+      onSelect={pick}
+      range={band}
+      onDayHover={spans ? setHovered : undefined}
+      isPicked={several ? (date) => dates.includes(toISO(date)) : undefined}
+      dayNote={
+        band === undefined
+          ? undefined
+          : (date) =>
+              date.getTime() === band.start?.getTime()
+                ? t("dateRange.start")
+                : date.getTime() === band.end?.getTime()
+                  ? t("dateRange.end")
+                  : undefined
+      }
+      marks={marks}
+      showLegend={showLegend}
+      monthsShown={months}
       min={fromISO(min)}
       max={fromISOUpper(max)}
-      isDisabled={shouldDisableDate === undefined ? undefined : isDisabled}
+      isDisabled={
+        full
+          ? (date) => isDisabled(date) || !dates.includes(toISO(date))
+          : shouldDisableDate === undefined
+            ? undefined
+            : isDisabled
+      }
       locale={locale}
       weekStartsOn={weekStartsOn}
       initialView={openTo}

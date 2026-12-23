@@ -132,3 +132,75 @@ describe("Calendar", () => {
     expect(container.querySelector("[data-outside]")).toBeNull();
   });
 });
+
+describe("Calendar with more than one day", () => {
+  const day = (name: RegExp) => screen.getByRole("button", { name });
+  const start = { defaultValue: "2026-03-07", locale: "en-GB" } as const;
+
+  it("chooses several days, takes one away again, and stops at the most", async () => {
+    const onDatesChange = vi.fn();
+    render(
+      <Calendar
+        {...start}
+        defaultValue={undefined}
+        selectionMode="multiple"
+        defaultDates={["2026-03-12"]}
+        maxDates={2}
+        onDatesChange={onDatesChange}
+      />
+    );
+    expect(day(/\b12 March/).closest("td")).toHaveAttribute("aria-selected", "true");
+    await userEvent.click(day(/\b3 March/));
+    expect(onDatesChange).toHaveBeenLastCalledWith(["2026-03-03", "2026-03-12"]);
+    await userEvent.click(day(/\b20 March/));
+    expect(onDatesChange).toHaveBeenCalledTimes(1);
+    await userEvent.click(day(/\b12 March/));
+    expect(onDatesChange).toHaveBeenLastCalledWith(["2026-03-03"]);
+  });
+
+  it("chooses a period with two presses, in either order", async () => {
+    const onRangeChange = vi.fn();
+    render(
+      <Calendar
+        locale="en-GB"
+        selectionMode="range"
+        defaultRange={{ start: "2026-03-01", end: "2026-03-02" }}
+        onRangeChange={onRangeChange}
+      />
+    );
+    await userEvent.click(day(/\b20 March/));
+    expect(onRangeChange).not.toHaveBeenCalled();
+    await userEvent.click(day(/\b10 March/));
+    expect(onRangeChange).toHaveBeenCalledExactlyOnceWith({
+      start: "2026-03-10",
+      end: "2026-03-20",
+    });
+  });
+
+  it("marks days, says what the marks mean, and says it with the day", () => {
+    const { rerender } = render(
+      <Calendar
+        {...start}
+        marks={[
+          { label: "Holiday", look: "fill", dates: ["2026-03-04"] },
+          { label: "Bills due", dates: [{ date: "2026-03-10", note: "Rent" }] },
+          { label: "Weekend", look: "ring", dates: (date) => date === "2026-03-14" },
+        ]}
+      />
+    );
+    expect(day(/\b4 March.*Holiday/)).toBeInTheDocument();
+    expect(day(/\b10 March.*Rent/)).toBeInTheDocument();
+    expect(day(/\b14 March.*Weekend/)).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "What the marks mean" })).toHaveTextContent(
+      "HolidayBills dueWeekend"
+    );
+    rerender(
+      <Calendar
+        {...start}
+        showLegend={false}
+        marks={[{ label: "Holiday", dates: ["2026-03-04"] }]}
+      />
+    );
+    expect(screen.queryByRole("list")).toBeNull();
+  });
+});

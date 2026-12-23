@@ -1,0 +1,187 @@
+/* Sparkline. The plot runs from left to right in every language, as time does in charts. */
+@layer uireload.components {
+  .uir-sparkline {
+    --_ink: var(--uir-sparkline-color, var(--uir-tone));
+
+    align-items: center;
+    color: var(--uir-text);
+    display: inline-flex;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-8);
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  .uir-sparkline[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-sparkline:focus-visible {
+    border-radius: var(--uir-radius-sm);
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-sparkline__plot {
+    /* Half a line above the highest value and below the lowest, or it would be cut in two there. */
+    box-sizing: border-box;
+    direction: ltr;
+    display: block;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    padding-block: calc(var(--_stroke) / 2);
+    position: relative;
+  }
+
+  .uir-sparkline__svg {
+    block-size: 100%;
+    display: block;
+    inline-size: 100%;
+    overflow: visible;
+  }
+
+  .uir-sparkline__line {
+    fill: none;
+    stroke: var(--_ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: var(--_stroke);
+  }
+
+  .uir-sparkline__from {
+    stop-color: var(--_ink);
+    stop-opacity: var(--uir-sparkline-area-opacity, 0.35);
+  }
+
+  .uir-sparkline__to {
+    stop-color: var(--_ink);
+    stop-opacity: 0;
+  }
+
+  .uir-sparkline__bar {
+    fill: var(--_ink);
+    opacity: var(--uir-sparkline-bar-opacity, 0.55);
+    transition: opacity var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  .uir-sparkline__bar:is([data-last], [data-active]) {
+    opacity: 1;
+  }
+
+  .uir-sparkline__baseline {
+    stroke: var(--uir-sparkline-baseline, var(--uir-border-strong));
+    stroke-dasharray: 3 3;
+    stroke-width: 1;
+  }
+
+  .uir-sparkline__dot {
+    background-color: var(--_ink);
+    block-size: calc(var(--_stroke) + var(--uir-space-4));
+    border-radius: 50%;
+    box-shadow: 0 0 0 var(--uir-border-width-medium)
+      var(--uir-sparkline-dot-ring, var(--uir-surface-raised));
+    inline-size: calc(var(--_stroke) + var(--uir-space-4));
+    pointer-events: none;
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+
+  .uir-sparkline__dot[data-extreme="low"] {
+    background-color: var(--uir-surface-raised);
+    outline: var(--uir-border-width-thick) solid var(--_ink);
+    outline-offset: calc(-1 * var(--uir-border-width-thick));
+  }
+
+  .uir-sparkline__tooltip {
+    background-color: var(--uir-text);
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-surface-raised);
+    font-size: var(--uir-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    inset-block-end: calc(100% + var(--uir-space-6));
+    line-height: var(--uir-line-height-tight);
+    padding: var(--uir-space-4) var(--uir-space-8);
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: var(--uir-z-index-tooltip);
+  }
+
+  .uir-sparkline__tooltip[data-side="start"] {
+    transform: translateX(calc(-1 * var(--uir-space-12)));
+  }
+
+  .uir-sparkline__tooltip[data-side="end"] {
+    transform: translateX(calc(-100% + var(--uir-space-12)));
+  }
+
+  .uir-sparkline__value {
+    font-size: var(--uir-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  /* ---- Drawing itself ---------------------------------------------------- */
+
+  .uir-sparkline[data-animate] .uir-sparkline__svg:has(.uir-sparkline__line) {
+    animation: uir-sparkline-draw var(--uir-sparkline-duration, calc(var(--uir-duration-slow) * 3))
+      var(--uir-easing-emphasized) backwards;
+  }
+
+  .uir-sparkline[data-animate] .uir-sparkline__dot:not([data-active]) {
+    animation: uir-sparkline-dot var(--uir-duration-slow) var(--uir-easing)
+      calc(var(--uir-sparkline-duration, calc(var(--uir-duration-slow) * 3)) * 0.7) backwards;
+  }
+
+  .uir-sparkline[data-animate] .uir-sparkline__bar {
+    animation: uir-sparkline-bar var(--uir-duration-slow) var(--uir-easing-emphasized) backwards;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  @keyframes uir-sparkline-draw {
+    from {
+      clip-path: inset(-20% 100% -20% -20%);
+    }
+
+    to {
+      clip-path: inset(-20%);
+    }
+  }
+
+  @keyframes uir-sparkline-dot {
+    from {
+      scale: 0;
+    }
+  }
+
+  @keyframes uir-sparkline-bar {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-sparkline[data-animate]
+      :is(.uir-sparkline__svg, .uir-sparkline__dot, .uir-sparkline__bar) {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-sparkline {
+      --_ink: CanvasText;
+    }
+
+    .uir-sparkline__dot {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .uir-sparkline__tooltip {
+      border: var(--uir-border-width) solid CanvasText;
+    }
+  }
+}

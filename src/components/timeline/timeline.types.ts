@@ -40,7 +40,9 @@ export type TimelinePart =
   | "title"
   | "time"
   | "description"
-  | "content";
+  | "content"
+  | "group"
+  | "more";
 
 export interface TimelineOwnProps {
   /** The events, in the order they are shown. */
@@ -54,6 +56,25 @@ export interface TimelineOwnProps {
    * @default "start"
    */
   layout?: "start" | "split" | "alternate" | undefined;
+  /**
+   * `horizontal` puts the events side by side, and scrolls when they do not fit. `layout` is for `vertical`.
+   *
+   * @default "vertical"
+   */
+  orientation?: "vertical" | "horizontal" | undefined;
+  /**
+   * A heading over the events of each day, month or year, from `dateTime`. A function names the group of an
+   * event itself, and `null` leaves it in the one before.
+   */
+  groupBy?: "day" | "month" | "year" | ((item: TimelineItem) => string | null) | undefined;
+  /** Fetches more events. Leave it out when there are no more. */
+  onLoadMore?: (() => void) | undefined;
+  /** More events are on their way. @default false */
+  loadingMore?: boolean | undefined;
+  /** `scroll` also asks for more as the end comes into view. @default "button" */
+  loadMore?: "button" | "scroll" | undefined;
+  /** Locale of the headings. The browser's by default. */
+  locale?: string | undefined;
   /** Colour of the markers that do not set their own. @default "primary" */
   tone?: Tone | undefined;
   /** Text size and space. @default "md" */

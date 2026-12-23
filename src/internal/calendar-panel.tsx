@@ -19,6 +19,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
+import type { Tone } from "../foundations";
 import type { Translate } from "./translate";
 import { cx } from "./classnames";
 import { composeRefs } from "./compose-refs";
@@ -27,19 +28,44 @@ import {
   addMonths,
   clampDate,
   formatDate,
+  fromISO,
   makeDate,
   monthNames,
   outOfRange,
   sameDay,
   sameMonth,
   today,
+  toISO,
   toISOMonth,
   weekdayNames,
   weekStartFor,
+  longDate,
 } from "./date";
 import { readDirection } from "./use-direction";
 
 export type CalendarView = "day" | "month" | "year";
+
+/** One date of a mark, or the first and last day of a period, with words of its own. */
+export interface CalendarMarkDate {
+  /** The day, `YYYY-MM-DD`. */
+  date: string;
+  /** The last day of a period, `YYYY-MM-DD`. */
+  end?: string | undefined;
+  /** What this day is, such as "Diwali". Read out with the day, and shown under the pointer. */
+  note?: string | undefined;
+}
+
+/** Days that mean something: holidays, deadlines, days that are full. */
+export interface CalendarMark {
+  /** What the days are: "Public holiday". It is in the legend, and read out with each day. */
+  label: string;
+  /** The days, `YYYY-MM-DD`, or a function that says whether a day is one of them. */
+  dates: readonly (string | CalendarMarkDate)[] | ((date: string) => boolean);
+  /** Colour. @default "primary" */
+  tone?: Tone | undefined;
+  /** A dot under the number, a coloured day, or a ring around it. @default "dot" */
+  look?: "dot" | "fill" | "ring" | undefined;
+}
 
 /** Years shown per page of the year view. */
 const YEAR_PAGE = 12;
@@ -58,6 +84,12 @@ export interface CalendarPanelProps extends Omit<
   onDayHover?: ((date: Date | null) => void) | undefined;
   /** Words added to a day's accessible name, such as "start date". */
   dayNote?: ((date: Date) => string | undefined) | undefined;
+  /** Whether a day is chosen, when several can be. `value` is then only where the calendar opens. */
+  isPicked?: ((date: Date) => boolean) | undefined;
+  /** Days that mean something. */
+  marks?: readonly CalendarMark[] | undefined;
+  /** Whether what the marks mean is written under the days. @default true */
+  showLegend?: boolean | undefined;
   /** How many months the day view shows side by side. */
   monthsShown?: number | undefined;
   min?: Date | null | undefined;
@@ -79,6 +111,45 @@ export interface CalendarPanelProps extends Omit<
   panelRef?: Ref<HTMLDivElement> | undefined;
 }
 
+/** The marks on each day, as `YYYY-MM-DD`. Looked up for every day on show, so it is worked out once. */
+function useMarks(marks: readonly CalendarMark[]) {
+  const byDate = useMemo(() => {
+    const found = new Map<string, { mark: CalendarMark; note: string | undefined }[]>();
+    const add = (iso: string, mark: CalendarMark, note: string | undefined): void => {
+      const there = found.get(iso);
+      if (there === undefined) found.set(iso, [{ mark, note }]);
+      else there.push({ mark, note });
+    };
+    for (const mark of marks) {
+      if (typeof mark.dates === "function") continue;
+      for (const entry of mark.dates) {
+        const { date, end, note } = typeof entry === "string" ? { date: entry } : entry;
+        const last = fromISO(end);
+        let day = fromISO(date);
+        if (day === null) continue;
+        add(toISO(day), mark, note);
+        /* Ten years at most: a wrong year must not hold the page up. */
+        for (let days = 0; last !== null && days < 3660; days += 1) {
+          day = addDays(day, 1);
+          if (day.getTime() > last.getTime()) break;
+          add(toISO(day), mark, note);
+        }
+      }
+    }
+    return found;
+  }, [marks]);
+  return (date: Date): { mark: CalendarMark; note: string | undefined }[] => {
+    if (marks.length === 0) return [];
+    const iso = toISO(date);
+    const fits = marks.flatMap((mark) =>
+      typeof mark.dates === "function" && mark.dates(iso) ? [{ mark, note: undefined }] : []
+    );
+    return [...(byDate.get(iso) ?? []), ...fits];
+  };
+}
+
+const NO_MARKS: readonly CalendarMark[] = [];
+
 function chevron(direction: "previous" | "next"): ReactNode {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="uir-calendar__chevron">
@@ -95,6 +166,9 @@ export function CalendarPanel(props: CalendarPanelProps) {
     range,
     onDayHover,
     dayNote,
+    isPicked,
+    marks = NO_MARKS,
+    showLegend = true,
     monthsShown = 1,
     min = null,
     max = null,
@@ -165,19 +239,9 @@ export function CalendarPanel(props: CalendarPanelProps) {
     () => weekdayNames(locale, "long", weekStartsOn),
     [locale, weekStartsOn]
   );
-  const fullDate = useMemo(
-    () =>
-      new Intl.DateTimeFormat(locale, {
-        calendar: "gregory",
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-      }),
-    [locale]
-  );
+  const fullDate = useMemo(() => longDate(locale), [locale]);
 
+  const marksOn = useMarks(marks);
   const dayDisabled = useCallback(
     (date: Date) => outOfRange(date, min, max) || (isDisabled?.(date) ?? false),
     [isDisabled, max, min]
@@ -380,6 +444,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
       className="uir-calendar__grid"
       role="grid"
       aria-labelledby={several ? `${titleId}-${toISOMonth(shown)}` : titleId}
+      aria-multiselectable={isPicked === undefined && range === undefined ? undefined : true}
       onPointerLeave={onDayHover === undefined ? undefined : () => onDayHover(null)}
     >
       {several ? (
@@ -408,7 +473,8 @@ export function CalendarPanel(props: CalendarPanelProps) {
               const outside = date.getUTCMonth() !== shown.getUTCMonth();
               const isStart = range !== undefined && sameDay(date, range.start);
               const isEnd = range !== undefined && sameDay(date, range.end);
-              const selected = range === undefined ? sameDay(date, value) : isStart || isEnd;
+              const selected =
+                isPicked?.(date) ?? (range === undefined ? sameDay(date, value) : isStart || isEnd);
               const inRange =
                 range !== undefined &&
                 range.start !== null &&
@@ -420,7 +486,13 @@ export function CalendarPanel(props: CalendarPanelProps) {
               if (outside && (!showOutsideDays || several)) {
                 return <td key={date.getTime()} role="presentation" />;
               }
-              const note = dayNote?.(date);
+              const marked = marksOn(date);
+              const painted = marked.find(
+                ({ mark }) => mark.look === "fill" || mark.look === "ring"
+              )?.mark;
+              const dots = marked.filter(({ mark }) => (mark.look ?? "dot") === "dot");
+              const meaning = marked.map(({ mark, note }) => note ?? mark.label);
+              const words = [fullDate.format(date), dayNote?.(date), ...meaning].filter(Boolean);
               return (
                 <td
                   key={date.getTime()}
@@ -434,11 +506,8 @@ export function CalendarPanel(props: CalendarPanelProps) {
                     type="button"
                     className="uir-calendar__day"
                     tabIndex={isCursor ? 0 : -1}
-                    aria-label={
-                      note === undefined
-                        ? fullDate.format(date)
-                        : `${fullDate.format(date)}, ${note}`
-                    }
+                    aria-label={words.join(", ")}
+                    title={meaning.length === 0 ? undefined : meaning.join(", ")}
                     aria-current={sameDay(date, todayDate) ? "date" : undefined}
                     aria-disabled={disabled || undefined}
                     data-cursor={isCursor ? "" : undefined}
@@ -446,12 +515,26 @@ export function CalendarPanel(props: CalendarPanelProps) {
                     data-today={sameDay(date, todayDate) ? "" : undefined}
                     data-outside={outside ? "" : undefined}
                     data-disabled={disabled ? "" : undefined}
+                    data-mark={painted?.look}
+                    data-tone={painted === undefined ? undefined : (painted.tone ?? "primary")}
                     onClick={() => pickDay(date)}
                     onKeyDown={(event) => onDayKey(event, date)}
                     onPointerEnter={onDayHover === undefined ? undefined : () => onDayHover(date)}
                     onFocus={onDayHover === undefined ? undefined : () => onDayHover(date)}
                   >
                     {date.getUTCDate()}
+                    {dots.length === 0 ? null : (
+                      <span className="uir-calendar__marks">
+                        {/* More than three do not fit, and the name of the day holds them all. */}
+                        {dots.slice(0, 3).map(({ mark }, index) => (
+                          <span
+                            key={index}
+                            className="uir-calendar__mark"
+                            data-tone={mark.tone ?? "primary"}
+                          />
+                        ))}
+                      </span>
+                    )}
                   </button>
                 </td>
               );
@@ -530,7 +613,8 @@ export function CalendarPanel(props: CalendarPanelProps) {
         <div className="uir-calendar__cells" role="group" aria-labelledby={titleId}>
           {months.map((name, m) => {
             const disabled = monthDisabled(year, m);
-            const selected = value !== null && sameMonth(value, makeDate(year, m, 1));
+            const selected =
+              isPicked === undefined && value !== null && sameMonth(value, makeDate(year, m, 1));
             const isCursor = m === month;
             return (
               <button
@@ -567,7 +651,8 @@ export function CalendarPanel(props: CalendarPanelProps) {
         <div className="uir-calendar__cells" role="group" aria-labelledby={titleId}>
           {Array.from({ length: YEAR_PAGE }, (_, index) => yearPageStart + index).map((y) => {
             const disabled = yearDisabled(y);
-            const selected = value !== null && value.getUTCFullYear() === y;
+            const selected =
+              isPicked === undefined && value !== null && value.getUTCFullYear() === y;
             const isCursor = y === year;
             return (
               <button
@@ -599,6 +684,22 @@ export function CalendarPanel(props: CalendarPanelProps) {
           })}
         </div>
       )}
+
+      {view === "day" && showLegend && marks.length > 0 ? (
+        <ul className="uir-calendar__legend" aria-label={t("calendar.legend")}>
+          {marks.map((mark, index) => (
+            <li key={index} className="uir-calendar__legend-item">
+              <span
+                className="uir-calendar__swatch"
+                aria-hidden="true"
+                data-look={mark.look ?? "dot"}
+                data-tone={mark.tone ?? "primary"}
+              />
+              {mark.label}
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       {footer === undefined ? null : <div className="uir-calendar__footer">{footer}</div>}
     </div>

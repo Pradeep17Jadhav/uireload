@@ -67,6 +67,7 @@ export const GROUPS: readonly ComponentGroup[] = [
       "Toaster",
       "Tour",
       "LoadingOverlay",
+      "CommandPalette",
     ],
   },
   {
@@ -89,9 +90,15 @@ export const GROUPS: readonly ComponentGroup[] = [
       "ImageViewer",
       "QRCode",
       "Countdown",
+      "Sparkline",
       "Tile",
       "Icon",
     ],
+  },
+  {
+    title: "Chat",
+    section: "components",
+    names: ["Chat", "ChatComposer"],
   },
   {
     title: "Data and layout",
@@ -141,6 +148,7 @@ export const GROUPS: readonly ComponentGroup[] = [
       "PasswordField",
       "CopyButton",
       "EmptyState",
+      "ErrorBoundary",
     ],
   },
   {

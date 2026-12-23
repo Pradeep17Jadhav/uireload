@@ -109,3 +109,17 @@ export const AsyncSearch: Story = {
     );
   },
 };
+
+const PLACES: ComboboxOption[] = [
+  { value: "pune", label: "Pune", group: "India" },
+  { value: "delhi", label: "Delhi", group: "India" },
+  { value: "osaka", label: "Osaka", group: "Japan" },
+  { value: "tokyo", label: "Tokyo", group: "Japan" },
+  { value: "berlin", label: "Berlin", group: "Germany" },
+];
+
+/** Options with a `group` stand under its heading. `getOptionGroup` reads it from data of your own. */
+export const Groups: Story = {
+  ...Default,
+  args: { id: "city", label: "City", options: PLACES, helperText: "Where you live" },
+};

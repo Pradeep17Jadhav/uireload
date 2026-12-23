@@ -148,6 +148,89 @@
     position: absolute;
   }
 
+  /* ---- Days that mean something ------------------------------------------ */
+
+  .uir-calendar__marks {
+    display: flex;
+    gap: var(--uir-space-2);
+    inset-block-end: var(--uir-space-4);
+    inset-inline: 0;
+    justify-content: center;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .uir-calendar__mark {
+    background-color: var(--uir-tone);
+    block-size: var(--uir-space-4);
+    border-radius: 50%;
+    inline-size: var(--uir-space-4);
+  }
+
+  .uir-calendar__day[data-mark="fill"] {
+    background-color: var(--uir-tone-soft);
+    color: var(--uir-tone-on-soft);
+  }
+
+  .uir-calendar__day[data-mark="ring"] {
+    box-shadow: inset 0 0 0 var(--uir-border-width-medium) var(--uir-tone-border);
+  }
+
+  /* The dot of today makes room for the marks, and a line under the number takes its place. */
+  .uir-calendar__day[data-today]:has(.uir-calendar__marks) {
+    text-decoration: underline;
+    text-decoration-thickness: var(--uir-border-width-thick);
+    text-underline-offset: var(--uir-space-2);
+  }
+
+  .uir-calendar__day[data-today]:has(.uir-calendar__marks)::after {
+    display: none;
+  }
+
+  .uir-calendar__legend {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    color: var(--uir-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--uir-font-size-xs);
+    gap: var(--uir-space-4) var(--uir-space-12);
+    list-style: none;
+    margin: 0;
+    padding: var(--uir-space-8) var(--uir-space-4) 0;
+  }
+
+  .uir-calendar__legend-item {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--uir-space-6);
+  }
+
+  .uir-calendar__swatch {
+    background-color: var(--uir-tone);
+    block-size: var(--uir-space-6);
+    border-radius: 50%;
+    box-sizing: border-box;
+    flex: none;
+    inline-size: var(--uir-space-6);
+  }
+
+  .uir-calendar__swatch:is([data-look="fill"], [data-look="ring"]) {
+    background-color: var(--uir-tone-soft);
+    block-size: var(--uir-space-14);
+    border: var(--uir-border-width) solid var(--uir-tone-border);
+    border-radius: var(--uir-radius-xs);
+    inline-size: var(--uir-space-14);
+  }
+
+  .uir-calendar__swatch[data-look="ring"] {
+    background-color: transparent;
+    border-width: var(--uir-border-width-thick);
+  }
+
+  .uir-calendar__day[data-selected] .uir-calendar__mark {
+    background-color: currentcolor;
+  }
+
   .uir-calendar__day[data-selected],
   .uir-calendar__cell[data-selected] {
     background-color: var(--uir-calendar-selected, var(--uir-primary));
@@ -234,7 +317,26 @@
     }
   }
 
+  :where([data-uir-scheme="high-contrast"])
+    .uir-calendar__day[data-mark="fill"]:not([data-selected]) {
+    box-shadow: inset 0 0 0 var(--uir-border-width) var(--uir-tone-border);
+  }
+
   @media (forced-colors: active) {
+    .uir-calendar__mark,
+    .uir-calendar__swatch {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+
+    .uir-calendar__day[data-mark]:not([data-selected]) {
+      outline: var(--uir-border-width) solid CanvasText;
+    }
+
+    .uir-calendar__day[data-selected] .uir-calendar__mark {
+      background-color: HighlightText;
+    }
+
     .uir-calendar__grid td[data-in-range] {
       outline: var(--uir-border-width) dashed Highlight;
     }

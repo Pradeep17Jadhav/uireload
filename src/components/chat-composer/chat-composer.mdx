@@ -1,0 +1,143 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ChatComposerStories from "./chat-composer.stories";
+
+<Meta of={ChatComposerStories} />
+
+# ChatComposer
+
+```tsx
+import { ChatComposer } from "uireload/components/chat-composer";
+```
+
+The field under a chat, which grows with the text, with buttons to attach, send and stop.
+
+## Usage
+
+```tsx
+<ChatComposer
+  attachable
+  suggestions={["Where is my order?", "I want to return something"]}
+  responding={busy}
+  onStop={stop}
+  onSend={({ text, files }) => send(text, files)}
+/>
+```
+
+- `onSend` gets the text without the space around it, and the files. The field is emptied then. Return `false` to keep them.
+- `Enter` sends, and `Shift` with `Enter` starts a line. For long texts turn that round with `sendOn="mod-enter"`.
+- With `responding` and `onStop` the send button stops the answer. The next message can be written meanwhile.
+- `attachable` takes files from a button, a drop and a paste. `accept`, `maxFiles` and `maxFileSize` turn others away with a reason, and `onFileReject` tells you.
+- `suggestions` are ready answers. A press sends one and leaves what was typed. `suggestionAction="fill"` puts it in the field to change it first.
+- `layout="stacked"` puts the buttons in a row under the text. `startActions` and `endActions` add your own, such as a `Select` of models.
+- It fits in the `composer` of a `Chat`, and works anywhere else.
+
+## Examples
+
+### Default
+
+It grows with the text. Enter sends, and Shift with Enter starts a new line.
+
+<Canvas of={ChatComposerStories.Default} />
+
+### Files
+
+`attachable` adds a button for files, which can also be dropped or pasted.
+
+<Canvas of={ChatComposerStories.Files} />
+
+### Stacked
+
+`layout="stacked"` puts the buttons in a row under the text, with room for your own.
+
+<Canvas of={ChatComposerStories.Stacked} />
+
+### Responding
+
+While an answer is on its way, the button stops it.
+
+<Canvas of={ChatComposerStories.Responding} />
+
+### Suggestions
+
+Ready answers over the field. A press sends one, or fills the field with `suggestionAction="fill"`.
+
+<Canvas of={ChatComposerStories.Suggestions} />
+
+### Limit
+
+`maxLength` shows a count near the end, and a longer text cannot be sent.
+
+<Canvas of={ChatComposerStories.Limit} />
+
+### Variants
+
+The three looks in the three sizes.
+
+<Canvas of={ChatComposerStories.Variants} />
+
+### States
+
+Sending, and turned off.
+
+<Canvas of={ChatComposerStories.States} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={ChatComposerStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={ChatComposerStories} />
+
+`className` and `style` reach the root. `ref` and native attributes reach the text field. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Enter` sends, or `Ctrl` or `Command` with `Enter`, by `sendOn`.
+- `Shift` with `Enter` starts a new line.
+- `Escape` stops an answer that is on its way.
+- `Enter` that accepts a word of an input method does not send.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-chat-composer__start`
+- `.uir-chat-composer__attach`
+- `.uir-chat-composer__end`
+- `.uir-chat-composer__counter`
+- `.uir-chat-composer__send`
+- `.uir-chat-composer__glyphs`
+- `.uir-chat-composer`
+- `.uir-chat-composer__suggestions`
+- `.uir-chat-composer__suggestion`
+- `.uir-chat-composer__box`
+- `.uir-chat-composer__files`
+- `.uir-chat-composer__file`
+- `.uir-chat-composer__preview`
+- `.uir-chat-composer__file-text`
+- `.uir-chat-composer__file-name`
+- `.uir-chat-composer__file-size`
+- `.uir-chat-composer__bar`
+- `.uir-chat-composer__field`
+- `.uir-chat-composer__drop`
+- `.uir-chat-composer__error`
+- `.uir-chat-composer__hint`
+- `.uir-chat-composer__input`
+- `.uir-chat-composer__stop-glyph`
+- `.uir-chat-composer__send-glyph`
+
+`classNames` has a key for each of these parts: `root`, `suggestions`, `box`, `files`, `file`, `input`, `bar`, `attach`, `send`, `counter`, `error`, `hint`.
+
+State is exposed as `data-disabled`, `data-invalid`, `data-layout`, `data-over`, `data-size`, `data-stop`, `data-tone`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-chat-composer-border`, `--uir-chat-composer-fill`, `--uir-chat-composer-radius`.
+
+## Accessibility
+
+- The field is named by `label`, "Message" by default. The hint, the count and the reason a file was turned away describe it.
+- That reason is also read out at once.
+- The button says "Send" or "Stop", by what it does.
+- After sending, the field keeps the focus.

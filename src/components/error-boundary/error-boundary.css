@@ -1,0 +1,78 @@
+/* ErrorBoundary. The message is an EmptyState, and this is what it needs more. */
+@layer uireload.components {
+  .uir-error-boundary.uir-empty-state {
+    animation: uir-error-boundary-in var(--uir-duration-slow) var(--uir-easing);
+    inline-size: 100%;
+  }
+
+  .uir-error-boundary.uir-empty-state[data-display="page"] {
+    align-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-block-size: 100%;
+  }
+
+  .uir-error-boundary.uir-empty-state[data-display="inline"] {
+    padding: var(--uir-space-8);
+  }
+
+  .uir-error-boundary__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    justify-content: center;
+  }
+
+  .uir-error-boundary[data-display="inline"] .uir-error-boundary__actions {
+    justify-content: flex-start;
+  }
+
+  .uir-error-boundary__details {
+    position: relative;
+    text-align: start;
+  }
+
+  .uir-error-boundary__report {
+    background-color: var(--uir-error-boundary-report-fill, var(--uir-surface-sunken));
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-radius-md);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    direction: ltr;
+    font-family: var(--uir-font-family-mono);
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height);
+    margin: 0;
+    max-block-size: var(--uir-size-xs);
+    overflow: auto;
+    overflow-wrap: anywhere;
+    padding: var(--uir-space-12);
+    padding-inline-end: var(--uir-space-48);
+    white-space: pre-wrap;
+  }
+
+  .uir-error-boundary__report:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+  }
+
+  .uir-error-boundary .uir-error-boundary__copy {
+    inset-block-start: var(--uir-space-6);
+    inset-inline-end: var(--uir-space-6);
+    position: absolute;
+  }
+
+  @keyframes uir-error-boundary-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-error-boundary.uir-empty-state {
+      animation: none;
+    }
+  }
+}

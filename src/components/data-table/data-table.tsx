@@ -1,6 +1,7 @@
 /**
  * DataTable: columns and rows in, a working table out. Built on `Table`, `Checkbox`, `Pagination`,
- * `Select`, `EmptyState`, `Skeleton`, `Loader`, `IconButton`, `Link`, `Button` and `Text`.
+ * `Select`, `EmptyState`, `Skeleton`, `Loader`, `IconButton`, `Link`, `Button`, `Menu`, `Chip`, `Text` and,
+ * for the filters, the fields.
  */
 
 import {
@@ -11,8 +12,12 @@ import {
   type ForwardedRef,
   type MouseEvent,
   type ReactNode,
+  useCallback,
+  useEffect,
   useRef,
+  useState,
 } from "react";
+import { announce } from "../../announce";
 import {
   cssLength,
   cx,
@@ -25,14 +30,17 @@ import {
   useSafeId,
   useLocale,
   DragHandle,
+  useAutoLoad,
   useReorder,
 } from "../../internal";
 import { Button } from "../button";
 import { Checkbox } from "../checkbox";
+import { Chip } from "../chip";
 import { EmptyState } from "../empty-state";
 import { IconButton } from "../icon-button";
 import { Link } from "../link";
 import { Loader } from "../loader";
+import { Menu, type MenuEntry } from "../menu";
 import { Pagination } from "../pagination";
 import { Select } from "../select";
 import { Skeleton } from "../skeleton";
@@ -47,10 +55,16 @@ import {
   TableSortLabel,
 } from "../table";
 import { Text } from "../text";
+import { ColumnFilter, wordsFor } from "./column-filter";
+import { ResizeHandle } from "./column-resize";
+import { choiceOf, filterRows, isSet } from "./filter";
 import { sortRows, valueOf } from "./sort";
 import type {
   DataTableColumn,
   DataTableComponent,
+  DataTableFilterOption,
+  DataTableFilters,
+  DataTableFilterValue,
   DataTableProps,
   DataTableSort,
   DataTableValue,
@@ -117,7 +131,22 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     defaultExpanded = [],
     onExpandedChange,
     getRowProps,
-    hiddenColumns = [],
+    hiddenColumns: hiddenProp,
+    defaultHiddenColumns = [],
+    onHiddenColumnsChange,
+    columnMenu = false,
+    resizableColumns = false,
+    columnWidths,
+    defaultColumnWidths = {},
+    onColumnWidthsChange,
+    filters: filtersProp,
+    defaultFilters = {},
+    onFiltersChange,
+    filterMode = "client",
+    showFilters = true,
+    onLoadMore,
+    loadingMore = false,
+    loadMore = "button",
     narrowColumns = "hide",
     onRowsReorder,
     onColumnsReorder,
@@ -163,6 +192,22 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     onChange: onPageChange,
   });
 
+  const [hiddenColumns, setHiddenColumns] = useControllableState<readonly string[]>({
+    value: hiddenProp,
+    defaultValue: defaultHiddenColumns,
+    onChange: (next) => onHiddenColumnsChange?.([...next]),
+  });
+  const [widths, setWidths] = useControllableState<Readonly<Record<string, number>>>({
+    value: columnWidths,
+    defaultValue: defaultColumnWidths,
+    onChange: (next) => onColumnWidthsChange?.({ ...next }),
+  });
+  const [filters, setFilters] = useControllableState<DataTableFilters>({
+    value: filtersProp,
+    defaultValue: defaultFilters,
+    onChange: onFiltersChange,
+  });
+
   const columns = allColumns.filter((column) => !hiddenColumns.includes(column.id));
   const nameColumn = columns.find((column) => column.rowHeader === true) ?? columns[0];
 
@@ -174,8 +219,14 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     () => rows.map((row, index) => ({ row, id: getRowId(row, index) })),
     [getRowId, rows]
   );
+  const written = useCallback((value: DataTableValue) => asText(value, locale), [locale]);
+  const filtered = useMemo(
+    () =>
+      filterMode === "server" ? identified : filterRows(identified, allColumns, filters, written),
+    [allColumns, filterMode, filters, identified, written]
+  );
   const sorted = useMemo(() => {
-    if (sortMode === "server") return identified;
+    if (sortMode === "server") return filtered;
     const onEntry = allColumns.map((column) => ({
       ...column,
       value: (entry: { row: Row }) => valueOf(entry.row, column),
@@ -184,11 +235,11 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
           ? undefined
           : (a: { row: Row }, b: { row: Row }) => column.compare?.(a.row, b.row) ?? 0,
     })) as unknown as DataTableColumn<{ row: Row; id: string }>[];
-    return sortRows(identified, onEntry, sort, locale);
-  }, [allColumns, identified, locale, sort, sortMode]);
+    return sortRows(filtered, onEntry, sort, locale);
+  }, [allColumns, filtered, locale, sort, sortMode]);
 
   const paged = pageSize > 0;
-  const total = rowCount ?? rows.length;
+  const total = rowCount ?? filtered.length;
   const pageCount = paged ? Math.max(1, Math.ceil(total / pageSize)) : 1;
   /* Fewer rows than before, after a filter or a delete, can leave the page past the end. */
   const page = Math.min(Math.max(0, wantedPage), pageCount - 1);
@@ -203,6 +254,72 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     else setSort(null);
     setPage(0);
   };
+
+  /* ---- Filters ------------------------------------------------------------ */
+
+  const setFilter = (columnId: string, value: DataTableFilterValue | undefined): void => {
+    const { [columnId]: _, ...others } = filters;
+    setFilters(isSet(value) ? { ...others, [columnId]: value } : others);
+    setPage(0);
+  };
+  const active = allColumns.flatMap((column) => {
+    const value = filters[column.id];
+    return isSet(value) ? [{ column, value }] : [];
+  });
+  const isFiltered = active.length > 0;
+  /* The values that are there, each once. All rows, so that a choice does not go when another is made. */
+  const choices = useMemo(() => {
+    const found = new Map<string, readonly DataTableFilterOption[]>();
+    for (const column of allColumns) {
+      if (column.filter !== "select") continue;
+      if (column.filterOptions !== undefined) {
+        found.set(column.id, column.filterOptions);
+        continue;
+      }
+      const values = new Map<string, string>();
+      for (const row of rows) {
+        const value = valueOf(row, column);
+        const choice = choiceOf(value);
+        if (!values.has(choice)) values.set(choice, written(value) || t("dataTable.blank"));
+      }
+      const order = new Intl.Collator(locale, { numeric: true, sensitivity: "base" });
+      found.set(
+        column.id,
+        [...values]
+          .map(([value, label]) => ({ value, label }))
+          .sort((a, b) => order.compare(a.label, b.label))
+      );
+    }
+    return found;
+  }, [allColumns, locale, rows, t, written]);
+  const choicesOf = (column: DataTableColumn<Row>): readonly DataTableFilterOption[] =>
+    choices.get(column.id) ?? [];
+
+  /* ---- More rows ---------------------------------------------------------- */
+
+  const moreRef = useRef<HTMLTableRowElement>(null);
+  const hasMore =
+    onLoadMore !== undefined && !paged && (rowCount === undefined || rows.length < rowCount);
+  const canLoad = hasMore && !loading && !isRenderable(error) && rows.length > 0;
+  useAutoLoad(moreRef, {
+    enabled: canLoad && loadMore === "scroll",
+    busy: loadingMore,
+    count: rows.length,
+    onLoad: onLoadMore,
+  });
+  const loadedOf = (count: number): string =>
+    rowCount === undefined
+      ? t("dataTable.loaded", { count: count.toLocaleString(locale) })
+      : t("dataTable.loadedOf", {
+          count: count.toLocaleString(locale),
+          total: rowCount.toLocaleString(locale),
+        });
+  const wasLoading = useRef(false);
+  useEffect(() => {
+    if (wasLoading.current && !loadingMore) announce(loadedOf(rows.length));
+    wasLoading.current = loadingMore;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when loading ends
+  }, [loadingMore]);
 
   /* ---- Selection -------------------------------------------------------- */
 
@@ -237,7 +354,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     column?.textValue ?? (typeof column?.header === "string" ? column.header : (column?.id ?? ""));
 
   const rowOrder = useReorder({
-    enabled: movesRows && sort === null,
+    enabled: movesRows && sort === null && !isFiltered,
     container: bodyRef,
     items: ".uir-data-table__row",
     handle: "[data-uir-handle]",
@@ -296,9 +413,54 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
   const bulk =
     typeof selectionActions === "function" ? selectionActions(selected) : selectionActions;
   const showBulk = isRenderable(bulk) && selected.length > 0;
-  const hasHeading = hasTitle || isRenderable(description) || isRenderable(actions);
+  const hasHeading = hasTitle || isRenderable(description) || isRenderable(actions) || columnMenu;
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuAnchor = useRef<HTMLButtonElement>(null);
+  /* A table needs one column, and rows without their name cannot be told apart. */
+  const canHide = (column: DataTableColumn<Row>): boolean =>
+    column.hideable !== false && column !== nameColumn;
+  const menuItems: MenuEntry[] = [
+    ...allColumns.map((column) => {
+      const isShown = !hiddenColumns.includes(column.id);
+      return {
+        id: column.id,
+        label: nameOfColumn(column),
+        role: "menuitemcheckbox" as const,
+        checked: isShown,
+        disabled: isShown && !canHide(column),
+        closeOnSelect: false,
+        onSelect: () =>
+          setHiddenColumns(
+            isShown
+              ? [...hiddenColumns, column.id]
+              : hiddenColumns.filter((other) => other !== column.id)
+          ),
+      };
+    }),
+    { type: "separator" as const },
+    {
+      id: "uir-all",
+      label: t("dataTable.showAllColumns"),
+      disabled: hiddenColumns.length === 0,
+      closeOnSelect: false,
+      onSelect: () => setHiddenColumns([]),
+    },
+  ];
+
+  /* ---- Widths ------------------------------------------------------------- */
+
+  const isFixed = Object.keys(widths).length > 0;
+  const lastColumn = columns.at(-1);
+  const tableWidth = isFixed
+    ? columns.reduce((sum, column) => sum + (widths[column.id] ?? 0), 0)
+    : undefined;
 
   const cellStyle = (column: DataTableColumn<Row>): CSSProperties | undefined => {
+    /* The last column takes what is left, so that the table always fills its frame. */
+    if (isFixed && column === lastColumn) return undefined;
+    const own = widths[column.id];
+    if (own !== undefined) return { inlineSize: `${own}px` };
     if (column.width === undefined && column.minWidth === undefined) return undefined;
     return { inlineSize: cssLength(column.width), minInlineSize: cssLength(column.minWidth) };
   };
@@ -345,7 +507,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
               <DragHandle
                 name={name}
                 t={t}
-                disabled={sort !== null}
+                disabled={sort !== null || isFiltered}
                 className="uir-data-table__handle"
               />
             </TableCell>
@@ -454,6 +616,18 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     );
   };
 
+  const noMatch = (
+    <EmptyState
+      size="sm"
+      title={t("dataTable.noMatch")}
+      titleAs="p"
+      actions={
+        <Button size="sm" variant="outline" tone="neutral" onClick={() => setFilters({})}>
+          {t("dataTable.clearFilters")}
+        </Button>
+      }
+    />
+  );
   const hasFooter = columns.some((column) => column.footer !== undefined);
   const from = page * pageSize + 1;
   const to = Math.min(total, (page + 1) * pageSize);
@@ -503,9 +677,70 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
               </Button>
               {bulk}
             </div>
-          ) : isRenderable(actions) ? (
-            <div className={cx("uir-data-table__actions", classNames?.actions)}>{actions}</div>
+          ) : isRenderable(actions) || columnMenu ? (
+            <div className={cx("uir-data-table__actions", classNames?.actions)}>
+              {actions}
+              {columnMenu ? (
+                <>
+                  <Button
+                    ref={menuAnchor}
+                    size="sm"
+                    variant="outline"
+                    tone="neutral"
+                    startIcon={glyph("columns")}
+                    aria-haspopup="menu"
+                    aria-expanded={menuOpen}
+                    className="uir-data-table__columns"
+                    onClick={() => setMenuOpen(!menuOpen)}
+                  >
+                    {t("dataTable.columns")}
+                  </Button>
+                  <Menu
+                    label={t("dataTable.columns")}
+                    items={menuItems}
+                    anchor={menuAnchor}
+                    open={menuOpen}
+                    onOpenChange={setMenuOpen}
+                  />
+                </>
+              ) : null}
+            </div>
           ) : null}
+        </div>
+      ) : null}
+
+      {showFilters && isFiltered ? (
+        <div
+          role="group"
+          aria-label={t("dataTable.filters")}
+          className={cx("uir-data-table__filters", classNames?.filters)}
+        >
+          {active.map(({ column, value }) => (
+            <Chip
+              key={column.id}
+              size="sm"
+              intent="remove"
+              tone="primary"
+              removeLabel={t("dataTable.removeFilter", { column: nameOfColumn(column) })}
+              onRemove={() => setFilter(column.id, undefined)}
+            >
+              {t("dataTable.filterActive", {
+                column: nameOfColumn(column),
+                value: wordsFor(value, choicesOf(column), t, locale),
+              })}
+            </Chip>
+          ))}
+          <Button
+            size="sm"
+            variant="ghost"
+            tone="neutral"
+            onClick={() => {
+              setFilters({});
+              setPage(0);
+            }}
+          >
+            {t("dataTable.clearFilters")}
+          </Button>
         </div>
       ) : null}
 
@@ -529,6 +764,8 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
             aria-labelledby={label === undefined && hasTitle ? titleId : undefined}
             aria-busy={loading || undefined}
             className={cx("uir-data-table__table", classNames?.table)}
+            data-fixed={isFixed ? "" : undefined}
+            style={isFixed ? { minInlineSize: `${tableWidth ?? 0}px` } : undefined}
           >
             <TableHead
               ref={headRef}
@@ -572,6 +809,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                       style={cellStyle(column)}
                       sortDirection={direction ?? false}
                       data-uir-value={column.id}
+                      data-resizable={resizableColumns ? "" : undefined}
                     >
                       {movesColumns ? (
                         <DragHandle
@@ -591,6 +829,27 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                       ) : (
                         column.header
                       )}
+                      {column.filter === undefined && column.renderFilter === undefined ? null : (
+                        <ColumnFilter
+                          column={column}
+                          name={nameOfColumn(column)}
+                          value={filters[column.id]}
+                          onChange={(value) => setFilter(column.id, value)}
+                          options={choicesOf(column)}
+                          t={t}
+                          locale={locale}
+                        />
+                      )}
+                      {resizableColumns && column.resizable !== false ? (
+                        <ResizeHandle
+                          id={column.id}
+                          name={nameOfColumn(column)}
+                          width={widths[column.id]}
+                          minWidth={column.minWidth}
+                          onResize={setWidths}
+                          t={t}
+                        />
+                      ) : null}
                     </TableCell>
                   );
                 })}
@@ -615,6 +874,29 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                 : hasRows
                   ? shown.map(renderRow)
                   : null}
+              {canLoad && hasRows ? (
+                <TableRow ref={moreRef} className="uir-data-table__more-row">
+                  <TableCell
+                    colSpan={columnCount}
+                    className={cx("uir-data-table__more", classNames?.more)}
+                  >
+                    <div className="uir-data-table__more-line">
+                      <Text as="span" className="uir-data-table__footer-text">
+                        {loadedOf(rows.length)}
+                      </Text>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        tone="neutral"
+                        loading={loadingMore}
+                        onClick={onLoadMore}
+                      >
+                        {t("common.loadMore")}
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ) : null}
               {waiting || hasRows ? null : (
                 <TableRow className="uir-data-table__empty-row">
                   <TableCell
@@ -623,9 +905,11 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                   >
                     {hasError
                       ? error
-                      : (empty ?? (
-                          <EmptyState size="sm" title={t("dataTable.empty")} titleAs="p" />
-                        ))}
+                      : isFiltered && rows.length > 0
+                        ? noMatch
+                        : (empty ?? (
+                            <EmptyState size="sm" title={t("dataTable.empty")} titleAs="p" />
+                          ))}
                   </TableCell>
                 </TableRow>
               )}
@@ -644,7 +928,9 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                   ) : null}
                   {columns.map((column, index) => (
                     <TableCell {...cellProps(column, index)} key={column.id}>
-                      {typeof column.footer === "function" ? column.footer(rows) : column.footer}
+                      {typeof column.footer === "function"
+                        ? column.footer(filtered.map((entry) => entry.row))
+                        : column.footer}
                     </TableCell>
                   ))}
                 </TableRow>
@@ -658,8 +944,8 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
       <span className="uir-visually-hidden" role="status">
         {waiting
           ? t("dataTable.loading")
-          : !hasRows && !hasError && !loading && empty === undefined
-            ? t("dataTable.empty")
+          : !hasRows && !hasError && !loading && (isFiltered || empty === undefined)
+            ? t(isFiltered && rows.length > 0 ? "dataTable.noMatch" : "dataTable.empty")
             : ""}
       </span>
 

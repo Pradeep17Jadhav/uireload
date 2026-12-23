@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 780 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 840 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -43,32 +43,36 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [BreakdownBar](#breakdown-bar)              | 4        | –        | –     | –                  | Yes           |
 | [Button](#button)                           | 9        | 4        | 1     | Yes                | –             |
 | [ButtonGroup](#button-group)                | 7        | –        | –     | –                  | –             |
-| [Calendar](#calendar)                       | 4        | 2        | 2     | –                  | Yes           |
+| [Calendar](#calendar)                       | 7        | 2        | 2     | –                  | Yes           |
 | [CallToAction](#call-to-action)             | 5        | –        | –     | –                  | Yes           |
 | [Callout](#callout)                         | 5        | –        | –     | –                  | Yes           |
 | [Carousel](#carousel)                       | 5        | 4        | 1     | Yes                | Yes           |
 | [CascadeSelect](#cascade-select)            | 8        | 3        | 3     | Yes                | Yes           |
+| [Chat](#chat)                               | 12       | –        | –     | –                  | Yes           |
+| [ChatComposer](#chat-composer)              | 10       | 1        | 1     | –                  | Yes           |
 | [CheckList](#check-list)                    | 5        | –        | –     | –                  | Yes           |
 | [Checkbox](#checkbox)                       | 11       | 4        | 2     | Yes                | Yes           |
 | [CheckboxGroup](#checkbox-group)            | 8        | 1        | 1     | –                  | Yes           |
-| [Chip](#chip)                               | 13       | 6        | 4     | Yes                | Yes           |
+| [Chip](#chip)                               | 14       | 6        | 4     | Yes                | Yes           |
 | [Collapse](#collapse)                       | 2        | –        | –     | –                  | –             |
 | [ColorPicker](#color-picker)                | 5        | 4        | 1     | –                  | Yes           |
-| [Combobox](#combobox)                       | 2        | 6        | –     | –                  | Yes           |
+| [Combobox](#combobox)                       | 3        | 6        | –     | –                  | Yes           |
+| [CommandPalette](#command-palette)          | 9        | 3        | 1     | –                  | Yes           |
 | [ConfirmDialog](#confirm-dialog)            | 6        | 3        | 1     | –                  | –             |
 | [ConfirmPopover](#confirm-popover)          | 6        | 5        | 3     | –                  | –             |
 | [Container](#container)                     | 2        | –        | –     | –                  | –             |
 | [CopyButton](#copy-button)                  | 6        | 4        | –     | –                  | –             |
 | [Countdown](#countdown)                     | 9        | –        | –     | –                  | Yes           |
-| [DataTable](#data-table)                    | 10       | 3        | –     | –                  | Yes           |
-| [DateField](#date-field)                    | 4        | 10       | 2     | –                  | –             |
-| [DateRangeField](#date-range-field)         | 6        | 5        | –     | –                  | Yes           |
+| [DataTable](#data-table)                    | 13       | 5        | 1     | –                  | Yes           |
+| [DateField](#date-field)                    | 5        | 10       | 2     | –                  | –             |
+| [DateRangeField](#date-range-field)         | 7        | 5        | –     | –                  | Yes           |
 | [DateTimeField](#date-time-field)           | 5        | 2        | 1     | –                  | Yes           |
 | [Dialog](#dialog)                           | 11       | 10       | 6     | Yes                | Yes           |
 | [Divider](#divider)                         | 9        | –        | –     | Yes                | Yes           |
 | [Drawer](#drawer)                           | 10       | 5        | 2     | Yes                | Yes           |
 | [EditableText](#editable-text)              | 8        | 2        | 1     | –                  | Yes           |
 | [EmptyState](#empty-state)                  | 6        | –        | –     | –                  | –             |
+| [ErrorBoundary](#error-boundary)            | 7        | –        | –     | –                  | –             |
 | [ExpandableText](#expandable-text)          | 4        | –        | 1     | –                  | –             |
 | [FeatureList](#feature-list)                | 5        | –        | –     | –                  | –             |
 | [FileUpload](#file-upload)                  | 7        | –        | –     | –                  | Yes           |
@@ -92,7 +96,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Navbar](#navbar)                           | 13       | 3        | 2     | Yes                | Yes           |
 | [NotificationList](#notification-list)      | 5        | –        | 1     | –                  | Yes           |
 | [NumberField](#number-field)                | 7        | 7        | –     | –                  | –             |
-| [OneTimeCodeField](#one-time-code-field)    | 8        | –        | –     | –                  | Yes           |
+| [OneTimeCodeField](#one-time-code-field)    | 8        | 1        | –     | –                  | Yes           |
 | [PageFooter](#page-footer)                  | 4        | –        | –     | –                  | –             |
 | [PageHeader](#page-header)                  | 5        | –        | –     | –                  | –             |
 | [Pagination](#pagination)                   | 15       | –        | –     | Yes                | Yes           |
@@ -112,6 +116,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Skeleton](#skeleton)                       | 11       | –        | –     | Yes                | Yes           |
 | [Slider](#slider)                           | 17       | 18       | 3     | Yes                | Yes           |
 | [Snackbar](#snackbar)                       | 10       | 3        | –     | Yes                | Yes           |
+| [Sparkline](#sparkline)                     | 9        | 1        | –     | –                  | Yes           |
 | [Spinner](#spinner)                         | 9        | –        | –     | Yes                | Yes           |
 | [SplitButton](#split-button)                | 5        | 1        | 2     | –                  | –             |
 | [Splitter](#splitter)                       | 4        | 6        | –     | Yes                | Yes           |
@@ -124,11 +129,11 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Table](#table)                             | 2        | –        | –     | –                  | Yes           |
 | [TableOfContents](#table-of-contents)       | 4        | –        | –     | –                  | Yes           |
 | [Text](#text)                               | 10       | –        | –     | Yes                | –             |
-| [Textbox](#textbox)                         | 25       | 4        | 3     | Yes                | Yes           |
+| [Textbox](#textbox)                         | 26       | 4        | 3     | Yes                | Yes           |
 | [ThemeSwitch](#theme-switch)                | 4        | –        | –     | –                  | –             |
 | [Tile](#tile)                               | 12       | 2        | 1     | Yes                | Yes           |
 | [TimeField](#time-field)                    | 6        | 4        | 1     | Yes                | Yes           |
-| [Timeline](#timeline)                       | 5        | –        | –     | –                  | Yes           |
+| [Timeline](#timeline)                       | 7        | –        | –     | –                  | Yes           |
 | [Toaster](#toaster)                         | 6        | 1        | 1     | –                  | Yes           |
 | [ToggleButton](#toggle-button)              | 5        | 1        | –     | Yes                | Yes           |
 | [ToggleButtonGroup](#toggle-button-group)   | 6        | 9        | 4     | Yes                | Yes           |
@@ -313,6 +318,24 @@ Tested with keys:
 - goes the other way in a language from the right
 - finds a path by any of its words
 
+<a id="chat"></a>
+
+### Chat
+
+Roles, keys and known gaps are in its [README](../src/components/chat/README.md).
+
+No test presses keys.
+
+<a id="chat-composer"></a>
+
+### ChatComposer
+
+Roles, keys and known gaps are in its [README](../src/components/chat-composer/README.md).
+
+Tested with keys:
+
+- does not send the Enter that accepts a composed word
+
 <a id="check-list"></a>
 
 ### CheckList
@@ -395,6 +418,18 @@ Tested with keys:
 - ignores Enter while an input method is composing
 - sends free text as it was typed
 
+<a id="command-palette"></a>
+
+### CommandPalette
+
+Roles, keys and known gaps are in its [README](../src/components/command-palette/README.md).
+
+Tested with keys:
+
+- opens and closes with its key, and gives the cursor to the field
+- moves with the arrows, past the ends and over what is disabled
+- makes the keys of the items work on the page when asked to
+
 <a id="confirm-dialog"></a>
 
 ### ConfirmDialog
@@ -459,6 +494,8 @@ Roles, keys and known gaps are in its [README](../src/components/data-table/READ
 Tested with keys:
 
 - opens a row from the mouse and the keyboard, but not from a control in it
+- filters by text, says so over the table, and takes it off again
+- changes the width of a column with the arrow keys
 - moves a row within all rows, from any page
 - moves a column, and a hidden one keeps its place
 
@@ -563,6 +600,14 @@ Tested with keys:
 ### EmptyState
 
 Roles, keys and known gaps are in its [README](../src/components/empty-state/README.md).
+
+No test presses keys.
+
+<a id="error-boundary"></a>
+
+### ErrorBoundary
+
+Roles, keys and known gaps are in its [README](../src/components/error-boundary/README.md).
 
 No test presses keys.
 
@@ -812,7 +857,9 @@ Tested with keys:
 
 Roles, keys and known gaps are in its [README](../src/components/one-time-code-field/README.md).
 
-No test presses keys.
+Tested with keys:
+
+- keeps the active box on the one that Backspace empties
 
 <a id="page-footer"></a>
 
@@ -1051,6 +1098,16 @@ Tested with keys:
 - dismisses with Escape, without stealing it from a dialog behind
 - ignores other keys
 - reports a reason once, even when the timer and a key land together
+
+<a id="sparkline"></a>
+
+### Sparkline
+
+Roles, keys and known gaps are in its [README](../src/components/sparkline/README.md).
+
+Tested with keys:
+
+- goes through its values with the arrow keys
 
 <a id="spinner"></a>
 

@@ -60,6 +60,17 @@ const PATHS = {
   pencil:
     "M14.5 5.5L18.5 9.5M4.5 19.5L5.5 15L16 4.5a1.9 1.9 0 0 1 2.7 0l0.8 0.8a1.9 1.9 0 0 1 0 2.7L9 18.5Z",
   lock: "M7 10.5h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2ZM8 10.5V7.5a4 4 0 0 1 8 0V10.5",
+  /** A paper clip. */
+  attach:
+    "M19.5 11.5L12 19a4.6 4.6 0 0 1 -6.5 -6.5L13.2 4.8a3.1 3.1 0 0 1 4.4 4.4L9.9 16.9a1.6 1.6 0 0 1 -2.2 -2.2L14.8 7.6",
+  /** A square, for ending something that runs. Fill it in CSS. */
+  stop: "M8 7h8a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a1 1 0 0 1 1 -1Z",
+  /** Ticks of a message that was read: two, one behind the other. */
+  "check-double": "M2.5 12.5L7 17L15.5 7.5M12 16.5L12.5 17L21.5 7.5",
+  "arrow-start": "M19 12L5 12M11 6L5 12L11 18",
+  columns: "M4 5.5L20 5.5L20 18.5L4 18.5L4 5.5M9.5 5.5L9.5 18.5M14.5 5.5L14.5 18.5",
+  filter: "M4 6L20 6L14 13L14 19L10 17L10 13Z",
+  warning: "M12 4.5L20.5 19.5L3.5 19.5ZM12 10L12 14M12 16.8L12.01 16.8",
   grip: "M9 6L9.01 6M15 6L15.01 6M9 12L9.01 12M15 12L15.01 12M9 18L9.01 18M15 18L15.01 18",
 } as const;
 

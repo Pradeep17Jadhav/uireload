@@ -43,6 +43,7 @@ Typing is lenient: any separator works (`7-3-2026`, `07.03.2026`), so do digits 
 | `name`                                        | `string`                           | —              | Submits the ISO value through a hidden input.                                                                    |
 | `classNames` / `slotProps`                    | per part                           | —              | root, label, control, input, button, helper, popup, calendar.                                                    |
 | `messages`                                    | `Messages`                         | —              | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.            |
+| `marks`                                       | `readonly CalendarMark[]`          | —              | Days that mean something, such as holidays, with a dot or a colour in the calendar.                              |
 
 Other input attributes go to the text `<input>`.
 
@@ -67,6 +68,7 @@ Inside the calendar, see `Calendar`. Picking returns focus to the input.
 .uir-date-field__button    opens the calendar
 .uir-date-field__helper
 .uir-date-field__popover   the Popover surface, holding .uir-calendar
+.uir-date-field__required
 ```
 
 Tokens (read, never declared): `--uir-date-field-border`, `--uir-date-field-border-hover`,

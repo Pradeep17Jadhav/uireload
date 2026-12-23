@@ -15,6 +15,7 @@ const SECONDARY = [
   "copy-button",
   "data-table",
   "empty-state",
+  "error-boundary",
   "feature-list",
   "filter-bar",
   "key-value-list",

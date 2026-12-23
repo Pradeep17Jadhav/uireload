@@ -1,0 +1,104 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ErrorBoundaryStories from "./error-boundary.stories";
+
+<Meta of={ErrorBoundaryStories} />
+
+# ErrorBoundary
+
+```tsx
+import { ErrorBoundary } from "uireload/components/error-boundary";
+```
+
+Shows a message in place of a part of the page that crashed, with a way to try again.
+
+A secondary component, built on `EmptyState`, `Button`, `CopyButton` and `Collapse`.
+
+## Usage
+
+```tsx
+<ErrorBoundary
+  title="The sales chart could not be shown"
+  onError={(error) => report(error)}
+  resetKeys={[month]}
+>
+  <SalesChart month={month} />
+</ErrorBoundary>
+```
+
+- Put one around each part that can fail by itself, such as a chart, and one around the content of each page with `display="page"`.
+- "Try again" draws the content again. Clear what went wrong in `onReset`, or it fails again.
+- `resetKeys` tries again by itself when one of them changes, such as the address of the page.
+- `onError` is for your error reports. It gets the error, and where in the page it was.
+- `showDetails` shows the error itself. Set it for developers only: `showDetails={import.meta.env.DEV}`.
+- `fallback` draws something of your own, and gets the error and `reset`.
+- React catches only what is thrown while drawing. For an event or a request, use the `useThrowError` hook: `fetchSales().catch(throwError)`.
+
+## Examples
+
+### Default
+
+In place of the part that crashed. The page around it goes on working.
+
+<Canvas of={ErrorBoundaryStories.Default} />
+
+### Try again
+
+Break it, and then try again. `onReset` clears what went wrong.
+
+<Canvas of={ErrorBoundaryStories.TryAgain} />
+
+### Details
+
+`showDetails` lets developers open the error and copy it.
+
+<Canvas of={ErrorBoundaryStories.Details} />
+
+### Displays
+
+`display="inline"` for a small place, and `page` for a whole one, with a second way out.
+
+<Canvas of={ErrorBoundaryStories.Displays} />
+
+### Fallback
+
+`fallback` draws something of your own, with the error and a way to try again.
+
+<Canvas of={ErrorBoundaryStories.Fallback} />
+
+### From arequest
+
+`useThrowError` hands over an error from a press or a request, which React does not find by itself.
+
+<Canvas of={ErrorBoundaryStories.FromARequest} />
+
+## Props
+
+<ArgTypes of={ErrorBoundaryStories} />
+
+`className`, `style`, `ref` and native attributes reach the message. While all is well the component adds no element. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Tab` reaches the buttons and, once open, the details. The arrow keys scroll those.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-error-boundary__retry`
+- `.uir-error-boundary`
+- `.uir-error-boundary__actions`
+- `.uir-error-boundary__details`
+- `.uir-error-boundary__report`
+- `.uir-error-boundary__copy`
+
+`classNames` has a key for each of these parts: `root`, `actions`, `retry`, `details`, `report`.
+
+State is exposed as `data-display`.
+
+Set these on the component or any ancestor: `--uir-error-boundary-report-fill`.
+
+## Accessibility
+
+- The message is an `alert`, because it comes in place of something and nobody would know without being told.
+- The title is no heading, so it does not break the order of the page.

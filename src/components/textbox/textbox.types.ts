@@ -62,7 +62,7 @@ export type TextboxType =
 
 /** The parts `classNames` and `slotProps` can address. */
 export type TextboxPart =
-  "root" | "label" | "control" | "input" | "helper" | "startAdornment" | "endAdornment";
+  "root" | "label" | "control" | "input" | "helper" | "count" | "startAdornment" | "endAdornment";
 
 /**
  * Props specific to `Textbox`. Everything else comes from the native element.
@@ -112,6 +112,25 @@ export interface TextboxOwnProps {
    * non-colour signal the invalid state has. Pair it with `invalid`.
    */
   helperText?: ReactNode | undefined;
+
+  /**
+   * Counts the letters, under the field at its end: "42 / 200" with a `maxLength`, and "42" without one.
+   * What is left is read out near the end.
+   *
+   * @default false
+   */
+  showCount?: boolean | undefined;
+
+  /**
+   * Lets people type past `maxLength`, and turns the count red. For text that is pasted and then cut down,
+   * where the browser would silently drop the rest. Check the length before you send it.
+   *
+   * @default false
+   */
+  allowOver?: boolean | undefined;
+
+  /** Counts something else, such as words: `(text) => text.split(/\s+/).filter(Boolean).length`. Use it with `allowOver`. */
+  getCount?: ((value: string) => number) | undefined;
 
   /**
    * The field's current value failed validation.

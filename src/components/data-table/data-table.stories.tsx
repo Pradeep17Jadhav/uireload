@@ -265,3 +265,55 @@ export const Reorderable: Story = {
     );
   },
 };
+
+const FILTERABLE: DataTableColumn<Order>[] = COLUMNS.map((column) =>
+  column.id === "customer"
+    ? { ...column, filter: "text", hideable: false }
+    : column.id === "city" || column.id === "status"
+      ? { ...column, filter: "select" }
+      : column.id === "placed"
+        ? { ...column, filter: "date" }
+        : column.id === "total"
+          ? { ...column, filter: "number" }
+          : column
+);
+
+/** `filter` puts a filter in the head of a column: text, a choice, a number or a date from and to. */
+export const Filters: Story = {
+  args: { columns: FILTERABLE, pageSize: 8, defaultFilters: { status: ["Paid", "Late"] } },
+};
+
+/** `columnMenu` lets people hide columns, and `resizableColumns` lets them pull each one wider. */
+export const ColumnMenuAndWidths: Story = {
+  args: {
+    columns: FILTERABLE,
+    rows: ORDERS.slice(0, 6),
+    columnMenu: true,
+    resizableColumns: true,
+    defaultHiddenColumns: ["placed"],
+  },
+};
+
+/** `onLoadMore` adds rows instead of pages, with a button or, with `loadMore="scroll"`, near the end. */
+export const LoadMore: Story = {
+  args: { loadMore: "scroll", maxHeight: 340, defaultPageSize: undefined },
+  render: function LoadMore(args) {
+    const [count, setCount] = useState(12);
+    const [loading, setLoading] = useState(false);
+    const more = () => {
+      setLoading(true);
+      setTimeout(() => {
+        setCount((now) => now + 12);
+        setLoading(false);
+      }, 900);
+    };
+    return (
+      <OrdersTable
+        {...args}
+        rows={ORDERS.slice(0, count)}
+        loadingMore={loading}
+        onLoadMore={count < ORDERS.length ? more : undefined}
+      />
+    );
+  },
+};

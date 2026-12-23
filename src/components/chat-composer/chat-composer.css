@@ -1,0 +1,311 @@
+/* ChatComposer. The box is the field: the textbox in it has no frame of its own. */
+@layer uireload.components {
+  .uir-chat-composer {
+    --_radius: var(--uir-chat-composer-radius, var(--uir-radius-xl));
+    --_pad: var(--uir-space-6);
+    --_row: var(--uir-control-height-md);
+
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-control-font-size-md);
+    gap: var(--uir-space-8);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-chat-composer[data-size="sm"] {
+    --_pad: var(--uir-space-4);
+    --_row: var(--uir-control-height-sm);
+
+    font-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-chat-composer[data-size="lg"] {
+    --_pad: var(--uir-space-8);
+    --_row: var(--uir-control-height-lg);
+
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  .uir-chat-composer__box {
+    background-color: var(--uir-chat-composer-fill, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid
+      var(--uir-chat-composer-border, var(--uir-border-strong));
+    border-radius: var(--_radius);
+    box-sizing: border-box;
+    padding: var(--_pad);
+    position: relative;
+    transition:
+      border-color var(--uir-duration-fast) var(--uir-easing),
+      box-shadow var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  .uir-chat-composer[data-variant="soft"] .uir-chat-composer__box {
+    background-color: var(--uir-chat-composer-fill, var(--uir-surface-sunken));
+    border-color: var(--uir-chat-composer-border, var(--uir-border));
+  }
+
+  .uir-chat-composer[data-variant="elevated"] .uir-chat-composer__box {
+    border-color: var(--uir-chat-composer-border, var(--uir-border));
+    box-shadow: var(--uir-shadow-md);
+  }
+
+  .uir-chat-composer__box:has(.uir-chat-composer__input:focus) {
+    border-color: var(--uir-tone);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width) var(--uir-tone-wash);
+  }
+
+  .uir-chat-composer[data-invalid] .uir-chat-composer__box {
+    border-color: var(--uir-danger);
+  }
+
+  .uir-chat-composer[data-disabled] .uir-chat-composer__box {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  /* ---- The row ---------------------------------------------------------- */
+
+  .uir-chat-composer__bar {
+    align-items: flex-end;
+    display: flex;
+    gap: var(--uir-space-4);
+  }
+
+  .uir-chat-composer[data-layout="stacked"] .uir-chat-composer__bar {
+    display: grid;
+    grid-template-areas: "field field" "start end";
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .uir-chat-composer__start,
+  .uir-chat-composer__end {
+    align-items: center;
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4);
+    min-block-size: var(--_row);
+  }
+
+  .uir-chat-composer__start {
+    grid-area: start;
+  }
+
+  .uir-chat-composer__end {
+    grid-area: end;
+    grid-column-end: -1;
+  }
+
+  .uir-chat-composer .uir-chat-composer__field.uir-textbox {
+    flex: 1 1 auto;
+    grid-area: field;
+    min-inline-size: 0;
+  }
+
+  .uir-chat-composer .uir-chat-composer__field.uir-textbox[data-variant] .uir-textbox__control {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    min-block-size: var(--_row);
+    outline: none;
+    padding-block: var(--uir-space-4);
+  }
+
+  /* One line stands in the middle of the buttons beside it. */
+  .uir-chat-composer[data-layout="inline"]
+    .uir-chat-composer__field.uir-textbox[data-variant]
+    .uir-textbox__control {
+    align-items: center;
+  }
+
+  .uir-chat-composer .uir-chat-composer__field .uir-textbox__input {
+    min-block-size: 0;
+  }
+
+  .uir-chat-composer[data-layout="inline"]
+    .uir-chat-composer__start
+    ~ .uir-chat-composer__field.uir-textbox[data-variant]
+    .uir-textbox__control {
+    padding-inline-start: var(--uir-space-6);
+  }
+
+  /* ---- Send and stop ----------------------------------------------------- */
+
+  .uir-chat-composer .uir-chat-composer__send {
+    border-radius: var(--uir-radius-pill);
+  }
+
+  .uir-chat-composer__glyphs {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .uir-chat-composer__glyphs > svg {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--uir-duration) var(--uir-easing),
+      scale var(--uir-duration) var(--uir-easing-emphasized);
+  }
+
+  .uir-chat-composer__stop-glyph {
+    fill: currentcolor;
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  [data-stop] .uir-chat-composer__stop-glyph {
+    opacity: 1;
+    scale: 1;
+  }
+
+  [data-stop] .uir-chat-composer__send-glyph {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  .uir-chat-composer__counter {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    padding-inline: var(--uir-space-4);
+  }
+
+  .uir-chat-composer__counter[data-over] {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  /* ---- Suggestions, files and lines -------------------------------------- */
+
+  .uir-chat-composer__suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-6);
+  }
+
+  .uir-chat-composer .uir-chat-composer__suggestion {
+    border-radius: var(--uir-radius-pill);
+    max-inline-size: 100%;
+  }
+
+  .uir-chat-composer__files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-6);
+    list-style: none;
+    margin: 0;
+    max-block-size: var(--uir-size-xs);
+    overflow-y: auto;
+    padding: var(--uir-space-2) var(--uir-space-2) var(--uir-space-6);
+  }
+
+  .uir-chat-composer__file {
+    align-items: center;
+    animation: uir-chat-composer-in var(--uir-duration-slow) var(--uir-easing-emphasized);
+    background-color: var(--uir-surface);
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-radius-md);
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--uir-space-8);
+    max-inline-size: min(100%, var(--uir-size-xs));
+    min-inline-size: 0;
+    padding: var(--uir-space-4);
+  }
+
+  .uir-chat-composer__preview {
+    align-items: center;
+    background-color: var(--uir-neutral-soft);
+    block-size: var(--uir-space-36);
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-text-muted);
+    display: flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+    inline-size: var(--uir-space-36);
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .uir-chat-composer__preview > img {
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+
+  .uir-chat-composer__file-text {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height-snug);
+    min-inline-size: 0;
+  }
+
+  .uir-chat-composer__file-name {
+    font-weight: var(--uir-font-weight-medium);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .uir-chat-composer__file-size {
+    color: var(--uir-text-muted);
+  }
+
+  .uir-chat-composer__error,
+  .uir-chat-composer__hint {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    text-align: center;
+  }
+
+  .uir-chat-composer__error {
+    color: var(--uir-danger-text);
+    text-align: start;
+  }
+
+  .uir-chat-composer__drop {
+    align-items: center;
+    animation: uir-chat-composer-in var(--uir-duration) var(--uir-easing);
+    background-color: var(--uir-tone-soft);
+    border-radius: inherit;
+    color: var(--uir-tone-on-soft);
+    display: flex;
+    font-weight: var(--uir-font-weight-medium);
+    gap: var(--uir-space-8);
+    inset: 0;
+    justify-content: center;
+    outline: var(--uir-border-width-thick) dashed var(--uir-tone-border);
+    outline-offset: calc(-1 * var(--uir-space-4));
+    pointer-events: none;
+    position: absolute;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  @keyframes uir-chat-composer-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-chat-composer__file,
+    .uir-chat-composer__drop {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-chat-composer .uir-chat-composer__field.uir-textbox[data-variant] .uir-textbox__control {
+      border-color: Canvas;
+    }
+
+    .uir-chat-composer__box:has(.uir-chat-composer__input:focus) {
+      outline: var(--uir-focus-ring-width) solid Highlight;
+    }
+  }
+}

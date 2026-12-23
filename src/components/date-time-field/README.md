@@ -15,6 +15,7 @@ A day and a time in one field, with a calendar and a clock in its popup.
 - `defaultTime` is the time a day gets when it is picked while the field is empty.
 - `shouldDisableDate` turns off single days, such as weekends.
 - For a day, use `DateField`. For a time, use `TimeField`. For a start and an end, use `DateRangeField`.
+- `marks` gives days a dot, a colour or a ring, with a legend under the calendar.
 
 ## Props
 
@@ -43,6 +44,7 @@ A day and a time in one field, with a calendar and a clock in its popup.
 | `name`              | `string`                            | —              | Name in a form. The value sent is the `"YYYY-MM-DDTHH:mm"` one.                                                  |
 | `messages`          | `Messages`                          | —              | Replaces the built-in strings, for translation.                                                                  |
 | `slotProps`         | `PartSlotProps<DateTimeFieldPart>`  | —              | Native attributes per inner part.                                                                                |
+| `marks`             | `readonly CalendarMark[]`           | —              | Days that mean something, such as holidays, with a dot or a colour in the calendar.                              |
 
 `className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
 

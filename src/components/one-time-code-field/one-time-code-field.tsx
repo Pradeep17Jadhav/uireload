@@ -144,8 +144,12 @@ export const OneTimeCodeField = forwardRef<HTMLInputElement, OneTimeCodeFieldPro
     const goTo = (at: number): void => {
       const node = inputRef.current;
       if (node === null) return;
-      const start = Math.max(0, Math.min(at, value.length));
-      node.setSelectionRange(start, Math.min(start + 1, value.length));
+      /* The length in the input, which is ahead of `value` in a callback from before the last change. */
+      const start = Math.max(0, Math.min(at, node.value.length));
+      const end = Math.min(start + 1, node.value.length);
+      node.setSelectionRange(start, end);
+      /* Said here too: browsers send no event when a shorter text moved the caret by itself. */
+      setSelection([start, end]);
     };
     const readSelection = (): void => {
       const node = inputRef.current;
@@ -177,8 +181,8 @@ export const OneTimeCodeField = forwardRef<HTMLInputElement, OneTimeCodeFieldPro
         const next = value.slice(0, from) + value.slice(Math.max(to, from + 1));
         event.preventDefault();
         change(next);
-        /* Back a box, as in a text. The letters after it close up. */
-        requestAnimationFrame(() => goTo(Math.max(0, to - at > 0 && at > 0 ? at - 1 : from)));
+        /* The box that was emptied stays the active one. When letters after it closed up, it is the one before. */
+        requestAnimationFrame(() => goTo(to > at && from < next.length ? from - 1 : from));
         return;
       } else return;
       event.preventDefault();
@@ -334,9 +338,7 @@ export const OneTimeCodeField = forwardRef<HTMLInputElement, OneTimeCodeFieldPro
               const at = Math.min(event.target.selectionStart ?? next.length, next.length);
               change(next);
               requestAnimationFrame(() => {
-                if (document.activeElement === inputRef.current) {
-                  inputRef.current?.setSelectionRange(at, Math.min(at + 1, next.length));
-                }
+                if (document.activeElement === inputRef.current) goTo(at);
               });
             }}
             onKeyDown={composeHandlers(handleKeyDown, onKeyDown)}

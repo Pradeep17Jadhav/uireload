@@ -201,3 +201,32 @@ describe("Combobox: composition and empty results", () => {
     for (const status of statuses) expect(status.closest('[role="listbox"]')).toBeNull();
   });
 });
+
+describe("Combobox with groups", () => {
+  const options = [
+    { value: "pune", label: "Pune", group: "India" },
+    { value: "osaka", label: "Osaka", group: "Japan" },
+    { value: "delhi", label: "Delhi", group: "India" },
+  ];
+
+  it("puts options under their heading, and the arrows follow what is seen", async () => {
+    const onValueChange = vi.fn();
+    render(<Combobox id="g" label="City" options={options} onValueChange={onValueChange} />);
+    const field = screen.getByRole("combobox");
+    await userEvent.click(field);
+    const india = screen.getByRole("group", { name: "India" });
+    expect([...india.querySelectorAll("[role=option]")].map((o) => o.textContent)).toEqual([
+      "Pune",
+      "Delhi",
+    ]);
+    await userEvent.type(field, "{ArrowDown}{ArrowDown}{Enter}");
+    expect(field).toHaveValue("Delhi");
+  });
+
+  it("drops a heading that nothing is left under", async () => {
+    render(<Combobox id="g" label="City" options={options} />);
+    await userEvent.type(screen.getByRole("combobox"), "osa");
+    expect(screen.queryByRole("group", { name: "India" })).toBeNull();
+    expect(screen.getByRole("group", { name: "Japan" })).toBeInTheDocument();
+  });
+});

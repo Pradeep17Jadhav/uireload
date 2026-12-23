@@ -99,19 +99,41 @@ Found by reading a third list, the one of Ant Design, and the MUI list again. Al
 | 55  | `QRCode`                        | Primary   | Data display | Payments, signing in and sharing, without a service.            | QRCode                     |
 | 56  | `Transition`, `TransitionGroup` | Primary   | Layout       | Overlays animate themselves; everything else had nothing.       | Fade, Grow, Slide, Zoom    |
 
+### The third round
+
+Found by going through the component table of a design system for enterprise data. Most of what it has was here already.
+All five are built, and in `CHANGELOG.md`.
+
+| #   | Component        | Kind      | Category     | What it is and why                                                                    | Also called               |
+| --- | ---------------- | --------- | ------------ | ------------------------------------------------------------------------------------- | ------------------------- |
+| 57  | `Chat`           | Primary   | Data display | Support, comments and assistants. Staying at the newest message is hard to get right. | Conversation, MessageList |
+| 58  | `ChatComposer`   | Primary   | Input        | The field under it: growing, files, stopping an answer.                               | Sender, PromptInput       |
+| 59  | `CommandPalette` | Primary   | Overlay      | Large apps have more pages than fit in a menu.                                        | Spotlight, cmdk           |
+| 60  | `Sparkline`      | Primary   | Data display | A direction beside a number. Full charts stay with chart libraries.                   | MiniChart                 |
+| 61  | `ErrorBoundary`  | Secondary | Feedback     | One crash must not take the whole page away.                                          | ErrorFallback             |
+
 ## Improve instead of adding
 
-These gaps were better fixed in a component that exists. Both are done, in 0.7.0.
+These gaps were better fixed in a component that exists. The first two are done in 0.7.0, and the rest with the third
+round.
 
-| Component | Change       |
-| --------- | ------------ |
-| `Menu`    | Submenus.    |
-| `TabBar`  | A pill look. |
+| Component                      | Change                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------- |
+| `Menu`                         | Submenus.                                                                              |
+| `TabBar`                       | A pill look.                                                                           |
+| `DataTable`                    | Filters in the headings, more rows by button or scrolling, columns to resize and hide. |
+| `Calendar` and the date fields | Marked days with a legend, several days, a period.                                     |
+| `DateRangeField`               | Says which preset was chosen, and starts with a saved one.                             |
+| `Chip`                         | A status look: a dot and plain text.                                                   |
+| `Timeline`                     | Groups by date, more events, horizontal.                                               |
+| `Combobox`                     | Options under headings.                                                                |
+| `Textbox`                      | A count of the letters.                                                                |
 
 ## Will not implement
 
 | Name                                                 | Why                                                                                                                                                            |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Full charts, Markdown                                | Large, and libraries exist for both. `Sparkline` shows a direction, and `renderMessage` on `Chat` takes your own Markdown.                                     |
 | Floating Action Button, Speed Dial                   | Tied to one design style. A fixed `IconButton`, with a `Menu` if needed, does the same.                                                                        |
 | Transfer List                                        | Takes a lot of room and works badly on phones. `MultiCombobox` does the job.                                                                                   |
 | Menubar                                              | A desktop-program pattern that is rare on the web. `Navbar` and `Menu` cover most needs.                                                                       |

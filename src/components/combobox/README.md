@@ -58,6 +58,7 @@ is composed from `Popover`, non-modal and without autofocus. Provenance is recor
 | `popupClassName`                                                     | `string`                           | —                  |                                                                                                                  |
 | `classNames` / `slotProps`                                           | per part                           | —                  | root, label, control, input, helper, popup, listbox, option.                                                     |
 | `messages`                                                           | `Messages`                         | —                  | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.            |
+| `getOptionGroup`                                                     | `((option: T) => string)`          | —                  | The heading an option stands under. Groups come in the order of their first option. Defaults to `option.group`.  |
 
 Other input attributes (`placeholder`, `autoFocus`, `on*`) go to the `<input>`. `name` and `form` go to a hidden input, which
 submits the chosen option's key (from `getOptionKey`), or with `allowCustomValue` the text as typed.
@@ -88,6 +89,11 @@ submits the chosen option's key (from `getOptionKey`), or with `allowCustomValue
 .uir-combobox__option             role="option"; data-active, data-selected, data-disabled
 .uir-combobox__option-label / __option-description
 .uir-combobox__empty              "No options" / "Loading"
+.uir-combobox__required
+.uir-combobox__adornment
+.uir-combobox__group              role="group"
+.uir-combobox__group-label
+.uir-combobox__group-list
 ```
 
 Each option also carries `data-index`.
@@ -108,7 +114,6 @@ Tokens (read, never declared): `--uir-combobox-border`, `--uir-combobox-border-h
 ## Gaps
 
 - One option only. Use `MultiCombobox` for several.
-- No grouping of options.
 
 ## Styling parts
 

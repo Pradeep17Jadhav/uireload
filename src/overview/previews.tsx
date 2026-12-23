@@ -8,6 +8,10 @@
 
 import type { CSSProperties, ReactNode } from "react";
 
+import { Chat } from "uireload/components/chat";
+import { Sparkline } from "uireload/components/sparkline";
+import { ChatComposer } from "uireload/components/chat-composer";
+import { CommandPalette } from "uireload/components/command-palette";
 import { Accordion } from "uireload/components/accordion";
 import { ActionCard } from "uireload/components/action-card";
 import { Alert } from "uireload/components/alert";
@@ -336,6 +340,13 @@ const INPUTS: OverviewGroup = {
       zoom: 0.8,
     },
     {
+      name: "ChatComposer",
+      width: "15rem",
+      description: "The field under a chat, with attach, send and stop.",
+      keywords: "prompt message input sender ai",
+      preview: <ChatComposer attachable placeholder="Write a message" onSend={() => undefined} />,
+    },
+    {
       name: "Checkbox",
       description: "Turns one choice on or off, in a form.",
       preview: (
@@ -607,7 +618,7 @@ const DATES: OverviewGroup = {
       preview: (
         <DateRangeField label="Period" defaultValue={{ start: "2026-03-01", end: "2026-03-31" }} />
       ),
-      width: "18rem",
+      width: "15rem",
       zoom: 0.7,
     },
     {
@@ -721,6 +732,27 @@ const DATA: OverviewGroup = {
       ),
       width: "17rem",
       zoom: 0.7,
+    },
+    {
+      name: "Chat",
+      width: "17rem",
+      description: "A conversation, with people or an assistant.",
+      keywords: "messages conversation bubble assistant ai",
+      preview: (
+        <Chat
+          label="Support"
+          variant="outline"
+          size="sm"
+          height={150}
+          avatars="none"
+          names="none"
+          items={[
+            { id: "1", from: "other", author: "Asha", content: "How can I help?" },
+            { id: "2", from: "me", content: "Where is my order?", status: "read" },
+          ]}
+          typing
+        />
+      ),
     },
     {
       name: "CheckList",
@@ -855,6 +887,23 @@ const DATA: OverviewGroup = {
       description: "A code that a phone scans.",
       keywords: "barcode",
       preview: <QRCode value="https://example.com" size={88} shape="rounded" />,
+    },
+    {
+      name: "Sparkline",
+      description: "A tiny trend line for cards and tables.",
+      keywords: "chart graph trend mini",
+      preview: (
+        <div style={row}>
+          <Text variant="h4">31</Text>
+          <Sparkline
+            label="Orders"
+            values={[12, 18, 14, 22, 19, 27, 24, 31]}
+            type="area"
+            dots="last"
+            tone="trend"
+          />
+        </div>
+      ),
     },
     {
       name: "StatGroup",
@@ -1003,6 +1052,27 @@ const FEEDBACK: OverviewGroup = {
       width: "16rem",
     },
     {
+      name: "ErrorBoundary",
+      width: "13rem",
+      description: "A message when one part of a page crashes.",
+      keywords: "crash fallback try again",
+      secondary: true,
+      preview: (
+        <EmptyState
+          variant="outline"
+          size="sm"
+          tone="danger"
+          title="The chart could not be shown"
+          titleAs="div"
+          actions={
+            <Button size="sm" variant="outline" tone="neutral">
+              Try again
+            </Button>
+          }
+        />
+      ),
+    },
+    {
       name: "Loader",
       description: "A bar that shows how far along something is.",
       keywords: "progress linear",
@@ -1106,6 +1176,25 @@ function Message({ children }: { children: ReactNode }) {
 const OVERLAYS: OverviewGroup = {
   title: "Overlays",
   items: [
+    {
+      name: "CommandPalette",
+      width: "18rem",
+      description: "Search for pages and actions with Ctrl and K.",
+      keywords: "spotlight cmdk launcher search",
+      zoom: 0.85,
+      preview: (
+        <CommandPalette
+          placeholder="Search"
+          display="inline"
+          size="sm"
+          footer={null}
+          items={[
+            { id: "1", label: "New invoice", shortcut: "mod+i" },
+            { id: "2", label: "Orders" },
+          ]}
+        />
+      ),
+    },
     {
       name: "ConfirmDialog",
       description: "A question before a step that matters.",

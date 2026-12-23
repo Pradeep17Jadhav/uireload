@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -49,6 +49,37 @@ describe("OneTimeCodeField", () => {
     expect(boxes).toHaveLength(4);
     expect(boxes[0]).not.toHaveTextContent("1");
     expect(boxes[0]?.textContent).not.toBe("");
+  });
+
+  it("keeps the active box on the one that Backspace empties", async () => {
+    const { container } = render(<OneTimeCodeField label="Code" defaultValue="123456" />);
+    const node = input();
+    const active = () =>
+      [...container.querySelectorAll("[data-box]")].findIndex((box) =>
+        box.hasAttribute("data-active")
+      );
+    const press = async (value: string, box: number) => {
+      fireEvent.keyDown(node, { key: "Backspace" });
+      await waitFor(() => {
+        expect(node).toHaveValue(value);
+        expect(active()).toBe(box);
+      });
+    };
+    act(() => node.focus());
+    await press("12345", 5);
+    await press("1234", 4);
+    await press("123", 3);
+
+    // On the last letter itself, its box is emptied and stays active.
+    fireEvent.keyDown(node, { key: "ArrowLeft" });
+    expect(active()).toBe(2);
+    await press("12", 2);
+
+    // In the middle the rest closes up, and the letter before is next.
+    fireEvent.keyDown(node, { key: "Home" });
+    expect(active()).toBe(0);
+    await press("2", 0);
+    await press("", 0);
   });
 
   it("sends the form once it is whole", async () => {

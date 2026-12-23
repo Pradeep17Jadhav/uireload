@@ -336,6 +336,7 @@ export {
   useHotkey,
   type UseHotkeyOptions,
   useStoredState,
+  useThrowError,
 } from "./hooks";
 
 export {
@@ -377,7 +378,14 @@ export type {
 } from "./components/combobox";
 
 export { Calendar } from "./components/calendar";
-export type { CalendarProps, CalendarOwnProps, CalendarView } from "./components/calendar";
+export type {
+  CalendarMark,
+  CalendarMarkDate,
+  CalendarProps,
+  CalendarOwnProps,
+  CalendarRange,
+  CalendarView,
+} from "./components/calendar";
 
 export { DateField } from "./components/date-field";
 export type {
@@ -534,6 +542,10 @@ export type {
 export { DataTable } from "./components/data-table";
 export type {
   DataTableColumn,
+  DataTableFilterOption,
+  DataTableFilterRange,
+  DataTableFilters,
+  DataTableFilterValue,
   DataTableOwnProps,
   DataTablePart,
   DataTableProps,
@@ -944,3 +956,47 @@ export type {
   TransitionOwnProps,
   TransitionProps,
 } from "./components/transition";
+
+export { Chat } from "./components/chat";
+export type {
+  ChatMessage,
+  ChatMessageStatus,
+  ChatOwnProps,
+  ChatPart,
+  ChatProps,
+  ChatVariant,
+} from "./components/chat";
+
+export { ChatComposer } from "./components/chat-composer";
+export type {
+  ChatComposerOwnProps,
+  ChatComposerPart,
+  ChatComposerProps,
+  ChatDraft,
+  ChatFileRejectReason,
+  ChatSuggestion,
+} from "./components/chat-composer";
+
+export { CommandPalette } from "./components/command-palette";
+export type {
+  CommandItem,
+  CommandPaletteOwnProps,
+  CommandPalettePart,
+  CommandPaletteProps,
+} from "./components/command-palette";
+
+export { Sparkline } from "./components/sparkline";
+export type {
+  SparklineOwnProps,
+  SparklinePart,
+  SparklinePoint,
+  SparklineProps,
+} from "./components/sparkline";
+
+export { ErrorBoundary } from "./components/error-boundary";
+export type {
+  ErrorBoundaryFallbackProps,
+  ErrorBoundaryOwnProps,
+  ErrorBoundaryPart,
+  ErrorBoundaryProps,
+} from "./components/error-boundary";

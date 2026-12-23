@@ -474,6 +474,31 @@
     font-weight: var(--uir-font-weight-medium);
   }
 
+  .uir-textbox__foot {
+    align-items: flex-start;
+    display: flex;
+    gap: var(--uir-space-12);
+  }
+
+  .uir-textbox__foot > .uir-textbox__helper {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .uir-textbox__count {
+    color: var(--uir-text-muted);
+    flex: none;
+    font-size: var(--uir-control-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--uir-line-height);
+    margin-inline-start: auto;
+  }
+
+  .uir-textbox__count[data-over] {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-font-weight-medium);
+  }
+
   /* ---- Read-only and disabled --------------------------------------------- */
 
   .uir-textbox[data-readonly] .uir-textbox__control {

@@ -974,3 +974,41 @@ describe("Textbox: 0.4.0 additions", () => {
     expect(container.querySelector("label")).toHaveClass("l");
   });
 });
+
+describe("Textbox with a count", () => {
+  const field = () => screen.getByRole("textbox");
+
+  it("counts as people type, and stops them at the most", async () => {
+    render(<Textbox id="c" label="Title" showCount maxLength={5} />);
+    expect(screen.getByText("0 / 5")).toBeInTheDocument();
+    await userEvent.type(field(), "Too long");
+    expect(field()).toHaveValue("Too l");
+    expect(screen.getByText("5 / 5")).toBeInTheDocument();
+  });
+
+  it("lets them write on with `allowOver`, and marks the field", async () => {
+    render(<Textbox id="c" label="Title" showCount allowOver maxLength={5} helperText="Short" />);
+    await userEvent.type(field(), "Too long");
+    expect(screen.getByText("8 / 5")).toBeInTheDocument();
+    expect(field()).toHaveAttribute("aria-invalid", "true");
+    expect(field()).not.toHaveAttribute("maxlength");
+    expect(screen.getByText("Short")).toBeInTheDocument();
+  });
+
+  it("counts without a limit, and in a way of the app's own", () => {
+    const { rerender } = render(<Textbox id="c" label="Title" showCount value="one two" />);
+    expect(screen.getByText("7")).toBeInTheDocument();
+    rerender(
+      <Textbox
+        id="c"
+        label="Title"
+        showCount
+        value="one two"
+        maxLength={3}
+        allowOver
+        getCount={(text) => text.split(" ").length}
+      />
+    );
+    expect(screen.getByText("2 / 3")).toBeInTheDocument();
+  });
+});

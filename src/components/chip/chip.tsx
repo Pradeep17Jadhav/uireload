@@ -69,6 +69,8 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
     size = "md",
     variant = "filled",
     icon,
+    dot = false,
+    pulse = false,
     removeLabel,
     onRemove,
     disabled = false,
@@ -108,6 +110,14 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
         Decorative. The chip's text is its name; a leading icon announced as well would say the same
         thing twice. An icon that carries meaning the text does not belongs in the text.
       */}
+      {(dot || variant === "status") && !isRenderable(icon) ? (
+        <span
+          className={cx("uir-chip__dot", classNames?.["dot"])}
+          data-pulse={pulse ? "" : undefined}
+          aria-hidden="true"
+        />
+      ) : null}
+
       {isRenderable(icon) ? (
         <span className={cx("uir-chip__icon", classNames?.["icon"])} aria-hidden="true">
           {icon}

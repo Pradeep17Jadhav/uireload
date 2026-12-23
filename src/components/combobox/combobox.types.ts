@@ -13,13 +13,15 @@ export interface ComboboxOption {
   disabled?: boolean | undefined;
   /** Extra text under the label, also matched by the default filter. */
   description?: string | undefined;
+  /** The heading it stands under. */
+  group?: string | undefined;
 }
 
 /** Why the input's text changed. */
 export type ComboboxInputReason = "input" | "select" | "clear" | "reset";
 
 export type ComboboxPart =
-  "root" | "label" | "control" | "input" | "helper" | "popup" | "listbox" | "option";
+  "root" | "label" | "control" | "input" | "helper" | "popup" | "listbox" | "group" | "option";
 
 /** What `renderOption` is told about the option it draws. */
 export interface ComboboxOptionState {
@@ -57,6 +59,11 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   getOptionKey?: ((option: T) => string) | undefined;
   /** Whether an option is disabled. Defaults to `option.disabled`. */
   getOptionDisabled?: ((option: T) => boolean) | undefined;
+  /**
+   * The heading an option stands under. Groups come in the order of their first option. Defaults to
+   * `option.group`.
+   */
+  getOptionGroup?: ((option: T) => string | undefined) | undefined;
   /** Whether an option is the current value. Defaults to comparing keys. */
   isOptionEqualToValue?: ((option: T, value: T) => boolean) | undefined;
   /**

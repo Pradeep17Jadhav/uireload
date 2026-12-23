@@ -37,9 +37,13 @@ A secondary component, built on `Table`, `Checkbox`, `Pagination`, `Select`, `Em
 - `loading` shows placeholder rows the first time and a bar over the old rows after that. `empty` and `error` take the place of the rows.
 - `renderDetail` puts content under a row. `onRowClick` opens a row, and turns its name into a button for the keyboard.
 - `hideBelow` drops a column when the table is narrow. `maxHeight` keeps the headings in view, and `stickyFirstColumn` the first column.
-- Filtering is yours: pass fewer `rows`. A `SearchField` in `actions` fits.
+- A search over the whole table is yours: pass fewer `rows`. A `SearchField` in `actions` fits.
 - Keep `columns` outside the component or in `useMemo`, so that rows are not sorted on every render.
 - For a layout it does not cover, use `Table` and its parts.
+- `filter` on a column puts a filter in its heading: `text`, `select`, `number`, `date` or `boolean`. What is filtered stands over the table, and each can be taken off there. `renderFilter` draws one of your own, and `filterWith` decides what fits.
+- With `filterMode="server"` the rows are left alone, and you fetch on `onFiltersChange`.
+- `columnMenu` lets people hide columns, except the first and those with `hideable: false`. `resizableColumns` lets them pull each column wider. Save both with `onHiddenColumnsChange` and `onColumnWidthsChange`.
+- `onLoadMore` adds rows with a button, or near the end with `loadMore="scroll"`. Leave `pageSize` out then, and leave `onLoadMore` out once there are no more.
 
 ## Examples
 
@@ -97,6 +101,24 @@ Dense, striped, with headings that stay in view, for a long table that people sc
 
 <Canvas of={DataTableStories.Reorderable} />
 
+### Filters
+
+`filter` puts a filter in the head of a column: text, a choice, a number or a date from and to.
+
+<Canvas of={DataTableStories.Filters} />
+
+### Column menu and widths
+
+`columnMenu` lets people hide columns, and `resizableColumns` lets them pull each one wider.
+
+<Canvas of={DataTableStories.ColumnMenuAndWidths} />
+
+### Load more
+
+`onLoadMore` adds rows instead of pages, with a button or, with `loadMore="scroll"`, near the end.
+
+<Canvas of={DataTableStories.LoadMore} />
+
 ## Props
 
 <ArgTypes of={DataTableStories} />
@@ -107,6 +129,7 @@ Dense, striped, with headings that stay in view, for a long table that people sc
 
 - `Tab` goes through the headings that sort, the boxes, the details and the pages.
 - `Enter` or `Space` presses them. With `onRowClick`, the name in each row is a button.
+- The arrow keys on the line at the end of a heading change the width of its column, and a double press gives it back.
 
 ## Styling
 
@@ -139,6 +162,21 @@ These classes are stable:
 - `.uir-data-table__footer-text`
 - `.uir-data-table__range`
 - `.uir-data-table__pagination`
+- `.uir-data-table__choices`
+- `.uir-data-table__filter-body`
+- `.uir-data-table__filter-button`
+- `.uir-data-table__filter`
+- `.uir-data-table__resize`
+- `.uir-data-table__handle`
+- `.uir-data-table__below-row`
+- `.uir-data-table__below`
+- `.uir-data-table__values`
+- `.uir-data-table__value`
+- `.uir-data-table__columns`
+- `.uir-data-table__filters`
+- `.uir-data-table__more-row`
+- `.uir-data-table__more`
+- `.uir-data-table__more-line`
 
 `classNames` has a key for each of these parts: `root`, `header`, `heading`, `title`, `description`, `actions`, `selection`, `container`, `table`, `head`, `row`, `cell`, `detail`, `empty`, `footer`, `page-size`, `range`, `pagination`.
 

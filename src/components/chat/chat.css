@@ -1,0 +1,525 @@
+/* Chat. The scroller holds the messages, and everything else stays in view around it. */
+@layer uireload.components {
+  .uir-chat {
+    --_font-size: var(--uir-font-size-sm);
+    --_pad: var(--uir-space-12);
+    --_group: var(--uir-space-16);
+    --_radius: var(--uir-chat-radius, var(--uir-radius-xl));
+
+    background-color: var(--uir-chat-fill, transparent);
+    block-size: 100%;
+    box-sizing: border-box;
+    color: var(--uir-text);
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    font-size: var(--_font-size);
+    inline-size: 100%;
+    line-height: var(--uir-line-height);
+    min-block-size: 0;
+  }
+
+  .uir-chat[data-size="sm"] {
+    --_font-size: var(--uir-font-size-xs);
+    --_pad: var(--uir-space-10);
+    --_group: var(--uir-space-12);
+  }
+
+  .uir-chat[data-size="lg"] {
+    --_font-size: var(--uir-font-size-md);
+    --_pad: var(--uir-space-16);
+    --_group: var(--uir-space-24);
+  }
+
+  .uir-chat__header {
+    border-block-end: var(--uir-border-width) solid var(--uir-border);
+    flex: none;
+    padding: var(--uir-space-12) var(--uir-space-16);
+  }
+
+  .uir-chat__frame {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    position: relative;
+  }
+
+  .uir-chat__scroller {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* The component keeps the place itself, and the browser would move it a second time. */
+    overflow-anchor: none;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .uir-chat__scroller:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: calc(-1 * var(--uir-focus-ring-width));
+  }
+
+  .uir-chat__list {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    margin-inline: auto;
+    max-inline-size: var(--uir-chat-content-width, none);
+    min-block-size: 100%;
+    padding: var(--uir-space-16);
+  }
+
+  /* Few messages stand at the end, beside the composer. */
+  .uir-chat__list::before {
+    content: "";
+    flex: 1 1 auto;
+  }
+
+  .uir-chat__composer {
+    box-sizing: border-box;
+    flex: none;
+    inline-size: 100%;
+    margin-inline: auto;
+    max-inline-size: var(--uir-chat-content-width, none);
+    padding: var(--uir-space-4) var(--uir-space-16) var(--uir-space-16);
+  }
+
+  .uir-chat__section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- Lines between messages ------------------------------------------- */
+
+  .uir-chat__day,
+  .uir-chat__system {
+    align-items: center;
+    color: var(--uir-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--uir-font-size-xs);
+    gap: var(--uir-space-2) var(--uir-space-8);
+    justify-content: center;
+    margin-block-start: var(--_group);
+    text-align: center;
+  }
+
+  .uir-chat__day {
+    font-weight: var(--uir-font-weight-medium);
+    inset-block-start: var(--uir-space-8);
+    pointer-events: none;
+    position: sticky;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  .uir-chat__day > time {
+    background-color: var(--uir-surface-raised);
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-radius-pill);
+    padding: var(--uir-space-2) var(--uir-space-10);
+  }
+
+  .uir-chat__unread {
+    align-items: center;
+    color: var(--uir-danger-text);
+    display: flex;
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-semibold);
+    gap: var(--uir-space-8);
+    margin-block-start: var(--_group);
+  }
+
+  .uir-chat__unread::before,
+  .uir-chat__unread::after {
+    background-color: var(--uir-danger-border);
+    block-size: var(--uir-border-width);
+    content: "";
+    flex: 1 1 auto;
+  }
+
+  .uir-chat__earlier {
+    display: flex;
+    justify-content: center;
+  }
+
+  .uir-chat__empty {
+    align-items: center;
+    color: var(--uir-text-muted);
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* ---- A message -------------------------------------------------------- */
+
+  .uir-chat__message {
+    --_fill: var(--uir-chat-other-fill, var(--uir-neutral-soft));
+    --_ink: var(--uir-chat-other-text, var(--uir-text));
+
+    align-items: flex-end;
+    display: flex;
+    gap: var(--uir-space-8);
+    margin-block-start: var(--uir-space-2);
+    max-inline-size: 100%;
+  }
+
+  .uir-chat__message[data-starts] {
+    margin-block-start: var(--_group);
+  }
+
+  .uir-chat__message[data-tone] {
+    --_fill: var(--uir-tone-soft);
+    --_ink: var(--uir-tone-on-soft);
+  }
+
+  .uir-chat__message[data-from="me"] {
+    --_fill: var(--uir-chat-own-fill, var(--uir-tone));
+    --_ink: var(--uir-chat-own-text, var(--uir-tone-contrast));
+  }
+
+  .uir-chat[data-layout="sides"] .uir-chat__message[data-from="me"] {
+    flex-direction: row-reverse;
+  }
+
+  .uir-chat__avatar {
+    align-self: flex-start;
+    flex: none;
+    inline-size: var(--uir-space-32);
+  }
+
+  .uir-chat[data-size="lg"] .uir-chat__avatar {
+    inline-size: var(--uir-space-40);
+  }
+
+  .uir-chat__column {
+    align-items: flex-start;
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    max-inline-size: var(--uir-chat-message-width, 80%);
+    min-inline-size: 0;
+  }
+
+  .uir-chat[data-layout="sides"] .uir-chat__message[data-from="me"] .uir-chat__column {
+    align-items: flex-end;
+  }
+
+  .uir-chat__author {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-medium);
+    padding-block-end: var(--uir-space-2);
+    padding-inline: var(--uir-space-2);
+  }
+
+  .uir-chat__line {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-4);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .uir-chat[data-layout="sides"] .uir-chat__message[data-from="me"] .uir-chat__line {
+    flex-direction: row-reverse;
+  }
+
+  .uir-chat__bubble {
+    background-color: var(--_fill);
+    border: var(--uir-border-width) solid var(--uir-chat-bubble-border, transparent);
+    border-radius: var(--_radius);
+    box-sizing: border-box;
+    color: var(--_ink);
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    padding: calc(var(--_pad) * 0.6) var(--_pad);
+  }
+
+  /* The corner on the writer's side is square where the group goes on. */
+  .uir-chat__message:not([data-ends]) .uir-chat__bubble {
+    border-end-start-radius: var(--uir-radius-xs);
+  }
+
+  .uir-chat__message:not([data-starts]) .uir-chat__bubble {
+    border-start-start-radius: var(--uir-radius-xs);
+  }
+
+  .uir-chat[data-layout="sides"]
+    .uir-chat__message[data-from="me"]:not([data-ends])
+    .uir-chat__bubble {
+    border-end-end-radius: var(--uir-radius-xs);
+    border-end-start-radius: var(--_radius);
+  }
+
+  .uir-chat[data-layout="sides"]
+    .uir-chat__message[data-from="me"]:not([data-starts])
+    .uir-chat__bubble {
+    border-start-end-radius: var(--uir-radius-xs);
+    border-start-start-radius: var(--_radius);
+  }
+
+  .uir-chat__text {
+    overflow-wrap: anywhere;
+  }
+
+  .uir-chat__text[data-plain] {
+    white-space: pre-wrap;
+  }
+
+  .uir-chat__attachments {
+    margin-block-start: var(--uir-space-8);
+  }
+
+  .uir-chat__cursor {
+    animation: uir-chat-blink var(--uir-duration-loop) steps(2, jump-none) infinite;
+    background-color: currentcolor;
+    block-size: 1em;
+    border-radius: var(--uir-radius-xs);
+    display: inline-block;
+    inline-size: var(--uir-border-width-heavy);
+    margin-inline-start: var(--uir-space-2);
+    vertical-align: text-bottom;
+  }
+
+  .uir-chat__footer {
+    padding-block-start: var(--uir-space-4);
+  }
+
+  .uir-chat__meta {
+    align-items: center;
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    font-size: var(--uir-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    gap: var(--uir-space-4);
+    padding-block-start: var(--uir-space-2);
+    padding-inline: var(--uir-space-2);
+  }
+
+  .uir-chat__status {
+    display: inline-flex;
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-chat__status[data-status="read"] {
+    color: var(--uir-primary-text);
+  }
+
+  .uir-chat__message[data-status="sending"] .uir-chat__bubble {
+    opacity: var(--uir-opacity-80);
+  }
+
+  .uir-chat__error {
+    align-items: center;
+    color: var(--uir-danger-text);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--uir-font-size-xs);
+    gap: var(--uir-space-2) var(--uir-space-4);
+  }
+
+  /* Seen for the pointer and the keyboard, and always where neither can point. */
+  .uir-chat__actions {
+    display: flex;
+    flex: none;
+    gap: var(--uir-space-2);
+    transition: opacity var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-chat__actions {
+      opacity: 0;
+    }
+
+    .uir-chat__message:is(:hover, :focus-within) .uir-chat__actions {
+      opacity: 1;
+    }
+  }
+
+  /* ---- Looks ------------------------------------------------------------ */
+
+  .uir-chat[data-variant="outline"] .uir-chat__message:not([data-from="me"], [data-tone]) {
+    --_fill: var(--uir-chat-other-fill, var(--uir-surface-raised));
+    --uir-chat-bubble-border: var(--uir-border);
+  }
+
+  .uir-chat[data-variant="plain"] .uir-chat__message .uir-chat__bubble,
+  .uir-chat[data-variant="assistant"] .uir-chat__message[data-from="other"] .uir-chat__bubble {
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0;
+    color: inherit;
+    padding-inline: 0;
+  }
+
+  .uir-chat[data-variant="assistant"] .uir-chat__message[data-from="me"] {
+    --_fill: var(--uir-chat-own-fill, var(--uir-tone-soft));
+    --_ink: var(--uir-chat-own-text, var(--uir-tone-on-soft));
+  }
+
+  .uir-chat[data-variant="assistant"]
+    .uir-chat__message[data-from="other"]
+    :is(.uir-chat__column, .uir-chat__line, .uir-chat__bubble) {
+    inline-size: 100%;
+    max-inline-size: 100%;
+  }
+
+  /* An answer is long, so its buttons go under it. */
+  .uir-chat[data-variant="assistant"] .uir-chat__message[data-from="other"] .uir-chat__line {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .uir-chat[data-variant="plain"] .uir-chat__author {
+    color: var(--uir-text);
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  /* ---- Typing ----------------------------------------------------------- */
+
+  .uir-chat__typing .uir-chat__bubble {
+    align-items: center;
+    color: var(--uir-text-muted);
+    display: flex;
+    gap: var(--uir-space-8);
+    min-block-size: calc(1lh + var(--_pad) * 1.2);
+  }
+
+  .uir-chat__dots {
+    display: inline-flex;
+    gap: var(--uir-space-4);
+  }
+
+  .uir-chat__dots > span {
+    animation: uir-chat-dot var(--uir-duration-loop) var(--uir-easing) infinite;
+    background-color: currentcolor;
+    block-size: var(--uir-space-6);
+    border-radius: 50%;
+    inline-size: var(--uir-space-6);
+  }
+
+  .uir-chat__dots > span:nth-child(2) {
+    animation-delay: calc(var(--uir-duration-loop) * 0.15);
+  }
+
+  .uir-chat__dots > span:nth-child(3) {
+    animation-delay: calc(var(--uir-duration-loop) * 0.3);
+  }
+
+  .uir-chat__typing,
+  :is(.uir-chat__message, .uir-chat__system)[data-fresh] {
+    animation: uir-chat-in var(--uir-duration-slow) var(--uir-easing-emphasized) backwards;
+  }
+
+  .uir-chat__message[data-fresh] {
+    transform-origin: 0 100%;
+  }
+
+  @keyframes uir-chat-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--uir-space-12);
+    }
+  }
+
+  @keyframes uir-chat-dot {
+    0%,
+    60%,
+    100% {
+      opacity: var(--uir-opacity-50);
+      translate: 0 0;
+    }
+
+    30% {
+      opacity: 1;
+      translate: 0 calc(-1 * var(--uir-space-3));
+    }
+  }
+
+  @keyframes uir-chat-blink {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* ---- Back to the newest ------------------------------------------------ */
+
+  .uir-chat__latest-place {
+    display: flex;
+    inset-block-end: var(--uir-space-12);
+    inset-inline: 0;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition:
+      opacity var(--uir-duration) var(--uir-easing),
+      translate var(--uir-duration) var(--uir-easing),
+      visibility var(--uir-duration);
+    translate: 0 var(--uir-space-8);
+    visibility: hidden;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  .uir-chat__latest-place[data-shown] {
+    opacity: 1;
+    translate: 0 0;
+    visibility: visible;
+  }
+
+  .uir-chat .uir-chat__latest {
+    background-color: var(--uir-surface-raised);
+    border-radius: var(--uir-radius-pill);
+    box-shadow: var(--uir-shadow-md);
+    pointer-events: auto;
+  }
+
+  .uir-chat__latest svg {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-chat__dots > span,
+    .uir-chat__cursor,
+    .uir-chat__typing,
+    :is(.uir-chat__message, .uir-chat__system)[data-fresh] {
+      animation: none;
+    }
+  }
+
+  /* The soft colours of this scheme are the colour of the page. */
+  :where([data-uir-scheme="high-contrast"]) .uir-chat__bubble {
+    border-color: var(--uir-border-strong);
+  }
+
+  @media (forced-colors: active) {
+    /* The browser puts a plate behind text, which hides it on a filled shape. */
+    .uir-chat .uir-chat__message[data-from] .uir-chat__bubble {
+      background-color: Canvas;
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+
+    .uir-chat[data-variant="plain"] .uir-chat__message[data-from] .uir-chat__bubble,
+    .uir-chat[data-variant="assistant"] .uir-chat__message[data-from="other"] .uir-chat__bubble {
+      border-color: Canvas;
+    }
+
+    .uir-chat__message[data-from="me"] .uir-chat__bubble {
+      border-width: var(--uir-border-width-thick);
+    }
+
+    .uir-chat__dots > span,
+    .uir-chat__cursor {
+      background-color: CanvasText;
+    }
+  }
+}

@@ -65,7 +65,10 @@ describe("mistakes made before", () => {
           /<input|role="(combobox|radiogroup|switch|slider)"/.test(source) &&
           !source.includes("useFieldContext(")
       )
-    ).toEqual([]);
+    ).toEqual([
+      "chat-composer", // Its field is a `Textbox`, which does. The `input` is the hidden one for files.
+      "command-palette", // A search over a page, not a question in a form.
+    ]);
   });
 
   it("formats dates through src/internal, which fixes the calendar", () => {

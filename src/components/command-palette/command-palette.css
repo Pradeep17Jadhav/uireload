@@ -1,0 +1,343 @@
+/* CommandPalette. In a dialog it hangs from the top, so that the field stays where it is as the list changes. */
+@layer uireload.components {
+  .uir-command-palette {
+    --_font-size: var(--uir-font-size-sm);
+    --_row: var(--uir-space-8);
+
+    color: var(--uir-text);
+    font-family: var(--uir-font-family);
+    font-size: var(--_font-size);
+    line-height: var(--uir-line-height-snug);
+  }
+
+  .uir-command-palette[data-size="sm"] {
+    --_row: var(--uir-space-6);
+  }
+
+  .uir-command-palette[data-size="lg"] {
+    --_font-size: var(--uir-font-size-md);
+    --_row: var(--uir-space-10);
+  }
+
+  .uir-command-palette[data-display="inline"],
+  .uir-command-palette__surface.uir-dialog__content {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .uir-command-palette[data-display="inline"] {
+    background-color: var(--uir-surface-raised);
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-command-palette-radius, var(--uir-radius-lg));
+    box-shadow: var(--uir-command-palette-shadow, var(--uir-shadow-md));
+    box-sizing: border-box;
+    inline-size: 100%;
+    overflow: hidden;
+  }
+
+  .uir-command-palette.uir-dialog {
+    inset-block-start: var(--uir-command-palette-top, 12vh);
+    margin-block-start: 0;
+    max-block-size: 76vh;
+    max-inline-size: var(--uir-command-palette-width, var(--uir-size-3xl));
+  }
+
+  .uir-command-palette.uir-dialog[data-size="sm"] {
+    max-inline-size: var(--uir-command-palette-width, var(--uir-size-2xl));
+  }
+
+  .uir-command-palette.uir-dialog > .uir-command-palette__surface.uir-dialog__content {
+    color: inherit;
+    font-size: inherit;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  /* ---- Field ------------------------------------------------------------ */
+
+  .uir-command-palette__header {
+    align-items: center;
+    border-block-end: var(--uir-border-width) solid var(--uir-border);
+    display: flex;
+    flex: none;
+    gap: var(--uir-space-10);
+    padding-inline: var(--uir-space-16);
+  }
+
+  .uir-command-palette__search {
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+  }
+
+  .uir-command-palette__input {
+    appearance: none;
+    background: none;
+    block-size: var(--uir-space-48);
+    border: 0;
+    color: inherit;
+    flex: 1 1 auto;
+    font: inherit;
+    font-size: var(--uir-font-size-md);
+    min-inline-size: 0;
+    /* The dialog holds nothing else to focus, and the cursor is in it from the start. */
+    outline: none;
+    padding: 0;
+  }
+
+  .uir-command-palette__input::placeholder {
+    color: var(--uir-text-muted);
+    opacity: 1;
+  }
+
+  .uir-command-palette__page {
+    align-items: center;
+    animation: uir-command-palette-page var(--uir-duration) var(--uir-easing-emphasized);
+    background-color: var(--uir-neutral-soft);
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    flex: none;
+    font: inherit;
+    font-weight: var(--uir-font-weight-medium);
+    gap: var(--uir-space-6);
+    max-inline-size: 50%;
+    min-block-size: var(--uir-space-28);
+    padding: 0 var(--uir-space-10) 0 var(--uir-space-8);
+  }
+
+  .uir-command-palette__page > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .uir-command-palette__page:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  :is(.uir-command-palette__page, .uir-command-palette__more) > svg:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  /* ---- List ------------------------------------------------------------- */
+
+  .uir-command-palette__body {
+    display: flex;
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  .uir-command-palette__results {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-block-size: 0;
+    min-inline-size: 0;
+  }
+
+  .uir-command-palette__listbox {
+    animation: uir-command-palette-list var(--uir-duration-slow) var(--uir-easing-emphasized);
+    box-sizing: border-box;
+    max-block-size: var(--uir-command-palette-list-height, var(--uir-size-lg));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--uir-space-6);
+    scroll-padding-block: var(--uir-space-32) var(--uir-space-6);
+  }
+
+  .uir-command-palette__listbox:empty {
+    display: none;
+  }
+
+  .uir-command-palette__group:not(:first-child) {
+    margin-block-start: var(--uir-space-6);
+  }
+
+  .uir-command-palette__heading {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-semibold);
+    padding: var(--uir-space-6) var(--uir-space-10) var(--uir-space-4);
+  }
+
+  .uir-command-palette__option {
+    align-items: center;
+    border-radius: var(--uir-radius-md);
+    box-sizing: border-box;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    gap: var(--uir-space-10);
+    min-block-size: var(--uir-space-36);
+    padding: var(--_row) var(--uir-space-10);
+    text-decoration: none;
+    user-select: none;
+  }
+
+  .uir-command-palette__option[data-active] {
+    background-color: var(--uir-command-palette-active, var(--uir-primary-soft));
+    color: var(--uir-command-palette-active-text, var(--uir-primary-on-soft));
+  }
+
+  .uir-command-palette__option[data-destructive] {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-command-palette__option[data-destructive][data-active] {
+    background-color: var(--uir-danger-soft);
+    color: var(--uir-danger-on-soft);
+  }
+
+  .uir-command-palette__option[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-command-palette__icon,
+  .uir-command-palette__more {
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+  }
+
+  .uir-command-palette__option:not([data-active], [data-destructive])
+    :is(.uir-command-palette__icon, .uir-command-palette__more) {
+    color: var(--uir-text-muted);
+  }
+
+  .uir-command-palette__icon > svg {
+    block-size: 1em;
+    inline-size: 1em;
+  }
+
+  .uir-command-palette__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .uir-command-palette__label,
+  .uir-command-palette__description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .uir-command-palette__description {
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-command-palette__option:not([data-active])
+    :is(.uir-command-palette__description, .uir-command-palette__path) {
+    color: var(--uir-text-muted);
+  }
+
+  .uir-command-palette__end {
+    flex: none;
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-command-palette__shortcut {
+    display: inline-flex;
+    flex: none;
+    gap: var(--uir-space-3);
+  }
+
+  .uir-command-palette__key {
+    background-color: var(--uir-surface);
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-radius-xs);
+    box-sizing: border-box;
+    color: var(--uir-text-muted);
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height-tight);
+    min-inline-size: var(--uir-space-20);
+    padding: var(--uir-space-2) var(--uir-space-4);
+    text-align: center;
+  }
+
+  .uir-command-palette__empty {
+    color: var(--uir-text-muted);
+    overflow-wrap: anywhere;
+    padding: var(--uir-space-32) var(--uir-space-20);
+    text-align: center;
+  }
+
+  .uir-command-palette__preview {
+    border-inline-start: var(--uir-border-width) solid var(--uir-border);
+    box-sizing: border-box;
+    display: none;
+    flex: 0 0 42%;
+    max-block-size: var(--uir-command-palette-list-height, var(--uir-size-lg));
+    min-inline-size: 0;
+    overflow-y: auto;
+    padding: var(--uir-space-16);
+  }
+
+  @container (min-width: 36rem) {
+    .uir-command-palette__preview {
+      display: block;
+    }
+  }
+
+  .uir-command-palette__footer {
+    background-color: var(--uir-surface);
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    color: var(--uir-text-muted);
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    font-size: var(--uir-font-size-xs);
+    gap: var(--uir-space-4) var(--uir-space-16);
+    padding: var(--uir-space-8) var(--uir-space-16);
+  }
+
+  .uir-command-palette__footer > span {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--uir-space-4);
+  }
+
+  @keyframes uir-command-palette-list {
+    from {
+      opacity: 0;
+      translate: 0 var(--uir-space-6);
+    }
+  }
+
+  @keyframes uir-command-palette-page {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-command-palette__listbox,
+    .uir-command-palette__page {
+      animation: none;
+    }
+  }
+
+  :where([data-uir-scheme="high-contrast"]) .uir-command-palette__option[data-active] {
+    outline: var(--uir-border-width-thick) solid var(--uir-text);
+    outline-offset: calc(-1 * var(--uir-border-width-thick));
+  }
+
+  @media (forced-colors: active) {
+    .uir-command-palette__option[data-active] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

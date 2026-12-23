@@ -29,6 +29,7 @@ The typed text is the source of truth while the user types:
 - `granularity` is `"day"` (the default) or `"month"`; for months prefer `MonthPicker`, which is this component at month granularity.
 - `min` and `max` are ISO bounds. For month granularity a `YYYY-MM` bound includes that whole month. `shouldDisableDate` receives a `YYYY-MM-DD` string and returns whether that day is disabled.
 - `locale` sets month and weekday names; `weekStartsOn` uses `0` for Sunday and defaults to the locale's week start. `openTo` chooses the initial calendar view (`"day"`, `"month"` or `"year"`, defaulting to the first view).
+- `marks` gives days in the calendar a dot, a colour or a ring, with a legend under them, such as holidays.
 - `closeOnSelect` defaults to `true`; set it to `false` to keep the calendar open after a pick.
 
 ### Field integration
@@ -62,6 +63,12 @@ With no date chosen, the field shows the format it expects.
 Set `invalid` and say what is wrong in `helperText`. A date that cannot be read is marked for you when the user leaves the field.
 
 <Canvas of={DateFieldStories.Invalid} />
+
+### Marks
+
+Days that mean something are marked in the calendar, with a legend under it.
+
+<Canvas of={DateFieldStories.Marks} />
 
 ## Props
 
