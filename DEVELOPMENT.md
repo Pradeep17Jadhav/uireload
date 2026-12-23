@@ -42,19 +42,19 @@ dist/docs/             generated docs for AI coding agents; never edited by hand
 
 ## Scripts
 
-| Script                                                      | What it does                                                                                                                |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `npm run verify`                                            | Format check, ESLint, CSS lint, typecheck, build, tests, size budget, `check:pkg` and `pack:check`, in that order.          |
-| `npm run build`                                             | Cleans `dist/`, runs the CSS lint, builds ESM and CJS with tsup, then assembles `dist/index.css` and the agent docs.        |
-| `npm run build:js` / `build:css`                            | Just the JS, or just the stylesheet. Storybook only needs `build:css`.                                                      |
-| `npm run build:docs`                                        | Writes the agent docs to `dist/docs/` from the built types. Runs at the end of `npm run build`.                             |
-| `npm run storybook`                                         | Builds the CSS, then serves Storybook on port 8999.                                                                         |
-| `npm test` / `test:watch` / `test:coverage`                 | Vitest once, in watch mode, or with v8 coverage.                                                                            |
-| `npm run lint` / `lint:css` / `typecheck` / `format`        | The individual gates. `format` writes; `format:check` only checks.                                                          |
-| `npm run sync:exports`                                      | Regenerates the `package.json` export map from `src/components` and `src/icons`. `sync:exports:check` fails if it is stale. |
-| `npm run size`                                              | Reports gzipped sizes and fails over the budget.                                                                            |
-| `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                     |
-| `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                      |
+| Script                                                      | What it does                                                                                                                                    |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run verify`                                            | Format check, ESLint, CSS lint, typecheck, build, tests, size budget, `check:pkg` and `pack:check`, in that order.                              |
+| `npm run build`                                             | Cleans `dist/`, runs the CSS lint, builds ESM and CJS with tsup, removes comments nobody sees, then writes `dist/index.css` and the agent docs. |
+| `npm run build:js` / `build:css`                            | Just the JS, or just the stylesheet. Storybook only needs `build:css`.                                                                          |
+| `npm run build:docs`                                        | Writes the agent docs to `dist/docs/` from the built types. Runs at the end of `npm run build`.                                                 |
+| `npm run storybook`                                         | Builds the CSS, then serves Storybook on port 8999.                                                                                             |
+| `npm test` / `test:watch` / `test:coverage`                 | Vitest once, in watch mode, or with v8 coverage.                                                                                                |
+| `npm run lint` / `lint:css` / `typecheck` / `format`        | The individual gates. `format` writes; `format:check` only checks.                                                                              |
+| `npm run sync:exports`                                      | Regenerates the `package.json` export map from `src/components` and `src/icons`. `sync:exports:check` fails if it is stale.                     |
+| `npm run size`                                              | Reports gzipped sizes and fails over the budget.                                                                                                |
+| `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                                         |
+| `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                                          |
 
 **Declarations are made from one-line files.** The declaration step of tsup loads the project again for every
 folder that an entry is in, which ran past 8 GB with 95 components. `tsup.config.ts` puts its entries in one
@@ -113,7 +113,7 @@ once, with no suffix. Draw anything that encloses an area with a solid body, so 
 | `tests/source-hygiene.test.ts`                     | Every component variable declared is used, and every variable read without a fallback is declared.                           |
 | `tests/package-structure.test.ts`                  | No runtime dependencies, `sideEffects`, one export per component, no deep imports between components, no internals exported. |
 | `tests/published-package.test.ts`                  | The built package resolves from ESM, CJS, node16 and bundler resolution.                                                     |
-| `tests/published-content.test.ts`                  | Shipped files name no reference library and carry no original source in source maps.                                         |
+| `tests/published-content.test.ts`                  | Shipped files name no reference library, and have no source maps and no internal comments.                                   |
 | `tests/agent-docs.test.ts`                         | Every component has a summary, "Use when" and an example that compiles; every prop is described.                             |
 | `tests/secondary-components.test.ts`               | Secondary components use primaries and tokens only.                                                                          |
 | `tests/ssr.test.tsx`                               | Server rendering and hydration without mismatches.                                                                           |

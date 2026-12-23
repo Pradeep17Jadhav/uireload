@@ -139,6 +139,14 @@ describe("buildTypesVersions", () => {
     expect(map["components/dialog"]).toEqual(["./dist/components/dialog/index.d.ts"]);
   });
 
+  it("maps all icons with one pattern, and none when there are none", () => {
+    expect(buildTypesVersions([], ["Add", "Close"])["*"]).toHaveProperty(
+      ["icons/*"],
+      ["./dist/icons/*.d.ts"]
+    );
+    expect(versions([])).not.toHaveProperty(["icons/*"]);
+  });
+
   it("maps the stylesheet subpaths", () => {
     const map = versions([]);
 

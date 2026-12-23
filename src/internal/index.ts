@@ -6,17 +6,11 @@
  * utility's public surface stays under our control.
  */
 
-export { cx, uirName, PREFIX, type ClassValue } from "./classnames";
+export { cx, type ClassValue } from "./classnames";
 export { composeHandlers, type ComposeOptions, type CancellableEvent } from "./compose-handlers";
 export { composeRefs, type PossibleRef } from "./compose-refs";
 export { useControllableState, type ControllableState } from "./use-controllable-state";
-export {
-  useDirection,
-  readDirection,
-  portalDirection,
-  opposite,
-  type Direction,
-} from "./use-direction";
+export { useDirection, readDirection, portalDirection, type Direction } from "./use-direction";
 export { useIsomorphicLayoutEffect, useMediaQuery, isBrowser } from "./use-media-query";
 export {
   Portal,
@@ -27,7 +21,6 @@ export {
 } from "./overlay";
 export {
   computeOverlayPosition,
-  resolvePlacement,
   type PositionedOverlay,
   type OverlayPlacement,
   type ComputePositionOptions,
@@ -35,9 +28,6 @@ export {
 export {
   useFocusTrap,
   useRovingFocus,
-  getTabbableElements,
-  focusElement,
-  FOCUSABLE_SELECTOR,
   type FocusTrapOptions,
   type RovingFocusOptions,
 } from "./focus";
@@ -48,7 +38,7 @@ export {
   type TrackOrientation,
 } from "./track";
 export { partProps, type PartClassNames, type PartSlotProps } from "./slots";
-export { useDefaultProps, getDefaultsContext, MemberDefaults, type DefaultsMap } from "./defaults";
+export { useDefaultProps, MemberDefaults, type DefaultsMap } from "./defaults";
 export { statusGlyph } from "./status-icon";
 export { isThenable } from "./thenable";
 export { glyph, type GlyphName } from "./glyphs";
@@ -58,24 +48,14 @@ export { cssLength } from "./css-length";
 export { idPart } from "./id-part";
 export { getFieldContext, useFieldContext, useSafeId, type FieldContextValue } from "./field";
 export {
-  addDays,
-  addMonths,
-  clampDate,
-  daysInMonth,
   formatDate,
   fromISO,
   fromISOUpper,
-  makeDate,
-  monthNames,
   outOfRange,
   parseDate,
-  sameDay,
-  sameMonth,
   toISO,
   toISOMonth,
   today,
-  weekdayNames,
-  weekStartFor,
 } from "./date";
 export { CalendarPanel, type CalendarPanelProps, type CalendarView } from "./calendar-panel";
 export { formatTime, fromISOTime, parseTime, toISOTime, usesHour12, type TimeFormat } from "./time";

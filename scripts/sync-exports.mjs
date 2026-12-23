@@ -17,8 +17,7 @@
  * component then means: create the folder, run `npm run sync:exports`.
  *
  * `"./icons/*"` is the one pattern, for the reason set out in `build-exports.mjs`:
- * the icon set is large enough that the explicit list is unreadable and unbounded,
- * and `typesVersions` needs one line per icon regardless.
+ * the icon set is large enough that the explicit list is unreadable and unbounded.
  *
  * Idempotent, and safe to run in CI with `--check` (exit 1 if out of date).
  */

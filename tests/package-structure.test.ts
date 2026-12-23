@@ -23,8 +23,7 @@ const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
   /**
    * Present because the icon suite reads it, and it has to be declared rather than inferred.
    *
-   * `exports` can pattern both the key and the value; `typesVersions` can pattern only its *target*,
-   * so every icon needs a literal entry there and the whole map is asserted below. A type that omitted
+   * A type that omitted
    * the field would not have caught a rename that dropped it — the field simply was not on the type
    * the assertion was reading.
    */
@@ -61,8 +60,7 @@ function iconNames(): string[] {
        * `*.test.tsx` and `*.stories.tsx` live alongside the icons and are not one.
        *
        * An icon's module name *is* its public identifier, so anything swept into this list is treated as
-       * one — and a test file called `icons.test` fails both the PascalCase assertion and the
-       * `typesVersions` one, with an error that points at the icon set rather than at the filter.
+       * one — and a test file called `icons.test` fails the PascalCase assertion, with an error that points at the icon set rather than at the filter.
        */
       .filter((entry) => !/\.(test|stories)\./.test(entry.name))
       .map((entry) => entry.name.slice(0, -".tsx".length))
@@ -318,19 +316,13 @@ describe("icon packaging", () => {
     expect(entry.require.default).toBe("./dist/icons/*.cjs");
   });
 
-  it("lists every icon in typesVersions, because that map cannot pattern its target", () => {
-    // `exports` can pattern both the key and the value; `typesVersions` can pattern
-    // only the key, so legacy `moduleResolution: node` consumers need one line each.
+  it("maps every icon in typesVersions with one pattern", () => {
+    // Legacy `moduleResolution: node` reads this map. `tests/published-package.test.ts` resolves
+    // every icon through it.
     const map = pkg.typesVersions["*"] as Record<string, string[]>;
 
-    for (const name of icons) {
-      expect(map[`icons/${name}`], `icons/${name} is missing from typesVersions`).toEqual([
-        `./dist/icons/${name}.d.ts`,
-      ]);
-    }
-
-    const declared = Object.keys(map).filter((key) => key.startsWith("icons/"));
-    expect(declared.sort()).toEqual(icons.map((name) => `icons/${name}`).sort());
+    expect(Object.keys(map).filter((key) => key.startsWith("icons/"))).toEqual(["icons/*"]);
+    expect(map["icons/*"]).toEqual(["./dist/icons/*.d.ts"]);
   });
 });
 

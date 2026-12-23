@@ -44,18 +44,3 @@ export function cx(...values: ClassValue[]): string {
   for (const value of values) append(out, value);
   return out.join(" ");
 }
-
-/**
- * Join the library-owned prefix with component-specific names.
- *
- * Every class UIReload renders starts with `uir-`, which is what keeps the library
- * safe to drop into an application that has no build-time CSS isolation.
- */
-export const PREFIX = "uir";
-
-/** Build a namespaced class name: `uirName("button", "root", "md")` -> `uir-button__root--md`. */
-export function uirName(block: string, ...parts: string[]): string {
-  const head = `${PREFIX}-${block}`;
-  if (parts.length === 0) return head;
-  return [head, ...parts.map((part) => part.replace(/^--?/, ""))].join("-");
-}

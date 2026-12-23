@@ -37,7 +37,7 @@ export function pushLayer(layer: Layer): () => void {
 }
 
 /** The layers opened after `layer`. */
-export function layersAbove(layer: Layer): Layer[] {
+function layersAbove(layer: Layer): Layer[] {
   const layers = stack();
   const at = layers.indexOf(layer);
   return at === -1 ? [] : layers.slice(at + 1);

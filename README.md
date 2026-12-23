@@ -17,7 +17,7 @@ React.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
 - **Right-to-left and translations** work out of the box.
-- **Plain CSS:** no CSS-in-JS and no provider needed.
+- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 50 kB compressed.
 - **Works with server rendering**, including Next.js.
 
 ## Install

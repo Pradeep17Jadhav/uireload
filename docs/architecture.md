@@ -156,6 +156,9 @@ Silently shipping unstyled components is not an acceptable failure mode, so
 3. `src/index.css` (base and utilities).
 4. Every `src/components/<name>/*.css`, in sorted order.
 
+Comments and extra whitespace are removed, and nothing else is rewritten. `dist/theme/tokens.css` keeps its
+comments, because that is the file to read.
+
 No `@import` survives into the output, so the published file is self-contained with no
 runtime resolution step.
 
@@ -423,10 +426,10 @@ React logs a warning on mismatch instead of throwing. Those tests spy on
 ## 8. Tree shaking and bundle size
 
 `scripts/report-sizes.mjs` reports raw and gzipped size per entry point and fails
-on a budget: 9 kB gzipped for the barrel and 5 kB per component. The reason for each increase is recorded in the
+on a budget: 9 kB gzipped for the barrel, 5 kB per component and 55 kB for the stylesheet. The reason for each increase is recorded in the
 script.
 
-"Lightweight" is a requirement, so it has a measurement. Chunks are excluded from
+"Lightweight" is a requirement, so it has a measurement. The package has no source maps, and `scripts/compact-dist.mjs` removes the comments that no editor shows. Chunks are excluded from
 the entry-point listing and reported separately, since a shared chunk is a
 dependency of entries rather than an entry.
 
@@ -526,8 +529,7 @@ are now fixed and guarded by tests:
 
 Stated rather than hidden:
 
-- **No component-level CSS splitting.** One stylesheet, about 100 kB gzipped, of which
-  about 60 kB is comments that a consumer's minifier removes. A consumer
+- **No component-level CSS splitting.** One stylesheet, about 50 kB gzipped. A consumer
   who imports one component still downloads all component CSS. Per-file CSS is a
   build change away if bundle data justifies it, and it would need the export map
   to gain per-component stylesheet entries.

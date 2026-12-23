@@ -75,6 +75,14 @@ const TOTALS = {
   "icons/*": 400,
 };
 
+/**
+ * Budgets for the stylesheets, in kB gzipped. `index.css` is one download for every consumer, and its
+ * comments once made it more than twice this size without anyone noticing.
+ */
+const CSS_BUDGETS = {
+  "index.css": 55,
+};
+
 const KIB = 1024;
 
 function kib(bytes) {
@@ -189,15 +197,22 @@ for (const name of readdirSync(DIST)) {
 }
 if (css.length > 0) {
   console.log("");
-  console.log("CSS (opt-in, not in the JS budget):");
+  console.log("CSS (opt-in, with its own budget):");
   for (const row of css) {
-    console.log(`${pad(row.entry, 46)} ${pad(kib(row.raw), 10)} ${pad(kib(row.gzip), 10)}`);
+    const budget = CSS_BUDGETS[row.entry];
+    const over = budget !== undefined && row.gzip / KIB > budget;
+    if (over) failures += 1;
+    console.log(
+      `${pad(row.entry, 46)} ${pad(kib(row.raw), 10)} ${pad(kib(row.gzip), 10)} ${budget ?? "-"} ${
+        over ? "OVER BUDGET" : ""
+      }`.trimEnd()
+    );
   }
 }
 
 console.log("");
 
 if (failures > 0) {
-  console.error(`${failures} entry point(s) exceeded their gzip budget.`);
+  console.error(`${failures} file(s) exceeded their gzip budget.`);
   process.exit(1);
 }

@@ -88,9 +88,8 @@ export function buildExports(names, icons = []) {
  * `uireload/components/button` gets no types at all, because `typesVersions` replaces
  * the `types` field lookup entirely rather than falling back to it per module.
  *
- * Icons get one line each here even though `exports` uses a pattern, because
- * `typesVersions` cannot wildcard the path it maps *to*. There is no pattern
- * available on this side.
+ * Icons share one pattern, as they do in `exports`. One line for each icon was half of the published
+ * package.json, which every install downloads and every resolver parses.
  *
  * @param {string[]} names
  * @param {string[]} icons
@@ -106,9 +105,7 @@ export function buildTypesVersions(names, icons = []) {
     map[`components/${name}`] = [`./dist/components/${name}/index.d.ts`];
   }
 
-  for (const icon of icons) {
-    map[`icons/${icon}`] = [`./dist/icons/${icon}.d.ts`];
-  }
+  if (icons.length > 0) map["icons/*"] = ["./dist/icons/*.d.ts"];
 
   map["color-scheme-script"] = ["./dist/color-scheme-script.d.ts"];
   map["baseline.css"] = ["./dist/baseline.css"];

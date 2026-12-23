@@ -26,6 +26,11 @@ components: a Navbar that collapses, `useColorScheme`, `uireload/baseline.css` a
 ways to enter and show data (`TimeField`, `DateTimeField`, `ColorPicker`, `Rating`, `Tree`, `Timeline`), actions in
 groups (`ButtonGroup`, `SplitButton`, `Toolbar`), and submenus in `Menu`.
 
+## Done: 0.7.2, a smaller package
+
+0.7.2 cuts the download from 2.1 MB to 0.9 MB by publishing without source maps and internal comments. `npm run size`
+now has a budget for the stylesheet too, so comments cannot fill it again.
+
 ## Done: 0.6.0, the everyday components
 
 0.6.0 brings the library to 66 components. It adds the 12 that most products need and the library did not
@@ -43,12 +48,13 @@ for AI coding agents, are in the same release.
 
 ## Next
 
-| Candidate                                            | Why                                                                                                                        |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Virtualised `List`, `Table` and `DataTable` body     | Only when a consumer's row count makes rendering every row measurable.                                                     |
-| Responsive `spacing` / `direction` on Grid and Stack | Per-breakpoint objects, if inline media queries in consumers keep appearing.                                               |
-| Editing cells in `DataTable`                         | A cell can render any field today. Build it in when a consumer needs saving, checking and keyboard movement between cells. |
-| Times in `DateRangeField`                            | It picks whole days. Add it with `TimeField` when a consumer needs it.                                                     |
+| Candidate                                            | Why                                                                                                                                        |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Virtualised `List`, `Table` and `DataTable` body     | Only when a consumer's row count makes rendering every row measurable.                                                                     |
+| Responsive `spacing` / `direction` on Grid and Stack | Per-breakpoint objects, if inline media queries in consumers keep appearing.                                                               |
+| Editing cells in `DataTable`                         | A cell can render any field today. Build it in when a consumer needs saving, checking and keyboard movement between cells.                 |
+| Split `BASE_MESSAGES` into one per component         | Every component with a built-in string brings all of them, about 2.5 kB gzipped once per app. Splitting them touches every such component. |
+| Times in `DateRangeField`                            | It picks whole days. Add it with `TimeField` when a consumer needs it.                                                                     |
 
 ## Known gaps
 

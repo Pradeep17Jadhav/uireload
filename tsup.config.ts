@@ -126,7 +126,11 @@ export default defineConfig({
   target: "es2020",
   platform: "neutral",
   dts: { entry: declarationEntries() },
-  sourcemap: true,
+  /*
+   * No source maps. They were more than half of the download, and the published code is not minified, so a
+   * stack trace already points at readable code.
+   */
+  sourcemap: false,
   clean: true,
   // ESM code splitting keeps shared internals (e.g. `internal/*`) in one chunk so
   // per-component imports stay small. CJS is intentionally unsplit.

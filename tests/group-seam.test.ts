@@ -103,7 +103,7 @@ describe("assembled stylesheet", () => {
     }
 
     expect(css).toMatch(
-      /\.uir-toggle-button-group\[data-orientation="vertical"\]\s*>\s*\*:not\(:first-child\)\s*\{[^}]*border-block-start-width:\s*0/
+      /\.uir-toggle-button-group\[data-orientation="?vertical"?\]\s*>\s*\*:not\(:first-child\)\s*\{[^}]*border-block-start-width:\s*0/
     );
     expect(css).not.toMatch(/\.uir-button\[data-grouped\]/);
   });

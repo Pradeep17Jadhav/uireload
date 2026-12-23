@@ -7,6 +7,24 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-23
+
+0.7.2 makes the package less than half the size. Its components, styles, icons and API are the same as in 0.7.1.
+
+### Changed
+
+- **Smaller package:** the download goes from 2.1 MB to 0.9 MB, and the installed size from 9.9 MB to 4.5 MB.
+- **`uireload/styles.css` is published without comments and extra whitespace:** 50 kB gzipped instead of 119 kB. The
+  rules and their order are the same. If your bundler already minifies CSS, your visitors downloaded about this much
+  before too. `uireload/tokens.css` keeps its comments.
+- **No source maps.** The published code is not minified, so a stack trace still points at readable code.
+- **No internal comments in the published code and types.** What your editor shows for a component, a prop or an icon is
+  still there, and icons no longer show a note about how they are generated.
+
+### Fixed
+
+- **A shorter `package.json`:** all icons share one `typesVersions` entry instead of having one each.
+
 ## [0.7.1] - 2026-12-23
 
 0.7.1 changes only how the library is built and tested. Its components, styles and API are the same as in

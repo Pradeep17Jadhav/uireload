@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cx, uirName } from "./classnames";
+import { cx } from "./classnames";
 
 describe("cx", () => {
   it("joins strings", () => {
@@ -29,19 +29,5 @@ describe("cx", () => {
 
   it("preserves insertion order", () => {
     expect(cx("z", "a", "m")).toBe("z a m");
-  });
-});
-
-describe("uirName", () => {
-  it("namespaces a block", () => {
-    expect(uirName("button")).toBe("uir-button");
-  });
-
-  it("joins parts", () => {
-    expect(uirName("button", "root", "md")).toBe("uir-button-root-md");
-  });
-
-  it("strips leading dashes from parts", () => {
-    expect(uirName("dialog", "--backdrop")).toBe("uir-dialog-backdrop");
   });
 });

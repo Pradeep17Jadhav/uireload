@@ -528,7 +528,7 @@ Additionally, because of the rule in section 1:
 11. **Nothing published may name a reference library.** `dist/**`, `README.md`,
     `CHANGELOG.md` and every source comment reachable from them — including the
     JSDoc that becomes the published `.d.ts`, the CSS that becomes
-    `dist/index.css`, and the `sourcesContent` of every published source map —
+    `dist/theme/tokens.css` —
     must be free of `MUI`, `UI5`, `Fiori`, `@mui/*`, `@ui5/*` and
     `referenceUILibraries`.
 
