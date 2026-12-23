@@ -1,0 +1,114 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CheckboxGroupStories from "./checkbox-group.stories";
+
+<Meta of={CheckboxGroupStories} />
+
+# CheckboxGroup
+
+```tsx
+import { CheckboxGroup } from "uireload/components/checkbox-group";
+```
+
+A question with several answers, each with a box of its own, and one value for them all.
+
+## Usage
+
+```tsx
+<CheckboxGroup
+  label="Send me news about"
+  options={[
+    { value: "releases", label: "Releases", description: "About once a month" },
+    { value: "events", label: "Events" },
+  ]}
+  value={topics}
+  onValueChange={setTopics}
+/>
+```
+
+- `onValueChange` gets every checked value, in the order of `options`.
+- `selectAll` adds a box for all of them. Give it a text to name it.
+- `maxSelected` turns the other boxes off once that many are checked. Say the number in `helperText`.
+- `variant` is `plain`, `card` for answers that need explaining, or `chip` for short ones above a list.
+- For one answer use `RadioGroup`, for a long list `MultiCombobox`.
+
+## Examples
+
+### Default
+
+One question with several answers, and one list of values for them all.
+
+<Canvas of={CheckboxGroupStories.Default} />
+
+### Cards
+
+`variant="card"` gives each answer a box that can be pressed anywhere. Use it for a choice that needs explaining.
+
+<Canvas of={CheckboxGroupStories.Cards} />
+
+### Chips
+
+`variant="chip"` is short, for filters above a list.
+
+<Canvas of={CheckboxGroupStories.Chips} />
+
+### Select all
+
+`selectAll` adds a box for all of them. It is half checked while only some are.
+
+<Canvas of={CheckboxGroupStories.SelectAll} />
+
+### At most two
+
+`maxSelected` turns the others off once that many are checked. Say so in `helperText`.
+
+<Canvas of={CheckboxGroupStories.AtMostTwo} />
+
+### Invalid
+
+`invalid` with the reason in `helperText`, after someone tried to go on without an answer.
+
+<Canvas of={CheckboxGroupStories.Invalid} />
+
+### Sizes
+
+Small, medium and large.
+
+<Canvas of={CheckboxGroupStories.Sizes} />
+
+## Props
+
+<ArgTypes of={CheckboxGroupStories} />
+
+`className`, `style`, `ref` and native attributes reach the `fieldset`. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Tab` goes to the next box, and `Space` checks it.
+- Each box is a stop of its own, unlike the options of a `RadioGroup`.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-checkbox-group`
+- `.uir-checkbox-group__label`
+- `.uir-checkbox-group__required`
+- `.uir-checkbox-group__select-all`
+- `.uir-checkbox-group__options`
+- `.uir-checkbox-group__option`
+- `.uir-checkbox-group__tick`
+- `.uir-checkbox-group__icon`
+- `.uir-checkbox-group__checkbox`
+- `.uir-checkbox-group__helper`
+
+`classNames` has a key for each of these parts: `root`, `label`, `select-all`, `options`, `option`, `icon`, `helper`.
+
+State is exposed as `data-checked`, `data-columns`, `data-disabled`, `data-invalid`, `data-orientation`, `data-size`, `data-status`, `data-tone`, `data-uir-option`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-checkbox-group-card-border`, `--uir-checkbox-group-card-checked`, `--uir-checkbox-group-card-fill`, `--uir-checkbox-group-card-radius`, `--uir-checkbox-group-chip-border`, `--uir-checkbox-group-chip-checked`, `--uir-checkbox-group-chip-fill`, `--uir-checkbox-group-chip-radius`, `--uir-checkbox-group-column-min`, `--uir-checkbox-group-gap`.
+
+## Accessibility
+
+- It is a `fieldset`, named by its label and described by its helper text.
+- The box for all of them is `mixed` while only some are checked.
+- Inside a `FormField` it takes the label, the error and the required mark from it.

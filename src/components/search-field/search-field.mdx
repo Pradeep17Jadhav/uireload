@@ -95,6 +95,7 @@ Set these on the component or any ancestor: `--uir-search-field-fill`, `--uir-se
 
 ## Accessibility
 
+- `status` says something about a value that is not wrong: `warning`, `success` or `info`. It shows an icon and says the word, so the colour is never the only sign. `invalid` goes before it.
 - It is an `input` of type `search`. Its name is `label`, or "Search" when there is none.
 - The shortcut is in `aria-keyshortcuts`, and the visible hint is hidden from screen readers.
 - Clearing moves the focus back to the input, because the clear button disappears.

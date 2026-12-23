@@ -1,6 +1,6 @@
 # Customizing components
 
-How to restyle one component, set default props for a subtree, use the media-query hooks and
+How to restyle one component, set default props for a subtree, use the hooks and
 render a component as another element. For colours, sizes and every other design token, see
 [theming](./theming.md).
 
@@ -63,6 +63,20 @@ import {
 const breakpoint = useBreakpoint(); // "xs" | "sm" | "md" | "lg" | "xl"
 const wide = useMediaQuery(up("md")); // BREAKPOINTS: xs 0, sm 600, md 900, lg 1200, xl 1536
 ```
+
+And the small things that every application writes again:
+
+| Hook                              | What it does                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| `useClipboard({ timeout })`       | `copy(text)`, and `copied` for a moment after it.                                    |
+| `useCountdown({ to })`            | The time left until a moment, or of a number of `seconds`. `running` holds it.       |
+| `useInterval(callback, delay)`    | Calls the latest `callback` again and again. `null` stops it.                        |
+| `useDebouncedValue(value, delay)` | The value once it has stopped changing, such as for a search.                        |
+| `useClickAway(ref, callback)`     | A press outside an element.                                                          |
+| `useElementSize(ref)`             | The width and height of an element, kept up to date.                                 |
+| `useInView(ref)`                  | Whether an element is on the screen, such as to load more or to play a `Transition`. |
+| `useHotkey("mod+k", callback)`    | A shortcut. `mod` is Cmd on a Mac and Ctrl elsewhere.                                |
+| `useStoredState(key, initial)`    | State that is still there after a reload, and the same in every tab.                 |
 
 **`as`.** Layout and text components (`Box`, `Container`, `Stack`, `Grid`, `Text`, `Tile`, `List`, `Table`)
 and `Button`, `IconButton` and `Link` take an `as` prop to render a different element or

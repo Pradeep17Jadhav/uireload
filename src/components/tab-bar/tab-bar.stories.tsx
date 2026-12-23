@@ -1,3 +1,4 @@
+import { useState } from "react";
 /**
  * Tab bar stories.
  *
@@ -244,4 +245,20 @@ export const HighContrastRtl: Story = {
       />
     </div>
   ),
+};
+
+/** Drag a tab, or press Alt and an arrow key. */
+export const Reorderable: Story = {
+  render: function Reorderable(args) {
+    const [items, setItems] = useState(args.items);
+    return (
+      <TabBar
+        {...args}
+        items={items}
+        onReorder={(order) =>
+          setItems(order.flatMap((value) => items.filter((item) => item.value === value)))
+        }
+      />
+    );
+  },
 };

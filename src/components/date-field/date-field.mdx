@@ -13,13 +13,13 @@ A date input you can type into, with a calendar popup. Values in and out are ISO
 
 ## Usage
 
-Use `value` and `defaultValue` for controlled or uncontrolled use, and `onChange` for changes. `""` is treated as empty, and `undefined` or `null` means no value.
+Use `value` and `defaultValue` for controlled or uncontrolled use, and `onValueChange` for changes. `""` is treated as empty, and `undefined` or `null` means no value.
 
 ### Typing and validation
 
 The typed text is the source of truth while the user types:
 
-- `onChange` fires with the ISO value as soon as the text is a complete, valid, in-range date (a four-digit year is required while typing), and with `null` when the field is emptied.
+- `onValueChange` fires with the ISO value as soon as the text is a complete, valid, in-range date (a four-digit year is required while typing), and with `null` when the field is emptied.
 - On blur, the text is re-formatted to `format`. If it is not a date, the field is marked invalid and `invalidDateText` replaces the helper with a message explaining which format to use.
 - Typing is lenient: any separator works (`7-3-2026`, `07.03.2026`), a separator between digits can be omitted (`07032026`), and a two-digit year is read as `20YY` on blur.
 
@@ -111,6 +111,7 @@ Component tokens are read, never declared, so they can be set on any ancestor or
 
 ## Accessibility
 
+- `status` says something about a value that is not wrong: `warning`, `success` or `info`. It shows an icon and says the word, so the colour is never the only sign. `invalid` goes before it.
 - A real text input with a `<label for>`, so typing works with any assistive technology.
 - The calendar button has `aria-haspopup="dialog"`, `aria-expanded` and a localised name.
 - The format message is announced politely when typed text is rejected.

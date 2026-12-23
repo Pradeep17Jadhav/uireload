@@ -5,8 +5,14 @@
  */
 
 import { forwardRef, useEffect } from "react";
-import { composeHandlers, cx, partProps, statusGlyph, useDefaultProps } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
+import {
+  composeHandlers,
+  cx,
+  partProps,
+  statusGlyph,
+  useDefaultProps,
+  useTranslator,
+} from "../../internal";
 import type { AlertProps } from "./alert.types";
 
 function isRenderable(node: unknown): boolean {
@@ -48,6 +54,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(inPro
     dismissLabel,
     onDismiss,
     icon,
+    messages,
     className,
     classNames,
     slotProps,
@@ -55,6 +62,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(inPro
     onClick,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
   /*
    * `danger` is the one tone that interrupts. Everything else is polite: a success message that
@@ -80,7 +88,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(inPro
     );
   }, [roleProp, urgency]);
 
-  const dismissName = dismissLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.close");
+  const dismissName = dismissLabel ?? t("common.close");
 
   const Title = titleLevel;
   const glyph =

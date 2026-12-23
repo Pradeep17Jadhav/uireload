@@ -1,0 +1,91 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CopyButtonStories from "./copy-button.stories";
+
+<Meta of={CopyButtonStories} />
+
+# CopyButton
+
+```tsx
+import { CopyButton } from "uireload/components/copy-button";
+```
+
+A button that copies a text and shows for a moment that it did.
+
+A secondary component, built on `Button` and `IconButton`.
+
+## Usage
+
+```tsx
+<CopyButton display="field" label="Copy link" value="https://example.com/r/8f2k" />
+```
+
+- `display` is `icon` to stand beside a text, `button` with words, or `field` to show the text itself.
+- Give `value` a function when the text has to be fetched. The button is busy until it is there.
+- `onCopied` and `onCopyError` tell you how it went.
+- For copying without a button, use the `useClipboard` hook.
+
+## Examples
+
+### Default
+
+An icon, to put beside what it copies. It shows a tick for two seconds.
+
+<Canvas of={CopyButtonStories.Default} />
+
+### With words
+
+`display="button"` has words too, for the main thing on a page.
+
+<Canvas of={CopyButtonStories.WithWords} />
+
+### Field
+
+`display="field"` shows the text itself, and cuts a long one short.
+
+<Canvas of={CopyButtonStories.Field} />
+
+### Fetched
+
+A function for `value` fetches the text when it is asked for. The button is busy until then.
+
+<Canvas of={CopyButtonStories.Fetched} />
+
+### Variants
+
+The looks of `Button`, in every size.
+
+<Canvas of={CopyButtonStories.Variants} />
+
+## Props
+
+<ArgTypes of={CopyButtonStories} />
+
+`ref` and native attributes reach the button. `className` and `style` go to the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `Enter` and `Space` copy.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-copy-button__icon`
+- `.uir-copy-button`
+- `.uir-copy-button__words`
+- `.uir-copy-button__room`
+- `.uir-copy-button__field`
+- `.uir-copy-button__text`
+- `.uir-copy-button__check`
+- `.uir-copy-button__copy`
+
+`classNames` has a key for each of these parts: `root`, `text`, `button`, `icon`.
+
+State is exposed as `data-copied`, `data-disabled`, `data-full-width`, `data-shown`, `data-size`.
+
+Set these on the component or any ancestor: `--uir-copy-button-border`, `--uir-copy-button-fill`, `--uir-copy-button-font`, `--uir-copy-button-radius`.
+
+## Accessibility
+
+- "Copied" is read out, and so is a failure.
+- The icon alone still has a name, which `label` changes.

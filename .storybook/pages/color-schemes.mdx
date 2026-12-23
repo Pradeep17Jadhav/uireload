@@ -1,0 +1,46 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Getting started/Color schemes" />
+
+# Color schemes
+
+There are three: `light`, `dark` and `high-contrast`. Without a choice, the page is light or dark as the reader's system is.
+
+## Choose one for the page
+
+```html
+<html data-uir-scheme="dark"></html>
+```
+
+The attribute works on any element, for a dark panel in a light page. Give that element the scheme's background and text color as well:
+
+```html
+<section
+  data-uir-scheme="dark"
+  style="background: var(--uir-background); color: var(--uir-text)"
+></section>
+```
+
+## Let people choose
+
+[ThemeSwitch](?path=/docs/secondary-components-themeswitch--docs) is a ready-made control. To build your own, use the `useColorScheme` hook. It remembers the choice and keeps every open tab in step.
+
+```tsx
+import { useColorScheme } from "uireload";
+
+const { preference, setPreference } = useColorScheme();
+```
+
+## Avoid a flash on load
+
+Put `colorSchemeScript()` in the head of the page, so that a saved choice is there at first paint. In Next.js:
+
+```tsx
+import { colorSchemeScript } from "uireload/color-scheme-script";
+
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: colorSchemeScript() }} />
+  </head>
+</html>;
+```

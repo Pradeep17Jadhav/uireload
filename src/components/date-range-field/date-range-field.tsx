@@ -14,12 +14,15 @@ import {
   parseDate,
   partProps,
   toISO,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useFieldContext,
   useMediaQuery,
   useSafeId,
+  useFormReset,
+  useLocale,
+  withStatus,
 } from "../../internal";
 import { breakpointQuery } from "../../foundations";
 import { Button } from "../button";
@@ -93,7 +96,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       requireApply = false,
       closeOnSelect = true,
       clearable = true,
-      locale,
+      locale: localeProp,
       weekStartsOn,
       label,
       startLabel,
@@ -102,6 +105,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       endPlaceholder,
       separator = "–",
       helperText,
+      status: statusProp,
       invalid: invalidProp = field?.invalid ?? false,
       required = field?.required ?? false,
       disabled = field?.disabled ?? false,
@@ -118,7 +122,8 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       id: idProp,
       ...rest
     } = useDefaultProps("DateRangeField", inProps);
-    const t = translator(messages);
+    const locale = useLocale(localeProp);
+    const t = useTranslator(messages, locale);
 
     const generated = useSafeId("uir-range");
     const id = idProp ?? field?.id ?? generated;
@@ -126,7 +131,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
     const maxDate = fromISOUpper(max);
     const locked = disabled || readOnly;
 
-    const [value, setValue] = useControllableState<DateRange | null>({
+    const [value, setValue, resetValue] = useControllableState<DateRange | null>({
       value: valueProp,
       defaultValue,
       onChange: onValueChange,
@@ -301,6 +306,15 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       return text !== null && text.trim() !== "" && parseDate(text, format, locale) === null;
     });
     const [touched, setTouched] = useState(false);
+    useFormReset(startRef, () => {
+      const back = valueProp === undefined ? defaultValue : value;
+      setPicked(toEnds(back));
+      setFollowed(back);
+      setDraft({ start: null, end: null });
+      setPending(null);
+      setTouched(false);
+      resetValue();
+    });
     const problem = badText
       ? touched
         ? t("date.invalid", { format })
@@ -309,7 +323,9 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
         ? problemWith(picked.start, picked.end)
         : null;
     const invalid = invalidProp || problem !== null;
-    const helper: ReactNode = problem ?? helperText;
+    const status = invalid ? undefined : (statusProp ?? field?.status);
+    const helper: ReactNode =
+      problem ?? withStatus(invalid ? undefined : statusProp, helperText, t);
     const hasHelper = isRenderable(helper);
     const helperId = hasHelper ? `${id}-helper` : field?.helperId;
     const hasLabel = isRenderable(label);
@@ -391,6 +407,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
         data-size={size}
         data-open={open ? "" : undefined}
         data-invalid={invalid ? "" : undefined}
+        data-status={status}
         data-disabled={disabled ? "" : undefined}
         data-full-width={fullWidth ? "" : undefined}
       >
@@ -526,6 +543,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
             ) : null}
             <div className="uir-date-range-field__main">
               <CalendarPanel
+                t={t}
                 className={cx(classNames?.calendar, slotProps?.calendar?.className)}
                 mode="date"
                 value={choosingEnd ? (shown.end ?? shown.start) : shown.start}

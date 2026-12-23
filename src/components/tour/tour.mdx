@@ -1,0 +1,112 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TourStories from "./tour.stories";
+
+<Meta of={TourStories} />
+
+# Tour
+
+```tsx
+import { Tour } from "uireload/components/tour";
+```
+
+A guided tour: it lights up one part of the page after another and says what it is for.
+
+## Usage
+
+```tsx
+<Tour
+  open={open}
+  onOpenChange={setOpen}
+  steps={[
+    { title: "Welcome", content: "Let us show you around." },
+    { target: createButton, title: "Start here", content: "Your projects live in one place." },
+  ]}
+/>
+```
+
+- `target` is a ref, an element, a function or a CSS selector. Without one the card is in the middle.
+- A target that is not on the page yet is waited for, up to five seconds. `onEnter` can open the menu it is in.
+- `interactive` lets people use what a step points at.
+- `onFinish` is called at the end, and `onSkip` with the reason when someone leaves before. Remember it, for example with `useStoredState`.
+- `mask={false}` with `variant="solid"` leaves the page in the light.
+- Three to five steps are enough. For one hint use `Popover`.
+
+## Examples
+
+### Default
+
+The light moves from one part of the page to the next, and the card goes along.
+
+<Canvas of={TourStories.Default} />
+
+### Without mask
+
+`variant="solid"` stands out by itself, so it needs no `mask`. The page can be used meanwhile.
+
+<Canvas of={TourStories.WithoutMask} />
+
+### Bar
+
+`indicator="bar"` fills up with each step, for a longer tour.
+
+<Canvas of={TourStories.Bar} />
+
+### Starts later
+
+`defaultStep` starts further on, such as where someone stopped last time.
+
+<Canvas of={TourStories.StartsLater} />
+
+### No way out
+
+Without `skippable` there is no way out but the end. Keep that for what has to be known.
+
+<Canvas of={TourStories.NoWayOut} />
+
+## Props
+
+<ArgTypes of={TourStories} />
+
+`className`, `style`, `ref` and native attributes reach the card. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- The right and left arrow keys go on and back. In a language from the right it is the other way round.
+- `Escape` leaves the tour, unless `skippable` is off.
+- `Tab` stays in the card, unless the step is `interactive`.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-tour`
+- `.uir-tour__mask`
+- `.uir-tour__spotlight`
+- `.uir-tour__card`
+- `.uir-tour__arrow`
+- `.uir-tour__media`
+- `.uir-tour__body`
+- `.uir-tour__title`
+- `.uir-tour__content`
+- `.uir-tour__footer`
+- `.uir-tour__indicator`
+- `.uir-tour__dot`
+- `.uir-tour__bar`
+- `.uir-tour__actions`
+- `.uir-tour__skip`
+- `.uir-tour__back`
+- `.uir-tour__next`
+- `.uir-tour__close`
+
+`classNames` has a key for each of these parts: `root`, `mask`, `spotlight`, `card`, `arrow`, `media`, `body`, `title`, `content`, `footer`, `indicator`, `actions`, `close`, `skip`, `back`, `next`.
+
+State is exposed as `data-closing`, `data-current`, `data-empty`, `data-gliding`, `data-kind`, `data-mask`, `data-placement`, `data-size`, `data-tone`, `data-unplaced`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-tour-border`, `--uir-tour-dot`, `--uir-tour-dot-current`, `--uir-tour-fill`, `--uir-tour-mask`, `--uir-tour-radius`, `--uir-tour-ring`, `--uir-tour-shadow`, `--uir-tour-spotlight-radius`, `--uir-tour-width`.
+
+## Accessibility
+
+- The card is a `dialog`, named by the title and described by the content.
+- The next step is read out with its number.
+- The focus goes back to where it was when the tour ends.
+- Nothing glides for people who asked for less motion.

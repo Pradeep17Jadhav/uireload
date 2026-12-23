@@ -18,7 +18,7 @@ import {
   composeRefs,
   cx,
   readDirection,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useSafeId,
@@ -64,7 +64,7 @@ export const Splitter = forwardRef<HTMLDivElement, SplitterProps>(function Split
     classNames,
     ...rest
   } = useDefaultProps("Splitter", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
   const baseId = useSafeId("uir-splitter");
   const rootRef = useRef<HTMLDivElement>(null);
 

@@ -11,9 +11,10 @@ import {
   parseTime,
   partProps,
   toISOTime,
-  translator,
+  useTranslator,
   useDefaultProps,
   usesHour12,
+  useLocale,
 } from "../../internal";
 import { PickerField } from "../../internal/picker-field";
 import { Popover } from "../popover";
@@ -54,11 +55,12 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
       min: minProp,
       max: maxProp,
       openTo,
-      locale,
+      locale: localeProp,
       label,
       helperText,
       invalidTimeText,
       invalid,
+      status,
       size = "md",
       fullWidth = false,
       messages,
@@ -67,7 +69,8 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
       placeholder,
       ...rest
     } = useDefaultProps("TimeField", inProps);
-    const t = translator(messages);
+    const locale = useLocale(localeProp);
+    const t = useTranslator(messages, locale);
 
     const hour12 = hour12Prop ?? (locale === undefined ? false : usesHour12(locale));
     const format = { hour12, seconds, locale };
@@ -119,6 +122,7 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
         label={label}
         helperText={helperText}
         invalid={invalid}
+        status={status}
         size={size}
         fullWidth={fullWidth}
         classNames={classNames}

@@ -6,7 +6,13 @@
  */
 
 import { forwardRef, useEffect, useRef, useState, type CSSProperties } from "react";
-import { cx, translator, useControllableState, useDefaultProps, useSafeId } from "../../internal";
+import {
+  cx,
+  useTranslator,
+  useControllableState,
+  useDefaultProps,
+  useSafeId,
+} from "../../internal";
 import type { ExpandableTextProps } from "./expandable-text.types";
 
 /**
@@ -48,7 +54,7 @@ export const ExpandableText = forwardRef<HTMLDivElement, ExpandableTextProps>(
       style,
       ...rest
     } = useDefaultProps("ExpandableText", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const contentId = useSafeId("uir-expandable");
     const contentRef = useRef<HTMLElement>(null);
     const [expanded, setExpanded] = useControllableState<boolean>({

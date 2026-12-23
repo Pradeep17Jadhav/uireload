@@ -9,6 +9,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { GROUPS } from "../.storybook/groups";
+
 const root = process.cwd();
 
 /** Every `*.stories.tsx` outside the authoring template. */
@@ -94,7 +96,26 @@ describe("which stories Storybook publishes", () => {
     ).toEqual(onDisk.sort());
 
     const config = readFileSync(join(root, ".storybook", "main.ts"), "utf8");
-    expect(config).toContain('stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"]');
+    expect(config).toContain(
+      'stories: ["./pages/*.mdx", "../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"]'
+    );
+  });
+});
+
+describe("the sidebar", () => {
+  it("has every component in one section", () => {
+    const pages = libraryStories()
+      .map(
+        (path) =>
+          /title: "((?:Secondary c|C)omponents\/[^"]+)"/.exec(readFileSync(path, "utf8"))?.[1]
+      )
+      .filter((title) => title !== undefined);
+    const listed = GROUPS.flatMap(({ section, names }) =>
+      names.map(
+        (name) => `${section === "components" ? "Components" : "Secondary components"}/${name}`
+      )
+    );
+    expect(listed.sort(), "add new components to .storybook/groups.ts").toEqual(pages.sort());
   });
 });
 

@@ -1,0 +1,98 @@
+/*
+ * Transition. The two ends of each effect are here, and the browser draws what is between, so turning it
+ * around halfway goes back from where it is.
+ */
+@layer uireload.components {
+  .uir-transition {
+    --_length: var(--uir-transition-enter, var(--uir-duration-slow));
+
+    transform-origin: var(--uir-transition-origin, center);
+    transition-delay: var(--uir-transition-delay, 0s);
+    transition-duration: var(--_length);
+    transition-property: opacity, translate, scale, transform, filter;
+    transition-timing-function: var(--uir-transition-easing, var(--uir-easing-emphasized));
+  }
+
+  /* Gone: not painted, not found and not pressed, once the way out is over. */
+  .uir-transition[data-state="out"] {
+    --_length: var(--uir-transition-exit, var(--uir-transition-enter, var(--uir-duration)));
+
+    opacity: 0;
+    transition:
+      opacity var(--_length) var(--uir-transition-easing, var(--uir-easing)),
+      translate var(--_length) var(--uir-transition-easing, var(--uir-easing)),
+      scale var(--_length) var(--uir-transition-easing, var(--uir-easing)),
+      transform var(--_length) var(--uir-transition-easing, var(--uir-easing)),
+      filter var(--_length) var(--uir-transition-easing, var(--uir-easing)),
+      visibility 0s linear var(--_length);
+    visibility: hidden;
+  }
+
+  .uir-transition[data-effect="grow"][data-state="out"] {
+    scale: 0.9;
+  }
+
+  .uir-transition[data-effect="zoom"][data-state="out"] {
+    scale: 0;
+  }
+
+  .uir-transition[data-effect="blur"][data-state="out"] {
+    filter: blur(var(--uir-transition-blur, var(--uir-space-12)));
+    scale: 1.03;
+  }
+
+  /* ---- Slide ---- */
+
+  .uir-transition[data-effect="slide"] {
+    --_way: var(--uir-transition-distance, 100%);
+  }
+
+  /* The whole way from an edge needs no fading. A short way does, or it would jump out of nowhere. */
+  .uir-transition[data-effect="slide"][data-state="out"]:not([data-near]) {
+    opacity: 1;
+  }
+
+  .uir-transition[data-effect="slide"][data-state="out"][data-direction="up"] {
+    translate: 0 var(--_way);
+  }
+
+  .uir-transition[data-effect="slide"][data-state="out"][data-direction="down"] {
+    translate: 0 calc(var(--_way) * -1);
+  }
+
+  .uir-transition[data-effect="slide"][data-state="out"][data-direction="end"],
+  .uir-transition[data-effect="slide"][data-state="out"][data-direction="start"]:dir(rtl) {
+    translate: calc(var(--_way) * -1) 0;
+  }
+
+  .uir-transition[data-effect="slide"][data-state="out"][data-direction="start"],
+  .uir-transition[data-effect="slide"][data-state="out"][data-direction="end"]:dir(rtl) {
+    translate: var(--_way) 0;
+  }
+
+  /* ---- Flip ---- */
+
+  .uir-transition[data-effect="flip"][data-state="out"]:is(
+      [data-direction="up"],
+      [data-direction="down"]
+    ) {
+    transform: perspective(var(--uir-transition-perspective, var(--uir-size-lg))) rotateX(80deg);
+  }
+
+  .uir-transition[data-effect="flip"][data-state="out"]:is(
+      [data-direction="start"],
+      [data-direction="end"]
+    ) {
+    transform: perspective(var(--uir-transition-perspective, var(--uir-size-lg))) rotateY(80deg);
+  }
+
+  /* A length of its own is given up too, for people who asked their system for less motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .uir-transition,
+    .uir-transition[data-state="out"] {
+      --_length: var(--uir-duration-fast);
+
+      transition-delay: 0s;
+    }
+  }
+}

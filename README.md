@@ -49,7 +49,7 @@ export function Settings() {
 
 - Load the stylesheet once, at the root of your app.
 - Import components from `uireload`, or one at a time from `uireload/components/<name>`.
-- Every component works with or without state of your own: pass `value` and `onChange`, or
+- Every component works with or without state of your own: pass `value` and `onValueChange`, or
   just a `defaultValue`.
 
 ## Looks
@@ -69,16 +69,17 @@ Most components take the same three options:
 
 ### Actions
 
-| Component           | What it is                                                       |
-| ------------------- | ---------------------------------------------------------------- |
-| `Button`            | Every variant and tone, three sizes, icons, loading, full width. |
-| `IconButton`        | A square icon-only button, with a required accessible name.      |
-| `ToggleButton`      | A pressed / not-pressed button.                                  |
-| `ToggleButtonGroup` | A segmented control: single or multiple selection, roving focus. |
-| `ButtonGroup`       | Related buttons joined into one shape.                           |
-| `SplitButton`       | A main action with a menu of alternatives beside it.             |
-| `Toolbar`           | A row of actions, where what does not fit moves into a menu.     |
-| `Link`              | An anchor with tone, underline modes and external-link handling. |
+| Component           | What it is                                                         |
+| ------------------- | ------------------------------------------------------------------ |
+| `Button`            | Every variant and tone, three sizes, icons, loading, full width.   |
+| `IconButton`        | A square icon-only button, with a required accessible name.        |
+| `ToggleButton`      | A pressed / not-pressed button.                                    |
+| `ToggleButtonGroup` | A segmented control: single or multiple selection, roving focus.   |
+| `ButtonGroup`       | Related buttons joined into one shape.                             |
+| `SplitButton`       | A main action with a menu of alternatives beside it.               |
+| `Toolbar`           | A row of actions, where what does not fit moves into a menu.       |
+| `Link`              | An anchor with tone, underline modes and external-link handling.   |
+| `CopyButton`        | Copies a text and shows that it did: an icon, a button or a field. |
 
 ### Forms
 
@@ -88,10 +89,17 @@ Most components take the same three options:
 | `Textbox`                          | Text input and multi-line text area, with adornments and a counter.  |
 | `NumberField`                      | A number with step buttons, limits and any `Intl` format.            |
 | `SearchField`                      | A search input with a delay, a shortcut, a clear button and loading. |
+| `PasswordField`                    | A password with a button to read it, its strength and its rules.     |
+| `OneTimeCodeField`                 | A box for each digit of a code that was sent, pasted or filled in.   |
+| `MentionField`                     | A text where `@` or `#` opens a list.                                |
+| `EditableText`                     | Text that is changed where it stands.                                |
 | `Select`                           | A single-select listbox, with rich options and groups.               |
 | `Combobox`                         | An editable listbox with filtering and async search.                 |
 | `MultiCombobox`                    | Type to pick several options, shown as chips.                        |
+| `TreeSelect`                       | One or several options out of a tree, with search and chips.         |
+| `CascadeSelect`                    | A choice in steps: country, state, city.                             |
 | `Checkbox`                         | Checked, unchecked and mixed, with a label and helper text.          |
+| `CheckboxGroup`                    | Several answers to one question, as a list, cards or chips.          |
 | `RadioGroup`                       | A group of radios with arrow-key navigation.                         |
 | `Switch`                           | An on/off switch with `role="switch"`.                               |
 | `Slider`                           | One or two thumbs, marks, steps, value labels, vertical.             |
@@ -119,10 +127,13 @@ Native `Date` and `Intl`, no date library.
 | `Dialog` (+ `DialogTitle`, `DialogContent`, `DialogActions`) | A modal dialog with a focus trap and scroll lock.                |
 | `Drawer`                                                     | An edge panel, modal or not, on any logical edge.                |
 | `Popover`                                                    | An anchored, positioned, dismissible surface.                    |
+| `ConfirmPopover`                                             | A short question beside the button that was pressed.             |
 | `Menu`                                                       | An action menu with submenus, keyboard navigation and typeahead. |
 | `Tooltip`                                                    | A hover and focus description.                                   |
 | `Snackbar`                                                   | A transient message that pauses on hover and focus.              |
 | `Toaster`, `toast`                                           | Messages sent from anywhere in code, stacked and queued.         |
+| `Tour`                                                       | Lights up one part of the page after another and explains it.    |
+| `LoadingOverlay`                                             | Covers a part or all of the page while it loads.                 |
 
 ### Display
 
@@ -141,6 +152,9 @@ Native `Date` and `Intl`, no date library.
 | `ProgressRing`   | Progress with a known value, as a ring or a gauge.             |
 | `ExpandableText` | Long text cut short, with "Show more".                         |
 | `Carousel`       | Slides to swipe or step through.                               |
+| `ImageViewer`    | Pictures that open large, with zoom and turning.               |
+| `QRCode`         | A code to scan, in your colours and with your logo.            |
+| `Countdown`      | The time left, as a clock, words, boxes or a ring.             |
 | `Tile`           | A raised surface for grouping content.                         |
 | `Icon`           | The generic SVG wrapper, and `createIcon` for your own glyphs. |
 
@@ -154,14 +168,15 @@ Native `Date` and `Intl`, no date library.
 
 ### Layout
 
-| Component   | What it is                                        |
-| ----------- | ------------------------------------------------- |
-| `Grid`      | A responsive 12-column grid.                      |
-| `Stack`     | A flex row or column with gap and dividers.       |
-| `Container` | Centres page content and caps its width.          |
-| `Box`       | A polymorphic box with spacing and surface props. |
-| `Collapse`  | An animated show and hide.                        |
-| `Splitter`  | Panels with handles to change their sizes.        |
+| Component                       | What it is                                                |
+| ------------------------------- | --------------------------------------------------------- |
+| `Grid`                          | A responsive 12-column grid.                              |
+| `Stack`                         | A flex row or column with gap and dividers.               |
+| `Container`                     | Centres page content and caps its width.                  |
+| `Box`                           | A polymorphic box with spacing and surface props.         |
+| `Collapse`                      | An animated show and hide.                                |
+| `Transition`, `TransitionGroup` | Fade, grow, zoom, slide, blur or flip content in and out. |
+| `Splitter`                      | Panels with handles to change their sizes.                |
 
 ### Navigation
 

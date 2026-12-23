@@ -49,9 +49,10 @@ export function conditions(importPath, requirePath) {
  *
  * @param {string[]} names
  * @param {string[]} icons
+ * @param {string[]} locales
  * @returns {ExportsMap}
  */
-export function buildExports(names, icons = []) {
+export function buildExports(names, icons = [], locales = []) {
   const map = {
     ".": conditions("./dist/index.js", "./dist/index.cjs"),
     "./color-scheme-script": conditions(
@@ -66,6 +67,12 @@ export function buildExports(names, icons = []) {
       names.map((name) => [
         `./components/${name}`,
         conditions(`./dist/components/${name}/index.js`, `./dist/components/${name}/index.cjs`),
+      ])
+    ),
+    ...Object.fromEntries(
+      locales.map((code) => [
+        `./locales/${code}`,
+        conditions(`./dist/locales/${code}.js`, `./dist/locales/${code}.cjs`),
       ])
     ),
   };
@@ -93,9 +100,10 @@ export function buildExports(names, icons = []) {
  *
  * @param {string[]} names
  * @param {string[]} icons
+ * @param {string[]} locales
  * @returns {Record<string, TypesVersionsMap>}
  */
-export function buildTypesVersions(names, icons = []) {
+export function buildTypesVersions(names, icons = [], locales = []) {
   /** @type {TypesVersionsMap} */
   const map = {
     "*": ["./dist/index.d.ts"],
@@ -104,6 +112,8 @@ export function buildTypesVersions(names, icons = []) {
   for (const name of names) {
     map[`components/${name}`] = [`./dist/components/${name}/index.d.ts`];
   }
+
+  for (const code of locales) map[`locales/${code}`] = [`./dist/locales/${code}.d.ts`];
 
   if (icons.length > 0) map["icons/*"] = ["./dist/icons/*.d.ts"];
 

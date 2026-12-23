@@ -19,7 +19,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { BASE_MESSAGES, resolveMessage } from "../i18n";
+import type { Translate } from "./translate";
 import { cx } from "./classnames";
 import { composeRefs } from "./compose-refs";
 import {
@@ -63,6 +63,8 @@ export interface CalendarPanelProps extends Omit<
   min?: Date | null | undefined;
   max?: Date | null | undefined;
   isDisabled?: ((date: Date) => boolean) | undefined;
+  /** The strings of the component that draws the calendar. */
+  t: Translate;
   locale?: string | undefined;
   weekStartsOn?: number | undefined;
   /** The view to open on. Defaults to `day` (or `month` in month mode). */
@@ -97,6 +99,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
     min = null,
     max = null,
     isDisabled,
+    t,
     locale,
     weekStartsOn: weekStartsOnProp,
     initialView,
@@ -328,18 +331,14 @@ export function CalendarPanel(props: CalendarPanelProps) {
         ? String(year)
         : `${yearPageStart} – ${yearPageStart + YEAR_PAGE - 1}`;
 
-  const previousLabel = resolveMessage(
-    undefined,
-    BASE_MESSAGES,
+  const previousLabel = t(
     view === "day"
       ? "date.previousMonth"
       : view === "month"
         ? "date.previousYear"
         : "date.previousYears"
   );
-  const nextLabel = resolveMessage(
-    undefined,
-    BASE_MESSAGES,
+  const nextLabel = t(
     view === "day" ? "date.nextMonth" : view === "month" ? "date.nextYear" : "date.nextYears"
   );
 
@@ -478,11 +477,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
           className="uir-calendar__title"
           id={titleId}
           aria-live="polite"
-          aria-label={`${title}, ${resolveMessage(
-            undefined,
-            BASE_MESSAGES,
-            view === "year" ? "date.showMonths" : "date.showYears"
-          )}`}
+          aria-label={`${title}, ${t(view === "year" ? "date.showMonths" : "date.showYears")}`}
           onClick={() => {
             if (view === "year") setView(mode === "month" ? "month" : "day");
             else setView("year");

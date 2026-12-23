@@ -10,6 +10,7 @@ import type { PartClassNames } from "../../types";
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref, RefObject } from "react";
 import type { OverlayPlacement } from "../../internal";
+import type { Messages } from "../../i18n";
 
 /**
  * Item semantics.
@@ -178,6 +179,9 @@ export interface MenuOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-menu__<part>` classes. */
   classNames?: PartClassNames<MenuPart> | undefined;

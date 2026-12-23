@@ -24,8 +24,8 @@ import {
   useControllableState,
   useDefaultProps,
   useIsomorphicLayoutEffect,
+  useTranslator,
 } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
  * NOTE: this file deliberately does NOT import "./snackbar.css".
@@ -105,6 +105,7 @@ export function Snackbar(inProps: SnackbarProps) {
     action,
     icon,
     classNames,
+    messages,
     className,
     style,
     ref,
@@ -116,6 +117,7 @@ export function Snackbar(inProps: SnackbarProps) {
     onBlur,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
   const [open, setOpen] = useControllableState<boolean>({
     value: openProp,
@@ -125,7 +127,7 @@ export function Snackbar(inProps: SnackbarProps) {
   const baseId = useId();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const attachRoot = useMemo(() => composeRefs<HTMLDivElement>(rootRef, ref), [ref]);
-  const closeName = closeLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.close");
+  const closeName = closeLabel ?? t("common.close");
 
   /*
    * The remaining time, as a ref rather than state.

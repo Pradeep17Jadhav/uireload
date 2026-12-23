@@ -24,6 +24,10 @@ export const BASE_MESSAGES = {
   "common.error": "Something went wrong",
   "common.required": "Required",
   "common.optional": "Optional",
+  /** Read out before the text of a field in that state, where a sighted reader sees an icon. */
+  "common.warning": "Warning",
+  "common.success": "Success",
+  "common.info": "Information",
   /** The trailing control on a removable chip. Composed with the chip's own text when there is any. */
   "common.remove": "Remove",
   /**
@@ -262,10 +266,75 @@ export const BASE_MESSAGES = {
 
   /* Example namespace, showing the convention a first component will follow.
      Not referenced by any shipped component yet. */
+  /* Moving items by drag and by keyboard, in every component that can. */
+  "reorder.handle": "Move {item}",
+  "reorder.heading": "Move",
+  "reorder.handleHelp": "Drag, or press an arrow key",
+  "reorder.help": "Press Alt with an arrow key to move",
+  "reorder.moved": "{item} is now at position {position} of {total}",
+  /* Fields, overlays and helpers added together. */
+  "common.download": "Download",
+  "checkboxGroup.selectAll": "Select all",
+  "checkboxGroup.required": "Choose at least one option",
+  "passwordField.show": "Show password",
+  "passwordField.hide": "Hide password",
+  "passwordField.showShort": "Show",
+  "passwordField.hideShort": "Hide",
+  "passwordField.capsLock": "Caps Lock is on",
+  "passwordField.strength": "Password strength",
+  "passwordField.weak": "Weak",
+  "passwordField.fair": "Fair",
+  "passwordField.good": "Good",
+  "passwordField.strong": "Strong",
+  "passwordField.met": "done",
+  "passwordField.notMet": "not yet",
+  "copyButton.copy": "Copy",
+  "copyButton.copied": "Copied",
+  "copyButton.failed": "Could not copy",
+  "tour.next": "Next",
+  "tour.back": "Back",
+  "tour.finish": "Done",
+  "tour.skip": "Skip",
+  "tour.progress": "Step {step} of {total}",
+  "imageViewer.label": "Pictures",
+  "imageViewer.open": "Open {name}",
+  "imageViewer.picture": "Picture {index}",
+  "imageViewer.position": "{index} of {total}",
+  "imageViewer.previous": "Previous picture",
+  "imageViewer.next": "Next picture",
+  "imageViewer.zoomIn": "Zoom in",
+  "imageViewer.zoomOut": "Zoom out",
+  "imageViewer.reset": "Reset",
+  "imageViewer.rotate": "Turn",
+  "imageViewer.flip": "Mirror",
+  "imageViewer.error": "This picture could not be loaded",
+  "editableText.edit": "Edit",
+  "editableText.save": "Save",
+  "editableText.empty": "Add text",
+  "countdown.left": "Time left",
+  "countdown.passed": "Time passed",
+  "countdown.finished": "Time is up",
+  "qrCode.label": "QR code",
+  "qrCode.expired": "This code has expired",
+  "qrCode.refresh": "Get a new code",
+  "qrCode.scanned": "Scanned",
+  "cascadeSelect.level": "Level {level}",
+  "mentionField.list": "Suggestions",
+  "mentionField.count": "Suggestions: {count}",
+  "qrCode.tooLong": "This text is too long for a QR code",
   "example.itemSelected": "{count} of {total} selected",
 } as const satisfies Messages;
 
 export type MessageKey = keyof typeof BASE_MESSAGES;
+
+/**
+ * A complete translation: a text for every key, and one for each plural form where the language needs it.
+ *
+ * `uireload/locales` holds the ready ones. Check your own with `satisfies LanguagePack`, and a string that a
+ * new version adds is a type error rather than English text on the page.
+ */
+export type LanguagePack = Readonly<Record<MessageKey, string>> &
+  Readonly<Partial<Record<`${MessageKey}#${"zero" | "one" | "two" | "few" | "many"}`, string>>>;
 
 /**
  * Placeholder documentation, generated from the base catalog.
@@ -287,6 +356,9 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "common.error": [],
   "common.required": [],
   "common.optional": [],
+  "common.warning": [],
+  "common.success": [],
+  "common.info": [],
   "common.remove": [],
   "common.page": [],
   "common.previousPage": [],
@@ -446,6 +518,60 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "pricingCard.before": [],
   "pricingCard.notIncluded": [],
   "tableOfContents.title": [],
+  "reorder.handle": ["item"],
+  "reorder.heading": [],
+  "reorder.handleHelp": [],
+  "reorder.help": [],
+  "reorder.moved": ["item", "position", "total"],
+  "common.download": [],
+  "checkboxGroup.selectAll": [],
+  "checkboxGroup.required": [],
+  "passwordField.show": [],
+  "passwordField.hide": [],
+  "passwordField.showShort": [],
+  "passwordField.hideShort": [],
+  "passwordField.capsLock": [],
+  "passwordField.strength": [],
+  "passwordField.weak": [],
+  "passwordField.fair": [],
+  "passwordField.good": [],
+  "passwordField.strong": [],
+  "passwordField.met": [],
+  "passwordField.notMet": [],
+  "copyButton.copy": [],
+  "copyButton.copied": [],
+  "copyButton.failed": [],
+  "tour.next": [],
+  "tour.back": [],
+  "tour.finish": [],
+  "tour.skip": [],
+  "tour.progress": ["step", "total"],
+  "imageViewer.label": [],
+  "imageViewer.open": ["name"],
+  "imageViewer.picture": ["index"],
+  "imageViewer.position": ["index", "total"],
+  "imageViewer.previous": [],
+  "imageViewer.next": [],
+  "imageViewer.zoomIn": [],
+  "imageViewer.zoomOut": [],
+  "imageViewer.reset": [],
+  "imageViewer.rotate": [],
+  "imageViewer.flip": [],
+  "imageViewer.error": [],
+  "editableText.edit": [],
+  "editableText.save": [],
+  "editableText.empty": [],
+  "countdown.left": [],
+  "countdown.passed": [],
+  "countdown.finished": [],
+  "qrCode.label": [],
+  "qrCode.expired": [],
+  "qrCode.refresh": [],
+  "qrCode.scanned": [],
+  "cascadeSelect.level": ["level"],
+  "mentionField.list": [],
+  "mentionField.count": ["count"],
+  "qrCode.tooLong": [],
   "example.itemSelected": ["count", "total"],
   "select.placeholder": [],
   "combobox.noOptions": [],
@@ -465,6 +591,6 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "date.outOfRange": [],
 };
 
-/** Locale codes UIReload ships base strings for. English is the only complete catalog today. */
-export const SUPPORTED_LOCALES = ["en"] as const;
+/** The languages with ready strings. English is built in, and the others are in `uireload/locales/<code>`. */
+export const SUPPORTED_LOCALES = ["en", "ar", "de", "es", "fr", "hi", "ja"] as const;
 export type Locale = (typeof SUPPORTED_LOCALES)[number] | (string & {});

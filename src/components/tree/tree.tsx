@@ -24,14 +24,20 @@ import {
   idPart,
   isRenderable,
   readDirection,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useSafeId,
+  composeHandlers,
+  useDrag,
+  useRefocus,
+  type DropPlace,
 } from "../../internal";
 import { Spinner } from "../spinner";
-import { checkStates, flatten, isParent, toggleChecked } from "./selection";
-import type { TreeItem, TreeProps } from "./tree.types";
+import { checkStates, flatten, isParent, toggleChecked } from "../../internal/tree-selection";
+import { announce } from "../../announce";
+import { placeOf } from "./move";
+import type { TreeItem, TreeProps, TreeMove } from "./tree.types";
 
 /** How long letters typed one after another count as one word. */
 const TYPING_PAUSE = 500;
@@ -81,6 +87,8 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
     onSelectedChange,
     cascade = true,
     onItemAction,
+    onItemMove,
+    canMoveItem,
     expandOnClick = false,
     guides = false,
     tone = "primary",
@@ -90,9 +98,10 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
     classNames,
     className,
     onKeyDown,
+    onPointerDown,
     ...rest
   } = useDefaultProps("Tree", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
   const baseId = useSafeId("uir-tree");
   const rootRef = useRef<HTMLUListElement>(null);
 
@@ -158,6 +167,95 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
     }
   };
 
+  /* ---- Moving items ------------------------------------------------------ */
+
+  const allowed = (move: TreeMove): boolean => {
+    const from = placeOf(items, move.id);
+    if (from === undefined || onItemMove === undefined) return false;
+    if (from.parentId === move.parentId && from.index === move.index) return false;
+    /* An item cannot go into itself, or into anything that is in it. */
+    if (move.parentId !== null && placeOf([from.item], move.parentId) !== undefined) return false;
+    return canMoveItem?.(move) ?? true;
+  };
+  const refocus = useRefocus(nodeOf);
+  const moveItem = (move: TreeMove): void => {
+    if (!allowed(move)) return;
+    const name = nodeOf(move.id)?.querySelector(".uir-tree__label")?.textContent ?? move.id;
+    const target = move.parentId === null ? undefined : placeOf(items, move.parentId)?.item;
+    const others = (move.parentId === null ? items : (target?.items ?? [])).filter(
+      (item) => item.id !== move.id
+    );
+    /* Into a closed item it would be out of sight, and the focus with it. */
+    if (move.parentId !== null) setOpen([move.parentId], true);
+    refocus(move.id);
+    onItemMove?.(move);
+    announce(
+      t("reorder.moved", { item: name, position: move.index + 1, total: others.length + 1 })
+    );
+  };
+  /** Where Alt and an arrow key take an item. */
+  const keyMove = (id: string, key: string, rtl: boolean): TreeMove | undefined => {
+    const from = placeOf(items, id);
+    if (from === undefined) return undefined;
+    const { siblings, index, parentId } = from;
+    if (key === "ArrowUp" && index > 0) return { id, parentId, index: index - 1 };
+    if (key === "ArrowDown" && index < siblings.length - 1) {
+      return { id, parentId, index: index + 1 };
+    }
+    if (key === (rtl ? "ArrowLeft" : "ArrowRight")) {
+      const before = siblings[index - 1];
+      if (before === undefined) return undefined;
+      return { id, parentId: before.id, index: before.items?.length ?? 0 };
+    }
+    if (key === (rtl ? "ArrowRight" : "ArrowLeft") && parentId !== null) {
+      const parent = placeOf(items, parentId);
+      if (parent !== undefined) return { id, parentId: parent.parentId, index: parent.index + 1 };
+    }
+    return undefined;
+  };
+  const dropMove = (id: string, overId: string, place: DropPlace): TreeMove | undefined => {
+    const over = placeOf(items, overId);
+    const from = placeOf(items, id);
+    if (over === undefined || from === undefined || id === overId) return undefined;
+    if (place === "inside") {
+      const count = (over.item.items ?? []).filter((item) => item.id !== id).length;
+      return { id, parentId: overId, index: count };
+    }
+    const index = over.siblings.filter((item) => item.id !== id).indexOf(over.item);
+    return { id, parentId: over.parentId, index: place === "before" ? index : index + 1 };
+  };
+  const startDrag = useDrag<string>({
+    start: (event) => {
+      if (onItemMove === undefined || event.pointerType === "touch") return null;
+      if (!(event.target instanceof Element)) return null;
+      const row = event.target.closest(".uir-tree__row");
+      const node = row?.parentElement;
+      const id = node?.dataset["treeId"];
+      if (id === undefined || node == null || isControl(event.target)) return null;
+      return placeOf(items, id)?.item.disabled === true ? null : { element: node, data: id };
+    },
+    over: (id, event) => {
+      const rowsHere = rootRef.current?.querySelectorAll<HTMLElement>(".uir-tree__row") ?? [];
+      const element = Array.from(rowsHere).find((node) => {
+        const box = node.getBoundingClientRect();
+        return event.clientY >= box.top && event.clientY < box.bottom;
+      });
+      const overId = element?.parentElement?.dataset["treeId"];
+      if (element === undefined || overId === undefined) return null;
+      const box = element.getBoundingClientRect();
+      const at = (event.clientY - box.top) / box.height;
+      /* The middle of a row is the item itself, and its edges are the gaps around it. */
+      const place = at < 0.25 ? "before" : at > 0.75 ? "after" : "inside";
+      const move = dropMove(id, overId, place);
+      return move !== undefined && allowed(move) ? { element, place } : null;
+    },
+    drop: (id, element, place) => {
+      const overId = element.parentElement?.dataset["treeId"];
+      const move = overId === undefined ? undefined : dropMove(id, overId, place);
+      if (move !== undefined) moveItem(move);
+    },
+  });
+
   const typed = useRef("");
   const typedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(typedTimer.current), []);
@@ -181,8 +279,18 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
 
   const handleKeyDown = (event: KeyboardEvent<HTMLUListElement>): void => {
     onKeyDown?.(event);
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey) return;
     const node = event.target as HTMLElement;
+    if (event.altKey) {
+      const id = node.dataset["treeId"];
+      if (onItemMove === undefined || id === undefined || !event.key.startsWith("Arrow")) return;
+      /* Also when it cannot go further: Alt and a left arrow would leave the page. */
+      event.preventDefault();
+      const disabled = placeOf(items, id)?.item.disabled === true;
+      const move = keyMove(id, event.key, readDirection(event.currentTarget) === "rtl");
+      if (move !== undefined && !disabled) moveItem(move);
+      return;
+    }
     /* A control in `endContent` keeps its own keys. */
     if (node.getAttribute("role") !== "treeitem") return;
     const at = rows.findIndex(({ item }) => item.id === node.dataset["treeId"]);
@@ -363,6 +471,9 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
       ref={composeRefs(rootRef, ref)}
       role="tree"
       aria-label={name}
+      aria-describedby={
+        rest["aria-describedby"] ?? (onItemMove === undefined ? undefined : `${baseId}-help`)
+      }
       aria-multiselectable={multiple || undefined}
       className={cx("uir-tree", classNames?.root, className)}
       data-size={size}
@@ -370,8 +481,14 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
       data-guides={guides ? "" : undefined}
       data-selection-mode={selectionMode}
       onKeyDown={handleKeyDown}
+      onPointerDown={composeHandlers(startDrag, onPointerDown)}
     >
       {renderItems(items, 1, false)}
+      {onItemMove === undefined ? null : (
+        <li id={`${baseId}-help`} role="none" hidden>
+          {t("reorder.help")}
+        </li>
+      )}
     </ul>
   );
 });

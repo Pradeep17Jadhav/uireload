@@ -245,6 +245,27 @@
 }
 
 @layer uireload.utilities {
+  /* The icon of a field's status, in the first line of its helper text. */
+  .uir-field-status {
+    /* uir-allow-literal: the icon grows with the helper text, whatever size a field gives it */
+    font-size: 1.15em;
+    /* uir-allow-literal: as wide as a space in the same text */
+    margin-inline-end: 0.35em;
+    /* uir-allow-literal: centres the icon on the text, in its own size */
+    vertical-align: -0.2em;
+  }
+
+  /* What a search found, in the text of an option. */
+  .uir-mark {
+    background-color: transparent;
+    color: inherit;
+    font-weight: var(--uir-font-weight-semibold);
+    text-decoration: underline;
+    text-decoration-color: var(--uir-tone-border);
+    text-decoration-thickness: var(--uir-border-width-medium);
+    text-underline-offset: var(--uir-space-3);
+  }
+
   /*
    * Visually hidden but available to assistive technology.
    *

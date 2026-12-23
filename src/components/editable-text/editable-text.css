@@ -1,0 +1,221 @@
+/*
+ * EditableText. It has no font of its own: the text and the field both take that of what is around them, so
+ * nothing jumps when one becomes the other.
+ */
+@layer uireload.components {
+  .uir-editable-text {
+    --_pad-inline: var(--uir-space-8);
+    --_pad-block: var(--uir-space-4);
+
+    box-sizing: border-box;
+    inline-size: fit-content;
+    margin-inline: calc(var(--_pad-inline) * -1);
+    max-inline-size: calc(100% + var(--_pad-inline) * 2);
+    min-inline-size: 0;
+  }
+
+  .uir-editable-text[data-size="sm"] {
+    --_pad-inline: var(--uir-space-6);
+    --_pad-block: var(--uir-space-2);
+  }
+
+  .uir-editable-text[data-size="lg"] {
+    --_pad-inline: var(--uir-space-12);
+    --_pad-block: var(--uir-space-8);
+  }
+
+  .uir-editable-text[data-full-width] {
+    inline-size: calc(100% + var(--_pad-inline) * 2);
+  }
+
+  .uir-editable-text__display {
+    align-items: center;
+    border: var(--uir-control-border-width) solid transparent;
+    border-radius: var(--uir-editable-text-radius, var(--uir-radius-md));
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--uir-space-8);
+    min-block-size: var(--uir-space-28);
+    padding: var(--_pad-block) var(--_pad-inline);
+    transition: background-color var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-editable-text__text {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-editable-text[data-multiline] .uir-editable-text__text {
+    white-space: pre-wrap;
+  }
+
+  .uir-editable-text[data-empty] .uir-editable-text__text {
+    color: var(--uir-text-muted);
+    font-weight: var(--uir-font-weight-regular);
+  }
+
+  .uir-editable-text[data-trigger="press"]:not([data-disabled]) .uir-editable-text__display {
+    cursor: text;
+  }
+
+  .uir-editable-text__edit {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    block-size: var(--uir-space-24);
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-sm);
+    inline-size: var(--uir-space-24);
+    justify-content: center;
+    margin: 0;
+    opacity: 1;
+    padding: 0;
+    transition:
+      color var(--uir-duration) var(--uir-easing),
+      opacity var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-editable-text[data-icon="none"] .uir-editable-text__edit:not(:focus-visible) {
+    opacity: 0;
+  }
+
+  .uir-editable-text__edit:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: 0;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-editable-text[data-icon="hover"]:not(:hover, :focus-within) .uir-editable-text__edit {
+      opacity: 0;
+    }
+
+    .uir-editable-text[data-trigger="press"]:not([data-disabled])
+      .uir-editable-text__display:hover {
+      background-color: var(--uir-editable-text-hover, var(--uir-neutral-soft));
+    }
+
+    .uir-editable-text__edit:hover {
+      color: var(--uir-text);
+    }
+  }
+
+  /* ---- Editing ---------------------------------------------------------- */
+
+  .uir-editable-text__editor {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-6);
+  }
+
+  .uir-editable-text__frame {
+    --_field-ring: var(--uir-editable-text-ring, var(--uir-tone-border));
+
+    background-color: var(--uir-editable-text-fill, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid var(--_field-ring);
+    border-radius: var(--uir-editable-text-radius, var(--uir-radius-md));
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--_field-ring) 22%, transparent);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: inline-grid;
+    flex: 0 1 auto;
+    max-inline-size: 100%;
+    min-block-size: var(--uir-space-28);
+    min-inline-size: min(100%, var(--uir-size-2xs));
+  }
+
+  .uir-editable-text[data-full-width] .uir-editable-text__frame {
+    flex: 1 1 var(--uir-size-xs);
+  }
+
+  .uir-editable-text[data-invalid] .uir-editable-text__frame {
+    --_field-ring: var(--uir-danger);
+  }
+
+  .uir-editable-text__room,
+  .uir-editable-text__input {
+    box-sizing: border-box;
+    font: inherit;
+    grid-area: 1 / 1;
+    letter-spacing: inherit;
+    min-inline-size: 0;
+    padding: var(--_pad-block) var(--_pad-inline);
+    text-align: inherit;
+  }
+
+  .uir-editable-text__room {
+    overflow: hidden;
+    visibility: hidden;
+    white-space: pre;
+  }
+
+  .uir-editable-text[data-multiline] .uir-editable-text__room {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .uir-editable-text__input {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+    color: inherit;
+    inline-size: 100%;
+    margin: 0;
+    outline: none;
+    overflow: hidden;
+    resize: none;
+  }
+
+  .uir-editable-text__input::placeholder {
+    color: var(--uir-text-muted);
+    opacity: 1;
+  }
+
+  .uir-editable-text__actions {
+    animation: uir-editable-text-in var(--uir-duration) var(--uir-easing-emphasized);
+    display: inline-flex;
+    flex: none;
+    gap: var(--uir-space-4);
+  }
+
+  @keyframes uir-editable-text-in {
+    from {
+      opacity: 0;
+      translate: 0 calc(var(--uir-space-4) * -1);
+    }
+  }
+
+  .uir-editable-text__count,
+  .uir-editable-text__error {
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-regular);
+    letter-spacing: var(--uir-letter-spacing);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-editable-text__count {
+    align-self: center;
+    color: var(--uir-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .uir-editable-text__error {
+    color: var(--uir-danger-text);
+    flex-basis: 100%;
+    padding-inline: var(--_pad-inline);
+  }
+
+  @media (forced-colors: active) {
+    .uir-editable-text__frame {
+      border-color: Highlight;
+    }
+  }
+}

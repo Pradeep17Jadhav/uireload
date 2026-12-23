@@ -7,10 +7,11 @@ import {
   cx,
   glyph,
   isRenderable,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useFieldContext,
+  useFormReset,
 } from "../../internal";
 import { Spinner } from "../spinner";
 import { Textbox, type TextboxElement } from "../textbox";
@@ -87,6 +88,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
       label,
       helperText,
       invalid,
+      status,
       shape = "rounded",
       variant = "outlined",
       tone = "primary",
@@ -101,15 +103,19 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
       onKeyDown,
       ...rest
     } = useDefaultProps("SearchField", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const field = useFieldContext();
 
-    const [value, setValue] = useControllableState<string>({
+    const [value, setValue, resetValue] = useControllableState<string>({
       value: valueProp,
       defaultValue: defaultValue ?? "",
       onChange: onValueChange,
     });
     const inputRef = useRef<HTMLInputElement | null>(null);
+    useFormReset(inputRef, () => {
+      clearTimeout(timer.current);
+      resetValue();
+    });
 
     const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const searchRef = useRef(onSearch);
@@ -202,6 +208,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
 
     return (
       <Textbox
+        messages={messages}
         /* In a `FormField` the field's label is the name, and an `aria-label` would replace it. */
         aria-label={isRenderable(label) || field !== null ? undefined : t("searchField.label")}
         aria-keyshortcuts={shortcut === undefined ? undefined : ariaKeys}
@@ -216,6 +223,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
         label={label}
         helperText={helperText}
         invalid={invalid}
+        status={status}
         size={size}
         tone={tone}
         fullWidth={fullWidth}

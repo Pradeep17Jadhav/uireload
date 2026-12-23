@@ -1,0 +1,212 @@
+/* LoadingOverlay. The cover lies over the content, and the panel in it stays in view while one scrolls. */
+@layer uireload.components {
+  .uir-loading-overlay {
+    position: relative;
+  }
+
+  .uir-loading-overlay__content {
+    transition:
+      filter var(--uir-duration-slow) var(--uir-easing),
+      opacity var(--uir-duration-slow) var(--uir-easing);
+  }
+
+  .uir-loading-overlay__content[data-backdrop] {
+    user-select: none;
+  }
+
+  .uir-loading-overlay__content[data-backdrop="fade"] {
+    opacity: var(--uir-loading-overlay-fade, var(--uir-opacity-50));
+  }
+
+  .uir-loading-overlay__content[data-backdrop="blur"] {
+    filter: blur(var(--uir-loading-overlay-blur, var(--uir-space-3)));
+    opacity: var(--uir-loading-overlay-fade, var(--uir-opacity-60));
+  }
+
+  .uir-loading-overlay__cover {
+    animation: uir-loading-overlay-in var(--uir-duration-slow) var(--uir-easing);
+    border-radius: var(--uir-loading-overlay-radius, inherit);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    cursor: progress;
+    display: flex;
+    font-family: var(--uir-font-family);
+    inset: 0;
+    justify-content: center;
+    padding: var(--uir-space-16);
+    position: absolute;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  .uir-loading-overlay__cover[data-closing] {
+    animation: uir-loading-overlay-out var(--uir-duration) var(--uir-easing) forwards;
+    pointer-events: none;
+  }
+
+  @keyframes uir-loading-overlay-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes uir-loading-overlay-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  .uir-loading-overlay__cover[data-backdrop="dim"] {
+    background-color: var(--uir-loading-overlay-fill, var(--uir-backdrop));
+  }
+
+  .uir-loading-overlay__cover[data-backdrop="hide"] {
+    background-color: var(--uir-loading-overlay-fill, var(--uir-background));
+  }
+
+  .uir-loading-overlay__cover[data-full-page] {
+    border-radius: 0;
+    outline: none;
+    position: fixed;
+    z-index: var(--uir-z-index-overlay);
+  }
+
+  .uir-loading-overlay__cover[data-full-page]:is([data-backdrop="fade"], [data-backdrop="blur"]) {
+    background-color: var(
+      --uir-loading-overlay-fill,
+      color-mix(in srgb, var(--uir-background) 72%, transparent)
+    );
+  }
+
+  .uir-loading-overlay__cover[data-full-page][data-backdrop="blur"] {
+    backdrop-filter: blur(var(--uir-loading-overlay-blur, var(--uir-space-6)));
+  }
+
+  /* On a dark ground the words need a card to be read on. */
+  .uir-loading-overlay__cover[data-backdrop="dim"] .uir-loading-overlay__panel,
+  .uir-loading-overlay__panel[data-panel] {
+    background-color: var(--uir-loading-overlay-panel, var(--uir-surface-raised));
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-radius-lg);
+    box-shadow: var(--uir-shadow-lg);
+    padding: var(--uir-space-20) var(--uir-space-24);
+  }
+
+  .uir-loading-overlay__panel {
+    align-items: center;
+    block-size: fit-content;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-6);
+    margin-block: auto;
+    max-inline-size: min(100%, var(--uir-size-md));
+    position: sticky;
+    inset-block: var(--uir-space-16);
+    text-align: center;
+  }
+
+  .uir-loading-overlay__cover[data-position="start"] .uir-loading-overlay__panel {
+    margin-block: 0 auto;
+  }
+
+  .uir-loading-overlay__indicator {
+    display: inline-flex;
+    margin-block-end: var(--uir-space-4);
+  }
+
+  .uir-loading-overlay__label {
+    font-size: var(--uir-control-font-size-md);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-snug);
+  }
+
+  .uir-loading-overlay__cover[data-size="sm"] .uir-loading-overlay__label {
+    font-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-loading-overlay__cover[data-size="lg"] .uir-loading-overlay__label {
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  .uir-loading-overlay__description {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-loading-overlay__cancel {
+    margin-block-start: var(--uir-space-8);
+  }
+
+  /* ---- Along the top ---------------------------------------------------- */
+
+  .uir-loading-overlay__cover[data-bar] .uir-loading-overlay__indicator {
+    display: block;
+    inline-size: 100%;
+    inset-block-start: 0;
+    inset-inline: 0;
+    margin: 0;
+    position: absolute;
+  }
+
+  .uir-loading-overlay__cover[data-bar] .uir-loading-overlay__panel {
+    position: static;
+  }
+
+  /* ---- Dots -------------------------------------------------------------- */
+
+  .uir-loading-overlay__dots {
+    display: inline-flex;
+    gap: var(--uir-space-6);
+    padding-block: var(--uir-space-8);
+  }
+
+  .uir-loading-overlay__dots > span {
+    animation: uir-loading-overlay-dot var(--uir-duration-loop) var(--uir-easing) infinite;
+    background-color: var(--uir-tone);
+    block-size: var(--uir-space-10);
+    border-radius: var(--uir-radius-pill);
+    inline-size: var(--uir-space-10);
+  }
+
+  .uir-loading-overlay__dots > :nth-child(2) {
+    animation-delay: var(--uir-duration);
+  }
+
+  .uir-loading-overlay__dots > :nth-child(3) {
+    animation-delay: calc(var(--uir-duration) * 2);
+  }
+
+  @keyframes uir-loading-overlay-dot {
+    0%,
+    60%,
+    to {
+      opacity: 0.4; /* uir-allow-literal: the pale end of the wave */
+      translate: 0 0;
+    }
+
+    30% {
+      opacity: 1;
+      translate: 0 calc(var(--uir-space-6) * -1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-loading-overlay__dots > span {
+      animation-name: uir-loading-overlay-dot-still;
+    }
+
+    @keyframes uir-loading-overlay-dot-still {
+      50% {
+        opacity: 0.4; /* uir-allow-literal: the pale end of the wave */
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-loading-overlay__dots > span {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

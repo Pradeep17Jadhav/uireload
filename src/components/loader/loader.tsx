@@ -23,8 +23,7 @@
  */
 
 import { forwardRef, type CSSProperties } from "react";
-import { cx, useDefaultProps } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
+import { cx, useDefaultProps, useTranslator } from "../../internal";
 
 import type { LoaderProps } from "./loader.types";
 
@@ -47,6 +46,7 @@ import type { LoaderProps } from "./loader.types";
 export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(inProps, ref) {
   const {
     classNames,
+    messages,
     className,
     style,
     value,
@@ -59,6 +59,7 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
     children,
     ...rest
   } = useDefaultProps("Loader", inProps);
+  const t = useTranslator(messages);
   const determinate = value !== undefined;
 
   /*
@@ -73,7 +74,7 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
   const safe = determinate && Number.isFinite(value) ? Math.min(span, Math.max(0, value)) : 0;
   const percent = span === 0 ? 0 : (safe / span) * 100;
 
-  const name = label ?? resolveMessage(undefined, BASE_MESSAGES, "common.loading");
+  const name = label ?? t("common.loading");
 
   return (
     <div

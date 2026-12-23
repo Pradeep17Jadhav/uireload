@@ -6,8 +6,8 @@ Built on `Intl`; there is no date library. `DateField` and `MonthPicker` use the
 in their popups.
 
 ```tsx
-<Calendar value={due} onChange={setDue} min="2026-01-01" locale="en-GB" />
-<Calendar granularity="month" value={month} onChange={setMonth} />
+<Calendar value={due} onValueChange={setDue} min="2026-01-01" locale="en-GB" />
+<Calendar granularity="month" value={month} onValueChange={setMonth} />
 ```
 
 ## Design notes
@@ -18,18 +18,20 @@ Provenance is recorded in `docs/references.md`.
 
 ## Props
 
-| Prop                     | Type                         | Default    | Notes                                                 |
-| ------------------------ | ---------------------------- | ---------- | ----------------------------------------------------- |
-| `value` / `defaultValue` | `string \| null`             | `null`     | ISO day, or `YYYY-MM` at month granularity.           |
-| `onChange`               | `(value: string) => void`    | —          | Same form as `value`.                                 |
-| `granularity`            | `"day" \| "month"`           | `"day"`    | `month` stops at the month grid.                      |
-| `min` / `max`            | `string`                     | —          | ISO. A `YYYY-MM` `max` includes that whole month.     |
-| `shouldDisableDate`      | `(iso: string) => boolean`   | —          | Disables single days.                                 |
-| `locale`                 | `string`                     | browser    | Month and weekday names.                              |
-| `weekStartsOn`           | `number` (0 = Sunday)        | locale's   | From `Intl.Locale` week info, else Monday.            |
-| `openTo`                 | `"day" \| "month" \| "year"` | first view |                                                       |
-| `showOutsideDays`        | `boolean`                    | `true`     | Neighbouring months' days in the first and last week. |
-| `autoFocus`              | `boolean`                    | `false`    | Focuses the current cell on mount.                    |
+| Prop                     | Type                         | Default    | Notes                                                                                                 |
+| ------------------------ | ---------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
+| `value` / `defaultValue` | `string \| null`             | `null`     | ISO day, or `YYYY-MM` at month granularity.                                                           |
+| `onValueChange`          | `(value: string) => void`    | —          | Same form as `value`.                                                                                 |
+| `onChange`               | `(value: string) => void`    | —          | Deprecated: the old name of `onValueChange`, with the same value. Both are called.                    |
+| `granularity`            | `"day" \| "month"`           | `"day"`    | `month` stops at the month grid.                                                                      |
+| `min` / `max`            | `string`                     | —          | ISO. A `YYYY-MM` `max` includes that whole month.                                                     |
+| `shouldDisableDate`      | `(iso: string) => boolean`   | —          | Disables single days.                                                                                 |
+| `locale`                 | `string`                     | browser    | Month and weekday names.                                                                              |
+| `weekStartsOn`           | `number` (0 = Sunday)        | locale's   | From `Intl.Locale` week info, else Monday.                                                            |
+| `openTo`                 | `"day" \| "month" \| "year"` | first view |                                                                                                       |
+| `showOutsideDays`        | `boolean`                    | `true`     | Neighbouring months' days in the first and last week.                                                 |
+| `autoFocus`              | `boolean`                    | `false`    | Focuses the current cell on mount.                                                                    |
+| `messages`               | `Messages`                   | —          | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 Other `div` attributes go to the root.
 

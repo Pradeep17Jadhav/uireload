@@ -8,6 +8,7 @@ import type { PartClassNames } from "../../types";
 
 import type { CSSProperties, HTMLAttributes, Ref } from "react";
 import type { Size } from "../../foundations";
+import type { Messages } from "../../i18n";
 
 /** Inner parts of a pagination, for `classNames`: each takes a class next to the stable `uir-pagination__<part>` one. */
 export type PaginationPart = "root" | "chevron" | "control" | "gap" | "page" | "status";
@@ -112,6 +113,9 @@ export interface PaginationOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-pagination__<part>` classes. */
   classNames?: PartClassNames<PaginationPart> | undefined;

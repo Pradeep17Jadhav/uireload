@@ -32,6 +32,7 @@ const ROOT = process.cwd();
 const PKG_PATH = join(ROOT, "package.json");
 const COMPONENTS_DIR = join(ROOT, "src", "components");
 const ICONS_DIR = join(ROOT, "src", "icons");
+const LOCALES_DIR = join(ROOT, "src", "locales");
 
 /** Component folder names, sorted, excluding private `_`-prefixed folders. */
 export function componentNames(dir = COMPONENTS_DIR) {
@@ -66,15 +67,26 @@ export function iconNames(dir = ICONS_DIR) {
     .sort();
 }
 
+/** Codes of the ready translations, one module each. */
+export function localeNames(dir = LOCALES_DIR) {
+  if (!existsSync(dir)) return [];
+
+  return readdirSync(dir)
+    .filter((name) => name.endsWith(".ts") && !name.endsWith(".test.ts"))
+    .map((name) => name.slice(0, -".ts".length))
+    .sort();
+}
+
 function render() {
   const raw = readFileSync(PKG_PATH, "utf8");
   const pkg = JSON.parse(raw);
 
   const names = componentNames();
   const icons = iconNames();
+  const locales = localeNames();
 
-  pkg.exports = buildExports(names, icons);
-  pkg.typesVersions = buildTypesVersions(names, icons);
+  pkg.exports = buildExports(names, icons, locales);
+  pkg.typesVersions = buildTypesVersions(names, icons, locales);
 
   return `${JSON.stringify(pkg, null, 2)}\n`;
 }

@@ -290,23 +290,19 @@ without duplicating string literals.
 
 ### Decision
 
-No provider, no context, no translation-library dependency. Every component takes
-an optional `messages` prop and falls back per key.
+No translation-library dependency, and no provider that anyone has to add. `UIReloadConfigProvider` takes an optional
+`locale` and `messages` for the whole app, and components take a `messages` prop. A string is looked up in the
+component's own, then the app's, then in English, key by key.
 
-```tsx
-<Dialog messages={{ "dialog.close": "Fermer" }} />
-```
+### Why fall back per key
 
-### Why per-instance `messages`
-
-Same reasoning as theming, plus one more: **partial catalogs must be valid.** When
-a minor release adds a new message, existing translations keep working and only
-the new key needs translating. A context-based design usually means "replace the
-whole dictionary", which turns every new string into a breaking change for
+**Partial catalogs must be valid.** When a minor release adds a new message, existing translations keep working and only
+the new key needs translating. Replacing a whole dictionary would turn every new string into a breaking change for
 translators.
 
-The cost is more typing at each call site. That is acceptable, and the
-`MessageKey` type means the keys are checked.
+The first version had only the prop, to avoid a context. In an app in another language that meant passing the same
+object to every component, and to the ones inside other components, which nobody can keep up. The context is optional and
+is only read, so an app in English pays nothing.
 
 ### Message contract
 
@@ -426,7 +422,7 @@ React logs a warning on mismatch instead of throwing. Those tests spy on
 ## 8. Tree shaking and bundle size
 
 `scripts/report-sizes.mjs` reports raw and gzipped size per entry point and fails
-on a budget: 9 kB gzipped for the barrel, 5 kB per component and 55 kB for the stylesheet. The reason for each increase is recorded in the
+on a budget: 9 kB gzipped for the barrel, 5 kB per component and 64 kB for the stylesheet. The reason for each increase is recorded in the
 script.
 
 "Lightweight" is a requirement, so it has a measurement. The package has no source maps, and `scripts/compact-dist.mjs` removes the comments that no editor shows. Chunks are excluded from

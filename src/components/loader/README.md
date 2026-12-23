@@ -10,17 +10,18 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop         | Type                   | Default     | Notes                                                 |
-| ------------ | ---------------------- | ----------- | ----------------------------------------------------- |
-| `value`      | `number`               | —           | **Omitted means indeterminate.** Clamped to `0..max`. |
-| `max`        | `number`               | `100`       | The value that means complete.                        |
-| `label`      | `string`               | `"Loading"` | The accessible name.                                  |
-| `showValue`  | `boolean`              | `false`     | Render the number beside the bar.                     |
-| `valueLabel` | `string`               | —           | A description of the step. Becomes `aria-valuetext`.  |
-| `size`       | `"sm" \| "md" \| "lg"` | `"md"`      | Bar height.                                           |
-| `tone`       | `Tone`                 | `"primary"` |                                                       |
-| `className`  | `string`               | —           |                                                       |
-| `ref`        | `Ref<HTMLDivElement>`  | —           |                                                       |
+| Prop         | Type                   | Default     | Notes                                                                                                 |
+| ------------ | ---------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `value`      | `number`               | —           | **Omitted means indeterminate.** Clamped to `0..max`.                                                 |
+| `max`        | `number`               | `100`       | The value that means complete.                                                                        |
+| `label`      | `string`               | `"Loading"` | The accessible name.                                                                                  |
+| `showValue`  | `boolean`              | `false`     | Render the number beside the bar.                                                                     |
+| `valueLabel` | `string`               | —           | A description of the step. Becomes `aria-valuetext`.                                                  |
+| `size`       | `"sm" \| "md" \| "lg"` | `"md"`      | Bar height.                                                                                           |
+| `tone`       | `Tone`                 | `"primary"` |                                                                                                       |
+| `className`  | `string`               | —           |                                                                                                       |
+| `ref`        | `Ref<HTMLDivElement>`  | —           |                                                                                                       |
+| `messages`   | `Messages`             | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 ## `value` is optional, and that is the whole design
 

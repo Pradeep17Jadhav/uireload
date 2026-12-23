@@ -8,6 +8,7 @@ import type { PartClassNames } from "../../types";
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, Tone } from "../../foundations";
+import type { Messages } from "../../i18n";
 
 /** One tab. */
 export interface TabItem {
@@ -88,6 +89,15 @@ export interface TabBarOwnProps {
 
   /** Called with the newly selected value. */
   onValueChange?: ((value: string) => void) | undefined;
+
+  /**
+   * Lets the user put the tabs in another order, by dragging one or with Alt and an arrow key. Called with
+   * the values in their new order. Reorder `items` by it.
+   */
+  onReorder?: ((order: string[]) => void) | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /**
    * Whether the panels are rendered only for the selected tab.

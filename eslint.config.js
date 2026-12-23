@@ -89,7 +89,7 @@ export default tseslint.config(
 
   /* ------------------------------------------------------------ script rules --- */
   {
-    files: ["scripts/**/*.mjs", "*.config.{ts,js}", ".storybook/**/*.{ts,tsx}"],
+    files: ["scripts/**/*.mjs", "bin/**/*.mjs", "*.config.{ts,js}", ".storybook/**/*.{ts,tsx}"],
     languageOptions: {
       globals: { ...globals.node, ...globals.browser },
     },

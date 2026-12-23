@@ -57,6 +57,14 @@
    * `scripts` is included for its `*.test.ts` unit tests. The `.mjs` utilities
    * themselves are parsed but not type-checked; see `allowJs` above.
    */
-  "include": ["src", "tests", "scripts", ".storybook/**/*", "tsup.config.ts", "vitest.config.ts"],
+  "include": [
+    "src",
+    "tests",
+    "scripts",
+    "bin",
+    ".storybook/**/*",
+    "tsup.config.ts",
+    "vitest.config.ts"
+  ],
   "exclude": ["dist", "coverage", "storybook-static", "node_modules", ".consumer-test"]
 }

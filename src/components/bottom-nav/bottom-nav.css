@@ -27,6 +27,8 @@
 
   .uir-bottom-nav__list {
     display: flex;
+    /* The mark is behind every icon, so that it can pass under them on its way. */
+    isolation: isolate;
     justify-content: center;
     list-style: none;
     margin: 0;
@@ -99,8 +101,13 @@
   }
 
   /* A shape as well as a colour marks the current one. */
-  .uir-bottom-nav__link[aria-current] .uir-bottom-nav__icon {
+  .uir-bottom-nav__link[aria-current] .uir-bottom-nav__icon::before {
     background-color: var(--uir-bottom-nav-mark, var(--uir-tone-wash));
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    position: absolute;
+    z-index: -1; /* uir-allow-literal: behind the text of its own control */
   }
 
   @media (hover: hover) and (pointer: fine) {

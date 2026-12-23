@@ -7,6 +7,7 @@ import type { PartClassNames } from "../../types";
  */
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
+import type { Messages } from "../../i18n";
 
 /** Inner parts of a drawer, for `classNames`: each takes a class next to the stable `uir-drawer__<part>` one. */
 export type DrawerPart =
@@ -148,6 +149,15 @@ export interface DrawerOwnProps {
 
   /** Merged onto the panel, never onto the backdrop. */
   className?: string | undefined;
+
+  /**
+   * `slide` moves the panel in from its edge and out again. People who ask for less motion get none.
+   *
+   * @default "none"
+   */
+  transition?: "none" | "slide" | undefined;
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-drawer__<part>` classes. */
   classNames?: PartClassNames<DrawerPart> | undefined;

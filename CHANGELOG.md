@@ -7,6 +7,58 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **14 new components:**
+  - Choosing: `TreeSelect` for options inside one another, `CascadeSelect` for a choice in steps, and `CheckboxGroup` as
+    a list, cards or chips.
+  - Typing: `PasswordField` with strength and rules, `OneTimeCodeField`, `MentionField` for `@` and `#`, and
+    `EditableText` to change a text where it stands.
+  - Asking and guiding: `ConfirmPopover` beside the button that was pressed, and `Tour` through the parts of a page.
+  - Showing: `ImageViewer` with zoom and turning, `QRCode` drawn without a service, `Countdown`, `CopyButton` and
+    `LoadingOverlay`.
+- **`Transition` and `TransitionGroup`:** fade, grow, zoom, slide, blur or flip anything in and out, and let the items of
+  a list come, go and change places. Nothing moves for people who asked for less motion.
+- **Hooks:** `useClipboard`, `useCountdown`, `useInterval`, `useDebouncedValue`, `useClickAway`, `useElementSize`,
+  `useInView`, `useHotkey` and `useStoredState`.
+- **An overview of all components** in Storybook, with a picture of each and a search.
+- **Other languages:** `UIReloadConfigProvider` takes `locale` and `messages` for the whole app, with packs for Arabic,
+  French, German, Hindi, Japanese and Spanish in `uireload/locales/<code>`. No native speaker has reviewed the packs yet.
+- **Plural forms:** a message can have one per plural category, such as `"multiCombobox.count#few"`.
+- **`status` on fields:** `warning`, `success` or `info`, with an icon and a word as well as a colour. `invalid` goes
+  before it.
+- **Reordering:** `onReorder` on `TabBar` and `List`, `onItemMove` on `Tree` (with `moveTreeItem`), and `onRowsReorder`
+  and `onColumnsReorder` on `DataTable`. By dragging or with the keyboard, and each move is read out.
+- **`narrowColumns="below"` on `DataTable`:** shows the values of columns that do not fit under their row.
+- **`announce()`:** says something to screen readers when nothing on the page shows it, also while a modal is open.
+- **`transition="slide"` on `Drawer`.**
+- **`onValueChange` on `Select`, `Combobox`, `DateField`, `MonthPicker` and `Calendar`**, like the other fields.
+- **`npx uireload codemod value-callbacks <folder>`:** renames the old `onChange` on those five in your code. `--dry` only
+  lists the files.
+- **An accessibility report** of what is tested for each component, in `docs/accessibility-report.md`.
+
+### Changed
+
+- **The selected mark glides:** in `TabBar`, `ToggleButtonGroup`, `SideNav`, `Navbar`, `BottomNav` and
+  `TableOfContents` it moves from the old choice to the new one, except for people who asked for less motion.
+- **`Combobox` submits another value in a form:** `name` now sends the key of the chosen option and not the text in the
+  field. With `allowCustomValue` it still sends the text when no option was chosen.
+- **Fields go back to their `defaultValue` when their form is reset.** Before, they kept what was entered.
+- **`Dialog` fades out when it closes.** It stays in the page for that moment, with `data-closing` and `aria-hidden`, so a
+  test that looks for it right after closing may have to wait in a real browser. In jsdom it goes at once.
+
+### Deprecated
+
+- **`onChange` on `Select`, `Combobox`, `DateField`, `MonthPicker` and `Calendar`:** use `onValueChange`. The old name
+  works until the next major release.
+
+### Fixed
+
+- **`Checkbox` in a form that is reset:** with `checked` set by you, it shows the latest value.
+- **`required` on `Select`:** a form is no longer sent without a choice.
+- **Strings that could not be translated:** every built-in string now goes through `messages`.
+- **New toasts are read out while a modal is open.**
+
 ## [0.7.2] - 2026-12-23
 
 0.7.2 makes the package less than half the size. Its components, styles, icons and API are the same as in 0.7.1.

@@ -139,6 +139,7 @@
     border: var(--uir-control-border-width) solid var(--uir-border);
     border-radius: var(--uir-toggle-group-radius, var(--uir-radius-md));
     gap: var(--uir-space-2);
+    isolation: isolate;
     padding: var(--uir-space-3);
   }
 
@@ -178,12 +179,24 @@
   .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed],
   .uir-toggle-button-group
     > .uir-toggle-button.uir-button[data-pressed]:not([data-disabled]):hover {
-    background-color: var(--uir-toggle-group-thumb, var(--uir-surface-raised));
+    background-color: transparent;
     border-color: transparent;
+    color: var(--uir-button-tint, var(--uir-text));
+    position: relative;
+    z-index: auto;
+  }
+
+  /* The thumb is behind the text of every segment, so that it can pass under them on its way. */
+  .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed]::before {
+    background-color: var(--uir-toggle-group-thumb, var(--uir-surface-raised));
+    border-radius: inherit;
     box-shadow:
       var(--uir-shadow-sm),
       0 0 0 var(--uir-border-width) color-mix(in srgb, var(--uir-border) 70%, transparent);
-    color: var(--uir-button-tint, var(--uir-text));
+    content: "";
+    inset: calc(var(--uir-control-border-width) * -1);
+    position: absolute;
+    z-index: -1; /* uir-allow-literal: behind the text of its own control */
   }
 
   .uir-toggle-button-group > .uir-toggle-button.uir-button[data-tone="neutral"][data-pressed] {
@@ -204,5 +217,16 @@
   .uir-toggle-button-group > .uir-toggle-button.uir-button:focus-visible {
     outline-offset: calc(var(--uir-focus-ring-width) * -1);
     z-index: var(--uir-z-index-focus);
+  }
+
+  @media (forced-colors: active) {
+    .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed] {
+      color: HighlightText;
+    }
+
+    .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed]::before {
+      background-color: Highlight;
+      forced-color-adjust: none;
+    }
   }
 }

@@ -16,32 +16,34 @@ The `type` union is the seven values every enterprise input publishes: `Text`, `
 
 ## Props
 
-| Prop                        | Type                                              | Default     | Notes                                                                       |
-| --------------------------- | ------------------------------------------------- | ----------- | --------------------------------------------------------------------------- |
-| `label`                     | `ReactNode`                                       | —           | Visible `<label for>`.                                                      |
-| `helperText`                | `ReactNode`                                       | —           | Announced via `aria-describedby`.                                           |
-| `invalid`                   | `boolean`                                         | `false`     | `aria-invalid` + the `danger` role set, whatever the tone.                  |
-| `size`                      | `"sm" \| "md" \| "lg"`                            | `"md"`      | `docs/foundations.md` §2.                                                   |
-| `variant`                   | `"simple" \| "outlined" \| "filled" \| "regular"` | `"simple"`  | A field's own ladder. See below.                                            |
-| `tone`                      | any of the seven tones                            | `"neutral"` | Advisory intent. `invalid` overrides it.                                    |
-| `disabled`                  | `boolean`                                         | `false`     | Native `disabled`: out of the tab order, not submitted.                     |
-| `readOnly`                  | `boolean`                                         | `false`     | Native `readonly`: still focusable, still submitted.                        |
-| `required`                  | `boolean`                                         | `false`     | Native `required` + a hidden "Required" in the label.                       |
-| `fullWidth`                 | `boolean`                                         | `false`     | The only layout-affecting prop, as on every control.                        |
-| `multiline`                 | `boolean`                                         | `false`     | Renders a `<textarea>`; `type` is dropped.                                  |
-| `rows`                      | `number`                                          | browser     | Textarea only. A fixed height.                                              |
-| `minRows` / `maxRows`       | `number`                                          | —           | Textarea only. Either one turns auto-sizing on.                             |
-| `reserveHelperSpace`        | `boolean`                                         | `false`     | Keeps the helper row's height with no `helperText`.                         |
-| `startAdornment`            | `ReactNode`                                       | —           | Decorative, `aria-hidden`.                                                  |
-| `endAdornment`              | `ReactNode`                                       | —           | Decorative, `aria-hidden`.                                                  |
-| `startAction` / `endAction` | `ReactNode`                                       | —           | Interactive (a clear button); stays in the a11y tree.                       |
-| `classNames` / `slotProps`  | per part                                          | —           | root, label, control, input, helper, start/endAdornment.                    |
-| `value`                     | `string`                                          | —           | Controlled value.                                                           |
-| `defaultValue`              | `string`                                          | `""`        | Uncontrolled initial value.                                                 |
-| `onValueChange`             | `(value: string) => void`                         | —           | Every keystroke.                                                            |
-| `type`                      | `TextboxType`                                     | `"text"`    | Text types plus `date`, `time`, `datetime-local`, `month`, `week`, `color`. |
-| `ref`                       | `Ref<TextboxElement>`                             | —           | The `<input>`, or the `<textarea>` when `multiline`.                        |
-| `className`                 | `string`                                          | —           | Always merged onto the **root**, never the input.                           |
+| Prop                        | Type                                              | Default     | Notes                                                                                                            |
+| --------------------------- | ------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------- |
+| `label`                     | `ReactNode`                                       | —           | Visible `<label for>`.                                                                                           |
+| `helperText`                | `ReactNode`                                       | —           | Announced via `aria-describedby`.                                                                                |
+| `invalid`                   | `boolean`                                         | `false`     | `aria-invalid` + the `danger` role set, whatever the tone.                                                       |
+| `status`                    | `"warning" \| "success" \| "info"`                | —           | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
+| `size`                      | `"sm" \| "md" \| "lg"`                            | `"md"`      | `docs/foundations.md` §2.                                                                                        |
+| `variant`                   | `"simple" \| "outlined" \| "filled" \| "regular"` | `"simple"`  | A field's own ladder. See below.                                                                                 |
+| `tone`                      | any of the seven tones                            | `"neutral"` | Advisory intent. `invalid` overrides it.                                                                         |
+| `disabled`                  | `boolean`                                         | `false`     | Native `disabled`: out of the tab order, not submitted.                                                          |
+| `readOnly`                  | `boolean`                                         | `false`     | Native `readonly`: still focusable, still submitted.                                                             |
+| `required`                  | `boolean`                                         | `false`     | Native `required` + a hidden "Required" in the label.                                                            |
+| `fullWidth`                 | `boolean`                                         | `false`     | The only layout-affecting prop, as on every control.                                                             |
+| `multiline`                 | `boolean`                                         | `false`     | Renders a `<textarea>`; `type` is dropped.                                                                       |
+| `rows`                      | `number`                                          | browser     | Textarea only. A fixed height.                                                                                   |
+| `minRows` / `maxRows`       | `number`                                          | —           | Textarea only. Either one turns auto-sizing on.                                                                  |
+| `reserveHelperSpace`        | `boolean`                                         | `false`     | Keeps the helper row's height with no `helperText`.                                                              |
+| `startAdornment`            | `ReactNode`                                       | —           | Decorative, `aria-hidden`.                                                                                       |
+| `endAdornment`              | `ReactNode`                                       | —           | Decorative, `aria-hidden`.                                                                                       |
+| `startAction` / `endAction` | `ReactNode`                                       | —           | Interactive (a clear button); stays in the a11y tree.                                                            |
+| `classNames` / `slotProps`  | per part                                          | —           | root, label, control, input, helper, start/endAdornment.                                                         |
+| `value`                     | `string`                                          | —           | Controlled value.                                                                                                |
+| `defaultValue`              | `string`                                          | `""`        | Uncontrolled initial value.                                                                                      |
+| `onValueChange`             | `(value: string) => void`                         | —           | Every keystroke.                                                                                                 |
+| `type`                      | `TextboxType`                                     | `"text"`    | Text types plus `date`, `time`, `datetime-local`, `month`, `week`, `color`.                                      |
+| `ref`                       | `Ref<TextboxElement>`                             | —           | The `<input>`, or the `<textarea>` when `multiline`.                                                             |
+| `className`                 | `string`                                          | —           | Always merged onto the **root**, never the input.                                                                |
+| `messages`                  | `Messages`                                        | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.            |
 
 Everything else in `InputHTMLAttributes` is forwarded to the text entry element, so
 `name`, `form`, `placeholder`, `autoComplete`, `maxLength`, `inputMode`, `enterKeyHint` and
@@ -320,7 +322,7 @@ plain text field.
 Auto-sizing sets `data-autosize` on the root; a reserved, empty helper row carries
 `data-reserved`. Interactive slots render in `.uir-textbox__action--start` / `--end`.
 
-State attributes on the root: `data-size`, `data-variant`, `data-tone`, `data-invalid`,
+State attributes on the root: `data-size`, `data-status`, `data-variant`, `data-tone`, `data-invalid`,
 `data-disabled`, `data-readonly`, `data-full-width`, `data-multiline`, `data-populated`,
 `data-has-start-adornment`.
 
@@ -373,6 +375,7 @@ The offset is the library-wide `--uir-focus-ring-offset`, the same value `Button
 
 ## Accessibility
 
+- A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.
 - Renders a real `<input>`/`<textarea>`, so form participation, constraint validation,
   focus order, IME composition, autofill and the browser's own password manager all work
   without this component implementing them.
@@ -415,11 +418,6 @@ Recorded rather than worked around, per `AGENTS.md` section 7.
 
 ### Limitations of the floating label
 
-- **A native `form.reset()` is not observed.** `data-populated` is derived from React's value, and a
-  `reset()` restores the DOM value without going through React, so the label can stay floated over a field
-  the browser has just emptied. A `reset` listener would fix it and would also be a second source of truth
-  arriving after the fact, so it is recorded rather than added. Resetting through React (`value` back to
-  `""`) updates the label correctly.
 - **The floated label's line box intersects the input's.** Measured, the label's line box ends 8.6px below
   the control's top edge while the input's begins 7.2px below it, so the two boxes overlap by ~1.4px. The
   glyphs inside them do not: the label's descenders fall at roughly +6.9px and the input's ascenders rise at

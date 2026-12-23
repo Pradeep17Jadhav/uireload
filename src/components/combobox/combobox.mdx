@@ -13,7 +13,7 @@ A text input that filters a list of options, for autocomplete, typeahead search,
 
 ## Usage
 
-Pass the candidates through `options` and control the selection with `value` and `defaultValue` (or leave them unset for uncontrolled use). `null` means nothing is selected, and `onChange` receives the chosen option or `null` when the value is cleared. The text in the input can be controlled separately with `inputValue` and `onInputChange`; the change reason is one of `input`, `select`, `clear` or `reset`.
+Pass the candidates through `options` and control the selection with `value` and `defaultValue` (or leave them unset for uncontrolled use). `null` means nothing is selected, and `onValueChange` receives the chosen option or `null` when the value is cleared. The text in the input can be controlled separately with `inputValue` and `onInputChange`; the change reason is one of `input`, `select`, `clear` or `reset`.
 
 The default option shape is `ComboboxOption`, with `value`, `label`, optional `disabled` and optional `description`. For your own objects, provide `getOptionLabel` (defaults to `option.label`), `getOptionKey` (defaults to `option.value`), `getOptionDisabled` (defaults to `option.disabled`) and `isOptionEqualToValue` (defaults to key equality).
 
@@ -109,6 +109,7 @@ Component tokens are read, never declared, so they can be set on any ancestor or
 
 ## Accessibility
 
+- `status` says something about a value that is not wrong: `warning`, `success` or `info`. It shows an icon and says the word, so the colour is never the only sign. `invalid` goes before it.
 - The input has `role="combobox"`, `aria-expanded`, `aria-controls` and `aria-activedescendant`; options have `aria-selected` and `aria-disabled`.
 - The clear and toggle buttons have localised accessible names and are kept out of the tab order, because every action they offer is available on the keyboard already.
 - Selection is shown by font weight and an inline-start bar, not by colour alone.

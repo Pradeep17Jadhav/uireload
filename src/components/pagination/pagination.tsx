@@ -10,8 +10,8 @@
  */
 
 import { forwardRef, useMemo } from "react";
-import { composeHandlers, cx, useDefaultProps } from "../../internal";
-import { formatMessage, resolveMessage, BASE_MESSAGES } from "../../i18n";
+import { composeHandlers, cx, useDefaultProps, useTranslator } from "../../internal";
+import { formatMessage } from "../../i18n";
 
 /*
  * NOTE: this file deliberately does NOT import "./pagination.css".
@@ -62,17 +62,18 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       size = "md",
       disabled = false,
       classNames,
+      messages,
       className,
       style,
       ...rest
     } = props;
+    const t = useTranslator(messages);
 
-    const noun = pageLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.page");
-    const prevName =
-      previousLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.previousPage");
-    const nextName = nextLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.nextPage");
-    const firstName = firstLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.firstPage");
-    const lastName = lastLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.lastPage");
+    const noun = pageLabel ?? t("common.page");
+    const prevName = previousLabel ?? t("common.previousPage");
+    const nextName = nextLabel ?? t("common.nextPage");
+    const firstName = firstLabel ?? t("common.firstPage");
+    const lastName = lastLabel ?? t("common.lastPage");
 
     /*
      * The page is clamped before anything else.
@@ -276,13 +277,10 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             word order is not the same, so a template with a `{total}` placeholder is the only form a
             translator can work with.
            */}
-            {formatMessage(
-              `${noun} {current} ${resolveMessage(undefined, BASE_MESSAGES, "common.of")}`,
-              {
-                current: current + 1,
-                total: pageCount,
-              }
-            )}
+            {formatMessage(`${noun} {current} ${t("common.of")}`, {
+              current: current + 1,
+              total: pageCount,
+            })}
           </span>
         ) : null}
       </nav>

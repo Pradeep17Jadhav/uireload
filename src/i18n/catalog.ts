@@ -1,19 +1,10 @@
 /**
  * Message interpolation.
  *
- * This is the whole i18n design, deliberately. There is no provider, no context
- * and no runtime dependency on a translation library, because:
- *
- * 1. Components must be usable with zero setup. A required `<I18nProvider>` makes
- *    the first component unusable until the consumer configures something.
- * 2. Nested providers create hydration mismatches when a locale differs between
- *    server and client render.
- * 3. A component that takes its own `messages` prop is trivially testable and
- *    trivially composable; a component that reaches into ambient context is not.
- *
- * The trade-off, stated plainly: consumers pass `messages` per component instance.
- * That is more typing, and it buys full control over SSR, per-route locales,
- * partial translation, and zero provider-ordering constraints.
+ * There is no dependency on a translation library. Strings come from a component's `messages` prop, then
+ * from the `messages` of `UIReloadConfigProvider`, then from the English base catalog, for each string by
+ * itself. So a partial catalog is always valid, and nothing has to be set up before the first component
+ * works.
  */
 
 /**
@@ -23,6 +14,17 @@
  * or spread. Values are plain strings: a component may safely split a message
  * across multiple DOM text nodes (needed for placeholders), which keeps each
  * fragment addressable and translatable in isolation.
+ *
+ * A message about a number can have one text for each plural form of the language. The form is one that
+ * `Intl.PluralRules` knows (`zero`, `one`, `two`, `few`, `many`), after a `#`:
+ *
+ * ```ts
+ * {
+ *   "dataTable.selected#one": "Zaznaczono {count} wiersz",
+ *   "dataTable.selected#few": "Zaznaczono {count} wiersze",
+ *   "dataTable.selected": "Zaznaczono {count} wierszy",
+ * }
+ * ```
  */
 export interface Messages {
   readonly [key: string]: string;

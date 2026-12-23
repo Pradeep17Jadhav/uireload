@@ -1,0 +1,26 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Getting started/Accessibility" />
+
+# Accessibility
+
+Components follow the patterns of the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/) for roles, keyboard use and focus.
+
+## What you get
+
+- **Keyboard:** everything that works with a pointer works with a keyboard, with a visible focus ring. Each component's page lists its keys.
+- **Labels:** labels, titles and helper text are connected to their control without an `id` from you.
+- **Focus:** dialogs and modal drawers keep focus inside, and give it back when they close.
+- **Announcements:** changes elsewhere on the page, such as toasts and result counts, are read out.
+- **Reduced motion:** animations almost disappear for people who ask their system for less motion.
+- **Contrast:** there is a high-contrast scheme, and Windows High Contrast Mode is supported.
+
+## What is up to you
+
+- Give every field a `label`, and every icon-only button a name.
+- Check your own colors. `contrastRatio(a, b)` gives the contrast between two of them.
+- Do not let color be the only sign of something. Add text or an icon.
+
+## Known limits
+
+Components are checked with automated tools and keyboard tests. Screen readers are not part of the automated tests, so try your important pages with one.

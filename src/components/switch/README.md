@@ -13,20 +13,21 @@ Keyboard and semantics follow the WAI-ARIA APG Switch pattern, which a native
 
 ## Props
 
-| Prop              | Type                         | Default     | Notes                                    |
-| ----------------- | ---------------------------- | ----------- | ---------------------------------------- |
-| `label`           | `ReactNode`                  | —           | Visible `<label for>`.                   |
-| `checked`         | `boolean`                    | —           | Controlled state.                        |
-| `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled initial state.              |
-| `onCheckedChange` | `(checked: boolean) => void` | —           | Every change.                            |
-| `disabled`        | `boolean`                    | `false`     | Native `disabled`.                       |
-| `readOnly`        | `never`                      | —           | Not implemented. See the gap below.      |
-| `required`        | `boolean`                    | `false`     | Native `required` + a hidden "Required". |
-| `size`            | `"sm" \| "md" \| "lg"`       | `"md"`      | `docs/foundations.md` §2.                |
-| `tone`            | `Tone`                       | `"primary"` | The colour of the track when on.         |
-| `labelPosition`   | `"end" \| "start"`           | `"end"`     | Logical, so it mirrors in RTL.           |
-| `ref`             | `Ref<HTMLInputElement>`      | —           | The `<input>`.                           |
-| `className`       | `string`                     | —           | Always merged onto the **root**.         |
+| Prop              | Type                         | Default     | Notes                                                                                                 |
+| ----------------- | ---------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `label`           | `ReactNode`                  | —           | Visible `<label for>`.                                                                                |
+| `checked`         | `boolean`                    | —           | Controlled state.                                                                                     |
+| `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled initial state.                                                                           |
+| `onCheckedChange` | `(checked: boolean) => void` | —           | Every change.                                                                                         |
+| `disabled`        | `boolean`                    | `false`     | Native `disabled`.                                                                                    |
+| `readOnly`        | `never`                      | —           | Not implemented. See the gap below.                                                                   |
+| `required`        | `boolean`                    | `false`     | Native `required` + a hidden "Required".                                                              |
+| `size`            | `"sm" \| "md" \| "lg"`       | `"md"`      | `docs/foundations.md` §2.                                                                             |
+| `tone`            | `Tone`                       | `"primary"` | The colour of the track when on.                                                                      |
+| `labelPosition`   | `"end" \| "start"`           | `"end"`     | Logical, so it mirrors in RTL.                                                                        |
+| `ref`             | `Ref<HTMLInputElement>`      | —           | The `<input>`.                                                                                        |
+| `className`       | `string`                     | —           | Always merged onto the **root**.                                                                      |
+| `messages`        | `Messages`                   | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 Native `InputHTMLAttributes` are forwarded to the `<input>`, so `name`, `form`, `value` and
 every `on*` handler behave as on a bare checkbox.

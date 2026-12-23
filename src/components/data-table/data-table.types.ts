@@ -24,6 +24,8 @@ export interface DataTableColumn<Row = unknown> {
   value?: ((row: Row) => DataTableValue) | undefined;
   /** Draws the cell. The value as text by default. */
   cell?: ((row: Row, index: number) => ReactNode) | undefined;
+  /** What the column is called, for the handle that moves it, when `header` is not text. Its `id` by default. */
+  textValue?: string | undefined;
   /** Lets the user sort by this column. @default false */
   sortable?: boolean | undefined;
   /** Compares two rows, ascending. By value when left out: numbers, dates and text each in their own way. */
@@ -42,7 +44,10 @@ export interface DataTableColumn<Row = unknown> {
   rowHeader?: boolean | undefined;
   /** A total under the column. A function gets every row, not only the page. */
   footer?: ReactNode | ((rows: readonly Row[]) => ReactNode) | undefined;
-  /** Hides the column when the table itself is narrower than this breakpoint. */
+  /**
+   * Takes the column out of the table when the table itself is narrower than this breakpoint. With
+   * `narrowColumns="below"` its values go under the row.
+   */
   hideBelow?: "sm" | "md" | "lg" | undefined;
 }
 
@@ -60,6 +65,7 @@ export type DataTablePart =
   | "head"
   | "row"
   | "cell"
+  | "below"
   | "detail"
   | "empty"
   | "footer"
@@ -148,6 +154,24 @@ export interface DataTableOwnProps<Row = unknown> {
   /** Extra props for a row, such as a `className` or a `data-*` attribute. */
   getRowProps?: ((row: Row, index: number) => HTMLAttributes<HTMLTableRowElement>) | undefined;
 
+  /**
+   * What happens to columns with `hideBelow` when the table is too narrow for them. `hide` leaves them out,
+   * and `below` shows their values under the row, each with its heading.
+   *
+   * @default "hide"
+   */
+  narrowColumns?: "hide" | "below" | undefined;
+  /**
+   * Adds a handle to each row, to drag it or to move it with the arrow keys. Called with the ids of all
+   * `rows` in their new order. The handles rest while the table is sorted, because a row has no place of its
+   * own then.
+   */
+  onRowsReorder?: ((ids: string[]) => void) | undefined;
+  /**
+   * Adds a handle to each heading, to drag the column or to move it with the arrow keys. Called with the ids
+   * of all `columns` in their new order.
+   */
+  onColumnsReorder?: ((ids: string[]) => void) | undefined;
   /** Ids of columns to leave out, for a column picker of your own. */
   hiddenColumns?: readonly string[] | undefined;
   /** Height of the rows. @default "md" */

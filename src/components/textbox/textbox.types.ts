@@ -5,8 +5,9 @@
  */
 
 import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
-import type { Size, Tone } from "../../foundations";
+import type { Size, Tone, FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
+import type { Messages } from "../../i18n";
 
 /**
  * How the field's box is drawn, and whether its label is integrated into it.
@@ -128,6 +129,12 @@ export interface TextboxOwnProps {
   invalid?: boolean | undefined;
 
   /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
+
+  /**
    * Size.
    *
    * @default "md"
@@ -235,6 +242,9 @@ export interface TextboxOwnProps {
 
   /** Interactive content before the text entry area. Same rules as {@link endAction}. */
   startAction?: ReactNode | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per part. */
   classNames?: PartClassNames<TextboxPart> | undefined;

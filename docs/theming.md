@@ -310,6 +310,13 @@ Tokens collapse to near-zero under `prefers-reduced-motion`:
 
 Opt back in per subtree by overriding `--uir-duration`.
 
+**Moving things yourself.** `Transition` shows and hides anything with an effect, and `TransitionGroup` does it for the
+items of a list. Both use these tokens, so a theme with other durations or curves changes them too, and both stand still
+for people who asked for less motion.
+
+**The mark of a selection** glides to the new choice in `TabBar`, `ToggleButtonGroup`, `SideNav`, `Navbar`, `BottomNav`
+and `TableOfContents`. It takes `--uir-duration-slow` and `--uir-easing-emphasized`.
+
 ## Forced colors
 
 Under `forced-colors: active`, decorative colors are replaced with system colors

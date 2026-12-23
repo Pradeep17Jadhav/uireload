@@ -17,13 +17,15 @@ import {
   isRenderable,
   Portal,
   statusGlyph,
-  translator,
+  useTranslator,
   useDefaultProps,
   type Translate,
 } from "../../internal";
 import type { PartClassNames } from "../../types";
 import { Spinner } from "../spinner";
 import { close, serverSnapshot, snapshot, subscribe } from "./toast";
+import { announce } from "../../announce";
+import { topModalNode } from "../../internal/layers";
 import type { ToastCloseReason, ToasterPart, ToasterProps, ToastRecord } from "./toaster.types";
 
 /* People need this long to notice, read and reach a message. */
@@ -76,7 +78,7 @@ export const Toaster = forwardRef<HTMLElement, ToasterProps>(function Toaster(in
     onBlur,
     ...rest
   } = useDefaultProps("Toaster", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
 
   const all = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const shown = all.filter((entry) => entry.toasterId === toasterId).slice(0, Math.max(1, max));
@@ -125,6 +127,25 @@ export const Toaster = forwardRef<HTMLElement, ToasterProps>(function Toaster(in
     }
     close(id, reason);
   }, []);
+
+  /* An open dialog is all that a screen reader looks at, and this list is outside it. */
+  const told = useRef(new Set<string>());
+  useEffect(() => {
+    const modal = topModalNode();
+    const now = new Set(shown.map((entry) => `${entry.id} ${entry.version}`));
+    for (const entry of shown) {
+      if (told.current.has(`${entry.id} ${entry.version}`)) continue;
+      const node = Array.from(
+        rootRef.current?.querySelectorAll<HTMLElement>("[data-id]") ?? []
+      ).find((item) => item.dataset["id"] === entry.id);
+      if (modal !== null && node !== undefined && !modal.contains(node)) {
+        /* The message and the description, without the names of the buttons. */
+        const copy = node.querySelector(".uir-toaster__copy")?.children ?? [];
+        announce(Array.from(copy, (part) => part.textContent).join(". "));
+      }
+    }
+    told.current = now;
+  });
 
   const empty = shown.length === 0;
   useEffect(() => {

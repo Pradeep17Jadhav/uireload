@@ -1,3 +1,4 @@
+import { isValidElement } from "react";
 import type { Preview } from "@storybook/react";
 /**
  * The published stylesheet, assembled by `scripts/bundle-css.mjs`.
@@ -14,7 +15,10 @@ import type { Preview } from "@storybook/react";
  * - `npm run storybook` runs `build:css` first, so this is never stale.
  */
 import "../dist/index.css";
+import { create } from "@storybook/theming";
+import { applyMotion, savedMotion, type Motion } from "./motion";
 import { presetCss, type PresetName } from "./presets";
+import { dark, light, savedScheme } from "./theme";
 
 /*
  * The two library stylesheets are imported here so every story gets tokens and base
@@ -36,8 +40,35 @@ type Direction = "ltr" | "rtl";
 type Scheme = "light" | "dark" | "high-contrast";
 type Density = "compact" | "comfortable";
 
+interface NamedType {
+  displayName?: string;
+  name?: string;
+  render?: { name?: string };
+}
+
+function elementName(element: { type: string | NamedType }): string {
+  const { type } = element;
+  if (typeof type === "string") return type;
+  // The bundler may add a number to a function's own name: QRCode2.
+  const own = type.render?.name || type.name || "Component";
+  return type.displayName ?? own.replace(/\d+$/, "");
+}
+
+/**
+ * Leaves a prop out of "Show code" when a list or object in it holds elements made while rendering. The
+ * printer follows those into React's own data and never comes back, which freezes the tab.
+ */
+function printable(value: unknown, seen = new Set<unknown>()): boolean {
+  if (typeof value !== "object" || value === null || seen.has(value)) return true;
+  seen.add(value);
+  if (isValidElement(value)) return (value as { _owner?: unknown })._owner == null;
+  if (!Array.isArray(value) && Object.getPrototypeOf(value) !== Object.prototype) return true;
+  return Object.values(value).every((item) => printable(item, seen));
+}
+
 const preview: Preview = {
   parameters: {
+    docs: { theme: create(savedScheme() === "dark" ? dark : light) },
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -52,14 +83,72 @@ const preview: Preview = {
         rules: [{ id: "region", enabled: false }],
       },
     },
+    /*
+     * The names in "Show code". Storybook takes them from the docs it generates at the start, so a
+     * component added while it runs would read `<React.ForwardRef>`.
+     */
+    jsx: {
+      displayName: elementName,
+      // An element by itself is printed properly.
+      filterProps: (value: unknown) =>
+        value !== undefined && (isValidElement(value) || printable(value)),
+    },
     options: {
       storySort: {
-        order: ["Introduction", "Foundations", "Components", "Secondary components"],
+        // Read from this file without running it, so it has to be written out. The sections are those of
+        // `groups.ts`.
+        order: [
+          "Getting started",
+          [
+            "Overview",
+            "Changelog",
+            "Installation",
+            "Usage",
+            "Theming",
+            "Color schemes",
+            "Customizing",
+            "Accessibility",
+            "Right-to-left",
+            "Translations",
+            "AI agents",
+            "Browser support",
+          ],
+          "Components",
+          [
+            "Overview",
+            "Actions",
+            "Forms",
+            "Dates",
+            "Overlays",
+            "Display",
+            "Data and layout",
+            "Navigation",
+            "Other",
+          ],
+          "Secondary components",
+          ["Blocks for apps", "Blocks for data", "Blocks for sites", "Other"],
+          "Icons",
+        ],
       },
     },
   },
 
+  // Examples open in the scheme chosen on the website, or else that of the system.
+  initialGlobals: { scheme: savedScheme(), motion: savedMotion() },
+
   globalTypes: {
+    motion: {
+      description: "Motion: what the system asks for, or always on or off",
+      toolbar: {
+        icon: "lightning",
+        items: [
+          { value: "system", title: "Motion: as the system" },
+          { value: "full", title: "Motion: on" },
+          { value: "reduced", title: "Motion: reduced" },
+        ],
+        dynamicTitle: true,
+      },
+    },
     theme: {
       description: "Theme preset: the library default, or a migrated application's look",
       defaultValue: "default",
@@ -87,7 +176,6 @@ const preview: Preview = {
     },
     scheme: {
       description: "Color scheme",
-      defaultValue: "light",
       toolbar: {
         icon: "circlehollow",
         items: [
@@ -133,9 +221,13 @@ const preview: Preview = {
 
       applyGlobals(scheme, density);
       applyPreset(theme);
+      const motion = (context.globals.motion ?? "system") as Motion;
+      applyMotion(motion);
 
       return (
         <div
+          // Drawn again for components that asked about motion from JavaScript.
+          key={motion}
           dir={direction}
           style={{
             minHeight: "100%",

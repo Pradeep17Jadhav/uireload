@@ -14,6 +14,8 @@ import {
   toISOMonth,
   useControllableState,
   useDefaultProps,
+  useLocale,
+  useTranslator,
 } from "../../internal";
 import type { CalendarProps } from "./calendar.types";
 
@@ -30,7 +32,7 @@ import type { CalendarProps } from "./calendar.types";
  * ```tsx
  * import { Calendar } from "uireload/components/calendar";
  *
- * <Calendar defaultValue="2026-03-15" onChange={(date) => console.log(date)} />;
+ * <Calendar defaultValue="2026-03-15" onValueChange={(date) => console.log(date)} />;
  * ```
  */
 export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(inProps, ref) {
@@ -38,11 +40,13 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     value: valueProp,
     defaultValue = null,
     onChange,
+    onValueChange,
     granularity = "day",
     min,
     max,
     shouldDisableDate,
-    locale,
+    locale: localeProp,
+    messages,
     weekStartsOn,
     openTo,
     showOutsideDays = true,
@@ -50,11 +54,17 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     className,
     ...rest
   } = useDefaultProps("Calendar", inProps);
+  const locale = useLocale(localeProp);
+  const t = useTranslator(messages, locale);
 
   const [value, setValue] = useControllableState<string | null>({
     value: valueProp,
     defaultValue,
-    onChange: onChange as ((value: string | null) => void) | undefined,
+    onChange: (next) => {
+      if (next === null) return;
+      onValueChange?.(next);
+      onChange?.(next);
+    },
   });
 
   const isDisabled = useCallback(
@@ -65,6 +75,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
   return (
     <CalendarPanel
       {...rest}
+      t={t}
       panelRef={ref}
       className={className}
       mode={granularity === "month" ? "month" : "date"}

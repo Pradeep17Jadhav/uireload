@@ -1,0 +1,58 @@
+/* ConfirmPopover. The surface is `Popover`; this lays out the question and its buttons. */
+@layer uireload.components {
+  .uir-confirm-popover.uir-popover {
+    max-inline-size: min(var(--uir-confirm-popover-width, var(--uir-size-md)), 100%);
+  }
+
+  /* It holds the focus only while its buttons wait. */
+  .uir-confirm-popover.uir-popover:focus {
+    outline: none;
+  }
+
+  .uir-confirm-popover__body {
+    align-items: flex-start;
+    display: flex;
+    gap: var(--uir-space-10);
+  }
+
+  .uir-confirm-popover__icon {
+    color: var(--uir-tone-text);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-confirm-popover-icon-size, var(--uir-icon-size-md));
+    padding-block-start: var(--uir-space-1);
+  }
+
+  .uir-confirm-popover__copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--uir-space-4);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-confirm-popover .uir-confirm-popover__title.uir-text {
+    margin: 0;
+  }
+
+  .uir-confirm-popover__content {
+    padding-block-start: var(--uir-space-4);
+  }
+
+  .uir-confirm-popover .uir-confirm-popover__error.uir-text {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-confirm-popover__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    justify-content: flex-end;
+    padding-block-start: var(--uir-space-12);
+  }
+
+  .uir-confirm-popover__actions[data-align="fill"] > * {
+    flex: 1 1 0;
+  }
+}

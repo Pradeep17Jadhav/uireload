@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  composeRefs,
   cx,
   glyph,
   idPart,
@@ -18,7 +19,8 @@ import {
   partProps,
   Portal,
   readDirection,
-  translator,
+  useSlidingMark,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useSafeId,
@@ -134,7 +136,7 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
     style,
     ...rest
   } = useDefaultProps("SideNav", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
   const id = useSafeId("uir-side-nav");
 
   const [collapsed, setCollapsed] = useControllableState<boolean>({
@@ -159,6 +161,13 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
   });
 
   /* Going to a page inside a closed parent opens the parent, so the current item is never hidden. */
+  const navRef = useRef<HTMLElement | null>(null);
+  useSlidingMark({
+    container: navRef,
+    selector: "[data-current]",
+    pseudo: "::before",
+    current,
+  });
   const lastCurrent = useRef(current);
   useEffect(() => {
     if (lastCurrent.current === current) return;
@@ -462,7 +471,7 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
       {...rest}
       {...partProps("root", "uir-side-nav", classNames, slotProps, className)}
       style={{ ...slotProps?.root?.style, ...style }}
-      ref={ref}
+      ref={composeRefs(navRef, ref)}
       data-collapsed={collapsed ? "" : undefined}
       data-variant={variant}
       data-tone={tone}

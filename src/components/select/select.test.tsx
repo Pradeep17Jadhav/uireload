@@ -234,7 +234,13 @@ describe("Select: value", () => {
       const [value, setValue] = useState("");
       return (
         <>
-          <Select id="status" label="Status" options={OPTIONS} value={value} onChange={setValue} />
+          <Select
+            id="status"
+            label="Status"
+            options={OPTIONS}
+            value={value}
+            onValueChange={setValue}
+          />
           <output>{value}</output>
         </>
       );
@@ -847,7 +853,14 @@ describe("Select: multiple, rich content and slots", () => {
   it("toggles several values, keeps the list open and reports arrays", async () => {
     const onChange = vi.fn();
     render(
-      <Select id="m" label="Letters" multiple options={LIST} onChange={onChange} name="letters" />
+      <Select
+        id="m"
+        label="Letters"
+        multiple
+        options={LIST}
+        onValueChange={onChange}
+        name="letters"
+      />
     );
     await userEvent.click(screen.getByRole("button", { name: /Letters/ }));
     const listbox = screen.getByRole("listbox");

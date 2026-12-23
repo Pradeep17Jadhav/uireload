@@ -299,4 +299,36 @@
       outline: var(--uir-border-width) solid CanvasText;
     }
   }
+
+  /* ---- Status ---- */
+
+  .uir-combobox[data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  .uir-combobox[data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  .uir-combobox[data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+
+  .uir-combobox[data-status] .uir-combobox__control {
+    border-color: var(--_status);
+  }
+
+  .uir-combobox[data-status] .uir-combobox__control:focus-within {
+    border-color: var(--_status);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--_status) 22%, transparent);
+  }
+
+  .uir-combobox[data-status] .uir-combobox__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
 }

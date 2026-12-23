@@ -1,0 +1,144 @@
+/* QRCode. Its colours are props and not tokens, because a scanner needs a dark code on a light ground. */
+@layer uireload.components {
+  .uir-qr-code {
+    --_size: var(--uir-qr-code-size, var(--uir-size-xs));
+
+    align-items: center;
+    display: inline-flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-8);
+    inline-size: var(--_size);
+    max-inline-size: 100%;
+  }
+
+  .uir-qr-code[data-size="sm"] {
+    --_size: var(--uir-qr-code-size, calc(var(--uir-space-64) * 2));
+  }
+
+  .uir-qr-code[data-size="lg"] {
+    --_size: var(--uir-qr-code-size, var(--uir-size-sm));
+  }
+
+  .uir-qr-code__frame {
+    aspect-ratio: 1;
+    border-radius: var(--uir-qr-code-radius, var(--uir-radius-md));
+    box-sizing: border-box;
+    forced-color-adjust: none;
+    inline-size: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .uir-qr-code[data-bordered] .uir-qr-code__frame {
+    box-shadow: 0 0 0 var(--uir-border-width) var(--uir-qr-code-border, var(--uir-border));
+  }
+
+  .uir-qr-code__code {
+    block-size: 100%;
+    display: block;
+    inline-size: 100%;
+    transition:
+      filter var(--uir-duration-slow) var(--uir-easing),
+      opacity var(--uir-duration-slow) var(--uir-easing);
+  }
+
+  .uir-qr-code:not([data-status="active"]) :is(.uir-qr-code__code, .uir-qr-code__logo) {
+    filter: blur(var(--uir-space-3));
+    opacity: 0.25; /* uir-allow-literal: too pale to be scanned */
+  }
+
+  .uir-qr-code__logo {
+    align-items: center;
+    aspect-ratio: 1;
+    border-radius: var(--uir-qr-code-logo-radius, var(--uir-radius-sm));
+    display: flex;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    justify-content: center;
+    overflow: hidden;
+    position: absolute;
+    translate: -50% -50%;
+  }
+
+  .uir-qr-code__logo:dir(rtl) {
+    translate: 50% -50%;
+  }
+
+  .uir-qr-code__logo > * {
+    block-size: 100%;
+    inline-size: 100%;
+    object-fit: contain;
+  }
+
+  .uir-qr-code__cover {
+    align-items: center;
+    animation: uir-qr-code-in var(--uir-duration-slow) var(--uir-easing);
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-space-10);
+    inset: 0;
+    justify-content: center;
+    padding: var(--uir-space-12);
+    position: absolute;
+    text-align: center;
+  }
+
+  @keyframes uir-qr-code-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* On a card of the theme, because what is behind it is light in dark mode too. */
+  .uir-qr-code__word {
+    background-color: var(--uir-surface-raised);
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-snug);
+    padding: var(--uir-space-4) var(--uir-space-8);
+  }
+
+  .uir-qr-code__scanned {
+    align-items: center;
+    animation: uir-qr-code-pop var(--uir-duration-slow) var(--uir-easing-emphasized);
+    background-color: var(--uir-success);
+    block-size: var(--uir-space-40);
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-success-contrast);
+    display: inline-flex;
+    font-size: var(--uir-icon-size-lg);
+    inline-size: var(--uir-space-40);
+    justify-content: center;
+  }
+
+  @keyframes uir-qr-code-pop {
+    from {
+      scale: 0;
+    }
+  }
+
+  .uir-qr-code__problem {
+    align-items: center;
+    background-color: var(--uir-danger-soft);
+    block-size: 100%;
+    box-sizing: border-box;
+    color: var(--uir-danger-on-soft);
+    display: flex;
+    font-size: var(--uir-control-font-size-sm);
+    line-height: var(--uir-line-height-snug);
+    padding: var(--uir-space-16);
+    text-align: center;
+  }
+
+  .uir-qr-code__caption {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-sm);
+    line-height: var(--uir-line-height-snug);
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+}

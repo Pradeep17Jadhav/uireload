@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode, Ref } from "react";
 import type { Messages } from "../../i18n";
-import type { Size, Tone } from "../../foundations";
+import type { Size, Tone, FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
 
 /** Inner parts of a number field, for `classNames` and `slotProps`. */
@@ -60,6 +60,11 @@ export interface NumberFieldOwnProps {
   helperText?: ReactNode | undefined;
   /** Marks the field as having a problem. @default false */
   invalid?: boolean | undefined;
+  /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
   /** Decorative content before the number, such as an icon. */
   startAdornment?: ReactNode | undefined;
   /** Decorative content after the number, such as a unit. */

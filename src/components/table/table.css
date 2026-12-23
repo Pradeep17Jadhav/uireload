@@ -117,7 +117,8 @@
     background-color: var(--_row);
   }
 
-  .uir-table[data-striped] .uir-table__body .uir-table__row:nth-child(even) {
+  .uir-table[data-striped] .uir-table__body .uir-table__row:nth-child(even),
+  .uir-table__row[data-stripe] {
     --_row: var(--uir-table-stripe, color-mix(in srgb, var(--uir-neutral-wash) 45%, transparent));
   }
 

@@ -3,7 +3,7 @@
  */
 
 import { forwardRef } from "react";
-import { cx, isRenderable, translator, useDefaultProps } from "../../internal";
+import { cx, isRenderable, useTranslator, useDefaultProps } from "../../internal";
 import { Avatar } from "../avatar";
 import { List, ListItem } from "../list";
 import { Text } from "../text";
@@ -46,7 +46,7 @@ export const Timeline = forwardRef<HTMLElement, TimelineProps>(function Timeline
     classNames,
     ...rest
   } = useDefaultProps("Timeline", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
 
   return (
     <List

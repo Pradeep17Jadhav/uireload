@@ -9,7 +9,7 @@ import {
   composeRefs,
   cx,
   glyph,
-  translator,
+  useTranslator,
   useDefaultProps,
   type GlyphName,
 } from "../../internal";
@@ -63,7 +63,7 @@ export const ThemeSwitch = forwardRef<HTMLElement, ThemeSwitchProps>(
       onClick,
       ...rest
     } = useDefaultProps("ThemeSwitch", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const { preference, scheme, setPreference } = useColorScheme({ storageKey });
     const [open, setOpen] = useState(false);
     const buttonRef = useRef<HTMLElement>(null);

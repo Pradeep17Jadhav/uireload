@@ -19,8 +19,7 @@
  */
 
 import { forwardRef, type MouseEvent } from "react";
-import { cx, composeHandlers, useControllableState } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
+import { cx, composeHandlers, useControllableState, useTranslator } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./example.css".
@@ -66,10 +65,12 @@ export const Example = forwardRef<HTMLDivElement, ExampleProps>(function Example
     onOpenChange,
     onClick,
     children,
+    messages,
     ...rest
   },
   ref
 ) {
+  const t = useTranslator(messages);
   const [isOpen, setIsOpen] = useControllableState({
     value: open,
     defaultValue: defaultOpen,
@@ -96,7 +97,7 @@ export const Example = forwardRef<HTMLDivElement, ExampleProps>(function Example
       onClick={composeHandlers(handleClick, onClick)}
     >
       {children}
-      <span hidden>{resolveMessage(undefined, BASE_MESSAGES, "common.close")}</span>
+      <span hidden>{t("common.close")}</span>
     </div>
   );
 });

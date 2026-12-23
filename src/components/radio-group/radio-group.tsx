@@ -19,8 +19,9 @@ import {
   useDefaultProps,
   useFieldContext,
   useSafeId,
+  useFormReset,
+  useTranslator,
 } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
  * NOTE: this file deliberately does NOT import "./radio-group.css".
@@ -104,6 +105,7 @@ export function RadioGroup(inProps: RadioGroupProps) {
     helperText,
     clearable = false,
     classNames,
+    messages,
     className,
     style,
     ref,
@@ -111,6 +113,7 @@ export function RadioGroup(inProps: RadioGroupProps) {
     onChange,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
   // Always one: an option's label, the legend and the native grouping all hang on it.
   const generatedId = useSafeId("uir-radio-group");
@@ -132,13 +135,28 @@ export function RadioGroup(inProps: RadioGroupProps) {
    *    the selection.
    */
 
-  const [selected, setSelected] = useControllableState<string | null>({
+  const [selected, setSelected, resetSelected] = useControllableState<string | null>({
     value: valueProp,
     defaultValue: defaultValue ?? null,
     onChange: onValueChange,
   });
 
   const containerRef = useRef<HTMLDivElement>(null);
+  /*
+   * The browser puts each radio back to how it was first rendered, which a controlled group may have left
+   * long ago. Once it is done, a controlled group shows its value again.
+   */
+  useFormReset(containerRef, () => {
+    resetSelected();
+    queueMicrotask(() => {
+      if (valueProp === undefined) return;
+      containerRef.current
+        ?.querySelectorAll<HTMLInputElement>("input[data-uir-value]")
+        .forEach((input) => {
+          input.checked = input.dataset["uirValue"] === valueProp;
+        });
+    });
+  });
   const reachable = useMemo(() => selectable(options), [options]);
 
   /*
@@ -343,9 +361,7 @@ export function RadioGroup(inProps: RadioGroupProps) {
             <>
               {/* The symbol is decorative and the word is the signal, as on `Textbox`. */}
               <span aria-hidden="true"> *</span>
-              <span className="uir-visually-hidden">
-                {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
-              </span>
+              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
             </>
           ) : null}
         </legend>

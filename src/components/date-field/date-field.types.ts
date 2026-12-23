@@ -1,6 +1,7 @@
 import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
-import type { Size } from "../../foundations";
+import type { Size, FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
+import type { Messages } from "../../i18n";
 
 export type DateFieldPart =
   "root" | "label" | "control" | "input" | "button" | "helper" | "popup" | "calendar";
@@ -16,6 +17,8 @@ export interface DateFieldOwnProps {
    * Called with the new ISO value whenever a complete, valid, in-range date is typed or
    * picked, and with `null` when the field is emptied.
    */
+  onValueChange?: ((value: string | null) => void) | undefined;
+  /** The old name of `onValueChange`, which still works. @deprecated Use `onValueChange`. */
   onChange?: ((value: string | null) => void) | undefined;
   /**
    * Display and typing pattern: `DD`, `D`, `MM`, `M`, `MMM`, `MMMM`, `YYYY`, `YY`.
@@ -46,10 +49,17 @@ export interface DateFieldOwnProps {
   invalidDateText?: ReactNode | undefined;
   /** The value failed validation: danger colors and `aria-invalid`. Put the reason in `helperText`. @default false */
   invalid?: boolean | undefined;
+  /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
   /** Control size. @default "md" */
   size?: Size | undefined;
   /** Fills the width of the containing block. @default false */
   fullWidth?: boolean | undefined;
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
   /** Extra class names per inner part, next to the stable `uir-*__<part>` classes. */
   classNames?: PartClassNames<DateFieldPart> | undefined;
   /** Native attributes per inner part. */

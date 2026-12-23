@@ -29,7 +29,7 @@ export const Controlled: Story = {
     const [value, setValue] = useState<string | null>("2026-03-07");
     return (
       <div>
-        <Calendar {...args} value={value} onChange={setValue} />
+        <Calendar {...args} value={value} onValueChange={setValue} />
         <p>
           Selected: <code>{value}</code>
         </p>

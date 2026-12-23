@@ -1,0 +1,106 @@
+/* CopyButton. The two icons lie over each other, and one turns into the other. */
+@layer uireload.components {
+  .uir-copy-button__icon {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .uir-copy-button__icon > svg {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--uir-duration) var(--uir-easing),
+      scale var(--uir-duration-slow) var(--uir-easing-emphasized),
+      stroke-dashoffset var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  /* The tick is drawn from its start: the dash is as long as its line. */
+  .uir-copy-button__check {
+    opacity: 0;
+    scale: 0.6;
+    stroke-dasharray: var(--uir-space-24);
+    stroke-dashoffset: var(--uir-space-24);
+  }
+
+  .uir-copy-button[data-copied] .uir-copy-button__check {
+    opacity: 1;
+    scale: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .uir-copy-button[data-copied] .uir-copy-button__copy {
+    opacity: 0;
+    scale: 0.6;
+  }
+
+  .uir-copy-button__words {
+    display: inline-grid;
+  }
+
+  .uir-copy-button__words > span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition:
+      opacity var(--uir-duration) var(--uir-easing),
+      translate var(--uir-duration-slow) var(--uir-easing-emphasized);
+    translate: 0 var(--uir-space-6);
+  }
+
+  .uir-copy-button__words > [data-shown] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .uir-copy-button__room {
+    visibility: hidden;
+  }
+
+  /* ---- With the text --------------------------------------------------- */
+
+  .uir-copy-button__field {
+    align-items: center;
+    background-color: var(--uir-copy-button-fill, var(--uir-surface-sunken));
+    border: var(--uir-control-border-width) solid var(--uir-copy-button-border, var(--uir-border));
+    border-radius: var(--uir-copy-button-radius, var(--uir-control-radius));
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: inline-flex;
+    font-family: var(--uir-copy-button-font, var(--uir-font-family-mono));
+    font-size: var(--uir-control-font-size-sm);
+    gap: var(--uir-space-8);
+    max-inline-size: 100%;
+    min-block-size: var(--uir-control-height-md);
+    padding-inline: var(--uir-space-12) var(--uir-space-4);
+    vertical-align: middle;
+  }
+
+  .uir-copy-button__field[data-size="sm"] {
+    font-size: var(--uir-control-font-size-xs);
+    min-block-size: var(--uir-control-height-sm);
+    padding-inline: var(--uir-space-10) var(--uir-space-2);
+  }
+
+  .uir-copy-button__field[data-size="lg"] {
+    font-size: var(--uir-control-font-size-md);
+    min-block-size: var(--uir-control-height-lg);
+    padding-inline: var(--uir-space-16) var(--uir-space-6);
+  }
+
+  .uir-copy-button__field[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-copy-button__field[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  /* One press takes all of it, for people who copy by hand. */
+  .uir-copy-button__text {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    user-select: all;
+    white-space: nowrap;
+  }
+}

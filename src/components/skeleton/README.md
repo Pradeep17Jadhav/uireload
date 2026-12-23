@@ -9,16 +9,17 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop        | Type                                | Default     | Notes                                        |
-| ----------- | ----------------------------------- | ----------- | -------------------------------------------- |
-| `variant`   | `"text" \| "rounded" \| "circular"` | `"text"`    |                                              |
-| `lines`     | `number`                            | `1`         | `text` only. Clamped to at least 1.          |
-| `width`     | `number \| string`                  | —           | A number is pixels. A string passes through. |
-| `height`    | `number \| string`                  | —           |                                              |
-| `animate`   | `boolean`                           | `true`      |                                              |
-| `label`     | `string`                            | `"Loading"` | The region's accessible name.                |
-| `className` | `string`                            | —           |                                              |
-| `ref`       | `Ref<HTMLDivElement>`               | —           |                                              |
+| Prop        | Type                                | Default     | Notes                                                                                                 |
+| ----------- | ----------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `variant`   | `"text" \| "rounded" \| "circular"` | `"text"`    |                                                                                                       |
+| `lines`     | `number`                            | `1`         | `text` only. Clamped to at least 1.                                                                   |
+| `width`     | `number \| string`                  | —           | A number is pixels. A string passes through.                                                          |
+| `height`    | `number \| string`                  | —           |                                                                                                       |
+| `animate`   | `boolean`                           | `true`      |                                                                                                       |
+| `label`     | `string`                            | `"Loading"` | The region's accessible name.                                                                         |
+| `className` | `string`                            | —           |                                                                                                       |
+| `ref`       | `Ref<HTMLDivElement>`               | —           |                                                                                                       |
+| `messages`  | `Messages`                          | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 ## Nothing is announced, and that is the point
 

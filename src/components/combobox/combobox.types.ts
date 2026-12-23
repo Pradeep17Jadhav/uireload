@@ -1,6 +1,7 @@
 import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
-import type { Size } from "../../foundations";
+import type { Size, FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
+import type { Messages } from "../../i18n";
 
 /** The default option shape. Any object works with `getOptionLabel` / `getOptionKey`. */
 export interface ComboboxOption {
@@ -43,6 +44,8 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   /** Uncontrolled initial selection. */
   defaultValue?: T | null | undefined;
   /** Called with the new selection: an option, or `null` when cleared. */
+  onValueChange?: ((value: T | null) => void) | undefined;
+  /** The old name of `onValueChange`, which still works. @deprecated Use `onValueChange`. */
   onChange?: ((value: T | null) => void) | undefined;
   /** Controlled text in the input. */
   inputValue?: string | undefined;
@@ -89,6 +92,11 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   helperText?: ReactNode | undefined;
   /** The value failed validation: danger colors and `aria-invalid`. Put the reason in `helperText`. @default false */
   invalid?: boolean | undefined;
+  /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
   /** Control size. @default "md" */
   size?: Size | undefined;
   /** Fills the width of the containing block. @default false */
@@ -99,6 +107,8 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   menuMaxHeight?: number | string | undefined;
   /** Class for the popup that holds the list. */
   popupClassName?: string | undefined;
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
   /** Extra class names per inner part, next to the stable `uir-*__<part>` classes. */
   classNames?: PartClassNames<ComboboxPart> | undefined;
   /** Native attributes per inner part. */

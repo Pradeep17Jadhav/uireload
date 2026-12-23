@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode, Ref } from "react";
 import type { Messages } from "../../i18n";
-import type { Size, Tone } from "../../foundations";
+import type { Size, Tone, FieldStatus } from "../../foundations";
 import type { PartClassNames } from "../../types";
 
 /** Inner parts of a search field, for `classNames`. */
@@ -53,6 +53,11 @@ export interface SearchFieldOwnProps {
   helperText?: ReactNode | undefined;
   /** Marks the field as having a problem. @default false */
   invalid?: boolean | undefined;
+  /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
   /** Corner style of the field. @default "rounded" */
   shape?: "rounded" | "pill" | undefined;
   /** `outlined` has a border and `filled` a tinted surface. @default "outlined" */

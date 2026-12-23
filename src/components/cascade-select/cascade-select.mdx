@@ -1,0 +1,134 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CascadeSelectStories from "./cascade-select.stories";
+
+<Meta of={CascadeSelectStories} />
+
+# CascadeSelect
+
+```tsx
+import { CascadeSelect } from "uireload/components/cascade-select";
+```
+
+A dropdown in steps, where each choice opens the options of the next: country, state, city.
+
+## Usage
+
+```tsx
+<CascadeSelect
+  label="City"
+  levels={["Country", "State", "City"]}
+  options={places}
+  value={place}
+  onValueChange={setPlace}
+/>
+```
+
+- `value` is the whole way: a list with one value for each step.
+- `levels` names the steps. `showLevels` shows the names above the columns.
+- `loadOptions` brings the next step for an option with `hasOptions`, once. When it fails, pressing the option tries again.
+- `parentsSelectable` lets people stop at any step.
+- `expandOn="hover"` opens the next step under the mouse.
+- To choose several, or when the steps are not the same everywhere, use `TreeSelect`.
+
+## Examples
+
+### Default
+
+Country, state, city. The field shows the whole way.
+
+<Canvas of={CascadeSelectStories.Default} />
+
+### Open
+
+Each step is a column that slides in beside the last. `showLevels` names them.
+
+<Canvas of={CascadeSelectStories.Open} />
+
+### On hover
+
+`expandOn="hover"` opens the next step under the mouse. A finger and the keyboard still press.
+
+<Canvas of={CascadeSelectStories.OnHover} />
+
+### Any step
+
+`parentsSelectable` lets people stop at any step, such as a whole country.
+
+<Canvas of={CascadeSelectStories.AnyStep} />
+
+### From server
+
+`loadOptions` brings the next step when it is asked for, once for each option.
+
+<Canvas of={CascadeSelectStories.FromServer} />
+
+### Searchable
+
+`searchable` finds a way by any of its words.
+
+<Canvas of={CascadeSelectStories.Searchable} />
+
+### States
+
+Sizes, a filled field, and the states of any field.
+
+<Canvas of={CascadeSelectStories.States} />
+
+## Props
+
+<ArgTypes of={CascadeSelectStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the button that opens the options. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `ArrowDown`, `ArrowUp`, `Enter` and `Space` open it.
+- `ArrowDown` and `ArrowUp` move in a column, and letters go to an option. The right arrow opens the next column, and the left one goes back. In a language from the right it is the other way round.
+- `Enter` or `Space` opens a step, and chooses at the end.
+- `Escape` closes it. `Tab` goes on from the field.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-cascade-select`
+- `.uir-cascade-select__label`
+- `.uir-cascade-select__required`
+- `.uir-cascade-select__control`
+- `.uir-cascade-select__validity`
+- `.uir-cascade-select__trigger`
+- `.uir-cascade-select__adornment`
+- `.uir-cascade-select__value`
+- `.uir-cascade-select__chip`
+- `.uir-cascade-select__chip-label`
+- `.uir-cascade-select__chip-remove`
+- `.uir-cascade-select__more`
+- `.uir-cascade-select__clear`
+- `.uir-cascade-select__chevron`
+- `.uir-cascade-select__helper`
+- `.uir-cascade-select__search-row`
+- `.uir-cascade-select__search`
+- `.uir-cascade-select__panel`
+- `.uir-cascade-select__note`
+- `.uir-cascade-select__footer`
+- `.uir-cascade-select__option`
+- `.uir-cascade-select__option-icon`
+- `.uir-cascade-select__option-label`
+- `.uir-cascade-select__option-mark`
+- `.uir-cascade-select__columns`
+- `.uir-cascade-select__column`
+- `.uir-cascade-select__level`
+- `.uir-cascade-select__popup`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `trigger`, `value`, `helper`, `popup`, `search`, `panel`, `footer`, `column`, `option`.
+
+State is exposed as `data-active`, `data-disabled`, `data-empty`, `data-full-width`, `data-invalid`, `data-multiple`, `data-open`, `data-path`, `data-searching`, `data-selected`, `data-size`, `data-status`, `data-tone`, `data-turns`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-cascade-select-active`, `--uir-cascade-select-border`, `--uir-cascade-select-border-hover`, `--uir-cascade-select-column`, `--uir-cascade-select-fill`, `--uir-cascade-select-max-height`, `--uir-cascade-select-radius`, `--uir-cascade-select-ring`, `--uir-cascade-select-selected`.
+
+## Accessibility
+
+- The field is a button that says its label and the way that is chosen.
+- The columns are one `tree`: each option has its level, and says whether it is open.
+- Loading and failing are read out.
+- Inside a `FormField` it takes the label, the error and the required mark from it.

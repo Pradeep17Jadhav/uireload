@@ -48,7 +48,7 @@ A controlled drawer never closes itself: it reports a close request and your sta
 - `initialFocus` defaults to `"first"`, focusing the first focusable element inside or the panel itself when there is none. Use `"container"` when the first focusable element is the close control, or `"none"` to leave focus where it is.
 - `disabled` gives the drawer a non-actionable appearance. `className`, `style` and `ref` target the panel, never the backdrop.
 
-The panel does not animate; add a `transition` on your own wrapper if you need one. `classNames` keys are `root`, `backdrop`, `body`, `close`, `close-glyph`, `footer`, `handle`, `handle-bar`, `header`, `title` and `titlebar`.
+The panel does not animate unless you set `transition="slide"`. `classNames` keys are `root`, `backdrop`, `body`, `close`, `close-glyph`, `footer`, `handle`, `handle-bar`, `header`, `title` and `titlebar`.
 
 ## Examples
 
@@ -93,6 +93,12 @@ Without a visible `title`, name the drawer with `aria-label` so that screen read
 `onClose` tells you how the drawer was closed: with Escape, or with the close button or the backdrop.
 
 <Canvas of={DrawerStories.DismissReasons} />
+
+### Slide
+
+`transition="slide"` moves the panel in from its edge and out again. People who ask their system for less motion do not see it move.
+
+<Canvas of={DrawerStories.Slide} />
 
 ## Props
 

@@ -111,6 +111,7 @@ Component tokens are read, never declared, so they can be set on any ancestor or
 
 ## Accessibility
 
+- `status` says something about a value that is not wrong: `warning`, `success` or `info`. It shows an icon and says the word, so the colour is never the only sign. `invalid` goes before it.
 - The label is a real `<label for>`, so clicking it focuses the control.
 - The description is wired through `aria-describedby`; a control's own `aria-describedby` wins.
 - "Required" is a visually hidden string, and the asterisk marker is `aria-hidden`.

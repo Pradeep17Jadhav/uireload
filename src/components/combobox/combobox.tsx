@@ -29,8 +29,10 @@ import {
   useDefaultProps,
   useFieldContext,
   useSafeId,
+  useFormReset,
+  useTranslator,
+  withStatus,
 } from "../../internal";
-import { BASE_MESSAGES, resolveMessage } from "../../i18n";
 import { Popover } from "../popover";
 import type { ComboboxInputReason, ComboboxOption, ComboboxProps } from "./combobox.types";
 
@@ -82,6 +84,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     value: valueProp,
     defaultValue,
     onChange,
+    onValueChange,
     inputValue: inputValueProp,
     onInputChange,
     getOptionLabel = defaultLabel,
@@ -99,6 +102,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     autoHighlight = true,
     label,
     helperText,
+    status: statusProp,
     invalid = field?.invalid ?? false,
     required = field?.required ?? false,
     disabled = field?.disabled ?? false,
@@ -110,21 +114,28 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     popupClassName,
     classNames,
     slotProps,
+    messages,
     className,
     style,
     id: idProp,
     placeholder,
+    name,
+    form,
     onKeyDown,
     onClick,
     onFocus,
     onBlur,
     ...rest
   } = props;
+  const t = useTranslator(messages);
+  const ownStatus = invalid ? undefined : statusProp;
+  const status = invalid ? undefined : (statusProp ?? field?.status);
+  const helper = withStatus(ownStatus, helperText, t);
 
   const generated = useSafeId("uir-combobox");
   const id = idProp ?? field?.id ?? generated;
   const listboxId = `${id}-listbox`;
-  const helperId = isRenderable(helperText) ? `${id}-helper` : field?.helperId;
+  const helperId = isRenderable(helper) ? `${id}-helper` : field?.helperId;
 
   const labelOf = getOptionLabel;
   const keyOf = useCallback(
@@ -137,10 +148,13 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     [isOptionEqualToValue, keyOf]
   );
 
-  const [value, setValue] = useControllableState<T | null>({
+  const [value, setValue, resetValue] = useControllableState<T | null>({
     value: valueProp,
     defaultValue: defaultValue ?? null,
-    onChange: onChange,
+    onChange: (next) => {
+      onValueChange?.(next);
+      onChange?.(next);
+    },
   });
 
   const [inputValue, setInputValueState] = useControllableState<string>({
@@ -184,6 +198,14 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
   const inputRef = useRef<HTMLInputElement | null>(null);
   const controlRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLUListElement | null>(null);
+
+  /* The text is put back too: it can be half a word, with the value never having changed. */
+  useFormReset(inputRef, () => {
+    const back = valueProp === undefined ? (defaultValue ?? null) : value;
+    resetValue();
+    setInputValue(back === null ? "" : labelOf(back), "reset");
+    closeList();
+  });
 
   const firstEnabled = useCallback(
     (from: number, step: 1 | -1): number => {
@@ -339,8 +361,8 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
         : (rest["aria-labelledby"] ?? field?.labelId);
 
   const emptyText = loading
-    ? (loadingText ?? resolveMessage(undefined, BASE_MESSAGES, "common.loading"))
-    : (noOptionsText ?? resolveMessage(undefined, BASE_MESSAGES, "combobox.noOptions"));
+    ? (loadingText ?? t("common.loading"))
+    : (noOptionsText ?? t("combobox.noOptions"));
 
   return (
     <div
@@ -349,6 +371,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
       data-size={size}
       data-open={open ? "" : undefined}
       data-invalid={invalid ? "" : undefined}
+      data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
       data-loading={loading ? "" : undefined}
@@ -365,9 +388,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
               <span aria-hidden="true" className="uir-combobox__required">
                 {" *"}
               </span>
-              <span className="uir-visually-hidden">
-                {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
-              </span>
+              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
             </>
           ) : null}
         </label>
@@ -394,6 +415,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
           {...rest}
           ref={composeRefs(ref, inputRef)}
           id={id}
+          form={form}
           className={cx("uir-combobox__input", classNames?.input, slotProps?.input?.className)}
           type="text"
           role="combobox"
@@ -435,7 +457,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
           <button
             type="button"
             className="uir-combobox__clear"
-            aria-label={resolveMessage(undefined, BASE_MESSAGES, "combobox.clear")}
+            aria-label={t("combobox.clear")}
             tabIndex={-1}
             onPointerDown={(event) => event.preventDefault()}
             onClick={() => {
@@ -451,7 +473,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
         <button
           type="button"
           className="uir-combobox__toggle"
-          aria-label={resolveMessage(undefined, BASE_MESSAGES, "combobox.toggle")}
+          aria-label={t("combobox.toggle")}
           aria-expanded={open}
           aria-controls={open ? listboxId : undefined}
           tabIndex={-1}
@@ -469,9 +491,29 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
         </button>
       </div>
 
-      {isRenderable(helperText) ? (
+      {/*
+        The input holds the option's label, which is for reading. The form gets the option's key, as from
+        `Select`. Free text has no key, so it is sent as it was typed.
+      */}
+      {name === undefined ? null : (
+        <input
+          type="hidden"
+          name={name}
+          form={form}
+          value={
+            value !== null && (!allowCustomValue || inputValue === labelOf(value))
+              ? keyOf(value)
+              : allowCustomValue
+                ? inputValue
+                : ""
+          }
+          disabled={disabled}
+        />
+      )}
+
+      {isRenderable(helper) ? (
         <div {...partProps("helper", "uir-combobox__helper", classNames, slotProps)} id={helperId}>
-          {helperText}
+          {helper}
         </div>
       ) : null}
 
@@ -488,12 +530,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
         restoreFocus={false}
         closeOnEscape={false}
         className={cx("uir-combobox__popover", popupClassName, classNames?.popup)}
-        label={
-          listLabel ??
-          (listLabelledBy === undefined
-            ? resolveMessage(undefined, BASE_MESSAGES, "combobox.toggle")
-            : undefined)
-        }
+        label={listLabel ?? (listLabelledBy === undefined ? t("combobox.toggle") : undefined)}
         aria-labelledby={listLabelledBy}
       >
         <ul
@@ -594,7 +631,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
  *   { value: "blr", label: "Bengaluru" },
  * ];
  *
- * <Combobox label="City" options={cities} onChange={(city) => console.log(city?.value)} />;
+ * <Combobox label="City" options={cities} onValueChange={(city) => console.log(city?.value)} />;
  * ```
  */
 export const Combobox = forwardRef(ComboboxInner) as unknown as (<T = ComboboxOption>(

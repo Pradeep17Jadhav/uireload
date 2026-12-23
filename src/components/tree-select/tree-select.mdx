@@ -1,0 +1,129 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TreeSelectStories from "./tree-select.stories";
+
+<Meta of={TreeSelectStories} />
+
+# TreeSelect
+
+```tsx
+import { TreeSelect } from "uireload/components/tree-select";
+```
+
+A dropdown whose options are inside one another, such as departments, folders or categories.
+
+## Usage
+
+```tsx
+<TreeSelect
+  label="Departments"
+  multiple
+  items={departments}
+  value={chosen}
+  onValueChange={setChosen}
+/>
+```
+
+- `items` are those of `Tree`. `value` is a list of ids, with one at most without `multiple`.
+- With `multiple`, an item stands for everything in it. `valueItems` says what is reported for that: the `top` item, its `leaves`, or `all`. `cascade={false}` keeps every item apart.
+- `parentsSelectable={false}` for a choice that has to go to the end.
+- To load items when they are opened, give them `hasItems` and listen to `onExpandedChange`.
+- `showPath` writes the way to an item, and `maxVisibleChips` keeps the field short.
+- For a flat list use `Select` or `MultiCombobox`, for the same few steps everywhere `CascadeSelect`.
+
+## Examples
+
+### Default
+
+One item of a tree. What is around it is open, so that the choice is in sight.
+
+<Canvas of={TreeSelectStories.Default} />
+
+### Open
+
+The options, with a search that keeps the way to what it finds.
+
+<Canvas of={TreeSelectStories.Open} />
+
+### Multiple
+
+`multiple` has a box for each item. One that is whole stands for all that is in it.
+
+<Canvas of={TreeSelectStories.Multiple} />
+
+### Many chosen
+
+`maxVisibleChips` keeps the field to one line.
+
+<Canvas of={TreeSelectStories.ManyChosen} />
+
+### Only the last ones
+
+`parentsSelectable={false}` for a choice that has to go to the end, with `showPath` to say where that is.
+
+<Canvas of={TreeSelectStories.OnlyTheLastOnes} />
+
+### With footer
+
+`footer` holds a button of your own.
+
+<Canvas of={TreeSelectStories.WithFooter} />
+
+### States
+
+Sizes, a filled field, and the states of any field.
+
+<Canvas of={TreeSelectStories.States} />
+
+## Props
+
+<ArgTypes of={TreeSelectStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the button that opens the options. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `ArrowDown`, `ArrowUp`, `Enter` and `Space` open it. Typing a letter opens it and searches.
+- In the search, `ArrowDown` goes to the tree and `Enter` chooses the first match.
+- In the tree, the arrow keys move, open and close. `Enter` or `Space` chooses.
+- `Backspace` on the field takes the last chip off.
+- `Escape` empties the search, then closes. `Tab` goes on from the field.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-tree-select`
+- `.uir-tree-select__label`
+- `.uir-tree-select__required`
+- `.uir-tree-select__control`
+- `.uir-tree-select__validity`
+- `.uir-tree-select__trigger`
+- `.uir-tree-select__adornment`
+- `.uir-tree-select__value`
+- `.uir-tree-select__chip`
+- `.uir-tree-select__chip-label`
+- `.uir-tree-select__chip-remove`
+- `.uir-tree-select__more`
+- `.uir-tree-select__clear`
+- `.uir-tree-select__chevron`
+- `.uir-tree-select__helper`
+- `.uir-tree-select__search-row`
+- `.uir-tree-select__search`
+- `.uir-tree-select__panel`
+- `.uir-tree-select__note`
+- `.uir-tree-select__footer`
+- `.uir-tree-select__all`
+- `.uir-tree-select__popup`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `trigger`, `value`, `chip`, `more`, `helper`, `popup`, `search`, `panel`, `footer`.
+
+State is exposed as `data-disabled`, `data-empty`, `data-full-width`, `data-invalid`, `data-multiple`, `data-open`, `data-size`, `data-status`, `data-tone`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-tree-select-border`, `--uir-tree-select-border-hover`, `--uir-tree-select-chip-fill`, `--uir-tree-select-chip-radius`, `--uir-tree-select-chip-text`, `--uir-tree-select-fill`, `--uir-tree-select-max-height`, `--uir-tree-select-radius`, `--uir-tree-select-ring`.
+
+## Accessibility
+
+- The field is a button that says its label and what is chosen.
+- The options are a `tree` in a `dialog`, with the roles and states of `Tree`.
+- The number of chosen items is read out after each change.
+- Inside a `FormField` it takes the label, the error and the required mark from it.

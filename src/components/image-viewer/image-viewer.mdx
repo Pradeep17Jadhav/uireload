@@ -1,0 +1,123 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ImageViewerStories from "./image-viewer.stories";
+
+<Meta of={ImageViewerStories} />
+
+# ImageViewer
+
+```tsx
+import { ImageViewer } from "uireload/components/image-viewer";
+```
+
+Pictures on the page that open large, with zoom, turning and a way through the set.
+
+## Usage
+
+```tsx
+<ImageViewer
+  label="Photos of the flat"
+  images={[
+    { src: "/kitchen.jpg", thumbnail: "/kitchen-small.jpg", alt: "The kitchen, with a window" },
+    { src: "/garden.jpg", alt: "The garden from above", caption: "Shared with one neighbour" },
+  ]}
+/>
+```
+
+- Give each picture an `alt`, and a `thumbnail` when the pictures are large.
+- `layout` is a `grid`, a `row`, or `none` to open it yourself with `open` and `index`.
+- `maxVisible` shows some of them, and how many more there are.
+- `actions` chooses the buttons and their order, and `extraActions` adds your own.
+- To go through pictures on the page itself, use `Carousel`.
+
+## Examples
+
+### Default
+
+Press a picture to see it large. Zoom with the wheel, a double press or two fingers, and drag it.
+
+<Canvas of={ImageViewerStories.Default} />
+
+### Open
+
+The large view: the keys go through the set, and a small row shows where you are.
+
+<Canvas of={ImageViewerStories.Open} />
+
+### With more
+
+`maxVisible` keeps the page short, and the last picture says how many more there are.
+
+<Canvas of={ImageViewerStories.WithMore} />
+
+### Row
+
+`layout="row"` is one line that scrolls, under a product for example.
+
+<Canvas of={ImageViewerStories.Row} />
+
+### From a button
+
+`layout="none"` shows nothing on the page. Open the viewer from a button of your own.
+
+<Canvas of={ImageViewerStories.FromAButton} />
+
+### Actions
+
+`actions` chooses the buttons and their order, and `backdrop="surface"` takes the ground of the page.
+
+<Canvas of={ImageViewerStories.Actions} />
+
+### Missing
+
+A picture that is not there says so, and the others can still be seen.
+
+<Canvas of={ImageViewerStories.Missing} />
+
+## Props
+
+<ArgTypes of={ImageViewerStories} />
+
+`className`, `style`, `ref` and native attributes reach the element around the small pictures. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- The arrow keys go through the set, or move a picture that is zoomed. `Home` and `End` go to the ends.
+- `+` and `-` zoom, and `0` goes back to the whole picture.
+- `Escape` closes it.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-image-viewer__button`
+- `.uir-image-viewer`
+- `.uir-image-viewer__thumbnail`
+- `.uir-image-viewer__missing`
+- `.uir-image-viewer__more`
+- `.uir-image-viewer__hint`
+- `.uir-image-viewer__viewer`
+- `.uir-image-viewer__stage`
+- `.uir-image-viewer__error`
+- `.uir-image-viewer__loading`
+- `.uir-image-viewer__slide`
+- `.uir-image-viewer__image`
+- `.uir-image-viewer__toolbar`
+- `.uir-image-viewer__counter`
+- `.uir-image-viewer__actions`
+- `.uir-image-viewer__arrow`
+- `.uir-image-viewer__foot`
+- `.uir-image-viewer__caption`
+- `.uir-image-viewer__strip`
+- `.uir-image-viewer__strip-item`
+
+`classNames` has a key for each of these parts: `root`, `thumbnail`, `more`, `viewer`, `toolbar`, `counter`, `stage`, `image`, `previous`, `next`, `caption`, `strip`, `strip-item`, `error`.
+
+State is exposed as `data-backdrop`, `data-closing`, `data-current`, `data-dragging`, `data-layout`, `data-loaded`, `data-side`, `data-size`, `data-zoomed`.
+
+Set these on the component or any ancestor: `--uir-image-viewer-gap`, `--uir-image-viewer-radius`, `--uir-image-viewer-ratio`, `--uir-image-viewer-thumbnail`.
+
+## Accessibility
+
+- The large view is a `dialog` with the name of the set. The focus goes back to the small picture.
+- Each new picture is read out with its number and its `alt`.
+- Everything the mouse and fingers do has a button or a key too.

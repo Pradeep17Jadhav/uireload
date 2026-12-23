@@ -1,7 +1,15 @@
 /** PricingCard: one plan with its price. Built on `Tile`, `Text`, `Chip` and `CheckList`. */
 
 import { forwardRef, type ReactNode } from "react";
-import { cx, glyph, isRenderable, translator, useDefaultProps, useSafeId } from "../../internal";
+import {
+  cx,
+  glyph,
+  isRenderable,
+  useTranslator,
+  useDefaultProps,
+  useSafeId,
+  useLocale,
+} from "../../internal";
 import { CheckList } from "../check-list";
 import { Chip } from "../chip";
 import { Text } from "../text";
@@ -39,7 +47,7 @@ export const PricingCard = forwardRef<HTMLElement, PricingCardProps>(
       name,
       price,
       currency = "USD",
-      locale = "en-US",
+      locale: localeProp,
       period,
       originalPrice,
       note,
@@ -57,7 +65,8 @@ export const PricingCard = forwardRef<HTMLElement, PricingCardProps>(
       classNames,
       ...rest
     } = useDefaultProps("PricingCard", inProps);
-    const t = translator(messages);
+    const locale = useLocale(localeProp) ?? "en-US";
+    const t = useTranslator(messages, locale);
     const nameId = useSafeId("uir-pricing");
 
     /** A whole amount is written without its zeros: $24, not $24.00. */

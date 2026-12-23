@@ -5,16 +5,18 @@
  * out as "3.5 out of 5". Read-only it is an image with that text.
  */
 
-import { forwardRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { forwardRef, useState, type KeyboardEvent, type MouseEvent, useRef } from "react";
 import {
   cx,
   glyph,
   isRenderable,
   readDirection,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useFieldContext,
+  useFormReset,
+  composeRefs,
 } from "../../internal";
 import type { RatingProps } from "./rating.types";
 
@@ -69,17 +71,19 @@ export const Rating = forwardRef<HTMLSpanElement, RatingProps>(function Rating(i
     onKeyDown,
     ...rest
   } = useDefaultProps("Rating", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
   const field = useFieldContext();
   const disabled = disabledProp ?? field?.disabled ?? false;
   const max = Math.max(1, Math.floor(maxProp));
   const step = precision > 0 ? precision : 1;
 
-  const [value, setValue] = useControllableState<number | null>({
+  const [value, setValue, resetValue] = useControllableState<number | null>({
     value: valueProp,
     defaultValue,
     onChange: onValueChange,
   });
+  const rootRef = useRef<HTMLSpanElement | null>(null);
+  useFormReset(rootRef, resetValue);
   const [hover, setHover] = useState<number | null>(null);
   const editable = !readOnly && !disabled;
 
@@ -153,7 +157,7 @@ export const Rating = forwardRef<HTMLSpanElement, RatingProps>(function Rating(i
   return (
     <span
       {...rest}
-      ref={ref}
+      ref={composeRefs(rootRef, ref)}
       className={cx("uir-rating", classNames?.root, className)}
       data-size={size}
       data-tone={tone}

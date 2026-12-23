@@ -3,7 +3,8 @@
 The plan for what to add to UIReload, now carried out. It compares the 60 names in the MUI list, the 93 in the UI5 list
 and the suggestions in [`secondary-components.md`](./secondary-components.md) with what is already built.
 
-**All 41 are built:** 23 primary and 18 secondary. The must-haves came in 0.6.0 and the rest in 0.7.0. The list
+**All 56 are built:** 35 primary and 21 secondary. The must-haves came in 0.6.0, the rest of the first 41 in 0.7.0, and
+the [second round](#the-second-round) after 0.7.2. The list
 stays as a record of the reasons, and of what was turned down. A new idea goes through the same questions.
 
 - **Order:** most important first, judged by how many apps need it, how much work it saves and whether another
@@ -76,6 +77,28 @@ Built, and in `CHANGELOG.md` under 0.7.0.
 | 40  | `TableOfContents` | Secondary | Navigation   | Links to the headings of a page, marking the current one.                                                             | –                                 | M    | –             |
 | 41  | `MediaFeature`    | Secondary | Marketing    | Text on one side and a picture on the other, alternating.                                                             | –                                 | S    | –             |
 
+### The second round
+
+Found by reading a third list, the one of Ant Design, and the MUI list again. All are built, and in `CHANGELOG.md`.
+
+| #   | Component                       | Kind      | Category     | What it is and why                                              | Also called                |
+| --- | ------------------------------- | --------- | ------------ | --------------------------------------------------------------- | -------------------------- |
+| 42  | `TreeSelect`                    | Primary   | Input        | Departments, folders and categories do not fit a flat list.     | TreeSelect                 |
+| 43  | `CascadeSelect`                 | Primary   | Input        | Country, state, city in one field in place of three.            | Cascader                   |
+| 44  | `OneTimeCodeField`              | Primary   | Input        | Every sign-in with a code needs it, and most get pasting wrong. | Input.OTP                  |
+| 45  | `PasswordField`                 | Secondary | Input        | A button to read it, a strength and the rules.                  | Input.Password             |
+| 46  | `ConfirmPopover`                | Secondary | Overlay      | A lighter question than `ConfirmDialog`, beside the button.     | Popconfirm                 |
+| 47  | `ImageViewer`                   | Primary   | Data display | Photos of a product, a property or a document.                  | Image                      |
+| 48  | `LoadingOverlay`                | Primary   | Feedback     | Loading over content that is already there.                     | Spin, Backdrop             |
+| 49  | `CopyButton`                    | Secondary | Action       | Keys, links and commands.                                       | Typography copyable        |
+| 50  | `CheckboxGroup`                 | Primary   | Input        | `RadioGroup` had no counterpart for several answers.            | Checkbox.Group, Form Group |
+| 51  | `Tour`                          | Primary   | Overlay      | Shows people around a new screen.                               | Tour                       |
+| 52  | `MentionField`                  | Primary   | Input        | Comments and chats.                                             | Mentions                   |
+| 53  | `EditableText`                  | Primary   | Input        | Titles and notes that are changed in place.                     | Typography editable        |
+| 54  | `Countdown`                     | Primary   | Data display | Offers, codes that run out, sales.                              | Statistic.Timer            |
+| 55  | `QRCode`                        | Primary   | Data display | Payments, signing in and sharing, without a service.            | QRCode                     |
+| 56  | `Transition`, `TransitionGroup` | Primary   | Layout       | Overlays animate themselves; everything else had nothing.       | Fade, Grow, Slide, Zoom    |
+
 ## Improve instead of adding
 
 These gaps were better fixed in a component that exists. Both are done, in 0.7.0.
@@ -87,27 +110,26 @@ These gaps were better fixed in a component that exists. Both are done, in 0.7.0
 
 ## Will not implement
 
-| Name                                                 | Why                                                                                                                               |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Floating Action Button, Speed Dial                   | Tied to one design style. A fixed `IconButton`, with a `Menu` if needed, does the same.                                           |
-| Transfer List                                        | Takes a lot of room and works badly on phones. `MultiCombobox` does the job.                                                      |
-| Menubar                                              | A desktop-program pattern that is rare on the web. `Navbar` and `Menu` cover most needs.                                          |
-| Image List, MediaGallery                             | `Grid` lays out pictures, and `Carousel` covers browsing them.                                                                    |
-| Click-Away Listener, Portal, No SSR                  | Helpers, not components. The overlays here already handle outside clicks and layering, and every component renders on the server. |
-| Transitions                                          | `Collapse` covers the common case, and overlays animate themselves in CSS.                                                        |
-| Hero, HeroBanner                                     | `SectionHeader size="lg"` covers most of it.                                                                                      |
-| QuestionList                                         | `SectionHeader` above an `Accordion` is already two lines of code.                                                                |
-| AnnouncementPill                                     | A `Chip` inside a `Link`.                                                                                                         |
-| BackToTop                                            | A link to the top of the page does the same, without covering content.                                                            |
-| ActionSheet                                          | Marked deprecated in its own library. Use `Menu` or a bottom `Drawer`.                                                            |
-| ResponsivePopover                                    | Choose `Popover` or `Drawer` with `useBreakpoint`.                                                                                |
-| SelectDialog, ViewSettingsDialog, UserSettingsDialog | Specific screens, not building blocks. Use `Dialog` with `List`, `FormField` or `SettingRow`.                                     |
-| MessageView, MessageViewButton                       | Lists many system messages in large business apps. `Alert` and `List` are enough elsewhere.                                       |
-| Modals                                               | A way to open dialogs from code, not a component. `Dialog` takes `open`.                                                          |
-| VariantManagement                                    | Saved table views, specific to large business apps.                                                                               |
-| ProductSwitch                                        | Only useful to a company with many products. `Popover` with `Grid` works.                                                         |
-| FlexibleColumnLayout, DynamicSideContent             | Specific page layouts. `AppShell`, `Grid` and `Splitter` cover them.                                                              |
-| BarcodeScannerDialog                                 | Needs the camera and a decoding library, and this library adds no dependencies.                                                   |
+| Name                                                 | Why                                                                                                                                                            |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Floating Action Button, Speed Dial                   | Tied to one design style. A fixed `IconButton`, with a `Menu` if needed, does the same.                                                                        |
+| Transfer List                                        | Takes a lot of room and works badly on phones. `MultiCombobox` does the job.                                                                                   |
+| Menubar                                              | A desktop-program pattern that is rare on the web. `Navbar` and `Menu` cover most needs.                                                                       |
+| Image List, MediaGallery                             | `Grid` lays out pictures, `Carousel` goes through them, and `ImageViewer` opens them large.                                                                    |
+| Portal, No SSR                                       | Helpers, not components. The overlays here already handle layering, and every component renders on the server. `useClickAway` is the hook for a press outside. |
+| Hero, HeroBanner                                     | `SectionHeader size="lg"` covers most of it.                                                                                                                   |
+| QuestionList                                         | `SectionHeader` above an `Accordion` is already two lines of code.                                                                                             |
+| AnnouncementPill                                     | A `Chip` inside a `Link`.                                                                                                                                      |
+| BackToTop                                            | A link to the top of the page does the same, without covering content.                                                                                         |
+| ActionSheet                                          | Marked deprecated in its own library. Use `Menu` or a bottom `Drawer`.                                                                                         |
+| ResponsivePopover                                    | Choose `Popover` or `Drawer` with `useBreakpoint`.                                                                                                             |
+| SelectDialog, ViewSettingsDialog, UserSettingsDialog | Specific screens, not building blocks. Use `Dialog` with `List`, `FormField` or `SettingRow`.                                                                  |
+| MessageView, MessageViewButton                       | Lists many system messages in large business apps. `Alert` and `List` are enough elsewhere.                                                                    |
+| Modals                                               | A way to open dialogs from code, not a component. `Dialog` takes `open`.                                                                                       |
+| VariantManagement                                    | Saved table views, specific to large business apps.                                                                                                            |
+| ProductSwitch                                        | Only useful to a company with many products. `Popover` with `Grid` works.                                                                                      |
+| FlexibleColumnLayout, DynamicSideContent             | Specific page layouts. `AppShell`, `Grid` and `Splitter` cover them.                                                                                           |
+| BarcodeScannerDialog                                 | Needs the camera and a decoding library, and this library adds no dependencies.                                                                                |
 
 ## Already in UIReload
 

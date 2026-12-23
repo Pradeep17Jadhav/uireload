@@ -1,0 +1,454 @@
+/* CascadeSelect. Each step is a column, and a new one slides in beside the last. */
+@layer uireload.components {
+  .uir-cascade-select {
+    display: inline-flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-6);
+    max-inline-size: 100%;
+    min-inline-size: var(--uir-control-min-width);
+  }
+
+  .uir-cascade-select[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-cascade-select__label {
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-cascade-select__required {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-cascade-select__helper {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-cascade-select[data-invalid] .uir-cascade-select__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-cascade-select[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-cascade-select[data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  .uir-cascade-select[data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  .uir-cascade-select[data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+
+  .uir-cascade-select[data-status] .uir-cascade-select__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-cascade-select__control {
+    --_field-ring: var(--uir-cascade-select-ring, var(--uir-tone-border));
+
+    background-color: var(--uir-cascade-select-fill, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid
+      var(
+        --uir-cascade-select-border,
+        color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+      );
+    border-radius: var(--uir-cascade-select-radius, var(--uir-control-radius));
+    box-shadow: var(--uir-shadow-xs);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-md);
+    transition:
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-cascade-select[data-size="sm"] .uir-cascade-select__control {
+    font-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-cascade-select[data-size="lg"] .uir-cascade-select__control {
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-cascade-select:not([data-disabled]) .uir-cascade-select__control:hover {
+      border-color: var(
+        --uir-cascade-select-border-hover,
+        color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
+      );
+    }
+  }
+
+  .uir-cascade-select[data-variant="filled"] .uir-cascade-select__control {
+    background-color: var(--uir-cascade-select-fill, var(--uir-neutral-soft));
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .uir-cascade-select[data-status] .uir-cascade-select__control {
+    --_field-ring: var(--_status);
+
+    border-color: var(--_status);
+  }
+
+  .uir-cascade-select[data-invalid] .uir-cascade-select__control {
+    --_field-ring: var(--uir-danger);
+
+    border-color: var(--uir-danger);
+  }
+
+  .uir-cascade-select .uir-cascade-select__control:focus-within,
+  .uir-cascade-select[data-open] .uir-cascade-select__control {
+    border-color: var(--_field-ring);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--_field-ring) 22%, transparent);
+  }
+
+  .uir-cascade-select__control:has(:focus-visible) {
+    outline: var(--uir-focus-ring-width) solid var(--_field-ring);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-cascade-select[data-disabled] .uir-cascade-select__control {
+    cursor: not-allowed;
+  }
+
+  .uir-cascade-select__control {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-6);
+    min-block-size: var(--uir-control-height-md);
+    padding-inline: var(--uir-control-pad-inline-md) var(--uir-space-10);
+    position: relative;
+  }
+
+  .uir-cascade-select[data-size="sm"] .uir-cascade-select__control {
+    min-block-size: var(--uir-control-height-sm);
+    padding-inline: var(--uir-control-pad-inline-sm) var(--uir-space-6);
+  }
+
+  .uir-cascade-select[data-size="lg"] .uir-cascade-select__control {
+    min-block-size: var(--uir-control-height-lg);
+    padding-inline: var(--uir-control-pad-inline-lg) var(--uir-space-12);
+  }
+
+  /* Under all of the box. What is drawn over it lets a press through, apart from its own buttons. */
+  .uir-cascade-select__trigger {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    inset: 0;
+    outline: none;
+    padding: 0;
+    position: absolute;
+  }
+
+  .uir-cascade-select__trigger:disabled {
+    cursor: not-allowed;
+  }
+
+  .uir-cascade-select__validity {
+    block-size: 100%;
+    border: 0;
+    inline-size: 100%;
+    inset: 0;
+    opacity: 0;
+    padding: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .uir-cascade-select__value {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4);
+    line-height: var(--uir-line-height-snug);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    position: relative;
+  }
+
+  .uir-cascade-select__value[data-empty] {
+    color: var(--uir-text-muted);
+  }
+
+  .uir-cascade-select__adornment,
+  .uir-cascade-select__chevron {
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+    pointer-events: none;
+    position: relative;
+  }
+
+  .uir-cascade-select__chevron > svg {
+    transition: rotate var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-cascade-select[data-open] .uir-cascade-select__chevron > svg {
+    rotate: 180deg;
+  }
+
+  .uir-cascade-select__clear {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    block-size: var(--uir-space-24);
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-sm);
+    inline-size: var(--uir-space-24);
+    justify-content: center;
+    padding: 0;
+    pointer-events: auto;
+    position: relative;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-cascade-select__clear:hover {
+      background-color: color-mix(in srgb, currentcolor 14%, transparent);
+    }
+  }
+
+  .uir-cascade-select__clear:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  /* ---- The options ---------------------------------------------------------- */
+
+  .uir-cascade-select__popup {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .uir-cascade-select__popup > .uir-popover__content {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  .uir-cascade-select__search-row {
+    align-items: center;
+    border-block-end: var(--uir-border-width) solid var(--uir-border);
+    color: var(--uir-text-muted);
+    display: flex;
+    font-size: var(--uir-icon-size-md);
+    gap: var(--uir-space-8);
+    padding-inline: var(--uir-space-12);
+  }
+
+  .uir-cascade-select__search {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: var(--uir-text);
+    flex: 1;
+    font: inherit;
+    font-size: var(--uir-control-font-size-md);
+    min-block-size: var(--uir-control-height-md);
+    min-inline-size: 0;
+    outline: none;
+    padding: 0;
+  }
+
+  .uir-cascade-select__search::placeholder {
+    color: var(--uir-text-muted);
+    opacity: 1;
+  }
+
+  .uir-cascade-select__search-row:has(:focus-visible) {
+    border-block-end-color: var(--uir-focus-ring-color);
+  }
+
+  .uir-cascade-select__note {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-sm);
+    padding: var(--uir-space-12) var(--uir-space-14);
+  }
+
+  .uir-cascade-select__footer {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    padding: var(--uir-space-8);
+  }
+
+  /* As wide as its columns, and never wider than the screen, where they scroll sideways. */
+  .uir-popover.uir-cascade-select__popup {
+    max-inline-size: calc(100vw - var(--uir-space) * 2);
+    min-inline-size: 0;
+  }
+
+  .uir-cascade-select__popup > .uir-popover__content {
+    max-inline-size: 100%;
+  }
+
+  .uir-cascade-select__columns {
+    display: flex;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .uir-cascade-select__column {
+    animation: uir-cascade-select-in var(--uir-duration-slow) var(--uir-easing-emphasized);
+    box-sizing: border-box;
+    flex: 1 0 auto;
+    inline-size: var(--uir-cascade-select-column, calc(var(--uir-space-44) * 4));
+    max-block-size: var(
+      --uir-cascade-select-max-height,
+      min(60vh, calc(var(--uir-space-64) * 4))
+    ); /* uir-allow-literal: a share of the screen */
+    overflow-y: auto;
+    padding: var(--uir-space-4);
+  }
+
+  .uir-cascade-select__column + .uir-cascade-select__column {
+    border-inline-start: var(--uir-border-width) solid var(--uir-border);
+  }
+
+  .uir-cascade-select__columns[data-searching] .uir-cascade-select__column {
+    animation: none;
+    inline-size: 100%;
+  }
+
+  @keyframes uir-cascade-select-in {
+    from {
+      opacity: 0;
+      translate: calc(var(--uir-space-12) * -1) 0;
+    }
+  }
+
+  .uir-cascade-select__option {
+    align-items: center;
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-text);
+    cursor: pointer;
+    display: flex;
+    font-size: var(--uir-control-font-size-md);
+    gap: var(--uir-space-8);
+    line-height: var(--uir-line-height-snug);
+    min-block-size: var(--uir-space-32);
+    outline: none;
+    padding: var(--uir-space-4) var(--uir-space-8);
+    transition: background-color var(--uir-duration-fast) var(--uir-easing);
+    user-select: none;
+  }
+
+  .uir-cascade-select__popup[data-size="sm"] .uir-cascade-select__option {
+    font-size: var(--uir-control-font-size-sm);
+    min-block-size: var(--uir-space-28);
+  }
+
+  .uir-cascade-select__popup[data-size="lg"] .uir-cascade-select__option {
+    font-size: var(--uir-control-font-size-lg);
+    min-block-size: var(--uir-space-40);
+  }
+
+  .uir-cascade-select__option[data-active],
+  .uir-cascade-select__option:focus-visible {
+    background-color: var(--uir-cascade-select-active, var(--uir-neutral-soft));
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-cascade-select__option:not([data-disabled]):hover {
+      background-color: var(--uir-cascade-select-active, var(--uir-neutral-soft));
+    }
+  }
+
+  .uir-cascade-select__option[data-selected] {
+    background-color: var(--uir-cascade-select-selected, var(--uir-tone-wash));
+    color: var(--uir-tone-on-wash);
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-cascade-select__option[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-cascade-select__option:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: calc(var(--uir-focus-ring-width) * -1);
+  }
+
+  .uir-cascade-select__level {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-semibold);
+    padding: var(--uir-space-4) var(--uir-space-8);
+  }
+
+  .uir-cascade-select__option-label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-cascade-select__option-icon,
+  .uir-cascade-select__option-mark {
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+  }
+
+  .uir-cascade-select__option[data-selected] .uir-cascade-select__option-mark {
+    color: inherit;
+  }
+
+  .uir-cascade-select__option-mark[data-turns]:dir(rtl) {
+    scale: -1 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-cascade-select__column {
+      animation: none;
+    }
+  }
+
+  /* The soft fill is the colour of the page in this scheme, so the edge is drawn. */
+  [data-uir-scheme="high-contrast"]
+    .uir-cascade-select[data-variant="filled"]:not([data-status], [data-invalid], [data-open])
+    .uir-cascade-select__control:not(:focus-within) {
+    border-color: var(--uir-border-strong);
+  }
+
+  @media (forced-colors: active) {
+    .uir-cascade-select__option[data-selected] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

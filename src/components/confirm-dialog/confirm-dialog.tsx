@@ -9,7 +9,7 @@ import {
   isRenderable,
   isThenable,
   statusGlyph,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useSafeId,
@@ -90,7 +90,7 @@ export const ConfirmDialog = forwardRef<HTMLDivElement, ConfirmDialogProps>(
       classNames,
       ...rest
     } = useDefaultProps("ConfirmDialog", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const id = useSafeId("uir-confirm");
 
     const [open, setOpen] = useControllableState<boolean>({
@@ -156,6 +156,7 @@ export const ConfirmDialog = forwardRef<HTMLDivElement, ConfirmDialogProps>(
 
     return (
       <Dialog
+        messages={messages}
         aria-labelledby={`${id}-title`}
         aria-describedby={hasDescription ? `${id}-description` : undefined}
         {...rest}
@@ -208,6 +209,7 @@ export const ConfirmDialog = forwardRef<HTMLDivElement, ConfirmDialogProps>(
             ) : null}
             {requireText === undefined ? null : (
               <Textbox
+                messages={messages}
                 fullWidth
                 autoComplete="off"
                 spellCheck={false}

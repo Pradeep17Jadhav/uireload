@@ -33,6 +33,8 @@
     --uir-select-active-border: var(--uir-tone);
     --uir-select-hover: var(--uir-neutral-soft);
 
+    /* For the unseen required input, which lies over the field. */
+    position: relative;
     display: inline-flex;
     flex-direction: column;
     font-family: var(--uir-font-family);
@@ -66,6 +68,28 @@
   ) {
     --uir-select-border: var(--uir-tone-border);
     --uir-select-helper: var(--uir-tone-text);
+  }
+
+  .uir-select[data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  .uir-select[data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  .uir-select[data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+
+  .uir-select[data-status] {
+    --uir-select-border: var(--_status);
+    --uir-select-border-hover: var(--_status);
+    --uir-select-ring: var(--_status);
+    --uir-select-helper: var(--_status-text);
   }
 
   .uir-select[data-invalid] {
@@ -239,6 +263,22 @@
       color-mix(in srgb, var(--uir-select-ring) 22%, transparent);
   }
 
+  /* Over the whole field, so that the browser's message points at it. Pointers go through it. */
+  .uir-select__validity {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* The browser has put the focus on the unseen input, and the trigger shows it. */
+  .uir-select__validity:focus ~ .uir-select__trigger,
   .uir-select__trigger:focus-visible {
     outline: var(--uir-focus-ring-width) solid var(--uir-select-ring);
     outline-offset: var(--uir-focus-ring-offset);

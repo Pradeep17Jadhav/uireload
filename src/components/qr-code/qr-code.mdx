@@ -1,0 +1,110 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as QRCodeStories from "./qr-code.stories";
+
+<Meta of={QRCodeStories} />
+
+# QRCode
+
+```tsx
+import { QRCode } from "uireload/components/qr-code";
+```
+
+A code that a phone scans to open a link, pay or join a network.
+
+## Usage
+
+```tsx
+<QRCode
+  value="https://example.com/menu"
+  label="Link to the menu"
+  caption="Scan to see the menu"
+  shape="rounded"
+/>
+```
+
+- Use a short link. The longer the text, the smaller the squares.
+- Keep `color` much darker than `background`, and leave the `margin`.
+- With a `logo` the code is made to be read without the squares under it. Keep `logoSize` small, and try it with a phone.
+- `status` covers a code that must not be scanned: `loading`, `expired` or `scanned`.
+- `download` saves it as a `png` or an `svg`.
+- Give a `Link` or a `CopyButton` beside it, for people who cannot scan.
+
+## Examples
+
+### Default
+
+Dark on light in every theme, because many phones cannot read it the other way round.
+
+<Canvas of={QRCodeStories.Default} />
+
+### Shapes
+
+The squares and the three corners each have a shape.
+
+<Canvas of={QRCodeStories.Shapes} />
+
+### Colours
+
+Colours of a brand. Keep the squares much darker than the ground.
+
+<Canvas of={QRCodeStories.Colours} />
+
+### With logo
+
+A `logo` hides squares, so the code is made to bear it. Keep it small.
+
+<Canvas of={QRCodeStories.WithLogo} />
+
+### States
+
+`status` covers the code while it must not be scanned. `onRefresh` adds the button.
+
+<Canvas of={QRCodeStories.States} />
+
+### Download
+
+`download` saves it as a picture, `png` for a message or `svg` for print.
+
+<Canvas of={QRCodeStories.Download} />
+
+### Long text
+
+More text makes smaller squares, and more than fits says so.
+
+<Canvas of={QRCodeStories.LongText} />
+
+## Props
+
+<ArgTypes of={QRCodeStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- The code is no tab stop. `Enter` and `Space` press the buttons.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-qr-code`
+- `.uir-qr-code__frame`
+- `.uir-qr-code__problem`
+- `.uir-qr-code__code`
+- `.uir-qr-code__logo`
+- `.uir-qr-code__cover`
+- `.uir-qr-code__scanned`
+- `.uir-qr-code__word`
+- `.uir-qr-code__caption`
+- `.uir-qr-code__download`
+
+`classNames` has a key for each of these parts: `root`, `frame`, `code`, `logo`, `cover`, `caption`, `download`.
+
+State is exposed as `data-bordered`, `data-size`, `data-status`.
+
+Set these on the component or any ancestor: `--uir-qr-code-border`, `--uir-qr-code-logo-radius`, `--uir-qr-code-radius`, `--uir-qr-code-size`.
+
+## Accessibility
+
+- It is an image, named by `label`. Say what it is for, and not that it is a code.
+- A change of `status` is read out, and a text that is too long is an alert.

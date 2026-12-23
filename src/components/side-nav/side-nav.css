@@ -238,7 +238,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .uir-side-nav__link:not([data-disabled]):hover,
+    .uir-side-nav__link:not([data-disabled], [data-current]):hover,
     .uir-side-nav__toggle:hover,
     button.uir-side-nav__group-label:hover {
       background-color: var(--uir-side-nav-item-hover, var(--uir-neutral-wash));
@@ -250,34 +250,49 @@
     font-weight: var(--uir-font-weight-medium);
   }
 
-  .uir-side-nav__link[data-current] {
+  /* The mark is behind the text of every link, so that it can pass under them on its way. */
+  .uir-side-nav {
+    isolation: isolate;
+  }
+
+  .uir-side-nav__link[data-current]::before {
     background-color: var(--uir-side-nav-current-fill, var(--uir-tone-soft));
+    border-radius: inherit;
     /* An edge as well, for a scheme where the soft fill is the colour of the page. */
     box-shadow: inset 0 0 0 var(--uir-border-width)
       color-mix(in srgb, var(--uir-tone-border) 25%, transparent);
+    content: "";
+    inset: 0;
+    position: absolute;
+    z-index: -1; /* uir-allow-literal: behind the text of its own control */
+  }
+
+  .uir-side-nav__link[data-current] {
     color: var(--uir-side-nav-current-text, var(--uir-tone-on-soft));
     font-weight: var(--uir-font-weight-medium);
   }
 
-  [data-variant="solid"] .uir-side-nav__link[data-current] {
+  [data-variant="solid"] .uir-side-nav__link[data-current]::before {
     background-color: var(--uir-side-nav-current-fill, var(--uir-tone));
+  }
+
+  [data-variant="solid"] .uir-side-nav__link[data-current] {
     color: var(--uir-side-nav-current-text, var(--uir-tone-contrast));
   }
 
   [data-variant="line"] .uir-side-nav__link[data-current] {
     background-color: var(--uir-side-nav-current-fill, transparent);
-    box-shadow: none;
     color: var(--uir-side-nav-current-text, var(--uir-tone-text));
   }
 
   [data-variant="line"] .uir-side-nav__link[data-current]::before {
     background-color: var(--uir-tone);
     border-radius: var(--uir-radius-pill);
-    content: "";
+    box-shadow: none;
     inline-size: var(--uir-border-width-heavy);
     inset-block: var(--uir-space-6);
-    inset-inline-start: 0;
-    position: absolute;
+    inset-inline: 0 auto;
+    z-index: auto;
   }
 
   .uir-side-nav__link:is([data-current], [data-within]) .uir-side-nav__icon {

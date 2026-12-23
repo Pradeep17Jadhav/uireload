@@ -1,7 +1,15 @@
 /** TableOfContents: links to the headings of a page, with a mark at the current one. */
 
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { cx, translator, useControllableState, useDefaultProps, useSafeId } from "../../internal";
+import {
+  cx,
+  composeRefs,
+  useSlidingMark,
+  useTranslator,
+  useControllableState,
+  useDefaultProps,
+  useSafeId,
+} from "../../internal";
 import { Link } from "../link";
 import { List, ListItem } from "../list";
 import { Text } from "../text";
@@ -67,7 +75,7 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
       classNames,
       ...rest
     } = useDefaultProps("TableOfContents", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const titleId = useSafeId("uir-toc");
 
     const [found, setFound] = useState<readonly TableOfContentsItem[]>([]);
@@ -93,6 +101,15 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
       onChange: (id) => {
         if (id !== undefined) onActiveChange?.(id);
       },
+    });
+
+    const navRef = useRef<HTMLElement | null>(null);
+    useSlidingMark({
+      container: navRef,
+      selector: "[aria-current]",
+      pseudo: "::before",
+      current: active,
+      enabled: line,
     });
 
     /* Read by the listener, so that a new array or callback does not start it over. */
@@ -152,7 +169,7 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
       <nav
         aria-labelledby={rest["aria-label"] === undefined ? titleId : undefined}
         {...rest}
-        ref={ref}
+        ref={composeRefs(navRef, ref)}
         className={cx("uir-table-of-contents", classNames?.root, className)}
         data-size={size}
         data-line={line ? "" : undefined}

@@ -1,0 +1,313 @@
+/*
+ * MentionField. The same text lies under the field, unseen, with the mentions marked in it. Both have the
+ * same box, font and scrollbar, so the lines break in the same places.
+ */
+@layer uireload.components {
+  .uir-mention-field {
+    display: inline-flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-6);
+    max-inline-size: 100%;
+    min-inline-size: var(--uir-control-min-width);
+  }
+
+  .uir-mention-field[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-mention-field__label {
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-mention-field__required {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-mention-field__helper {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-mention-field[data-invalid] .uir-mention-field__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-mention-field[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-mention-field[data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  .uir-mention-field[data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  .uir-mention-field[data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+
+  .uir-mention-field[data-status] .uir-mention-field__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-mention-field__control {
+    --_field-ring: var(--uir-mention-field-ring, var(--uir-tone-border));
+
+    background-color: var(--uir-mention-field-fill, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid
+      var(
+        --uir-mention-field-border,
+        color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+      );
+    border-radius: var(--uir-mention-field-radius, var(--uir-control-radius));
+    box-shadow: var(--uir-shadow-xs);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-md);
+    transition:
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-mention-field[data-size="sm"] .uir-mention-field__control {
+    font-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-mention-field[data-size="lg"] .uir-mention-field__control {
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-mention-field:not([data-disabled]) .uir-mention-field__control:hover {
+      border-color: var(
+        --uir-mention-field-border-hover,
+        color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
+      );
+    }
+  }
+
+  .uir-mention-field[data-variant="filled"] .uir-mention-field__control {
+    background-color: var(--uir-mention-field-fill, var(--uir-neutral-soft));
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .uir-mention-field[data-status] .uir-mention-field__control {
+    --_field-ring: var(--_status);
+
+    border-color: var(--_status);
+  }
+
+  .uir-mention-field[data-invalid] .uir-mention-field__control {
+    --_field-ring: var(--uir-danger);
+
+    border-color: var(--uir-danger);
+  }
+
+  .uir-mention-field .uir-mention-field__control:focus-within,
+  .uir-mention-field[data-open] .uir-mention-field__control {
+    border-color: var(--_field-ring);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--_field-ring) 22%, transparent);
+  }
+
+  .uir-mention-field__control:has(:focus-visible) {
+    outline: var(--uir-focus-ring-width) solid var(--_field-ring);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-mention-field[data-disabled] .uir-mention-field__control {
+    cursor: not-allowed;
+  }
+
+  .uir-mention-field {
+    --_pad-inline: var(--uir-control-pad-inline-md);
+    --_pad-block: var(--uir-space-8);
+
+    min-inline-size: min(100%, var(--uir-size-sm));
+  }
+
+  .uir-mention-field[data-size="sm"] {
+    --_pad-inline: var(--uir-control-pad-inline-sm);
+    --_pad-block: var(--uir-space-6);
+  }
+
+  .uir-mention-field[data-size="lg"] {
+    --_pad-inline: var(--uir-control-pad-inline-lg);
+    --_pad-block: var(--uir-space-12);
+  }
+
+  .uir-mention-field__area {
+    display: grid;
+    line-height: var(--uir-line-height);
+    max-block-size: calc(var(--uir-mention-field-max-rows) * 1lh + var(--_pad-block) * 2);
+    min-block-size: calc(var(--uir-mention-field-min-rows) * 1lh + var(--_pad-block) * 2);
+  }
+
+  .uir-mention-field__copy,
+  .uir-mention-field__input {
+    box-sizing: border-box;
+    font: inherit;
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    letter-spacing: inherit;
+    margin: 0;
+    max-block-size: inherit;
+    overflow-wrap: break-word;
+    overflow-y: auto;
+    padding: var(--_pad-block) var(--_pad-inline);
+    scrollbar-color: color-mix(in srgb, var(--uir-text) 22%, transparent) transparent;
+    scrollbar-width: thin;
+    white-space: pre-wrap;
+  }
+
+  .uir-mention-field__copy {
+    color: transparent;
+    pointer-events: none;
+    scrollbar-color: transparent transparent;
+    user-select: none;
+  }
+
+  .uir-mention-field__mention {
+    border-radius: var(--uir-radius-2xs);
+  }
+
+  .uir-mention-field[data-highlight] .uir-mention-field__mention {
+    background-color: var(--uir-mention-field-mark, var(--uir-tone-wash));
+    /* A little beyond the letters, and with no width of its own, or the lines would no longer match. */
+    box-shadow: 0 0 0 var(--uir-space-1) var(--uir-mention-field-mark, var(--uir-tone-wash));
+  }
+
+  .uir-mention-field__input {
+    appearance: none;
+    background: transparent;
+    block-size: 100%;
+    border: 0;
+    color: inherit;
+    min-block-size: 0;
+    outline: none;
+    resize: none;
+  }
+
+  .uir-mention-field__input::placeholder {
+    color: var(--uir-text-muted);
+    opacity: 1;
+  }
+
+  .uir-mention-field__footer {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    padding: 0 var(--uir-space-6) var(--uir-space-6);
+  }
+
+  .uir-mention-field__popup {
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .uir-mention-field__popup .uir-popover__content {
+    padding: 0;
+  }
+
+  .uir-mention-field__listbox {
+    box-sizing: border-box;
+    font-family: var(--uir-font-family);
+    inline-size: max-content;
+    max-block-size: var(--uir-mention-field-menu-max-height, var(--uir-size-xs));
+    max-inline-size: 100%;
+    min-inline-size: var(--uir-size-xs);
+    overflow-y: auto;
+    padding: var(--uir-space-4);
+    scroll-padding-block: var(--uir-space-4);
+  }
+
+  .uir-mention-field__listbox:empty {
+    display: none;
+  }
+
+  .uir-mention-field__option {
+    align-items: center;
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-text);
+    cursor: pointer;
+    display: flex;
+    font-size: var(--uir-control-font-size-md);
+    gap: var(--uir-space-10);
+    line-height: var(--uir-line-height-snug);
+    min-block-size: var(--uir-space-32);
+    padding: var(--uir-space-6) var(--uir-space-10);
+  }
+
+  .uir-mention-field__option[data-active] {
+    background-color: var(--uir-mention-field-active, var(--uir-neutral-soft));
+  }
+
+  .uir-mention-field__option[data-disabled] {
+    cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-mention-field__option-icon {
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+  }
+
+  .uir-mention-field__option-copy {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .uir-mention-field__option-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .uir-mention-field__option-description {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-mention-field__empty {
+    color: var(--uir-text-muted);
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-control-font-size-sm);
+    padding: var(--uir-space-10) var(--uir-space-14);
+  }
+
+  /* The soft fill is the colour of the page in this scheme, so the edge is drawn. */
+  [data-uir-scheme="high-contrast"]
+    .uir-mention-field[data-variant="filled"]:not([data-status], [data-invalid])
+    .uir-mention-field__control:not(:focus-within) {
+    border-color: var(--uir-border-strong);
+  }
+
+  @media (forced-colors: active) {
+    .uir-mention-field__option[data-active] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    .uir-mention-field[data-highlight] .uir-mention-field__mention {
+      outline: var(--uir-border-width) solid Highlight;
+    }
+  }
+}

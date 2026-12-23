@@ -7,6 +7,7 @@
  * native attributes.
  */
 
+import type { Messages } from "../../i18n";
 import type { UIReloadBaseProps } from "../../types";
 
 export interface ExampleProps extends UIReloadBaseProps<HTMLDivElement> {
@@ -30,4 +31,6 @@ export interface ExampleProps extends UIReloadBaseProps<HTMLDivElement> {
   defaultOpen?: boolean | undefined;
   /** Called whenever the component intends to change `open`. */
   onOpenChange?: ((open: boolean) => void) | undefined;
+  /** Replaces the built-in strings, for translation. */
+  messages?: Messages | undefined;
 }

@@ -50,6 +50,21 @@
     min-block-size: 0;
   }
 
+  .uir-helper-text[data-status="warning"] {
+    color: var(--uir-warning-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-helper-text[data-status="success"] {
+    color: var(--uir-success-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-helper-text[data-status="info"] {
+    color: var(--uir-info-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
   .uir-helper-text[data-invalid] {
     color: var(--uir-danger-text);
     font-weight: var(--uir-control-font-weight);

@@ -1,0 +1,51 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Getting started/Theming" />
+
+# Theming
+
+A theme is a set of CSS variables. Write them by hand, or let `createTheme` work them out.
+
+## Change a few values
+
+```css
+:root {
+  --uir-primary: #7959f7;
+  --uir-radius-md: 10px;
+}
+```
+
+Set them on any element to change only what is inside it.
+
+## Build a whole theme
+
+`createTheme` takes the colors you care about and derives the rest, such as hover colors, soft fills and the dark scheme's shades.
+
+```ts
+import { createTheme } from "uireload";
+
+const theme = createTheme({
+  colors: { primary: "#7959f7" },
+  fonts: { body: '"Inter", system-ui, sans-serif' },
+  controls: { radius: 999 },
+  dark: { colors: { primary: "#8c71ff" } },
+});
+
+const css = theme.css();
+```
+
+Add `css` to your app once, at build time or in a `<style>` in the head of the page, so that the first paint already has your theme.
+
+You can try colors, corners, shadows and motion on the [homepage](/), and see the result as you go.
+
+## Density
+
+`data-uir-density` on any element makes everything in it tighter or roomier.
+
+```html
+<html data-uir-density="compact"></html>
+```
+
+## Every setting
+
+The [theming guide](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/theming.md) lists all the variables. To change one component only, see [Customizing](?path=/docs/getting-started-customizing--docs).

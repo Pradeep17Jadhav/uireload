@@ -23,42 +23,43 @@ A start and an end date, typed or picked from a calendar.
 
 ## Props
 
-| Prop                  | Type                                   | Default        | Notes                                                                                       |
-| --------------------- | -------------------------------------- | -------------- | ------------------------------------------------------------------------------------------- |
-| `value`               | `DateRange \| null`                    | —              | The range, when controlled. `null` for none.                                                |
-| `defaultValue`        | `DateRange \| null`                    | —              | The range to start with, when uncontrolled.                                                 |
-| `onValueChange`       | `((value: DateRange \| null) => void)` | —              | Called with a complete, valid range, or `null` when it is cleared. Never with half a range. |
-| `format`              | `string`                               | `"DD/MM/YYYY"` | How dates are written, from `YYYY`, `MM`, `MMM`, `DD` and the like.                         |
-| `min`                 | `string`                               | —              | Earliest date allowed, as `YYYY-MM-DD`.                                                     |
-| `max`                 | `string`                               | —              | Latest date allowed, as `YYYY-MM-DD`.                                                       |
-| `minDays`             | `number`                               | —              | Fewest days in the range, counting both ends.                                               |
-| `maxDays`             | `number`                               | —              | Most days in the range, counting both ends.                                                 |
-| `shouldDisableDate`   | `((date: string) => boolean)`          | —              | Turns single dates off, given as `YYYY-MM-DD`. A range cannot include one either.           |
-| `allowDisabledInside` | `boolean`                              | `false`        | Lets a range run over dates that `shouldDisableDate` turns off, as long as its ends do not. |
-| `presets`             | `readonly DateRangePreset[]`           | —              | Named ranges beside the calendar, such as "Last 7 days".                                    |
-| `months`              | `1 \| 2`                               | `2`            | Months shown side by side. A narrow screen always shows one.                                |
-| `requireApply`        | `boolean`                              | `false`        | Holds the choice until an Apply button is pressed, for a page that reloads on every change. |
-| `closeOnSelect`       | `boolean`                              | `true`         | Closes the calendar once both dates are chosen.                                             |
-| `clearable`           | `boolean`                              | `true`         | Shows a clear button while there is a range.                                                |
-| `locale`              | `string`                               | —              | Locale for month and day names. The browser's by default.                                   |
-| `weekStartsOn`        | `number`                               | —              | First day of the week, from 0 for Sunday. The locale's by default.                          |
-| `label`               | `ReactNode`                            | —              | Visible label for the pair.                                                                 |
-| `startLabel`          | `string`                               | `"Start date"` | Accessible name of the first date.                                                          |
-| `endLabel`            | `string`                               | `"End date"`   | Accessible name of the second date.                                                         |
-| `startPlaceholder`    | `string`                               | —              | Placeholder of the first date. The format by default.                                       |
-| `endPlaceholder`      | `string`                               | —              | Placeholder of the second date. The format by default.                                      |
-| `separator`           | `ReactNode`                            | —              | What stands between the dates. A dash by default.                                           |
-| `helperText`          | `ReactNode`                            | —              | Help or error text under the field.                                                         |
-| `invalid`             | `boolean`                              | `false`        | Marks the field as having a problem.                                                        |
-| `required`            | `boolean`                              | `false`        | Marks the field as required.                                                                |
-| `disabled`            | `boolean`                              | `false`        | Turns the field off.                                                                        |
-| `readOnly`            | `boolean`                              | `false`        | Shows the range without letting it change.                                                  |
-| `startName`           | `string`                               | —              | Submits the first date under this name, as `YYYY-MM-DD`.                                    |
-| `endName`             | `string`                               | —              | Submits the second date under this name, as `YYYY-MM-DD`.                                   |
-| `size`                | `Size`                                 | `"md"`         | Size of the field.                                                                          |
-| `fullWidth`           | `boolean`                              | `false`        | Fills the width of the container.                                                           |
-| `messages`            | `Messages`                             | —              | Replaces the built-in strings, by key.                                                      |
-| `slotProps`           | `PartSlotProps<DateRangeFieldPart>`    | —              | Extra props per inner part.                                                                 |
+| Prop                  | Type                                   | Default        | Notes                                                                                                            |
+| --------------------- | -------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `value`               | `DateRange \| null`                    | —              | The range, when controlled. `null` for none.                                                                     |
+| `defaultValue`        | `DateRange \| null`                    | —              | The range to start with, when uncontrolled.                                                                      |
+| `onValueChange`       | `((value: DateRange \| null) => void)` | —              | Called with a complete, valid range, or `null` when it is cleared. Never with half a range.                      |
+| `format`              | `string`                               | `"DD/MM/YYYY"` | How dates are written, from `YYYY`, `MM`, `MMM`, `DD` and the like.                                              |
+| `min`                 | `string`                               | —              | Earliest date allowed, as `YYYY-MM-DD`.                                                                          |
+| `max`                 | `string`                               | —              | Latest date allowed, as `YYYY-MM-DD`.                                                                            |
+| `minDays`             | `number`                               | —              | Fewest days in the range, counting both ends.                                                                    |
+| `maxDays`             | `number`                               | —              | Most days in the range, counting both ends.                                                                      |
+| `shouldDisableDate`   | `((date: string) => boolean)`          | —              | Turns single dates off, given as `YYYY-MM-DD`. A range cannot include one either.                                |
+| `allowDisabledInside` | `boolean`                              | `false`        | Lets a range run over dates that `shouldDisableDate` turns off, as long as its ends do not.                      |
+| `presets`             | `readonly DateRangePreset[]`           | —              | Named ranges beside the calendar, such as "Last 7 days".                                                         |
+| `months`              | `1 \| 2`                               | `2`            | Months shown side by side. A narrow screen always shows one.                                                     |
+| `requireApply`        | `boolean`                              | `false`        | Holds the choice until an Apply button is pressed, for a page that reloads on every change.                      |
+| `closeOnSelect`       | `boolean`                              | `true`         | Closes the calendar once both dates are chosen.                                                                  |
+| `clearable`           | `boolean`                              | `true`         | Shows a clear button while there is a range.                                                                     |
+| `locale`              | `string`                               | —              | Locale for month and day names. The browser's by default.                                                        |
+| `weekStartsOn`        | `number`                               | —              | First day of the week, from 0 for Sunday. The locale's by default.                                               |
+| `label`               | `ReactNode`                            | —              | Visible label for the pair.                                                                                      |
+| `startLabel`          | `string`                               | `"Start date"` | Accessible name of the first date.                                                                               |
+| `endLabel`            | `string`                               | `"End date"`   | Accessible name of the second date.                                                                              |
+| `startPlaceholder`    | `string`                               | —              | Placeholder of the first date. The format by default.                                                            |
+| `endPlaceholder`      | `string`                               | —              | Placeholder of the second date. The format by default.                                                           |
+| `separator`           | `ReactNode`                            | —              | What stands between the dates. A dash by default.                                                                |
+| `helperText`          | `ReactNode`                            | —              | Help or error text under the field.                                                                              |
+| `invalid`             | `boolean`                              | `false`        | Marks the field as having a problem.                                                                             |
+| `status`              | `"warning" \| "success" \| "info"`     | —              | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
+| `required`            | `boolean`                              | `false`        | Marks the field as required.                                                                                     |
+| `disabled`            | `boolean`                              | `false`        | Turns the field off.                                                                                             |
+| `readOnly`            | `boolean`                              | `false`        | Shows the range without letting it change.                                                                       |
+| `startName`           | `string`                               | —              | Submits the first date under this name, as `YYYY-MM-DD`.                                                         |
+| `endName`             | `string`                               | —              | Submits the second date under this name, as `YYYY-MM-DD`.                                                        |
+| `size`                | `Size`                                 | `"md"`         | Size of the field.                                                                                               |
+| `fullWidth`           | `boolean`                              | `false`        | Fills the width of the container.                                                                                |
+| `messages`            | `Messages`                             | —              | Replaces the built-in strings, by key.                                                                           |
+| `slotProps`           | `PartSlotProps<DateRangeFieldPart>`    | —              | Extra props per inner part.                                                                                      |
 
 `className`, `style` and native attributes reach the root. `ref` is the start input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
 
@@ -73,7 +74,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-date-range-field             data-size, data-open, data-invalid, data-disabled, data-full-width
+.uir-date-range-field             data-size, data-open, data-invalid, data-status, data-disabled, data-full-width
 .uir-date-range-field__input      data-active
 .uir-date-range-field__label
 .uir-date-range-field__required
@@ -101,6 +102,7 @@ Variables (read, never declared): `--uir-date-range-field-border`, `--uir-date-r
 
 ## Accessibility
 
+- A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.
 - The two inputs are a `group` named by the label. Each has a name of its own, "Start date" and "End date".
 - After the start is picked, a screen reader hears that the end is next.
 - Days in the range say so, and the two ends are marked as selected.

@@ -232,3 +232,36 @@ export const HighContrastRtl: Story = {
   ...Selection,
   globals: { scheme: "high-contrast", direction: "rtl" },
 };
+
+/** In a narrow space, the columns that do not fit move under their row. */
+export const NarrowColumns: Story = {
+  args: { narrowColumns: "below", rows: ORDERS.slice(0, 4), title: "Orders on a phone" },
+  decorators: [
+    (Story) => (
+      <div style={{ maxInlineSize: "24rem" }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+/** Rows and columns are moved by their handles, with a pointer or the arrow keys. */
+export const Reorderable: Story = {
+  args: { defaultSort: null },
+  render: function Reorderable(args) {
+    const [rows, setRows] = useState(ORDERS.slice(0, 5));
+    const [columns, setColumns] = useState(COLUMNS);
+    return (
+      <DataTable
+        {...args}
+        title="Order of work"
+        rows={rows}
+        columns={columns}
+        onRowsReorder={(ids) => setRows(ids.flatMap((id) => rows.filter((row) => row.id === id)))}
+        onColumnsReorder={(ids) =>
+          setColumns(ids.flatMap((id) => columns.filter((column) => column.id === id)))
+        }
+      />
+    );
+  },
+};

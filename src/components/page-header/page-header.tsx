@@ -3,7 +3,7 @@
  */
 
 import { forwardRef, type ElementType } from "react";
-import { cx, glyph, isRenderable, translator, useDefaultProps } from "../../internal";
+import { cx, glyph, isRenderable, useTranslator, useDefaultProps } from "../../internal";
 import { Breadcrumbs } from "../breadcrumbs";
 import { IconButton } from "../icon-button";
 import { Text } from "../text";
@@ -57,7 +57,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
       classNames,
       ...rest
     } = useDefaultProps("PageHeader", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const backLink: { as?: ElementType; href?: string } =
       back?.href === undefined ? {} : { as: linkComponent ?? "a", href: back.href };
 

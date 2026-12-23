@@ -302,3 +302,26 @@ export const HighContrastRtl: Story = {
     );
   },
 };
+
+/** `transition="slide"` moves the panel in from its edge and out again. */
+export const Slide: Story = {
+  render: function Slide(args) {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open filters</Button>
+        <Drawer
+          {...args}
+          modal
+          open={open}
+          onClose={() => setOpen(false)}
+          placement="inline-end"
+          title="Filters"
+          transition="slide"
+        >
+          It slides out again when you close it.
+        </Drawer>
+      </>
+    );
+  },
+};

@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import type { Messages } from "../../i18n";
-import type { Size } from "../../foundations";
+import type { Size, FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
 
 /** Two ISO dates, `YYYY-MM-DD`, both included. */
@@ -88,6 +88,11 @@ export interface DateRangeFieldOwnProps {
   helperText?: ReactNode | undefined;
   /** Marks the field as having a problem. @default false */
   invalid?: boolean | undefined;
+  /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
   /** Marks the field as required. @default false */
   required?: boolean | undefined;
   /** Turns the field off. @default false */

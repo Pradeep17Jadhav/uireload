@@ -7,7 +7,7 @@ import {
   glyph,
   isRenderable,
   partProps,
-  translator,
+  useTranslator,
   useDefaultProps,
   useIsomorphicLayoutEffect,
 } from "../../internal";
@@ -59,7 +59,7 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       style,
       ...rest
     } = useDefaultProps("Breadcrumbs", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
 
     const rootRef = useRef<HTMLElement | null>(null);
     const listRef = useRef<HTMLOListElement | null>(null);

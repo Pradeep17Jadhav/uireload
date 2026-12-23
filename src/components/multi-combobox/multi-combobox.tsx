@@ -22,11 +22,13 @@ import {
   isRenderable,
   partProps,
   readDirection,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useFieldContext,
   useSafeId,
+  useFormReset,
+  withStatus,
 } from "../../internal";
 import { Popover } from "../popover";
 import type { MultiComboboxOption, MultiComboboxProps } from "./multi-combobox.types";
@@ -100,6 +102,7 @@ function MultiComboboxInner<T>(
     loadingText,
     label,
     helperText,
+    status: statusProp,
     invalid = field?.invalid ?? false,
     required = field?.required ?? false,
     disabled = field?.disabled ?? false,
@@ -124,12 +127,15 @@ function MultiComboboxInner<T>(
     onBlur,
     ...rest
   } = useDefaultProps("MultiCombobox", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
+  const ownStatus = invalid ? undefined : statusProp;
+  const status = invalid ? undefined : (statusProp ?? field?.status);
+  const helper = withStatus(ownStatus, helperText, t);
 
   const generated = useSafeId("uir-multi");
   const id = idProp ?? field?.id ?? generated;
   const listboxId = `${id}-listbox`;
-  const hasHelper = isRenderable(helperText);
+  const hasHelper = isRenderable(helper);
   const helperId = hasHelper ? `${id}-helper` : field?.helperId;
   const locked = disabled || readOnly;
 
@@ -143,12 +149,12 @@ function MultiComboboxInner<T>(
     [getOptionKey, labelOf]
   );
 
-  const [value, setValue] = useControllableState<readonly T[]>({
+  const [value, setValue, resetValue] = useControllableState<readonly T[]>({
     value: valueProp,
     defaultValue,
     onChange: (next) => onValueChange?.([...next]),
   });
-  const [inputValue, setInputValue] = useControllableState<string>({
+  const [inputValue, setInputValue, resetInputValue] = useControllableState<string>({
     value: inputValueProp,
     defaultValue: "",
     onChange: onInputValueChange,
@@ -163,6 +169,11 @@ function MultiComboboxInner<T>(
   const inputRef = useRef<HTMLInputElement | null>(null);
   const controlRef = useRef<HTMLDivElement | null>(null);
   const chipsRef = useRef<HTMLSpanElement | null>(null);
+  useFormReset(inputRef, () => {
+    resetValue();
+    resetInputValue();
+    setAnnouncement("");
+  });
   const listRef = useRef<HTMLDivElement | null>(null);
 
   /* ---- The list -------------------------------------------------------- */
@@ -417,7 +428,7 @@ function MultiComboboxInner<T>(
     maxVisibleChips === undefined || inUse ? value : value.slice(0, Math.max(0, maxVisibleChips));
   const hiddenCount = value.length - visible.length;
   const plainLabel = typeof label === "string" ? label : undefined;
-  const status = loading
+  const listStatus = loading
     ? (loadingText ?? t("common.loading"))
     : full
       ? t("multiCombobox.limit", { max: maxSelected })
@@ -511,6 +522,7 @@ function MultiComboboxInner<T>(
       data-tone={tone}
       data-open={open ? "" : undefined}
       data-invalid={invalid ? "" : undefined}
+      data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
       data-loading={loading ? "" : undefined}
@@ -697,7 +709,7 @@ function MultiComboboxInner<T>(
           {...partProps("helper", "uir-multi-combobox__helper", classNames, slotProps)}
           id={helperId}
         >
-          {helperText}
+          {helper}
         </div>
       ) : null}
       <div className="uir-visually-hidden" aria-live="polite">
@@ -767,9 +779,9 @@ function MultiComboboxInner<T>(
           })}
           {creatable ? row({ kind: "create", text: typed }, "create") : null}
         </div>
-        {status === null ? null : (
+        {listStatus === null ? null : (
           <div className="uir-multi-combobox__status" role="status">
-            {status}
+            {listStatus}
           </div>
         )}
       </Popover>

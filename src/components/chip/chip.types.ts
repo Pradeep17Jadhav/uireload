@@ -8,6 +8,7 @@ import type { PartClassNames } from "../../types";
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, Tone } from "../../foundations";
+import type { Messages } from "../../i18n";
 
 /** Inner parts of a chip, for `classNames`: each takes a class next to the stable `uir-chip__<part>` one. */
 export type ChipPart = "root" | "icon" | "label" | "remove" | "remove-glyph";
@@ -98,6 +99,9 @@ export interface ChipOwnProps {
 
   /** Merged onto the component root, never onto the remove button. */
   className?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-chip__<part>` classes. */
   classNames?: PartClassNames<ChipPart> | undefined;

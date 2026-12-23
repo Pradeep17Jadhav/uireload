@@ -25,16 +25,17 @@ A secondary component: built on `List`, `Link` and `Text`.
 
 ## Props
 
-| Prop            | Type                         | Default    | Notes                                                                          |
-| --------------- | ---------------------------- | ---------- | ------------------------------------------------------------------------------ |
-| `brand`         | `ReactNode`                  | —          | The product's name or logo.                                                    |
-| `description`   | `ReactNode`                  | —          | A line about the product, under the brand.                                     |
-| `groups`        | `readonly PageFooterGroup[]` | —          | Columns of links.                                                              |
-| `bottomStart`   | `ReactNode`                  | —          | The start of the last row, usually the copyright line.                         |
-| `bottomEnd`     | `ReactNode`                  | —          | The end of the last row, such as social links or a theme switch.               |
-| `label`         | `string`                     | `"Footer"` | Accessible name of the link columns.                                           |
-| `linkComponent` | `ElementType`                | `"a"`      | What renders each link: a router's link component, for client-side navigation. |
-| `titleAs`       | `ElementType`                | `"h2"`     | The column headings' element.                                                  |
+| Prop            | Type                         | Default    | Notes                                                                                                 |
+| --------------- | ---------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
+| `brand`         | `ReactNode`                  | —          | The product's name or logo.                                                                           |
+| `description`   | `ReactNode`                  | —          | A line about the product, under the brand.                                                            |
+| `groups`        | `readonly PageFooterGroup[]` | —          | Columns of links.                                                                                     |
+| `bottomStart`   | `ReactNode`                  | —          | The start of the last row, usually the copyright line.                                                |
+| `bottomEnd`     | `ReactNode`                  | —          | The end of the last row, such as social links or a theme switch.                                      |
+| `label`         | `string`                     | `"Footer"` | Accessible name of the link columns.                                                                  |
+| `linkComponent` | `ElementType`                | `"a"`      | What renders each link: a router's link component, for client-side navigation.                        |
+| `titleAs`       | `ElementType`                | `"h2"`     | The column headings' element.                                                                         |
+| `messages`      | `Messages`                   | —          | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 `className`, `classNames`, `style`, `ref` and native attributes reach the root.
 

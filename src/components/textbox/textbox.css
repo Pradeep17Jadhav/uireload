@@ -90,6 +90,28 @@
     --uir-textbox-helper: var(--uir-tone-text);
   }
 
+  .uir-textbox[data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  .uir-textbox[data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  .uir-textbox[data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+
+  .uir-textbox[data-status] {
+    --uir-textbox-border: var(--_status);
+    --uir-textbox-border-hover: var(--_status);
+    --uir-textbox-ring: var(--_status);
+    --uir-textbox-helper: var(--_status-text);
+  }
+
   .uir-textbox[data-invalid] {
     --uir-textbox-border: var(--uir-danger);
     --uir-textbox-border-hover: var(--uir-danger-hover);

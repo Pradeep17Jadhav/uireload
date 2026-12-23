@@ -16,8 +16,9 @@ import {
   useFieldContext,
   useSafeId,
   type FieldContextValue,
+  useTranslator,
+  withStatus,
 } from "../../internal";
-import { BASE_MESSAGES, resolveMessage } from "../../i18n";
 import type { FormFieldProps, HelperTextProps, LabelProps } from "./form-field.types";
 
 function isRenderable(node: unknown): boolean {
@@ -50,10 +51,12 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(inP
     required = field?.required ?? false,
     disabled = field?.disabled ?? false,
     id = field === null ? undefined : field.labelId,
+    messages,
     className,
     children,
     ...rest
   } = useDefaultProps("Label", inProps);
+  const t = useTranslator(messages);
 
   return (
     <label
@@ -71,9 +74,7 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(inP
           <span aria-hidden="true" className="uir-label__marker">
             {" *"}
           </span>
-          <span className="uir-visually-hidden">
-            {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
-          </span>
+          <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
         </>
       ) : null}
     </label>
@@ -106,10 +107,14 @@ export const HelperText = forwardRef<HTMLDivElement, HelperTextProps>(
     const {
       id = field?.helperId,
       invalid = field?.invalid ?? false,
+      status: statusProp = field?.status,
+      messages,
       className,
       children,
       ...rest
     } = useDefaultProps("HelperText", inProps);
+    const t = useTranslator(messages);
+    const status = invalid ? undefined : statusProp;
 
     return (
       <div
@@ -118,8 +123,9 @@ export const HelperText = forwardRef<HTMLDivElement, HelperTextProps>(
         id={id}
         className={cx("uir-helper-text", className)}
         data-invalid={invalid ? "" : undefined}
+        data-status={status}
       >
-        {children}
+        {withStatus(status, children, t)}
       </div>
     );
   }
@@ -154,12 +160,14 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
       helperText,
       reserveHelperSpace = false,
       invalid = false,
+      status,
       required = false,
       disabled = false,
       layout = "stacked",
       children,
       classNames,
       slotProps,
+      messages,
       className,
       style,
       ...rest
@@ -167,7 +175,7 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
 
     const generated = useSafeId("uir-field");
     const id = idProp ?? generated;
-    const hasHelper = isRenderable(helperText);
+    const hasHelper = isRenderable(helperText) || (status !== undefined && !invalid);
     const helperId = hasHelper ? `${id}-helper` : undefined;
 
     const context = useMemo<FieldContextValue>(
@@ -176,10 +184,11 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
         labelId: `${id}-label`,
         helperId,
         invalid,
+        status: invalid ? undefined : status,
         required,
         disabled,
       }),
-      [disabled, helperId, id, invalid, required]
+      [disabled, helperId, id, invalid, required, status]
     );
 
     const FieldContext = getFieldContext();
@@ -204,16 +213,23 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
           ref={ref}
           data-layout={layout}
           data-invalid={invalid ? "" : undefined}
+          data-status={invalid ? undefined : status}
           data-disabled={disabled ? "" : undefined}
         >
           {isRenderable(label) ? (
-            <Label {...partProps("label", "uir-form-field__label", classNames, slotProps)}>
+            <Label
+              messages={messages}
+              {...partProps("label", "uir-form-field__label", classNames, slotProps)}
+            >
               {label}
             </Label>
           ) : null}
           <div className="uir-form-field__control">{content}</div>
           {hasHelper ? (
-            <HelperText {...partProps("helper", "uir-form-field__helper", classNames, slotProps)}>
+            <HelperText
+              messages={messages}
+              {...partProps("helper", "uir-form-field__helper", classNames, slotProps)}
+            >
               {helperText}
             </HelperText>
           ) : reserveHelperSpace ? (

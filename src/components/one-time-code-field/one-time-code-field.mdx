@@ -1,0 +1,113 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as OneTimeCodeFieldStories from "./one-time-code-field.stories";
+
+<Meta of={OneTimeCodeFieldStories} />
+
+# OneTimeCodeField
+
+```tsx
+import { OneTimeCodeField } from "uireload/components/one-time-code-field";
+```
+
+A field for a short code, with a box for each letter.
+
+## Usage
+
+```tsx
+<OneTimeCodeField
+  label="Code"
+  helperText="We sent it to the phone ending in 42."
+  groups={[3, 3]}
+  onComplete={(code) => verify(code)}
+/>
+```
+
+- `onComplete` gets the code once it is whole. `submitOnComplete` sends the form it is in.
+- `allowed` is digits by default. `"letters-and-digits"` with `uppercase` suits an invitation, and a function decides for itself.
+- A code can be pasted with its spaces and dashes. What is not allowed is left out.
+- `mask` hides what is typed, for a PIN.
+- Give `length` for anything other than six.
+
+## Examples
+
+### Default
+
+A box for each of six digits. A code can be pasted whole, and a phone fills it in from the message.
+
+<Canvas of={OneTimeCodeFieldStories.Default} />
+
+### Groups
+
+`groups` puts a sign between the parts, as the code is written in the message.
+
+<Canvas of={OneTimeCodeFieldStories.Groups} />
+
+### PIN
+
+`mask` hides what is typed, for a PIN.
+
+<Canvas of={OneTimeCodeFieldStories.Pin} />
+
+### Letters
+
+`allowed="letters-and-digits"` with `uppercase`, for an invitation or a licence.
+
+<Canvas of={OneTimeCodeFieldStories.Letters} />
+
+### Variants
+
+Boxes with a line, filled, and with a line below only.
+
+<Canvas of={OneTimeCodeFieldStories.Variants} />
+
+### Sizes
+
+Small, medium and large.
+
+<Canvas of={OneTimeCodeFieldStories.Sizes} />
+
+### Results
+
+`invalid` with the reason in `helperText`, and `status` for a code that was right.
+
+<Canvas of={OneTimeCodeFieldStories.Results} />
+
+## Props
+
+<ArgTypes of={OneTimeCodeFieldStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- The keys of any text field: the arrows, `Home`, `End`, `Backspace`, and selecting with `Shift`.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-one-time-code-field__box`
+- `.uir-one-time-code-field__caret`
+- `.uir-one-time-code-field__placeholder`
+- `.uir-one-time-code-field__letter`
+- `.uir-one-time-code-field__separator`
+- `.uir-one-time-code-field__dash`
+- `.uir-one-time-code-field`
+- `.uir-one-time-code-field__label`
+- `.uir-one-time-code-field__required`
+- `.uir-one-time-code-field__control`
+- `.uir-one-time-code-field__boxes`
+- `.uir-one-time-code-field__input`
+- `.uir-one-time-code-field__helper`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `box`, `separator`, `helper`.
+
+State is exposed as `data-active`, `data-box`, `data-complete`, `data-disabled`, `data-filled`, `data-full-width`, `data-invalid`, `data-size`, `data-status`, `data-tone`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-one-time-code-field-border`, `--uir-one-time-code-field-fill`, `--uir-one-time-code-field-gap`, `--uir-one-time-code-field-radius`, `--uir-one-time-code-field-ring`, `--uir-one-time-code-field-size`.
+
+## Accessibility
+
+- A screen reader hears one field with a name, and not six.
+- Inside a `FormField` it takes the label, the error and the required mark from it.
+- Phones show the keyboard for digits when only digits are allowed.

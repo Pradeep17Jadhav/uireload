@@ -28,14 +28,14 @@ A dropdown list: a button that opens a listbox in a popover. Use it when the use
     },
   ]}
   value={region}
-  onChange={setRegion}
+  onValueChange={setRegion}
 />
 ```
 
 ### Single and multiple selection
 
-- Single selection is the default: `value` and `defaultValue` are strings, and `onChange` receives the selected `string`. A value that matches no option shows the placeholder.
-- Set `multiple` to choose several values: `value` and `defaultValue` are string arrays, `onChange` receives a `string[]`, the list stays open while choosing (`closeOnSelect` defaults to `!multiple`), each option shows a drawn check square, and the listbox gets `aria-multiselectable`.
+- Single selection is the default: `value` and `defaultValue` are strings, and `onValueChange` receives the selected `string`. A value that matches no option shows the placeholder.
+- Set `multiple` to choose several values: `value` and `defaultValue` are string arrays, `onValueChange` receives a `string[]`, the list stays open while choosing (`closeOnSelect` defaults to `!multiple`), each option shows a drawn check square, and the listbox gets `aria-multiselectable`.
 - `renderValue` customizes the trigger content: it receives the selected `SelectOption` (or `undefined`) in single mode, or the selected `SelectOption[]` in option order in multiple mode.
 - `placeholder` defaults to `"Select an option"` and is shown when nothing is selected. `helperText` is wired to `aria-describedby`.
 - `label` renders a visible `<label for>` above the trigger. A development warning fires when there is no accessible name at all.
@@ -54,7 +54,7 @@ A group is `{ group: true, label, textValue?, options }` and renders as a `role=
 - `menuMaxHeight` limits the height of the open list (default `min(60vh, 18rem)`); longer lists scroll. `popupClassName` adds a class to the popup surface.
 - `typeahead` defaults to `true` and `typeaheadDelay` defaults to `1000` milliseconds. Typing commits, browsing does not: arrows and `Home`/`End` open the list and move only the highlight, while typing selects the first match without opening the list. `typeahead={false}` removes the only keyboard route to change the value without opening the popup.
 - `closeOnOutsidePress` defaults to `true`. `closeOnSelect` defaults to `true` for single selection and `false` when `multiple`. `closeOnEscape` is deliberately absent and typed as `never`: Escape always closes the list without changing the selection, and passing `closeOnEscape` is a type error.
-- `classNames` and `slotProps` address the parts `root`, `label`, `trigger`, `value`, `helper`, `popup`, `listbox` and `option`. Native `HTMLAttributes` are forwarded to the trigger `<button>`, not the root, and `ref` points at the trigger. `onChange` reports a value rather than a DOM event.
+- `classNames` and `slotProps` address the parts `root`, `label`, `trigger`, `value`, `helper`, `popup`, `listbox` and `option`. Native `HTMLAttributes` are forwarded to the trigger `<button>`, not the root, and `ref` points at the trigger. `onValueChange` reports a value rather than a DOM event. `onChange` is its old name and still works.
 
 ## Examples
 
@@ -186,6 +186,7 @@ Component tokens:
 
 ## Accessibility
 
+- `status` says something about a value that is not wrong: `warning`, `success` or `info`. It shows an icon and says the word, so the colour is never the only sign. `invalid` goes before it.
 - The trigger is a `<button>` with `aria-haspopup="listbox"` and real `aria-expanded`.
 - `aria-labelledby` points at the visible label rather than `aria-label`, so the two cannot drift. The label has a real `for`, so clicking it focuses the trigger.
 - The listbox is a real `role="listbox"` with `aria-labelledby` to the same label, and every option carries `aria-selected`. Groups are `role="group"` with a name, not nested listboxes.

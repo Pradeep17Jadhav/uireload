@@ -65,3 +65,9 @@ export function ownsEscape(layer: Layer, target: EventTarget | null): boolean {
 export function isInLayerAbove(layer: Layer, target: Node): boolean {
   return layersAbove(layer).some((above) => above.modal || above.node()?.contains(target) === true);
 }
+
+/** The surface of the topmost modal layer, which is all of the page that is in use while it is open. */
+export function topModalNode(): Element | null {
+  const open = stack().filter((layer) => layer.modal && layer.node()?.isConnected === true);
+  return open.at(-1)?.node() ?? null;
+}

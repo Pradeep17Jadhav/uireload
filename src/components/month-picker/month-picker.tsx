@@ -20,7 +20,7 @@ import type { MonthPickerProps } from "./month-picker.types";
  * ```tsx
  * import { MonthPicker } from "uireload/components/month-picker";
  *
- * <MonthPicker label="Statement month" defaultValue="2026-03" onChange={(m) => console.log(m)} />;
+ * <MonthPicker label="Statement month" defaultValue="2026-03" onValueChange={(m) => console.log(m)} />;
  * ```
  */
 export const MonthPicker = forwardRef<HTMLInputElement, MonthPickerProps>(

@@ -21,6 +21,9 @@ import {
   useSafeId,
   useScrollLock,
   useDefaultProps,
+  useTranslator,
+  usePresence,
+  useWhileOpen,
 } from "../../internal";
 
 /*
@@ -29,7 +32,6 @@ import {
  * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
  */
 
-import { BASE_MESSAGES, resolveMessage } from "../../i18n";
 import { IconButton } from "../icon-button";
 
 import type { DrawerProps, DrawerCloseReason } from "./drawer.types";
@@ -84,11 +86,14 @@ export function Drawer(inProps: DrawerProps) {
     disabled = false,
     initialFocus = "first",
     classNames,
+    transition = "none",
+    messages,
     className,
     style,
     ref,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
   const [open, setOpen] = useControllableState<boolean>({
     value: openProp,
@@ -201,6 +206,10 @@ export function Drawer(inProps: DrawerProps) {
     requestClose("dismiss");
   };
 
+  const backdropRef = useRef<HTMLDivElement | null>(null);
+  const { present, closing } = usePresence(open, [panelRef, backdropRef]);
+  const content = useWhileOpen(open, { title, header, footer, children });
+
   const vertical = placement === "inline-start" || placement === "inline-end";
   const showHandle = handle ?? placement === "block-end";
 
@@ -244,12 +253,12 @@ export function Drawer(inProps: DrawerProps) {
    * because `aria-label` and `aria-labelledby` together produce a name whose precedence is
    * `aria-labelledby` first — so setting both when only one was given gets the wrong answer.
    */
-  const labelledBy = isRenderable(title) ? titleId : rest["aria-labelledby"];
+  const labelledBy = isRenderable(content.title) ? titleId : rest["aria-labelledby"];
   const label = labelledBy === undefined ? rest["aria-label"] : undefined;
 
   return (
     <Portal>
-      {open ? (
+      {present ? (
         <>
           {modal ? (
             /*
@@ -260,6 +269,9 @@ export function Drawer(inProps: DrawerProps) {
              * focusable stop that goes nowhere.
              */
             <div
+              ref={backdropRef}
+              data-transition={transition}
+              data-closing={closing ? "" : undefined}
               className={cx("uir-drawer__backdrop", classNames?.["backdrop"])}
               onClick={onBackdropClick}
               aria-hidden="true"
@@ -298,6 +310,9 @@ export function Drawer(inProps: DrawerProps) {
                 : { transform: `translateY(${dragOffset * sign}px)`, transition: "none" }),
             }}
             data-placement={placement}
+            data-transition={transition}
+            data-closing={closing ? "" : undefined}
+            aria-hidden={closing ? true : rest["aria-hidden"]}
             data-modal={modal ? "" : undefined}
             data-disabled={disabled ? "" : undefined}
             data-vertical={vertical ? "" : undefined}
@@ -319,13 +334,15 @@ export function Drawer(inProps: DrawerProps) {
                 <span className={cx("uir-drawer__handle-bar", classNames?.["handle-bar"])} />
               </div>
             ) : null}
-            {isRenderable(header) ? (
-              <div className={cx("uir-drawer__header", classNames?.["header"])}>{header}</div>
+            {isRenderable(content.header) ? (
+              <div className={cx("uir-drawer__header", classNames?.["header"])}>
+                {content.header}
+              </div>
             ) : null}
 
-            {isRenderable(title) || showClose ? (
+            {isRenderable(content.title) || showClose ? (
               <div className={cx("uir-drawer__titlebar", classNames?.["titlebar"])}>
-                {isRenderable(title) ? (
+                {isRenderable(content.title) ? (
                   /*
                    * An `<h2>`.
                    *
@@ -335,7 +352,7 @@ export function Drawer(inProps: DrawerProps) {
                    * think about.
                    */
                   <h2 className={cx("uir-drawer__title", classNames?.["title"])} id={titleId}>
-                    {title}
+                    {content.title}
                   </h2>
                 ) : (
                   <span />
@@ -353,9 +370,7 @@ export function Drawer(inProps: DrawerProps) {
                    */
                   <IconButton
                     className={cx("uir-drawer__close", classNames?.["close"])}
-                    aria-label={
-                      closeLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.close")
-                    }
+                    aria-label={closeLabel ?? t("common.close")}
                     onClick={() => requestClose("dismiss")}
                   >
                     {
@@ -379,10 +394,12 @@ export function Drawer(inProps: DrawerProps) {
               </div>
             ) : null}
 
-            <div className={cx("uir-drawer__body", classNames?.["body"])}>{children}</div>
+            <div className={cx("uir-drawer__body", classNames?.["body"])}>{content.children}</div>
 
-            {isRenderable(footer) ? (
-              <div className={cx("uir-drawer__footer", classNames?.["footer"])}>{footer}</div>
+            {isRenderable(content.footer) ? (
+              <div className={cx("uir-drawer__footer", classNames?.["footer"])}>
+                {content.footer}
+              </div>
             ) : null}
           </div>
         </>

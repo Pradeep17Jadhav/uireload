@@ -1,0 +1,119 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as CountdownStories from "./countdown.stories";
+
+<Meta of={CountdownStories} />
+
+# Countdown
+
+```tsx
+import { Countdown } from "uireload/components/countdown";
+```
+
+The time left until something happens, counted down by the second.
+
+## Usage
+
+```tsx
+<Countdown
+  variant="boxes"
+  label="Offer ends in"
+  to="2030-01-01T00:00:00Z"
+  urgentBelow={3600}
+  finishedContent="This offer has ended."
+/>
+```
+
+- Give `to` for a moment, or `seconds` for a length of time from now on.
+- `variant` is `clock`, `words`, `boxes` or `ring`.
+- `units` chooses what it shows. What is left out goes to the next one: without days, a day and an hour are 25 hours.
+- `direction="up"` counts the time since a moment.
+- It follows the clock of the device, so check on your server whether the time is really up.
+- For a display of your own, use the `useCountdown` hook.
+
+## Examples
+
+### Default
+
+A clock in the size you ask for. Each digit moves in as it changes.
+
+<Canvas of={CountdownStories.Default} />
+
+### Boxes
+
+`variant="boxes"` for a launch or the end of an offer, with the names of the units.
+
+<Canvas of={CountdownStories.Boxes} />
+
+### Words
+
+`variant="words"` reads as a sentence. The names come from the browser, in the language of the page.
+
+<Canvas of={CountdownStories.Words} />
+
+### Ring
+
+`variant="ring"` empties as the time goes, for a question in a quiz or a code that runs out.
+
+<Canvas of={CountdownStories.Ring} />
+
+### Nearly over
+
+From `urgentBelow` seconds on, it takes another colour.
+
+<Canvas of={CountdownStories.NearlyOver} />
+
+### Finished
+
+`finishedContent` takes its place at the end, and `onFinish` tells you.
+
+<Canvas of={CountdownStories.Finished} />
+
+### Since
+
+`direction="up"` counts the time since a moment.
+
+<Canvas of={CountdownStories.Since} />
+
+### Sizes
+
+Boxes in every size and a few tones.
+
+<Canvas of={CountdownStories.Sizes} />
+
+## Props
+
+<ArgTypes of={CountdownStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- There is nothing to operate.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-countdown__digit`
+- `.uir-countdown__separator`
+- `.uir-countdown__unit`
+- `.uir-countdown__number`
+- `.uir-countdown__name`
+- `.uir-countdown__ring`
+- `.uir-countdown__clock`
+- `.uir-countdown`
+- `.uir-countdown__label`
+- `.uir-countdown__finished`
+- `.uir-countdown__time`
+
+`classNames` has a key for each of these parts: `root`, `label`, `time`, `unit`, `number`, `name`, `separator`.
+
+State is exposed as `data-finished`, `data-label-position`, `data-paused`, `data-size`, `data-tone`, `data-unit`, `data-urgent`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-countdown-border`, `--uir-countdown-fill`, `--uir-countdown-gap`, `--uir-countdown-radius`, `--uir-countdown-size`, `--uir-countdown-text`.
+
+## Accessibility
+
+- It is a `timer`, read as a sentence when someone goes to it, and not every second.
+- The end is read out.
+- Digits do not move for people who asked for less motion.

@@ -3,7 +3,7 @@
  *
  * Almost every interactive UIReload component needs the same shape:
  *
- *   const [open, setOpen] = useControllableState({
+ *   const [open, setOpen, resetOpen] = useControllableState({
  *     value: openProp,
  *     defaultValue: defaultOpen,
  *     onChange: setOpenProp,
@@ -17,6 +17,9 @@
  *   matching React's own semantics).
  * - Switching controlled <-> uncontrolled keeps the last observed value rather
  *   than snapping back to `defaultValue`, which avoids surprise UI jumps.
+ * - `reset` goes back to `defaultValue`, for a form reset. It reads the latest one, as a native input
+ *   does: a page that saves a form often passes the saved values back as the new defaults. A controlled
+ *   component is left alone, because its value belongs to the parent.
  */
 
 import {
@@ -38,7 +41,11 @@ export interface ControllableStateOptions<T> {
   onChange?: ((value: T) => void) | undefined;
 }
 
-export type ControllableState<T> = [T, Dispatch<SetStateAction<T>>];
+export type ControllableState<T> = [
+  value: T,
+  setValue: Dispatch<SetStateAction<T>>,
+  reset: () => void,
+];
 
 /**
  * Type guard for the functional form of `setState`.
@@ -73,6 +80,9 @@ export function useControllableState<T>({
 
   const isControlledRef = useRef(isControlled);
   isControlledRef.current = isControlled;
+
+  const defaultRef = useRef(defaultValue);
+  defaultRef.current = defaultValue;
 
   const [, rerender] = useReducer((count: number) => count + 1, 0);
 
@@ -113,5 +123,10 @@ export function useControllableState<T>({
     onChangeRef.current?.(next);
   }, []);
 
-  return [resolved, setValue];
+  const reset = useCallback(() => {
+    // Through the updater form, so that a value that is itself a function is not called.
+    if (!isControlledRef.current) setValue(() => defaultRef.current as T);
+  }, [setValue]);
+
+  return [resolved, setValue, reset];
 }

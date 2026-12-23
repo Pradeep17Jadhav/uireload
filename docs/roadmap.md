@@ -26,6 +26,12 @@ components: a Navbar that collapses, `useColorScheme`, `uireload/baseline.css` a
 ways to enter and show data (`TimeField`, `DateTimeField`, `ColorPicker`, `Rating`, `Tree`, `Timeline`), actions in
 groups (`ButtonGroup`, `SplitButton`, `Toolbar`), and submenus in `Menu`.
 
+## Done, not released: the second round of components
+
+14 components, `Transition` and nine hooks, found by reading a third component list. The reasons are in
+[`new-components.md`](./new-components.md#the-second-round). The mark of a selection now glides, and Storybook opens on an
+overview of everything.
+
 ## Done: 0.7.2, a smaller package
 
 0.7.2 cuts the download from 2.1 MB to 0.9 MB by publishing without source maps and internal comments. `npm run size`
@@ -60,18 +66,20 @@ for AI coding agents, are in the same release.
 
 Found while building the secondary components and the agent docs, and not fixed yet.
 
-| Gap                                                                                                                              | What to do                                                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Callbacks have different names: `onValueChange` on some components, `onChange` or `onCheckedChange` on others                    | Settle on one per kind of value in the next major release, since it breaks callers. Until then `dist/docs/llms.txt` lists which component uses which.                                                       |
-| Messages have one plural form, plus one for a limit of one. Languages with more forms cannot be served                           | Add plural categories with `Intl.PluralRules`. Until then, pass the text in `messages`.                                                                                                                     |
-| Components cannot be imported straight into a Next.js server component, because the build does not mark them as client code      | Add `"use client"` to the component entry points, not to the barrel or `color-scheme-script`, whose plain functions a server calls. Until then, import them from a file that has it.                        |
-| `Tooltip` with `describe="label"` names its own wrapper and not the control in it, and a button in a `Tooltip` has two tab stops | Put the name, the description and the handlers on the child when it can take focus. It changes where `ref` and `aria-*` land, so it is a breaking change. Until then, give the button its own `aria-label`. |
-| `MetricPanel`, `StatGroup`, `ActionCard`, `CallToAction`, `FeatureList` and `StepCards` always use a flat `Tile`                 | Add an optional `elevation` that is passed on to `Tile`.                                                                                                                                                    |
-| No measurement of how well an agent uses the library                                                                             | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                                                                     |
+| Gap                                                                                                                                                                                               | What to do                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Select`, `Combobox`, `DateField`, `MonthPicker` and `Calendar` have two names for one callback: `onValueChange`, and `onChange` from before                                                      | Remove `onChange` in the next major release. `npx uireload codemod value-callbacks` already renames it.                                                                                                     |
+| The six language packs were not reviewed by native speakers                                                                                                                                       | Have each read by someone who speaks it, and note it in `i18n.md`.                                                                                                                                          |
+| Reordering has no way to drag with a finger in `TabBar` and `Tree`, where that scrolls                                                                                                            | Add an optional handle, as in `List` and `DataTable`.                                                                                                                                                       |
+| Components cannot be imported straight into a Next.js server component, because the build does not mark them as client code                                                                       | Add `"use client"` to the component entry points, not to the barrel or `color-scheme-script`, whose plain functions a server calls. Until then, import them from a file that has it.                        |
+| `Tooltip` with `describe="label"` names its own wrapper and not the control in it, and a button in a `Tooltip` has two tab stops                                                                  | Put the name, the description and the handlers on the child when it can take focus. It changes where `ref` and `aria-*` land, so it is a breaking change. Until then, give the button its own `aria-label`. |
+| `MetricPanel`, `StatGroup`, `ActionCard`, `CallToAction`, `FeatureList` and `StepCards` always use a flat `Tile`                                                                                  | Add an optional `elevation` that is passed on to `Tile`.                                                                                                                                                    |
+| `Textbox`, `Select` and the other older fields with `variant="filled"`, and the chips of `MultiCombobox`, have no edge in the high contrast scheme, where the soft fill is the colour of the page | Draw the edge there, as `TreeSelect` and `MentionField` do.                                                                                                                                                 |
+| No measurement of how well an agent uses the library                                                                                                                                              | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                                                                     |
 
 ## Secondary components
 
-There are 28 of them. What was built and what was turned down, with the reasons, is in
+There are 31 of them. What was built and what was turned down, with the reasons, is in
 [`secondary-components.md`](./secondary-components.md). The full order, primary components included, is in
 [`new-components.md`](./new-components.md).
 

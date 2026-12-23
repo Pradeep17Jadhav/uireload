@@ -1,5 +1,5 @@
 import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
-import type { Size } from "../../foundations";
+import type { Size, FieldStatus } from "../../foundations";
 import type { Messages } from "../../i18n";
 import type { PartClassNames, PartSlotProps } from "../../types";
 
@@ -36,6 +36,11 @@ export interface TimeFieldOwnProps {
   invalidTimeText?: ReactNode | undefined;
   /** Marks the field as wrong. @default false */
   invalid?: boolean | undefined;
+  /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
   /** Height and text size. @default "md" */
   size?: Size | undefined;
   /** Fills the width. @default false */

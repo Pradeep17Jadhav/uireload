@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { IconButton } from "uireload/components/icon-button";
@@ -84,4 +85,22 @@ export const Markers: Story = {
       </List>
     </div>
   ),
+};
+
+/** The order is yours to keep. Drag a handle, or focus it and press an arrow key. */
+export const Reorderable: Story = {
+  render: function Reorderable(args) {
+    const [order, setOrder] = useState(["Overview", "Accounts", "Reports", "Settings"]);
+    return (
+      <div style={{ padding: "2rem", maxWidth: "22rem" }}>
+        <List {...args} aria-label="Menu order" onReorder={setOrder}>
+          {order.map((name) => (
+            <ListItem key={name} value={name} divider>
+              <ListItemText primary={name} />
+            </ListItem>
+          ))}
+        </List>
+      </div>
+    );
+  },
 };

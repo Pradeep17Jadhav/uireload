@@ -1,0 +1,111 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as MentionFieldStories from "./mention-field.stories";
+
+<Meta of={MentionFieldStories} />
+
+# MentionField
+
+```tsx
+import { MentionField } from "uireload/components/mention-field";
+```
+
+A text field where typing `@` opens a list of people to mention.
+
+## Usage
+
+```tsx
+<MentionField
+  label="Comment"
+  options={people}
+  value={text}
+  onValueChange={(next, mentions) => {
+    setText(next);
+    setMentioned(mentions.map((mention) => mention.option.value));
+  }}
+/>
+```
+
+- The value is plain text. `onValueChange` also gets the mentions that are in it, with the `value` of each, so store those to know who was meant.
+- `options` is a list, or a function that asks a server. `searchDelay` waits for a pause in the typing.
+- `triggers` opens a different list for each sign: people for `@`, topics for `#`.
+- `known` holds people who are in the text from before and not in the list any more.
+- `onSubmit` makes `Enter` send, as in a chat.
+
+## Examples
+
+### Default
+
+Type `@` and a few letters. The names that are in the text are coloured.
+
+<Canvas of={MentionFieldStories.Default} />
+
+### People and topics
+
+`triggers` opens a different list for each sign: people for `@`, topics for `#`.
+
+<Canvas of={MentionFieldStories.PeopleAndTopics} />
+
+### From server
+
+A function for `options` asks a server. An answer to an older question is not shown.
+
+<Canvas of={MentionFieldStories.FromServer} />
+
+### Chat
+
+`onSubmit` makes `Enter` send the message, as in a chat. `Shift` with `Enter` starts a new line.
+
+<Canvas of={MentionFieldStories.Chat} />
+
+### Invalid
+
+`invalid` with the reason in `helperText`.
+
+<Canvas of={MentionFieldStories.Invalid} />
+
+## Props
+
+<ArgTypes of={MentionFieldStories} />
+
+`className` and `style` go to the root. `ref` and native attributes reach the `textarea`. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `ArrowDown` and `ArrowUp` move through the list. `Enter` or `Tab` puts the active one in the text.
+- `Escape` closes the list and leaves the text.
+- With `onSubmit`, `Enter` sends and `Shift` with `Enter` starts a new line.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-mention-field__mention`
+- `.uir-mention-field`
+- `.uir-mention-field__label`
+- `.uir-mention-field__required`
+- `.uir-mention-field__control`
+- `.uir-mention-field__area`
+- `.uir-mention-field__copy`
+- `.uir-mention-field__input`
+- `.uir-mention-field__footer`
+- `.uir-mention-field__helper`
+- `.uir-mention-field__popup`
+- `.uir-mention-field__listbox`
+- `.uir-mention-field__option`
+- `.uir-mention-field__option-icon`
+- `.uir-mention-field__option-copy`
+- `.uir-mention-field__option-label`
+- `.uir-mention-field__option-description`
+- `.uir-mention-field__empty`
+
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `mention`, `helper`, `popup`, `listbox`, `option`.
+
+State is exposed as `data-active`, `data-disabled`, `data-full-width`, `data-highlight`, `data-index`, `data-invalid`, `data-size`, `data-status`, `data-tone`, `data-variant`.
+
+Set these on the component or any ancestor: `--uir-mention-field-active`, `--uir-mention-field-border`, `--uir-mention-field-border-hover`, `--uir-mention-field-fill`, `--uir-mention-field-mark`, `--uir-mention-field-menu-max-height`, `--uir-mention-field-radius`, `--uir-mention-field-ring`.
+
+## Accessibility
+
+- The focus stays in the text. The active option is announced from there.
+- How many there are is read out when the list changes.
+- Inside a `FormField` it takes the label, the error and the required mark from it.

@@ -10,7 +10,7 @@
  * platform's.
  */
 
-import { forwardRef, useEffect, type ChangeEvent } from "react";
+import { forwardRef, useEffect, type ChangeEvent, useRef, useMemo } from "react";
 import {
   composeHandlers,
   cx,
@@ -18,8 +18,10 @@ import {
   useDefaultProps,
   useFieldContext,
   useSafeId,
+  useFormReset,
+  composeRefs,
+  useTranslator,
 } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
  * NOTE: this file deliberately does NOT import "./switch.css".
@@ -90,11 +92,13 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     tone = "primary",
     labelPosition = "end",
     classNames,
+    messages,
     className,
     style,
     onChange,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
   // A label and a description are both tied to the control by id, so there is always one when either is
   // given. `useSafeId` keeps it usable in a CSS selector.
@@ -129,10 +133,25 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
    * absent. Recorded here and in `README.md`; revisit if React's controlled-input behaviour changes.
    */
 
-  const [checked, setChecked] = useControllableState<boolean>({
+  const [checked, setChecked, resetChecked] = useControllableState<boolean>({
     value: checkedProp,
     defaultValue: defaultChecked,
     onChange: onCheckedChange,
+  });
+
+  const inputNode = useRef<HTMLInputElement | null>(null);
+  const attachInput = useMemo(() => composeRefs(inputNode, ref), [ref]);
+  /*
+   * The browser puts the box back to how it was first rendered. That is the default here too, so an
+   * uncontrolled one agrees. A controlled one has to be put back to its value.
+   */
+  useFormReset(inputNode, () => {
+    resetChecked();
+    queueMicrotask(() => {
+      if (checkedProp !== undefined && inputNode.current !== null) {
+        inputNode.current.checked = checkedProp;
+      }
+    });
   });
 
   const hasLabel = isRenderable(label);
@@ -188,7 +207,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       */}
       <input
         {...rest}
-        ref={ref}
+        ref={attachInput}
         id={id}
         type="checkbox"
         role="switch"
@@ -215,9 +234,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
                 `Textbox`. A CSS-generated asterisk cannot be announced at all.
               */}
               <span aria-hidden="true"> *</span>
-              <span className="uir-visually-hidden">
-                {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
-              </span>
+              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
             </>
           ) : null}
         </label>

@@ -177,7 +177,8 @@ describe("component packaging", () => {
         .filter((entry) => entry.length > 0);
 
       expect(
-        exported.some((entry) => entry.startsWith(expected)),
+        // An acronym keeps its capitals: `qr-code` exports `QRCode`.
+        exported.some((entry) => entry.toLowerCase().startsWith(expected.toLowerCase())),
         `${name}/index.ts exports [${exported.join(", ")}]; expected something named ${expected}`
       ).toBe(true);
     }

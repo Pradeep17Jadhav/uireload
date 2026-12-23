@@ -1,0 +1,53 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Getting started/Usage" />
+
+# Usage
+
+```tsx
+import "uireload/styles.css";
+import { Button, Switch, Textbox } from "uireload";
+
+export function Settings() {
+  return (
+    <form>
+      <Textbox label="Display name" defaultValue="Ada" />
+      <Switch label="Email notifications" defaultChecked />
+      <Button variant="solid" tone="primary" type="submit">
+        Save
+      </Button>
+    </form>
+  );
+}
+```
+
+## Looks
+
+Most components take the same three options:
+
+- `variant` is emphasis: `solid`, `soft`, `outline` or `ghost`.
+- `tone` is meaning: `primary`, `secondary`, `success`, `warning`, `danger`, `info` or `neutral`.
+- `size` is `sm`, `md` or `lg`.
+
+## State
+
+Every component works with or without state of your own. Pass a default to let it keep its own state, or a value and its callback to control it.
+
+```tsx
+<Textbox label="Name" defaultValue="Ada" />
+<Textbox label="Name" value={name} onValueChange={setName} />
+```
+
+Each component's page lists its props and callbacks.
+
+## Icons
+
+```tsx
+import Add from "uireload/icons/Add";
+import HomeOutlined from "uireload/icons/HomeOutlined";
+
+<HomeOutlined size="lg" />
+<Add title="Add item" />
+```
+
+An icon matches the size of the text beside it unless you set `size`. Give it a `title` when it is the only thing inside a button.

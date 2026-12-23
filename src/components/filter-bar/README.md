@@ -30,22 +30,23 @@ A secondary component: built on `Textbox`, `ToggleButtonGroup`, `ToggleButton` a
 
 ## Props
 
-| Prop                 | Type                         | Default     | Notes                                                    |
-| -------------------- | ---------------------------- | ----------- | -------------------------------------------------------- |
-| `searchValue`        | `string`                     | —           | The search text, when controlled.                        |
-| `defaultSearchValue` | `string`                     | —           | The search text to start with, when uncontrolled.        |
-| `onSearchChange`     | `((value: string) => void)`  | —           | Called on every change of the search text.               |
-| `searchPlaceholder`  | `string`                     | —           | Placeholder of the search field.                         |
-| `searchLabel`        | `string`                     | `"Search"`  | Accessible name of the search field.                     |
-| `options`            | `readonly FilterBarOption[]` | —           | The categories, one of which can be chosen.              |
-| `value`              | `string \| null`             | —           | The chosen option's value, when controlled.              |
-| `defaultValue`       | `string \| null`             | —           | The option chosen to start with, when uncontrolled.      |
-| `onValueChange`      | `((value: string) => void)`  | —           | Called with the value of the option that was chosen.     |
-| `optionsLabel`       | `string`                     | `"Filter"`  | Accessible name of the row of options.                   |
-| `status`             | `ReactNode`                  | —           | How many results match, such as "12 articles".           |
-| `actions`            | `ReactNode`                  | —           | Controls at the end of the bar, such as a sort `Select`. |
-| `size`               | `Size`                       | `"md"`      | Size of the field and the pills.                         |
-| `tone`               | `Tone`                       | `"primary"` | Colour of the chosen pill.                               |
+| Prop                 | Type                         | Default     | Notes                                                                                                 |
+| -------------------- | ---------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `searchValue`        | `string`                     | —           | The search text, when controlled.                                                                     |
+| `defaultSearchValue` | `string`                     | —           | The search text to start with, when uncontrolled.                                                     |
+| `onSearchChange`     | `((value: string) => void)`  | —           | Called on every change of the search text.                                                            |
+| `searchPlaceholder`  | `string`                     | —           | Placeholder of the search field.                                                                      |
+| `searchLabel`        | `string`                     | `"Search"`  | Accessible name of the search field.                                                                  |
+| `options`            | `readonly FilterBarOption[]` | —           | The categories, one of which can be chosen.                                                           |
+| `value`              | `string \| null`             | —           | The chosen option's value, when controlled.                                                           |
+| `defaultValue`       | `string \| null`             | —           | The option chosen to start with, when uncontrolled.                                                   |
+| `onValueChange`      | `((value: string) => void)`  | —           | Called with the value of the option that was chosen.                                                  |
+| `optionsLabel`       | `string`                     | `"Filter"`  | Accessible name of the row of options.                                                                |
+| `status`             | `ReactNode`                  | —           | How many results match, such as "12 articles".                                                        |
+| `actions`            | `ReactNode`                  | —           | Controls at the end of the bar, such as a sort `Select`.                                              |
+| `size`               | `Size`                       | `"md"`      | Size of the field and the pills.                                                                      |
+| `tone`               | `Tone`                       | `"primary"` | Colour of the chosen pill.                                                                            |
+| `messages`           | `Messages`                   | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 `className`, `classNames`, `style`, `ref` and native attributes reach the root.
 

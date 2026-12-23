@@ -10,6 +10,7 @@ import type { PartClassNames } from "../../types";
 
 import type { UIReloadBaseProps } from "../../types";
 import type { Tone } from "../../foundations";
+import type { Messages } from "../../i18n";
 
 /** Bar height. */
 export type LoaderSize = "sm" | "md" | "lg";
@@ -83,6 +84,9 @@ export interface LoaderOwnProps {
    * @default "primary"
    */
   tone?: Tone | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-loader__<part>` classes. */
   classNames?: PartClassNames<LoaderPart> | undefined;

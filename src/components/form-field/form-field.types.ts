@@ -1,5 +1,7 @@
 import type { CSSProperties, HTMLAttributes, LabelHTMLAttributes, ReactNode, Ref } from "react";
+import type { FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
+import type { Messages } from "../../i18n";
 
 /** What a `FormField` hands a render-function child. */
 export interface FormFieldRenderProps {
@@ -31,6 +33,11 @@ export interface FormFieldOwnProps {
   reserveHelperSpace?: boolean | undefined;
   /** The value failed validation: danger description, `aria-invalid` on the control. @default false */
   invalid?: boolean | undefined;
+  /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
   /** Marks the label and tells the control. @default false */
   required?: boolean | undefined;
   /** Tells the control, and dims the label. @default false */
@@ -39,6 +46,8 @@ export interface FormFieldOwnProps {
   layout?: "stacked" | "inline" | undefined;
   /** The control, or a function given the ids and flags to spread onto a custom control. */
   children?: ReactNode | ((field: FormFieldRenderProps) => ReactNode);
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
   /** Extra class names per inner part, next to the stable `uir-*__<part>` classes. */
   classNames?: PartClassNames<FormFieldPart> | undefined;
   /** Native attributes per inner part. */
@@ -65,6 +74,8 @@ export interface LabelOwnProps {
   children?: ReactNode;
   /** Forwarded to the root element. */
   ref?: Ref<HTMLLabelElement> | undefined;
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 }
 
 export type LabelProps = LabelOwnProps &
@@ -75,10 +86,17 @@ export interface HelperTextOwnProps {
   id?: string | undefined;
   /** Painted in the danger role, at control weight. Defaults from `FormField`. @default false */
   invalid?: boolean | undefined;
+  /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
   /** The content. */
   children?: ReactNode;
   /** Forwarded to the root element. */
   ref?: Ref<HTMLDivElement> | undefined;
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 }
 
 export type HelperTextProps = HelperTextOwnProps &

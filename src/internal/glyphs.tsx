@@ -46,6 +46,21 @@ const PATHS = {
   star: "M12 3.2L14.47 9.2L20.94 9.7L15.99 13.9L17.53 20.2L12 16.8L6.47 20.2L8.01 13.9L3.06 9.7L9.53 9.2Z",
   dropper: "M13.5 7L17 10.5M15.8 4.7a2.4 2.4 0 0 1 3.5 3.5L9 18.5L4.5 19.5L5.5 15Z",
   menu: "M4 7L20 7M4 12L20 12M4 17L20 17",
+  eye: "M2.8 12C4.8 8 8.1 5.8 12 5.8C15.9 5.8 19.2 8 21.2 12C19.2 16 15.9 18.2 12 18.2C8.1 18.2 4.8 16 2.8 12ZM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z",
+  "eye-off":
+    "M9.6 6.1C10.4 5.9 11.2 5.8 12 5.8C15.9 5.8 19.2 8 21.2 12C20.5 13.4 19.6 14.6 18.6 15.5M15.6 17.5C14.5 18 13.3 18.2 12 18.2C8.1 18.2 4.8 16 2.8 12C3.7 10.2 4.9 8.7 6.4 7.7M9.9 9.9a3 3 0 0 0 4.2 4.2M4 4L20 20",
+  copy: "M10.5 8.5h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2ZM5.5 15.5H5A1.5 1.5 0 0 1 3.5 14V5.5A2 2 0 0 1 5.5 3.5H14A1.5 1.5 0 0 1 15.5 5V5.5",
+  "zoom-in": "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16 16L20.5 20.5M11 8L11 14M8 11L14 11",
+  "zoom-out": "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16 16L20.5 20.5M8 11L14 11",
+  /** A turn to the right. Mirror it for the left. */
+  rotate: "M19.5 12A7.5 7.5 0 1 1 17.3 6.7L19.5 9M19.5 4.5L19.5 9L15 9",
+  flip: "M12 3.5L12 20.5M9 7L4 17.5L9 17.5ZM15 7L20 17.5L15 17.5Z",
+  download:
+    "M12 4.5L12 15.5M7 11L12 15.5L17 11M4.5 15L4.5 17.5A2 2 0 0 0 6.5 19.5L17.5 19.5A2 2 0 0 0 19.5 17.5L19.5 15",
+  pencil:
+    "M14.5 5.5L18.5 9.5M4.5 19.5L5.5 15L16 4.5a1.9 1.9 0 0 1 2.7 0l0.8 0.8a1.9 1.9 0 0 1 0 2.7L9 18.5Z",
+  lock: "M7 10.5h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2ZM8 10.5V7.5a4 4 0 0 1 8 0V10.5",
+  grip: "M9 6L9.01 6M15 6L15.01 6M9 12L9.01 12M15 12L15.01 12M9 18L9.01 18M15 18L15.01 18",
 } as const;
 
 export type GlyphName = keyof typeof PATHS;
@@ -60,7 +75,7 @@ export function glyph(name: GlyphName, className?: string): ReactElement {
       height="1em"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.75}
+      strokeWidth={name === "grip" ? 3 : 1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
       focusable="false"

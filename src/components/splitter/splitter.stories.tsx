@@ -10,6 +10,12 @@ const frame = {
   overflow: "hidden",
 };
 
+const plain = ["One", "Two", "Three"].map((label) => ({
+  id: label,
+  label,
+  content: <div style={pad}>{label}</div>,
+}));
+
 const meta = {
   title: "Components/Splitter",
   component: Splitter,
@@ -75,15 +81,7 @@ export const Nested: Story = {
 export const PlainAndDisabled: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "1.5rem" }}>
-      <Splitter
-        {...args}
-        grip={false}
-        panels={["One", "Two", "Three"].map((label) => ({
-          id: label,
-          label,
-          content: <div style={pad}>{label}</div>,
-        }))}
-      />
+      <Splitter {...args} grip={false} panels={plain} />
       <Splitter {...args} disabled />
     </div>
   ),

@@ -8,6 +8,7 @@
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../internal/slots";
+import type { Messages } from "../../i18n";
 
 /**
  * How insistently the alert announces itself.
@@ -125,6 +126,9 @@ export interface AlertOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-alert__<part>` classes. */
   classNames?: PartClassNames<AlertPart> | undefined;

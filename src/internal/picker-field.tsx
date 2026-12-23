@@ -16,7 +16,8 @@ import {
   type Ref,
   type RefObject,
 } from "react";
-import type { Size } from "../foundations";
+import type { Size, FieldStatus } from "../foundations";
+import { withStatus } from "./field-status";
 import type { PartClassNames, PartSlotProps } from "../types";
 import { cx } from "./classnames";
 import { composeRefs } from "./compose-refs";
@@ -26,6 +27,7 @@ import { isRenderable } from "./renderable";
 import { partProps } from "./slots";
 import type { Translate } from "./translate";
 import { useControllableState } from "./use-controllable-state";
+import { useFormReset } from "./use-form-reset";
 
 export type PickerFieldPart =
   "root" | "label" | "control" | "input" | "button" | "helper" | "popup" | "time";
@@ -58,6 +60,7 @@ export interface PickerFieldProps extends Omit<
   label: ReactNode;
   helperText: ReactNode;
   invalid: boolean | undefined;
+  status: FieldStatus | undefined;
   size: Size;
   fullWidth: boolean;
   classNames: PartClassNames<PickerFieldPart> | undefined;
@@ -87,6 +90,7 @@ export function PickerField({
   label,
   helperText,
   invalid: invalidProp,
+  status: statusProp,
   size,
   fullWidth,
   classNames,
@@ -114,7 +118,7 @@ export function PickerField({
   const required = requiredProp ?? field?.required ?? false;
   const disabled = disabledProp ?? field?.disabled ?? false;
 
-  const [value, setValue] = useControllableState<string | null>({
+  const [value, setValue, resetValue] = useControllableState<string | null>({
     value: valueProp === "" ? null : valueProp,
     defaultValue: defaultValue === "" ? null : defaultValue,
     onChange,
@@ -139,6 +143,12 @@ export function PickerField({
     setDraft(null);
     setBadText(false);
   }, [value]);
+
+  useFormReset(fieldRef, () => {
+    setDraft(null);
+    setBadText(false);
+    resetValue();
+  });
 
   const commit = (): void => {
     if (draft === null) return;
@@ -186,7 +196,10 @@ export function PickerField({
   };
 
   const invalid = (invalidProp ?? field?.invalid ?? false) || badText;
-  const helper = badText ? problem(draft ?? "") : helperText;
+  const status = invalid ? undefined : (statusProp ?? field?.status);
+  const helper = badText
+    ? problem(draft ?? "")
+    : withStatus(invalid ? undefined : statusProp, helperText, t);
   const hasHelper = isRenderable(helper);
   const helperId = hasHelper ? `${id}-helper` : field?.helperId;
   const showPopup = open && !disabled && !readOnly;
@@ -198,6 +211,7 @@ export function PickerField({
       data-size={size}
       data-open={showPopup ? "" : undefined}
       data-invalid={invalid ? "" : undefined}
+      data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
     >

@@ -285,4 +285,36 @@
       transition-duration: 0ms;
     }
   }
+
+  /* ---- Status ---- */
+
+  .uir-number-field[data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  .uir-number-field[data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  .uir-number-field[data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+
+  .uir-number-field[data-status] .uir-number-field__control {
+    border-color: var(--_status);
+  }
+
+  .uir-number-field[data-status] .uir-number-field__control:focus-within {
+    border-color: var(--_status);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--_status) 22%, transparent);
+  }
+
+  .uir-number-field[data-status] .uir-number-field__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
 }

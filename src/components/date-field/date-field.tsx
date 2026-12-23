@@ -23,8 +23,11 @@ import {
   useDefaultProps,
   useFieldContext,
   useSafeId,
+  useFormReset,
+  useTranslator,
+  useLocale,
+  withStatus,
 } from "../../internal";
-import { BASE_MESSAGES, formatMessage, resolveMessage } from "../../i18n";
 import { Popover } from "../popover";
 import type { DateFieldProps } from "./date-field.types";
 
@@ -62,17 +65,19 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       value: valueProp,
       defaultValue = null,
       onChange,
+      onValueChange,
       granularity = "day",
       format: formatProp,
       min,
       max,
       shouldDisableDate,
-      locale,
+      locale: localeProp,
       weekStartsOn,
       openTo,
       closeOnSelect = true,
       label,
       helperText,
+      status: statusProp,
       invalidDateText,
       invalid: invalidProp = field?.invalid ?? false,
       required = field?.required ?? false,
@@ -82,6 +87,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       fullWidth = false,
       classNames,
       slotProps,
+      messages,
       className,
       style,
       id: idProp,
@@ -91,6 +97,8 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       onKeyDown,
       ...rest
     } = useDefaultProps("DateField", inProps);
+    const locale = useLocale(localeProp);
+    const t = useTranslator(messages, locale);
 
     const month = granularity === "month";
     const pattern = formatProp ?? (month ? "MMMM YYYY" : "DD/MM/YYYY");
@@ -101,10 +109,13 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     const minDate = fromISO(month ? min?.slice(0, 7) : min);
     const maxDate = fromISOUpper(max);
 
-    const [value, setValue] = useControllableState<string | null>({
+    const [value, setValue, resetValue] = useControllableState<string | null>({
       value: valueProp === "" ? null : valueProp,
       defaultValue: defaultValue === "" ? null : defaultValue,
-      onChange,
+      onChange: (next) => {
+        onValueChange?.(next);
+        onChange?.(next);
+      },
     });
 
     const display = useCallback(
@@ -140,6 +151,14 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     const controlRef = useRef<HTMLDivElement | null>(null);
     const inputRef = useRef<HTMLInputElement | null>(null);
     const buttonRef = useRef<HTMLButtonElement | null>(null);
+
+    /* The text is put back too: it may be a wrong date, with the value never having changed. */
+    useFormReset(inputRef, () => {
+      editing.current = false;
+      setBadText(false);
+      setText(display(valueProp === undefined ? (defaultValue ?? null) : value));
+      resetValue();
+    });
 
     const commitText = () => {
       // Nothing was typed, so there is nothing to read back. A name the parser cannot take apart, or a
@@ -185,20 +204,20 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     };
 
     const invalid = invalidProp || badText;
+    const typedDate = badText ? parseDate(text, pattern, locale) : null;
     const helperContent = badText
       ? (invalidDateText ??
-        outOfRangeText(parseDate(text, pattern, locale), minDate, maxDate) ??
-        formatMessage(resolveMessage(undefined, BASE_MESSAGES, "date.invalid"), {
+        (typedDate !== null && outOfRange(typedDate, minDate, maxDate)
+          ? t("date.outOfRange")
+          : undefined) ??
+        t("date.invalid", {
           format: pattern,
         }))
-      : helperText;
+      : withStatus(invalid ? undefined : statusProp, helperText, t);
+    const status = invalid ? undefined : (statusProp ?? field?.status);
     const hasHelper = isRenderable(helperContent);
     const helperId = hasHelper ? `${id}-helper` : field?.helperId;
-    const chooseLabel = resolveMessage(
-      undefined,
-      BASE_MESSAGES,
-      month ? "date.chooseMonth" : "date.choose"
-    );
+    const chooseLabel = t(month ? "date.chooseMonth" : "date.choose");
 
     return (
       <div
@@ -208,6 +227,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
         data-granularity={granularity}
         data-open={open ? "" : undefined}
         data-invalid={invalid ? "" : undefined}
+        data-status={status}
         data-disabled={disabled ? "" : undefined}
         data-full-width={fullWidth ? "" : undefined}
       >
@@ -222,9 +242,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
                 <span aria-hidden="true" className="uir-date-field__required">
                   {" *"}
                 </span>
-                <span className="uir-visually-hidden">
-                  {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
-                </span>
+                <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
               </>
             ) : null}
           </label>
@@ -316,6 +334,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
           label={chooseLabel}
         >
           <CalendarPanel
+            t={t}
             className={cx(classNames?.calendar, slotProps?.calendar?.className)}
             mode={month ? "month" : "date"}
             value={fromISO(value)}
@@ -333,8 +352,3 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     );
   }
 );
-
-function outOfRangeText(date: Date | null, min: Date | null, max: Date | null): string | undefined {
-  if (date === null || !outOfRange(date, min, max)) return undefined;
-  return resolveMessage(undefined, BASE_MESSAGES, "date.outOfRange");
-}

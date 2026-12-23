@@ -4,8 +4,7 @@
  */
 
 import { forwardRef } from "react";
-import { BASE_MESSAGES, resolveMessage } from "../../i18n";
-import { cx, glyph, isRenderable, useDefaultProps } from "../../internal";
+import { cx, glyph, isRenderable, useDefaultProps, useTranslator } from "../../internal";
 import { Chip } from "../chip";
 import { Text } from "../text";
 import { Tile } from "../tile";
@@ -48,10 +47,12 @@ export const MetricPanel = forwardRef<HTMLElement, MetricPanelProps>(
       tone = "primary",
       size = "md",
       labelAs = "h3",
+      messages,
       className,
       classNames,
       ...rest
     } = useDefaultProps("MetricPanel", inProps);
+    const t = useTranslator(messages);
 
     const direction = trend?.direction;
     const trendTone =
@@ -93,11 +94,7 @@ export const MetricPanel = forwardRef<HTMLElement, MetricPanelProps>(
             >
               {direction === undefined ? null : (
                 <span className="uir-visually-hidden">
-                  {resolveMessage(
-                    undefined,
-                    BASE_MESSAGES,
-                    direction === "up" ? "metricPanel.up" : "metricPanel.down"
-                  )}{" "}
+                  {t(direction === "up" ? "metricPanel.up" : "metricPanel.down")}{" "}
                 </span>
               )}
               {trend.value}

@@ -23,7 +23,7 @@ describe("Calendar", () => {
 
   it("picks a day and reports ISO", async () => {
     const onChange = vi.fn();
-    render(<Calendar defaultValue="2026-03-07" locale="en-GB" onChange={onChange} />);
+    render(<Calendar defaultValue="2026-03-07" locale="en-GB" onValueChange={onChange} />);
     await userEvent.click(day("12 March 2026"));
     expect(onChange).toHaveBeenCalledWith("2026-03-12");
   });
@@ -35,7 +35,7 @@ describe("Calendar", () => {
         defaultValue="2026-03-07"
         locale="en-GB"
         weekStartsOn={1}
-        onChange={onChange}
+        onValueChange={onChange}
         autoFocus
       />
     );
@@ -65,7 +65,7 @@ describe("Calendar", () => {
         max="2026-03-20"
         shouldDisableDate={(iso) => iso === "2026-03-12"}
         locale="en-GB"
-        onChange={onChange}
+        onValueChange={onChange}
       />
     );
     expect(day("4 March 2026")).toHaveAttribute("aria-disabled", "true");
@@ -97,7 +97,12 @@ describe("Calendar", () => {
   it("picks months at month granularity", async () => {
     const onChange = vi.fn();
     render(
-      <Calendar granularity="month" defaultValue="2026-03" locale="en-GB" onChange={onChange} />
+      <Calendar
+        granularity="month"
+        defaultValue="2026-03"
+        locale="en-GB"
+        onValueChange={onChange}
+      />
     );
     expect(screen.getByRole("button", { name: "March 2026" })).toHaveAttribute(
       "aria-pressed",

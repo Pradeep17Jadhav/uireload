@@ -52,8 +52,12 @@ export {
   type Messages,
   type MessageValues,
   type MessageKey,
+  type LanguagePack,
   type Locale,
 } from "./i18n";
+
+/* ---------------------------------------------------------- announcements --- */
+export { announce, type AnnounceOptions } from "./announce";
 
 /* ------------------------------------------------------------ components --- */
 export { Button } from "./components/button";
@@ -271,6 +275,7 @@ export {
   breakpointQuery,
   type Variant,
   type Tone,
+  type FieldStatus,
   type ToneRole,
   type ControlState,
   type Breakpoint,
@@ -315,6 +320,22 @@ export {
   up,
   down,
   type UseMediaQueryOptions,
+  useClipboard,
+  type UseClipboardOptions,
+  type UseClipboardResult,
+  useInterval,
+  useCountdown,
+  type UseCountdownOptions,
+  type UseCountdownResult,
+  useDebouncedValue,
+  useClickAway,
+  type UseClickAwayOptions,
+  useElementSize,
+  useInView,
+  type UseInViewOptions,
+  useHotkey,
+  type UseHotkeyOptions,
+  useStoredState,
 } from "./hooks";
 
 export {
@@ -637,12 +658,13 @@ export type {
   ToolbarSpacer,
 } from "./components/toolbar";
 
-export { Tree } from "./components/tree";
+export { Tree, moveTreeItem } from "./components/tree";
 export type {
   TreeProps,
   TreeOwnProps,
   TreePart,
   TreeItem,
+  TreeMove,
   TreeSelectionMode,
 } from "./components/tree";
 
@@ -788,3 +810,137 @@ export type {
   TableOfContentsPart,
   TableOfContentsItem,
 } from "./components/table-of-contents";
+
+export { CheckboxGroup } from "./components/checkbox-group";
+export type {
+  CheckboxGroupOption,
+  CheckboxGroupOwnProps,
+  CheckboxGroupPart,
+  CheckboxGroupProps,
+  CheckboxGroupVariant,
+} from "./components/checkbox-group";
+
+export { PasswordField, passwordStrength } from "./components/password-field";
+export type {
+  PasswordFieldOwnProps,
+  PasswordFieldPart,
+  PasswordFieldProps,
+  PasswordRule,
+  PasswordStrength,
+} from "./components/password-field";
+
+export { OneTimeCodeField } from "./components/one-time-code-field";
+export type {
+  OneTimeCodeFieldOwnProps,
+  OneTimeCodeFieldPart,
+  OneTimeCodeFieldProps,
+  OneTimeCodeFieldVariant,
+} from "./components/one-time-code-field";
+
+export { CopyButton } from "./components/copy-button";
+export type {
+  CopyButtonOwnProps,
+  CopyButtonPart,
+  CopyButtonProps,
+  CopyButtonDisplay,
+} from "./components/copy-button";
+
+export { EditableText } from "./components/editable-text";
+export type {
+  EditableTextOwnProps,
+  EditableTextPart,
+  EditableTextProps,
+  EditableTextTrigger,
+} from "./components/editable-text";
+
+export { MentionField } from "./components/mention-field";
+export type {
+  Mention,
+  MentionFieldOwnProps,
+  MentionFieldPart,
+  MentionFieldProps,
+  MentionOption,
+  MentionTrigger,
+} from "./components/mention-field";
+
+export { ConfirmPopover } from "./components/confirm-popover";
+export type {
+  ConfirmPopoverCancelReason,
+  ConfirmPopoverOwnProps,
+  ConfirmPopoverPart,
+  ConfirmPopoverProps,
+} from "./components/confirm-popover";
+
+export { LoadingOverlay } from "./components/loading-overlay";
+export type {
+  LoadingOverlayOwnProps,
+  LoadingOverlayPart,
+  LoadingOverlayProps,
+} from "./components/loading-overlay";
+
+export { Countdown } from "./components/countdown";
+export type {
+  CountdownOwnProps,
+  CountdownPart,
+  CountdownProps,
+  CountdownUnit,
+  CountdownVariant,
+} from "./components/countdown";
+
+export { QRCode } from "./components/qr-code";
+export type {
+  QRCodeErrorLevel,
+  QRCodeOwnProps,
+  QRCodePart,
+  QRCodeProps,
+  QRCodeShape,
+  QRCodeStatus,
+} from "./components/qr-code";
+
+export { Tour } from "./components/tour";
+export type {
+  TourIndicator,
+  TourOwnProps,
+  TourPart,
+  TourPlacement,
+  TourProps,
+  TourSkipReason,
+  TourStep,
+} from "./components/tour";
+
+export { ImageViewer } from "./components/image-viewer";
+export type {
+  ImageViewerAction,
+  ImageViewerImage,
+  ImageViewerLayout,
+  ImageViewerOwnProps,
+  ImageViewerPart,
+  ImageViewerProps,
+} from "./components/image-viewer";
+
+export { TreeSelect } from "./components/tree-select";
+export type {
+  TreeSelectOwnProps,
+  TreeSelectPart,
+  TreeSelectProps,
+  TreeSelectValues,
+} from "./components/tree-select";
+
+export { CascadeSelect } from "./components/cascade-select";
+export type {
+  CascadeSelectOption,
+  CascadeSelectOwnProps,
+  CascadeSelectPart,
+  CascadeSelectProps,
+} from "./components/cascade-select";
+
+export { Transition, TransitionGroup } from "./components/transition";
+export type {
+  TransitionDirection,
+  TransitionDuration,
+  TransitionEffect,
+  TransitionGroupOwnProps,
+  TransitionGroupProps,
+  TransitionOwnProps,
+  TransitionProps,
+} from "./components/transition";

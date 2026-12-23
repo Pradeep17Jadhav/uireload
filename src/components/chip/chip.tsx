@@ -11,8 +11,7 @@
  */
 
 import { forwardRef } from "react";
-import { composeHandlers, cx, useDefaultProps } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
+import { composeHandlers, cx, useDefaultProps, useTranslator } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./chip.css".
@@ -75,12 +74,14 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
     disabled = false,
     buttonLabel,
     classNames,
+    messages,
     className,
     style,
     onClick,
     onKeyDown,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
   const hasRemove = intent === "remove" && isRenderable(onRemove);
 
@@ -91,9 +92,7 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
    * is useless in a list of twelve. `removeLabel` overrides it for exactly that case.
    */
   const ownText = textOf(children);
-  const removeName =
-    removeLabel ??
-    `${ownText ? `${ownText} ` : ""}${resolveMessage(undefined, BASE_MESSAGES, "common.remove")}`;
+  const removeName = removeLabel ?? `${ownText ? `${ownText} ` : ""}${t("common.remove")}`;
 
   const data = {
     "data-intent": intent,

@@ -7,6 +7,7 @@ import type { PartClassNames } from "../../types";
 
 import type { CSSProperties, InputHTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, Tone } from "../../foundations";
+import type { Messages } from "../../i18n";
 
 /**
  * Props specific to `Switch`. Everything else comes from the native element.
@@ -124,6 +125,9 @@ export interface SwitchOwnProps {
 
   /** Merged onto the component root, never onto the `<input>`. */
   className?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-switch__<part>` classes. */
   classNames?: PartClassNames<SwitchPart> | undefined;

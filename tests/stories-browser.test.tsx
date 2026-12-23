@@ -11,6 +11,7 @@ import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
+import knownViolations from "./known-violations.json";
 import { STORIES } from "./story-list";
 
 vi.setConfig({ testTimeout: 30_000 });
@@ -32,15 +33,10 @@ const OPTIONS: axe.RunOptions = {
 };
 
 /**
- * Violations that are known, by story. Adding one is a decision: say why here, and record a fault in
- * the component in `docs/roadmap.md`. An entry that no longer happens fails, so none outlives its fix.
+ * Violations that are known, by story. Adding one is a decision: say why in the file, which the
+ * accessibility report shows, and record a fault in the component in `docs/roadmap.md`. An entry that no longer happens fails, so none outlives its fix.
  */
-const KNOWN: Record<string, string[]> = {
-  // Shows what to avoid: a field with a placeholder and no label.
-  "textbox PlaceholderAndLabel": ["label-title-only"],
-  // `describe="label"` names the wrapper and not the control in it. See `docs/roadmap.md`.
-  "tooltip AsLabel": ["aria-prohibited-attr"],
-};
+const KNOWN: Record<string, { rules: string[]; why: string }> = knownViolations;
 
 describe("in a browser", () => {
   it.each(STORIES.map((story) => [story.component, story.name, story] as const))(
@@ -68,7 +64,7 @@ describe("in a browser", () => {
 
       expect(logged, "React logged an error").toEqual([]);
 
-      const known = KNOWN[`${component} ${name}`] ?? [];
+      const known = KNOWN[`${component} ${name}`]?.rules ?? [];
       expect(
         violations.map((violation) => violation.id),
         violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" ")}`).join("\n")

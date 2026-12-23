@@ -359,15 +359,29 @@
     content: none;
   }
 
+  /* The thumb is behind the text of every tab, so that it can pass under them on its way. */
+  .uir-tab-bar[data-variant="pill"] .uir-tab-bar__strip {
+    isolation: isolate;
+  }
+
+  .uir-tab-bar[data-variant="pill"] .uir-tab-bar__tab[data-selected]::before {
+    background-color: var(--uir-tab-bar-thumb, var(--uir-surface-raised));
+    border-radius: inherit;
+    box-shadow:
+      var(--uir-shadow-sm),
+      0 0 0 var(--uir-border-width) color-mix(in srgb, var(--uir-border) 70%, transparent);
+    content: "";
+    inset: 0;
+    position: absolute;
+    z-index: -1; /* uir-allow-literal: behind the text of its own control */
+  }
+
   .uir-tab-bar[data-variant="pill"] .uir-tab-bar__tab:not([data-selected]) {
     background-color: transparent;
   }
 
   .uir-tab-bar[data-variant="pill"] .uir-tab-bar__tab[data-selected] {
-    background-color: var(--uir-tab-bar-thumb, var(--uir-surface-raised));
-    box-shadow:
-      var(--uir-shadow-sm),
-      0 0 0 var(--uir-border-width) color-mix(in srgb, var(--uir-border) 70%, transparent);
+    background-color: transparent;
   }
 
   @media (forced-colors: active) {
@@ -403,6 +417,38 @@
 
     .uir-tab-bar__tab:focus-visible {
       outline-color: Highlight;
+    }
+  }
+
+  /* ---- Moving tabs ---------------------------------------------------- */
+
+  .uir-tab-bar__tab[data-dragging] {
+    opacity: var(--uir-opacity-50);
+  }
+
+  /* Where a dragged item would land. A shadow has no logical sides, so right to left turns it around. */
+  .uir-tab-bar:not([data-orientation="vertical"]) .uir-tab-bar__tab[data-drop="before"],
+  .uir-tab-bar:not([data-orientation="vertical"]) .uir-tab-bar__tab[data-drop="after"]:dir(rtl) {
+    box-shadow: inset var(--uir-border-width-thick) 0 0 0 var(--uir-primary);
+  }
+
+  .uir-tab-bar:not([data-orientation="vertical"]) .uir-tab-bar__tab[data-drop="after"],
+  .uir-tab-bar:not([data-orientation="vertical"]) .uir-tab-bar__tab[data-drop="before"]:dir(rtl) {
+    box-shadow: inset calc(-1 * var(--uir-border-width-thick)) 0 0 0 var(--uir-primary);
+  }
+
+  /* Where a dragged item would land. */
+  .uir-tab-bar[data-orientation="vertical"] .uir-tab-bar__tab[data-drop="before"] {
+    box-shadow: inset 0 var(--uir-border-width-thick) 0 0 var(--uir-primary);
+  }
+
+  .uir-tab-bar[data-orientation="vertical"] .uir-tab-bar__tab[data-drop="after"] {
+    box-shadow: inset 0 calc(-1 * var(--uir-border-width-thick)) 0 0 var(--uir-primary);
+  }
+
+  @media (forced-colors: active) {
+    .uir-tab-bar__tab[data-drop] {
+      outline: var(--uir-border-width-medium) solid Highlight;
     }
   }
 }

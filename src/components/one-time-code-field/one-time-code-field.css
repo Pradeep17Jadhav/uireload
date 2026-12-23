@@ -1,0 +1,310 @@
+/* OneTimeCodeField. The boxes are drawn, and the real input lies over them unseen. */
+@layer uireload.components {
+  .uir-one-time-code-field {
+    display: inline-flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-6);
+    max-inline-size: 100%;
+    min-inline-size: var(--uir-control-min-width);
+  }
+
+  .uir-one-time-code-field[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-one-time-code-field__label {
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-one-time-code-field__required {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-one-time-code-field__helper {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-one-time-code-field[data-invalid] .uir-one-time-code-field__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-one-time-code-field[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-one-time-code-field[data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  .uir-one-time-code-field[data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  .uir-one-time-code-field[data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+
+  .uir-one-time-code-field[data-status] .uir-one-time-code-field__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-one-time-code-field {
+    --_field-ring: var(--uir-one-time-code-field-ring, var(--uir-tone-border));
+    --_box: var(--uir-control-height-md);
+    --_font: var(--uir-font-size-lg);
+
+    min-inline-size: 0;
+  }
+
+  .uir-one-time-code-field[data-size="sm"] {
+    --_box: var(--uir-control-height-sm);
+    --_font: var(--uir-font-size-md);
+  }
+
+  .uir-one-time-code-field[data-size="lg"] {
+    --_box: var(--uir-space-56);
+    --_font: var(--uir-font-size-2xl);
+  }
+
+  .uir-one-time-code-field[data-status] {
+    --_field-ring: var(--_status);
+  }
+
+  .uir-one-time-code-field[data-invalid] {
+    --_field-ring: var(--uir-danger);
+  }
+
+  .uir-one-time-code-field__control {
+    align-self: flex-start;
+    max-inline-size: 100%;
+    position: relative;
+  }
+
+  .uir-one-time-code-field[data-full-width] .uir-one-time-code-field__control {
+    align-self: stretch;
+  }
+
+  /* A code is read from left to right in every language. */
+  .uir-one-time-code-field__boxes {
+    align-items: center;
+    direction: ltr;
+    display: flex;
+    gap: var(--uir-one-time-code-field-gap, var(--uir-space-8));
+    max-inline-size: 100%;
+  }
+
+  .uir-one-time-code-field[data-size="sm"] .uir-one-time-code-field__boxes {
+    gap: var(--uir-one-time-code-field-gap, var(--uir-space-6));
+  }
+
+  .uir-one-time-code-field__box {
+    align-items: center;
+    background-color: var(--uir-one-time-code-field-fill, var(--uir-surface-raised));
+    block-size: var(--uir-one-time-code-field-size, var(--_box));
+    border: var(--uir-control-border-width) solid
+      var(
+        --uir-one-time-code-field-border,
+        color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+      );
+    border-radius: var(--uir-one-time-code-field-radius, var(--uir-control-radius));
+    box-shadow: var(--uir-shadow-xs);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: inline-flex;
+    /* Narrower than square where there is no room, so that six fit on the smallest phone. */
+    flex: 0 1 auto;
+    font-size: var(--_font);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+    inline-size: var(--uir-one-time-code-field-size, var(--_box));
+    justify-content: center;
+    line-height: var(--uir-line-height-none);
+    min-inline-size: 0;
+    overflow: hidden;
+    transition:
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing),
+      background-color var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-one-time-code-field[data-full-width] .uir-one-time-code-field__box {
+    flex: 1 1 0;
+  }
+
+  .uir-one-time-code-field[data-variant="filled"] .uir-one-time-code-field__box {
+    background-color: var(--uir-one-time-code-field-fill, var(--uir-neutral-soft));
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .uir-one-time-code-field[data-variant="underline"] .uir-one-time-code-field__box {
+    background-color: transparent;
+    border-block-start-color: transparent;
+    border-end-end-radius: 0;
+    border-end-start-radius: 0;
+    border-inline-color: transparent;
+    box-shadow: none;
+  }
+
+  .uir-one-time-code-field:is([data-status], [data-invalid]) .uir-one-time-code-field__box {
+    border-color: var(--_field-ring);
+  }
+
+  .uir-one-time-code-field[data-variant="underline"]:is([data-status], [data-invalid])
+    .uir-one-time-code-field__box {
+    border-color: transparent transparent var(--_field-ring);
+  }
+
+  .uir-one-time-code-field .uir-one-time-code-field__box[data-active] {
+    border-color: var(--_field-ring);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--_field-ring) 22%, transparent);
+    outline: var(--uir-focus-ring-width) solid var(--_field-ring);
+    outline-offset: calc(var(--uir-focus-ring-width) * -1);
+  }
+
+  .uir-one-time-code-field[data-variant="underline"] .uir-one-time-code-field__box[data-active] {
+    border-color: transparent transparent var(--_field-ring);
+    box-shadow: inset 0 calc(var(--uir-border-width-thick) * -1) 0 0 var(--_field-ring);
+    outline: none;
+  }
+
+  .uir-one-time-code-field__letter {
+    animation: uir-one-time-code-field-in var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  @keyframes uir-one-time-code-field-in {
+    from {
+      opacity: 0;
+      translate: 0 var(--uir-space-10);
+    }
+  }
+
+  .uir-one-time-code-field__placeholder {
+    color: var(--uir-text-muted);
+    font-weight: var(--uir-font-weight-regular);
+  }
+
+  .uir-one-time-code-field__caret {
+    animation: uir-one-time-code-field-blink var(--uir-duration-loop) steps(2, jump-none) infinite;
+    background-color: currentcolor;
+    block-size: 1.2em; /* uir-allow-literal: as tall as the letter that will be there */
+    inline-size: var(--uir-border-width-medium);
+  }
+
+  @keyframes uir-one-time-code-field-blink {
+    50%,
+    to {
+      opacity: 0;
+    }
+  }
+
+  .uir-one-time-code-field__separator {
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+  }
+
+  .uir-one-time-code-field__dash {
+    background-color: var(--uir-border-strong);
+    block-size: var(--uir-border-width-thick);
+    border-radius: var(--uir-radius-pill);
+    inline-size: var(--uir-space-10);
+  }
+
+  /* Over the boxes and unseen. Not `opacity: 0`, which takes the menu of a password manager with it. */
+  .uir-one-time-code-field__input {
+    appearance: none;
+    background: transparent;
+    block-size: 100%;
+    border: 0;
+    box-sizing: border-box;
+    caret-color: transparent;
+    color: transparent;
+    cursor: text;
+    direction: ltr;
+    font-family: var(--uir-font-family);
+    /* Below this size a phone zooms in when the field gets the focus. */
+    font-size: var(--uir-font-size-md);
+    inline-size: 100%;
+    inset: 0;
+    margin: 0;
+    outline: none;
+    padding: 0;
+    position: absolute;
+  }
+
+  .uir-one-time-code-field__input::selection {
+    background-color: transparent;
+    color: transparent;
+  }
+
+  .uir-one-time-code-field__input:is(:autofill, :-webkit-autofill) {
+    opacity: 0;
+  }
+
+  .uir-one-time-code-field__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .uir-one-time-code-field[data-invalid] .uir-one-time-code-field__boxes {
+    animation: uir-one-time-code-field-shake calc(var(--uir-duration-slow) * 1.5) var(--uir-easing);
+  }
+
+  @keyframes uir-one-time-code-field-shake {
+    20%,
+    60% {
+      translate: calc(var(--uir-space-6) * -1) 0;
+    }
+
+    40%,
+    80% {
+      translate: var(--uir-space-6) 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-one-time-code-field__caret,
+    .uir-one-time-code-field[data-invalid] .uir-one-time-code-field__boxes {
+      animation: none;
+    }
+  }
+
+  /* The soft fill is the colour of the page in this scheme, so the edge is drawn. */
+  [data-uir-scheme="high-contrast"]
+    .uir-one-time-code-field[data-variant="filled"]:not([data-status], [data-invalid])
+    .uir-one-time-code-field__box:not([data-active]) {
+    border-color: var(--uir-border-strong);
+  }
+
+  @media (forced-colors: active) {
+    .uir-one-time-code-field__box {
+      border-color: CanvasText;
+    }
+
+    .uir-one-time-code-field .uir-one-time-code-field__box[data-active] {
+      outline-color: Highlight;
+    }
+
+    .uir-one-time-code-field__caret,
+    .uir-one-time-code-field__dash {
+      background-color: CanvasText;
+    }
+
+    .uir-one-time-code-field__input {
+      forced-color-adjust: none;
+    }
+  }
+}

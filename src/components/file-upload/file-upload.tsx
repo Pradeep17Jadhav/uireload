@@ -16,11 +16,13 @@ import {
   isRenderable,
   partProps,
   statusGlyph,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useFieldContext,
   useSafeId,
+  useFormReset,
+  useLocale,
 } from "../../internal";
 import { Loader } from "../loader";
 import { accepts, formatSize, sameFile } from "./files";
@@ -106,7 +108,7 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
       disabled = field?.disabled ?? false,
       tone = "primary",
       size = "md",
-      locale,
+      locale: localeProp,
       name,
       messages,
       classNames,
@@ -116,12 +118,13 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
       id: idProp,
       ...rest
     } = useDefaultProps("FileUpload", inProps);
-    const t = translator(messages);
+    const locale = useLocale(localeProp);
+    const t = useTranslator(messages, locale);
 
     const generated = useSafeId("uir-file");
     const id = idProp ?? field?.id ?? generated;
 
-    const [items, setItems] = useControllableState<readonly FileUploadItem[]>({
+    const [items, setItems, resetItems] = useControllableState<readonly FileUploadItem[]>({
       value,
       defaultValue,
       onChange: (next) => onValueChange?.([...next]),
@@ -144,6 +147,15 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
         controllers.clear();
       };
     }, []);
+
+    useFormReset(inputRef, () => {
+      if (value === undefined) {
+        for (const controller of running.current.values()) controller.abort();
+        running.current.clear();
+      }
+      setRejections([]);
+      resetItems();
+    });
 
     const patch = useCallback(
       (itemId: string, change: Partial<FileUploadItem>) => {

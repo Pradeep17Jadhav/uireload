@@ -18,9 +18,10 @@ import {
   today,
   toISO,
   toISOTime,
-  translator,
+  useTranslator,
   useDefaultProps,
   usesHour12,
+  useLocale,
 } from "../../internal";
 import { PickerField } from "../../internal/picker-field";
 import { Popover } from "../popover";
@@ -85,12 +86,13 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
       max: maxProp,
       defaultTime = "09:00",
       shouldDisableDate,
-      locale,
+      locale: localeProp,
       weekStartsOn,
       label,
       helperText,
       invalidText,
       invalid,
+      status,
       size = "md",
       fullWidth = false,
       messages,
@@ -99,7 +101,8 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
       placeholder,
       ...rest
     } = useDefaultProps("DateTimeField", inProps);
-    const t = translator(messages);
+    const locale = useLocale(localeProp);
+    const t = useTranslator(messages, locale);
 
     const hour12 = hour12Prop ?? (locale === undefined ? false : usesHour12(locale));
     const clock = { hour12, seconds, locale };
@@ -167,6 +170,7 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
         label={label}
         helperText={helperText}
         invalid={invalid}
+        status={status}
         size={size}
         fullWidth={fullWidth}
         classNames={classNames}
@@ -188,6 +192,7 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
             <>
               <div {...partProps("picker", "uir-date-time-field__picker", classNames, slotProps)}>
                 <CalendarPanel
+                  t={t}
                   className={cx(classNames?.calendar, slotProps?.calendar?.className)}
                   mode="date"
                   value={day}

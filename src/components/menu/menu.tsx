@@ -52,8 +52,8 @@ import {
   useSafeId,
   type PositionedOverlay,
   useDefaultProps,
+  useTranslator,
 } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 import type { MenuEntry, MenuInitialFocus, MenuItem, MenuProps } from "./menu.types";
 
@@ -156,11 +156,13 @@ const MenuLevel = forwardRef<
     closeOnEscape = true,
     closeOnOutsidePress = true,
     classNames,
+    messages,
     className,
     style,
     onKeyDown,
     ...rest
   } = props;
+  const t = useTranslator(messages);
   const [open, setOpen] = useControllableState<boolean>({
     value: openProp,
     defaultValue: defaultOpen,
@@ -604,7 +606,7 @@ const MenuLevel = forwardRef<
   };
 
   const baseId = useSafeId("uir-menu");
-  const accessibleName = label ?? resolveMessage(undefined, BASE_MESSAGES, "common.menu");
+  const accessibleName = label ?? t("common.menu");
 
   /*
    * Nothing is rendered when closed — not `display: none`, not an empty portal. A menu left in the DOM is

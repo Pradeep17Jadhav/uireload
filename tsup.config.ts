@@ -4,6 +4,7 @@ import { defineConfig } from "tsup";
 
 const COMPONENTS_DIR = "src/components";
 const ICONS_DIR = "src/icons";
+const LOCALES_DIR = "src/locales";
 const DECLARATIONS_DIR = ".declarations";
 
 /**
@@ -58,6 +59,13 @@ function iconEntries(): string[] {
   );
 }
 
+/** Every `src/locales/<code>.ts` is an entry point, so that an app only gets the languages it imports. */
+function localeEntries(): string[] {
+  return directoryNames(LOCALES_DIR)
+    .filter((name) => name.endsWith(".ts") && !name.endsWith(".test.ts"))
+    .map((name) => `${LOCALES_DIR}/${name}`);
+}
+
 /**
  * Sorted basenames in a directory, skipping private `_`-prefixed names.
  *
@@ -97,6 +105,7 @@ function declarationEntries(): Record<string, string> {
     add("src/index.ts"),
     add("src/color-scheme-script.ts"),
     ...componentEntries().map((source) => add(source)),
+    ...localeEntries().map((source) => add(source)),
     add(`${ICONS_DIR}/Add.tsx`, true),
   ]);
 }
@@ -108,6 +117,7 @@ export default defineConfig({
    *   src/color-scheme-script.ts  the no-flash script, free of React so a server can import it
    *   src/theme/tokens.css  published standalone as `uireload/tokens.css`
    *   src/components/*      one per public component
+   *   src/locales/*         one per ready translation
    *   src/icons/*           one per public icon
    *
    * `src/index.css` is deliberately NOT an entry: the published stylesheet is assembled
@@ -120,6 +130,7 @@ export default defineConfig({
     "src/color-scheme-script.ts",
     "src/theme/tokens.css",
     ...componentEntries(),
+    ...localeEntries(),
     ...iconEntries(),
   ],
   format: ["esm", "cjs"],

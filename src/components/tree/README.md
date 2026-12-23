@@ -39,6 +39,8 @@ Nested items that expand, for folders, categories and organisations.
 | `onSelectedChange` | `((selected: string[]) => void)` | —           | Called with every selected id, in tree order.                                                                                                          |
 | `cascade`          | `boolean`                        | `true`      | In `multiple` mode, ties an item to the ones inside it: checking a folder checks its contents, and a folder is checked when all of its contents are. * |
 | `onItemAction`     | `((id: string) => void)`         | —           | Called when an item is opened for use: Enter, or a double click.                                                                                       |
+| `onItemMove`       | `((move: TreeMove) => void)`     | —           | Lets the user move items. Pass the move to `moveTreeItem(items, move)` to get the new `items`.                                                         |
+| `canMoveItem`      | `((move: TreeMove) => boolean)`  | —           | Whether a move is allowed. Every move is by default.                                                                                                   |
 | `expandOnClick`    | `boolean`                        | `false`     | Whether a press on a row also opens and closes it, not only a press on its arrow.                                                                      |
 | `guides`           | `boolean`                        | `false`     | Draws lines from an item down to the ones inside it.                                                                                                   |
 | `tone`             | `Tone`                           | `"primary"` | Colour of the selection.                                                                                                                               |
@@ -61,7 +63,7 @@ Provenance is in `docs/references.md`.
 .uir-tree               data-size, data-empty, data-tone, data-guides, data-selection-mode
 .uir-tree__label
 .uir-tree__item         data-tree-id
-.uir-tree__row          data-selected, data-disabled
+.uir-tree__row          data-selected, data-disabled, data-dragging, data-drop (before | after | inside)
 .uir-tree__toggle       data-open
 .uir-tree__checkbox     data-state
 .uir-tree__icon
@@ -78,6 +80,7 @@ Variables (read, never declared): `--uir-tree-guide`, `--uir-tree-hover`, `--uir
 - `ArrowRight` opens an item, or goes into it. `ArrowLeft` closes it, or goes to its parent. They swap in a right-to-left page.
 - `Space` selects. `Enter` selects and opens the item for use.
 - `*` opens every item beside this one.
+- With `onItemMove`, `Alt` and an arrow key move the item: `ArrowUp` and `ArrowDown` among its siblings, `ArrowRight` into the item before it, `ArrowLeft` out of its parent. The new place is read out.
 - Typing the first letters moves to the item that starts with them.
 
 ## Accessibility
@@ -89,4 +92,5 @@ Variables (read, never declared): `--uir-tree-guide`, `--uir-tree-hover`, `--uir
 
 ## Gaps
 
-- No dragging, no renaming in place, and no virtual rows. Past a few thousand open items, load on demand.
+- Moving with a finger is not possible, because that scrolls. One item moves at a time, whatever is selected.
+- No renaming in place, and no virtual rows. Past a few thousand open items, load on demand.

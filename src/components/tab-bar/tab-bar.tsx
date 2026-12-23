@@ -18,6 +18,9 @@ import {
   idPart,
   useControllableState,
   useDefaultProps,
+  useReorder,
+  useSlidingMark,
+  useTranslator,
 } from "../../internal";
 
 /*
@@ -66,6 +69,8 @@ export function TabBar(inProps: TabBarProps) {
     value: valueProp,
     defaultValue,
     onValueChange,
+    onReorder,
+    messages,
     lazy = false,
     orientation = "horizontal",
     variant = "underline",
@@ -85,6 +90,20 @@ export function TabBar(inProps: TabBarProps) {
 
   const baseId = useId();
   const stripRef = useRef<HTMLDivElement>(null);
+  const t = useTranslator(messages);
+  const movable = onReorder !== undefined && !disabled;
+  const reorder = useReorder({
+    enabled: movable,
+    container: stripRef,
+    items: "[role='tab']",
+    axis: orientation === "vertical" ? "block" : "inline",
+    onMove: (order) => onReorder?.(order),
+    nameOf: (value) => {
+      const item = items.find((candidate) => candidate.value === value);
+      return item?.textValue ?? (typeof item?.label === "string" ? item.label : value);
+    },
+    t,
+  });
 
   /* ---- Which tabs can be reached -------------------------------------- */
 
@@ -142,6 +161,12 @@ export function TabBar(inProps: TabBarProps) {
   const tabStop = [focused, selected].find((value) => reachable.includes(value ?? "")) ?? fallback;
 
   const stripRefs = useMemo(() => composeRefs(stripRef, ref), [ref]);
+  useSlidingMark({
+    container: stripRef,
+    selector: "[data-selected]",
+    pseudo: variant === "pill" ? "::before" : "::after",
+    current: selected,
+  });
 
   /**
    * Select a tab, moving focus with it.
@@ -211,7 +236,7 @@ export function TabBar(inProps: TabBarProps) {
   );
 
   const onKeyDownInner = (event: React.KeyboardEvent<HTMLDivElement>): void => {
-    if (disabled) return;
+    if (disabled || reorder.onKeyDown(event)) return;
 
     /*
      * Which tab the key applies to.
@@ -313,6 +338,9 @@ export function TabBar(inProps: TabBarProps) {
         aria-label={label}
         aria-orientation={orientation === "vertical" ? "vertical" : undefined}
         onKeyDown={handleKeyDown}
+        onPointerDown={reorder.onPointerDown}
+        aria-describedby={movable ? `${baseId}-help` : undefined}
+        data-movable={movable ? "" : undefined}
       >
         {items.map((item) => {
           const isSelected = item.value === selected;
@@ -395,6 +423,12 @@ export function TabBar(inProps: TabBarProps) {
           );
         })}
       </div>
+
+      {movable ? (
+        <span id={`${baseId}-help`} hidden>
+          {t("reorder.help")}
+        </span>
+      ) : null}
 
       {/*
         The panels.

@@ -5,8 +5,9 @@
  */
 
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode, Ref } from "react";
-import type { Size, Tone, Variant } from "../../foundations";
+import type { Size, Tone, Variant, FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
+import type { Messages } from "../../i18n";
 
 /**
  * One option.
@@ -93,6 +94,9 @@ export interface SelectSingleProps {
   defaultValue?: string | undefined;
 
   /** Called with the newly selected value. */
+  onValueChange?: ((value: string) => void) | undefined;
+
+  /** The old name of `onValueChange`, which still works. @deprecated Use `onValueChange`. */
   onChange?: ((value: string) => void) | undefined;
 
   /** Custom trigger content for the selected option (`undefined` when nothing is selected). */
@@ -108,6 +112,8 @@ export interface SelectMultipleProps {
   /** Initial values when uncontrolled. */
   defaultValue?: readonly string[] | undefined;
   /** Called with every selected value. */
+  onValueChange?: ((value: string[]) => void) | undefined;
+  /** The old name of `onValueChange`, which still works. @deprecated Use `onValueChange`. */
   onChange?: ((value: string[]) => void) | undefined;
   /** Custom trigger content for the selected options, in option order. */
   renderValue?: ((options: SelectOption[]) => ReactNode) | undefined;
@@ -160,6 +166,12 @@ export interface SelectOwnProps {
    * @default false
    */
   invalid?: boolean | undefined;
+
+  /**
+   * Something to say about the value that is not an error: `warning`, `success` or `info`. Put the reason in
+   * `helperText`. `invalid` goes before it.
+   */
+  status?: FieldStatus | undefined;
 
   /** Not actionable. Native `disabled`, so it is out of the tab order and not submitted. @default false */
   disabled?: boolean | undefined;
@@ -251,6 +263,9 @@ export interface SelectOwnProps {
 
   /** Extra class names on the popup surface (shorthand for `classNames.popup`). */
   popupClassName?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per part. */
   classNames?: PartClassNames<SelectPart> | undefined;

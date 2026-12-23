@@ -404,7 +404,7 @@ export const Multiple: Story = {
 
     return (
       <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-        <Select {...rest} multiple value={values} onChange={setValues} menuMaxHeight={240} />
+        <Select {...rest} multiple value={values} onValueChange={setValues} menuMaxHeight={240} />
       </div>
     );
   },

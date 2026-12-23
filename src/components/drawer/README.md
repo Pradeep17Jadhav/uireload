@@ -9,28 +9,30 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                     | Type                                                             | Default                | Notes                                      |
-| ------------------------ | ---------------------------------------------------------------- | ---------------------- | ------------------------------------------ |
-| `children`               | `ReactNode`                                                      | —                      |                                            |
-| `open`                   | `boolean`                                                        | `false`                | Controlled when set.                       |
-| `defaultOpen`            | `boolean`                                                        | `false`                | Uncontrolled initial state.                |
-| `onClose`                | `(reason: DrawerCloseReason) => void`                            | —                      | **The request.**                           |
-| `onDismiss`              | `(reason: DrawerCloseReason) => void`                            | —                      | **The fact.**                              |
-| `placement`              | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"`       | Logical.                                   |
-| `modal`                  | `boolean`                                                        | **`false`**            | Focus trap and scroll lock.                |
-| `size`                   | `string`                                                         | `20rem`                | Inline for a side drawer.                  |
-| `title`                  | `ReactNode`                                                      | —                      | A real `<h2>`.                             |
-| `handle`                 | `boolean`                                                        | `true` for `block-end` | Bottom-sheet grab handle; drag to dismiss. |
-| `showClose`              | `boolean`                                                        | `true`                 |                                            |
-| `closeLabel`             | `string`                                                         | `"Close"`              |                                            |
-| `header`                 | `ReactNode`                                                      | —                      | Pinned above the title bar.                |
-| `footer`                 | `ReactNode`                                                      | —                      | Pinned below the body.                     |
-| `dismissOnBackdropClick` | `boolean`                                                        | `true`                 | Only when `modal`.                         |
-| `disabled`               | `boolean`                                                        | `false`                | Appearance.                                |
-| `initialFocus`           | `"first" \| "container" \| "none"`                               | `"first"`              | See below.                                 |
-| `className`              | `string`                                                         | —                      | Merged onto the **panel**.                 |
-| `style`                  | `CSSProperties`                                                  | —                      | Merged onto the **panel**.                 |
-| `ref`                    | `Ref<HTMLDivElement>`                                            | —                      | The **panel**.                             |
+| Prop                     | Type                                                             | Default                | Notes                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
+| `children`               | `ReactNode`                                                      | —                      |                                                                                                       |
+| `open`                   | `boolean`                                                        | `false`                | Controlled when set.                                                                                  |
+| `defaultOpen`            | `boolean`                                                        | `false`                | Uncontrolled initial state.                                                                           |
+| `onClose`                | `(reason: DrawerCloseReason) => void`                            | —                      | **The request.**                                                                                      |
+| `onDismiss`              | `(reason: DrawerCloseReason) => void`                            | —                      | **The fact.**                                                                                         |
+| `placement`              | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"`       | Logical.                                                                                              |
+| `transition`             | `"none" \| "slide"`                                              | `"none"`               | `slide` moves the panel in from its edge and out again.                                               |
+| `modal`                  | `boolean`                                                        | **`false`**            | Focus trap and scroll lock.                                                                           |
+| `size`                   | `string`                                                         | `20rem`                | Inline for a side drawer.                                                                             |
+| `title`                  | `ReactNode`                                                      | —                      | A real `<h2>`.                                                                                        |
+| `handle`                 | `boolean`                                                        | `true` for `block-end` | Bottom-sheet grab handle; drag to dismiss.                                                            |
+| `showClose`              | `boolean`                                                        | `true`                 |                                                                                                       |
+| `closeLabel`             | `string`                                                         | `"Close"`              |                                                                                                       |
+| `header`                 | `ReactNode`                                                      | —                      | Pinned above the title bar.                                                                           |
+| `footer`                 | `ReactNode`                                                      | —                      | Pinned below the body.                                                                                |
+| `dismissOnBackdropClick` | `boolean`                                                        | `true`                 | Only when `modal`.                                                                                    |
+| `disabled`               | `boolean`                                                        | `false`                | Appearance.                                                                                           |
+| `initialFocus`           | `"first" \| "container" \| "none"`                               | `"first"`              | See below.                                                                                            |
+| `className`              | `string`                                                         | —                      | Merged onto the **panel**.                                                                            |
+| `style`                  | `CSSProperties`                                                  | —                      | Merged onto the **panel**.                                                                            |
+| `ref`                    | `Ref<HTMLDivElement>`                                            | —                      | The **panel**.                                                                                        |
+| `messages`               | `Messages`                                                       | —                      | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 ## `modal` defaults to `false`, and that is the component's most consequential decision
 
@@ -109,8 +111,11 @@ covers both axes.
 ## Closed means unmounted
 
 ```tsx
-if (!open) return null;
+if (!present) return null;
 ```
+
+`present` is `open`, and with `transition="slide"` also the moment it takes to slide out. The panel is `aria-hidden` and lets
+go of the focus and the scroll for that moment.
 
 A drawer that is always in the DOM and merely `hidden` puts a `role="dialog"` and an `aria-modal` in the
 accessibility tree for a panel nobody is looking at.
@@ -122,20 +127,20 @@ that is not there is worse than announcing nothing.
 
 ## Reconciled design
 
-| Decision              | Choice                    | Why                                                              |
-| --------------------- | ------------------------- | ---------------------------------------------------------------- |
-| `modal` default       | `false`                   | A navigation drawer that traps focus is unusable.                |
-| Role                  | `dialog`, always          | It is a named region to read, modal or not.                      |
-| `aria-modal`          | only when `modal`         | A promise about the rest of the page, kept only when kept.       |
-| Focus on open         | the panel, when not modal | Otherwise `Tab` never gets inside.                               |
-| Focus mechanism       | the panel node in state   | `Portal`'s first pass renders nothing for an effect to find.     |
-| Closed                | unmounted                 | An unannounced dialog in the tree is worse than none.            |
-| Placement             | logical                   | Mirrors in RTL without a second prop.                            |
-| `onClose`/`onDismiss` | both, with a reason       | A dismissal and a reset are different facts.                     |
-| Controlled            | never self-closes         | React is the source of truth.                                    |
-| Title level           | fixed `h2`                | One heading level in the component beats a prop per caller.      |
-| `size`                | a prop, not a token       | 16rem for navigation, 28rem for filters; a token cannot be both. |
-| No animation          | —                         | A panel that slides over content makes the user wait for it.     |
+| Decision                | Choice                    | Why                                                                                       |
+| ----------------------- | ------------------------- | ----------------------------------------------------------------------------------------- |
+| `modal` default         | `false`                   | A navigation drawer that traps focus is unusable.                                         |
+| Role                    | `dialog`, always          | It is a named region to read, modal or not.                                               |
+| `aria-modal`            | only when `modal`         | A promise about the rest of the page, kept only when kept.                                |
+| Focus on open           | the panel, when not modal | Otherwise `Tab` never gets inside.                                                        |
+| Focus mechanism         | the panel node in state   | `Portal`'s first pass renders nothing for an effect to find.                              |
+| Closed                  | unmounted                 | An unannounced dialog in the tree is worse than none.                                     |
+| Placement               | logical                   | Mirrors in RTL without a second prop.                                                     |
+| `onClose`/`onDismiss`   | both, with a reason       | A dismissal and a reset are different facts.                                              |
+| Controlled              | never self-closes         | React is the source of truth.                                                             |
+| Title level             | fixed `h2`                | One heading level in the component beats a prop per caller.                               |
+| `size`                  | a prop, not a token       | 16rem for navigation, 28rem for filters; a token cannot be both.                          |
+| No animation by default | `transition="none"`       | A panel that slides over content makes the user wait for it. `slide` is there to ask for. |
 
 ## Keyboard
 
@@ -153,7 +158,8 @@ drawer open, and a surface opened from the drawer, such as a `Select` list, clos
 
 ```
 .uir-drawer               the panel; data-placement, data-modal,
-                          data-vertical, data-disabled, data-handle, data-dragging
+                          data-vertical, data-disabled, data-handle, data-dragging,
+                          data-transition, data-closing (while it slides out)
 .uir-drawer__handle       the bottom-sheet grab area; aria-hidden
 .uir-drawer__handle-bar   the visible pill
 .uir-drawer__backdrop     the scrim; aria-hidden; modal only
@@ -200,8 +206,8 @@ flush to the viewport edge has no outside for a shadow to fall on.
 The close control is sized to the **control height**, not to its cross. A close control sized to a 12px
 glyph is a control users aim at in a hurry while something is overlaying their page.
 
-The panel does not animate. A drawer that slides in over the content the user is reading makes them
-wait for it, and a `prefers-reduced-motion` user should not be the only one for whom that is true.
+The panel does not animate unless you ask for it. A drawer that slides in over the content the user is reading makes them
+wait for it. With `transition="slide"` it moves for `--uir-duration`, and not at all for people who ask for less motion.
 
 ## Accessibility
 
@@ -227,9 +233,6 @@ wait for it, and a `prefers-reduced-motion` user should not be the only one for 
   covers the overlay case and a `permanent` drawer is a `Tile` or a `Tile`-grid column — a layout
   decision that a fixed-overlay component should not make. Three names for two behaviours would be
   worse than one honest prop.
-- **A slide-in animation.** Not implemented at all, deliberately, for the reason above. A consumer who
-  needs one can add it with `transition` on their own wrapper; adding it here would mean shipping
-  motion that `prefers-reduced-motion` has to undo correctly.
 - **Nested drawers.** A second `Drawer` over the first works: Escape and the focus trap belong to the top
   one. Nothing shifts the one below aside, and that is a product decision.
 

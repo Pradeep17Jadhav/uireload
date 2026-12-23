@@ -1,0 +1,368 @@
+/* Tour. The dark is the shadow of the lit box, so moving and sizing that box moves the light. */
+@layer uireload.components {
+  .uir-tour {
+    font-family: var(--uir-font-family);
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+    z-index: var(--uir-z-index-overlay);
+  }
+
+  .uir-tour__mask {
+    inset: 0;
+    pointer-events: auto;
+    position: absolute;
+  }
+
+  /* Placed from the left in every language, because its place is measured. */
+  .uir-tour__spotlight {
+    border-radius: var(--uir-tour-spotlight-radius, var(--uir-radius-md));
+    inset: 0 auto auto 0;
+    position: absolute;
+  }
+
+  .uir-tour__spotlight[data-mask] {
+    animation: uir-tour-fade var(--uir-duration-slow) var(--uir-easing);
+    box-shadow: 0 0 0 200vmax var(--uir-tour-mask, var(--uir-backdrop)); /* uir-allow-literal: past every edge of the screen */
+  }
+
+  .uir-tour__spotlight:not([data-empty])::after {
+    border: var(--uir-focus-ring-width) solid var(--uir-tour-ring, var(--uir-tone-border));
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  .uir-tour__card {
+    --_fill: var(--uir-tour-fill, var(--uir-surface-raised));
+    --_edge: var(--uir-tour-border, var(--uir-border));
+
+    background-color: var(--_fill);
+    border: var(--uir-control-border-width) solid var(--_edge);
+    border-radius: var(--uir-tour-radius, var(--uir-radius-lg));
+    box-shadow: var(--uir-tour-shadow, var(--uir-shadow-xl));
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    inline-size: var(--uir-tour-width, var(--uir-size-md));
+    inset: 0 auto auto 0;
+    max-block-size: calc(100vh - var(--uir-space-24));
+    max-inline-size: calc(100vw - var(--uir-space-24));
+    outline: none;
+    pointer-events: auto;
+    position: absolute;
+  }
+
+  .uir-tour__card[data-size="sm"] {
+    inline-size: var(--uir-tour-width, var(--uir-size-sm));
+  }
+
+  .uir-tour__card[data-size="lg"] {
+    inline-size: var(--uir-tour-width, var(--uir-size-lg));
+  }
+
+  .uir-tour:not([data-unplaced]) .uir-tour__card {
+    animation: uir-tour-in var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-tour[data-unplaced] .uir-tour__card {
+    opacity: 0;
+  }
+
+  .uir-tour[data-gliding] .uir-tour__card {
+    transition: translate var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-tour[data-gliding] .uir-tour__spotlight {
+    transition:
+      translate var(--uir-duration-slow) var(--uir-easing-emphasized),
+      width var(--uir-duration-slow) var(--uir-easing-emphasized),
+      height var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-tour[data-closing] {
+    animation: uir-tour-out var(--uir-duration-quick) var(--uir-easing) forwards;
+  }
+
+  .uir-tour[data-closing] :is(.uir-tour__mask, .uir-tour__card) {
+    pointer-events: none;
+  }
+
+  @keyframes uir-tour-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes uir-tour-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes uir-tour-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  .uir-tour__media {
+    border-radius: inherit;
+    border-end-end-radius: 0;
+    border-end-start-radius: 0;
+    flex: none;
+    overflow: hidden;
+  }
+
+  .uir-tour__media > * {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .uir-tour__body {
+    animation: uir-tour-body var(--uir-duration-slow) var(--uir-easing);
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    gap: var(--uir-space-6);
+    min-block-size: 0;
+    overflow: auto;
+    padding: var(--uir-space-16) var(--uir-space-16) var(--uir-space-4);
+  }
+
+  @keyframes uir-tour-body {
+    from {
+      opacity: 0;
+      translate: 0 var(--uir-space-6);
+    }
+  }
+
+  .uir-tour__title {
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-tour__card:has(.uir-tour__close) .uir-tour__title {
+    padding-inline-end: var(--uir-space-24);
+  }
+
+  .uir-tour__content {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-md);
+    line-height: var(--uir-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .uir-tour__footer {
+    align-items: center;
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    justify-content: space-between;
+    padding: var(--uir-space-12) var(--uir-space-16) var(--uir-space-16);
+  }
+
+  .uir-tour__indicator {
+    align-items: center;
+    color: var(--uir-text-muted);
+    display: flex;
+    font-size: var(--uir-control-font-size-sm);
+    gap: var(--uir-space-6);
+  }
+
+  .uir-tour__indicator[data-kind="bar"] {
+    flex: 1 0 100%;
+  }
+
+  .uir-tour__dot {
+    background-color: var(--uir-tour-dot, var(--uir-border-strong));
+    block-size: var(--uir-space-6);
+    border-radius: var(--uir-radius-pill);
+    inline-size: var(--uir-space-6);
+    transition:
+      background-color var(--uir-duration-slow) var(--uir-easing),
+      inline-size var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-tour__dot[data-current] {
+    background-color: var(--uir-tour-dot-current, var(--uir-tone));
+    inline-size: var(--uir-space-18);
+  }
+
+  .uir-tour__bar {
+    background-color: color-mix(in srgb, currentcolor 20%, transparent);
+    block-size: var(--uir-space-4);
+    border-radius: var(--uir-radius-pill);
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .uir-tour__bar > span {
+    background-color: var(--uir-tour-dot-current, var(--uir-tone));
+    block-size: 100%;
+    display: block;
+    transform-origin: left;
+    transition: scale var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-tour__bar:dir(rtl) > span {
+    transform-origin: right;
+  }
+
+  .uir-tour__actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-8);
+    margin-inline-start: auto;
+  }
+
+  .uir-tour__close {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    block-size: var(--uir-space-32);
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: var(--uir-icon-size-md);
+    inline-size: var(--uir-space-32);
+    inset-block-start: var(--uir-space-8);
+    inset-inline-end: var(--uir-space-8);
+    justify-content: center;
+    padding: 0;
+    position: absolute;
+  }
+
+  .uir-tour__card:has(.uir-tour__media) .uir-tour__close {
+    background-color: var(--_fill);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-tour__close:hover {
+      background-color: color-mix(in srgb, currentcolor 12%, transparent);
+    }
+  }
+
+  .uir-tour__close:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  /* ---- Arrow ---------------------------------------------------------------- */
+
+  .uir-tour__arrow {
+    --_side: var(--uir-space-12);
+
+    background-color: var(--_fill);
+    block-size: var(--_side);
+    border: var(--uir-control-border-width) solid var(--_edge);
+    border-block-end: 0;
+    border-inline-end: 0;
+    inline-size: var(--_side);
+    margin: calc(var(--_side) / -2);
+    position: absolute;
+    rotate: 45deg;
+  }
+
+  .uir-tour__card[data-placement="bottom"] .uir-tour__arrow {
+    inset-block-start: 0;
+    inset-inline-start: var(--_at);
+  }
+
+  .uir-tour__card[data-placement="top"] .uir-tour__arrow {
+    inset-block-end: 0;
+    inset-inline-start: var(--_at);
+    rotate: 225deg;
+  }
+
+  .uir-tour__card[data-placement="end"] .uir-tour__arrow {
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    rotate: -45deg;
+  }
+
+  .uir-tour__card[data-placement="start"] .uir-tour__arrow {
+    inset-block-start: 50%;
+    inset-inline-end: 0;
+    rotate: 135deg;
+  }
+
+  .uir-tour__arrow:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /* ---- Solid ---------------------------------------------------------------- */
+
+  .uir-tour__card[data-variant="solid"] {
+    --_edge: transparent;
+    --_fill: var(--uir-tour-fill, var(--uir-tone));
+    --uir-focus-ring-color: var(--uir-tone-contrast);
+    --uir-tour-dot: color-mix(in srgb, var(--uir-tone-contrast) 45%, transparent);
+    --uir-tour-dot-current: var(--uir-tone-contrast);
+
+    color: var(--uir-tone-contrast);
+  }
+
+  .uir-tour__card[data-variant="solid"] :is(.uir-tour__content, .uir-tour__indicator) {
+    color: inherit;
+  }
+
+  .uir-tour__card[data-variant="solid"] :is(.uir-tour__skip, .uir-tour__back) {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--uir-tone-contrast);
+  }
+
+  .uir-tour__card[data-variant="solid"] .uir-tour__back {
+    border-color: currentcolor;
+  }
+
+  .uir-tour__card[data-variant="solid"] .uir-tour__next {
+    background-color: var(--uir-surface-raised);
+    border-color: transparent;
+    color: var(--uir-text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-tour[data-closing],
+    .uir-tour:not([data-unplaced]) .uir-tour__card,
+    .uir-tour__spotlight[data-mask],
+    .uir-tour__body {
+      animation: none;
+    }
+
+    .uir-tour[data-gliding] :is(.uir-tour__card, .uir-tour__spotlight),
+    .uir-tour__dot,
+    .uir-tour__bar > span {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-tour__spotlight:not([data-empty])::after {
+      border-color: Highlight;
+    }
+
+    .uir-tour__card,
+    .uir-tour__arrow {
+      background-color: Canvas;
+      border-color: CanvasText;
+    }
+
+    .uir-tour__dot {
+      background-color: GrayText;
+    }
+
+    .uir-tour__dot[data-current],
+    .uir-tour__bar > span {
+      background-color: Highlight;
+    }
+  }
+}

@@ -10,6 +10,7 @@ import type { PartClassNames } from "../../types";
 
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Breakpoint, Size } from "../../foundations";
+import type { Messages } from "../../i18n";
 
 /** One destination in the bar. */
 export interface NavbarItem {
@@ -145,6 +146,9 @@ export interface NavbarOwnProps {
 
   /** Merged onto the component root, never onto a link. */
   className?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-navbar__<part>` classes. */
   classNames?: PartClassNames<NavbarPart> | undefined;

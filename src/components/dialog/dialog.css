@@ -285,6 +285,30 @@
     }
   }
 
+  /* Leaving is quicker than arriving: the user is done with it. A press goes to the page at once. */
+  .uir-dialog[data-closing] {
+    animation: uir-dialog-out var(--uir-duration-quick) var(--uir-easing) forwards;
+    pointer-events: none;
+  }
+
+  .uir-dialog__backdrop[data-closing] {
+    animation: uir-dialog-fade-out var(--uir-duration-quick) var(--uir-easing) forwards;
+    pointer-events: none;
+  }
+
+  @keyframes uir-dialog-out {
+    to {
+      opacity: 0;
+      scale: 0.98;
+    }
+  }
+
+  @keyframes uir-dialog-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
   @keyframes uir-dialog-fade {
     from {
       opacity: 0;
@@ -293,7 +317,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .uir-dialog,
-    .uir-dialog__backdrop {
+    .uir-dialog[data-closing],
+    .uir-dialog__backdrop,
+    .uir-dialog__backdrop[data-closing] {
       animation: none;
     }
   }

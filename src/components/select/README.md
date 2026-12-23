@@ -16,35 +16,38 @@ the selection; `Home` / `End` move to the first and last option; and typing sele
 
 ## Props
 
-| Prop                              | Type                                        | Default              | Notes                                                               |
-| --------------------------------- | ------------------------------------------- | -------------------- | ------------------------------------------------------------------- |
-| `options`                         | `readonly SelectItem[]`                     | —                    | Required. Options and groups.                                       |
-| `label`                           | `ReactNode`                                 | —                    | Visible `<label for>`.                                              |
-| `multiple`                        | `boolean`                                   | `false`              | Several values; the list stays open.                                |
-| `value`                           | `string` (`string[]` when `multiple`)       | —                    | Controlled.                                                         |
-| `defaultValue`                    | `string` (`string[]` when `multiple`)       | —                    | Uncontrolled. Read once at mount.                                   |
-| `onChange`                        | `(value) => void`, value as above           | —                    | Reports a **value**, not an event.                                  |
-| `renderValue`                     | `(option \| options) => ReactNode`          | —                    | Custom trigger content.                                             |
-| `menuMaxHeight`                   | `string \| number`                          | `min(60vh, 18rem)`   | Longer lists scroll.                                                |
-| `popupClassName`                  | `string`                                    | —                    | On the popup surface.                                               |
-| `classNames` / `slotProps`        | per part                                    | —                    | Parts: root, label, trigger, value, helper, popup, listbox, option. |
-| `placeholder`                     | `string`                                    | `"Select an option"` | Shown when nothing matches.                                         |
-| `helperText`                      | `ReactNode`                                 | —                    | Announced via `aria-describedby`.                                   |
-| `size`                            | `"sm" \| "md" \| "lg"`                      | `"md"`               | Shared ladder.                                                      |
-| `variant`                         | `"ghost" \| "outline" \| "soft" \| "solid"` | `"outline"`          | Box emphasis.                                                       |
-| `tone`                            | any of the seven tones                      | `"neutral"`          | Advisory intent.                                                    |
-| `invalid`                         | `boolean`                                   | `false`              | Overrides `tone`; sets `aria-invalid`.                              |
-| `disabled`                        | `boolean`                                   | `false`              | Native `disabled`.                                                  |
-| `required`                        | `boolean`                                   | `false`              | Hidden "Required" on the label.                                     |
-| `fullWidth`                       | `boolean`                                   | `false`              |                                                                     |
-| `closeOnSelect`                   | `boolean`                                   | `!multiple`          |                                                                     |
-| `closeOnOutsidePress`             | `boolean`                                   | `true`               |                                                                     |
-| `typeahead`                       | `boolean`                                   | `true`               | See "typing commits, browsing does not".                            |
-| `typeaheadDelay`                  | `number`                                    | `1000`               | UI5's `_typingTimeoutID` default.                                   |
-| `name`                            | `string`                                    | —                    | Emits a hidden input for form submission.                           |
-| `startAdornment` / `endAdornment` | `ReactNode`                                 | —                    | Inside the trigger.                                                 |
-| `className`                       | `string`                                    | —                    | Merged onto the **root**.                                           |
-| `ref`                             | `Ref<HTMLButtonElement>`                    | —                    | The trigger.                                                        |
+| Prop                              | Type                                        | Default              | Notes                                                                                                            |
+| --------------------------------- | ------------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `options`                         | `readonly SelectItem[]`                     | —                    | Required. Options and groups.                                                                                    |
+| `label`                           | `ReactNode`                                 | —                    | Visible `<label for>`.                                                                                           |
+| `multiple`                        | `boolean`                                   | `false`              | Several values; the list stays open.                                                                             |
+| `value`                           | `string` (`string[]` when `multiple`)       | —                    | Controlled.                                                                                                      |
+| `defaultValue`                    | `string` (`string[]` when `multiple`)       | —                    | Uncontrolled. Read once at mount.                                                                                |
+| `onValueChange`                   | `(value) => void`, value as above           | —                    | Reports a **value**, not an event.                                                                               |
+| `onChange`                        | `(value) => void`                           | —                    | Deprecated: the old name of `onValueChange`, with the same value. Both are called.                               |
+| `renderValue`                     | `(option \| options) => ReactNode`          | —                    | Custom trigger content.                                                                                          |
+| `menuMaxHeight`                   | `string \| number`                          | `min(60vh, 18rem)`   | Longer lists scroll.                                                                                             |
+| `popupClassName`                  | `string`                                    | —                    | On the popup surface.                                                                                            |
+| `classNames` / `slotProps`        | per part                                    | —                    | Parts: root, label, trigger, value, helper, popup, listbox, option.                                              |
+| `placeholder`                     | `string`                                    | `"Select an option"` | Shown when nothing matches.                                                                                      |
+| `helperText`                      | `ReactNode`                                 | —                    | Announced via `aria-describedby`.                                                                                |
+| `size`                            | `"sm" \| "md" \| "lg"`                      | `"md"`               | Shared ladder.                                                                                                   |
+| `variant`                         | `"ghost" \| "outline" \| "soft" \| "solid"` | `"outline"`          | Box emphasis.                                                                                                    |
+| `tone`                            | any of the seven tones                      | `"neutral"`          | Advisory intent.                                                                                                 |
+| `invalid`                         | `boolean`                                   | `false`              | Overrides `tone`; sets `aria-invalid`.                                                                           |
+| `status`                          | `"warning" \| "success" \| "info"`          | —                    | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
+| `disabled`                        | `boolean`                                   | `false`              | Native `disabled`.                                                                                               |
+| `required`                        | `boolean`                                   | `false`              | Hidden "Required" on the label, and the browser stops a form that is sent without a choice.                      |
+| `fullWidth`                       | `boolean`                                   | `false`              |                                                                                                                  |
+| `closeOnSelect`                   | `boolean`                                   | `!multiple`          |                                                                                                                  |
+| `closeOnOutsidePress`             | `boolean`                                   | `true`               |                                                                                                                  |
+| `typeahead`                       | `boolean`                                   | `true`               | See "typing commits, browsing does not".                                                                         |
+| `typeaheadDelay`                  | `number`                                    | `1000`               | UI5's `_typingTimeoutID` default.                                                                                |
+| `name`                            | `string`                                    | —                    | Emits a hidden input for form submission.                                                                        |
+| `startAdornment` / `endAdornment` | `ReactNode`                                 | —                    | Inside the trigger.                                                                                              |
+| `className`                       | `string`                                    | —                    | Merged onto the **root**.                                                                                        |
+| `ref`                             | `Ref<HTMLButtonElement>`                    | —                    | The trigger.                                                                                                     |
+| `messages`                        | `Messages`                                  | —                    | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.            |
 
 **There is no `closeOnEscape` prop.** It is typed as `closeOnEscape?: never` so that passing it is a
 type error rather than a silently ignored prop. A listbox that cannot be dismissed with Escape
@@ -56,16 +59,16 @@ Native `HTMLAttributes` are forwarded to the **trigger `<button>`**, not the roo
 
 ## Reconciled design
 
-| Decision              | Choice                                     | Why                                                                                                  |
-| --------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Options shape         | a `readonly SelectItem[]` prop             | One typed prop beats children: the custom-render escape hatches are not needed for a single-select.  |
-| Option name vs value  | `label` and `value`, both required         | Collapsing the two into one means a value can silently change when someone rewords a label.          |
-| `onChange` signature  | `(value: string) => void`                  | Neither the DOM change event nor a custom event says _which option_ was chosen without unpacking it. |
-| Trigger element       | a real `<button>`                          | The platform then gives Space/Enter activation for free. See "Space and Enter".                      |
-| Highlight vs selected | separate `data-active` and `aria-selected` | APG listbox: moving the highlight does not select. This is the component's reason to exist.          |
-| Popup behaviour       | composed from `Popover`                    | The positioning, portal and dismissal are not worth reimplementing.                                  |
-| Grouping              | `role="group"` + `aria-label`              | A nested listbox would make each group its own composite widget.                                     |
-| Empty value           | `data-empty`                               | "No selection" is a distinct state from `""`.                                                        |
+| Decision                  | Choice                                     | Why                                                                                                  |
+| ------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Options shape             | a `readonly SelectItem[]` prop             | One typed prop beats children: the custom-render escape hatches are not needed for a single-select.  |
+| Option name vs value      | `label` and `value`, both required         | Collapsing the two into one means a value can silently change when someone rewords a label.          |
+| `onValueChange` signature | `(value: string) => void`                  | Neither the DOM change event nor a custom event says _which option_ was chosen without unpacking it. |
+| Trigger element           | a real `<button>`                          | The platform then gives Space/Enter activation for free. See "Space and Enter".                      |
+| Highlight vs selected     | separate `data-active` and `aria-selected` | APG listbox: moving the highlight does not select. This is the component's reason to exist.          |
+| Popup behaviour           | composed from `Popover`                    | The positioning, portal and dismissal are not worth reimplementing.                                  |
+| Grouping                  | `role="group"` + `aria-label`              | A nested listbox would make each group its own composite widget.                                     |
+| Empty value               | `data-empty`                               | "No selection" is a distinct state from `""`.                                                        |
 
 ### Typing commits, browsing does not
 
@@ -147,7 +150,7 @@ Not implemented, and recorded rather than approximated: `PageUp`/`PageDown` (UI5
 .uir-select__option-label    the label plus the optional detail
 ```
 
-State attributes on the root: `data-size`, `data-variant`, `data-tone`, `data-invalid`,
+State attributes on the root: `data-size`, `data-status`, `data-variant`, `data-tone`, `data-invalid`,
 `data-disabled`, `data-required`, `data-full-width`, `data-empty`, `data-multiple`.
 
 Options may carry an `icon` (rendered in `.uir-select__option-icon`). With `multiple`, each option
@@ -173,6 +176,7 @@ jitter.
 
 ## Accessibility
 
+- A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.
 - The trigger is a `<button>` with `aria-haspopup="listbox"` and real `aria-expanded`, so "button,
   collapsed" is genuine state rather than decoration.
 - `aria-labelledby` points at the visible label rather than `aria-label`, so the two cannot drift.

@@ -51,6 +51,9 @@ reasoning attached, it is deleted.
 Read-only. Never edit anything under `node_modules/` in either project. See `AGENTS.md` §1–3 for the
 navigation rules and the worked example.
 
+For the second round of components a third library was read as well, `antd` 6.7.4, because neither of the two has most of
+them. The same rules hold: its API and its documented behaviour were read, and nothing was copied.
+
 ## Citation record
 
 ### Button — `src/components/button/`
@@ -1194,6 +1197,115 @@ Moving is the browser's own scrolling and snapping, not a transform.
 
 Library A has none. The area is one `slider` that reads both values.
 
+### Transition - `src/components/transition/`
+
+| Choice                                   | Source                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------- |
+| Effects, `appear`, `direction`, `easing` | `@mui/material/Fade`, `Grow`, `Zoom`, `Slide` - `appear`, `easing`, `direction` |
+| Groups with `key`                        | `@types/react-transition-group/TransitionGroup.d.ts`                            |
+
+One component with an `effect`, in place of one for each. The movement is the Web Animations API with our own tokens. `blur`, `flip`, `stagger` and the movement of the other items are our own.
+
+### CheckboxGroup - `src/components/checkbox-group/`
+
+| Choice                | Source                                                |
+| --------------------- | ----------------------------------------------------- |
+| One value, `options`  | `antd/es/checkbox/Group.d.ts` - `options`, `disabled` |
+| Layout                | `@mui/material/FormGroup/FormGroup.d.ts` - `row`      |
+| `fieldset`, mixed box | WAI-ARIA APG, checkbox                                |
+
+The cards, the chips, `selectAll` and `maxSelected` are our own.
+
+### OneTimeCodeField - `src/components/one-time-code-field/`
+
+| Choice                       | Source                                                                      |
+| ---------------------------- | --------------------------------------------------------------------------- |
+| `length`, `mask`, separators | `antd/es/input/OTP/index.d.ts` - `length`, `mask`, `separator`, `formatter` |
+| `autocomplete`               | HTML, `one-time-code`                                                       |
+
+The other library has an input for each digit. Here it is one input over drawn boxes, so that filling in and pasting are the browser's.
+
+### EditableText - `src/components/editable-text/`
+
+| Choice                        | Source                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| Icon or text to start, limits | `antd/es/typography/Base/index.d.ts` - `editable`: `triggerType`, `maxLength`, `enterIcon` |
+
+Waiting for a promise, failing and `onLeave` are our own.
+
+### MentionField - `src/components/mention-field/`
+
+| Choice                     | Source                                                         |
+| -------------------------- | -------------------------------------------------------------- |
+| Prefixes, options, loading | `antd/es/mentions/index.d.ts` - `prefix`, `options`, `loading` |
+| The list                   | WAI-ARIA APG, combobox with a listbox popup                    |
+
+The colouring behind the text and the list of mentions in `onValueChange` are our own.
+
+### LoadingOverlay - `src/components/loading-overlay/`
+
+| Choice                     | Source                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------- |
+| Delay, whole page, percent | `antd/es/spin/index.d.ts` - `delay`, `fullscreen`, `percent`, `description`     |
+| Delay, text                | `@ui5/webcomponents/dist/BusyIndicator.d.ts` - `delay`, `text`, `textPlacement` |
+| Cover                      | `@mui/material/Backdrop/Backdrop.d.ts`                                          |
+
+`inert` content, `minDuration` and cancelling are our own.
+
+### Countdown - `src/components/countdown/`
+
+| Choice                   | Source                                                        |
+| ------------------------ | ------------------------------------------------------------- |
+| Both directions, the end | `antd/es/statistic/Timer.d.ts` - `type`, `format`, `onFinish` |
+| Role                     | WAI-ARIA, `timer`                                             |
+
+There is no format string: the names of the units come from `Intl`.
+
+### QRCode - `src/components/qr-code/`
+
+| Choice                            | Source                                                                     |
+| --------------------------------- | -------------------------------------------------------------------------- |
+| Status, colours, icon, correction | `antd/es/qr-code/interface.d.ts` - `status`, `errorLevel`, `icon`, `color` |
+| The code itself                   | ISO/IEC 18004, model 2, versions 1 to 40                                   |
+
+The encoder is written from the standard. While it was made, every version, level and mode was read back with one of two decoders, which are not a dependency.
+
+### Tour - `src/components/tour/`
+
+| Choice             | Source                                                                      |
+| ------------------ | --------------------------------------------------------------------------- |
+| Steps, mask, looks | `antd/es/tour/interface.d.ts` - `steps`, `mask`, `type`, `indicatorsRender` |
+| Focus              | WAI-ARIA APG, dialog                                                        |
+
+The gliding light, waiting for a target and `interactive` are our own.
+
+### ImageViewer - `src/components/image-viewer/`
+
+| Choice                       | Source                                          |
+| ---------------------------- | ----------------------------------------------- |
+| Preview of a set, a fallback | `antd/es/image/index.d.ts`, `PreviewGroup.d.ts` |
+| Focus and keys               | WAI-ARIA APG, dialog and carousel               |
+
+Zoom and pull are pointer events of our own.
+
+### TreeSelect - `src/components/tree-select/`
+
+| Choice                            | Source                                                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Checking, what is reported, lines | `antd/es/tree-select/index.d.ts`, `@rc-component/tree-select/es/TreeSelect.d.ts` - `treeCheckable`, `showCheckedStrategy`, `treeLine` |
+| The tree                          | As `Tree`; WAI-ARIA APG, tree view                                                                                                    |
+
+A button that opens a dialog with a search and a tree, and not a combobox, because a tree is not a list of options.
+
+### CascadeSelect - `src/components/cascade-select/`
+
+| Choice                         | Source                                                                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Steps, loading, stopping early | `antd/es/cascader/index.d.ts`, `@rc-component/cascader/es/Cascader.d.ts` - `loadData`, `expandTrigger`, `changeOnSelect`, `showSearch` |
+| Roles and keys                 | WAI-ARIA APG, tree view                                                                                                                |
+
+The columns are one tree, drawn sideways.
+
 ## Secondary components
 
 Built from primary components, so most behaviour is already covered above. These entries cover the API of the
@@ -1306,6 +1418,32 @@ No illustrations are shipped: `icon` or your own `media`.
 | Initial focus  | `@ui5/webcomponents/dist/Popup.d.ts` - `initialFocus`; WAI-ARIA APG, alert dialog: the least destructive action |
 
 The promise, the failure text and the typed word are our own.
+
+### ConfirmPopover - `src/components/confirm-popover/`
+
+| Choice                 | Source                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| Question by the button | `antd/es/popconfirm/index.d.ts` - `onConfirm`, `okType`, `showCancel`, `description` |
+| Initial focus          | As `ConfirmDialog`                                                                   |
+
+The promise, the failure text and `skip` are our own.
+
+### CopyButton - `src/components/copy-button/`
+
+| Choice              | Source                                            |
+| ------------------- | ------------------------------------------------- |
+| Copied for a moment | `antd/es/typography/Base/index.d.ts` - `copyable` |
+
+The field and fetching the text on press are our own.
+
+### PasswordField - `src/components/password-field/`
+
+| Choice                         | Source                                                           |
+| ------------------------------ | ---------------------------------------------------------------- |
+| Button to show it              | `antd/es/input/Password.d.ts` - `visibilityToggle`, `iconRender` |
+| `aria-pressed`, `autocomplete` | WAI-ARIA, `button`; HTML, `current-password` and `new-password`  |
+
+The strength, the rules, the Caps Lock hint and hiding again are our own.
 
 ### KeyValueList - `src/components/key-value-list/`
 

@@ -1,0 +1,109 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+
+import { ImageViewer } from "uireload/components/image-viewer";
+
+const images = [
+  { src: "/a.jpg", alt: "Kitchen" },
+  { src: "/b.jpg", alt: "Garden", caption: "Shared" },
+  { src: "/c.jpg", alt: "Bath" },
+];
+const viewer = () => screen.getByRole("dialog");
+const large = () => within(viewer()).getByRole<HTMLImageElement>("img", { hidden: true });
+const press = (name: string) => userEvent.click(within(viewer()).getByRole("button", { name }));
+
+describe("ImageViewer", () => {
+  it("opens the picture that was pressed, and gives the focus back", async () => {
+    render(<ImageViewer label="Photos" images={images} />);
+    expect(screen.getByRole("group", { name: "Photos" })).toBeInTheDocument();
+    const garden = screen.getByRole("button", { name: "Open Garden" });
+    await userEvent.click(garden);
+    expect(large()).toHaveAttribute("src", "/b.jpg");
+    expect(viewer()).toHaveTextContent("2 of 3");
+    expect(viewer()).toHaveTextContent("Shared");
+    expect(viewer()).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(garden).toHaveFocus();
+  });
+
+  it("goes through the set with keys and buttons, and around its end", async () => {
+    const onIndexChange = vi.fn();
+    render(<ImageViewer images={images} defaultOpen onIndexChange={onIndexChange} />);
+    await userEvent.keyboard("{ArrowRight}");
+    expect(large()).toHaveAttribute("src", "/b.jpg");
+    await press("Previous picture");
+    await press("Previous picture");
+    expect(large()).toHaveAttribute("src", "/c.jpg");
+    await userEvent.keyboard("{Home}");
+    await press("Bath");
+    expect(onIndexChange.mock.calls.flat()).toEqual([1, 0, 2, 0, 2]);
+  });
+
+  it("stops at the ends without a loop", async () => {
+    render(<ImageViewer images={images} defaultOpen loop={false} />);
+    expect(screen.getByRole("button", { name: "Previous picture" })).toHaveAttribute(
+      "aria-disabled",
+      "true"
+    );
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(large()).toHaveAttribute("src", "/a.jpg");
+  });
+
+  it("zooms, turns, mirrors and goes back, and starts the next picture afresh", async () => {
+    render(
+      <ImageViewer images={images} defaultOpen actions={["zoom", "rotate", "flip", "reset"]} />
+    );
+    const rest = large().style.transform;
+    await press("Zoom in");
+    expect(large().style.transform).toContain("scale(1.5)");
+    await userEvent.keyboard("+-");
+    await press("Turn");
+    await press("Mirror");
+    expect(large().style.transform).toContain("rotate(90deg) scaleX(-1)");
+    await press("Reset");
+    expect(large().style.transform).toBe(rest);
+    await press("Zoom in");
+    await userEvent.keyboard("0");
+    expect(large().style.transform).toBe(rest);
+    await press("Zoom in");
+    await press("Next picture");
+    expect(large().style.transform).toBe(rest);
+  });
+
+  it("says when a picture cannot be loaded", () => {
+    render(<ImageViewer images={images} defaultOpen />);
+    fireEvent.error(large());
+    expect(screen.getByRole("alert")).toHaveTextContent("could not be loaded");
+  });
+
+  it("writes what a small picture shows when it cannot be loaded", () => {
+    render(<ImageViewer images={images} />);
+    const kitchen = screen.getByRole("button", { name: "Open Kitchen" });
+    fireEvent.error(kitchen.querySelector("img") as Element);
+    expect(kitchen).toHaveTextContent("Kitchen");
+    expect(kitchen.querySelector("img")).toBeNull();
+  });
+
+  it("closes with a press beside the picture, and not on it", async () => {
+    render(<ImageViewer images={images} defaultOpen />);
+    await userEvent.click(large());
+    expect(viewer()).toBeInTheDocument();
+    await userEvent.click(document.querySelector(".uir-image-viewer__stage") as Element);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("counts the pictures that are not shown on the page", () => {
+    render(<ImageViewer images={images} maxVisible={2} />);
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Open Garden, +1 more" })).toBeInTheDocument();
+  });
+
+  it("needs no controls for one picture, and shows nothing for none", () => {
+    const { rerender } = render(<ImageViewer images={images.slice(0, 1)} defaultOpen />);
+    expect(screen.queryByRole("button", { name: "Next picture" })).toBeNull();
+    rerender(<ImageViewer images={[]} open />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});

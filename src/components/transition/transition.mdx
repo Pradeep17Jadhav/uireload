@@ -1,0 +1,99 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as TransitionStories from "./transition.stories";
+
+<Meta of={TransitionStories} />
+
+# Transition
+
+```tsx
+import { Transition, TransitionGroup } from "uireload/components/transition";
+```
+
+Shows and hides its content with a movement: fade, grow, zoom, slide, blur or flip. `TransitionGroup` does it for the items of a list.
+
+## Usage
+
+```tsx
+<Transition in={open} effect="slide" distance={16} unmountOnExit>
+  <Alert tone="success">Your changes are saved.</Alert>
+</Transition>
+
+<TransitionGroup as="ul" itemAs="li" effect="grow" stagger={40}>
+  {files.map((file) => (
+    <FileTile key={file.id} name={file.name} />
+  ))}
+</TransitionGroup>
+```
+
+- `effect` is how it moves, and `direction` and `distance` where from.
+- `duration` takes a step of the theme or milliseconds, and an object for coming and going apart.
+- `appear` plays it when it is first drawn too.
+- `unmountOnExit` takes it off the page once it is gone. Without it, it keeps its room and is only out of reach.
+- In a `TransitionGroup` give each child a `key`. One that is taken away stays until it has gone, and the others move to their new places.
+- When the room should open and close too, use `Collapse`. `Dialog`, `Drawer` and `Snackbar` move by themselves.
+
+## Examples
+
+### Default
+
+Switch it on and off. Turned around halfway, it goes back from where it is.
+
+<Canvas of={TransitionStories.Default} />
+
+### All effects
+
+The six effects beside each other.
+
+<Canvas of={TransitionStories.AllEffects} />
+
+### Slide
+
+`effect="slide"` comes from a side. `distance` is how far, and `"100%"` its own size.
+
+<Canvas of={TransitionStories.Slide} />
+
+### Message
+
+`unmountOnExit` takes it off the page once it is gone, for a message or a panel.
+
+<Canvas of={TransitionStories.Message} />
+
+### Timing
+
+`duration` takes a step of the theme or milliseconds, and one each for coming and going.
+
+<Canvas of={TransitionStories.Timing} />
+
+### Group
+
+`TransitionGroup` for a list: what joins and leaves moves, and the others make room.
+
+<Canvas of={TransitionStories.Group} />
+
+## Props
+
+<ArgTypes of={TransitionStories} />
+
+`className`, `style`, `ref` and native attributes reach the root, which is `as`.
+
+`TransitionGroup` takes `effect`, `direction`, `distance`, `origin`, `duration`, `easing` and `appear` too. `stagger` lets items come one after the other, `move` turns off the movement of the others, and `itemAs` and `itemClassName` reach the element around each item.
+
+## Keyboard
+
+- There is nothing to operate. What is gone is no tab stop.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-transition`
+
+State is exposed as `data-direction`, `data-effect`, `data-moving`, `data-near`, `data-state`.
+
+Set these on the component or any ancestor: `--uir-transition-blur`, `--uir-transition-delay`, `--uir-transition-distance`, `--uir-transition-easing`, `--uir-transition-enter`, `--uir-transition-exit`, `--uir-transition-origin`, `--uir-transition-perspective`.
+
+## Accessibility
+
+- What is gone is hidden from screen readers and the keyboard, also while it is leaving.
+- Nothing moves for people who asked their system for less motion. It comes and goes at once.
+- It says nothing by itself. Use `Alert` or `announce` for what has to be heard.

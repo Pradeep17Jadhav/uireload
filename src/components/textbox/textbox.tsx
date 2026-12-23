@@ -21,8 +21,10 @@ import {
   useDefaultProps,
   useFieldContext,
   useIsomorphicLayoutEffect,
+  useFormReset,
+  useTranslator,
+  withStatus,
 } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
  * NOTE: this file deliberately does NOT import "./textbox.css".
@@ -150,6 +152,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     id: idProp,
     label,
     helperText,
+    status: statusProp,
     invalid = field?.invalid ?? false,
     size = "md",
     variant = "simple",
@@ -173,28 +176,31 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     defaultValue,
     onValueChange,
     type = "text",
+    messages,
     className,
     style,
     onChange,
     ...rest
   } = props;
+  const t = useTranslator(messages);
+  const ownStatus = invalid ? undefined : statusProp;
+  const status = invalid ? undefined : (statusProp ?? field?.status);
+  const helper = withStatus(ownStatus, helperText, t);
 
   // A label and a description are both tied to the control by id, so there is always one when either is
   // given. `useSafeId` keeps it usable in a CSS selector.
   const generatedId = useSafeId("uir-textbox");
   const id =
-    idProp ??
-    field?.id ??
-    (isRenderable(label) || isRenderable(helperText) ? generatedId : undefined);
+    idProp ?? field?.id ?? (isRenderable(label) || isRenderable(helper) ? generatedId : undefined);
 
-  const [value, setValue] = useControllableState<string>({
+  const [value, setValue, resetValue] = useControllableState<string>({
     value: valueProp,
     defaultValue: defaultValue ?? "",
     onChange: onValueChange,
   });
 
   const hasLabel = isRenderable(label);
-  const hasHelper = isRenderable(helperText);
+  const hasHelper = isRenderable(helper);
 
   /*
    * Whether the label is integrated into the field, which is a structural decision rather than a visual
@@ -216,9 +222,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    * uncontrolled use alike, so there is no second copy of the input's value to fall out of step. No focus
    * flag is needed either — CSS answers "is it focused" on its own.
    *
-   * The one case it cannot see is a native `form.reset()`, which restores the DOM value without going
-   * through React. Recorded as a limitation in `README.md` rather than papered over with a reset listener,
-   * because a listener would be a second source of truth arriving late.
+   * A form reset goes through the same state, by `useFormReset` below, so the label follows that too.
    */
   const populated = value !== "" || (!multiline && ALWAYS_POPULATED.has(type));
 
@@ -228,6 +232,8 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    */
   const autoSize = multiline && (minRows !== undefined || maxRows !== undefined);
   const textareaNode = useRef<HTMLTextAreaElement | null>(null);
+  const fieldNode = useRef<TextboxElement | null>(null);
+  useFormReset(fieldNode, resetValue);
   useIsomorphicLayoutEffect(() => {
     const node = textareaNode.current;
     if (!autoSize || node === null) return;
@@ -275,6 +281,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    */
   const elementRef = useCallback(
     (node: TextboxElement | null): void => {
+      fieldNode.current = node;
       textareaNode.current = node instanceof HTMLTextAreaElement ? node : null;
       if (typeof ref === "function") ref(node);
       else if (ref !== null && ref !== undefined) {
@@ -321,9 +328,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
             text as well as colour.
           */}
           <span aria-hidden="true"> *</span>
-          <span className="uir-visually-hidden">
-            {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
-          </span>
+          <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
         </>
       ) : null}
     </label>
@@ -337,6 +342,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
       data-variant={variant}
       data-tone={tone}
       data-invalid={invalid ? "" : undefined}
+      data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-readonly={readOnly ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
@@ -442,7 +448,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
 
       {hasHelper ? (
         <div {...partProps("helper", "uir-textbox__helper", classNames, slotProps)} id={helperId}>
-          {helperText}
+          {helper}
         </div>
       ) : reserveHelperSpace ? (
         <div

@@ -17,11 +17,14 @@ import {
   glyph,
   isRenderable,
   partProps,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useFieldContext,
   useSafeId,
+  useFormReset,
+  useLocale,
+  withStatus,
 } from "../../internal";
 import { clampNumber, decimalsOf, parseNumber, roundTo, snap } from "./number";
 import type { NumberFieldProps } from "./number-field.types";
@@ -70,7 +73,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       snapToStep = false,
       precision: precisionProp,
       format,
-      locale,
+      locale: localeProp,
       clamp = true,
       controls = "stacked",
       changeOnWheel = false,
@@ -78,6 +81,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       align = "start",
       label,
       helperText,
+      status: statusProp,
       invalid: invalidProp = field?.invalid ?? false,
       required = field?.required ?? false,
       disabled = field?.disabled ?? false,
@@ -99,12 +103,13 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       onKeyDown,
       ...rest
     } = useDefaultProps("NumberField", inProps);
-    const t = translator(messages);
+    const locale = useLocale(localeProp);
+    const t = useTranslator(messages, locale);
 
     const generated = useSafeId("uir-number");
     const id = idProp ?? field?.id ?? generated;
 
-    const [value, setValue] = useControllableState<number | null>({
+    const [value, setValue, resetValue] = useControllableState<number | null>({
       value: valueProp,
       defaultValue,
       onChange: onValueChange,
@@ -154,7 +159,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       [setValue]
     );
 
-    /* A value that did not come from here, such as a form reset, replaces what was typed. */
+    /* A value that did not come from here replaces what was typed. */
     useEffect(() => {
       if (Object.is(value, reported.current)) return;
       reported.current = value;
@@ -214,6 +219,11 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
     };
 
     const inputRef = useRef<HTMLInputElement | null>(null);
+    useFormReset(inputRef, () => {
+      setDraft(null);
+      setBadText(false);
+      resetValue();
+    });
     const changeRef = useRef(change);
     changeRef.current = change;
 
@@ -317,7 +327,8 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
           ? t("numberField.belowMin", { min: display(min) })
           : t("numberField.aboveMax", { max: display(max as number) })
         : undefined;
-    const helper = problem ?? helperText;
+    const status = invalid ? undefined : (statusProp ?? field?.status);
+    const helper = problem ?? withStatus(invalid ? undefined : statusProp, helperText, t);
     const hasHelper = isRenderable(helper);
     const helperId = hasHelper ? `${id}-helper` : field?.helperId;
 
@@ -358,6 +369,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
         data-align={align}
         data-controls={controls}
         data-invalid={invalid ? "" : undefined}
+        data-status={status}
         data-disabled={disabled ? "" : undefined}
         data-readonly={readOnly ? "" : undefined}
         data-full-width={fullWidth ? "" : undefined}

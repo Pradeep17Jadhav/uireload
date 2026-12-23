@@ -1,0 +1,115 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as EditableTextStories from "./editable-text.stories";
+
+<Meta of={EditableTextStories} />
+
+# EditableText
+
+```tsx
+import { EditableText } from "uireload/components/editable-text";
+```
+
+Text that people can change where it stands, without a form.
+
+## Usage
+
+```tsx
+<EditableText
+  as="h1"
+  label="Report name"
+  value={name}
+  required
+  onValueChange={(next) => saveName(next)}
+/>
+```
+
+- `onValueChange` is called when the text is saved, and not while typing. Return a promise from it, and the field waits. When it fails the field stays open with `errorText`, and nothing typed is lost.
+- `label` names the field. It is not shown.
+- `onLeave` says what a press elsewhere does: `save`, `cancel` or `keep`.
+- `validate` gives a sentence when the text cannot be saved.
+- `trigger="icon"` leaves the text alone, for a text that holds links.
+- `showActions` shows buttons to save and cancel. They are there by default with `multiline`.
+
+## Examples
+
+### Default
+
+Press the text to change it. `Enter` saves, `Escape` puts the old text back.
+
+<Canvas of={EditableTextStories.Default} />
+
+### Title
+
+`as="h1"` for the title of a page. The field has the same font, so nothing jumps.
+
+<Canvas of={EditableTextStories.Title} />
+
+### Note
+
+`multiline` for a note. `Enter` starts a new line there, and `Ctrl` with `Enter` saves.
+
+<Canvas of={EditableTextStories.Note} />
+
+### Validated
+
+`validate` says what is wrong, and the text is not saved until it is right.
+
+<Canvas of={EditableTextStories.Validated} />
+
+### Saves on server
+
+A promise from `onValueChange` keeps the field busy. This one fails, and nothing that was typed is lost.
+
+<Canvas of={EditableTextStories.SavesOnServer} />
+
+### Empty
+
+With nothing in it, it shows what could be there.
+
+<Canvas of={EditableTextStories.Empty} />
+
+### Pencil only
+
+`trigger="icon"` leaves the text alone, for a text that holds links or is often copied.
+
+<Canvas of={EditableTextStories.PencilOnly} />
+
+## Props
+
+<ArgTypes of={EditableTextStories} />
+
+`className`, `style`, `ref` and native attributes reach the root, which is `as`. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- `Enter` on the button starts editing.
+- `Enter` saves. With `multiline` it starts a new line, and `Ctrl` or `Cmd` with `Enter` saves.
+- `Escape` puts the old text back. A dialog around it stays open.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-editable-text`
+- `.uir-editable-text__editor`
+- `.uir-editable-text__frame`
+- `.uir-editable-text__room`
+- `.uir-editable-text__actions`
+- `.uir-editable-text__count`
+- `.uir-editable-text__error`
+- `.uir-editable-text__display`
+- `.uir-editable-text__text`
+- `.uir-editable-text__edit`
+- `.uir-editable-text__input`
+
+`classNames` has a key for each of these parts: `root`, `display`, `text`, `edit`, `editor`, `input`, `actions`, `count`, `error`.
+
+State is exposed as `data-busy`, `data-disabled`, `data-editing`, `data-empty`, `data-full-width`, `data-icon`, `data-invalid`, `data-multiline`, `data-size`, `data-tone`, `data-trigger`.
+
+Set these on the component or any ancestor: `--uir-editable-text-fill`, `--uir-editable-text-hover`, `--uir-editable-text-radius`, `--uir-editable-text-ring`.
+
+## Accessibility
+
+- There is always a real button to edit, named "Edit: Report name", whether or not the pencil shows.
+- The focus goes into the field, and back to the button afterwards.
+- What is wrong is read out at once, and describes the field.

@@ -11,6 +11,7 @@ import {
   type ForwardedRef,
   type MouseEvent,
   type ReactNode,
+  useRef,
 } from "react";
 import {
   cssLength,
@@ -18,10 +19,13 @@ import {
   glyph,
   idPart,
   isRenderable,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useSafeId,
+  useLocale,
+  DragHandle,
+  useReorder,
 } from "../../internal";
 import { Button } from "../button";
 import { Checkbox } from "../checkbox";
@@ -114,19 +118,23 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     onExpandedChange,
     getRowProps,
     hiddenColumns = [],
+    narrowColumns = "hide",
+    onRowsReorder,
+    onColumnsReorder,
     size = "md",
     striped = false,
     hover = false,
     bordered = false,
     maxHeight,
     stickyFirstColumn = false,
-    locale,
+    locale: localeProp,
     messages,
     className,
     classNames,
     ...rest
   } = useDefaultProps("DataTable", inProps);
-  const t = translator(messages);
+  const locale = useLocale(localeProp);
+  const t = useTranslator(messages, locale);
   const id = useSafeId("uir-data-table");
 
   const [sort, setSort] = useControllableState<DataTableSort | null>({
@@ -213,10 +221,71 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     setSelected(on ? [...elsewhere, ...here] : elsewhere);
   };
 
+  /* ---- Moving rows and columns ------------------------------------------- */
+
+  const bodyRef = useRef<HTMLTableSectionElement>(null);
+  const headRef = useRef<HTMLTableSectionElement>(null);
+  const movesRows = onRowsReorder !== undefined;
+  const movesColumns = onColumnsReorder !== undefined;
+  const nameOfRow = (row: Row, index: number): string => {
+    const nameValue = nameColumn === undefined ? undefined : valueOf(row, nameColumn);
+    return isRenderable(nameValue)
+      ? asText(nameValue, locale)
+      : String((paged ? page * pageSize : 0) + index + 1);
+  };
+  const nameOfColumn = (column: DataTableColumn<Row> | undefined): string =>
+    column?.textValue ?? (typeof column?.header === "string" ? column.header : (column?.id ?? ""));
+
+  const rowOrder = useReorder({
+    enabled: movesRows && sort === null,
+    container: bodyRef,
+    items: ".uir-data-table__row",
+    handle: "[data-uir-handle]",
+    axis: "block",
+    offset: paged ? page * pageSize : 0,
+    total,
+    onMove: (order) => {
+      /* The page in its new order, in the place it has among all rows. */
+      const ids = identified.map((entry) => entry.id);
+      const start = ids.indexOf(shown[0]?.id ?? "");
+      onRowsReorder?.([...ids.slice(0, start), ...order, ...ids.slice(start + order.length)]);
+    },
+    nameOf: (rowId) => {
+      const index = shown.findIndex((entry) => entry.id === rowId);
+      const entry = shown[index];
+      return entry === undefined ? rowId : nameOfRow(entry.row, index);
+    },
+    t,
+  });
+  const columnOrder = useReorder({
+    enabled: movesColumns,
+    container: headRef,
+    items: ".uir-data-table__cell",
+    handle: "[data-uir-handle]",
+    axis: "inline",
+    onMove: (order) => {
+      /* A column that is not shown keeps its place, and the others move around it. */
+      const moving = new Set(order);
+      const next = [...order];
+      onColumnsReorder?.(
+        allColumns.map((column) => (moving.has(column.id) ? (next.shift() ?? "") : column.id))
+      );
+    },
+    nameOf: (columnId) => nameOfColumn(columns.find((column) => column.id === columnId)),
+    t,
+  });
+
   /* ---- What fills the body ---------------------------------------------- */
 
   const hasDetails = renderDetail !== undefined;
-  const columnCount = columns.length + (selects ? 1 : 0) + (hasDetails ? 1 : 0);
+  const columnCount =
+    columns.length + (movesRows ? 1 : 0) + (selects ? 1 : 0) + (hasDetails ? 1 : 0);
+  const below =
+    narrowColumns === "below" ? columns.filter((column) => column.hideBelow !== undefined) : [];
+  /* The row under a row is there as soon as the first of its values is. */
+  const belowFrom = (["lg", "md", "sm"] as const).find((size) =>
+    below.some((column) => column.hideBelow === size)
+  );
   const hasError = isRenderable(error);
   const waiting = loading && rows.length === 0 && !hasError;
   const placeholderCount = loadingRows ?? (paged ? Math.min(pageSize, 10) : 5);
@@ -248,10 +317,12 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
     const isOpen = hasDetail && expanded.includes(rowId);
     const detailId = `${id}-detail-${idPart(rowId)}`;
     /* What the buttons of this row are called: the row's own name when it is text, else its number. */
-    const nameValue = nameColumn === undefined ? undefined : valueOf(row, nameColumn);
-    const name = isRenderable(nameValue)
-      ? asText(nameValue, locale)
-      : String((paged ? page * pageSize : 0) + index + 1);
+    const name = nameOfRow(row, index);
+    const contentOf = (column: DataTableColumn<Row>): ReactNode =>
+      column.cell === undefined ? asText(valueOf(row, column), locale) : column.cell(row, index);
+    const openRow = (event: MouseEvent<HTMLTableRowElement>): void => {
+      if (onRowClick !== undefined && !event.defaultPrevented && !isControl(event)) onRowClick(row);
+    };
     const extra = getRowProps?.(row, index);
     return (
       <Fragment key={rowId}>
@@ -263,11 +334,22 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
           data-open={isOpen ? "" : undefined}
           onClick={(event) => {
             extra?.onClick?.(event);
-            if (onRowClick !== undefined && !event.defaultPrevented && !isControl(event)) {
-              onRowClick(row);
-            }
+            openRow(event);
           }}
+          data-uir-value={rowId}
+          data-below={belowFrom}
+          data-stripe={striped && belowFrom !== undefined && index % 2 === 1 ? "" : undefined}
         >
+          {movesRows ? (
+            <TableCell padding="checkbox" className="uir-data-table__control">
+              <DragHandle
+                name={name}
+                t={t}
+                disabled={sort !== null}
+                className="uir-data-table__handle"
+              />
+            </TableCell>
+          ) : null}
           {hasDetails ? (
             <TableCell padding="checkbox" className="uir-data-table__control">
               {hasDetail ? (
@@ -303,10 +385,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
           ) : null}
           {columns.map((column, columnIndex) => {
             const isName = column === nameColumn;
-            const content =
-              column.cell === undefined
-                ? asText(valueOf(row, column), locale)
-                : column.cell(row, index);
+            const content = contentOf(column);
             return (
               <TableCell
                 {...cellProps(column, columnIndex)}
@@ -333,6 +412,34 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
             );
           })}
         </TableRow>
+        {belowFrom === undefined ? null : (
+          <TableRow
+            className="uir-data-table__below-row"
+            selected={isSelected}
+            data-below={belowFrom}
+            data-clickable={onRowClick === undefined ? undefined : ""}
+            data-stripe={striped && index % 2 === 1 ? "" : undefined}
+            onClick={openRow}
+          >
+            <TableCell
+              colSpan={columnCount}
+              className={cx("uir-data-table__below", classNames?.below)}
+            >
+              <dl className="uir-data-table__values">
+                {below.map((column) => (
+                  <div
+                    key={column.id}
+                    className="uir-data-table__value"
+                    data-show-below={column.hideBelow}
+                  >
+                    <dt>{column.header}</dt>
+                    <dd>{contentOf(column)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </TableCell>
+          </TableRow>
+        )}
         {isOpen ? (
           <TableRow className="uir-data-table__detail-row" id={detailId}>
             <TableCell
@@ -413,7 +520,8 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
         >
           <Table
             size={size}
-            striped={striped}
+            /* With a row under each row, the stripes go by the pair. See `data-stripe`. */
+            striped={striped && belowFrom === undefined}
             hover={hover || onRowClick !== undefined}
             bordered={bordered}
             stickyHeader={maxHeight !== undefined}
@@ -422,8 +530,18 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
             aria-busy={loading || undefined}
             className={cx("uir-data-table__table", classNames?.table)}
           >
-            <TableHead className={cx("uir-data-table__head", classNames?.head)}>
+            <TableHead
+              ref={headRef}
+              className={cx("uir-data-table__head", classNames?.head)}
+              onPointerDown={columnOrder.onPointerDown}
+              onKeyDown={columnOrder.onKeyDown}
+            >
               <TableRow>
+                {movesRows ? (
+                  <TableCell padding="checkbox" className="uir-data-table__control">
+                    <span className="uir-visually-hidden">{t("reorder.heading")}</span>
+                  </TableCell>
+                ) : null}
                 {hasDetails ? (
                   <TableCell padding="checkbox" className="uir-data-table__control">
                     <span className="uir-visually-hidden">{t("dataTable.details")}</span>
@@ -453,7 +571,15 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                       key={column.id}
                       style={cellStyle(column)}
                       sortDirection={direction ?? false}
+                      data-uir-value={column.id}
                     >
+                      {movesColumns ? (
+                        <DragHandle
+                          name={nameOfColumn(column)}
+                          t={t}
+                          className="uir-data-table__handle"
+                        />
+                      ) : null}
                       {column.sortable === true ? (
                         <TableSortLabel
                           active={direction !== undefined}
@@ -470,7 +596,12 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                 })}
               </TableRow>
             </TableHead>
-            <TableBody aria-hidden={waiting || undefined}>
+            <TableBody
+              ref={bodyRef}
+              aria-hidden={waiting || undefined}
+              onPointerDown={rowOrder.onPointerDown}
+              onKeyDown={rowOrder.onKeyDown}
+            >
               {waiting
                 ? Array.from({ length: placeholderCount }, (_, index) => (
                     <TableRow key={index}>
@@ -502,6 +633,9 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
             {hasFooter && hasRows ? (
               <TableFoot>
                 <TableRow>
+                  {movesRows ? (
+                    <TableCell padding="checkbox" className="uir-data-table__control" />
+                  ) : null}
                   {hasDetails ? (
                     <TableCell padding="checkbox" className="uir-data-table__control" />
                   ) : null}
@@ -548,7 +682,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                   label: String(option),
                 }))}
                 value={String(pageSize)}
-                onChange={(next) => {
+                onValueChange={(next) => {
                   const nextSize = Number(next);
                   setPageSize(nextSize);
                   /* Stays on the row that was at the top. */
@@ -572,6 +706,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
             })}
           </Text>
           <Pagination
+            messages={messages}
             aria-label={t("dataTable.pages")}
             size="sm"
             {...paginationProps}

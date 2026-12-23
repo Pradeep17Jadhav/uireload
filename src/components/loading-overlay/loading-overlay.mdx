@@ -1,0 +1,101 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as LoadingOverlayStories from "./loading-overlay.stories";
+
+<Meta of={LoadingOverlayStories} />
+
+# LoadingOverlay
+
+```tsx
+import { LoadingOverlay } from "uireload/components/loading-overlay";
+```
+
+Covers a card, a table or the whole page while it loads, and keeps people from using it.
+
+## Usage
+
+```tsx
+<LoadingOverlay loading={isFetching} label="Loading the report" delay={200}>
+  <Report />
+</LoadingOverlay>
+```
+
+- Put what is loaded inside it. It keeps its place, so nothing jumps.
+- `delay` holds it back for quick work, and `minDuration` keeps it from flashing once it shows.
+- `backdrop` is what happens to the content: `fade`, `blur`, `dim` or `hide`.
+- `progress` shows how far it is, from 0 to 100.
+- `fullPage` covers everything. Give it `onCancel` where the work can be stopped.
+- For content that is not there yet use `Skeleton`, for one button its own `loading`.
+
+## Examples
+
+### Default
+
+What is loaded again stays in sight, pale, and cannot be used meanwhile.
+
+<Canvas of={LoadingOverlayStories.Default} />
+
+### With words
+
+`label` and `description` say what is going on, and how long it takes.
+
+<Canvas of={LoadingOverlayStories.WithWords} />
+
+### Progress
+
+`progress` shows how far it is, for work whose end is known.
+
+<Canvas of={LoadingOverlayStories.Progress} />
+
+### Bar
+
+`indicator="bar"` is a line along the top edge, for a table that is loaded often.
+
+<Canvas of={LoadingOverlayStories.Bar} />
+
+### Dots
+
+`indicator="dots"`, on the ground of the page.
+
+<Canvas of={LoadingOverlayStories.Dots} />
+
+### Full page
+
+`fullPage` covers everything. Give it `onCancel` where the work can be stopped.
+
+<Canvas of={LoadingOverlayStories.FullPage} />
+
+## Props
+
+<ArgTypes of={LoadingOverlayStories} />
+
+`className`, `style`, `ref` and native attributes reach the root, which is around the content. `classNames` takes a class for each inner part, and `slotProps` its attributes.
+
+## Keyboard
+
+- What is covered is no tab stop.
+- With `fullPage`, `Tab` stays inside, and `Escape` cancels when there is an `onCancel`.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-loading-overlay__dots`
+- `.uir-loading-overlay__cover`
+- `.uir-loading-overlay__panel`
+- `.uir-loading-overlay__indicator`
+- `.uir-loading-overlay__label`
+- `.uir-loading-overlay__description`
+- `.uir-loading-overlay__cancel`
+- `.uir-loading-overlay`
+- `.uir-loading-overlay__content`
+
+`classNames` has a key for each of these parts: `root`, `content`, `cover`, `panel`, `indicator`, `label`, `description`, `cancel`.
+
+State is exposed as `data-backdrop`, `data-bar`, `data-closing`, `data-full-page`, `data-loading`, `data-panel`, `data-position`, `data-size`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-loading-overlay-blur`, `--uir-loading-overlay-fade`, `--uir-loading-overlay-fill`, `--uir-loading-overlay-panel`, `--uir-loading-overlay-radius`.
+
+## Accessibility
+
+- The root is `aria-busy`, and the label is read out when it starts.
+- The focus goes back to where it was when it is done, unless it went on meanwhile.

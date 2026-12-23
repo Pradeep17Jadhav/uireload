@@ -1,6 +1,7 @@
 import type { ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, Tone, Variant } from "../../foundations";
 import type { PartClassNames } from "../../types";
+import type { Messages } from "../../i18n";
 
 /** A change shown next to the main figure. */
 export interface MetricPanelTrend {
@@ -62,6 +63,8 @@ export interface MetricPanelOwnProps {
   size?: Size | undefined;
   /** The label's element. Pick the rank that fits the page outline. @default "h3" */
   labelAs?: ElementType | undefined;
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
   /** Extra class names per inner part. */
   classNames?: PartClassNames<MetricPanelPart> | undefined;
   /** Forwarded to the root element. */

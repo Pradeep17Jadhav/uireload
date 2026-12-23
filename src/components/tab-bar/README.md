@@ -9,24 +9,26 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                | Type                                                     | Default          | Notes                                           |
-| ------------------- | -------------------------------------------------------- | ---------------- | ----------------------------------------------- |
-| `label`             | `string`                                                 | —                | Accessible name for the bar.                    |
-| `items`             | `readonly TabItem[]`                                     | —                | Required.                                       |
-| `value`             | `string`                                                 | —                | Controlled. Not `null`.                         |
-| `defaultValue`      | `string`                                                 | first selectable | Uncontrolled, mount only.                       |
-| `onValueChange`     | `(value: string) => void`                                | —                |                                                 |
-| `lazy`              | `boolean`                                                | `false`          | Unmount the unselected panels.                  |
-| `orientation`       | `"horizontal" \| "vertical"`                             | `"horizontal"`   | Also selects the arrow axis.                    |
-| `variant`           | `"underline" \| "pill"`                                  | `"underline"`    | `pill` raises the chosen tab in a tinted track. |
-| `size`              | `"sm" \| "md" \| "lg"`                                   | `"md"`           | Height and text size of the tabs.               |
-| `fullWidth`         | `boolean`                                                | `false`          | Shares the width between the tabs.              |
-| `indicatorPosition` | `"auto" \| "block-end" \| "block-start" \| "inline-end"` | `"auto"`         |                                                 |
-| `scrollable`        | `boolean`                                                | `true`           |                                                 |
-| `activation`        | `"automatic" \| "automatic-activation" \| "manual"`      | `"automatic"`    | See below.                                      |
-| `disabled`          | `boolean`                                                | `false`          |                                                 |
-| `className`         | `string`                                                 | —                |                                                 |
-| `ref`               | `Ref<HTMLDivElement>`                                    | —                | The `tablist`.                                  |
+| Prop                | Type                                                     | Default          | Notes                                                                                                 |
+| ------------------- | -------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
+| `label`             | `string`                                                 | —                | Accessible name for the bar.                                                                          |
+| `items`             | `readonly TabItem[]`                                     | —                | Required.                                                                                             |
+| `value`             | `string`                                                 | —                | Controlled. Not `null`.                                                                               |
+| `defaultValue`      | `string`                                                 | first selectable | Uncontrolled, mount only.                                                                             |
+| `onValueChange`     | `(value: string) => void`                                | —                |                                                                                                       |
+| `onReorder`         | `(order: string[]) => void`                              | —                | Lets the user reorder the tabs. Put `items` in the order it gives.                                    |
+| `lazy`              | `boolean`                                                | `false`          | Unmount the unselected panels.                                                                        |
+| `orientation`       | `"horizontal" \| "vertical"`                             | `"horizontal"`   | Also selects the arrow axis.                                                                          |
+| `variant`           | `"underline" \| "pill"`                                  | `"underline"`    | `pill` raises the chosen tab in a tinted track.                                                       |
+| `size`              | `"sm" \| "md" \| "lg"`                                   | `"md"`           | Height and text size of the tabs.                                                                     |
+| `fullWidth`         | `boolean`                                                | `false`          | Shares the width between the tabs.                                                                    |
+| `indicatorPosition` | `"auto" \| "block-end" \| "block-start" \| "inline-end"` | `"auto"`         |                                                                                                       |
+| `scrollable`        | `boolean`                                                | `true`           |                                                                                                       |
+| `activation`        | `"automatic" \| "automatic-activation" \| "manual"`      | `"automatic"`    | See below.                                                                                            |
+| `disabled`          | `boolean`                                                | `false`          |                                                                                                       |
+| `className`         | `string`                                                 | —                |                                                                                                       |
+| `ref`               | `Ref<HTMLDivElement>`                                    | —                | The `tablist`.                                                                                        |
+| `messages`          | `Messages`                                               | —                | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 ### `TabItem`
 
@@ -149,13 +151,16 @@ with the tab _missing_ lies about what the section contains.
 | `Enter` / `Space`                  | Selects the focused tab.                                                  |
 | `Tab`                              | Enters the strip at its one tab stop; the panel is the next stop.         |
 
+With `onReorder`, `Alt` and an arrow key along the strip move the focused tab, and its new place is read out.
+
 ## CSS contract
 
 ```
 .uir-tab-bar           the root; data-orientation, data-scrollable, data-indicator,
                        data-variant, data-size, data-full-width, data-tone, data-disabled
 .uir-tab-bar__strip    role="tablist"; the scroll container
-.uir-tab-bar__tab      role="tab"; data-selected, data-focused, data-tone
+.uir-tab-bar__tab      role="tab"; data-selected, data-focused, data-tone, and with onReorder
+                       data-movable, data-dragging, data-drop (before | after)
 .uir-tab-bar__label    the tab's text; truncated
 .uir-tab-bar__badge    the count, inside the label
 .uir-tab-bar__panel    role="tabpanel"; hidden when not selected
@@ -191,8 +196,8 @@ the keyboard appears to be doing nothing.
 - **Overflow into a dropdown.** When a strip has more tabs than fit and scrolling is the wrong answer,
   that is a dropdown of tabs with its own keyboard contract. Recorded rather than half-built; the
   scroll container is what exists today.
-- **Reordering tabs by drag.** The strip has no drag affordance and no live-region announcement for the
-  move. That is a second, separate interaction on top of selection and is not implemented.
+- **Reordering by touch.** A finger that moves over the strip scrolls it, so with `onReorder` tabs are dragged with a
+  mouse or a pen, and moved with a keyboard.
 - **A router integration.** `value` is a string; wiring it to a route is the consumer's.
 - **`aria-setsize` / `aria-posinset`.** Not stated, because every tab in this strip is present in the
   DOM. They matter only when some tabs are not — which is the overflow case above.

@@ -1,2 +1,10 @@
 export { Tree } from "./tree";
-export type { TreeProps, TreeOwnProps, TreePart, TreeItem, TreeSelectionMode } from "./tree.types";
+export { moveTreeItem } from "./move";
+export type {
+  TreeProps,
+  TreeOwnProps,
+  TreePart,
+  TreeItem,
+  TreeMove,
+  TreeSelectionMode,
+} from "./tree.types";

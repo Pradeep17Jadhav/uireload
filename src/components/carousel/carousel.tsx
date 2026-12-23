@@ -21,7 +21,7 @@ import {
   cx,
   glyph,
   readDirection,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useMediaQuery,
@@ -77,7 +77,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
     onBlur,
     ...rest
   } = useDefaultProps("Carousel", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
   const viewportId = useSafeId("uir-carousel");
   const rootRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);

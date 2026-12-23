@@ -18,30 +18,31 @@ A day and a time in one field, with a calendar and a clock in its popup.
 
 ## Props
 
-| Prop                | Type                                | Default        | Notes                                                                                           |
-| ------------------- | ----------------------------------- | -------------- | ----------------------------------------------------------------------------------------------- |
-| `value`             | `string \| null`                    | —              | The date and time as `"YYYY-MM-DDTHH:mm"`, with `:ss` when `seconds` is set. `null` is empty.   |
-| `defaultValue`      | `string \| null`                    | `null`         | What to start with, when the field keeps its own value.                                         |
-| `onValueChange`     | `((value: string \| null) => void)` | —              | Called with the new value, or `null` when the field is cleared. Not called for unfinished text. |
-| `format`            | `string`                            | `"DD/MM/YYYY"` | How the date is shown and typed: `YYYY`, `MM`, `DD`, `MMM` and so on.                           |
-| `hour12`            | `boolean`                           | —              | Shows a 12-hour clock with AM and PM. Follows `locale`, and is off without one.                 |
-| `seconds`           | `boolean`                           | `false`        | Adds seconds to the field and its value.                                                        |
-| `minuteStep`        | `number`                            | `5`            | Minutes between two choices in the picker. Any minute can be typed.                             |
-| `min`               | `string`                            | —              | The earliest moment allowed: `"2026-03-01T09:00"`, or a date alone for the start of that day.   |
-| `max`               | `string`                            | —              | The latest moment allowed: `"2026-03-31T18:00"`, or a date alone for the end of that day.       |
-| `defaultTime`       | `string`                            | `"09:00"`      | The time given to a day that is picked while the field is empty.                                |
-| `shouldDisableDate` | `((date: string) => boolean)`       | —              | Turns single days off. It gets the date as `"YYYY-MM-DD"`.                                      |
-| `locale`            | `string`                            | —              | Language of the calendar, of AM and PM, and of the clock when `hour12` is not set.              |
-| `weekStartsOn`      | `number`                            | —              | First day of the week, where 0 is Sunday. Follows `locale` when left out.                       |
-| `label`             | `ReactNode`                         | —              | The field's label.                                                                              |
-| `helperText`        | `ReactNode`                         | —              | Help under the field.                                                                           |
-| `invalidText`       | `ReactNode`                         | —              | Shown when the text is not a date and time, or not an allowed one.                              |
-| `invalid`           | `boolean`                           | `false`        | Marks the field as wrong.                                                                       |
-| `size`              | `Size`                              | `"md"`         | Height and text size.                                                                           |
-| `fullWidth`         | `boolean`                           | `false`        | Fills the width.                                                                                |
-| `name`              | `string`                            | —              | Name in a form. The value sent is the `"YYYY-MM-DDTHH:mm"` one.                                 |
-| `messages`          | `Messages`                          | —              | Replaces the built-in strings, for translation.                                                 |
-| `slotProps`         | `PartSlotProps<DateTimeFieldPart>`  | —              | Native attributes per inner part.                                                               |
+| Prop                | Type                                | Default        | Notes                                                                                                            |
+| ------------------- | ----------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `value`             | `string \| null`                    | —              | The date and time as `"YYYY-MM-DDTHH:mm"`, with `:ss` when `seconds` is set. `null` is empty.                    |
+| `defaultValue`      | `string \| null`                    | `null`         | What to start with, when the field keeps its own value.                                                          |
+| `onValueChange`     | `((value: string \| null) => void)` | —              | Called with the new value, or `null` when the field is cleared. Not called for unfinished text.                  |
+| `format`            | `string`                            | `"DD/MM/YYYY"` | How the date is shown and typed: `YYYY`, `MM`, `DD`, `MMM` and so on.                                            |
+| `hour12`            | `boolean`                           | —              | Shows a 12-hour clock with AM and PM. Follows `locale`, and is off without one.                                  |
+| `seconds`           | `boolean`                           | `false`        | Adds seconds to the field and its value.                                                                         |
+| `minuteStep`        | `number`                            | `5`            | Minutes between two choices in the picker. Any minute can be typed.                                              |
+| `min`               | `string`                            | —              | The earliest moment allowed: `"2026-03-01T09:00"`, or a date alone for the start of that day.                    |
+| `max`               | `string`                            | —              | The latest moment allowed: `"2026-03-31T18:00"`, or a date alone for the end of that day.                        |
+| `defaultTime`       | `string`                            | `"09:00"`      | The time given to a day that is picked while the field is empty.                                                 |
+| `shouldDisableDate` | `((date: string) => boolean)`       | —              | Turns single days off. It gets the date as `"YYYY-MM-DD"`.                                                       |
+| `locale`            | `string`                            | —              | Language of the calendar, of AM and PM, and of the clock when `hour12` is not set.                               |
+| `weekStartsOn`      | `number`                            | —              | First day of the week, where 0 is Sunday. Follows `locale` when left out.                                        |
+| `label`             | `ReactNode`                         | —              | The field's label.                                                                                               |
+| `helperText`        | `ReactNode`                         | —              | Help under the field.                                                                                            |
+| `invalidText`       | `ReactNode`                         | —              | Shown when the text is not a date and time, or not an allowed one.                                               |
+| `invalid`           | `boolean`                           | `false`        | Marks the field as wrong.                                                                                        |
+| `status`            | `"warning" \| "success" \| "info"`  | —              | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
+| `size`              | `Size`                              | `"md"`         | Height and text size.                                                                                            |
+| `fullWidth`         | `boolean`                           | `false`        | Fills the width.                                                                                                 |
+| `name`              | `string`                            | —              | Name in a form. The value sent is the `"YYYY-MM-DDTHH:mm"` one.                                                  |
+| `messages`          | `Messages`                          | —              | Replaces the built-in strings, for translation.                                                                  |
+| `slotProps`         | `PartSlotProps<DateTimeFieldPart>`  | —              | Native attributes per inner part.                                                                                |
 
 `className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
 
@@ -55,7 +56,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-date-time-field            data-size, data-open, data-invalid, data-disabled, data-full-width
+.uir-date-time-field            data-size, data-open, data-invalid, data-status, data-disabled, data-full-width
 .uir-date-time-field__picker
 .uir-date-time-field__time
 .uir-date-time-field__footer
@@ -79,6 +80,7 @@ Variables (read, never declared): `--uir-date-time-field-border`, `--uir-date-ti
 
 ## Accessibility
 
+- A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.
 - The popup is a dialog with a name. The calendar is a `grid`, and each column of the time a `listbox`.
 - Text that cannot be read, or a moment that is not allowed, is explained in words under the field.
 - Inside a `FormField` it takes the label, the error and the required mark from it.

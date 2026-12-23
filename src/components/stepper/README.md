@@ -9,22 +9,23 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop               | Type                                           | Default        | Notes                                        |
-| ------------------ | ---------------------------------------------- | -------------- | -------------------------------------------- |
-| `steps`            | `StepperStep[]`                                | —              | **Required.**                                |
-| `active`           | `number`                                       | `0`            | Zero-based. Clamped.                         |
-| `onStepChange`     | `(index: number) => void`                      | —              | The component never moves.                   |
-| `navigation`       | `"linear" \| "non-linear"`                     | `"linear"`     |                                              |
-| `orientation`      | `"horizontal" \| "vertical"`                   | `"horizontal"` |                                              |
-| `labelPlacement`   | `"inline-end" \| "block-start" \| "block-end"` | `"inline-end"` | Where the label sits relative to its marker. |
-| `showContent`      | `boolean`                                      | `false`        |                                              |
-| `children`         | `ReactNode`                                    | —              | Rendered when `showContent`.                 |
-| `announcePosition` | `boolean`                                      | `true`         |                                              |
-| `stepLabel`        | `string`                                       | `"Step"`       |                                              |
-| `label`            | `string`                                       | —              | Name for the whole strip.                    |
-| `disabled`         | `boolean`                                      | `false`        | A flag, not an attribute.                    |
-| `className`        | `string`                                       | —              |                                              |
-| `ref`              | `Ref<HTMLDivElement>`                          | —              |                                              |
+| Prop               | Type                                           | Default        | Notes                                                                                                 |
+| ------------------ | ---------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------- |
+| `steps`            | `StepperStep[]`                                | —              | **Required.**                                                                                         |
+| `active`           | `number`                                       | `0`            | Zero-based. Clamped.                                                                                  |
+| `onStepChange`     | `(index: number) => void`                      | —              | The component never moves.                                                                            |
+| `navigation`       | `"linear" \| "non-linear"`                     | `"linear"`     |                                                                                                       |
+| `orientation`      | `"horizontal" \| "vertical"`                   | `"horizontal"` |                                                                                                       |
+| `labelPlacement`   | `"inline-end" \| "block-start" \| "block-end"` | `"inline-end"` | Where the label sits relative to its marker.                                                          |
+| `showContent`      | `boolean`                                      | `false`        |                                                                                                       |
+| `children`         | `ReactNode`                                    | —              | Rendered when `showContent`.                                                                          |
+| `announcePosition` | `boolean`                                      | `true`         |                                                                                                       |
+| `stepLabel`        | `string`                                       | `"Step"`       |                                                                                                       |
+| `label`            | `string`                                       | —              | Name for the whole strip.                                                                             |
+| `disabled`         | `boolean`                                      | `false`        | A flag, not an attribute.                                                                             |
+| `className`        | `string`                                       | —              |                                                                                                       |
+| `ref`              | `Ref<HTMLDivElement>`                          | —              |                                                                                                       |
+| `messages`         | `Messages`                                     | —              | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 ### `StepperStep`
 

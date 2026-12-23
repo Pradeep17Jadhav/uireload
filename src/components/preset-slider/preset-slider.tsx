@@ -1,13 +1,16 @@
 /** PresetSlider: a slider, a number field and a few ready values for one number. */
 
-import { forwardRef } from "react";
+import { forwardRef, useRef } from "react";
 import {
   cx,
   getFieldContext,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useFieldContext,
+  useFormReset,
+  composeRefs,
+  useLocale,
 } from "../../internal";
 import { Button } from "../button";
 import { NumberField } from "../number-field";
@@ -52,7 +55,7 @@ export const PresetSlider = forwardRef<HTMLDivElement, PresetSliderProps>(
       presets = [],
       showInput = true,
       format,
-      locale = "en-US",
+      locale: localeProp,
       startAdornment,
       endAdornment,
       helperText,
@@ -65,17 +68,20 @@ export const PresetSlider = forwardRef<HTMLDivElement, PresetSliderProps>(
       classNames,
       ...rest
     } = useDefaultProps("PresetSlider", inProps);
-    const t = translator(messages);
+    const locale = useLocale(localeProp) ?? "en-US";
+    const t = useTranslator(messages, locale);
     const field = useFieldContext();
     const disabled = disabledProp ?? field?.disabled ?? false;
     /* The id of a field around this can only go to one control, and there are two. Each names itself. */
     const FieldContext = getFieldContext();
 
-    const [requested, setValue] = useControllableState<number>({
+    const [requested, setValue, resetValue] = useControllableState<number>({
       value: valueProp,
       defaultValue,
       onChange: onValueChange,
     });
+    const rootRef = useRef<HTMLDivElement | null>(null);
+    useFormReset(rootRef, resetValue);
     const value = Math.min(max, Math.max(min, requested));
     const change = (next: number | undefined): void => {
       if (next !== undefined && next !== value) setValue(next);
@@ -92,7 +98,7 @@ export const PresetSlider = forwardRef<HTMLDivElement, PresetSliderProps>(
       <FieldContext.Provider value={null}>
         <div
           {...rest}
-          ref={ref}
+          ref={composeRefs(rootRef, ref)}
           className={cx("uir-preset-slider", classNames?.root, className)}
           data-size={size}
         >
@@ -118,6 +124,7 @@ export const PresetSlider = forwardRef<HTMLDivElement, PresetSliderProps>(
             />
             {showInput ? (
               <NumberField
+                messages={messages}
                 aria-label={label}
                 value={value}
                 onValueChange={(next) => {

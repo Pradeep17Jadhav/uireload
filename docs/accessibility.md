@@ -125,6 +125,9 @@ A change that a sighted user sees somewhere else on the page is announced throug
   month on show and toasts wait for the reader to finish.
 - **Assertive only for a failure the user has to act on:** `role="alert"`, as for a refused or failed upload in
   `FileUpload` and a failed action in `ConfirmDialog`.
+- **Use `announce()`** for something that happened with nothing on the page to show it, such as "Copied" or "Row 3 deleted".
+  It is exported for apps too: `announce("Copied")`, or `announce("Connection lost", { urgent: true })`. It keeps its
+  regions in the page, and speaks from inside a modal surface when one is open, where the rest of the page is silent.
 - **The region is there before the message.** Text put into a region that arrives at the same moment is often
   not read. `Toaster` and `Snackbar` keep theirs in the page.
 - **A message that disappears is never the only place for something.** Toasts wait while they are hovered or
@@ -132,11 +135,11 @@ A change that a sighted user sees somewhere else on the page is announced throug
 
 ## Controlled state
 
-Components with open/closed or checked state accept `value`, `defaultValue` and
-`onChange` via `useControllableState`:
+Components with open/closed or checked state accept a value, a default value and
+a callback via `useControllableState`:
 
 ```tsx
-const [open, setOpen] = useControllableState({
+const [open, setOpen, resetOpen] = useControllableState({
   value: openProp,
   defaultValue: defaultOpen,
   onChange: setOpenProp,
@@ -144,6 +147,7 @@ const [open, setOpen] = useControllableState({
 ```
 
 - `value === undefined` means uncontrolled.
+- `reset` goes back to `defaultValue`. A form field passes it to `useFormReset`, so that a reset form resets it too.
 - The setter identity never changes, so it is safe in effect dependency arrays.
 - `onChange` fires only when the value actually changes (`Object.is`).
 - Releasing control adopts the last controlled value rather than snapping back to
@@ -180,11 +184,14 @@ test run rather than rendering a warning badge nobody reads.
 - Zoom to 200% and reflow to a 320 px viewport.
 - Windows High Contrast Mode, via the `forced-colors` tokens.
 
+## The report
+
+[`accessibility-report.md`](./accessibility-report.md) lists what is tested for each component. It is made from the tests
+with `npm run a11y:report`, and a test fails when it is out of date.
+
 ## Known gaps
 
 - **No automated AT testing.** NVDA, JAWS and VoiceOver remain manual checks.
-- **Live regions are not a shared utility.** Each component that announces has its own, following the rules in
-  [Announcements](#announcements).
 - **Reduced-motion verification is CSS-only.** There is no test that a JS-driven
   animation respects the preference; a component that animates from JavaScript must
   check it manually.

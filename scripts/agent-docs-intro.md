@@ -8,7 +8,8 @@ is in the type declarations, at `node_modules/uireload/dist/components/<name>/in
 
 ## Setup
 
-Load the stylesheet once, at the root of the app. There is no provider to add.
+Load the stylesheet once, at the root of the app. There is no provider to add. For another language,
+put `UIReloadConfigProvider` at the root with `locale` and `messages` from `uireload/locales/<ar|de|es|fr|hi|ja>`.
 
 ```tsx
 import "uireload/styles.css";
@@ -27,14 +28,15 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
 - **Callbacks receive the value, not an event:**
   - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`,
     `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`,
-    `TimeField`, `DateTimeField`, `Rating`, `ColorPicker`, `PresetSlider`, `ThemeSwitch`
-  - `onChange`: `Select`, `Combobox`, `DateField`, `MonthPicker`, `Calendar`
+    `TimeField`, `DateTimeField`, `Rating`, `ColorPicker`, `PresetSlider`, `ThemeSwitch`, `Select`, `Combobox`,
+    `DateField`, `MonthPicker`, `Calendar`. On the last five, `onChange` is a deprecated name for it.
   - `onCheckedChange`: `Checkbox`, `Switch`
   - `onOpenChange`: `Dialog`, `ConfirmDialog`, `Popover`, `Menu`, `Tooltip`,
     `SplitButton`, `UserMenu`
   - `DataTable` has one per state: `onSortChange`, `onSelectedChange`, `onPageChange`, `onExpandedChange`
   - `Tree` has `onSelectedChange` and `onExpandedChange`, `Splitter` has `onSizesChange`, `Carousel` has
     `onIndexChange` and `Wizard` has `onStepChange`
+  - `onReorder`: `TabBar`, `List`. `Tree` has `onItemMove`, and `DataTable` has `onRowsReorder` and `onColumnsReorder`
   - `onClose`, with the reason: `Drawer`, `Snackbar`
   - On `Textbox`, `Checkbox` and `Switch`, `onChange` is still the native event.
 - **Counting starts at 0:** `Pagination` and `DataTable` `page`, `Stepper` and `Wizard` `active`, and
@@ -45,8 +47,11 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
   `SideNav`, `Breadcrumbs`, `MultiCombobox`, `DataTable`, `Tree`, `Toolbar`,
   `Splitter`, `Wizard`, `Timeline` and `Stepper` take an `options`, `items`, `steps`, `panels`
   or `rows` array, not child elements.
-- **Errors on fields:** set `invalid` and put the message in `helperText`.
+- **Errors on fields:** set `invalid` and put the message in `helperText`. For a value that is not wrong, set
+  `status` to `warning`, `success` or `info`.
+- **Forms:** fields with a `name` submit with a native `<form>`, and go back to their default when it is reset.
 - **Toasts:** render `<Toaster />` once at the root, then call `toast("Saved")` from anywhere.
+- **Screen reader messages:** `announce("Copied")` when nothing on the page shows it.
 - **Overlays have no trigger:** keep `open` in state and render your own button.
 - **Names:** a control with no visible text needs `aria-label`.
 - **Shared props:** `className` and `style` go to the root element, `classNames` takes a class per part, and

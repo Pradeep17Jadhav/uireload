@@ -10,7 +10,7 @@ import {
   cx,
   isRenderable,
   isThenable,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useSafeId,
@@ -81,7 +81,7 @@ export const Wizard = forwardRef<HTMLFormElement, WizardProps>(function Wizard(i
     onSubmit,
     ...rest
   } = useDefaultProps("Wizard", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
   const baseId = useSafeId("uir-wizard");
 
   const [requested, setActive] = useControllableState<number>({
@@ -198,6 +198,7 @@ export const Wizard = forwardRef<HTMLFormElement, WizardProps>(function Wizard(i
     >
       <div className="uir-wizard__layout">
         <Stepper
+          messages={messages}
           label={label}
           steps={steps.map((item) => ({
             id: item.id,

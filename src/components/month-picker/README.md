@@ -5,7 +5,7 @@ A month input with a month-grid popup: `DateField` at month granularity. Values 
 short month names in the locale, or numbers ("sep 2025", "9 2025").
 
 ```tsx
-<MonthPicker label="Statement month" value={month} onChange={setMonth} openTo="year" />
+<MonthPicker label="Statement month" value={month} onValueChange={setMonth} openTo="year" />
 ```
 
 ## Props

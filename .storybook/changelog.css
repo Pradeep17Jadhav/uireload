@@ -1,0 +1,42 @@
+.changelog {
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) 8rem;
+}
+
+.changelog__contents {
+  --uir-table-of-contents-max-height: calc(100vh - 3rem);
+}
+
+.changelog__versions > section + section {
+  margin-block-start: 3.5rem;
+}
+
+.changelog__version {
+  outline: none;
+  scroll-margin-block-start: 1.5rem;
+}
+
+@media (max-width: 45rem) {
+  .changelog {
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .changelog__contents {
+    order: -1;
+    position: static;
+  }
+}
+
+/* On a phone, a wide table scrolls by itself instead of moving the page. */
+.changelog__versions table {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.changelog__versions :is(p, li) code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

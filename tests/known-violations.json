@@ -1,0 +1,10 @@
+{
+  "textbox PlaceholderAndLabel": {
+    "rules": ["label-title-only"],
+    "why": "It shows what to avoid: a field with a placeholder and no label."
+  },
+  "tooltip AsLabel": {
+    "rules": ["aria-prohibited-attr"],
+    "why": "`describe=\"label\"` names the wrapper and not the control in it. It is in the roadmap."
+  }
+}

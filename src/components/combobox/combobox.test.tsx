@@ -29,7 +29,7 @@ describe("Combobox", () => {
 
   it("filters as you type, ignoring case and accents, and picks with Enter", async () => {
     const onChange = vi.fn();
-    render(<Combobox id="f" label="Fruit" options={FRUIT} onChange={onChange} />);
+    render(<Combobox id="f" label="Fruit" options={FRUIT} onValueChange={onChange} />);
     await userEvent.type(input(), "CREME");
     expect(screen.getAllByRole("option")).toHaveLength(1);
     expect(input()).toHaveAttribute("aria-activedescendant", "f-option-0");
@@ -41,7 +41,7 @@ describe("Combobox", () => {
 
   it("moves with the arrows and skips disabled options", async () => {
     const onChange = vi.fn();
-    render(<Combobox id="f" label="Fruit" options={FRUIT} onChange={onChange} />);
+    render(<Combobox id="f" label="Fruit" options={FRUIT} onValueChange={onChange} />);
     input().focus();
     await userEvent.keyboard("{ArrowDown}");
     expect(input()).toHaveAttribute("aria-activedescendant", "f-option-0");
@@ -97,7 +97,13 @@ describe("Combobox", () => {
   it("clears with Escape when closed and with the clear button", async () => {
     const onChange = vi.fn();
     render(
-      <Combobox id="f" label="Fruit" options={FRUIT} defaultValue={FRUIT[1]} onChange={onChange} />
+      <Combobox
+        id="f"
+        label="Fruit"
+        options={FRUIT}
+        defaultValue={FRUIT[1]}
+        onValueChange={onChange}
+      />
     );
     input().focus();
     await userEvent.keyboard("{Escape}");
@@ -135,7 +141,7 @@ describe("Combobox", () => {
             label="Stock"
             options={stocks}
             value={value}
-            onChange={setValue}
+            onValueChange={setValue}
             getOptionLabel={(o) => o.symbol}
             getOptionKey={(o) => `${o.exchange}:${o.symbol}`}
             filterOptions={(items) => items}
@@ -180,7 +186,7 @@ describe("Combobox: composition and empty results", () => {
 
   it("ignores Enter while an input method is composing", async () => {
     const onChange = vi.fn();
-    render(<Combobox label="City" options={CITIES} onChange={onChange} />);
+    render(<Combobox label="City" options={CITIES} onValueChange={onChange} />);
     const input = screen.getByRole("combobox", { name: "City" });
     await userEvent.type(input, "Pu");
     fireEvent.keyDown(input, { key: "Enter", isComposing: true });

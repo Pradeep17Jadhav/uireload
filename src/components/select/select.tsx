@@ -27,8 +27,10 @@ import {
   useDefaultProps,
   useFieldContext,
   partProps,
+  useFormReset,
+  useTranslator,
+  withStatus,
 } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 import { Popover } from "../popover";
 
 /*
@@ -152,13 +154,15 @@ export function Select(inProps: SelectProps) {
     value: valueProp,
     defaultValue,
     onChange,
+    onValueChange,
     renderValue,
     menuMaxHeight,
     popupClassName,
     classNames,
     slotProps,
-    placeholder = resolveMessage(undefined, BASE_MESSAGES, "select.placeholder"),
+    placeholder: placeholderProp,
     helperText,
+    status: statusProp,
     size = "md",
     variant = "outline",
     tone = "neutral",
@@ -173,12 +177,18 @@ export function Select(inProps: SelectProps) {
     name,
     startAdornment,
     endAdornment,
+    messages,
     className,
     style,
     ref,
     onKeyDown,
     ...rest
   } = props;
+  const t = useTranslator(messages);
+  const ownStatus = invalid ? undefined : statusProp;
+  const status = invalid ? undefined : (statusProp ?? field?.status);
+  const helper = withStatus(ownStatus, helperText, t);
+  const placeholder = placeholderProp ?? t("select.placeholder");
 
   // The value, the list, a label and a description are all tied to the control by id, so there is always
   // one. `useSafeId` keeps it usable in a CSS selector.
@@ -195,12 +205,14 @@ export function Select(inProps: SelectProps) {
   const toArray = (input: string | readonly string[] | undefined): string[] | undefined =>
     input === undefined ? undefined : typeof input === "string" ? [input] : [...input];
 
-  const [selectedValues, setSelectedValues] = useControllableState<string[]>({
+  const [selectedValues, setSelectedValues, resetSelectedValues] = useControllableState<string[]>({
     value: toArray(valueProp),
     defaultValue: toArray(defaultValue) ?? [],
     onChange: (next) => {
-      if (multiple) (onChange as ((value: string[]) => void) | undefined)?.(next);
-      else (onChange as ((value: string) => void) | undefined)?.(next[0] ?? "");
+      for (const report of [onValueChange, onChange]) {
+        if (multiple) (report as ((value: string[]) => void) | undefined)?.(next);
+        else (report as ((value: string) => void) | undefined)?.(next[0] ?? "");
+      }
     },
   });
   const selected = selectedValues[0] ?? null;
@@ -215,6 +227,8 @@ export function Select(inProps: SelectProps) {
    * consumer has to undo it.
    */
   const [activeIndex, setActiveIndex] = useState(-1);
+  /** Whether the browser refused the form because nothing is chosen here. */
+  const [stopped, setStopped] = useState(false);
 
   /*
    * The listbox node as *state*, not as a ref.
@@ -250,6 +264,8 @@ export function Select(inProps: SelectProps) {
   const consumerRef = useRef<Ref<HTMLButtonElement>>(ref);
   consumerRef.current = ref;
 
+  useFormReset(triggerRef, resetSelectedValues);
+
   const attachTrigger = useCallback((node: HTMLButtonElement | null) => {
     triggerRef.current = node;
 
@@ -264,15 +280,18 @@ export function Select(inProps: SelectProps) {
 
   const selectedIndex = flat.findIndex((entry) => entry.option.value === selected);
   const hasLabel = isRenderable(label);
-  const hasHelper = isRenderable(helperText);
+  const hasHelper = isRenderable(helper);
   const helperId = hasHelper ? `${id}-helper` : undefined;
   /*
    * The chosen value is the first part of the description. A labelled button is announced by its label
    * alone, so without this a screen reader never says what is selected.
    */
   const valueId = `${id}-value`;
+  /* A button cannot have `aria-required`. A label says it in words, and without one the description does. */
+  const sayRequired = required && !hasLabel && field === null;
+  const requiredId = sayRequired ? `${id}-required` : undefined;
   const describedBy =
-    [valueId, rest["aria-describedby"] ?? helperId ?? field?.helperId]
+    [valueId, requiredId, rest["aria-describedby"] ?? helperId ?? field?.helperId]
       .filter((part) => part !== undefined)
       .join(" ") || undefined;
 
@@ -701,6 +720,7 @@ export function Select(inProps: SelectProps) {
       data-variant={variant}
       data-tone={tone}
       data-invalid={invalid ? "" : undefined}
+      data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-required={required ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
@@ -717,12 +737,41 @@ export function Select(inProps: SelectProps) {
           {required ? (
             <>
               <span aria-hidden="true"> *</span>
-              <span className="uir-visually-hidden">
-                {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
-              </span>
+              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
             </>
           ) : null}
         </label>
+      ) : null}
+
+      {/*
+        A hidden input cannot be `required`, and neither can a button. This one can: it is empty while
+        nothing is chosen, so the browser stops the form, moves the focus here and shows its message. It
+        keeps the focus, because Chrome takes the message away with it. The next key goes to the trigger.
+        It has no name, so it is not sent, and it is hidden from everyone until the browser comes to it.
+      */}
+      {required && !disabled && isEmpty ? (
+        <input
+          className="uir-select__validity"
+          type="text"
+          role="combobox"
+          required
+          value=""
+          tabIndex={-1}
+          aria-hidden={stopped ? undefined : true}
+          aria-haspopup="listbox"
+          aria-expanded={false}
+          aria-label={restAriaLabel}
+          aria-labelledby={listLabelledBy}
+          onChange={() => undefined}
+          onInvalid={() => setStopped(true)}
+          onFocus={() => setStopped(true)}
+          onBlur={() => setStopped(false)}
+          onKeyDown={(event) => {
+            if (["Tab", "Shift", "Control", "Alt", "Meta"].includes(event.key)) return;
+            triggerRef.current?.focus();
+            onTriggerKeyDown(event as unknown as React.KeyboardEvent<HTMLButtonElement>);
+          }}
+        />
       ) : null}
 
       {/*
@@ -776,6 +825,11 @@ export function Select(inProps: SelectProps) {
         */}
         <span className="uir-select__chevron" aria-hidden="true" />
       </button>
+      {sayRequired ? (
+        <span id={requiredId} hidden>
+          {t("common.required")}
+        </span>
+      ) : null}
 
       {/*
         The trigger is a `<button>`, and a button submits nothing. A hidden input carries the value
@@ -792,7 +846,7 @@ export function Select(inProps: SelectProps) {
 
       {hasHelper ? (
         <div {...partProps("helper", "uir-select__helper", classNames, slotProps)} id={helperId}>
-          {helperText}
+          {helper}
         </div>
       ) : null}
 

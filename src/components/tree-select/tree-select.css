@@ -1,0 +1,397 @@
+/* TreeSelect. The box of a field, with the tree of `Tree` in its panel. */
+@layer uireload.components {
+  .uir-tree-select {
+    display: inline-flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    gap: var(--uir-space-6);
+    max-inline-size: 100%;
+    min-inline-size: var(--uir-control-min-width);
+  }
+
+  .uir-tree-select[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-tree-select__label {
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  .uir-tree-select__required {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-tree-select__helper {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-tree-select[data-invalid] .uir-tree-select__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-tree-select[data-disabled] {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-tree-select[data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  .uir-tree-select[data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  .uir-tree-select[data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+
+  .uir-tree-select[data-status] .uir-tree-select__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-tree-select__control {
+    --_field-ring: var(--uir-tree-select-ring, var(--uir-tone-border));
+
+    background-color: var(--uir-tree-select-fill, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid
+      var(
+        --uir-tree-select-border,
+        color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+      );
+    border-radius: var(--uir-tree-select-radius, var(--uir-control-radius));
+    box-shadow: var(--uir-shadow-xs);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-md);
+    transition:
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-tree-select[data-size="sm"] .uir-tree-select__control {
+    font-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-tree-select[data-size="lg"] .uir-tree-select__control {
+    font-size: var(--uir-control-font-size-lg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-tree-select:not([data-disabled]) .uir-tree-select__control:hover {
+      border-color: var(
+        --uir-tree-select-border-hover,
+        color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
+      );
+    }
+  }
+
+  .uir-tree-select[data-variant="filled"] .uir-tree-select__control {
+    background-color: var(--uir-tree-select-fill, var(--uir-neutral-soft));
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .uir-tree-select[data-status] .uir-tree-select__control {
+    --_field-ring: var(--_status);
+
+    border-color: var(--_status);
+  }
+
+  .uir-tree-select[data-invalid] .uir-tree-select__control {
+    --_field-ring: var(--uir-danger);
+
+    border-color: var(--uir-danger);
+  }
+
+  .uir-tree-select .uir-tree-select__control:focus-within,
+  .uir-tree-select[data-open] .uir-tree-select__control {
+    border-color: var(--_field-ring);
+    box-shadow: 0 0 0 var(--uir-focus-halo-width)
+      color-mix(in srgb, var(--_field-ring) 22%, transparent);
+  }
+
+  .uir-tree-select__control:has(:focus-visible) {
+    outline: var(--uir-focus-ring-width) solid var(--_field-ring);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-tree-select[data-disabled] .uir-tree-select__control {
+    cursor: not-allowed;
+  }
+
+  .uir-tree-select__control {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-6);
+    min-block-size: var(--uir-control-height-md);
+    padding-inline: var(--uir-control-pad-inline-md) var(--uir-space-10);
+    position: relative;
+  }
+
+  .uir-tree-select[data-size="sm"] .uir-tree-select__control {
+    min-block-size: var(--uir-control-height-sm);
+    padding-inline: var(--uir-control-pad-inline-sm) var(--uir-space-6);
+  }
+
+  .uir-tree-select[data-size="lg"] .uir-tree-select__control {
+    min-block-size: var(--uir-control-height-lg);
+    padding-inline: var(--uir-control-pad-inline-lg) var(--uir-space-12);
+  }
+
+  /* Under all of the box. What is drawn over it lets a press through, apart from its own buttons. */
+  .uir-tree-select__trigger {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    inset: 0;
+    outline: none;
+    padding: 0;
+    position: absolute;
+  }
+
+  .uir-tree-select__trigger:disabled {
+    cursor: not-allowed;
+  }
+
+  .uir-tree-select__validity {
+    block-size: 100%;
+    border: 0;
+    inline-size: 100%;
+    inset: 0;
+    opacity: 0;
+    padding: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .uir-tree-select__value {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4);
+    line-height: var(--uir-line-height-snug);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    position: relative;
+  }
+
+  .uir-tree-select__value[data-empty] {
+    color: var(--uir-text-muted);
+  }
+
+  .uir-tree-select__adornment,
+  .uir-tree-select__chevron {
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-md);
+    pointer-events: none;
+    position: relative;
+  }
+
+  .uir-tree-select__chevron > svg {
+    transition: rotate var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-tree-select[data-open] .uir-tree-select__chevron > svg {
+    rotate: 180deg;
+  }
+
+  .uir-tree-select__clear,
+  .uir-tree-select__chip-remove {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    block-size: var(--uir-space-24);
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-sm);
+    inline-size: var(--uir-space-24);
+    justify-content: center;
+    padding: 0;
+    pointer-events: auto;
+    position: relative;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.uir-tree-select__clear, .uir-tree-select__chip-remove):hover {
+      background-color: color-mix(in srgb, currentcolor 14%, transparent);
+    }
+  }
+
+  .uir-tree-select__clear:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  /* ---- The options ---------------------------------------------------------- */
+
+  .uir-tree-select__popup {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .uir-tree-select__popup > .uir-popover__content {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+    padding: 0;
+  }
+
+  .uir-tree-select__search-row {
+    align-items: center;
+    border-block-end: var(--uir-border-width) solid var(--uir-border);
+    color: var(--uir-text-muted);
+    display: flex;
+    font-size: var(--uir-icon-size-md);
+    gap: var(--uir-space-8);
+    padding-inline: var(--uir-space-12);
+  }
+
+  .uir-tree-select__search {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: var(--uir-text);
+    flex: 1;
+    font: inherit;
+    font-size: var(--uir-control-font-size-md);
+    min-block-size: var(--uir-control-height-md);
+    min-inline-size: 0;
+    outline: none;
+    padding: 0;
+  }
+
+  .uir-tree-select__search::placeholder {
+    color: var(--uir-text-muted);
+    opacity: 1;
+  }
+
+  .uir-tree-select__search-row:has(:focus-visible) {
+    border-block-end-color: var(--uir-focus-ring-color);
+  }
+
+  .uir-tree-select__note {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-sm);
+    padding: var(--uir-space-12) var(--uir-space-14);
+  }
+
+  .uir-tree-select__footer {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    padding: var(--uir-space-8);
+  }
+
+  .uir-tree-select__panel {
+    box-sizing: border-box;
+    max-block-size: var(
+      --uir-tree-select-max-height,
+      min(60vh, var(--uir-size-sm))
+    ); /* uir-allow-literal: a share of the screen */
+    overflow-y: auto;
+    padding: var(--uir-space-6);
+  }
+
+  .uir-tree-select__all {
+    border-block-end: var(--uir-border-width) solid var(--uir-border);
+    margin-block-end: var(--uir-space-4);
+    padding: var(--uir-space-6) var(--uir-space-8) var(--uir-space-10);
+  }
+
+  /* ---- Chips ------------------------------------------------------------------ */
+
+  .uir-tree-select[data-multiple] .uir-tree-select__control {
+    padding-block: var(--uir-space-4);
+  }
+
+  .uir-tree-select[data-size="sm"][data-multiple] .uir-tree-select__control {
+    padding-block: var(--uir-space-1);
+  }
+
+  .uir-tree-select[data-multiple] .uir-tree-select__control:has(.uir-tree-select__chip) {
+    padding-inline-start: var(--uir-space-6);
+  }
+
+  .uir-tree-select__chip {
+    align-items: center;
+    animation: uir-tree-select-chip var(--uir-duration) var(--uir-easing-emphasized);
+    background-color: var(--uir-tree-select-chip-fill, var(--uir-tone-soft));
+    border-radius: var(--uir-tree-select-chip-radius, var(--uir-radius-sm));
+    color: var(--uir-tree-select-chip-text, var(--uir-tone-on-soft));
+    display: inline-flex;
+    font-size: var(--uir-control-font-size-sm);
+    max-inline-size: 100%;
+    min-block-size: var(--uir-space-24);
+    padding-inline: var(--uir-space-8);
+  }
+
+  .uir-tree-select__chip:has(.uir-tree-select__chip-remove) {
+    padding-inline-end: 0;
+  }
+
+  @keyframes uir-tree-select-chip {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
+
+  .uir-tree-select__chip-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .uir-tree-select__more {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-sm);
+    padding-inline: var(--uir-space-4);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-tree-select__chip {
+      animation: none;
+    }
+  }
+
+  /* The soft fill is the colour of the page in this scheme, so the edge is drawn. */
+  [data-uir-scheme="high-contrast"]
+    .uir-tree-select[data-variant="filled"]:not([data-status], [data-invalid], [data-open])
+    .uir-tree-select__control:not(:focus-within) {
+    border-color: var(--uir-border-strong);
+  }
+
+  [data-uir-scheme="high-contrast"] .uir-tree-select__chip {
+    box-shadow: inset 0 0 0 var(--uir-border-width) currentcolor;
+  }
+
+  @media (forced-colors: active) {
+    .uir-tree-select__chip {
+      outline: var(--uir-border-width) solid CanvasText;
+    }
+  }
+}

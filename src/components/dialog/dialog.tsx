@@ -34,8 +34,10 @@ import {
   useScrollLock,
   useSafeId,
   useDefaultProps,
+  useTranslator,
+  usePresence,
+  useWhileOpen,
 } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 import type { PartClassNames } from "../../types";
 
 /*
@@ -144,6 +146,7 @@ export function Dialog(inProps: DialogProps) {
     showCloseButton = false,
     closeButtonLabel,
     classNames,
+    messages,
     className,
     style,
     children,
@@ -151,6 +154,7 @@ export function Dialog(inProps: DialogProps) {
     ref,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
   const [open, setOpen] = useControllableState<boolean>({
     value: openProp,
@@ -263,14 +267,18 @@ export function Dialog(inProps: DialogProps) {
     [generatedId, id]
   );
 
-  if (!open) return null;
+  const backdropRef = useRef<HTMLDivElement | null>(null);
+  const { present, closing } = usePresence(open, [trapContainerRef, backdropRef]);
+  const content = useWhileOpen(open, { title, header, footer, children });
+
+  if (!present) return null;
 
   const usesParts =
     hasTitlePart ||
-    Children.toArray(children).some(
+    Children.toArray(content.children).some(
       (child) => isValidElement(child) && PARTS.has(child.type as unknown as object)
     );
-  const hasTitle = isRenderable(title);
+  const hasTitle = isRenderable(content.title);
   const ownTitleId = `${id ?? generatedId}-title`;
   const titleId = hasTitle ? ownTitleId : (partTitleId ?? (hasTitlePart ? ownTitleId : undefined));
 
@@ -290,7 +298,7 @@ export function Dialog(inProps: DialogProps) {
   const accessibleName = label ?? consumerAriaLabel;
   const labelledBy = titleId ?? consumerAriaLabelledBy;
 
-  const closeLabel = closeButtonLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.close");
+  const closeLabel = closeButtonLabel ?? t("common.close");
 
   const close = (reason: DialogCloseReason): void => {
     setOpen(false);
@@ -306,8 +314,10 @@ export function Dialog(inProps: DialogProps) {
         button would be an axe violation and a tab stop nobody can name.
       */}
       <div
+        ref={backdropRef}
         className={cx("uir-dialog__backdrop", classNames?.["backdrop"])}
         aria-hidden="true"
+        data-closing={closing ? "" : undefined}
         onClick={() => {
           if (closeOnBackdropPress) close("backdrop-press");
         }}
@@ -352,18 +362,21 @@ export function Dialog(inProps: DialogProps) {
           data-scroll={scroll === "body" ? "body" : undefined}
           data-tone={tone}
           data-urgency={urgency}
+          /* On its way out, and only for the eyes: the page behind it is in use again. */
+          aria-hidden={closing ? true : rest["aria-hidden"]}
+          data-closing={closing ? "" : undefined}
         >
-          {(isRenderable(header) || hasTitle || (showCloseButton && !hasTitlePart)) && (
+          {(isRenderable(content.header) || hasTitle || (showCloseButton && !hasTitlePart)) && (
             <div className={cx("uir-dialog__header", classNames?.["header"])}>
-              {isRenderable(header) ? (
+              {isRenderable(content.header) ? (
                 <div className={cx("uir-dialog__header-content", classNames?.["header-content"])}>
-                  {header}
+                  {content.header}
                 </div>
               ) : null}
 
               {hasTitle ? (
                 <h2 className={cx("uir-dialog__title", classNames?.["title"])} id={titleId}>
-                  {title}
+                  {content.title}
                 </h2>
               ) : null}
 
@@ -383,14 +396,16 @@ export function Dialog(inProps: DialogProps) {
 
           <DialogContext.Provider value={titleContext}>
             {usesParts ? (
-              children
+              content.children
             ) : (
-              <div className={cx("uir-dialog__content", classNames?.["content"])}>{children}</div>
+              <div className={cx("uir-dialog__content", classNames?.["content"])}>
+                {content.children}
+              </div>
             )}
           </DialogContext.Provider>
 
-          {isRenderable(footer) ? (
-            <div className={cx("uir-dialog__footer", classNames?.["footer"])}>{footer}</div>
+          {isRenderable(content.footer) ? (
+            <div className={cx("uir-dialog__footer", classNames?.["footer"])}>{content.footer}</div>
           ) : null}
         </div>
       </Scroller>

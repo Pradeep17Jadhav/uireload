@@ -10,6 +10,12 @@ export { cx, type ClassValue } from "./classnames";
 export { composeHandlers, type ComposeOptions, type CancellableEvent } from "./compose-handlers";
 export { composeRefs, type PossibleRef } from "./compose-refs";
 export { useControllableState, type ControllableState } from "./use-controllable-state";
+export { useSlidingMark, type SlidingMarkOptions } from "./use-sliding-mark";
+export { endingAnimations, usePresence, useWhileOpen, type Presence } from "./use-presence";
+export { useDrag, useRefocus, useReorder, placeAlong, type DropPlace } from "./reorder";
+export { DragHandle } from "./drag-handle";
+export { withStatus } from "./field-status";
+export { useFormReset } from "./use-form-reset";
 export { useDirection, readDirection, portalDirection, type Direction } from "./use-direction";
 export { useIsomorphicLayoutEffect, useMediaQuery, isBrowser } from "./use-media-query";
 export {
@@ -43,7 +49,9 @@ export { statusGlyph } from "./status-icon";
 export { isThenable } from "./thenable";
 export { glyph, type GlyphName } from "./glyphs";
 export { isRenderable } from "./renderable";
-export { translator, type Translate } from "./translate";
+export { useLocale, useTranslator, type Translate } from "./translate";
+export { elementRef } from "./element-ref";
+export { useNodeRef } from "./use-node-ref";
 export { cssLength } from "./css-length";
 export { idPart } from "./id-part";
 export { getFieldContext, useFieldContext, useSafeId, type FieldContextValue } from "./field";
@@ -59,3 +67,12 @@ export {
 } from "./date";
 export { CalendarPanel, type CalendarPanelProps, type CalendarView } from "./calendar-panel";
 export { formatTime, fromISOTime, parseTime, toISOTime, usesHour12, type TimeFormat } from "./time";
+export {
+  foldText,
+  markText,
+  PickField,
+  type PickChip,
+  type PickFieldBase,
+  type PickFieldOwnProps,
+  type PickFieldPart,
+} from "./pick-field";

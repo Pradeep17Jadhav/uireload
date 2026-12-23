@@ -4,8 +4,7 @@
  */
 
 import { forwardRef } from "react";
-import { BASE_MESSAGES, resolveMessage } from "../../i18n";
-import { cx, glyph, isRenderable, useDefaultProps } from "../../internal";
+import { cx, glyph, isRenderable, useDefaultProps, useTranslator } from "../../internal";
 import { Text } from "../text";
 import { Textbox } from "../textbox";
 import { ToggleButton } from "../toggle-button";
@@ -46,20 +45,24 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
       defaultSearchValue,
       onSearchChange,
       searchPlaceholder,
-      searchLabel = resolveMessage(undefined, BASE_MESSAGES, "filterBar.search"),
+      searchLabel: searchLabelProp,
       options = [],
       value,
       defaultValue,
       onValueChange,
-      optionsLabel = resolveMessage(undefined, BASE_MESSAGES, "filterBar.filter"),
+      optionsLabel: optionsLabelProp,
       status,
       actions,
       size = "md",
       tone = "primary",
+      messages,
       className,
       classNames,
       ...rest
     } = useDefaultProps("FilterBar", inProps);
+    const t = useTranslator(messages);
+    const searchLabel = searchLabelProp ?? t("filterBar.search");
+    const optionsLabel = optionsLabelProp ?? t("filterBar.filter");
 
     return (
       <div
@@ -71,6 +74,7 @@ export const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
         data-tone={tone}
       >
         <Textbox
+          messages={messages}
           type="search"
           className={cx("uir-filter-bar__search", classNames?.search)}
           aria-label={searchLabel}

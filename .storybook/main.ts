@@ -1,8 +1,13 @@
 import { fileURLToPath } from "node:url";
 import type { StorybookConfig } from "@storybook/react-vite";
+import { placeOf } from "./sidebar";
 
 /**
  * Storybook configuration.
+ *
+ * The website's documentation is a build of this same Storybook, so both always look the same. The
+ * colours are in `theme.ts`, the sections of the sidebar in `groups.ts` and the "Getting started" pages in
+ * `pages/`.
  *
  * Three deliberate constraints:
  *
@@ -26,6 +31,28 @@ const aliases = [
   { find: /^uireload$/, replacement: `${SRC}/index.ts` },
 ];
 
+/** Puts each component's stories in a section, as they are read. The files keep their own titles. */
+const groupStories = {
+  name: "group-stories",
+  enforce: "pre" as const,
+  transform(code: string, path: string) {
+    if (!/\.stories\.tsx?$/.test(path.split("?")[0] ?? "")) return undefined;
+    let placed = false;
+    const grouped = code.replace(/\btitle: "([^"]+)"/g, (text, title: string) => {
+      // An example can have titles of its own, so only the one that names a page counts.
+      const place = placed ? undefined : placeOf(title);
+      if (place === undefined) return text;
+      placed = true;
+      return `${place.id === undefined ? "" : `id: "${place.id}", `}title: "${place.title}"`;
+    });
+    // The list of pages has this one in a section, so without the same change here it would not open.
+    if (!placed && /["'`](Secondary c|C)omponents\/[^"'`/]+["'`]/.test(code)) {
+      throw new Error(`The title in ${path} is not written as title: "Components/Name".`);
+    }
+    return grouped;
+  },
+};
+
 const config: StorybookConfig = {
   /*
    * No negation here, and that is deliberate.
@@ -45,7 +72,8 @@ const config: StorybookConfig = {
    * The template remains a complete, copyable starting point: `AGENTS.md` section 5 step 5 already
    * requires renaming every `example` occurrence when copying it, so this suffix is renamed too.
    */
-  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
+  // The written pages come first, so that a component opens on its page and not on an example.
+  stories: ["./pages/*.mdx", "../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
   addons: ["@storybook/addon-essentials", "@storybook/addon-a11y"],
   framework: {
     name: "@storybook/react-vite",
@@ -53,12 +81,27 @@ const config: StorybookConfig = {
   },
   core: {
     disableTelemetry: true,
+    disableWhatsNewNotifications: true,
   },
+  staticDirs: [{ from: "./static", to: "/" }],
+  // The sidebar's list of pages. `groupStories` makes the same change in the stories themselves.
+  experimental_indexers: (indexers = []) =>
+    indexers.map((indexer) => ({
+      ...indexer,
+      createIndex: async (file, options) =>
+        (await indexer.createIndex(file, options)).map((entry) => {
+          const place = placeOf(entry.title);
+          if (place === undefined) return entry;
+          const metaId = place.id ?? entry.metaId;
+          return { ...entry, title: place.title, ...(metaId === undefined ? {} : { metaId }) };
+        }),
+    })),
   typescript: {
     check: false,
     reactDocgen: "react-docgen-typescript",
   },
   viteFinal: async (config) => {
+    config.plugins = [...(config.plugins ?? []), groupStories];
     config.resolve ??= {};
 
     // Vite's `alias` is `Alias[] | Record<string, string>`. Normalise before

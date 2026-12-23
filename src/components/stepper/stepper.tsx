@@ -16,8 +16,8 @@
  */
 
 import { forwardRef, useId } from "react";
-import { composeHandlers, cx, useDefaultProps } from "../../internal";
-import { formatMessage, resolveMessage, BASE_MESSAGES } from "../../i18n";
+import { composeHandlers, cx, useDefaultProps, useTranslator } from "../../internal";
+import { formatMessage } from "../../i18n";
 
 /*
  * NOTE: this file deliberately does NOT import "./stepper.css".
@@ -71,13 +71,15 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     label,
     disabled = false,
     classNames,
+    messages,
     className,
     style,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
-  const optionalWord = resolveMessage(undefined, BASE_MESSAGES, "common.optional");
-  const noun = stepLabel ?? resolveMessage(undefined, BASE_MESSAGES, "common.step");
+  const optionalWord = t("common.optional");
+  const noun = stepLabel ?? t("common.step");
 
   /*
    * Where the label goes, resolved per orientation when the consumer does not say.
@@ -330,10 +332,10 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
             Composed through `formatMessage`, not concatenated: "Step 2 of 4" in English is not
             "Schritt 2 von 4" in German, and the word order is the translator's to choose.
            */}
-          {formatMessage(
-            `${noun} {current} ${resolveMessage(undefined, BASE_MESSAGES, "common.of")}`,
-            { current: current + 1, total: steps.length }
-          )}
+          {formatMessage(`${noun} {current} ${t("common.of")}`, {
+            current: current + 1,
+            total: steps.length,
+          })}
         </span>
       ) : null}
     </div>

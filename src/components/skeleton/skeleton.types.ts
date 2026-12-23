@@ -7,6 +7,7 @@ import type { PartClassNames } from "../../types";
  */
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
+import type { Messages } from "../../i18n";
 
 /** What the skeleton is standing in for. */
 export type SkeletonVariant = "text" | "rounded" | "circular";
@@ -76,6 +77,9 @@ export interface SkeletonOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-skeleton__<part>` classes. */
   classNames?: PartClassNames<SkeletonPart> | undefined;

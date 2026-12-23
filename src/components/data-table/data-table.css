@@ -147,9 +147,125 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* ---- Values under the row, where the table is too narrow for their columns ---- */
+
+  .uir-data-table__below-row,
+  .uir-data-table__value {
+    display: none;
+  }
+
+  .uir-data-table__below-row[data-clickable] {
+    cursor: pointer;
+  }
+
+  .uir-data-table__below.uir-table__cell {
+    padding-block-start: 0;
+  }
+
+  .uir-data-table__values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4) var(--uir-space-20);
+    margin: 0;
+  }
+
+  .uir-data-table__value {
+    align-items: center;
+    gap: var(--uir-space-6);
+  }
+
+  .uir-data-table__value > dt {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-data-table__value > dd {
+    margin: 0;
+  }
+
+  /* ---- Moving rows and columns ---- */
+
+  .uir-data-table__handle {
+    align-items: center;
+    background: none;
+    block-size: var(--uir-space-24);
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-text-muted);
+    cursor: grab;
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-sm);
+    inline-size: var(--uir-space-24);
+    justify-content: center;
+    padding: 0;
+    /* A finger here drags the item. Everywhere else it scrolls the page. */
+    touch-action: none;
+  }
+
+  .uir-data-table__handle:active {
+    cursor: grabbing;
+  }
+
+  .uir-data-table__handle:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+  }
+
+  .uir-data-table__handle:disabled {
+    cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-data-table__head .uir-data-table__handle {
+    margin-inline: calc(-1 * var(--uir-space-6)) var(--uir-space-2);
+    vertical-align: middle;
+  }
+
+  .uir-data-table__row[data-dragging],
+  .uir-data-table__cell[data-dragging] {
+    opacity: var(--uir-opacity-50);
+  }
+
+  /* Where a dragged item would land. */
+  .uir-data-table__row[data-drop="before"] > .uir-table__cell {
+    box-shadow: inset 0 var(--uir-border-width-thick) 0 0 var(--uir-primary);
+  }
+
+  .uir-data-table__row[data-drop="after"] > .uir-table__cell {
+    box-shadow: inset 0 calc(-1 * var(--uir-border-width-thick)) 0 0 var(--uir-primary);
+  }
+
+  .uir-data-table__cell[data-drop="before"],
+  .uir-data-table__cell[data-drop="after"]:dir(rtl) {
+    box-shadow: inset var(--uir-border-width-thick) 0 0 0 var(--uir-primary);
+  }
+
+  .uir-data-table__cell[data-drop="after"],
+  .uir-data-table__cell[data-drop="before"]:dir(rtl) {
+    box-shadow: inset calc(-1 * var(--uir-border-width-thick)) 0 0 0 var(--uir-primary);
+  }
+
+  @media (forced-colors: active) {
+    :is(.uir-data-table__row, .uir-data-table__cell)[data-drop] {
+      outline: var(--uir-border-width-medium) solid Highlight;
+    }
+  }
+
   @container (width < 600px) {
     .uir-data-table__cell[data-hide-below="sm"] {
       display: none;
+    }
+
+    .uir-data-table__below-row[data-below="sm"] {
+      display: table-row;
+    }
+
+    .uir-data-table__row[data-below="sm"] > .uir-table__cell {
+      border-block-end-color: transparent;
+    }
+
+    .uir-data-table__value[data-show-below="sm"] {
+      display: flex;
     }
   }
 
@@ -157,11 +273,35 @@
     .uir-data-table__cell[data-hide-below="md"] {
       display: none;
     }
+
+    .uir-data-table__below-row[data-below="md"] {
+      display: table-row;
+    }
+
+    .uir-data-table__row[data-below="md"] > .uir-table__cell {
+      border-block-end-color: transparent;
+    }
+
+    .uir-data-table__value[data-show-below="md"] {
+      display: flex;
+    }
   }
 
   @container (width < 1200px) {
     .uir-data-table__cell[data-hide-below="lg"] {
       display: none;
+    }
+
+    .uir-data-table__below-row[data-below="lg"] {
+      display: table-row;
+    }
+
+    .uir-data-table__row[data-below="lg"] > .uir-table__cell {
+      border-block-end-color: transparent;
+    }
+
+    .uir-data-table__value[data-show-below="lg"] {
+      display: flex;
     }
   }
 

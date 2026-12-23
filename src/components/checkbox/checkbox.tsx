@@ -18,8 +18,9 @@ import {
   useDefaultProps,
   useFieldContext,
   useSafeId,
+  useFormReset,
+  useTranslator,
 } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
 
 /*
  * NOTE: this file deliberately does NOT import "./checkbox.css".
@@ -91,11 +92,13 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       name,
       helperText,
       classNames,
+      messages,
       className,
       style,
       onChange,
       ...rest
     } = props;
+    const t = useTranslator(messages);
 
     // A label and a description are both tied to the control by id, so there is always one when either is
     // given. `useSafeId` keeps it usable in a CSS selector.
@@ -115,7 +118,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
      * `readOnly` is destructured and dropped; see the long note on it in `checkbox.types.ts`.
      */
 
-    const [checked, setChecked] = useControllableState<boolean>({
+    const [checked, setChecked, resetChecked] = useControllableState<boolean>({
       value: checkedProp,
       defaultValue: defaultChecked,
       onChange: onCheckedChange,
@@ -141,6 +144,21 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
      *   applied before paint rather than after it.
      */
     const inputNode = useRef<HTMLInputElement | null>(null);
+    /*
+     * The browser puts the box back to how it was first rendered. That is the default here too, so an
+     * uncontrolled one agrees. A controlled one has to be put back to its value.
+     */
+    const checkedNow = useRef(checkedProp);
+    checkedNow.current = checkedProp;
+    useFormReset(inputNode, () => {
+      resetChecked();
+      queueMicrotask(() => {
+        /* As it is by then: what controls it may have been reset by the same form. */
+        if (checkedNow.current !== undefined && inputNode.current !== null) {
+          inputNode.current.checked = checkedNow.current;
+        }
+      });
+    });
     const consumerRef = useRef<typeof ref>(ref);
     consumerRef.current = ref;
 
@@ -242,9 +260,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                 `Switch`. A CSS-generated asterisk cannot be announced at all.
               */}
                 <span aria-hidden="true"> *</span>
-                <span className="uir-visually-hidden">
-                  {` ${resolveMessage(undefined, BASE_MESSAGES, "common.required")}`}
-                </span>
+                <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
               </>
             ) : null}
           </label>

@@ -317,13 +317,76 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  /* ---- Reduced motion ------------------------------------------------ */
+  /* ---- Motion -------------------------------------------------------- */
 
   /*
-   * Nothing to undo. The panel does not animate: a drawer that slides in over the content the user is
-   * reading makes them wait for it, and a `prefers-reduced-motion` user should not be the only one for
-   * whom that is true. Recorded so the absence is a decision rather than an omission.
+   * None by default: a panel that slides in over the content someone is reading makes them wait for it.
+   * `transition="slide"` is for the app that wants it anyway. The distance is a variable for each edge, and
+   * the inline ones turn around in a right-to-left page.
    */
+  .uir-drawer[data-transition="slide"] {
+    animation: uir-drawer-slide var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-drawer[data-transition="slide"][data-closing] {
+    animation: uir-drawer-slide-out var(--uir-duration) var(--uir-easing) forwards;
+    pointer-events: none;
+  }
+
+  .uir-drawer__backdrop[data-transition="slide"][data-closing] {
+    animation: uir-drawer-fade-out var(--uir-duration) var(--uir-easing) forwards;
+    pointer-events: none;
+  }
+
+  .uir-drawer[data-placement="inline-start"] {
+    --_away: -100% 0;
+  }
+
+  .uir-drawer[data-placement="inline-end"] {
+    --_away: 100% 0;
+  }
+
+  .uir-drawer[data-placement="inline-start"]:dir(rtl) {
+    --_away: 100% 0;
+  }
+
+  .uir-drawer[data-placement="inline-end"]:dir(rtl) {
+    --_away: -100% 0;
+  }
+
+  .uir-drawer[data-placement="block-start"] {
+    --_away: 0 -100%;
+  }
+
+  .uir-drawer[data-placement="block-end"] {
+    --_away: 0 100%;
+  }
+
+  @keyframes uir-drawer-slide {
+    from {
+      translate: var(--_away);
+    }
+  }
+
+  @keyframes uir-drawer-slide-out {
+    to {
+      translate: var(--_away);
+    }
+  }
+
+  @keyframes uir-drawer-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-drawer[data-transition="slide"],
+    .uir-drawer[data-transition="slide"][data-closing],
+    .uir-drawer__backdrop[data-transition="slide"][data-closing] {
+      animation: none;
+    }
+  }
 
   /* ---- Forced colours ------------------------------------------------ */
 

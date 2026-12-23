@@ -4,7 +4,7 @@ A text input that filters a list of options: autocomplete, typeahead search, or 
 for a long list. Generic over the option type, so it takes your own objects.
 
 ```tsx
-<Combobox label="Country" options={countries} onChange={setCountry} />
+<Combobox label="Country" options={countries} onValueChange={setCountry} />
 
 <Combobox<Stock>
   label="Stock symbol"
@@ -16,7 +16,7 @@ for a long list. Generic over the option type, so it takes your own objects.
   getOptionKey={(s) => `${s.exchange}:${s.symbol}`}
   renderOption={(s) => <><strong>{s.symbol}</strong> {s.exchange}</>}
   onInputChange={(text, reason) => reason === "input" && search(text)}
-  onChange={setStock}
+  onValueChange={setStock}
 />
 ```
 
@@ -29,34 +29,38 @@ is composed from `Popover`, non-modal and without autofocus. Provenance is recor
 
 ## Props
 
-| Prop                                                                 | Type                           | Default            | Notes                                                        |
-| -------------------------------------------------------------------- | ------------------------------ | ------------------ | ------------------------------------------------------------ |
-| `options`                                                            | `readonly T[]`                 | —                  | Required.                                                    |
-| `value` / `defaultValue`                                             | `T \| null`                    | `null`             | Controlled / uncontrolled selection.                         |
-| `onChange`                                                           | `(value: T \| null) => void`   | —                  | `null` when cleared.                                         |
-| `inputValue`                                                         | `string`                       | —                  | Controlled text.                                             |
-| `onInputChange`                                                      | `(text, reason) => void`       | —                  | reason: `input`, `select`, `clear`, `reset`.                 |
-| `getOptionLabel`                                                     | `(option) => string`           | `option.label`     |                                                              |
-| `getOptionKey`                                                       | `(option) => string`           | `option.value`     | Used for React keys and equality.                            |
-| `getOptionDisabled`                                                  | `(option) => boolean`          | `option.disabled`  |                                                              |
-| `isOptionEqualToValue`                                               | `(option, value) => boolean`   | key equality       |                                                              |
-| `filterOptions`                                                      | `(options, text) => T[]`       | contains           | Case- and accent-insensitive; matches `description` too.     |
-| `renderOption`                                                       | `(option, state) => ReactNode` | label              | state: `selected`, `active`, `disabled`, `inputValue`.       |
-| `allowCustomValue`                                                   | `boolean`                      | `false`            | Keep typed text on blur.                                     |
-| `loading`                                                            | `boolean`                      | `false`            | Shows `loadingText`.                                         |
-| `noOptionsText` / `loadingText`                                      | `ReactNode`                    | localised          |                                                              |
-| `clearable`                                                          | `boolean`                      | `true`             | Clear button; `Escape` on a closed list clears.              |
-| `openOnFocus`                                                        | `boolean`                      | `false`            |                                                              |
-| `autoHighlight`                                                      | `boolean`                      | `true`             | Typing highlights the first match, so `Enter` picks it.      |
-| `label`, `helperText`, `invalid`, `required`, `disabled`, `readOnly` |                                |                    | Read from an enclosing `FormField` when unset.               |
-| `size`                                                               | `"sm" \| "md" \| "lg"`         | `"md"`             |                                                              |
-| `fullWidth`                                                          | `boolean`                      | `false`            |                                                              |
-| `startAdornment`                                                     | `ReactNode`                    | —                  | Decorative, `aria-hidden`.                                   |
-| `menuMaxHeight`                                                      | `number \| string`             | `min(60vh, 18rem)` |                                                              |
-| `popupClassName`                                                     | `string`                       | —                  |                                                              |
-| `classNames` / `slotProps`                                           | per part                       | —                  | root, label, control, input, helper, popup, listbox, option. |
+| Prop                                                                 | Type                               | Default            | Notes                                                                                                            |
+| -------------------------------------------------------------------- | ---------------------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `options`                                                            | `readonly T[]`                     | —                  | Required.                                                                                                        |
+| `value` / `defaultValue`                                             | `T \| null`                        | `null`             | Controlled / uncontrolled selection.                                                                             |
+| `onValueChange`                                                      | `(value: T \| null) => void`       | —                  | `null` when cleared.                                                                                             |
+| `onChange`                                                           | `(value: T \| null) => void`       | —                  | Deprecated: the old name of `onValueChange`, with the same value. Both are called.                               |
+| `inputValue`                                                         | `string`                           | —                  | Controlled text.                                                                                                 |
+| `onInputChange`                                                      | `(text, reason) => void`           | —                  | reason: `input`, `select`, `clear`, `reset`.                                                                     |
+| `getOptionLabel`                                                     | `(option) => string`               | `option.label`     |                                                                                                                  |
+| `getOptionKey`                                                       | `(option) => string`               | `option.value`     | Used for React keys and equality.                                                                                |
+| `getOptionDisabled`                                                  | `(option) => boolean`              | `option.disabled`  |                                                                                                                  |
+| `isOptionEqualToValue`                                               | `(option, value) => boolean`       | key equality       |                                                                                                                  |
+| `filterOptions`                                                      | `(options, text) => T[]`           | contains           | Case- and accent-insensitive; matches `description` too.                                                         |
+| `renderOption`                                                       | `(option, state) => ReactNode`     | label              | state: `selected`, `active`, `disabled`, `inputValue`.                                                           |
+| `allowCustomValue`                                                   | `boolean`                          | `false`            | Keep typed text on blur.                                                                                         |
+| `loading`                                                            | `boolean`                          | `false`            | Shows `loadingText`.                                                                                             |
+| `noOptionsText` / `loadingText`                                      | `ReactNode`                        | localised          |                                                                                                                  |
+| `clearable`                                                          | `boolean`                          | `true`             | Clear button; `Escape` on a closed list clears.                                                                  |
+| `openOnFocus`                                                        | `boolean`                          | `false`            |                                                                                                                  |
+| `autoHighlight`                                                      | `boolean`                          | `true`             | Typing highlights the first match, so `Enter` picks it.                                                          |
+| `label`, `helperText`, `invalid`, `required`, `disabled`, `readOnly` |                                    |                    | Read from an enclosing `FormField` when unset.                                                                   |
+| `status`                                                             | `"warning" \| "success" \| "info"` | —                  | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
+| `size`                                                               | `"sm" \| "md" \| "lg"`             | `"md"`             |                                                                                                                  |
+| `fullWidth`                                                          | `boolean`                          | `false`            |                                                                                                                  |
+| `startAdornment`                                                     | `ReactNode`                        | —                  | Decorative, `aria-hidden`.                                                                                       |
+| `menuMaxHeight`                                                      | `number \| string`                 | `min(60vh, 18rem)` |                                                                                                                  |
+| `popupClassName`                                                     | `string`                           | —                  |                                                                                                                  |
+| `classNames` / `slotProps`                                           | per part                           | —                  | root, label, control, input, helper, popup, listbox, option.                                                     |
+| `messages`                                                           | `Messages`                         | —                  | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.            |
 
-Other input attributes (`name`, `placeholder`, `autoFocus`, `on*`) go to the `<input>`.
+Other input attributes (`placeholder`, `autoFocus`, `on*`) go to the `<input>`. `name` and `form` go to a hidden input, which
+submits the chosen option's key (from `getOptionKey`), or with `allowCustomValue` the text as typed.
 
 ## Keyboard
 
@@ -72,7 +76,7 @@ Other input attributes (`name`, `placeholder`, `autoFocus`, `on*`) go to the `<i
 ## CSS contract
 
 ```
-.uir-combobox                     data-size, data-open, data-invalid, data-disabled,
+.uir-combobox                     data-size, data-open, data-invalid, data-status, data-disabled,
                                   data-full-width, data-loading
 .uir-combobox__label
 .uir-combobox__control            the box; focus ring via :focus-within
@@ -94,6 +98,7 @@ Tokens (read, never declared): `--uir-combobox-border`, `--uir-combobox-border-h
 
 ## Accessibility
 
+- A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.
 - The input has `role="combobox"`, `aria-expanded`, `aria-controls` and
   `aria-activedescendant`; options have `aria-selected` and `aria-disabled`.
 - The clear and toggle buttons are named from `base-messages.ts` and kept out of the tab

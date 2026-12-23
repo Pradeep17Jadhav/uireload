@@ -3,7 +3,7 @@
  */
 
 import { Children, forwardRef, isValidElement, type CSSProperties } from "react";
-import { cx, MemberDefaults, translator, useDefaultProps } from "../../internal";
+import { cx, MemberDefaults, useTranslator, useDefaultProps } from "../../internal";
 import { Avatar } from "../avatar";
 import type { AvatarGroupProps } from "./avatar-group.types";
 
@@ -49,7 +49,7 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
       className,
       ...rest
     } = useDefaultProps("AvatarGroup", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
 
     const avatars = Children.toArray(children).filter(isValidElement);
     const people = Math.max(total ?? 0, avatars.length);

@@ -1227,3 +1227,25 @@ export const Dark: Story = {
     </div>
   ),
 };
+
+/** What there is to say about a value that is not wrong. The icon and the word go with the colour. */
+export const Statuses: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.5rem", maxInlineSize: "20rem", padding: "2rem" }}>
+      <Textbox
+        label="Amount"
+        defaultValue="90,000"
+        status="warning"
+        helperText="This is more than you usually send"
+      />
+      <Textbox label="Coupon" defaultValue="DIWALI" status="success" helperText="10% off" />
+      <Textbox
+        label="Username"
+        defaultValue="asha"
+        status="info"
+        helperText="Everyone can see this"
+      />
+      <Textbox label="GST number" defaultValue="27AAPFU0939F1ZV" status="success" />
+    </div>
+  ),
+};

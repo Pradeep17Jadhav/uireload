@@ -1,4 +1,5 @@
 import type { ElementType, HTMLAttributes, ReactNode, Ref } from "react";
+import type { Messages } from "../../i18n";
 
 export interface ListOwnProps {
   /** Tighter rows. @default false */
@@ -17,6 +18,13 @@ export interface ListOwnProps {
   marker?: "none" | "disc" | "decimal" | undefined;
   /** A heading rendered as the first row, e.g. a `ListSubheader`. */
   subheader?: ReactNode | undefined;
+  /**
+   * Lets the user put the items in another order. Each item with a `value` gets a handle, to drag or to move
+   * with the arrow keys. Called with the values in their new order. Render the items by it.
+   */
+  onReorder?: ((order: string[]) => void) | undefined;
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
   /** The element to render. @default "ul", or "ol" with `marker="decimal"` */
   as?: ElementType | undefined;
   /** The content. */
@@ -28,6 +36,10 @@ export interface ListOwnProps {
 export type ListProps = ListOwnProps & Omit<HTMLAttributes<HTMLElement>, keyof ListOwnProps>;
 
 export interface ListItemOwnProps {
+  /** Identifies the item in a list with `onReorder`. An item without one stays where it is. */
+  value?: string | undefined;
+  /** What the item is called, for the handle that moves it. Its `value` by default. */
+  textValue?: string | undefined;
   /** Content at the inline end, outside any `ListItemButton`: a menu button, a switch. */
   secondaryAction?: ReactNode | undefined;
   /** Remove the item's inline padding, for an item that holds a `ListItemButton`. */

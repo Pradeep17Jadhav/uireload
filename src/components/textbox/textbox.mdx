@@ -46,7 +46,7 @@ Every variant renders exactly one `label`. Integrated variants keep it inside th
 
 ### Controlled and multiline
 
-`value` makes the field controlled; `defaultValue` sets the initial value when uncontrolled. `onValueChange` receives the next string on every keystroke, while the native `onChange` handler is forwarded untouched. A native `form.reset()` is not observed by `data-populated`; reset through React state instead.
+`value` makes the field controlled; `defaultValue` sets the initial value when uncontrolled. `onValueChange` receives the next string on every keystroke, while the native `onChange` handler is forwarded untouched. A form that is reset puts the field back to its `defaultValue`.
 
 Set `multiline` to render a `textarea`; `type` is dropped. `rows` fixes the height, while setting `minRows` or `maxRows` turns auto-sizing on (`data-autosize` on the root) and stops growth at `maxRows`, scrolling beyond it.
 
@@ -105,6 +105,12 @@ An icon or a unit in the field helps people see what to type. These are decorati
 `multiline` is for longer text. Set `rows` to about the length of the answer you expect.
 
 <Canvas of={TextboxStories.Multiline} />
+
+### Statuses
+
+`status` is for a value that is not wrong: `warning`, `success` or `info`. Say why in `helperText`. Use `invalid` for a value that has to change.
+
+<Canvas of={TextboxStories.Statuses} />
 
 ## Props
 

@@ -79,7 +79,9 @@ describe("mistakes made before", () => {
       "call-to-action",
       "check-list",
       "confirm-dialog",
+      "confirm-popover",
       "feature-list",
+      "password-field",
       "timeline",
       "user-menu",
     ];

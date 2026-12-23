@@ -25,6 +25,16 @@ export interface TreeItem {
   loading?: boolean | undefined;
 }
 
+/** A move of one item of a tree. */
+export interface TreeMove {
+  /** The item that moves. */
+  id: string;
+  /** The item it goes into, or `null` for the top level. */
+  parentId: string | null;
+  /** Its place among the items there, counted from 0 without the item itself. */
+  index: number;
+}
+
 /** How items are selected in a tree. */
 export type TreeSelectionMode = "none" | "single" | "multiple";
 
@@ -69,6 +79,14 @@ export interface TreeOwnProps {
   cascade?: boolean | undefined;
   /** Called when an item is opened for use: Enter, or a double click. */
   onItemAction?: ((id: string) => void) | undefined;
+  /**
+   * Lets the user move items, by dragging a row or with Alt and an arrow key: up and down among its
+   * siblings, forward into the one before it, and back out of its parent. Pass the move to `moveTreeItem` to
+   * get the new `items`.
+   */
+  onItemMove?: ((move: TreeMove) => void) | undefined;
+  /** Whether a move is allowed. Every move is by default. */
+  canMoveItem?: ((move: TreeMove) => boolean) | undefined;
   /** Whether a press on a row also opens and closes it, not only a press on its arrow. @default false */
   expandOnClick?: boolean | undefined;
   /** Draws lines from an item down to the ones inside it. @default false */

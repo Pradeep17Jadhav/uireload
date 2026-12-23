@@ -1,7 +1,7 @@
 /** BreakdownBar: one bar divided into the parts of a whole. Built on `List` and `Text`. */
 
 import { forwardRef, type CSSProperties } from "react";
-import { cx, isRenderable, translator, useDefaultProps, useSafeId } from "../../internal";
+import { cx, isRenderable, useTranslator, useDefaultProps, useSafeId } from "../../internal";
 import type { Tone } from "../../foundations";
 import { List, ListItem } from "../list";
 import { Text } from "../text";
@@ -57,7 +57,7 @@ export const BreakdownBar = forwardRef<HTMLDivElement, BreakdownBarProps>(
       classNames,
       ...rest
     } = useDefaultProps("BreakdownBar", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const labelId = useSafeId("uir-breakdown");
 
     const amount = (value: number): number => (Number.isFinite(value) && value > 0 ? value : 0);

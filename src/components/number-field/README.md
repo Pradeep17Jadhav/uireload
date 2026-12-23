@@ -46,6 +46,7 @@ A field for a number, with buttons to step it.
 | `label`          | `ReactNode`                         | —           | Visible label.                                                                                                                                           |
 | `helperText`     | `ReactNode`                         | —           | Help or error text under the field.                                                                                                                      |
 | `invalid`        | `boolean`                           | `false`     | Marks the field as having a problem.                                                                                                                     |
+| `status`         | `"warning" \| "success" \| "info"`  | —           | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it.                                         |
 | `startAdornment` | `ReactNode`                         | —           | Decorative content before the number, such as an icon.                                                                                                   |
 | `endAdornment`   | `ReactNode`                         | —           | Decorative content after the number, such as a unit.                                                                                                     |
 | `tone`           | `Tone`                              | `"primary"` | Colour of the focus ring.                                                                                                                                |
@@ -68,7 +69,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-number-field             data-size, data-tone, data-align, data-controls, data-invalid, data-disabled, data-readonly, data-full-width
+.uir-number-field             data-size, data-tone, data-align, data-controls, data-invalid, data-status, data-disabled, data-readonly, data-full-width
 .uir-number-field__button     data-action
 .uir-number-field__label
 .uir-number-field__required
@@ -90,6 +91,7 @@ Variables (read, never declared): `--uir-number-field-border`, `--uir-number-fie
 
 ## Accessibility
 
+- A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.
 - The input is a `spinbutton` with the value, the limits, and the formatted text as `aria-valuetext`.
 - The buttons are out of the tab order, because the arrow keys do the same. They have names, for touch and voice control.
 - Inside a `FormField` it takes the label, the error and the required mark from it.

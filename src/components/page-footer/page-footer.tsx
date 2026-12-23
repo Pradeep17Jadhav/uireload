@@ -4,8 +4,7 @@
  */
 
 import { forwardRef } from "react";
-import { BASE_MESSAGES, resolveMessage } from "../../i18n";
-import { cx, isRenderable, useDefaultProps } from "../../internal";
+import { cx, isRenderable, useDefaultProps, useTranslator } from "../../internal";
 import { Link } from "../link";
 import { List, ListItem } from "../list";
 import { Text } from "../text";
@@ -38,13 +37,16 @@ export const PageFooter = forwardRef<HTMLElement, PageFooterProps>(
       groups = [],
       bottomStart,
       bottomEnd,
-      label = resolveMessage(undefined, BASE_MESSAGES, "pageFooter.navigation"),
+      label: labelProp,
       linkComponent,
       titleAs = "h2",
+      messages,
       className,
       classNames,
       ...rest
     } = useDefaultProps("PageFooter", inProps);
+    const t = useTranslator(messages);
+    const label = labelProp ?? t("pageFooter.navigation");
 
     const hasAbout = isRenderable(brand) || isRenderable(description);
     const hasMain = hasAbout || groups.length > 0;

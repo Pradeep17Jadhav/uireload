@@ -20,7 +20,7 @@ describe("DateField", () => {
 
   it("reports ISO as soon as typed text is a complete date", async () => {
     const onChange = vi.fn();
-    render(<DateField id="d" label="Date" onChange={onChange} />);
+    render(<DateField id="d" label="Date" onValueChange={onChange} />);
     await userEvent.type(field(), "7/3/2026");
     expect(onChange).toHaveBeenLastCalledWith("2026-03-07");
     await userEvent.tab();
@@ -29,7 +29,7 @@ describe("DateField", () => {
 
   it("flags text that is not a date on blur, and says how to fix it", async () => {
     const onChange = vi.fn();
-    render(<DateField id="d" label="Date" helperText="Statement date" onChange={onChange} />);
+    render(<DateField id="d" label="Date" helperText="Statement date" onValueChange={onChange} />);
     await userEvent.type(field(), "31/02/2026");
     await userEvent.tab();
     expect(onChange).not.toHaveBeenCalled();
@@ -39,7 +39,7 @@ describe("DateField", () => {
 
   it("rejects out-of-range dates", async () => {
     const onChange = vi.fn();
-    render(<DateField id="d" label="Date" max="2026-01-31" onChange={onChange} />);
+    render(<DateField id="d" label="Date" max="2026-01-31" onValueChange={onChange} />);
     await userEvent.type(field(), "01/02/2026");
     await userEvent.tab();
     expect(onChange).not.toHaveBeenCalled();
@@ -48,7 +48,7 @@ describe("DateField", () => {
 
   it("empties to null", async () => {
     const onChange = vi.fn();
-    render(<DateField id="d" label="Date" defaultValue="2026-03-07" onChange={onChange} />);
+    render(<DateField id="d" label="Date" defaultValue="2026-03-07" onValueChange={onChange} />);
     await userEvent.clear(field());
     expect(onChange).toHaveBeenLastCalledWith(null);
   });
@@ -58,7 +58,7 @@ describe("DateField", () => {
       const [value, setValue] = useState<string | null>("2026-03-07");
       return (
         <>
-          <DateField id="d" label="Date" value={value} onChange={setValue} locale="en-GB" />
+          <DateField id="d" label="Date" value={value} onValueChange={setValue} locale="en-GB" />
           <output>{value}</output>
         </>
       );
@@ -111,7 +111,13 @@ describe("MonthPicker", () => {
   it("shows and types month names, reporting YYYY-MM", async () => {
     const onChange = vi.fn();
     render(
-      <MonthPicker id="m" label="Month" defaultValue="2026-03" locale="en-GB" onChange={onChange} />
+      <MonthPicker
+        id="m"
+        label="Month"
+        defaultValue="2026-03"
+        locale="en-GB"
+        onValueChange={onChange}
+      />
     );
     const input = field(/Month/);
     expect(input).toHaveValue("March 2026");
@@ -132,7 +138,7 @@ describe("MonthPicker", () => {
         locale="en-GB"
         openTo="year"
         max="2026-06"
-        onChange={onChange}
+        onValueChange={onChange}
       />
     );
     await userEvent.click(screen.getByRole("button", { name: "Choose month" }));
@@ -154,7 +160,7 @@ describe("DateField: edge cases", () => {
 
   it("accepts a month whose first day is before the minimum", async () => {
     const onChange = vi.fn();
-    render(<MonthPicker label="Date" min="2026-03-15" format="MM/YYYY" onChange={onChange} />);
+    render(<MonthPicker label="Date" min="2026-03-15" format="MM/YYYY" onValueChange={onChange} />);
     await userEvent.type(field(), "03/2026");
     await userEvent.tab();
     expect(onChange).toHaveBeenLastCalledWith("2026-03");

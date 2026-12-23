@@ -3,7 +3,7 @@
  */
 
 import { forwardRef, useRef, useState, type KeyboardEvent } from "react";
-import { cx, glyph, translator, useControllableState, useDefaultProps } from "../../internal";
+import { cx, glyph, useTranslator, useControllableState, useDefaultProps } from "../../internal";
 import { Button } from "../button";
 import { ButtonGroup } from "../button-group";
 import { IconButton } from "../icon-button";
@@ -65,7 +65,7 @@ export const SplitButton = forwardRef<HTMLButtonElement, SplitButtonProps>(
       onKeyDown,
       ...rest
     } = useDefaultProps("SplitButton", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const name = menuLabel ?? t("splitButton.menu");
 
     const [wanted, setOpen] = useControllableState<boolean>({

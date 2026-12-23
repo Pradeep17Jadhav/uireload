@@ -1,5 +1,6 @@
 import type { ElementType, HTMLAttributes, MouseEventHandler, ReactNode, Ref } from "react";
 import type { PartClassNames } from "../../types";
+import type { Messages } from "../../i18n";
 
 /** One link in a page footer. */
 export interface PageFooterLink {
@@ -67,6 +68,8 @@ export interface PageFooterOwnProps {
   linkComponent?: ElementType | undefined;
   /** The column headings' element. Pick the rank that fits the page outline. @default "h2" */
   titleAs?: ElementType | undefined;
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
   /** Extra class names per inner part. */
   classNames?: PartClassNames<PageFooterPart> | undefined;
   /** Forwarded to the root element. */

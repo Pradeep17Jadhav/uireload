@@ -10,6 +10,7 @@
  */
 
 import { createContext, useContext, useId, type Context } from "react";
+import type { FieldStatus } from "../foundations";
 
 export interface FieldContextValue {
   /** The control's id. Labels point at it. */
@@ -19,6 +20,8 @@ export interface FieldContextValue {
   /** The description's id, when a description is rendered. */
   helperId: string | undefined;
   invalid: boolean;
+  /** What there is to say about the value when it is not wrong. */
+  status?: FieldStatus | undefined;
   required: boolean;
   disabled: boolean;
 }

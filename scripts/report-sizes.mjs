@@ -44,6 +44,7 @@ const BUDGETS = {
   index: 9,
   "components/*": 5,
   "icons/*": 1,
+  "locales/*": 5,
 };
 
 /**
@@ -78,9 +79,12 @@ const TOTALS = {
 /**
  * Budgets for the stylesheets, in kB gzipped. `index.css` is one download for every consumer, and its
  * comments once made it more than twice this size without anyone noticing.
+ *
+ * index.css: 55 -> 64 after 0.7.2, for 14 new components and `Transition`: 60.4 kB. The two pickers with a
+ * popup and the two viewers that cover the page are the large ones.
  */
 const CSS_BUDGETS = {
-  "index.css": 55,
+  "index.css": 64,
 };
 
 const KIB = 1024;
@@ -118,6 +122,7 @@ let failures = 0;
 function budgetFor(rel) {
   if (!rel.includes("/")) return "index";
   if (rel.startsWith("icons/")) return "icons/*";
+  if (rel.startsWith("locales/")) return "locales/*";
   return "components/*";
 }
 

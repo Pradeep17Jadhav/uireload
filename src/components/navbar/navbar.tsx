@@ -36,8 +36,14 @@ import {
   type MouseEvent,
   type MouseEventHandler,
 } from "react";
-import { composeHandlers, cx, useDefaultProps } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
+import {
+  composeHandlers,
+  composeRefs,
+  cx,
+  useDefaultProps,
+  useSlidingMark,
+  useTranslator,
+} from "../../internal";
 
 import type { PartClassNames } from "../../types";
 import type { NavbarItem, NavbarPart, NavbarProps } from "./navbar.types";
@@ -84,6 +90,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     toggleLabel,
     linkComponent = "a",
     classNames,
+    messages,
     className,
     style,
     onClick,
@@ -92,12 +99,11 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     onPointerDownCapture,
     ...rest
   } = useDefaultProps("Navbar", inProps);
+  const t = useTranslator(messages);
   const accessibleName =
     label ??
     rest["aria-label"] ??
-    (rest["aria-labelledby"] === undefined
-      ? resolveMessage(undefined, BASE_MESSAGES, "common.mainNavigation")
-      : undefined);
+    (rest["aria-labelledby"] === undefined ? t("common.mainNavigation") : undefined);
 
   const collapsible = collapseBelow !== undefined && orientation === "horizontal";
   const [open, setOpen] = useState(false);
@@ -132,6 +138,14 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     toggleRef.current?.focus({ preventScroll: true });
   };
 
+  const navRef = useRef<HTMLElement | null>(null);
+  useSlidingMark({
+    container: navRef,
+    selector: ".uir-navbar__item:has(> [data-current])",
+    pseudo: "::after",
+    current: current ?? items.find((item) => item.current === true)?.id,
+  });
+
   const list = (
     <ul className={cx("uir-navbar__list", classNames?.["list"])}>
       {items.map((item) => (
@@ -157,7 +171,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
   return (
     <nav
       {...rest}
-      ref={ref}
+      ref={composeRefs(navRef, ref)}
       className={cx("uir-navbar", classNames?.root, className)}
       style={style}
       /*
@@ -198,7 +212,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
             ref={toggleRef}
             type="button"
             className={cx("uir-navbar__toggle", classNames?.["toggle"])}
-            aria-label={toggleLabel ?? resolveMessage(undefined, BASE_MESSAGES, "navbar.toggle")}
+            aria-label={toggleLabel ?? t("navbar.toggle")}
             aria-expanded={expanded}
             aria-controls={panelId}
             onClick={() => setOpen(!open)}

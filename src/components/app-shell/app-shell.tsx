@@ -12,7 +12,7 @@ import {
   cx,
   glyph,
   isRenderable,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useSafeId,
@@ -72,7 +72,7 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
     style,
     ...rest
   } = useDefaultProps("AppShell", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
   const mainId = useSafeId("uir-main");
   const mainRef = useRef<HTMLElement>(null);
 
@@ -93,9 +93,10 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
   const renderSidebar = (inDrawer: boolean) => {
     if (typeof sidebar === "function") return sidebar({ inDrawer, close });
     if (nav === undefined) return sidebar;
-    if (!inDrawer) return <SideNav {...nav} />;
+    if (!inDrawer) return <SideNav messages={messages} {...nav} />;
     return (
       <SideNav
+        messages={messages}
         {...nav}
         collapsed={false}
         collapsible={false}
@@ -175,6 +176,7 @@ export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppSh
       ) : null}
       {hasSidebar ? (
         <Drawer
+          messages={messages}
           open={open && !wide}
           modal
           onClose={close}

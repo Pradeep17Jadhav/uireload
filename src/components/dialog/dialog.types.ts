@@ -7,6 +7,7 @@ import type { PartClassNames } from "../../types";
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref, RefObject } from "react";
 import type { Size, Tone } from "../../foundations";
+import type { Messages } from "../../i18n";
 
 /**
  * How urgent the dialog is, and therefore what role it takes.
@@ -226,6 +227,9 @@ export interface DialogOwnProps {
 
   /** Merged onto the surface element. */
   className?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-dialog__<part>` classes. */
   classNames?: PartClassNames<DialogPart> | undefined;

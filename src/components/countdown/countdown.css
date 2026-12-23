@@ -1,0 +1,179 @@
+/* Countdown. The clock takes the size of the text around it unless it is asked for another. */
+@layer uireload.components {
+  .uir-countdown {
+    --_number: var(--uir-countdown-size, var(--uir-font-size-lg));
+
+    align-items: flex-start;
+    color: var(--uir-countdown-text, var(--uir-tone-text));
+    display: inline-flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    font-variant-numeric: tabular-nums;
+    gap: var(--uir-space-6);
+    max-inline-size: 100%;
+  }
+
+  .uir-countdown[data-tone="neutral"] {
+    color: var(--uir-countdown-text, var(--uir-text));
+  }
+
+  .uir-countdown[data-size="sm"] {
+    --_number: var(--uir-countdown-size, var(--uir-font-size-sm));
+  }
+
+  .uir-countdown[data-size="lg"] {
+    --_number: var(--uir-countdown-size, var(--uir-font-size-3xl));
+  }
+
+  .uir-countdown[data-label-position="start"] {
+    align-items: baseline;
+    flex-flow: row wrap;
+    gap: var(--uir-space-8);
+  }
+
+  .uir-countdown__label {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-sm);
+    line-height: var(--uir-line-height-snug);
+  }
+
+  .uir-countdown__time,
+  .uir-countdown__clock {
+    align-items: baseline;
+    display: inline-flex;
+    flex-wrap: wrap;
+    font-size: var(--_number);
+    font-weight: var(--uir-font-weight-semibold);
+    line-height: var(--uir-line-height-tight);
+  }
+
+  /* `2:05:09` reads from left to right in every language. */
+  .uir-countdown:is([data-variant="clock"], [data-variant="ring"])
+    :is(.uir-countdown__time, .uir-countdown__clock) {
+    direction: ltr;
+    flex-wrap: nowrap;
+  }
+
+  .uir-countdown__finished {
+    font-size: var(--_number);
+    font-weight: var(--uir-font-weight-semibold);
+    line-height: var(--uir-line-height-snug);
+  }
+
+  .uir-countdown__number {
+    direction: ltr;
+    display: inline-flex;
+    overflow: hidden;
+  }
+
+  .uir-countdown__digit {
+    animation: uir-countdown-digit var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  @keyframes uir-countdown-digit {
+    from {
+      opacity: 0;
+      translate: 0 -50%;
+    }
+  }
+
+  .uir-countdown__separator {
+    opacity: var(--uir-opacity-60);
+    padding-inline: var(--uir-space-1);
+  }
+
+  /* ---- Words ------------------------------------------------------------- */
+
+  .uir-countdown[data-variant="words"] .uir-countdown__time {
+    column-gap: var(--uir-space-8);
+  }
+
+  .uir-countdown[data-variant="words"] .uir-countdown__unit {
+    align-items: baseline;
+    display: inline-flex;
+    gap: var(--uir-space-4);
+  }
+
+  .uir-countdown[data-variant="words"] .uir-countdown__name {
+    color: var(--uir-text-muted);
+    font-size: max(
+      var(--uir-font-size-xs),
+      0.7em
+    ); /* uir-allow-literal: a share of the number beside it */
+    font-weight: var(--uir-font-weight-regular);
+  }
+
+  /* ---- Boxes ------------------------------------------------------------- */
+
+  .uir-countdown[data-variant="boxes"] {
+    --_number: var(--uir-countdown-size, var(--uir-font-size-2xl));
+    --_box: var(--uir-space-64);
+  }
+
+  .uir-countdown[data-variant="boxes"][data-size="sm"] {
+    --_number: var(--uir-countdown-size, var(--uir-font-size-lg));
+    --_box: var(--uir-space-48);
+  }
+
+  .uir-countdown[data-variant="boxes"][data-size="lg"] {
+    --_number: var(--uir-countdown-size, var(--uir-font-size-4xl));
+    --_box: var(--uir-size-2xs);
+  }
+
+  .uir-countdown[data-variant="boxes"] .uir-countdown__time {
+    align-items: center;
+    gap: var(--uir-countdown-gap, var(--uir-space-8));
+  }
+
+  .uir-countdown[data-variant="boxes"] .uir-countdown__unit {
+    align-items: center;
+    background-color: var(--uir-countdown-fill, var(--uir-tone-soft));
+    border: var(--uir-border-width) solid
+      var(--uir-countdown-border, color-mix(in srgb, var(--uir-tone-border) 25%, transparent));
+    border-radius: var(--uir-countdown-radius, var(--uir-radius-md));
+    box-sizing: border-box;
+    color: var(--uir-tone-on-soft);
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--uir-space-4);
+    justify-content: center;
+    min-inline-size: var(--_box);
+    padding: var(--uir-space-10) var(--uir-space-8);
+  }
+
+  .uir-countdown[data-variant="boxes"] .uir-countdown__name {
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-regular);
+  }
+
+  /* ---- Ring -------------------------------------------------------------- */
+
+  .uir-countdown[data-variant="ring"] .uir-countdown__clock {
+    font-size: inherit;
+  }
+
+  /* ---- Nearly over -------------------------------------------------------- */
+
+  .uir-countdown[data-urgent]:not([data-paused]) .uir-countdown__time {
+    animation: uir-countdown-beat calc(var(--uir-duration-spin) * 2) var(--uir-easing) infinite;
+  }
+
+  @keyframes uir-countdown-beat {
+    50% {
+      opacity: var(--uir-opacity-60);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-countdown__digit,
+    .uir-countdown[data-urgent]:not([data-paused]) .uir-countdown__time {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-countdown[data-variant="boxes"] .uir-countdown__unit {
+      border-color: CanvasText;
+    }
+  }
+}

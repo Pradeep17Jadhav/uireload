@@ -3,6 +3,7 @@ export {
   BASE_MESSAGES,
   MESSAGE_PLACEHOLDERS,
   SUPPORTED_LOCALES,
+  type LanguagePack,
   type Locale,
   type MessageKey,
 } from "./base-messages";

@@ -187,4 +187,30 @@
       forced-color-adjust: none;
     }
   }
+
+  /* ---- Moving items ---------------------------------------------------- */
+
+  .uir-tree__item[data-dragging] > .uir-tree__row {
+    opacity: var(--uir-opacity-50);
+  }
+
+  /* Where a dragged item would land. */
+  .uir-tree__row[data-drop="before"] {
+    box-shadow: inset 0 var(--uir-border-width-thick) 0 0 var(--uir-primary);
+  }
+
+  .uir-tree__row[data-drop="after"] {
+    box-shadow: inset 0 calc(-1 * var(--uir-border-width-thick)) 0 0 var(--uir-primary);
+  }
+
+  .uir-tree__row[data-drop="inside"] {
+    outline: var(--uir-border-width-medium) solid var(--uir-primary);
+    outline-offset: calc(-1 * var(--uir-border-width-medium));
+  }
+
+  @media (forced-colors: active) {
+    .uir-tree__row[data-drop] {
+      outline: var(--uir-border-width-medium) solid Highlight;
+    }
+  }
 }

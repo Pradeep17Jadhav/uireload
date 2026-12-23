@@ -35,6 +35,7 @@ src/
 tests/                 architecture, packaging, SSR, accessibility and convention suites
 scripts/               build, export-map, CSS lint, size, release and icon generators
 .storybook/            Storybook config, theme presets and toolbars
+                       and the look, sections and "Getting started" pages of the documentation
 docs/                  architecture, foundations, theming, i18n, RTL, accessibility, testing, roadmap,
                        references, and the lists of components to build next
 dist/docs/             generated docs for AI coding agents; never edited by hand

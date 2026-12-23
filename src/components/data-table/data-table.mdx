@@ -85,6 +85,18 @@ Dense, striped, with headings that stay in view, for a long table that people sc
 
 <Canvas of={DataTableStories.Dense} />
 
+### Narrow columns
+
+`narrowColumns="below"` shows the values of columns with `hideBelow` under their row when the table is too narrow for them. Without it they are left out.
+
+<Canvas of={DataTableStories.NarrowColumns} />
+
+### Reorderable
+
+`onRowsReorder` and `onColumnsReorder` add handles, for a pointer or the arrow keys. Rows can only be moved while the table is not sorted.
+
+<Canvas of={DataTableStories.Reorderable} />
+
 ## Props
 
 <ArgTypes of={DataTableStories} />

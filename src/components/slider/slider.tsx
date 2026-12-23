@@ -22,6 +22,7 @@ import {
   useControllableState,
   useDefaultProps,
   useFieldContext,
+  useFormReset,
 } from "../../internal";
 
 /*
@@ -185,15 +186,9 @@ export function Slider(inProps: SliderProps) {
   /** The grid values land on. `snapToStep={false}` has none, and keeps `step` for the keyboard. */
   const grid = snapToStep ? effectiveStep : null;
 
-  const initial = useMemo(
-    () => normalize(defaultValue ?? [min], min, max, grid),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount-only by design, like every default* prop
-    []
-  );
-
-  const [raw, setRaw] = useControllableState<number[]>({
+  const [raw, setRaw, resetRaw] = useControllableState<number[]>({
     value: valueProp === undefined ? undefined : normalize(valueProp, min, max, grid),
-    defaultValue: initial,
+    defaultValue: normalize(defaultValue ?? [min], min, max, grid),
     onChange: onValueChange,
   });
 
@@ -214,6 +209,7 @@ export function Slider(inProps: SliderProps) {
   /* ---- Derived geometry ---------------------------------------------- */
 
   const rootRef = useRef<HTMLDivElement>(null);
+  useFormReset(rootRef, resetRaw);
 
   const thumbs = useMemo<Fraction[]>(
     () => values.map((value) => ({ value, at: fraction(value, min, max) })),

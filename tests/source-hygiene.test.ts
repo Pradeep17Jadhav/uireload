@@ -133,18 +133,20 @@ describe("CSS data attributes", () => {
    * documents it.
    */
   const EMITTED_BY_INTERNAL = readdirSync(join(ROOT, "src/internal"))
-    .filter((file) => file.endsWith(".tsx") && !file.includes(".test."))
+    .filter((file) => /\.tsx?$/.test(file) && !file.includes(".test."))
     .flatMap((file) =>
       [
         ...strip(readFileSync(join(ROOT, "src/internal", file), "utf8")).matchAll(
-          /data-([a-z0-9-]+)\s*=/g
+          /data-([a-z0-9-]+)\s*=|\.dataset\["([a-z0-9]+)"\]\s*=/g
         ),
-      ].map((match) => match[1] as string)
+      ].map((match) => (match[1] ?? match[2]) as string)
     );
 
   const EMITTED_ANYWHERE = new Set([
     ...[...EMITTED_BY_COMPONENT.values()].flatMap((set) => [...set]),
     ...EMITTED_BY_INTERNAL,
+    // Set on the page by `useColorScheme` and `colorSchemeScript`, or by the application.
+    "uir-scheme",
   ]);
 
   it("has no stylesheet rule keyed on an attribute nothing in the library emits", () => {
@@ -248,7 +250,10 @@ describe("CSS data attributes", () => {
    */
   const RUNTIME_PROPS = new Set([
     "--uir-carousel-per-view",
+    "--uir-checkbox-group-columns",
     "--uir-expandable-text-lines",
+    "--uir-mention-field-max-rows",
+    "--uir-mention-field-min-rows",
     "--uir-notification-list-max-height",
     "--uir-slider-at",
     "--uir-slider-from",

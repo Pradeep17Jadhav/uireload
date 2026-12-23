@@ -11,23 +11,24 @@ recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop            | Type                              | Default             | Notes                                                    |
-| --------------- | --------------------------------- | ------------------- | -------------------------------------------------------- |
-| `items`         | `readonly NavbarItem[]`           | —                   | Required.                                                |
-| `label`         | `string`                          | `"Main"`            | The landmark's name.                                     |
-| `current`       | `string`                          | —                   | Current item's id. Overrides `item.current`.             |
-| `onNavigate`    | `(id: string) => void`            | —                   |                                                          |
-| `orientation`   | `"horizontal" \| "vertical"`      | `"horizontal"`      |                                                          |
-| `position`      | `"static" \| "sticky" \| "fixed"` | `"static"`          |                                                          |
-| `brand`         | `ReactNode`                       | —                   | Before the items.                                        |
-| `actions`       | `ReactNode`                       | —                   | After the items.                                         |
-| `size`          | `Size`                            | `"md"`              |                                                          |
-| `disabled`      | `boolean`                         | `false`             | All items.                                               |
-| `collapseBelow` | `"sm" \| "md" \| "lg" \| "xl"`    | —                   | Menu button below this breakpoint. Horizontal bars only. |
-| `toggleLabel`   | `string`                          | `"Navigation menu"` | The menu button's name.                                  |
-| `linkComponent` | `ElementType`                     | `"a"`               | Renders items with an `href`, such as a router's link.   |
-| `className`     | `string`                          | —                   |                                                          |
-| `ref`           | `Ref<HTMLElement>`                | —                   |                                                          |
+| Prop            | Type                              | Default             | Notes                                                                                                 |
+| --------------- | --------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------- |
+| `items`         | `readonly NavbarItem[]`           | —                   | Required.                                                                                             |
+| `label`         | `string`                          | `"Main"`            | The landmark's name.                                                                                  |
+| `current`       | `string`                          | —                   | Current item's id. Overrides `item.current`.                                                          |
+| `onNavigate`    | `(id: string) => void`            | —                   |                                                                                                       |
+| `orientation`   | `"horizontal" \| "vertical"`      | `"horizontal"`      |                                                                                                       |
+| `position`      | `"static" \| "sticky" \| "fixed"` | `"static"`          |                                                                                                       |
+| `brand`         | `ReactNode`                       | —                   | Before the items.                                                                                     |
+| `actions`       | `ReactNode`                       | —                   | After the items.                                                                                      |
+| `size`          | `Size`                            | `"md"`              |                                                                                                       |
+| `disabled`      | `boolean`                         | `false`             | All items.                                                                                            |
+| `collapseBelow` | `"sm" \| "md" \| "lg" \| "xl"`    | —                   | Menu button below this breakpoint. Horizontal bars only.                                              |
+| `toggleLabel`   | `string`                          | `"Navigation menu"` | The menu button's name.                                                                               |
+| `linkComponent` | `ElementType`                     | `"a"`               | Renders items with an `href`, such as a router's link.                                                |
+| `className`     | `string`                          | —                   |                                                                                                       |
+| `ref`           | `Ref<HTMLElement>`                | —                   |                                                                                                       |
+| `messages`      | `Messages`                        | —                   | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 `NavbarItem` is `{ id, label, href?, onSelect?, current?, disabled?, icon?, description? }`.
 

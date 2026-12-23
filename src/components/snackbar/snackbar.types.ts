@@ -8,6 +8,7 @@ import type { PartClassNames } from "../../types";
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "../../foundations";
+import type { Messages } from "../../i18n";
 
 /**
  * Why the snackbar is asking to close.
@@ -151,6 +152,9 @@ export interface SnackbarOwnProps {
 
   /** Merged onto the component root. */
   className?: string | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-snackbar__<part>` classes. */
   classNames?: PartClassNames<SnackbarPart> | undefined;

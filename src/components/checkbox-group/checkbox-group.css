@@ -1,0 +1,287 @@
+/* CheckboxGroup. The boxes are `Checkbox`; this lays them out and draws the cards and chips. */
+@layer uireload.components {
+  .uir-checkbox-group {
+    border: 0;
+    box-sizing: border-box;
+    font-family: var(--uir-font-family);
+    margin: 0;
+    min-inline-size: 0;
+    padding: 0;
+  }
+
+  .uir-checkbox-group__label {
+    color: var(--uir-text);
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+    margin-block-end: var(--uir-space-10);
+    padding: 0;
+  }
+
+  .uir-checkbox-group__required {
+    color: var(--uir-danger-text);
+  }
+
+  .uir-checkbox-group__helper {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-xs);
+    line-height: var(--uir-line-height);
+    margin-block-start: var(--uir-space-8);
+  }
+
+  .uir-checkbox-group[data-invalid] .uir-checkbox-group__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-checkbox-group[data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  .uir-checkbox-group[data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  .uir-checkbox-group[data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+
+  .uir-checkbox-group[data-status] .uir-checkbox-group__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-checkbox-group__select-all {
+    border-block-end: var(--uir-border-width) solid var(--uir-border);
+    margin-block-end: var(--uir-space-10);
+    padding-block-end: var(--uir-space-10);
+  }
+
+  .uir-checkbox-group__options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--uir-checkbox-group-gap, var(--uir-space-10));
+  }
+
+  .uir-checkbox-group[data-orientation="horizontal"] .uir-checkbox-group__options {
+    column-gap: var(--uir-checkbox-group-gap, var(--uir-space-24));
+    flex-flow: row wrap;
+  }
+
+  /* As many columns as asked for, as long as each keeps a width that can be read. */
+  .uir-checkbox-group .uir-checkbox-group__options[data-columns] {
+    --_gap: var(--uir-checkbox-group-gap, var(--uir-space-12));
+    --_share: calc(
+      (100% - var(--_gap) * (var(--uir-checkbox-group-columns) - 1)) /
+        var(--uir-checkbox-group-columns)
+    );
+
+    display: grid;
+    gap: var(--_gap);
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(
+        min(100%, max(var(--_share), var(--uir-checkbox-group-column-min, var(--uir-size-2xs)))),
+        1fr
+      )
+    );
+  }
+
+  .uir-checkbox-group__option {
+    min-inline-size: 0;
+  }
+
+  .uir-checkbox-group__icon {
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-lg);
+    transition: color var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-checkbox-group__icon > svg {
+    block-size: 1em;
+    inline-size: 1em;
+  }
+
+  .uir-checkbox-group[data-variant="plain"]
+    .uir-checkbox-group__option:has(> .uir-checkbox-group__icon) {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: var(--uir-space-8);
+    justify-content: flex-end;
+  }
+
+  .uir-checkbox-group__option[data-checked] .uir-checkbox-group__icon {
+    color: var(--uir-tone-text);
+  }
+
+  /* ---- Card ------------------------------------------------------------ */
+
+  .uir-checkbox-group[data-variant="card"] .uir-checkbox-group__option {
+    align-items: center;
+    background-color: var(--uir-checkbox-group-card-fill, var(--uir-surface-raised));
+    border: var(--uir-border-width) solid var(--uir-checkbox-group-card-border, var(--uir-border));
+    border-radius: var(--uir-checkbox-group-card-radius, var(--uir-radius-md));
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--uir-space-12);
+    padding: var(--uir-space-12) var(--uir-space-14);
+    position: relative;
+    transition:
+      background-color var(--uir-duration) var(--uir-easing),
+      border-color var(--uir-duration) var(--uir-easing),
+      box-shadow var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-checkbox-group[data-variant="card"][data-size="sm"] .uir-checkbox-group__option {
+    padding: var(--uir-space-8) var(--uir-space-10);
+  }
+
+  .uir-checkbox-group[data-variant="card"][data-size="lg"] .uir-checkbox-group__option {
+    padding: var(--uir-space-16) var(--uir-space-18);
+  }
+
+  .uir-checkbox-group[data-variant="card"] .uir-checkbox-group__option[data-checked] {
+    background-color: var(--uir-checkbox-group-card-checked, var(--uir-tone-soft));
+    border-color: var(--uir-tone-border);
+    box-shadow: 0 0 0 var(--uir-border-width) var(--uir-tone-border);
+  }
+
+  /* The label reaches over the whole frame, so a press anywhere on it counts. */
+  .uir-checkbox-group:is([data-variant="card"], [data-variant="chip"])
+    .uir-checkbox__label::before {
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  .uir-checkbox-group[data-variant="card"] .uir-checkbox-group__checkbox {
+    position: static;
+    flex: 1 1 auto;
+  }
+
+  .uir-checkbox-group:is([data-variant="card"], [data-variant="chip"])
+    .uir-checkbox-group__option:has(:focus-visible) {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-checkbox-group[data-invalid][data-variant="card"] .uir-checkbox-group__option,
+  .uir-checkbox-group[data-invalid][data-variant="chip"] .uir-checkbox-group__option {
+    border-color: var(--uir-danger);
+  }
+
+  .uir-checkbox-group[data-status]:is([data-variant="card"], [data-variant="chip"])
+    .uir-checkbox-group__option {
+    border-color: var(--_status);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-checkbox-group:is([data-variant="card"], [data-variant="chip"])
+      .uir-checkbox-group__option:not([data-disabled]):hover {
+      border-color: var(--uir-tone-border);
+    }
+  }
+
+  /* ---- Chip ------------------------------------------------------------ */
+
+  .uir-checkbox-group[data-variant="chip"] .uir-checkbox-group__options:not([data-columns]) {
+    flex-flow: row wrap;
+    gap: var(--uir-checkbox-group-gap, var(--uir-space-8));
+  }
+
+  .uir-checkbox-group[data-variant="chip"] .uir-checkbox-group__option {
+    align-items: center;
+    background-color: var(--uir-checkbox-group-chip-fill, var(--uir-surface-raised));
+    border: var(--uir-border-width) solid
+      var(--uir-checkbox-group-chip-border, var(--uir-border-strong));
+    border-radius: var(--uir-checkbox-group-chip-radius, var(--uir-radius-pill));
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: inline-flex;
+    min-block-size: var(--uir-control-height-sm);
+    padding-inline: var(--uir-space-14);
+    position: relative;
+    transition:
+      background-color var(--uir-duration) var(--uir-easing),
+      border-color var(--uir-duration) var(--uir-easing);
+  }
+
+  .uir-checkbox-group[data-variant="chip"][data-size="lg"] .uir-checkbox-group__option {
+    min-block-size: var(--uir-control-height-md);
+    padding-inline: var(--uir-space-18);
+  }
+
+  .uir-checkbox-group[data-variant="chip"][data-size="sm"] .uir-checkbox-group__option {
+    min-block-size: var(--uir-space-28);
+    padding-inline: var(--uir-space-10);
+  }
+
+  .uir-checkbox-group[data-variant="chip"] .uir-checkbox-group__option[data-checked] {
+    background-color: var(--uir-checkbox-group-chip-checked, var(--uir-tone-soft));
+    border-color: var(--uir-tone-border);
+  }
+
+  .uir-checkbox-group[data-variant="chip"]
+    .uir-checkbox-group__option[data-checked]
+    .uir-checkbox__label {
+    color: var(--uir-tone-on-soft);
+  }
+
+  /* The tick stands in for the box, and makes room for itself. */
+  .uir-checkbox-group[data-variant="chip"] .uir-checkbox__box {
+    display: none;
+  }
+
+  .uir-checkbox-group[data-variant="chip"] .uir-checkbox-group__checkbox {
+    align-items: center;
+    column-gap: 0;
+    display: flex;
+    flex-wrap: wrap;
+    position: static;
+  }
+
+  .uir-checkbox-group[data-variant="chip"] .uir-checkbox__helper {
+    margin: 0;
+    padding-inline-start: var(--uir-space-6);
+  }
+
+  .uir-checkbox-group__tick {
+    color: var(--uir-tone-text);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-sm);
+    inline-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    scale: 0.5;
+    transition:
+      inline-size var(--uir-duration) var(--uir-easing-emphasized),
+      opacity var(--uir-duration) var(--uir-easing),
+      scale var(--uir-duration) var(--uir-easing-emphasized);
+  }
+
+  .uir-checkbox-group__option[data-checked] .uir-checkbox-group__tick {
+    inline-size: var(--uir-space-20);
+    opacity: 1;
+    scale: 1;
+  }
+
+  .uir-checkbox-group[data-variant="chip"] .uir-checkbox-group__icon {
+    font-size: var(--uir-icon-size-md);
+    margin-inline-end: var(--uir-space-6);
+  }
+
+  @media (forced-colors: active) {
+    .uir-checkbox-group:is([data-variant="card"], [data-variant="chip"])
+      .uir-checkbox-group__option[data-checked] {
+      outline: var(--uir-border-width-thick) solid Highlight;
+    }
+  }
+}

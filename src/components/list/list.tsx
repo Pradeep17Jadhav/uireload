@@ -2,8 +2,17 @@
  * List and its parts: rows of text, icons and actions on native list markup.
  */
 
-import { forwardRef } from "react";
-import { cx, useDefaultProps } from "../../internal";
+import { forwardRef, createContext, useContext, useMemo, useRef } from "react";
+import {
+  cx,
+  useDefaultProps,
+  composeHandlers,
+  composeRefs,
+  DragHandle,
+  useReorder,
+  useTranslator,
+  type Translate,
+} from "../../internal";
 import type {
   ListItemButtonProps,
   ListItemIconProps,
@@ -16,6 +25,9 @@ import type {
 function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
+
+/** The strings for the handles of a list whose items can be moved, or `null`. */
+const MoveContext = createContext<Translate | null>(null);
 
 /**
  * A list of rows: text, icons, links or actions, on real `<ul>` or `<ol>` markup.
@@ -48,23 +60,48 @@ export const List = forwardRef<HTMLElement, ListProps>(function List(inProps, re
     disablePadding = false,
     marker = "none",
     subheader,
+    onReorder,
+    messages,
     as,
     className,
     children,
+    onKeyDown,
+    onPointerDown,
     ...rest
   } = useDefaultProps("List", inProps);
+  const t = useTranslator(messages);
+  const rootRef = useRef<HTMLElement | null>(null);
+  const attach = useMemo(() => composeRefs<HTMLElement>(rootRef, ref), [ref]);
+  const movable = onReorder !== undefined;
+  const reorder = useReorder({
+    enabled: movable,
+    container: rootRef,
+    items: ".uir-list__item[data-uir-value]",
+    handle: "[data-uir-handle]",
+    axis: "block",
+    onMove: (order) => onReorder?.(order),
+    nameOf: (value) =>
+      Array.from(rootRef.current?.querySelectorAll<HTMLElement>("[data-uir-name]") ?? []).find(
+        (item) => item.dataset["uirValue"] === value
+      )?.dataset["uirName"] ?? value,
+    t,
+  });
   const Element = as ?? (marker === "decimal" ? "ol" : "ul");
   return (
     <Element
       {...rest}
-      ref={ref}
+      ref={attach}
+      onKeyDown={composeHandlers((event: React.KeyboardEvent<HTMLElement>) => {
+        reorder.onKeyDown(event);
+      }, onKeyDown)}
+      onPointerDown={composeHandlers(reorder.onPointerDown, onPointerDown)}
       className={cx("uir-list", className)}
       data-dense={dense ? "" : undefined}
       data-disable-padding={disablePadding ? "" : undefined}
       data-marker={marker === "none" ? undefined : marker}
     >
       {subheader}
-      {children}
+      <MoveContext.Provider value={movable ? t : null}>{children}</MoveContext.Provider>
     </Element>
   );
 });
@@ -88,6 +125,8 @@ export const List = forwardRef<HTMLElement, ListProps>(function List(inProps, re
  */
 export const ListItem = forwardRef<HTMLElement, ListItemProps>(function ListItem(
   {
+    value,
+    textValue = value,
     secondaryAction,
     disablePadding = false,
     divider = false,
@@ -98,16 +137,22 @@ export const ListItem = forwardRef<HTMLElement, ListItemProps>(function ListItem
   },
   ref
 ) {
+  const t = useContext(MoveContext);
+  const movable = t !== null && value !== undefined;
   return (
     <Element
       {...rest}
       ref={ref}
       className={cx("uir-list__item", className)}
+      data-uir-value={movable ? value : undefined}
+      data-uir-name={movable ? textValue : undefined}
       data-disable-padding={disablePadding ? "" : undefined}
       data-divider={divider ? "" : undefined}
       data-has-action={isRenderable(secondaryAction) ? "" : undefined}
     >
-      {children}
+      {movable ? <DragHandle name={textValue ?? value} t={t} className="uir-list__handle" /> : null}
+      {/* The handle belongs to this item, and a list inside it has its own. */}
+      <MoveContext.Provider value={null}>{children}</MoveContext.Provider>
       {isRenderable(secondaryAction) ? (
         <span className="uir-list__action">{secondaryAction}</span>
       ) : null}

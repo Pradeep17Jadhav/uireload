@@ -225,3 +225,9 @@ export function isTone(value: unknown): value is Tone {
 export function isSize(value: unknown): value is Size {
   return typeof value === "string" && (SIZES as readonly string[]).includes(value);
 }
+
+/**
+ * What a field has to say about its value when it is not wrong: something to look at again, something that
+ * was checked and is fine, or something to know. A wrong value is `invalid`, which goes before all of them.
+ */
+export type FieldStatus = "warning" | "success" | "info";

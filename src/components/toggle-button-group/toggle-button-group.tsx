@@ -35,6 +35,7 @@ import {
   cx,
   useControllableState,
   useRovingFocus,
+  useSlidingMark,
   useDefaultProps,
 } from "../../internal";
 import { ToggleButton } from "../toggle-button";
@@ -163,6 +164,13 @@ export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
   };
 
   const containerRef = useRef<HTMLDivElement>(null);
+  useSlidingMark({
+    container: containerRef,
+    selector: "[data-pressed]",
+    pseudo: "::before",
+    current: isSingle ? selection : null,
+    enabled: isSingle,
+  });
 
   const { handleKeyDown } = useRovingFocus({
     orientation: orientation === "vertical" ? "vertical" : "horizontal",

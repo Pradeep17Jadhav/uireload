@@ -12,7 +12,7 @@ import {
   cx,
   glyph,
   isRenderable,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
 } from "../../internal";
@@ -76,7 +76,7 @@ export const UserMenu = forwardRef<HTMLButtonElement, UserMenuProps>(
       onClick,
       ...rest
     } = useDefaultProps("UserMenu", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const buttonRef = useRef<HTMLButtonElement>(null);
     const [open, setOpen] = useControllableState<boolean>({
       value: openProp,

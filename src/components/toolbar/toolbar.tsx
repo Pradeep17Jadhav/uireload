@@ -19,7 +19,7 @@ import {
   glyph,
   isRenderable,
   readDirection,
-  translator,
+  useTranslator,
   useDefaultProps,
   useIsomorphicLayoutEffect,
 } from "../../internal";
@@ -95,7 +95,7 @@ export const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(function Toolbar
     onKeyDown,
     ...rest
   } = useDefaultProps("Toolbar", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
   const rootRef = useRef<HTMLDivElement>(null);
 
   /* ---- What fits -------------------------------------------------------- */

@@ -10,7 +10,7 @@ import {
   cx,
   glyph,
   isRenderable,
-  translator,
+  useTranslator,
   useDefaultProps,
   useSafeId,
 } from "../../internal";
@@ -69,7 +69,7 @@ export const NotificationList = forwardRef<HTMLElement, NotificationListProps>(
       style,
       ...rest
     } = useDefaultProps("NotificationList", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const titleId = useSafeId("uir-notifications");
     const rootRef = useRef<HTMLElement>(null);
     const unread = items.filter((item) => item.unread === true).length;

@@ -10,8 +10,7 @@
  */
 
 import { forwardRef } from "react";
-import { cx, useDefaultProps } from "../../internal";
-import { resolveMessage, BASE_MESSAGES } from "../../i18n";
+import { cx, useDefaultProps, useTranslator } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./skeleton.css".
@@ -46,12 +45,14 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
     animate = true,
     label,
     classNames,
+    messages,
     className,
     style,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
-  const name = label ?? resolveMessage(undefined, BASE_MESSAGES, "common.loading");
+  const name = label ?? t("common.loading");
 
   /*
    * `lines` is clamped to one, not zero.

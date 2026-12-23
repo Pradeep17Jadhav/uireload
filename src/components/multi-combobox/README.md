@@ -57,6 +57,7 @@ A field to choose several options from a list, by typing. The choices show as ch
 | `label`              | `ReactNode`                                                     | —              | Visible label.                                                                                                                |
 | `helperText`         | `ReactNode`                                                     | —              | Help or error text under the field.                                                                                           |
 | `invalid`            | `boolean`                                                       | `false`        | Marks the field as having a problem.                                                                                          |
+| `status`             | `"warning" \| "success" \| "info"`                              | —              | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it.              |
 | `startAdornment`     | `ReactNode`                                                     | —              | Decorative content before the chips, such as an icon.                                                                         |
 | `tone`               | `Tone`                                                          | `"primary"`    | Colour of the chips and the focus ring.                                                                                       |
 | `size`               | `Size`                                                          | `"md"`         | Size of the field.                                                                                                            |
@@ -78,7 +79,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-multi-combobox                      data-size, data-tone, data-open, data-loading, data-invalid, data-disabled, data-full-width
+.uir-multi-combobox                      data-size, data-tone, data-open, data-loading, data-invalid, data-status, data-disabled, data-full-width
 .uir-multi-combobox__check               data-state
 .uir-multi-combobox__option-label
 .uir-multi-combobox__plus
@@ -119,6 +120,7 @@ Variables (read, never declared): `--uir-multi-combobox-active`, `--uir-multi-co
 
 ## Accessibility
 
+- A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.
 - The input is a `combobox` and the list a `listbox` that takes more than one choice. The focus stays in the input.
 - The chips are a list, and each has a button to remove it.
 - After each change the number of chosen options is read out.

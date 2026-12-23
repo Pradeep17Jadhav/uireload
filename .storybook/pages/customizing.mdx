@@ -1,0 +1,53 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Getting started/Customizing" />
+
+# Customizing
+
+Three ways to restyle one component, from the lightest to the most specific. Your own CSS wins over the library's, whatever its specificity, as long as it is not in a cascade layer.
+
+## Its variables
+
+```css
+.settings .uir-switch {
+  --uir-switch-duration: 100ms;
+}
+```
+
+## Its parts and states
+
+Every part has a class and every state a `data-*` attribute.
+
+```css
+.uir-select__option[data-active] {
+  background: var(--uir-primary-soft);
+}
+```
+
+## Your own classes
+
+```tsx
+<Slider label="Price" classNames={{ root: "price", track: "price-track", thumb: "price-thumb" }} />
+```
+
+## Default props
+
+`UIReloadConfigProvider` sets default props for everything inside it. It is optional.
+
+```tsx
+import { UIReloadConfigProvider } from "uireload";
+
+<UIReloadConfigProvider defaults={{ Button: { variant: "solid" }, Tile: { padding: "lg" } }}>
+  <App />
+</UIReloadConfigProvider>;
+```
+
+## Another element
+
+`Button`, `IconButton`, `Link` and the text and layout components take `as`, for example to use your router's link. `Navbar`, `SideNav` and `Breadcrumbs` take `linkComponent`.
+
+```tsx
+<Button as={RouterLink} to="/reports">
+  Reports
+</Button>
+```

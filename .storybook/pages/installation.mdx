@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Getting started/Installation" />
+
+# Installation
+
+```bash
+npm install uireload
+```
+
+It works with React 18.2 or newer, including React 19, and has no other dependencies.
+
+## Add the stylesheet
+
+Load it once, at the root of your app. It has the styles of every component, in about 50 kB compressed.
+
+```tsx
+import "uireload/styles.css";
+```
+
+The stylesheet styles components and never the page itself. If your app has no page styles of its own, add the baseline too. It removes the margin around the page and gives it the theme's background, text color and font.
+
+```tsx
+import "uireload/baseline.css";
+```
+
+## Import components
+
+Import from `uireload`, or one at a time from `uireload/components/<name>`. Each icon has its own file.
+
+```tsx
+import { Button, Switch } from "uireload";
+import { Textbox } from "uireload/components/textbox";
+import Add from "uireload/icons/Add";
+```
+
+There is no provider to put around your app.

@@ -1,7 +1,8 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Badge } from "uireload/components/badge";
-import { Tree, type TreeItem } from "uireload/components/tree";
+import { moveTreeItem, Tree, type TreeItem } from "uireload/components/tree";
 import FileTextOutlined from "uireload/icons/FileTextOutlined";
 import FolderFilled from "uireload/icons/FolderFilled";
 import FolderOutlined from "uireload/icons/FolderOutlined";
@@ -102,4 +103,14 @@ export const Empty: Story = { args: { items: [], empty: "No files yet" } };
 export const HighContrastRtl: Story = {
   args: { defaultSelected: ["2026"], guides: true },
   globals: { scheme: "high-contrast", direction: "rtl" },
+};
+
+/** Drag a row onto, before or after another, or press Alt and an arrow key. */
+export const Movable: Story = {
+  render: function Movable(args) {
+    const [items, setItems] = useState(args.items);
+    return (
+      <Tree {...args} items={items} onItemMove={(move) => setItems(moveTreeItem(items, move))} />
+    );
+  },
 };

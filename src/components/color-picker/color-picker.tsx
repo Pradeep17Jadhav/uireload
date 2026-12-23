@@ -5,11 +5,13 @@ import {
   cx,
   glyph,
   isRenderable,
-  translator,
+  useTranslator,
   useControllableState,
   useDefaultProps,
   useFieldContext,
   useSafeId,
+  useFormReset,
+  composeRefs,
 } from "../../internal";
 import { Popover } from "../popover";
 import { normalizeHex } from "./color";
@@ -65,7 +67,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       "aria-describedby": ariaDescribedBy,
       ...rest
     } = useDefaultProps("ColorPicker", inProps);
-    const t = translator(messages);
+    const t = useTranslator(messages);
     const field = useFieldContext();
     const generated = useSafeId("uir-color");
     const id = idProp ?? field?.id ?? generated;
@@ -77,12 +79,17 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
 
     const clean = (text: string | null | undefined): string | null | undefined =>
       text === undefined || text === null ? text : normalizeHex(text, true);
-    const [value, setValue] = useControllableState<string | null>({
+    const [value, setValue, resetValue] = useControllableState<string | null>({
       value: clean(valueProp),
       defaultValue: clean(defaultValue) ?? null,
       onChange: onValueChange,
     });
     const committed = useRef(value);
+    const rootRef = useRef<HTMLDivElement | null>(null);
+    useFormReset(rootRef, () => {
+      if (valueProp === undefined) committed.current = clean(defaultValue) ?? null;
+      resetValue();
+    });
     const pick = (next: string | null, settled: boolean): void => {
       if (next !== value) setValue(next);
       if (settled && next !== committed.current) {
@@ -123,7 +130,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     return (
       <div
         {...rest}
-        ref={ref}
+        ref={composeRefs(rootRef, ref)}
         className={cx("uir-color-picker", classNames?.root, className)}
         data-size={size}
         data-inline={inline ? "" : undefined}

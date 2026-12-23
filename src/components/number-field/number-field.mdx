@@ -105,6 +105,7 @@ Set these on the component or any ancestor: `--uir-number-field-border`, `--uir-
 
 ## Accessibility
 
+- `status` says something about a value that is not wrong: `warning`, `success` or `info`. It shows an icon and says the word, so the colour is never the only sign. `invalid` goes before it.
 - The input is a `spinbutton` with the value, the limits, and the formatted text as `aria-valuetext`.
 - The buttons are out of the tab order, because the arrow keys do the same. They have names, for touch and voice control.
 - Inside a `FormField` it takes the label, the error and the required mark from it.

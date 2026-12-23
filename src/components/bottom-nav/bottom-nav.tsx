@@ -1,10 +1,12 @@
 /** BottomNav: the main destinations of an app on a phone, within reach of a thumb. */
 
-import { forwardRef } from "react";
+import { forwardRef, useRef } from "react";
 import {
   cx,
+  composeRefs,
   isRenderable,
-  translator,
+  useSlidingMark,
+  useTranslator,
   useControllableState,
   useDefaultProps,
 } from "../../internal";
@@ -53,17 +55,25 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(function Bottom
     classNames,
     ...rest
   } = useDefaultProps("BottomNav", inProps);
-  const t = translator(messages);
+  const t = useTranslator(messages);
   const [current, setCurrent] = useControllableState<string | undefined>({
     value: currentProp,
     defaultValue: defaultCurrent,
+  });
+
+  const navRef = useRef<HTMLElement | null>(null);
+  useSlidingMark({
+    container: navRef,
+    selector: "[aria-current] .uir-bottom-nav__icon",
+    pseudo: "::before",
+    current,
   });
 
   return (
     <nav
       aria-label={label ?? (rest["aria-labelledby"] ? undefined : t("common.mainNavigation"))}
       {...rest}
-      ref={ref}
+      ref={composeRefs(navRef, ref)}
       className={cx("uir-bottom-nav", classNames?.root, className)}
       data-position={position}
       data-labels={labels}
