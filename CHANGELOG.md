@@ -7,6 +7,21 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-23
+
+0.7.1 changes only how the library is built and tested. Its components, styles and API are the same as in
+0.7.0.
+
+### Changed
+
+- **Line endings:** `.gitattributes` keeps LF on every system. Windows checkouts got CRLF, which failed the format
+  check, some tests and the export map check.
+
+### Security
+
+- **Development tools:** Vitest 4 and patched versions of Vite, Storybook and others, so `npm audit` finds nothing high
+  or critical. None of them is a dependency of the published package.
+
 ## [0.7.0] - 2026-12-22
 
 0.7.0 adds 29 components, which makes 95 in all, and submenus in `Menu`. It also fixes what a review of the whole

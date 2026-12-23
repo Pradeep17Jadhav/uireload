@@ -37,7 +37,6 @@ for AI coding agents, are in the same release.
 
 | Step                               | Done when                                                                                                         |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Publish 0.6.0                      | The `v0.6.0` tag is pushed from `main` after merging `feat/v0.4.0`.                                               |
 | Migrate the trading dashboard      | Its old component kit and icon packages are removed from `package.json`, using the `trading` preset as its theme. |
 | Migrate the personal-finance site  | The same, with the `money` preset.                                                                                |
 | Feed back what the migrations need | Every workaround written in an application becomes an issue here, then a fix or a documented gap.                 |
@@ -49,7 +48,7 @@ for AI coding agents, are in the same release.
 | Virtualised `List`, `Table` and `DataTable` body     | Only when a consumer's row count makes rendering every row measurable.                                                     |
 | Responsive `spacing` / `direction` on Grid and Stack | Per-breakpoint objects, if inline media queries in consumers keep appearing.                                               |
 | Editing cells in `DataTable`                         | A cell can render any field today. Build it in when a consumer needs saving, checking and keyboard movement between cells. |
-| Times in `DateRangeField`                            | It picks whole days. Add it with a time field, which the library does not have yet.                                        |
+| Times in `DateRangeField`                            | It picks whole days. Add it with `TimeField` when a consumer needs it.                                                     |
 
 ## Known gaps
 
@@ -57,7 +56,6 @@ Found while building the secondary components and the agent docs, and not fixed 
 
 | Gap                                                                                                                              | What to do                                                                                                                                                                                                  |
 | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The `success` tone of a soft `Chip` has a text contrast of 4.27 in the light scheme, and 4.5 is needed                           | Fix it in `Chip`. `MetricPanel` corrects it for itself today, and that correction then goes.                                                                                                                |
 | Callbacks have different names: `onValueChange` on some components, `onChange` or `onCheckedChange` on others                    | Settle on one per kind of value in the next major release, since it breaks callers. Until then `dist/docs/llms.txt` lists which component uses which.                                                       |
 | Messages have one plural form, plus one for a limit of one. Languages with more forms cannot be served                           | Add plural categories with `Intl.PluralRules`. Until then, pass the text in `messages`.                                                                                                                     |
 | Components cannot be imported straight into a Next.js server component, because the build does not mark them as client code      | Add `"use client"` to the component entry points, not to the barrel or `color-scheme-script`, whose plain functions a server calls. Until then, import them from a file that has it.                        |
