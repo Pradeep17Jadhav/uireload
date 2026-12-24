@@ -7,6 +7,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-24
+
 ### Added
 
 - **Icons for apps with markets, charts and money, which makes 786 modules with the logos below:**
