@@ -87,3 +87,4 @@ export {
   type PickFieldOwnProps,
   type PickFieldPart,
 } from "./pick-field";
+export { canEndAt, rangeLength, rangeProblem, type RangeRules } from "./date-range";

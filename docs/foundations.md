@@ -294,6 +294,11 @@ paragraph readable. Sharing one number between them is why large text in a UI of
 One radius for every control. Mixed radii are the single most common reason a component
 family looks unrelated.
 
+**`shape` is the exception a consumer asks for.** Buttons, badges, chips and pagination take `shape`, from `SHAPES` in
+`src/foundations.ts`: `rounded` is the radius of the theme, `pill` is round at the ends, and `square` has no rounding. A
+component that takes it uses that type and those three names, and members of a group take the shape of the group. To
+change every corner in an app, set `--uir-shape` instead.
+
 Controls are **single-line and truncate**. A button that wraps to two lines breaks
 every row alignment below it.
 

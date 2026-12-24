@@ -99,6 +99,18 @@ With `disabled` the whole strip can be read but not used, for example while the 
 
 <Canvas of={StepperStories.Disabled} />
 
+### Looks
+
+Numbers, dots and a bar, for less and less attention.
+
+<Canvas of={StepperStories.Looks} />
+
+### Icons and sizes
+
+An `icon` in place of the number, in three sizes.
+
+<Canvas of={StepperStories.IconsAndSizes} />
+
 ## Props
 
 <ArgTypes of={StepperStories} />
@@ -162,6 +174,10 @@ Component tokens can be set on any ancestor or on one stepper:
 - `--uir-stepper-connector` — connector colour.
 
 The strip is a grid with one equal column per step, which keeps every connector the same length. `vertical` reuses the same grid with row flow, so the markup is identical in both orientations. The connector is a `::before` on every item except the first, positioned with logical inset properties so it mirrors in right-to-left layouts. Labels use `text-wrap: balance` rather than truncation.
+
+More state: `data-variant`, `data-size`.
+
+`.uir-stepper__icon` is stable too.
 
 ## Accessibility
 

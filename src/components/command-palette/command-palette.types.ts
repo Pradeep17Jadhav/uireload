@@ -71,7 +71,7 @@ export interface CommandPaletteOwnProps {
   onOpenChange?: ((open: boolean) => void) | undefined;
   /** The key that opens and closes it. `null` for none. @default "mod+k" */
   hotkey?: string | null | undefined;
-  /** Makes the `shortcut` of each item work on the page, also while this is closed. @default false */
+  /** Makes the `shortcut` of each item with an `onSelect` or `href` of its own work on the page, while this is closed. @default false */
   bindShortcuts?: boolean | undefined;
   /**
    * Called with any item that is chosen, after its own `onSelect`. For a link, `event.preventDefault()`

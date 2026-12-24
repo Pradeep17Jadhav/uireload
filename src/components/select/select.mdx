@@ -55,6 +55,8 @@ A group is `{ group: true, label, textValue?, options }` and renders as a `role=
 - `typeahead` defaults to `true` and `typeaheadDelay` defaults to `1000` milliseconds. Typing commits, browsing does not: arrows and `Home`/`End` open the list and move only the highlight, while typing selects the first match without opening the list. `typeahead={false}` removes the only keyboard route to change the value without opening the popup.
 - `closeOnOutsidePress` defaults to `true`. `closeOnSelect` defaults to `true` for single selection and `false` when `multiple`. `closeOnEscape` is deliberately absent and typed as `never`: Escape always closes the list without changing the selection, and passing `closeOnEscape` is a type error.
 - `classNames` and `slotProps` address the parts `root`, `label`, `trigger`, `value`, `helper`, `popup`, `listbox` and `option`. Native `HTMLAttributes` are forwarded to the trigger `<button>`, not the root, and `ref` points at the trigger. `onValueChange` reports a value rather than a DOM event. `onChange` is its old name and still works.
+- `children` on an option is a second line, such as the full name of a time zone.
+- `clearable` for a choice that people may take back. Leave it out when an answer is needed.
 
 ## Examples
 
@@ -112,6 +114,18 @@ Focus the field and start typing: the first match is chosen without opening the 
 
 <Canvas of={SelectStories.Multiple} />
 
+### Clearable and loading
+
+A button that empties the field, and a spinner while the options arrive.
+
+<Canvas of={SelectStories.ClearableAndLoading} />
+
+### Select all
+
+With `multiple`, one button chooses all, or none.
+
+<Canvas of={SelectStories.SelectAll} />
+
 ## Props
 
 <ArgTypes of={SelectStories} />
@@ -150,6 +164,8 @@ Additional stable classes:
 - `.uir-select__option-label` — the option label plus optional detail.
 - `.uir-select__option-icon` — an option's leading icon.
 - `.uir-select__check` — the drawn check square shown in multiple mode.
+- `.uir-select__clear`
+- `.uir-select__all`
 
 State is exposed on the root as `data-size`, `data-variant`, `data-tone`, `data-invalid`, `data-disabled`, `data-required`, `data-full-width`, `data-empty` and `data-multiple`, and on each option as `data-active`, `data-selected` and `data-disabled`.
 
@@ -183,6 +199,8 @@ Component tokens:
 - `--uir-select-hover` — option hover fill.
 
 `--uir-select-active`, `--uir-select-active-border` and `--uir-select-hover` are declared on the root and fall back to global values, because the listbox opens in a portalled popover and does not inherit root-scoped tokens. The highlight is drawn with an inset box-shadow, so moving it does not shift the options below it. The selected option also shows a `✓` glyph, so highlight and selection are distinguishable without relying on colour alone.
+
+More state: `data-clearable`, `data-loading`.
 
 ## Accessibility
 

@@ -12,14 +12,15 @@ whole visual contract from `Button`.
 
 ## Props
 
-| Prop                                           | Type                         | Default     | Notes                        |
-| ---------------------------------------------- | ---------------------------- | ----------- | ---------------------------- |
-| `pressed`                                      | `boolean`                    | —           | Controlled when defined.     |
+| Prop                                           | Type                         | Default     | Notes                                                                 |
+| ---------------------------------------------- | ---------------------------- | ----------- | --------------------------------------------------------------------- |
+| `pressed`                                      | `boolean`                    | —           | Controlled when defined.                                              |
 | `defaultPressed`                               | `boolean`                    | `false`     |
 | `onPressedChange`                              | `(pressed: boolean) => void` | —           |
-| `role`                                         | `"button" \| "radio"`        | `"button"`  | Set by the group. See below. |
-| `value`                                        | `string`                     | —           | Required inside a group.     |
+| `role`                                         | `"button" \| "radio"`        | `"button"`  | Set by the group. See below.                                          |
+| `value`                                        | `string`                     | —           | Required inside a group.                                              |
 | `variant`/`tone`/`size`/`disabled`/`startIcon` | as `Button`                  | as `Button` |
+| `shape`                                        | `Shape`                      | `"rounded"` | Corners of the button. A `ToggleButtonGroup` decides for its members. |
 
 ## Reconciled design
 

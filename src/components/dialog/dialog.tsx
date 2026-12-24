@@ -136,6 +136,9 @@ export function Dialog(inProps: DialogProps) {
     maxWidth,
     fullWidth = false,
     fullScreen = false,
+    fullScreenBelow,
+    placement = "center",
+    backdrop = "dim",
     scroll = "paper",
     initialFocus = "auto",
     restoreFocus = true,
@@ -317,6 +320,7 @@ export function Dialog(inProps: DialogProps) {
         ref={backdropRef}
         className={cx("uir-dialog__backdrop", classNames?.["backdrop"])}
         aria-hidden="true"
+        data-backdrop={backdrop === "dim" ? undefined : backdrop}
         data-closing={closing ? "" : undefined}
         onClick={() => {
           if (closeOnBackdropPress) close("backdrop-press");
@@ -359,6 +363,8 @@ export function Dialog(inProps: DialogProps) {
           data-max-width={maxWidth === false ? "none" : maxWidth}
           data-full-width={fullWidth ? "" : undefined}
           data-full-screen={fullScreen ? "" : undefined}
+          data-full-screen-below={fullScreen ? undefined : fullScreenBelow}
+          data-placement={placement === "center" ? undefined : placement}
           data-scroll={scroll === "body" ? "body" : undefined}
           data-tone={tone}
           data-urgency={urgency}

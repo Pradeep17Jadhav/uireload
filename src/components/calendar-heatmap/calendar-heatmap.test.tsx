@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -53,5 +53,13 @@ describe("CalendarHeatmap", () => {
     expect(onDayClick).toHaveBeenLastCalledWith("2026-03-04", DAYS[1]);
     await user.keyboard("{ArrowDown}{Enter}");
     expect(onDayClick).toHaveBeenLastCalledWith("2026-03-05", null);
+  });
+});
+
+describe("CalendarHeatmap: no days", () => {
+  it("goes nowhere when the range is empty", () => {
+    render(<CalendarHeatmap label="Visits" days={[]} from="2026-02-01" to="2026-01-01" />);
+    fireEvent.keyDown(screen.getByRole("group"), { key: "Home" });
+    expect(document.querySelector(".uir-calendar-heatmap__tooltip")).toBeNull();
   });
 });

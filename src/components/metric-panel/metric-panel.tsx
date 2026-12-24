@@ -45,6 +45,7 @@ export const MetricPanel = forwardRef<HTMLElement, MetricPanelProps>(
       children,
       variant = "outline",
       tone = "primary",
+      elevation,
       size = "md",
       labelAs = "h3",
       messages,
@@ -63,6 +64,7 @@ export const MetricPanel = forwardRef<HTMLElement, MetricPanelProps>(
         {...rest}
         ref={ref}
         tone={tone}
+        elevation={elevation}
         className={cx("uir-metric-panel", classNames?.root, className)}
         classNames={{ body: cx("uir-metric-panel__body", classNames?.body) }}
         data-variant={variant}

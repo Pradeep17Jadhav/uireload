@@ -38,6 +38,7 @@ export const CallToAction = forwardRef<HTMLElement, CallToActionProps>(
       layout = "stacked",
       variant = "soft",
       tone = "primary",
+      elevation,
       size = "md",
       titleAs = "h2",
       className,
@@ -54,6 +55,7 @@ export const CallToAction = forwardRef<HTMLElement, CallToActionProps>(
         as="section"
         ref={ref}
         tone={tone}
+        elevation={elevation}
         className={cx("uir-call-to-action", classNames?.root, className)}
         classNames={{ body: cx("uir-call-to-action__body", classNames?.body) }}
         data-layout={layout}

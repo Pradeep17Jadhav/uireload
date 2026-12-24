@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Grid } from "uireload/components/grid";
+import { Tile } from "uireload/components/tile";
 
 const cell = {
   background: "var(--uir-primary-wash)",
@@ -62,5 +63,16 @@ export const LegacyShorthand: Story = {
         </Grid>
       </Grid>
     </div>
+  ),
+};
+
+/** With `minItemWidth` the grid decides how many columns fit. There are no breakpoints to choose. */
+export const AsManyAsFit: Story = {
+  render: () => (
+    <Grid container minItemWidth={160} spacing={1}>
+      {["Rome", "Oslo", "Lima", "Kyoto", "Cairo", "Quito"].map((city) => (
+        <Tile key={city}>{city}</Tile>
+      ))}
+    </Grid>
   ),
 };

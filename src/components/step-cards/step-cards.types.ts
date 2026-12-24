@@ -31,6 +31,9 @@ export interface StepCardsOwnProps {
   start?: number | undefined;
   /** Colour of the numbers. @default "primary" */
   tone?: Tone | undefined;
+
+  /** How far the card seems to be above the page. @default "flat" */
+  elevation?: "flat" | "raised" | "floating" | undefined;
   /** The titles' element. Pick the rank that fits the page outline. @default "h3" */
   titleAs?: ElementType | undefined;
   /** Extra class names per inner part. */

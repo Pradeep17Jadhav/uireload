@@ -68,6 +68,7 @@ describe("mistakes made before", () => {
     ).toEqual([
       "chat-composer", // Its field is a `Textbox`, which does. The `input` is the hidden one for files.
       "command-palette", // A search over a page, not a question in a form.
+      "pagination", // The page to go to, not a question in a form.
     ]);
   });
 

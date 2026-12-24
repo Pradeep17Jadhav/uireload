@@ -30,6 +30,7 @@ import {
   useFormReset,
   withStatus,
 } from "../../internal";
+import { markText } from "../../internal/pick-field";
 import { Popover } from "../popover";
 import type { MultiComboboxOption, MultiComboboxProps } from "./multi-combobox.types";
 
@@ -86,6 +87,7 @@ function MultiComboboxInner<T>(
     getOptionGroup = defaultGroup,
     filterOptions,
     renderOption,
+    highlightMatches = false,
     renderChip,
     onCreateOption,
     separators = [],
@@ -482,7 +484,11 @@ function MultiComboboxInner<T>(
         <>
           {hideSelected ? null : check(selected ? "on" : "off")}
           <span className="uir-multi-combobox__option-copy">
-            <span className="uir-multi-combobox__option-label">{labelOf(entry.option)}</span>
+            <span className="uir-multi-combobox__option-label">
+              {highlightMatches
+                ? markText(labelOf(entry.option), inputValue)
+                : labelOf(entry.option)}
+            </span>
             {description === undefined ? null : (
               <span className="uir-multi-combobox__option-description">{description}</span>
             )}

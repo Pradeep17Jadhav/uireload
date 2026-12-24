@@ -184,3 +184,26 @@ describe("Chat", () => {
     expect(scroller.scrollTop).toBe(400);
   });
 });
+
+describe("Chat: another conversation", () => {
+  const talk = (id: string): ChatMessage[] => [
+    { id: `${id}-1`, from: "other", content: `${id} first` },
+    { id: `${id}-2`, from: "other", content: `${id} second` },
+  ];
+
+  it("starts at its end, with nothing read out as new", async () => {
+    vi.useFakeTimers();
+    try {
+      const { rerender } = render(<Chat items={talk("a")} />);
+      rerender(<Chat items={talk("b")} />);
+      await act(() => vi.advanceTimersByTimeAsync(1000));
+      expect(document.querySelector("[data-fresh]")).toBeNull();
+      const said = [...document.querySelectorAll("[aria-live]")].map((node) => node.textContent);
+      expect(said.join(" ")).not.toContain("b first");
+      rerender(<Chat items={[...talk("b"), { id: "b-3", from: "other", content: "b third" }]} />);
+      expect(document.querySelectorAll("[data-fresh]")).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

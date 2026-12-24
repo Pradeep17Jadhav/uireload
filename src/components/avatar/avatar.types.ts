@@ -8,14 +8,16 @@ import type { PartClassNames } from "../../types";
 
 import type { CSSProperties, HTMLAttributes, ImgHTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "../../foundations";
+import type { Messages } from "../../i18n";
 
 /**
- * Shape.
- *
- * `square` is deliberately absent: at avatar sizes a hard square is what a company logo wants, which
- * is an image rather than an avatar.
+ * Shape. `circular` for people. `rounded` and `square` for teams, products and companies, so that the two
+ * are told apart in a list.
  */
-export type AvatarShape = "circular" | "rounded";
+export type AvatarShape = "circular" | "rounded" | "square";
+
+/** Whether someone can be reached. */
+export type AvatarStatus = "online" | "away" | "busy" | "offline";
 
 /**
  * Size.
@@ -35,7 +37,7 @@ export type AvatarShape = "circular" | "rounded";
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** Inner parts of a avatar, for `classNames`: each takes a class next to the stable `uir-avatar__<part>` one. */
-export type AvatarPart = "root" | "badge" | "glyph" | "image" | "initials";
+export type AvatarPart = "root" | "badge" | "glyph" | "image" | "initials" | "status";
 
 export interface AvatarOwnProps {
   /**
@@ -69,10 +71,7 @@ export interface AvatarOwnProps {
   initials?: string | undefined;
 
   /**
-   * Shape.
-   *
-   * `square` is not offered: a rounded square at avatar sizes reads as a slightly squashed circle, and
-   * a hard square is what a company logo wants, which is an image rather than an avatar.
+   * Shape. `circular` for people, `rounded` or `square` for teams and companies.
    *
    * @default "circular"
    */
@@ -114,11 +113,12 @@ export interface AvatarOwnProps {
     | undefined;
 
   /**
-   * Fill when there is no image.
+   * Fill when there is no image. `auto` takes one of the tones by the name in `alt` or the initials, always
+   * the same one for the same name, so that people in a list are easier to tell apart.
    *
    * @default "neutral"
    */
-  tone?: Tone | undefined;
+  tone?: Tone | "auto" | undefined;
 
   /**
    * Whether the whole avatar is activatable.
@@ -139,6 +139,12 @@ export interface AvatarOwnProps {
    * meets as an unlabelled shape.
    */
   badge?: ReactNode | undefined;
+
+  /** Whether the person can be reached, as a mark in the corner that is also read out. `badge` goes before it. */
+  status?: AvatarStatus | undefined;
+
+  /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
+  messages?: Messages | undefined;
 
   /** Not actionable. Native `disabled` when interactive. @default false */
   disabled?: boolean | undefined;

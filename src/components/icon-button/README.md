@@ -15,11 +15,12 @@ their function.
 
 All of `Button`'s props except `fullWidth`, `startIcon` and `endIcon`, plus:
 
-| Prop       | Type                        | Default   | Notes                                |
-| ---------- | --------------------------- | --------- | ------------------------------------ |
-| `edge`     | `"start" \| "end" \| false` | `false`   | Removes padding on one inline edge.  |
-| `variant`  | `Variant`                   | `"ghost"` | Differs from `Button`'s `"outline"`. |
-| `children` | `ReactNode`                 | —         | The icon. Required.                  |
+| Prop       | Type                        | Default     | Notes                                      |
+| ---------- | --------------------------- | ----------- | ------------------------------------------ |
+| `edge`     | `"start" \| "end" \| false` | `false`     | Removes padding on one inline edge.        |
+| `variant`  | `Variant`                   | `"ghost"`   | Differs from `Button`'s `"outline"`.       |
+| `children` | `ReactNode`                 | —           | The icon. Required.                        |
+| `shape`    | `Shape`                     | `"rounded"` | Corners of the button. `pill` is a circle. |
 
 ### `aria-label` is required
 

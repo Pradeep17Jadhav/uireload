@@ -18,7 +18,7 @@ import type { Messages } from "../../i18n";
  * that interrupts or an info banner that shouts.
  */
 /** How loud it looks. A page of solid alerts is a page of stop signs. */
-export type AlertVariant = "soft" | "outlined" | "solid";
+export type AlertVariant = "soft" | "outlined" | "solid" | "accent";
 
 /** Inner parts of an alert, for `classNames` and `slotProps`. */
 export type AlertPart = "root" | "icon" | "body" | "title" | "message" | "action" | "dismiss";
@@ -74,6 +74,12 @@ export interface AlertOwnProps {
    */
   variant?: AlertVariant | undefined;
 
+  /** `sm` has less space and smaller text, for a message inside a form or a card. @default "md" */
+  size?: "sm" | "md" | undefined;
+
+  /** Goes from edge to edge without corners, for a message about the whole page or app. @default false */
+  banner?: boolean | undefined;
+
   /**
    * Visible heading above the message.
    *
@@ -94,6 +100,9 @@ export interface AlertOwnProps {
 
   /** Trailing actions — "Retry", "Dismiss", "View details". */
   action?: ReactNode | undefined;
+
+  /** `end` puts the action in line with the message, when there is room. @default "below" */
+  actionPlacement?: "below" | "end" | undefined;
 
   /**
    * Whether a dismiss control is shown.

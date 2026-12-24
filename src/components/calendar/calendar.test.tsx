@@ -231,3 +231,54 @@ describe("Calendar with more than one day", () => {
     expect(onMonthChange).toHaveBeenCalledExactlyOnceWith("2026-04-01");
   });
 });
+
+describe("Calendar: a stay", () => {
+  const day = (name: RegExp) => screen.getByRole("button", { name });
+
+  it("ends on a taken day with nights, but not beyond it", async () => {
+    const onRangeChange = vi.fn();
+    render(
+      <Calendar
+        selectionMode="range"
+        rangeUnit="nights"
+        minDays={2}
+        allowDisabledInside={false}
+        defaultRange={{ start: "2026-03-01", end: "2026-03-03" }}
+        shouldDisableDate={(date) => date === "2026-03-14"}
+        onRangeChange={onRangeChange}
+        locale="en-GB"
+      />
+    );
+    expect(day(/ 14 March/)).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(day(/ 11 March/));
+    expect(day(/ 12 March/)).toHaveAttribute("aria-disabled", "true");
+    expect(day(/ 13 March/)).not.toHaveAttribute("aria-disabled");
+    expect(day(/ 14 March/)).not.toHaveAttribute("aria-disabled");
+    expect(day(/ 15 March/)).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(day(/ 14 March/));
+    expect(onRangeChange).toHaveBeenCalledExactlyOnceWith({
+      start: "2026-03-11",
+      end: "2026-03-14",
+    });
+  });
+
+  it("numbers the weeks as ISO 8601 does, also around the new year", () => {
+    const numbers = () =>
+      screen.getAllByRole("rowheader").map((node) => Number(/\d+/.exec(node.textContent)?.[0]));
+    const { unmount } = render(
+      <Calendar showWeekNumbers weekStartsOn={1} defaultValue="2027-01-10" />
+    );
+    expect(numbers()).toEqual([53, 1, 2, 3, 4]);
+    unmount();
+    render(<Calendar showWeekNumbers weekStartsOn={1} defaultValue="2026-12-10" />);
+    expect(numbers()).toEqual([49, 50, 51, 52, 53]);
+  });
+
+  it("goes back to today without choosing it", async () => {
+    const onValueChange = vi.fn();
+    render(<Calendar showToday defaultValue="2020-01-10" onValueChange={onValueChange} />);
+    await userEvent.click(screen.getByRole("button", { name: "Today" }));
+    expect(document.querySelector("[aria-current=date]")).toHaveFocus();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+});

@@ -14,7 +14,6 @@ import { announce } from "../../announce";
 import {
   composeRefs,
   computeOverlayPosition,
-  cx,
   glyph,
   isRenderable,
   partProps,
@@ -151,7 +150,8 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(inProps,
     defaultValue: defaultStep,
     onChange: onStepChange,
   });
-  const index = Math.min(Math.max(0, stepValue), Math.max(0, steps.length - 1));
+  /* The one it closes on stays until it is gone, although the next opening starts over. */
+  const index = useWhileOpen(open, Math.min(Math.max(0, stepValue), Math.max(0, steps.length - 1)));
   const step = useWhileOpen<TourStep | undefined>(open, steps[index]);
   const isLast = index === steps.length - 1;
   const mask = step?.mask ?? maskProp;
@@ -469,10 +469,10 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(inProps,
             key={index}
           >
             <Text
+              {...partProps("title", "uir-tour__title", classNames, slotProps)}
               as="h2"
               variant="h5"
               id={`${id}-title`}
-              className={cx("uir-tour__title", classNames?.title)}
             >
               {step.title}
             </Text>
@@ -515,10 +515,10 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(inProps,
               {step.actions}
               {skippable && !isLast ? (
                 <Button
+                  {...partProps("skip", "uir-tour__skip", classNames, slotProps)}
                   variant="ghost"
                   tone="neutral"
                   size="sm"
-                  className={cx("uir-tour__skip", classNames?.skip)}
                   onClick={() => leave("skip")}
                 >
                   {t("tour.skip")}
@@ -526,21 +526,21 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(inProps,
               ) : null}
               {index > 0 ? (
                 <Button
+                  {...partProps("back", "uir-tour__back", classNames, slotProps)}
                   variant="outline"
                   tone="neutral"
                   size="sm"
-                  className={cx("uir-tour__back", classNames?.back)}
                   onClick={() => go(index - 1)}
                 >
                   {t("tour.back")}
                 </Button>
               ) : null}
               <Button
+                {...partProps("next", "uir-tour__next", classNames, slotProps)}
                 ref={next}
                 variant="solid"
                 tone={tone}
                 size="sm"
-                className={cx("uir-tour__next", classNames?.next)}
                 onClick={forward}
               >
                 {step.nextLabel ?? t(isLast ? "tour.finish" : "tour.next")}

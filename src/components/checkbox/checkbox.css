@@ -219,6 +219,15 @@
     box-shadow: none;
   }
 
+  .uir-checkbox[data-invalid]:not([data-checked], [data-indeterminate]) .uir-checkbox__box {
+    border-color: var(--uir-danger);
+  }
+
+  .uir-checkbox[data-invalid] .uir-checkbox__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uir-checkbox__box,
     .uir-checkbox__box::after {

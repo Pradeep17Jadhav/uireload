@@ -222,6 +222,129 @@
     color: var(--uir-accordion-tone-accent);
   }
 
+  .uir-accordion__row {
+    align-items: center;
+    display: flex;
+  }
+
+  .uir-accordion__heading {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .uir-accordion__title {
+    flex: 1 1 auto;
+  }
+
+  .uir-accordion__description {
+    color: var(--uir-text-muted);
+    display: block;
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-regular);
+  }
+
+  .uir-accordion__start {
+    color: var(--uir-text-muted);
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-lg);
+  }
+
+  .uir-accordion__start > svg {
+    block-size: 1em;
+    inline-size: 1em;
+  }
+
+  .uir-accordion__actions {
+    align-items: center;
+    display: flex;
+    flex: none;
+    gap: var(--uir-space-8);
+    padding-inline-end: var(--_pad);
+  }
+
+  .uir-accordion[data-indicator-position="start"] .uir-accordion__icon {
+    margin-inline: var(--uir-space-4);
+    order: -1;
+  }
+
+  /* A plus, whose upright line goes away when the item opens. */
+  .uir-accordion[data-indicator="plus"] .uir-accordion__item .uir-accordion__icon {
+    block-size: var(--uir-space-14);
+    border: 0;
+    inline-size: var(--uir-space-14);
+    margin-block: 0;
+    margin-inline-end: 0;
+    position: relative;
+    rotate: none;
+  }
+
+  [dir="rtl"] .uir-accordion[data-indicator="plus"] .uir-accordion__item .uir-accordion__icon {
+    rotate: none;
+  }
+
+  .uir-accordion[data-indicator="plus"] .uir-accordion__icon::before,
+  .uir-accordion[data-indicator="plus"] .uir-accordion__icon::after {
+    background-color: currentcolor;
+    border-radius: var(--uir-radius-3xs);
+    content: "";
+    inset-block: calc(50% - var(--uir-stroke-width) / 2);
+    inset-inline: 0;
+    position: absolute;
+    transition: rotate var(--uir-duration) var(--uir-easing-emphasized);
+  }
+
+  .uir-accordion[data-indicator="plus"] .uir-accordion__icon::after {
+    rotate: 90deg;
+  }
+
+  .uir-accordion[data-indicator="plus"]
+    .uir-accordion__item[data-expanded]
+    .uir-accordion__icon::after {
+    rotate: 0deg;
+  }
+
+  .uir-accordion:is([data-variant="separated"], [data-variant="filled"]) {
+    gap: var(--uir-accordion-gap, var(--uir-space-8));
+  }
+
+  .uir-accordion:is([data-variant="separated"], [data-variant="filled"]) .uir-accordion__item {
+    border-radius: var(--uir-accordion-radius, var(--uir-radius-lg));
+    overflow: hidden;
+  }
+
+  .uir-accordion:is([data-variant="separated"], [data-variant="filled"])
+    .uir-accordion__item::before {
+    content: none;
+  }
+
+  .uir-accordion[data-variant="separated"] .uir-accordion__item {
+    background-color: var(--uir-accordion-surface);
+    border: var(--uir-border-width) solid var(--uir-accordion-border);
+    box-shadow: var(--uir-shadow-xs);
+  }
+
+  .uir-accordion[data-variant="filled"] .uir-accordion__item {
+    background-color: var(--uir-accordion-fill, var(--uir-surface-sunken));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-accordion[data-indicator="plus"] .uir-accordion__icon::after {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-accordion[data-variant="filled"] .uir-accordion__item {
+      border: var(--uir-border-width) solid CanvasText;
+    }
+
+    .uir-accordion[data-indicator="plus"] .uir-accordion__icon::before,
+    .uir-accordion[data-indicator="plus"] .uir-accordion__icon::after {
+      background-color: CanvasText;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uir-accordion__icon,
     .uir-accordion__trigger {

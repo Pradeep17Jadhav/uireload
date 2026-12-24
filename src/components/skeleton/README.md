@@ -16,6 +16,7 @@ is recorded in `docs/references.md`, which is not published.
 | `width`     | `number \| string`                  | —           | A number is pixels. A string passes through.                                                          |
 | `height`    | `number \| string`                  | —           |                                                                                                       |
 | `animate`   | `boolean`                           | `true`      |                                                                                                       |
+| `animation` | `"wave" \| "pulse"`                 | `"wave"`    | How it moves while `animate` is on: a sheen that passes over it, or a slow fade.                      |
 | `label`     | `string`                            | `"Loading"` | The region's accessible name.                                                                         |
 | `className` | `string`                            | —           |                                                                                                       |
 | `ref`       | `Ref<HTMLDivElement>`               | —           |                                                                                                       |
@@ -77,7 +78,7 @@ almost entirely — one named status region and a set of hidden bars.
 ## CSS contract
 
 ```
-.uir-skeleton          the root; data-variant, data-lines,
+.uir-skeleton          the root; data-variant, data-lines,, data-animation
                        data-animate (when animating)
 .uir-skeleton__bar     one line of text; aria-hidden
 .uir-skeleton__shape   a rounded or circular block; aria-hidden

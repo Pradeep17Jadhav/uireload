@@ -27,6 +27,7 @@ Related buttons joined into one unit.
 | `variant`     | `Variant`                    | —              | Look of every button that does not set its own.                                                                     |
 | `tone`        | `Tone`                       | —              | Colour of every button that does not set its own.                                                                   |
 | `size`        | `Size`                       | —              | Size of every button that does not set its own.                                                                     |
+| `shape`       | `Shape`                      | —              | Corners of the group, or of each button when they are not `attached`.                                               |
 | `disabled`    | `boolean`                    | `false`        | Disables every button that does not say otherwise.                                                                  |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Whether the buttons run along a line or are stacked.                                                                |
 | `attached`    | `boolean`                    | `true`         | Joins the buttons into one shape. Turned off, they keep a small gap and wrap to a new line when there is no room. * |
@@ -43,7 +44,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-button-group  data-orientation, data-attached, data-full-width
+.uir-button-group  data-orientation, data-attached, data-full-width, data-shape
 ```
 
 Variables (read, never declared): `--uir-button-group-gap`, `--uir-button-group-radius`.

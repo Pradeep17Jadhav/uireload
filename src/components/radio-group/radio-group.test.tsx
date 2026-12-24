@@ -630,3 +630,24 @@ describe("RadioGroup: ids, clearing and fields", () => {
     expect(radio("Free")).toBeDisabled();
   });
 });
+
+describe("RadioGroup: looks", () => {
+  const options = [
+    { value: "a", label: "A", description: "First", icon: <svg data-testid="icon" /> },
+    { value: "b", label: "B" },
+  ];
+
+  it("reads the description of an option, and keeps its icon out of the name", () => {
+    render(<RadioGroup label="Pick" variant="card" options={options} />);
+    const first = screen.getByRole("radio", { name: "A" });
+    expect(first).toHaveAccessibleDescription("First");
+    expect(screen.getByTestId("icon").parentElement).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("is invalid by itself or in a field", () => {
+    const { rerender } = render(<RadioGroup label="Pick" invalid options={options} />);
+    expect(screen.getByRole("radiogroup")).toHaveAttribute("aria-invalid", "true");
+    rerender(<RadioGroup label="Pick" options={options} />);
+    expect(screen.getByRole("radiogroup")).not.toHaveAttribute("aria-invalid");
+  });
+});

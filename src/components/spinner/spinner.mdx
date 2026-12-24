@@ -90,6 +90,12 @@ The spinner works in right-to-left pages and in high contrast without any extra 
 
 <Canvas of={SpinnerStories.HighContrastRtl} />
 
+### Variants
+
+A turning ring, three dots or three bars.
+
+<Canvas of={SpinnerStories.Variants} />
+
 ## Props
 
 <ArgTypes of={SpinnerStories} />
@@ -124,6 +130,10 @@ Component tokens can be set on any ancestor or on one spinner:
 - `--uir-spinner-duration` — the rotation duration.
 
 The root is `inline-block`, so its height comes from its diameter and no line box competes with it.
+
+More state: `data-variant`.
+
+`.uir-spinner__mark` is stable too.
 
 ## Accessibility
 

@@ -278,7 +278,7 @@
   }
 
   /* The browser has put the focus on the unseen input, and the trigger shows it. */
-  .uir-select__validity:focus ~ .uir-select__trigger,
+  .uir-select__validity:focus ~ .uir-select__field .uir-select__trigger,
   .uir-select__trigger:focus-visible {
     outline: var(--uir-focus-ring-width) solid var(--uir-select-ring);
     outline-offset: var(--uir-focus-ring-offset);
@@ -466,6 +466,105 @@
   .uir-select__option[data-disabled] {
     cursor: not-allowed;
     opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-select__field {
+    display: grid;
+    inline-size: 100%;
+    position: relative;
+  }
+
+  .uir-select__clear {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    block-size: var(--uir-space-24);
+    border: 0;
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    inline-size: var(--uir-space-24);
+    inset-block-start: calc(50% - var(--uir-space-12));
+    inset-inline-end: var(--uir-space-32);
+    justify-content: center;
+    padding: 0;
+    position: absolute;
+  }
+
+  .uir-select__clear svg {
+    block-size: var(--uir-space-16);
+    fill: none;
+    inline-size: var(--uir-space-16);
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-width: 1.75;
+  }
+
+  .uir-select[data-clearable] .uir-select__value {
+    padding-inline-end: var(--uir-space-28);
+  }
+
+  .uir-select[data-loading] .uir-select__chevron {
+    animation: uir-select-spin var(--uir-duration-spin) linear infinite;
+    block-size: var(--uir-space-14);
+    border: var(--uir-stroke-width) solid currentcolor;
+    border-block-start-color: transparent;
+    border-radius: 50%;
+    inline-size: var(--uir-space-14);
+    margin-block: 0;
+  }
+
+  @keyframes uir-select-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  .uir-select__all {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-block-end: var(--uir-border-width) solid var(--uir-border);
+    color: var(--uir-primary-text);
+    cursor: pointer;
+    display: block;
+    font: inherit;
+    font-size: var(--uir-control-font-size-sm);
+    font-weight: var(--uir-font-weight-medium);
+    inline-size: 100%;
+    padding: var(--uir-space-10) var(--uir-space-12);
+    text-align: start;
+  }
+
+  .uir-select__all:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: calc(var(--uir-focus-ring-width) * -1);
+  }
+
+  .uir-select__empty {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-sm);
+    padding: var(--uir-space-12);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.uir-select__clear, .uir-select__all):hover {
+      background-color: var(--uir-neutral-wash);
+    }
+  }
+
+  /* The soft fill is the colour of the page there, so the field needs an edge. */
+  [data-uir-scheme="high-contrast"]
+    .uir-select[data-variant="solid"]:not([data-status], [data-invalid])
+    .uir-select__trigger:not(:focus-visible, [aria-expanded="true"]) {
+    border-color: var(--uir-border-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-select[data-loading] .uir-select__chevron {
+      animation-duration: calc(var(--uir-duration-spin) * 3);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -80,3 +80,21 @@ describe("Countdown", () => {
     ]);
   });
 });
+
+describe("Countdown: another time", () => {
+  it("measures the ring from the new time", () => {
+    const { rerender } = render(<Countdown variant="ring" seconds={10} paused />);
+    const ring = () => document.querySelector("[role=progressbar]");
+    expect(ring()).toHaveAttribute("aria-valuemax", "10");
+    rerender(<Countdown variant="ring" seconds={60} paused />);
+    expect(ring()).toHaveAttribute("aria-valuemax", "60");
+    expect(ring()).toHaveAttribute("aria-valuenow", "60");
+  });
+
+  it("drops the units that only the time before needed", () => {
+    const { rerender } = render(<Countdown seconds={7200} paused />);
+    expect(document.querySelectorAll("[data-unit]")).toHaveLength(3);
+    rerender(<Countdown seconds={60} paused />);
+    expect(document.querySelectorAll("[data-unit]")).toHaveLength(2);
+  });
+});

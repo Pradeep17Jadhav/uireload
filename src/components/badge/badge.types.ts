@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Size, Tone } from "../../foundations";
+import type { Shape, Size, Tone } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
 
 /** The corner of the content that the badge sits on. */
@@ -27,6 +27,9 @@ export interface BadgeOwnProps {
   variant?: "outline" | "soft" | "solid" | undefined;
   /** Size of the badge. @default "md" */
   size?: Size | undefined;
+
+  /** Corners of the badge and of the dot. @default "pill" */
+  shape?: Shape | undefined;
   /** Corner of the content that the badge sits on. @default "top-end" */
   placement?: BadgePlacement | undefined;
   /** Shape of the content. `circular` moves the badge in, so that it touches a round edge. @default "rectangular" */

@@ -47,6 +47,8 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
     orientation = "horizontal",
     label,
     weight = "thin",
+    variant = "solid",
+    labelAlign = "center",
     decorative = false,
     classNames,
     className,
@@ -86,6 +88,8 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
       style={style}
       data-orientation={resolvedOrientation}
       data-weight={weight}
+      data-variant={variant}
+      data-label-align={hasLabel ? labelAlign : undefined}
       data-labelled={hasLabel ? "" : undefined}
       /*
        * `role="separator"`, or `presentation` when decorative.

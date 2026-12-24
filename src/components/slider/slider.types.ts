@@ -98,6 +98,9 @@ export interface SliderOwnProps {
    */
   step?: number | null | undefined;
 
+  /** Least distance between two thumbs, such as one hour between opening and closing. @default 0 */
+  minDistance?: number | undefined;
+
   /**
    * How many thumbs, derived from the length of `value` or `defaultValue`.
    *

@@ -202,6 +202,31 @@
     border-color: color-mix(in srgb, var(--uir-chip-text) 40%, transparent);
   }
 
+  /* The tone at full strength, for the few chips that must be seen first. */
+  .uir-chip[data-variant="solid"],
+  .uir-chip[data-selected]:not([data-variant="status"]) {
+    --uir-chip-fill: var(--uir-tone);
+    --uir-chip-text: var(--uir-tone-contrast);
+    --uir-chip-hover: var(--uir-tone-hover);
+    --uir-chip-active: var(--uir-tone-active);
+    --uir-chip-dot: currentcolor;
+
+    background-color: var(--uir-chip-fill);
+    border-color: transparent;
+  }
+
+  .uir-chip[data-shape="rounded"] {
+    border-radius: var(--uir-radius-sm);
+  }
+
+  .uir-chip[data-shape="square"] {
+    border-radius: 0;
+  }
+
+  .uir-chip:not([data-shape="pill"]) .uir-chip__remove {
+    border-radius: inherit;
+  }
+
   /* A dot and plain text. As tall as the others, so that both can stand in one row. */
   .uir-chip[data-variant="status"] {
     background-color: transparent;
@@ -340,6 +365,12 @@
 
     .uir-chip[data-variant="filled"] {
       border-color: CanvasText;
+    }
+
+    .uir-chip[data-selected] {
+      background-color: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
     }
 
     .uir-chip[data-variant="status"] {

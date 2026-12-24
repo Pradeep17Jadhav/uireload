@@ -24,6 +24,12 @@ export interface AccordionItem {
 
   /** The header's label. Not a tooltip: this is the visible, focusable text. */
   title: ReactNode;
+  /** An icon before the title. Decorative. */
+  icon?: ReactNode | undefined;
+  /** A second line under the title. */
+  description?: ReactNode | undefined;
+  /** Something at the end of the row that is not part of the button, such as a menu or a badge. */
+  actions?: ReactNode | undefined;
 
   /** The panel's content. Omit for a panel that is empty until it matters. */
   children?: ReactNode | undefined;
@@ -47,7 +53,17 @@ export type AccordionSelectionMode = "single" | "multiple";
 export type AccordionHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
 /** Inner parts of a accordion, for `classNames`: each takes a class next to the stable `uir-accordion__<part>` one. */
-export type AccordionPart = "root" | "heading" | "icon" | "item" | "panel" | "title" | "trigger";
+export type AccordionPart =
+  | "root"
+  | "heading"
+  | "icon"
+  | "item"
+  | "panel"
+  | "title"
+  | "trigger"
+  | "start"
+  | "description"
+  | "actions";
 
 export interface AccordionOwnPropsBase {
   /** The sections to render, in order. */
@@ -91,7 +107,13 @@ export interface AccordionOwnPropsBase {
   headingLevel?: AccordionHeadingLevel | undefined;
 
   /** Visual style. @default "outlined" */
-  variant?: "outlined" | "plain" | undefined;
+  variant?: "outlined" | "plain" | "separated" | "filled" | undefined;
+
+  /** What shows that an item is open: an arrow that turns, or a plus that becomes a minus. @default "chevron" */
+  indicator?: "chevron" | "plus" | undefined;
+
+  /** Where that sign is. @default "end" */
+  indicatorPosition?: "start" | "end" | undefined;
 
   /** Control size, matching the ladder every other control uses. @default "md" */
   size?: Size | undefined;

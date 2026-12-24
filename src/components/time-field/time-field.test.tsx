@@ -146,3 +146,30 @@ describe("TimeField", () => {
     expect(input).toHaveAttribute("aria-invalid", "true");
   });
 });
+
+describe("TimeField: taken times", () => {
+  it("turns off taken times in the picker and refuses them when typed", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <TimeField
+        label="At"
+        minuteStep={30}
+        defaultValue="10:30"
+        shouldDisableTime={(time) => ["11:30", "12:00", "12:30"].includes(time)}
+        onValueChange={onValueChange}
+      />
+    );
+    await userEvent.click(screen.getByRole("button"));
+    const hours = screen.getByRole("listbox", { name: "Hours" });
+    expect(within(hours).getByText("12")).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(within(hours).getByText("11"));
+    expect(onValueChange).toHaveBeenLastCalledWith("11:00");
+    const minutes = screen.getByRole("listbox", { name: "Minutes" });
+    expect(within(minutes).getByText("30")).toHaveAttribute("aria-disabled", "true");
+    await userEvent.keyboard("{Escape}");
+    await userEvent.clear(screen.getByLabelText("At"));
+    await userEvent.type(screen.getByLabelText("At"), "12:30");
+    await userEvent.tab();
+    expect(screen.getByText("This time is not available")).toBeInTheDocument();
+  });
+});

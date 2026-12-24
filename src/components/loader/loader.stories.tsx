@@ -194,6 +194,17 @@ export const BothForms: Story = {
   ),
 };
 
+/** `buffer` shows what is ready ahead, `segments` cuts the bar into steps, and `striped` says that work goes on. */
+export const BufferStepsAndStripes: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.5rem" }}>
+      <Loader label="Video" value={35} buffer={60} valueLabel="1:12 of 3:25" />
+      <Loader label="Setup" value={3} max={5} segments={5} size="lg" valueLabel="Step 3 of 5" />
+      <Loader label="Importing" value={72} striped size="lg" tone="success" showValue />
+    </div>
+  ),
+};
+
 /** RTL and high contrast. The fill grows from the inline start, so it mirrors with no second rule. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

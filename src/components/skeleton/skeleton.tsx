@@ -43,6 +43,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
     width,
     height,
     animate = true,
+    animation = "wave",
     label,
     classNames,
     messages,
@@ -129,6 +130,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
       }}
       data-variant={variant}
       data-animate={animate ? "" : undefined}
+      data-animation={animate && animation !== "wave" ? animation : undefined}
       data-lines={count}
     >
       {variant === "text" ? (

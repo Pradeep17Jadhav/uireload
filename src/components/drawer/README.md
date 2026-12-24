@@ -19,7 +19,9 @@ is recorded in `docs/references.md`, which is not published.
 | `placement`              | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"`       | Logical.                                                                                              |
 | `transition`             | `"none" \| "slide"`                                              | `"none"`               | `slide` moves the panel in from its edge and out again.                                               |
 | `modal`                  | `boolean`                                                        | **`false`**            | Focus trap and scroll lock.                                                                           |
+| `backdrop`               | `"dim" \| "blur" \| "clear"`                                     | `"dim"`                | What is behind it with `modal`: darker, blurred, or as it was.                                        |
 | `size`                   | `string`                                                         | `20rem`                | Inline for a side drawer.                                                                             |
+| `floating`               | `boolean`                                                        | `false`                | Leaves room around it and rounds its corners, like a card over the page.                              |
 | `title`                  | `ReactNode`                                                      | —                      | A real `<h2>`.                                                                                        |
 | `handle`                 | `boolean`                                                        | `true` for `block-end` | Bottom-sheet grab handle; drag to dismiss.                                                            |
 | `showClose`              | `boolean`                                                        | `true`                 |                                                                                                       |
@@ -157,12 +159,12 @@ drawer open, and a surface opened from the drawer, such as a `Select` list, clos
 ## CSS contract
 
 ```
-.uir-drawer               the panel; data-placement, data-modal,
+.uir-drawer               the panel; data-placement, data-modal,, data-floating
                           data-vertical, data-disabled, data-handle, data-dragging,
                           data-transition, data-closing (while it slides out)
 .uir-drawer__handle       the bottom-sheet grab area; aria-hidden
 .uir-drawer__handle-bar   the visible pill
-.uir-drawer__backdrop     the scrim; aria-hidden; modal only
+.uir-drawer__backdrop     the scrim; aria-hidden; modal only  data-backdrop
 .uir-drawer__header       pinned above the title bar
 .uir-drawer__titlebar     grid: title and close
 .uir-drawer__title        the <h2>

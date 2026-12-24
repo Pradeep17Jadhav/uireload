@@ -28,20 +28,21 @@ A secondary component: built on `Tile`, `Text` and `Chip`.
 
 ## Props
 
-| Prop       | Type                         | Default     | Notes                                                                                                 |
-| ---------- | ---------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `label`    | `ReactNode`                  | required    | What the main figure measures.                                                                        |
-| `value`    | `ReactNode`                  | required    | The main figure.                                                                                      |
-| `trend`    | `MetricPanelTrend`           | —           | How it has changed.                                                                                   |
-| `caption`  | `ReactNode`                  | —           | A quiet line under the figure, such as when it was updated.                                           |
-| `items`    | `readonly MetricPanelItem[]` | —           | Supporting figures, in a row under a hairline.                                                        |
-| `actions`  | `ReactNode`                  | —           | A control at the end of the first row, such as a period `Select`.                                     |
-| `children` | `ReactNode`                  | —           | Anything between the figure and the supporting ones: a chart, a `Loader`.                             |
-| `variant`  | `Variant`                    | `"outline"` | How much the panel stands out, from `ghost` (no surface) to `solid`.                                  |
-| `tone`     | `Tone`                       | `"primary"` | Colour of the panel when `soft` or `solid`.                                                           |
-| `size`     | `Size`                       | `"md"`      | Size of the figure and the space around it.                                                           |
-| `labelAs`  | `ElementType`                | `"h3"`      | The label's element.                                                                                  |
-| `messages` | `Messages`                   | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop        | Type                               | Default     | Notes                                                                                                 |
+| ----------- | ---------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `label`     | `ReactNode`                        | required    | What the main figure measures.                                                                        |
+| `value`     | `ReactNode`                        | required    | The main figure.                                                                                      |
+| `trend`     | `MetricPanelTrend`                 | —           | How it has changed.                                                                                   |
+| `caption`   | `ReactNode`                        | —           | A quiet line under the figure, such as when it was updated.                                           |
+| `items`     | `readonly MetricPanelItem[]`       | —           | Supporting figures, in a row under a hairline.                                                        |
+| `actions`   | `ReactNode`                        | —           | A control at the end of the first row, such as a period `Select`.                                     |
+| `children`  | `ReactNode`                        | —           | Anything between the figure and the supporting ones: a chart, a `Loader`.                             |
+| `variant`   | `Variant`                          | `"outline"` | How much the panel stands out, from `ghost` (no surface) to `solid`.                                  |
+| `tone`      | `Tone`                             | `"primary"` | Colour of the panel when `soft` or `solid`.                                                           |
+| `elevation` | `"flat" \| "raised" \| "floating"` | `"flat"`    | How far the card seems to be above the page.                                                          |
+| `size`      | `Size`                             | `"md"`      | Size of the figure and the space around it.                                                           |
+| `labelAs`   | `ElementType`                      | `"h3"`      | The label's element.                                                                                  |
+| `messages`  | `Messages`                         | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 `className`, `classNames`, `style`, `ref` and native attributes reach the root.
 

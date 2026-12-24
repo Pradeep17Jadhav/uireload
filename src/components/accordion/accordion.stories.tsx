@@ -10,6 +10,10 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Accordion, type AccordionItem } from "uireload/components/accordion";
+import { Badge } from "uireload/components/badge";
+import { Button } from "uireload/components/button";
+import CreditCardOutlined from "uireload/icons/CreditCardOutlined";
+import HomeOutlined from "uireload/icons/HomeOutlined";
 
 const FAQ: readonly AccordionItem[] = [
   {
@@ -72,7 +76,7 @@ const meta = {
     selectionMode: { control: "inline-radio", options: ["single", "multiple"] },
     allowAllClosed: { control: "boolean" },
     headingLevel: { control: "inline-radio", options: [2, 3, 4, 5, 6] },
-    variant: { control: "inline-radio", options: ["outlined", "plain"] },
+    variant: { control: "inline-radio", options: ["outlined", "plain", "separated", "filled"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     lazy: { control: "boolean" },
     disabled: { control: "boolean" },
@@ -351,6 +355,63 @@ export const SizesAndVariants: Story = {
         ))
       )}
     </div>
+  ),
+};
+
+/** Four looks. `separated` gives each item its own card, `filled` a quiet background. */
+export const Looks: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "2rem" }}>
+      {(["outlined", "plain", "separated", "filled"] as const).map((variant) => (
+        <Accordion
+          key={variant}
+          variant={variant}
+          defaultValue="delivery"
+          items={[
+            {
+              id: "delivery",
+              title: `Delivery (${variant})`,
+              children: "Orders before 15:00 leave the same day.",
+            },
+            { id: "returns", title: "Returns", children: "Send it back within 30 days." },
+          ]}
+        />
+      ))}
+    </div>
+  ),
+};
+
+/** An icon and a second line in the button, something of its own beside it, and a plus in place of the arrow. */
+export const IconsAndActions: Story = {
+  render: () => (
+    <Accordion
+      variant="separated"
+      indicator="plus"
+      indicatorPosition="start"
+      defaultValue="card"
+      items={[
+        {
+          id: "card",
+          icon: <CreditCardOutlined />,
+          title: "Card",
+          description: "Ends in 4242",
+          actions: <Badge content="Default" tone="success" variant="soft" />,
+          children: "Used for every order unless you choose another.",
+        },
+        {
+          id: "address",
+          icon: <HomeOutlined />,
+          title: "Address",
+          description: "12 Hill Road",
+          actions: (
+            <Button size="sm" variant="ghost">
+              Edit
+            </Button>
+          ),
+          children: "Where we send your orders.",
+        },
+      ]}
+    />
   ),
 };
 

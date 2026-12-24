@@ -49,6 +49,7 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(inProps, re
   const {
     container = false,
     columns = 12,
+    minItemWidth,
     spacing,
     rowSpacing,
     columnSpacing,
@@ -128,6 +129,12 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(inProps, re
         flexWrap: wrap,
         alignItems,
         justifyContent,
+        ...(minItemWidth === undefined
+          ? {}
+          : {
+              "--uir-grid-min":
+                typeof minItemWidth === "number" ? `${minItemWidth}px` : minItemWidth,
+            }),
       }
     : {};
 
@@ -139,6 +146,7 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(inProps, re
       className={cx("uir-grid", className)}
       style={{ ...containerStyle, ...vars, ...style }}
       data-container={container ? "" : undefined}
+      data-auto={container && minItemWidth !== undefined ? "" : undefined}
       data-item={parent !== null ? "" : undefined}
     >
       {children}

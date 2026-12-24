@@ -98,3 +98,34 @@ export const Board: Story = {
     weekLabel: "Total",
   },
 };
+
+/** A stay: prices under the days, at least two nights, and booked days that can still be the day of leaving. */
+export const HotelStay: Story = {
+  args: {
+    selectionMode: "range",
+    rangeUnit: "nights",
+    minDays: 2,
+    allowDisabledInside: false,
+    defaultRange: { start: "2026-03-06", end: "2026-03-10" },
+    shouldDisableDate: (date) => date >= "2026-03-14" && date <= "2026-03-17",
+    renderDay: (date) => (new Date(date).getUTCDay() % 6 === 0 ? "€140" : "€95"),
+  },
+};
+
+/** `showWeekNumbers` writes the number of each week, `showToday` adds a way back to today, and `size` changes the days. */
+export const WeekNumbersAndToday: Story = {
+  render: () => (
+    <div style={{ alignItems: "flex-start", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <Calendar
+          key={size}
+          aria-label={size}
+          size={size}
+          showWeekNumbers
+          showToday
+          defaultValue="2026-03-11"
+        />
+      ))}
+    </div>
+  ),
+};

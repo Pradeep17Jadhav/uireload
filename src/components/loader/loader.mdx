@@ -39,6 +39,8 @@ A progress bar for work that **is** measurable. Use `Loader` when the amount of 
 
 The fill grows from the inline start, so it mirrors in RTL with no second rule. The value sits beside the track rather than inside it, so a long `valueLabel` widens the row instead of being squeezed against the fill's end.
 
+- `buffer` is what is ready ahead of `value`, and `segments` cuts the bar into steps.
+
 ## Examples
 
 ### Default
@@ -95,6 +97,12 @@ Text under the bar for anything else that helps people wait, such as how long it
 
 <Canvas of={LoaderStories.WithCaption} />
 
+### Buffer steps and stripes
+
+`buffer` shows what is ready ahead, `segments` cuts the bar into steps, and `striped` says that work goes on.
+
+<Canvas of={LoaderStories.BufferStepsAndStripes} />
+
 ## Props
 
 <ArgTypes of={LoaderStories} />
@@ -119,7 +127,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 .uir-loader__value   the number, or the valueLabel
 ```
 
-State is exposed as `data-size`, `data-tone` and `data-determinate` attributes; `data-determinate` is present only on a determinate loader.
+State is exposed as `data-determinate`, `data-segmented`, `data-size`, `data-striped`, `data-tone`.
 
 Component-local tokens:
 
@@ -129,6 +137,8 @@ Component-local tokens:
 - `--uir-loader-percent` — the fill width. The component sets it inline from `value / max`; the stylesheet declares it at `100%`, so a fill with nothing set on it reads as a full bar.
 
 Because the fill is a percentage rather than a pixel width, the same rule serves any `max` and needs no arithmetic when the maximum changes.
+
+`.uir-loader__buffer` is stable too.
 
 ## Accessibility
 

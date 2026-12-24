@@ -107,6 +107,8 @@ export interface RovingFocusOptions {
    * than the element.
    */
   onNavigate?: ((index: number) => void) | undefined;
+  /** Where the items are, when they are not all children of one element. @default the parent of the item */
+  within?: RefObject<HTMLElement | null> | undefined;
 }
 
 /** Key codes for the four arrow keys, checked once. */
@@ -126,6 +128,7 @@ export function useRovingFocus({
   loop = true,
   itemSelector = `[${ROVING_ITEM_ATTRIBUTE}]`,
   onNavigate,
+  within,
 }: RovingFocusOptions = {}) {
   const activeRef = useRef<HTMLElement | null>(null);
   /*
@@ -154,7 +157,7 @@ export function useRovingFocus({
     if (event.defaultPrevented) return;
 
     const current = event.currentTarget;
-    const container = current.parentElement;
+    const container = within?.current ?? current.parentElement;
     if (container) containerRef.current = container;
 
     const items = getRovingItems(container, itemSelector);

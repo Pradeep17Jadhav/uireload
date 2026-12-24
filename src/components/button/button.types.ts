@@ -5,7 +5,7 @@
  */
 
 import type { ComponentPropsWithoutRef, ElementType, ReactNode, Ref } from "react";
-import type { Size, Tone, Variant } from "../../foundations";
+import type { Shape, Size, Tone, Variant } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../internal/slots";
 
 /** Inner parts of a button, for `classNames` and `slotProps`. */
@@ -49,6 +49,9 @@ export interface ButtonOwnProps {
    */
   size?: Size | undefined;
 
+  /** Corners of the button. `pill` is round at the ends. @default "rounded" */
+  shape?: Shape | undefined;
+
   /**
    * Not actionable, and out of the tab order.
    *
@@ -77,6 +80,9 @@ export interface ButtonOwnProps {
    * state. Must be decorative.
    */
   loadingIndicator?: ReactNode | undefined;
+
+  /** Words in place of the label while it is `loading`, such as "Saving", with the indicator beside them. */
+  loadingText?: ReactNode | undefined;
 
   /**
    * Element placed before the label.

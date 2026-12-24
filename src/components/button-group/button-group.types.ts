@@ -1,5 +1,5 @@
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Size, Tone, Variant } from "../../foundations";
+import type { Shape, Size, Tone, Variant } from "../../foundations";
 
 export interface ButtonGroupOwnProps {
   /** The buttons: `Button`, `IconButton` or `ToggleButton`. */
@@ -12,6 +12,9 @@ export interface ButtonGroupOwnProps {
   tone?: Tone | undefined;
   /** Size of every button that does not set its own. */
   size?: Size | undefined;
+
+  /** Corners of the group, or of each button when they are not `attached`. */
+  shape?: Shape | undefined;
   /** Disables every button that does not say otherwise. @default false */
   disabled?: boolean | undefined;
   /** Whether the buttons run along a line or are stacked. @default "horizontal" */

@@ -57,6 +57,7 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
     className,
     style,
     size = "md",
+    variant = "ring",
     thickness = "md",
     tone = "primary",
     label,
@@ -88,6 +89,7 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
       data-size={namedSize ? size : "custom"}
       data-thickness={namedThickness ? thickness : "custom"}
       data-tone={tone}
+      data-variant={variant}
       /*
        * The indeterminate form of `progressbar` is the role with no `aria-valuenow`.
        * `aria-valuetext` is left off for the same reason: it would be describing a
@@ -102,8 +104,16 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
         rotation, because a circle has no landmarks. The arc is the bordered one and
         is what turns.
       */}
-      <span className={cx("uir-spinner__track", classNames?.["track"])} />
-      <span className={cx("uir-spinner__arc", classNames?.["arc"])} />
+      {variant === "ring" ? (
+        <>
+          <span className={cx("uir-spinner__track", classNames?.["track"])} />
+          <span className={cx("uir-spinner__arc", classNames?.["arc"])} />
+        </>
+      ) : (
+        [0, 1, 2].map((at) => (
+          <span key={at} className={cx("uir-spinner__mark", classNames?.["mark"])} />
+        ))
+      )}
     </span>
   );
 });

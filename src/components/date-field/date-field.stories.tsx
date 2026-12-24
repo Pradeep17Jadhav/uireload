@@ -45,3 +45,29 @@ export const Marks: Story = {
     ],
   },
 };
+
+/** Quick choices under the calendar, week numbers, and a button that empties the field. */
+export const QuickChoices: Story = {
+  args: {
+    label: "Due date",
+    defaultValue: "2026-03-12",
+    clearable: true,
+    showWeekNumbers: true,
+    presets: [
+      { label: "Tomorrow", date: "2026-03-12" },
+      { label: "Next Monday", date: "2026-03-16" },
+      { label: "End of the month", date: "2026-03-31" },
+    ],
+  },
+};
+
+/** `renderDay` with the cheapest flight of each day. Sundays have none. */
+export const PriceUnderEachDay: Story = {
+  args: {
+    label: "Departure",
+    defaultValue: "2026-03-12",
+    shouldDisableDate: (date) => new Date(date).getUTCDay() === 0,
+    renderDay: (date) =>
+      new Date(date).getUTCDay() === 0 ? null : `€${49 + ((Number(date.slice(8)) * 7) % 40)}`,
+  },
+};

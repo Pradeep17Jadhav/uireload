@@ -40,6 +40,9 @@ export interface DividerOwnProps {
    */
   label?: ReactNode | undefined;
 
+  /** Where on the line the `label` stands. @default "center" */
+  labelAlign?: "start" | "center" | "end" | undefined;
+
   /**
    * Weight of the rule.
    *
@@ -49,6 +52,9 @@ export interface DividerOwnProps {
    * @default "thin"
    */
   weight?: DividerWeight | undefined;
+
+  /** How the line is drawn. @default "solid" */
+  variant?: "solid" | "dashed" | "dotted" | undefined;
 
   /**
    * The line is only visual, so assistive technology skips it.

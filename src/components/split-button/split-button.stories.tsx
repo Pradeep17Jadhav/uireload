@@ -81,6 +81,17 @@ export const LoadingAndDisabled: Story = {
   ),
 };
 
+/** `shape` changes the outer corners of the two buttons. */
+export const Shapes: Story = {
+  render: (args) => (
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      <SplitButton {...args} shape="rounded" />
+      <SplitButton {...args} shape="pill" />
+      <SplitButton {...args} shape="square" />
+    </div>
+  ),
+};
+
 /** Right to left in the high contrast scheme. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

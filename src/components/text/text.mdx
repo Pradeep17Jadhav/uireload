@@ -94,6 +94,12 @@ A small line in capitals above a heading, to say what kind of thing follows.
 
 <Canvas of={TextStories.CustomElement} />
 
+### Size weight and lines
+
+A size and a weight of its own, a tone that means something, and a text cut off after two lines.
+
+<Canvas of={TextStories.SizeWeightAndLines} />
+
 ## Props
 
 <ArgTypes of={TextStories} />
@@ -112,6 +118,8 @@ None. `Text` renders no focusable element and handles no keys.
 ```
 
 Optional attributes are absent when unset rather than present with a `"none"` value, so selectors such as `.uir-text[data-variant="body"]` stay no more specific than needed. The rendered element inherits colour from its context unless `tone` names a token.
+
+More state: `data-size`, `data-weight`, `data-lines`, `data-tabular`.
 
 ## Accessibility
 

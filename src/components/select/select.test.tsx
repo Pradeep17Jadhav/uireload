@@ -1000,3 +1000,59 @@ describe("Select: keyboard details", () => {
     expect(await screen.findByRole("listbox", { name: "Plan" })).toBeInTheDocument();
   });
 });
+
+describe("Select: clearing and choosing all", () => {
+  const options = [
+    { value: "a", label: "Alpha" },
+    { value: "b", label: "Beta" },
+    { value: "c", label: "Gamma", disabled: true },
+  ];
+
+  it("empties the field with the button and with Backspace", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Select
+        label="Letter"
+        clearable
+        defaultValue="a"
+        options={options}
+        onValueChange={onValueChange}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(onValueChange).toHaveBeenLastCalledWith("");
+    const trigger = screen.getByRole("button", { name: /Letter/ });
+    expect(trigger).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
+    await userEvent.keyboard("b{Backspace}");
+    expect(onValueChange.mock.calls).toEqual([[""], ["b"], [""]]);
+  });
+
+  it("chooses all that can be chosen, with the button and the keyboard", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Select
+        label="Letters"
+        multiple
+        showSelectAll
+        defaultValue={["c"]}
+        options={options}
+        onValueChange={onValueChange}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: /Letters/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Select all" }));
+    expect(onValueChange).toHaveBeenLastCalledWith(["a", "b", "c"]);
+    expect(screen.getByRole("button", { name: "Clear all" })).toHaveFocus();
+    await userEvent.keyboard("{Tab}");
+    expect(screen.getByRole("option", { name: "Alpha" })).toHaveFocus();
+    await userEvent.keyboard("{Control>}a{/Control}");
+    expect(onValueChange).toHaveBeenLastCalledWith(["c"]);
+  });
+
+  it("says that the options are loading", async () => {
+    render(<Select label="Letter" loading options={[]} />);
+    await userEvent.click(screen.getByRole("button", { name: /Letter/ }));
+    expect(screen.getByRole("status")).toHaveTextContent("Loading");
+  });
+});

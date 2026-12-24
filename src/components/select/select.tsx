@@ -161,6 +161,9 @@ export function Select(inProps: SelectProps) {
     classNames,
     slotProps,
     placeholder: placeholderProp,
+    clearable = false,
+    loading = false,
+    showSelectAll = false,
     helperText,
     status: statusProp,
     size = "md",
@@ -249,6 +252,7 @@ export function Select(inProps: SelectProps) {
 
   /* The trigger node, which is `Popover`'s anchor. */
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const allRef = useRef<HTMLButtonElement | null>(null);
 
   /*
    * The consumer's ref, and the trigger node, in one mutable.
@@ -412,7 +416,9 @@ export function Select(inProps: SelectProps) {
      * The browse keys do not come through here: they have already worked out where the highlight
      * should go, so they call `browse` directly.
      */
-    const start = selectedIndex === -1 ? (enabledIndexes[0] ?? -1) : selectedIndex;
+    const start = !enabledIndexes.includes(selectedIndex)
+      ? (enabledIndexes[0] ?? -1)
+      : selectedIndex;
 
     setActiveIndex(start);
     setOpen(true);
@@ -520,6 +526,20 @@ export function Select(inProps: SelectProps) {
 
   /* ---- Keyboard ------------------------------------------------------ */
 
+  const canClear = clearable && !disabled && selectedValues.length > 0;
+  const clear = (): void => {
+    if (canClear) setSelectedValues([]);
+  };
+  const free = enabledIndexes.map((index) => (flat[index] as FlatOption).option.value);
+  const allChosen = free.length > 0 && free.every((value) => selectedValues.includes(value));
+  /** Chosen options that are disabled stay as they are. */
+  const toggleAll = (): void =>
+    setSelectedValues(
+      flat
+        .map((entry) => entry.option.value)
+        .filter((value) => (free.includes(value) ? !allChosen : selectedValues.includes(value)))
+    );
+
   const onTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>): void => {
     if (disabled) return;
 
@@ -609,6 +629,11 @@ export function Select(inProps: SelectProps) {
     }
 
     // A single printable character, and not a modifier combination. Space is the button's own key.
+    if (event.key === "Backspace" || event.key === "Delete") {
+      if (canClear) event.preventDefault();
+      clear();
+      return;
+    }
     if (isPrintable(event) && event.key !== " " && !open) {
       runTypeahead(event.key);
     }
@@ -623,6 +648,16 @@ export function Select(inProps: SelectProps) {
     }
 
     // In the middle of typing "in review" a space is part of the text, not a choice.
+    if (multiple && event.key.toLowerCase() === "a" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      toggleAll();
+      return;
+    }
+    if (event.key === "Tab" && event.shiftKey && allRef.current !== null) {
+      event.preventDefault();
+      allRef.current.focus();
+      return;
+    }
     const typing =
       typeahead &&
       typeaheadRef.current.text !== "" &&
@@ -726,6 +761,8 @@ export function Select(inProps: SelectProps) {
       data-full-width={fullWidth ? "" : undefined}
       data-empty={isEmpty ? "" : undefined}
       data-multiple={multiple ? "" : undefined}
+      data-clearable={canClear ? "" : undefined}
+      data-loading={loading ? "" : undefined}
     >
       {hasLabel ? (
         <label
@@ -781,50 +818,69 @@ export function Select(inProps: SelectProps) {
         focus on the listbox from the start; that is the other valid pattern and it would need the
         text input this component does not have.
       */}
-      <button
-        {...rest}
-        {...partProps("trigger", "uir-select__trigger", classNames, slotProps)}
-        ref={attachTrigger}
-        id={id}
-        type="button"
-        disabled={disabled}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-invalid={invalid || undefined}
-        aria-describedby={describedBy}
-        aria-labelledby={labelledBy}
-        onClick={composeHandlers(
-          () => {
-            if (open) dismiss();
-            else openList();
-          },
-          rest.onClick as ((event: React.MouseEvent<HTMLButtonElement>) => void) | undefined
-        )}
-        onKeyDown={composeHandlers(onTriggerKeyDown, onKeyDown)}
-      >
-        {isRenderable(startAdornment) ? (
-          <span className="uir-select__adornment uir-select__adornment--start" aria-hidden="true">
-            {startAdornment}
+      <span className="uir-select__field">
+        <button
+          {...rest}
+          {...partProps("trigger", "uir-select__trigger", classNames, slotProps)}
+          ref={attachTrigger}
+          id={id}
+          type="button"
+          disabled={disabled}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-busy={loading || undefined}
+          aria-invalid={invalid || undefined}
+          aria-describedby={describedBy}
+          aria-labelledby={labelledBy}
+          onClick={composeHandlers(
+            () => {
+              if (open) dismiss();
+              else openList();
+            },
+            rest.onClick as ((event: React.MouseEvent<HTMLButtonElement>) => void) | undefined
+          )}
+          onKeyDown={composeHandlers(onTriggerKeyDown, onKeyDown)}
+        >
+          {isRenderable(startAdornment) ? (
+            <span className="uir-select__adornment uir-select__adornment--start" aria-hidden="true">
+              {startAdornment}
+            </span>
+          ) : null}
+
+          <span {...partProps("value", "uir-select__value", classNames, slotProps)} id={valueId}>
+            {displayText}
           </span>
-        ) : null}
 
-        <span {...partProps("value", "uir-select__value", classNames, slotProps)} id={valueId}>
-          {displayText}
-        </span>
+          {isRenderable(endAdornment) ? (
+            <span className="uir-select__adornment uir-select__adornment--end" aria-hidden="true">
+              {endAdornment}
+            </span>
+          ) : null}
 
-        {isRenderable(endAdornment) ? (
-          <span className="uir-select__adornment uir-select__adornment--end" aria-hidden="true">
-            {endAdornment}
-          </span>
-        ) : null}
-
-        {/*
+          {/*
           The chevron is a CSS triangle rather than an SVG or an icon slot, for the same reason as
           `Popover`'s arrow, and it is `aria-hidden` because `aria-expanded` already says whether
           the list is open.
         */}
-        <span className="uir-select__chevron" aria-hidden="true" />
-      </button>
+          <span className="uir-select__chevron" aria-hidden="true" />
+        </button>
+        {canClear ? (
+          <button
+            {...partProps("clear", "uir-select__clear", classNames, slotProps)}
+            type="button"
+            tabIndex={-1}
+            aria-label={t("combobox.clear")}
+            onClick={() => {
+              clear();
+              triggerRef.current?.focus();
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m7 7 10 10M17 7 7 17" />
+            </svg>
+          </button>
+        ) : null}
+      </span>
       {sayRequired ? (
         <span id={requiredId} hidden>
           {t("common.required")}
@@ -879,6 +935,30 @@ export function Select(inProps: SelectProps) {
         label={typeof label === "string" ? label : restAriaLabel}
         aria-labelledby={typeof label === "string" ? undefined : listLabelledBy}
       >
+        {multiple && showSelectAll && free.length > 1 ? (
+          <button
+            {...partProps("select-all", "uir-select__all", classNames, slotProps)}
+            ref={allRef}
+            type="button"
+            onClick={toggleAll}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                dismiss();
+              } else if (event.key === "Tab" || event.key === "ArrowDown") {
+                event.preventDefault();
+                listboxNode?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
+              }
+            }}
+          >
+            {allChosen ? t("select.clearAll") : t("multiCombobox.selectAll")}
+          </button>
+        ) : null}
+        {loading && flat.length === 0 ? (
+          <div className="uir-select__empty" role="status">
+            {t("common.loading")}
+          </div>
+        ) : null}
         <div
           {...partProps("listbox", "uir-select__listbox", classNames, slotProps)}
           style={

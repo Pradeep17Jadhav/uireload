@@ -76,6 +76,12 @@ Keep the value in your own state with `checked` and `onCheckedChange` when somet
 
 <Canvas of={CheckboxStories.Controlled} />
 
+### Invalid
+
+`invalid` marks the box, and `helperText` says what to do.
+
+<Canvas of={CheckboxStories.Invalid} />
+
 ## Props
 
 <ArgTypes of={CheckboxStories} />
@@ -96,7 +102,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `label` — `.uir-checkbox__label` — the `<label for>`.
 - `helper` — `.uir-checkbox__helper` — the description on its own line.
 
-State is exposed as `data-size`, `data-tone`, `data-checked`, `data-indeterminate`, `data-disabled`, `data-required` and `data-label-position` on the root. `data-checked` is suppressed while `data-indeterminate` is set, so a partially checked box never renders as fully checked.
+State is exposed as `data-checked`, `data-disabled`, `data-indeterminate`, `data-invalid`, `data-label-position`, `data-required`, `data-size`, `data-tone`.
 
 ```css
 .uir-checkbox              /* root */

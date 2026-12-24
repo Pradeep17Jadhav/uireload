@@ -20,6 +20,7 @@ import {
 import type { FieldStatus, Size, Tone } from "../foundations";
 import type { PartClassNames, PartSlotProps } from "../types";
 import { cx } from "./classnames";
+import { composeHandlers } from "./compose-handlers";
 import { composeRefs } from "./compose-refs";
 import { withStatus } from "./field-status";
 import { useFieldContext, useSafeId } from "./field";
@@ -163,12 +164,9 @@ export function PickField({
   label,
   helperText,
   placeholder,
-  /** Marks the value as wrong. Say why in the helper text. */
   invalid: invalidProp,
   status: statusProp,
-  /** The form is not sent without a value. */
   required: requiredProp,
-  /** Cannot be used, and is not sent with a form. */
   disabled: disabledProp,
   readOnly = false,
   clearable = true,
@@ -455,15 +453,15 @@ export function PickField({
             <input key={`${at}-${value}`} type="hidden" name={name} value={value} />
           ))}
       {surface({
+        ...partProps("popup", `${base}__popup`, classNames, slotProps),
         ref: attachPopup,
         open,
         onOpenChange: (next) => {
           if (!next) onOpenChange(false);
         },
         anchor: control,
-        className: cx(`${base}__popup`, classNames?.popup, slotProps?.popup?.className),
         label: plainName ?? t("select.placeholder"),
-        onKeyDown: handleTab,
+        onKeyDown: composeHandlers(handleTab, slotProps?.popup?.onKeyDown),
         children: (
           <Fragment>
             {search === undefined ? null : (

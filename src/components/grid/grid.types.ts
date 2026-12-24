@@ -17,6 +17,9 @@ export interface GridOwnProps {
   container?: boolean | undefined;
   /** Columns in this container. @default 12 */
   columns?: number | undefined;
+
+  /** Lets a `container` decide how many columns fit: as many as can be this wide, all as wide as each other. The items need no `size`. A number is in pixels. */
+  minItemWidth?: number | string | undefined;
   /** Gap between items, both axes. */
   spacing?: GridSpacing | undefined;
   /** Gap between rows. Overrides `spacing`. */

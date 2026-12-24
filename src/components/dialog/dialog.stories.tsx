@@ -413,3 +413,27 @@ export const FullScreen: Story = {
     );
   },
 };
+
+/** Near the top with a blurred page behind it, and the whole screen on a phone. */
+export const PlacementAndBackdrop: Story = {
+  render: function PlacementAndBackdrop() {
+    const [open, setOpen] = useState(false);
+    return (
+      <div style={{ padding: "2rem" }}>
+        <Button onClick={() => setOpen(true)}>New project</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          title="New project"
+          placement="top"
+          backdrop="blur"
+          fullScreenBelow="sm"
+          showCloseButton
+          footer={<Button onClick={() => setOpen(false)}>Create</Button>}
+        >
+          <Textbox label="Name" fullWidth />
+        </Dialog>
+      </div>
+    );
+  },
+};

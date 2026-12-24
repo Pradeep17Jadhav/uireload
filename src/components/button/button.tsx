@@ -23,9 +23,11 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(inPr
     variant = "outline",
     tone = "neutral",
     size = "md",
+    shape = "rounded",
     disabled = false,
     loading = false,
     loadingIndicator,
+    loadingText,
     startIcon,
     endIcon,
     fullWidth = false,
@@ -44,6 +46,7 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(inPr
   // `loading` is a stronger claim than `disabled`: it means "do not interact, and do
   // not let anyone submit the form this lives in".
   const inert = disabled || loading;
+  const says = loading && loadingText !== undefined;
 
   const Element: ElementType = as ?? (href !== undefined ? "a" : "button");
   const native = Element === "button";
@@ -69,8 +72,9 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(inPr
       data-variant={variant}
       data-tone={tone}
       data-size={size}
+      data-shape={shape === "rounded" ? undefined : shape}
       data-disabled={inert ? "" : undefined}
-      data-loading={loading ? "" : undefined}
+      data-loading={loading ? (says ? "text" : "") : undefined}
       data-full-width={fullWidth ? "" : undefined}
       aria-busy={loading || undefined}
       onClick={(event: MouseEvent<HTMLElement>) => {
@@ -117,8 +121,9 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(inPr
         </span>
       ) : null}
 
-      <span {...partProps("label", "uir-button__label", classNames, slotProps)}>{children}</span>
-
+      <span {...partProps("label", "uir-button__label", classNames, slotProps)}>
+        {says ? loadingText : children}
+      </span>
       {endIcon ? (
         <span
           {...partProps(

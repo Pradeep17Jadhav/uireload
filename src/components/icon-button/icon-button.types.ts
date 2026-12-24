@@ -5,7 +5,7 @@
  */
 
 import type { ComponentPropsWithoutRef, ElementType, ReactNode, Ref } from "react";
-import type { Size, Tone, Variant } from "../../foundations";
+import type { Shape, Size, Tone, Variant } from "../../foundations";
 
 /**
  * Props specific to `IconButton`.
@@ -35,6 +35,9 @@ export interface IconButtonOwnProps {
    * @default "md"
    */
   size?: Size | undefined;
+
+  /** Corners of the button. `pill` is a circle. @default "rounded" */
+  shape?: Shape | undefined;
 
   /** Not actionable, and out of the tab order. @default false */
   disabled?: boolean | undefined;

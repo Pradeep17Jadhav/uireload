@@ -316,3 +316,25 @@ describe("Avatar: names", () => {
     expect(initialsFrom("𝒜da 𝓛ovelace")).toBe("𝒜𝓛");
   });
 });
+
+describe("Avatar: status and tone", () => {
+  it("reads the status out, and leaves its place to a badge", () => {
+    const { rerender } = render(<Avatar alt="Asha Rao" initials="AR" status="busy" />);
+    expect(screen.getByRole("img", { name: "Busy" })).toHaveAttribute("data-status", "busy");
+    rerender(<Avatar alt="Asha Rao" initials="AR" status="busy" badge="2" />);
+    expect(screen.queryByRole("img", { name: "Busy" })).toBeNull();
+  });
+
+  it("gives the same name the same tone with auto, and different names different ones", () => {
+    const tone = (alt: string) => {
+      const { container, unmount } = render(<Avatar alt={alt} initials="A" tone="auto" />);
+      const found = container.firstElementChild?.getAttribute("data-tone");
+      unmount();
+      return found;
+    };
+    expect(tone("Asha Rao")).toBe(tone("Asha Rao"));
+    const names = ["Asha", "Ben", "Chen", "Dora", "Emil", "Farah", "Gita", "Hugo"];
+    expect(new Set(names.map(tone)).size).toBeGreaterThan(3);
+    expect(tone("Asha")).not.toBe("auto");
+  });
+});

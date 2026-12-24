@@ -9,6 +9,9 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Stepper, type StepperStep } from "uireload/components/stepper";
+import CreditCardOutlined from "uireload/icons/CreditCardOutlined";
+import HomeOutlined from "uireload/icons/HomeOutlined";
+import TruckOutlined from "uireload/icons/TruckOutlined";
 
 const STEPS: StepperStep[] = [
   { id: "account", label: "Account" },
@@ -273,6 +276,49 @@ export const WithoutAnnouncement: Story = {
   render: (args) => (
     <div style={{ padding: "2rem" }}>
       <Stepper {...args} />
+    </div>
+  ),
+};
+
+/** Numbers, dots and a bar, for less and less attention. */
+export const Looks: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "2.5rem", inlineSize: "min(36rem, 85vw)" }}>
+      {(["numbered", "dots", "bar"] as const).map((variant) => (
+        <Stepper
+          key={variant}
+          label={variant}
+          variant={variant}
+          active={1}
+          steps={[
+            { label: "Cart" },
+            { label: "Delivery" },
+            { label: "Payment" },
+            { label: "Done" },
+          ]}
+        />
+      ))}
+    </div>
+  ),
+};
+
+/** An `icon` in place of the number, in three sizes. */
+export const IconsAndSizes: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "2.5rem", inlineSize: "min(36rem, 85vw)" }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <Stepper
+          key={size}
+          label={size}
+          size={size}
+          active={1}
+          steps={[
+            { label: "Address", icon: <HomeOutlined /> },
+            { label: "Delivery", icon: <TruckOutlined /> },
+            { label: "Payment", icon: <CreditCardOutlined /> },
+          ]}
+        />
+      ))}
     </div>
   ),
 };

@@ -408,3 +408,16 @@ describe("Button: direction and scheme", () => {
     }
   });
 });
+
+describe("Button: loadingText", () => {
+  it("takes the place of the label while it loads", () => {
+    const { rerender } = render(<Button loadingText="Saving">Save</Button>);
+    expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
+    rerender(
+      <Button loadingText="Saving" loading>
+        Save
+      </Button>
+    );
+    expect(screen.getByRole("button", { name: "Saving" })).toHaveAttribute("data-loading", "text");
+  });
+});

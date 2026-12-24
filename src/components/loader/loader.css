@@ -164,6 +164,55 @@
 
   /* ---- Reduced motion ------------------------------------------------ */
 
+  .uir-loader__track {
+    position: relative;
+  }
+
+  .uir-loader__fill {
+    position: relative;
+  }
+
+  .uir-loader__buffer {
+    background-color: color-mix(in srgb, var(--uir-loader-fill) 30%, transparent);
+    border-radius: inherit;
+    inset-block: 0;
+    inset-inline-start: 0;
+    position: absolute;
+    transition: inline-size var(--uir-duration-slow) var(--uir-easing);
+  }
+
+  /* The gaps are cut out of the bar, so that they show whatever is behind it. */
+  .uir-loader[data-segmented] .uir-loader__track {
+    --_part: calc((100% + var(--uir-space-3)) / var(--_segments));
+
+    border-radius: 0;
+    mask: repeating-linear-gradient(
+      to right,
+      currentcolor 0 calc(var(--_part) - var(--uir-space-3)),
+      transparent calc(var(--_part) - var(--uir-space-3)) var(--_part)
+    ); /* uir-css-disable: equal parts look the same from both sides */
+  }
+
+  .uir-loader[data-segmented] .uir-loader__fill {
+    border-radius: 0;
+  }
+
+  .uir-loader[data-striped] .uir-loader__fill {
+    animation: uir-loader-stripes var(--uir-duration-loop) linear infinite;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--uir-surface-raised) 28%, transparent) 0 var(--uir-space-8),
+      transparent var(--uir-space-8) var(--uir-space-16)
+    );
+    background-size: calc(var(--uir-space-16) * 1.4142) 100%;
+  }
+
+  @keyframes uir-loader-stripes {
+    to {
+      background-position-x: calc(var(--uir-space-16) * 1.4142);
+    }
+  }
+
   /*
    * The bar stops sweeping and stays full.
    *
@@ -177,6 +226,10 @@
    * to stop.
    */
   @media (prefers-reduced-motion: reduce) {
+    .uir-loader[data-striped] .uir-loader__fill {
+      animation: none;
+    }
+
     .uir-loader:not([data-determinate]) .uir-loader__fill {
       animation: none;
     }

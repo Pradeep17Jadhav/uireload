@@ -85,6 +85,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       indeterminate = false,
       disabled = field?.disabled ?? false,
       required = field?.required ?? false,
+      invalid = field?.invalid ?? false,
       tone = "primary",
       size = "md",
       labelPosition = "end",
@@ -207,6 +208,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         data-checked={checked && !indeterminate ? "" : undefined}
         data-indeterminate={indeterminate ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
+        data-invalid={invalid ? "" : undefined}
         data-required={required ? "" : undefined}
         data-label-position={labelPosition}
       >
@@ -232,6 +234,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
            * indeterminate.
            */
           aria-checked={indeterminate ? "mixed" : undefined}
+          aria-invalid={invalid || rest["aria-invalid"]}
           aria-labelledby={labelId ?? rest["aria-labelledby"]}
           aria-describedby={rest["aria-describedby"] ?? helperId}
           onChange={composeHandlers((event: ChangeEvent<HTMLInputElement>) => {

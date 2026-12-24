@@ -12,6 +12,10 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "uireload/components/button";
 import { Menu, type MenuEntry } from "uireload/components/menu";
 import { Spinner } from "uireload/components/spinner";
+import CopyOutlined from "uireload/icons/CopyOutlined";
+import DeleteOutlined from "uireload/icons/DeleteOutlined";
+import EditOutlined from "uireload/icons/EditOutlined";
+import FileDownloadOutlined from "uireload/icons/FileDownloadOutlined";
 
 /**
  * A trigger and a menu that the trigger owns.
@@ -356,6 +360,42 @@ export const KeyboardContract: Story = {
       </table>
     </div>
   ),
+};
+
+/** Titles over groups of items, the keys that do the same, a link, and a red item for what cannot be taken back. */
+export const HeadingsShortcutsAndTone: Story = {
+  render: function HeadingsShortcutsAndTone() {
+    const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+    const [open, setOpen] = useState(true);
+    return (
+      <div style={{ minBlockSize: "20rem" }}>
+        <Button ref={setAnchor} variant="outline" onClick={() => setOpen(!open)}>
+          File
+        </Button>
+        <Menu
+          anchor={anchor}
+          open={open && anchor !== null}
+          onOpenChange={setOpen}
+          label="File"
+          items={[
+            { type: "heading", label: "Edit" },
+            { id: "copy", label: "Copy", icon: <CopyOutlined />, shortcut: "Ctrl+C" },
+            { id: "rename", label: "Rename", icon: <EditOutlined />, shortcut: "F2" },
+            { type: "heading", label: "Share" },
+            { id: "download", label: "Download", icon: <FileDownloadOutlined />, href: "#file" },
+            { type: "separator" },
+            {
+              id: "delete",
+              label: "Delete",
+              icon: <DeleteOutlined />,
+              shortcut: "Del",
+              tone: "danger",
+            },
+          ]}
+        />
+      </div>
+    );
+  },
 };
 
 /** RTL and high contrast. */

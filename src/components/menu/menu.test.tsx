@@ -1,5 +1,5 @@
 import { createRef, useRef, useState } from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -750,5 +750,41 @@ describe("Menu submenus", () => {
     expect(screen.getAllByRole("menu")).toHaveLength(2);
     await user.click(document.body);
     expect(screen.queryByRole("menu")).toBeNull();
+  });
+});
+
+describe("Menu: headings, shortcuts and links", () => {
+  it("names a group by its heading and skips it with the arrows", async () => {
+    const anchor = document.createElement("button");
+    document.body.append(anchor);
+    const onAction = vi.fn();
+    render(
+      <Menu
+        anchor={anchor}
+        defaultOpen
+        onAction={onAction}
+        items={[
+          { type: "heading", label: "Edit" },
+          { id: "copy", label: "Copy", shortcut: "Ctrl+C" },
+          { type: "heading", label: "Share" },
+          { id: "site", label: "Site", href: "#site" },
+          { type: "separator" },
+          { id: "delete", label: "Delete", tone: "danger" },
+        ]}
+      />
+    );
+    const share = screen.getByRole("group", { name: "Share" });
+    const link = within(share).getByRole("menuitem", { name: "Site" });
+    expect(link).toHaveAttribute("href", "#site");
+    expect(within(share).queryByText("Delete")).toBeNull();
+    screen.getByRole("menuitem", { name: /Copy/ }).focus();
+    await userEvent.keyboard("{ArrowDown}");
+    expect(link).toHaveFocus();
+    const clicked = vi.fn();
+    link.addEventListener("click", clicked);
+    await userEvent.keyboard("{Enter}");
+    expect(clicked).toHaveBeenCalledOnce();
+    expect(onAction).toHaveBeenCalledExactlyOnceWith("site");
+    anchor.remove();
   });
 });

@@ -51,6 +51,9 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
     style,
     value,
     max = 100,
+    buffer,
+    segments,
+    striped = false,
     label,
     showValue = false,
     valueLabel,
@@ -85,6 +88,8 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
       data-size={size}
       data-tone={tone}
       data-determinate={determinate ? "" : undefined}
+      data-striped={striped ? "" : undefined}
+      data-segmented={segments !== undefined && segments > 1 ? "" : undefined}
       role="progressbar"
       aria-label={name}
       aria-valuenow={determinate ? safe : undefined}
@@ -96,7 +101,16 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
         The track and the fill are two elements because the fill has to be *on* the
         track and a pseudo-element cannot be the one carrying the accessible state.
       */}
-      <div className={cx("uir-loader__track", classNames?.["track"])}>
+      <div
+        className={cx("uir-loader__track", classNames?.["track"])}
+        style={segments === undefined ? undefined : ({ "--_segments": segments } as CSSProperties)}
+      >
+        {determinate && buffer !== undefined && span > 0 ? (
+          <div
+            className={cx("uir-loader__buffer", classNames?.["buffer"])}
+            style={{ inlineSize: `${Math.min(100, Math.max(0, (buffer / span) * 100))}%` }}
+          />
+        ) : null}
         <div
           className={cx("uir-loader__fill", classNames?.["fill"])}
           /*

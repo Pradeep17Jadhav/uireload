@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 896 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 951 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -30,22 +30,22 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 
 | Component                                   | Examples | Keyboard | Focus | Right-to-left test | High contrast |
 | ------------------------------------------- | -------- | -------- | ----- | ------------------ | ------------- |
-| [Accordion](#accordion)                     | 12       | 4        | 3     | Yes                | Yes           |
+| [Accordion](#accordion)                     | 14       | 4        | 3     | Yes                | Yes           |
 | [ActionCard](#action-card)                  | 6        | –        | –     | –                  | Yes           |
-| [Alert](#alert)                             | 13       | –        | –     | Yes                | Yes           |
+| [Alert](#alert)                             | 14       | –        | –     | Yes                | Yes           |
 | [AppShell](#app-shell)                      | 4        | 1        | 1     | –                  | –             |
-| [Avatar](#avatar)                           | 14       | 3        | 2     | Yes                | Yes           |
+| [Avatar](#avatar)                           | 16       | 3        | 2     | Yes                | Yes           |
 | [AvatarGroup](#avatar-group)                | 5        | –        | –     | –                  | –             |
-| [Badge](#badge)                             | 6        | –        | –     | –                  | Yes           |
+| [Badge](#badge)                             | 7        | –        | –     | –                  | Yes           |
 | [BarList](#bar-list)                        | 7        | –        | –     | –                  | Yes           |
 | [BottomNav](#bottom-nav)                    | 4        | –        | –     | –                  | Yes           |
 | [Box](#box)                                 | 1        | –        | –     | –                  | –             |
 | [Breadcrumbs](#breadcrumbs)                 | 6        | –        | 1     | –                  | Yes           |
 | [BreakdownBar](#breakdown-bar)              | 4        | –        | –     | –                  | Yes           |
-| [Button](#button)                           | 9        | 4        | 1     | Yes                | –             |
-| [ButtonGroup](#button-group)                | 7        | –        | –     | –                  | –             |
-| [Calendar](#calendar)                       | 8        | 2        | 2     | –                  | Yes           |
-| [CalendarHeatmap](#calendar-heatmap)        | 6        | 2        | –     | –                  | Yes           |
+| [Button](#button)                           | 11       | 4        | 1     | Yes                | –             |
+| [ButtonGroup](#button-group)                | 8        | –        | –     | –                  | –             |
+| [Calendar](#calendar)                       | 10       | 2        | 3     | –                  | Yes           |
+| [CalendarHeatmap](#calendar-heatmap)        | 6        | 3        | –     | –                  | Yes           |
 | [CallToAction](#call-to-action)             | 5        | –        | –     | –                  | Yes           |
 | [Callout](#callout)                         | 5        | –        | –     | –                  | Yes           |
 | [Carousel](#carousel)                       | 5        | 4        | 1     | Yes                | Yes           |
@@ -53,26 +53,26 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Chat](#chat)                               | 12       | –        | –     | –                  | Yes           |
 | [ChatComposer](#chat-composer)              | 10       | 1        | 1     | –                  | Yes           |
 | [CheckList](#check-list)                    | 5        | –        | –     | –                  | Yes           |
-| [Checkbox](#checkbox)                       | 11       | 4        | 2     | Yes                | Yes           |
+| [Checkbox](#checkbox)                       | 12       | 4        | 2     | Yes                | Yes           |
 | [CheckboxGroup](#checkbox-group)            | 8        | 1        | 1     | –                  | Yes           |
-| [Chip](#chip)                               | 14       | 6        | 4     | Yes                | Yes           |
+| [Chip](#chip)                               | 16       | 6        | 4     | Yes                | Yes           |
 | [Collapse](#collapse)                       | 2        | –        | –     | –                  | –             |
-| [ColorPicker](#color-picker)                | 5        | 4        | 1     | –                  | Yes           |
-| [Combobox](#combobox)                       | 3        | 6        | –     | –                  | Yes           |
-| [CommandPalette](#command-palette)          | 9        | 3        | 1     | –                  | Yes           |
+| [ColorPicker](#color-picker)                | 6        | 5        | 1     | –                  | Yes           |
+| [Combobox](#combobox)                       | 4        | 6        | –     | –                  | Yes           |
+| [CommandPalette](#command-palette)          | 9        | 5        | 1     | –                  | Yes           |
 | [ConfirmDialog](#confirm-dialog)            | 6        | 3        | 1     | –                  | –             |
-| [ConfirmPopover](#confirm-popover)          | 6        | 5        | 3     | –                  | –             |
+| [ConfirmPopover](#confirm-popover)          | 6        | 6        | 4     | –                  | –             |
 | [Container](#container)                     | 2        | –        | –     | –                  | –             |
 | [CopyButton](#copy-button)                  | 6        | 4        | –     | –                  | –             |
 | [Countdown](#countdown)                     | 9        | –        | –     | –                  | Yes           |
 | [DataTable](#data-table)                    | 20       | 17       | 8     | Yes                | Yes           |
-| [DateField](#date-field)                    | 5        | 10       | 2     | –                  | –             |
-| [DateRangeField](#date-range-field)         | 7        | 5        | –     | –                  | Yes           |
+| [DateField](#date-field)                    | 7        | 10       | 3     | –                  | –             |
+| [DateRangeField](#date-range-field)         | 8        | 5        | –     | –                  | Yes           |
 | [DateTimeField](#date-time-field)           | 5        | 2        | 1     | –                  | Yes           |
-| [Dialog](#dialog)                           | 11       | 10       | 6     | Yes                | Yes           |
-| [Divider](#divider)                         | 9        | –        | –     | Yes                | Yes           |
-| [Drawer](#drawer)                           | 10       | 5        | 2     | Yes                | Yes           |
-| [EditableText](#editable-text)              | 8        | 2        | 1     | –                  | Yes           |
+| [Dialog](#dialog)                           | 12       | 10       | 6     | Yes                | Yes           |
+| [Divider](#divider)                         | 11       | –        | –     | Yes                | Yes           |
+| [Drawer](#drawer)                           | 11       | 5        | 2     | Yes                | Yes           |
+| [EditableText](#editable-text)              | 8        | 3        | 3     | –                  | Yes           |
 | [EmptyState](#empty-state)                  | 6        | –        | –     | –                  | –             |
 | [ErrorBoundary](#error-boundary)            | 7        | –        | –     | –                  | –             |
 | [ExpandableText](#expandable-text)          | 4        | –        | 1     | –                  | –             |
@@ -80,77 +80,77 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [FileUpload](#file-upload)                  | 7        | –        | –     | –                  | Yes           |
 | [FilterBar](#filter-bar)                    | 6        | –        | –     | –                  | Yes           |
 | [FormField, Label, HelperText](#form-field) | 3        | –        | –     | –                  | –             |
-| [Grid](#grid)                               | 2        | –        | –     | –                  | –             |
+| [Grid](#grid)                               | 3        | –        | –     | –                  | –             |
 | [Icon](#icon)                               | 1        | –        | –     | –                  | –             |
-| [IconButton](#icon-button)                  | 6        | 1        | 1     | Yes                | –             |
-| [ImageViewer](#image-viewer)                | 8        | 4        | 1     | –                  | Yes           |
+| [IconButton](#icon-button)                  | 7        | 1        | 1     | Yes                | –             |
+| [ImageViewer](#image-viewer)                | 8        | 5        | 1     | –                  | Yes           |
 | [KeyValueList](#key-value-list)             | 5        | –        | –     | –                  | –             |
 | [Link](#link)                               | 11       | 2        | 2     | Yes                | Yes           |
 | [List](#list)                               | 3        | 1        | 1     | –                  | Yes           |
-| [Loader](#loader)                           | 12       | –        | –     | Yes                | Yes           |
+| [Loader](#loader)                           | 13       | –        | –     | Yes                | Yes           |
 | [LoadingOverlay](#loading-overlay)          | 7        | 1        | 2     | –                  | Yes           |
 | [MediaFeature](#media-feature)              | 3        | –        | –     | –                  | –             |
 | [MentionField](#mention-field)              | 6        | 3        | 1     | –                  | Yes           |
-| [Menu](#menu)                               | 13       | 21       | 17    | Yes                | Yes           |
+| [Menu](#menu)                               | 14       | 22       | 18    | Yes                | Yes           |
 | [Meter](#meter)                             | 8        | –        | –     | –                  | Yes           |
 | [MetricPanel](#metric-panel)                | 6        | –        | –     | –                  | Yes           |
 | [MonthPicker](#month-picker)                | 2        | –        | –     | –                  | –             |
-| [MultiCombobox](#multi-combobox)            | 7        | 3        | –     | –                  | Yes           |
+| [MultiCombobox](#multi-combobox)            | 8        | 3        | –     | –                  | Yes           |
 | [Navbar](#navbar)                           | 15       | 4        | 3     | Yes                | Yes           |
 | [NotificationList](#notification-list)      | 5        | –        | 1     | –                  | Yes           |
 | [NumberField](#number-field)                | 7        | 7        | –     | –                  | –             |
 | [OneTimeCodeField](#one-time-code-field)    | 8        | 1        | –     | –                  | Yes           |
 | [PageFooter](#page-footer)                  | 4        | –        | –     | –                  | –             |
 | [PageHeader](#page-header)                  | 5        | –        | –     | –                  | –             |
-| [Pagination](#pagination)                   | 15       | –        | –     | Yes                | Yes           |
-| [PasswordField](#password-field)            | 7        | 1        | –     | –                  | Yes           |
+| [Pagination](#pagination)                   | 18       | –        | –     | Yes                | Yes           |
+| [PasswordField](#password-field)            | 7        | 2        | –     | –                  | Yes           |
 | [PeriodNavigator](#period-navigator)        | 7        | 3        | –     | –                  | –             |
 | [Popover](#popover)                         | 10       | 8        | 5     | Yes                | Yes           |
 | [PresetSlider](#preset-slider)              | 4        | 1        | –     | –                  | –             |
 | [PricingCard](#pricing-card)                | 4        | –        | –     | –                  | Yes           |
 | [ProgressRing](#progress-ring)              | 6        | –        | –     | –                  | Yes           |
 | [QRCode](#qr-code)                          | 8        | –        | –     | –                  | –             |
-| [RadioGroup](#radio-group)                  | 15       | 13       | 5     | Yes                | Yes           |
+| [RadioGroup](#radio-group)                  | 18       | 13       | 5     | Yes                | Yes           |
 | [Rating](#rating)                           | 6        | 3        | 1     | Yes                | Yes           |
 | [RecordCard](#record-card)                  | 7        | –        | –     | –                  | Yes           |
 | [SearchField](#search-field)                | 6        | 3        | 2     | –                  | Yes           |
 | [SectionHeader](#section-header)            | 5        | –        | –     | –                  | –             |
-| [Select](#select)                           | 15       | 25       | 16    | Yes                | Yes           |
+| [Select](#select)                           | 17       | 27       | 18    | Yes                | Yes           |
 | [SettingRow](#setting-row)                  | 5        | –        | –     | –                  | –             |
 | [SideNav](#side-nav)                        | 6        | 1        | –     | –                  | Yes           |
-| [Skeleton](#skeleton)                       | 11       | –        | –     | Yes                | Yes           |
-| [Slider](#slider)                           | 17       | 18       | 3     | Yes                | Yes           |
+| [Skeleton](#skeleton)                       | 12       | –        | –     | Yes                | Yes           |
+| [Slider](#slider)                           | 18       | 18       | 3     | Yes                | Yes           |
 | [Snackbar](#snackbar)                       | 10       | 3        | –     | Yes                | Yes           |
 | [Sparkline](#sparkline)                     | 9        | 1        | –     | –                  | Yes           |
-| [Spinner](#spinner)                         | 9        | –        | –     | Yes                | Yes           |
-| [SplitButton](#split-button)                | 5        | 1        | 2     | –                  | –             |
+| [Spinner](#spinner)                         | 10       | –        | –     | Yes                | Yes           |
+| [SplitButton](#split-button)                | 6        | 1        | 2     | –                  | –             |
 | [Splitter](#splitter)                       | 4        | 6        | –     | Yes                | Yes           |
-| [Stack](#stack)                             | 2        | –        | –     | –                  | –             |
+| [Stack](#stack)                             | 3        | –        | –     | –                  | –             |
 | [StatGroup](#stat-group)                    | 8        | –        | –     | –                  | Yes           |
 | [StepCards](#step-cards)                    | 5        | –        | –     | –                  | Yes           |
-| [Stepper](#stepper)                         | 14       | 1        | 1     | Yes                | Yes           |
-| [Switch](#switch)                           | 13       | 4        | 3     | Yes                | Yes           |
-| [TabBar](#tab-bar)                          | 15       | 17       | 9     | Yes                | Yes           |
+| [Stepper](#stepper)                         | 16       | 1        | 1     | Yes                | Yes           |
+| [Switch](#switch)                           | 16       | 5        | 4     | Yes                | Yes           |
+| [TabBar](#tab-bar)                          | 17       | 18       | 10    | Yes                | Yes           |
 | [Table](#table)                             | 2        | –        | –     | –                  | Yes           |
 | [TableOfContents](#table-of-contents)       | 4        | –        | –     | –                  | Yes           |
-| [Text](#text)                               | 10       | –        | –     | Yes                | –             |
-| [Textbox](#textbox)                         | 26       | 4        | 3     | Yes                | Yes           |
+| [Text](#text)                               | 11       | –        | –     | Yes                | –             |
+| [Textbox](#textbox)                         | 27       | 4        | 4     | Yes                | Yes           |
 | [ThemeSwitch](#theme-switch)                | 4        | –        | –     | –                  | –             |
-| [Tile](#tile)                               | 12       | 2        | 1     | Yes                | Yes           |
-| [TimeField](#time-field)                    | 6        | 4        | 1     | Yes                | Yes           |
+| [Tile](#tile)                               | 14       | 2        | 1     | Yes                | Yes           |
+| [TimeField](#time-field)                    | 7        | 5        | 1     | Yes                | Yes           |
 | [Timeline](#timeline)                       | 7        | –        | –     | –                  | Yes           |
 | [Toaster](#toaster)                         | 6        | 1        | 1     | –                  | Yes           |
 | [ToggleButton](#toggle-button)              | 5        | 1        | –     | Yes                | Yes           |
-| [ToggleButtonGroup](#toggle-button-group)   | 6        | 9        | 4     | Yes                | Yes           |
+| [ToggleButtonGroup](#toggle-button-group)   | 7        | 9        | 4     | Yes                | Yes           |
 | [Toolbar](#toolbar)                         | 5        | 4        | 4     | Yes                | Yes           |
-| [Tooltip](#tooltip)                         | 10       | 2        | –     | Yes                | Yes           |
-| [Tour](#tour)                               | 6        | 3        | 2     | –                  | Yes           |
+| [Tooltip](#tooltip)                         | 11       | 2        | –     | Yes                | Yes           |
+| [Tour](#tour)                               | 6        | 4        | 2     | –                  | Yes           |
 | [Transition](#transition)                   | 7        | –        | –     | –                  | –             |
 | [Tree](#tree)                               | 7        | 8        | 4     | Yes                | Yes           |
-| [TreeSelect](#tree-select)                  | 8        | 5        | 3     | –                  | Yes           |
+| [TreeSelect](#tree-select)                  | 8        | 6        | 3     | –                  | Yes           |
 | [TrendValue](#trend-value)                  | 8        | –        | –     | –                  | Yes           |
 | [UserMenu](#user-menu)                      | 4        | 1        | 3     | –                  | –             |
-| [Wizard](#wizard)                           | 5        | –        | 1     | –                  | –             |
+| [Wizard](#wizard)                           | 5        | –        | 2     | –                  | –             |
 
 <a id="accordion"></a>
 
@@ -301,6 +301,7 @@ Tested with keys:
 
 - moves through the days with the arrow keys, and says each one
 - calls `onDayClick` with the day, from the pointer and from the keyboard
+- goes nowhere when the range is empty
 
 <a id="call-to-action"></a>
 
@@ -425,6 +426,7 @@ Tested with keys:
 
 - says its colour, opens on the area, and gives focus back
 - keeps the hue of a colour that has gone black
+- keeps the colour of a drag that Escape ends
 - takes typed text when it is a colour, and forgets it when it is not
 - waits for a controlled colour, and starts empty
 
@@ -454,6 +456,8 @@ Tested with keys:
 - opens and closes with its key, and gives the cursor to the field
 - moves with the arrows, past the ends and over what is disabled
 - makes the keys of the items work on the page when asked to
+- leaves a shortcut to the browser when its item has nothing to do
+- opens with the key of hotkey, and with none for null
 
 <a id="confirm-dialog"></a>
 
@@ -480,6 +484,7 @@ Tested with keys:
 - says how it was cancelled
 - waits for a promise, and says when it failed
 - closes alone in a dialog
+- opens with the error when a step without a question fails
 
 <a id="container"></a>
 
@@ -631,6 +636,7 @@ Tested with keys:
 
 - puts the old text back with Escape, and reports nothing when nothing changed
 - breaks lines with Enter in a longer text, and saves with Ctrl and Enter
+- waits for a double press, or for the pencil
 
 <a id="empty-state"></a>
 
@@ -726,6 +732,7 @@ Tested with keys:
 - goes through the set with keys and buttons, and around its end
 - stops at the ends without a loop
 - zooms, turns, mirrors and goes back, and starts the next picture afresh
+- zooms by zoomStep, up to maxZoom
 
 <a id="key-value-list"></a>
 
@@ -823,6 +830,7 @@ Tested with keys:
 - renders and remains operable under the high-contrast scheme
 - opens towards the submenu and goes back with the arrows, and mirrors them
 - closes one level with Escape, and every level after an action
+- names a group by its heading and skips it with the arrows
 
 <a id="meter"></a>
 
@@ -940,6 +948,7 @@ Roles, keys and known gaps are in its [README](../src/components/password-field/
 Tested with keys:
 
 - warns about caps lock
+- says nothing about Caps Lock with capsLockWarning={false}
 
 <a id="period-navigator"></a>
 
@@ -1099,6 +1108,8 @@ Tested with keys:
 - operates inside an RTL subtree
 - only moves the highlight while typing in the open list
 - steps over a disabled option
+- empties the field with the button and with Backspace
+- chooses all that can be chosen, with the button and the keyboard
 
 <a id="setting-row"></a>
 
@@ -1254,6 +1265,7 @@ Tested with keys:
 - toggles with Space, which is the APG switch key
 - does not toggle with Enter, unlike a div-based switch
 - moves focus out with Tab
+- holds while it saves, and keeps the focus
 
 <a id="tab-bar"></a>
 
@@ -1278,6 +1290,7 @@ Tested with keys:
 - can be forced to automatic on a horizontal bar
 - works in an RTL subtree
 - leaves the arrows of the other axis to the page
+- closes with Delete and moves on to the next tab
 - moves a tab with Alt and an arrow, and leaves the plain arrows to the focus
 - goes the other way in a right-to-left page
 
@@ -1353,6 +1366,7 @@ Tested with keys:
 - says what is wrong after leaving, not while typing
 - works with the keyboard alone, and mirrors the columns in right-to-left
 - does not open or change while it is read-only or disabled
+- turns off taken times in the picker and refuses them when typed
 
 <a id="timeline"></a>
 
@@ -1439,6 +1453,7 @@ Tested with keys:
 - goes on with the arrow keys, and keeps the focus when Back goes away
 - says how someone left
 - cannot be left when that is not allowed
+- leaves the arrow keys alone with arrowKeys={false}
 
 <a id="transition"></a>
 
@@ -1478,6 +1493,7 @@ Tested with keys:
 - takes chips off with Backspace, and all of them with the clear button
 - goes with a form: required, sent and reset
 - closes alone in a dialog, and takes the state of the field around it
+- closes without a change when the chosen item is pressed again
 
 <a id="trend-value"></a>
 

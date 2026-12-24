@@ -4,6 +4,8 @@
  */
 @layer uireload.components {
   .uir-button-group {
+    --_radius: var(--uir-control-radius);
+
     box-sizing: border-box;
     display: inline-flex;
     flex-wrap: wrap;
@@ -52,21 +54,21 @@
   }
 
   .uir-button-group[data-attached] > :first-child {
-    border-start-start-radius: var(--uir-button-group-radius, var(--uir-control-radius));
+    border-start-start-radius: var(--uir-button-group-radius, var(--_radius));
   }
 
   .uir-button-group[data-attached] > :last-child {
-    border-end-end-radius: var(--uir-button-group-radius, var(--uir-control-radius));
+    border-end-end-radius: var(--uir-button-group-radius, var(--_radius));
   }
 
   .uir-button-group[data-attached][data-orientation="horizontal"] > :first-child,
   .uir-button-group[data-attached][data-orientation="vertical"] > :last-child {
-    border-end-start-radius: var(--uir-button-group-radius, var(--uir-control-radius));
+    border-end-start-radius: var(--uir-button-group-radius, var(--_radius));
   }
 
   .uir-button-group[data-attached][data-orientation="horizontal"] > :last-child,
   .uir-button-group[data-attached][data-orientation="vertical"] > :first-child {
-    border-start-end-radius: var(--uir-button-group-radius, var(--uir-control-radius));
+    border-start-end-radius: var(--uir-button-group-radius, var(--_radius));
   }
 
   /* Filled buttons have no outline to share, so a line in the text colour keeps them apart. */
@@ -94,5 +96,14 @@
 
   .uir-button-group[data-attached] > :focus-visible {
     z-index: var(--uir-z-index-focus);
+  }
+
+  .uir-button-group[data-shape="pill"] {
+    --_radius: var(--uir-radius-pill);
+  }
+
+  .uir-button-group[data-shape="square"] {
+    /* uir-allow-literal: no corner */
+    --_radius: 0;
   }
 }

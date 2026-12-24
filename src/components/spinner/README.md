@@ -10,14 +10,15 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop        | Type                                       | Default     | Notes                                                                  |
-| ----------- | ------------------------------------------ | ----------- | ---------------------------------------------------------------------- |
-| `size`      | `"sm" \| "md" \| "lg" \| number \| string` | `"md"`      | Diameter. A number is pixels, a string any CSS length (0.4.0).         |
-| `thickness` | `"thin" \| "md" \| "thick" \| number`      | `"md"`      | Ring width, as a fraction of the diameter; a number is pixels (0.4.0). |
-| `tone`      | `Tone \| "inherit"`                        | `"primary"` | `inherit` uses the surrounding text colour (0.4.0).                    |
-| `label`     | `string`                                   | —           | **Decides the accessibility role.** See below.                         |
-| `className` | `string`                                   | —           |                                                                        |
-| `ref`       | `Ref<HTMLSpanElement>`                     | —           |                                                                        |
+| Prop        | Type                                       | Default     | Notes                                                                          |
+| ----------- | ------------------------------------------ | ----------- | ------------------------------------------------------------------------------ |
+| `size`      | `"sm" \| "md" \| "lg" \| number \| string` | `"md"`      | Diameter. A number is pixels, a string any CSS length (0.4.0).                 |
+| `variant`   | `"ring" \| "dots" \| "bars"`               | `"ring"`    | What moves. `dots` suits "someone is typing", and `bars` sound or a live feed. |
+| `thickness` | `"thin" \| "md" \| "thick" \| number`      | `"md"`      | Ring width, as a fraction of the diameter; a number is pixels (0.4.0).         |
+| `tone`      | `Tone \| "inherit"`                        | `"primary"` | `inherit` uses the surrounding text colour (0.4.0).                            |
+| `label`     | `string`                                   | —           | **Decides the accessibility role.** See below.                                 |
+| `className` | `string`                                   | —           |                                                                                |
+| `ref`       | `Ref<HTMLSpanElement>`                     | —           |                                                                                |
 
 ## There is no `value` prop, on purpose
 
@@ -79,9 +80,10 @@ None. A spinner is not interactive and has no tab stop. In the labelled form it 
 ## CSS contract
 
 ```
-.uir-spinner          the root; data-size (sm | md | lg | custom), data-thickness (… | custom), data-tone
+.uir-spinner          the root; data-size (sm | md | lg | custom), data-thickness (… | custom), data-tone, data-variant
 .uir-spinner__track   the full ring behind the arc
 .uir-spinner__arc     the turning half arc
+.uir-spinner__mark
 ```
 
 Component-local tokens: `--uir-spinner-size`, `--uir-spinner-track-width`,

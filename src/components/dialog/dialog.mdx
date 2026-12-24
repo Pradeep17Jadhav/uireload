@@ -104,6 +104,12 @@ Build the dialog from `DialogTitle`, `DialogContent` and `DialogActions` when yo
 
 <Canvas of={DialogStories.FullScreen} />
 
+### Placement and backdrop
+
+Near the top with a blurred page behind it, and the whole screen on a phone.
+
+<Canvas of={DialogStories.PlacementAndBackdrop} />
+
 ## Props
 
 <ArgTypes of={DialogStories} />
@@ -160,6 +166,10 @@ The backdrop is a flat scrim by default. To blur it anyway, set the opt-in backd
   --uir-backdrop-filter: blur(4px);
 }
 ```
+
+More state: `data-placement`, `data-full-screen-below`.
+
+More state: `data-backdrop`.
 
 ## Accessibility
 

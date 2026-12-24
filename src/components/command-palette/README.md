@@ -26,7 +26,7 @@ A search over the page for things to do and places to go, opened with Ctrl or Co
 - Show a button for it too, with `open` and `onOpenChange`, because nobody guesses a key.
 - An item with `href` is a link. In `onSelect` of the palette, `event.preventDefault()` lets your router take over.
 - An item with `items` opens a list of its own. Search finds what is inside it as well, unless `searchInside` is `false`.
-- `shortcut` shows a key at the end of a row. `bindShortcuts` makes it work on the page.
+- `shortcut` shows a key at the end of a row. `bindShortcuts` makes it work on the page, for items with an `onSelect` or `href` of their own.
 - For results from a server, set `filter={false}`, fetch on `onQueryChange`, and pass `loading` meanwhile.
 - `recent` takes ids to show first. Save the ones from `onSelect`, for example with `useStoredState`.
 - `display="inline"` draws it where it stands, for a start page.
@@ -41,7 +41,7 @@ A search over the page for things to do and places to go, opened with Ctrl or Co
 | `defaultOpen`   | `boolean`                                                       | `false`    | Whether it is open at first, when it is not controlled.                                                                         |
 | `onOpenChange`  | `((open: boolean) => void)`                                     | —          | Called with the new state when it opens or closes.                                                                              |
 | `hotkey`        | `string \| null`                                                | `"mod+k"`  | The key that opens and closes it. `null` for none.                                                                              |
-| `bindShortcuts` | `boolean`                                                       | `false`    | Makes the `shortcut` of each item work on the page, also while this is closed.                                                  |
+| `bindShortcuts` | `boolean`                                                       | `false`    | Makes the `shortcut` of each item with an `onSelect` or `href` of its own work on the page, while this is closed.               |
 | `onSelect`      | `((item: CommandItem, event: MouseEvent<HTMLElement>) => void)` | —          | Called with any item that is chosen, after its own `onSelect`. For a link, `event.preventDefault()` lets your router take over. |
 | `query`         | `string`                                                        | —          | What is searched for, when controlled.                                                                                          |
 | `onQueryChange` | `((query: string) => void)`                                     | —          | Called as the user types. For results from a server, with `filter={false}`.                                                     |

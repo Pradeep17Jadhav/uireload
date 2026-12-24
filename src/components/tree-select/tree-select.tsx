@@ -1,6 +1,13 @@
 /** TreeSelect: a field that opens a tree to choose from. Built on `Tree` and `Popover`. */
 
-import { forwardRef, useMemo, useState, type ReactNode } from "react";
+import {
+  forwardRef,
+  useMemo,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { announce } from "../../announce";
 import {
   foldText,
@@ -102,16 +109,17 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(
       defaultValue,
       onChange: (next) => onValueChange?.([...next]),
     });
-    const [open, setOpenState] = useControllableState<boolean>({
+    const [open, setOpen] = useControllableState<boolean>({
       value: openProp,
       defaultValue: defaultOpen,
       onChange: onOpenChange,
     });
     const [query, setQuery] = useState("");
-    const setOpen = (next: boolean): void => {
-      if (next !== open) setOpenState(next);
-      if (!next) setQuery("");
-    };
+    const [wasOpen, setWasOpen] = useState(open);
+    if (open !== wasOpen) {
+      setWasOpen(open);
+      if (!open) setQuery("");
+    }
     const groups = multiple && cascade;
 
     /* The items around the chosen ones are open, so that the choice is in sight. */
@@ -187,6 +195,17 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(
       if (item === undefined || (!parentsSelectable && isParent(item))) return;
       change(next);
       if (closeOnSelect) setOpen(false);
+    };
+
+    /** The tree reports no change when the chosen one is pressed again, and that is an answer too. */
+    const keepChosen = (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>): void => {
+      if (multiple || !closeOnSelect || ("key" in event && !["Enter", " "].includes(event.key))) {
+        return;
+      }
+      const row = (event.target as Element).closest<HTMLElement>('[role="treeitem"]');
+      if (row === null || row.dataset["treeId"] !== value[0]) return;
+      event.preventDefault();
+      setOpen(false);
     };
 
     /* ---- Everything at once --------------------------------------------------- */
@@ -273,6 +292,8 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(
                 cascade={cascade}
                 selected={value}
                 onSelectedChange={pick}
+                onClick={keepChosen}
+                onKeyDown={keepChosen}
                 expanded={needle === "" ? openIds : found.filter((id) => !closed.includes(id))}
                 onExpandedChange={(next) => {
                   if (needle === "") setOpenIds(next);

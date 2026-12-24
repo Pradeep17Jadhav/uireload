@@ -174,7 +174,8 @@ export const Chat = forwardRef<HTMLDivElement, ChatProps>(function Chat(inProps,
   useIsomorphicLayoutEffect(() => {
     const node = scrollerRef.current;
     const before = known.current;
-    const start = before.ids.size === 0;
+    /* With no message in common it is another conversation, which starts at its end like the first. */
+    const start = !items.some((item) => before.ids.has(item.id));
     const at = items.findIndex((item) => item.id === before.first);
     /* Everything after the last one that was there is new. What came in above is only earlier. */
     const added = start
@@ -246,7 +247,8 @@ export const Chat = forwardRef<HTMLDivElement, ChatProps>(function Chat(inProps,
    */
   const unread = useRef<Set<string> | null>(null);
   useEffect(() => {
-    if (unread.current === null) {
+    const seen = unread.current;
+    if (seen === null || (seen.size > 0 && !items.some((item) => seen.has(item.id)))) {
       unread.current = new Set(
         items.filter((item) => item.streaming !== true).map((item) => item.id)
       );

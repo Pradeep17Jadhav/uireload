@@ -106,6 +106,7 @@ export type {
   MenuItem,
   MenuSeparator,
   MenuEntry,
+  MenuHeading,
   MenuItemRole,
   MenuPlacement,
   MenuInitialFocus,
@@ -230,7 +231,13 @@ export { Loader } from "./components/loader";
 export type { LoaderProps, LoaderOwnProps, LoaderSize } from "./components/loader";
 
 export { Avatar, initialsFrom } from "./components/avatar";
-export type { AvatarProps, AvatarOwnProps, AvatarShape, AvatarSize } from "./components/avatar";
+export type {
+  AvatarProps,
+  AvatarOwnProps,
+  AvatarShape,
+  AvatarSize,
+  AvatarStatus,
+} from "./components/avatar";
 
 export { Alert } from "./components/alert";
 export type { AlertProps, AlertOwnProps, AlertUrgency, AlertVariant } from "./components/alert";
@@ -260,6 +267,7 @@ export type {
  * reference token names without duplicating strings. See `docs/foundations.md`.
  */
 export {
+  SHAPES,
   VARIANTS,
   TONES,
   SIZES,
@@ -389,6 +397,7 @@ export type {
 
 export { DateField } from "./components/date-field";
 export type {
+  DateFieldPreset,
   DateFieldProps,
   DateFieldOwnProps,
   DateFieldPart,
@@ -432,7 +441,12 @@ export type {
 } from "./components/grid";
 
 export { Stack } from "./components/stack";
-export type { StackProps, StackOwnProps } from "./components/stack";
+export type {
+  StackDirection,
+  StackOwnProps,
+  StackProps,
+  StackResponsive,
+} from "./components/stack";
 
 export { Container } from "./components/container";
 export type { ContainerProps, ContainerWidth, ContainerOwnProps } from "./components/container";

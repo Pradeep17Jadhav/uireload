@@ -214,3 +214,14 @@ export const HighContrastRtl: Story = {
     </div>
   ),
 };
+
+/** A turning ring, three dots or three bars. */
+export const Variants: Story = {
+  render: (args) => (
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      {(["ring", "dots", "bars"] as const).map((variant) => (
+        <Spinner key={variant} {...args} size="lg" variant={variant} label={variant} />
+      ))}
+    </div>
+  ),
+};

@@ -45,6 +45,7 @@ The `type` union is the seven values every enterprise input publishes: `Text`, `
 | `className`                 | `string`                                          | —           | Always merged onto the **root**, never the input.                                                                                                                                           |
 | `messages`                  | `Messages`                                        | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.                                                                                       |
 | `showCount`                 | `boolean`                                         | `false`     | Counts the letters, under the field at its end: "42 / 200" with a `maxLength`, and "42" without one. What is left is read out near the end.                                                 |
+| `clearable`                 | `boolean`                                         | `false`     | Adds a button that empties the field while it has text.                                                                                                                                     |
 | `allowOver`                 | `boolean`                                         | `false`     | Lets people type past `maxLength`, and turns the count red. For text that is pasted and then cut down, where the browser would silently drop the rest. Check the length before you send it. |
 | `getCount`                  | `((value: string) => number)`                     | —           | Counts something else, such as words: `(text) => text.split(/\s+/).filter(Boolean).length`. Use it with `allowOver`.                                                                        |
 
@@ -322,6 +323,7 @@ plain text field.
 .uir-textbox__helper                    description, carries the announced id
 .uir-textbox__foot                      /* the row under the box, with the helper text and the count */
 .uir-textbox__count                     /* "14 / 60"; data-over when there are too many */
+.uir-textbox__clear
 ```
 
 Auto-sizing sets `data-autosize` on the root; a reserved, empty helper row carries

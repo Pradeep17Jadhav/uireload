@@ -176,6 +176,50 @@
     padding: 0;
   }
 
+  .uir-date-field__presets {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-4);
+    /* As wide as the calendar, so that long rows wrap. */
+    contain: inline-size;
+    padding: var(--uir-space-8) var(--uir-space-12);
+  }
+
+  .uir-date-field__preset {
+    appearance: none;
+    background: transparent;
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-text);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--uir-control-font-size-sm);
+    min-block-size: var(--uir-space-28);
+    padding-inline: var(--uir-space-12);
+  }
+
+  .uir-date-field__preset[aria-pressed="true"] {
+    background-color: var(--uir-primary-soft);
+    border-color: var(--uir-primary-border);
+    color: var(--uir-primary-text);
+  }
+
+  .uir-date-field__preset:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  .uir-date-field__preset:disabled {
+    cursor: not-allowed;
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-date-field__preset:not(:disabled, [aria-pressed="true"]):hover {
+      background-color: var(--uir-neutral-wash);
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .uir-date-field__control {
       transition-duration: 0ms;

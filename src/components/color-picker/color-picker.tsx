@@ -1,6 +1,6 @@
 /** ColorPicker: a field that opens a panel to choose a colour, or the panel alone. */
 
-import { forwardRef, useCallback, useRef, useState, type CSSProperties } from "react";
+import { forwardRef, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   cx,
   glyph,
@@ -45,6 +45,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       defaultValue = null,
       onValueChange,
       onValueCommit,
+      changeDelay = 100,
       alpha = false,
       swatches = [],
       swatchesOnly = false,
@@ -84,19 +85,57 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       defaultValue: clean(defaultValue) ?? null,
       onChange: onValueChange,
     });
-    const committed = useRef(value);
+    /*
+     * The colour under the thumb during a drag, `undefined` at other times. The panel shows it at once, so a
+     * page that is slow to take a new colour does not hold the thumb back.
+     */
+    const [held, setHeld] = useState<string | null>();
+    const drag = useRef<{
+      from: string | null;
+      color: string | null;
+      reported: string | null;
+      at: number;
+    }>(undefined);
+    const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+    useEffect(() => () => clearTimeout(timer.current), []);
+    const endDrag = (): void => {
+      clearTimeout(timer.current);
+      drag.current = undefined;
+      setHeld(undefined);
+    };
+
     const rootRef = useRef<HTMLDivElement | null>(null);
     useFormReset(rootRef, () => {
-      if (valueProp === undefined) committed.current = clean(defaultValue) ?? null;
+      endDrag();
       resetValue();
     });
-    const pick = (next: string | null, settled: boolean): void => {
-      if (next !== value) setValue(next);
-      if (settled && next !== committed.current) {
-        committed.current = next;
-        onValueCommit?.(next);
-      }
+
+    const report = (): void => {
+      const now = drag.current;
+      if (now === undefined || now.color === now.reported) return;
+      now.reported = now.color;
+      now.at = Date.now();
+      setValue(now.color);
     };
+    const pick = (next: string | null, settled: boolean): void => {
+      drag.current ??= { from: value, color: next, reported: value, at: -Infinity };
+      drag.current.color = next;
+      clearTimeout(timer.current);
+      const wait = settled ? 0 : drag.current.at + changeDelay - Date.now();
+      if (wait > 0) timer.current = setTimeout(report, wait);
+      else report();
+      if (!settled) {
+        setHeld(next);
+        return;
+      }
+      const { from } = drag.current;
+      endDrag();
+      if (next !== from) onValueCommit?.(next);
+    };
+    const settle = (): void => {
+      if (drag.current !== undefined) pick(drag.current.color, true);
+    };
+    const shown = held === undefined ? value : held;
 
     const [open, setOpen] = useState(false);
     const triggerRef = useRef<HTMLButtonElement>(null);
@@ -114,13 +153,14 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     const describedBy = ariaDescribedBy ?? (hasHelper ? `${id}-helper` : field?.helperId);
     const panel = (
       <ColorPanel
-        value={value}
+        value={shown}
         alpha={alpha}
         swatches={swatches}
         swatchesOnly={swatchesOnly}
         clearable={clearable}
         disabled={disabled}
         onPick={pick}
+        onSettle={settle}
         classNames={classNames}
         t={t}
       />
@@ -134,6 +174,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         className={cx("uir-color-picker", classNames?.root, className)}
         data-size={size}
         data-inline={inline ? "" : undefined}
+        data-alpha={alpha ? "" : undefined}
         data-invalid={invalid ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
         {...(inline
@@ -173,7 +214,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             disabled={disabled}
             aria-haspopup="dialog"
             aria-expanded={showPopup}
-            aria-label={ariaLabel === undefined ? undefined : `${ariaLabel} ${value ?? ""}`.trim()}
+            aria-label={ariaLabel === undefined ? undefined : `${ariaLabel} ${shown ?? ""}`.trim()}
             aria-labelledby={labelledBy === undefined ? undefined : `${labelledBy} ${valueId}`}
             aria-describedby={describedBy}
             className={cx("uir-color-picker__trigger", classNames?.trigger)}
@@ -181,15 +222,15 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           >
             <span
               className={cx("uir-color-picker__preview", classNames?.preview)}
-              style={value === null ? undefined : ({ "--_color": value } as CSSProperties)}
-              data-empty={value === null ? "" : undefined}
+              style={shown === null ? undefined : ({ "--_color": shown } as CSSProperties)}
+              data-empty={shown === null ? "" : undefined}
             />
             <span
               id={valueId}
               className={cx("uir-color-picker__value", classNames?.value)}
-              data-empty={value === null ? "" : undefined}
+              data-empty={shown === null ? "" : undefined}
             >
-              {value ?? placeholder ?? t("colorPicker.placeholder")}
+              {shown ?? placeholder ?? t("colorPicker.placeholder")}
             </span>
             {glyph("chevron-down", "uir-color-picker__chevron")}
           </button>
@@ -200,7 +241,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           </div>
         ) : null}
         {name === undefined ? null : (
-          <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />
+          <input type="hidden" name={name} value={shown ?? ""} disabled={disabled} />
         )}
         {inline ? null : (
           <Popover

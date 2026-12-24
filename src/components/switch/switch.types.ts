@@ -30,7 +30,7 @@ import type { Messages } from "../../i18n";
  *   optional.
  */
 /** Inner parts of a switch, for `classNames`: each takes a class next to the stable `uir-switch__<part>` one. */
-export type SwitchPart = "root" | "handle" | "input" | "label" | "track";
+export type SwitchPart = "root" | "handle" | "input" | "label" | "track" | "helper";
 
 export interface SwitchOwnProps {
   /**
@@ -44,6 +44,9 @@ export interface SwitchOwnProps {
    * It is tied to the control by `id`. One is generated when you do not pass your own.
    */
   label?: ReactNode | undefined;
+
+  /** A second line under the label. */
+  helperText?: ReactNode | undefined;
 
   /**
    * Controlled checked state. `undefined` means uncontrolled; see `useControllableState`.
@@ -70,6 +73,9 @@ export interface SwitchOwnProps {
    * @default false
    */
   disabled?: boolean | undefined;
+
+  /** Shows a spinner in the handle and holds the switch, while the change is being saved. @default false */
+  loading?: boolean | undefined;
 
   /**
    * **Not implemented. Deliberately absent rather than broken.**
@@ -113,6 +119,12 @@ export interface SwitchOwnProps {
    */
   tone?: Tone | undefined;
 
+  /** A small icon in the handle while it is on. */
+  checkedIcon?: ReactNode | undefined;
+
+  /** A small icon in the handle while it is off. */
+  uncheckedIcon?: ReactNode | undefined;
+
   /**
    * Puts the label before the control instead of after it.
    *
@@ -122,6 +134,9 @@ export interface SwitchOwnProps {
    * @default "end"
    */
   labelPosition?: "start" | "end" | undefined;
+
+  /** Fills the width, with the switch at one end and the label at the other, as in a list of settings. @default false */
+  fullWidth?: boolean | undefined;
 
   /** Merged onto the component root, never onto the `<input>`. */
   className?: string | undefined;

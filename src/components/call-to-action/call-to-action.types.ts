@@ -27,6 +27,9 @@ export interface CallToActionOwnProps {
   variant?: Variant | undefined;
   /** Colour of the band. @default "primary" */
   tone?: Tone | undefined;
+
+  /** How far the card seems to be above the page. @default "flat" */
+  elevation?: "flat" | "raised" | "floating" | undefined;
   /** Size of the text and the space around it. @default "md" */
   size?: Size | undefined;
   /** The title's element. Pick the rank that fits the page outline. @default "h2" */

@@ -102,6 +102,18 @@ The tone is a bar along the top edge, and the background stays the same. Use it 
 
 <Canvas of={TileStories.Bounded} />
 
+### Media
+
+A picture up to the edges, over the text or beside it.
+
+<Canvas of={TileStories.Media} />
+
+### Selected
+
+Tiles that are chosen by pressing them.
+
+<Canvas of={TileStories.Selected} />
+
 ## Props
 
 <ArgTypes of={TileStories} />
@@ -148,6 +160,10 @@ Component tokens can be set on any ancestor or on one tile:
 - `--uir-tile-pad` — content inset.
 - `--uir-tile-edge` — tone bar colour.
 - `--uir-tile-edge-width` — tone bar thickness.
+
+More state: `data-media`, `data-selected`.
+
+`.uir-tile__media` is stable too.
 
 ## Accessibility
 

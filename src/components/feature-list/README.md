@@ -23,13 +23,14 @@ A secondary component: built on `List`, `Tile`, `Avatar` and `Text`.
 
 ## Props
 
-| Prop      | Type                         | Default     | Notes                                                  |
-| --------- | ---------------------------- | ----------- | ------------------------------------------------------ |
-| `items`   | `readonly FeatureListItem[]` | required    | The points, in reading order.                          |
-| `columns` | `1 \| 2 \| 3 \| 4`           | `2`         | The most columns to show.                              |
-| `layout`  | `"inline" \| "card"`         | `"inline"`  | `inline` puts the icon beside the text, with no frame. |
-| `tone`    | `Tone`                       | `"primary"` | Colour of the icons.                                   |
-| `titleAs` | `ElementType`                | `"h3"`      | The titles' element.                                   |
+| Prop        | Type                               | Default     | Notes                                                              |
+| ----------- | ---------------------------------- | ----------- | ------------------------------------------------------------------ |
+| `items`     | `readonly FeatureListItem[]`       | required    | The points, in reading order.                                      |
+| `columns`   | `1 \| 2 \| 3 \| 4`                 | `2`         | The most columns to show.                                          |
+| `layout`    | `"inline" \| "card"`               | `"inline"`  | `inline` puts the icon beside the text, with no frame.             |
+| `tone`      | `Tone`                             | `"primary"` | Colour of the icons.                                               |
+| `elevation` | `"flat" \| "raised" \| "floating"` | `"flat"`    | How far the card seems to be above the page. With `layout="card"`. |
+| `titleAs`   | `ElementType`                      | `"h3"`      | The titles' element.                                               |
 
 `className`, `classNames`, `style`, `ref` and native attributes reach the root.
 

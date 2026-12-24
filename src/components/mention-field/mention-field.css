@@ -117,8 +117,7 @@
     border-color: var(--uir-danger);
   }
 
-  .uir-mention-field .uir-mention-field__control:focus-within,
-  .uir-mention-field[data-open] .uir-mention-field__control {
+  .uir-mention-field .uir-mention-field__control:focus-within {
     border-color: var(--_field-ring);
     box-shadow: 0 0 0 var(--uir-focus-halo-width)
       color-mix(in srgb, var(--_field-ring) 22%, transparent);

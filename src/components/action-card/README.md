@@ -24,21 +24,22 @@ A secondary component: built on `Tile`, `Avatar`, `Text` and `Link`.
 
 ## Props
 
-| Prop            | Type                             | Default        | Notes                                                                         |
-| --------------- | -------------------------------- | -------------- | ----------------------------------------------------------------------------- |
-| `title`         | `ReactNode`                      | required       | Where the card leads, or what it does.                                        |
-| `description`   | `ReactNode`                      | —              | A sentence of detail under the title.                                         |
-| `icon`          | `ReactNode`                      | —              | A decorative icon.                                                            |
-| `children`      | `ReactNode`                      | —              | More content under the description, such as a price or a `Chip`.              |
-| `href`          | `string`                         | —              | Where the card leads.                                                         |
-| `target`        | `string`                         | —              | Where the link opens.                                                         |
-| `rel`           | `string`                         | —              | The link's `rel`.                                                             |
-| `onClick`       | `MouseEventHandler<HTMLElement>` | —              | Called when the card is activated.                                            |
-| `linkComponent` | `ElementType`                    | `"a"`          | What renders the link: a router's link component, for client-side navigation. |
-| `orientation`   | `"horizontal" \| "vertical"`     | `"horizontal"` | `vertical` puts the icon above the text.                                      |
-| `arrow`         | `boolean`                        | `true`         | Show the arrow in the corner.                                                 |
-| `tone`          | `Tone`                           | `"primary"`    | Colour of the icon, and of the border on hover.                               |
-| `titleAs`       | `ElementType`                    | `"h3"`         | The title's element.                                                          |
+| Prop            | Type                               | Default        | Notes                                                                         |
+| --------------- | ---------------------------------- | -------------- | ----------------------------------------------------------------------------- |
+| `title`         | `ReactNode`                        | required       | Where the card leads, or what it does.                                        |
+| `description`   | `ReactNode`                        | —              | A sentence of detail under the title.                                         |
+| `icon`          | `ReactNode`                        | —              | A decorative icon.                                                            |
+| `children`      | `ReactNode`                        | —              | More content under the description, such as a price or a `Chip`.              |
+| `href`          | `string`                           | —              | Where the card leads.                                                         |
+| `target`        | `string`                           | —              | Where the link opens.                                                         |
+| `rel`           | `string`                           | —              | The link's `rel`.                                                             |
+| `onClick`       | `MouseEventHandler<HTMLElement>`   | —              | Called when the card is activated.                                            |
+| `linkComponent` | `ElementType`                      | `"a"`          | What renders the link: a router's link component, for client-side navigation. |
+| `orientation`   | `"horizontal" \| "vertical"`       | `"horizontal"` | `vertical` puts the icon above the text.                                      |
+| `arrow`         | `boolean`                          | `true`         | Show the arrow in the corner.                                                 |
+| `tone`          | `Tone`                             | `"primary"`    | Colour of the icon, and of the border on hover.                               |
+| `elevation`     | `"flat" \| "raised" \| "floating"` | `"flat"`       | How far the card seems to be above the page.                                  |
+| `titleAs`       | `ElementType`                      | `"h3"`         | The title's element.                                                          |
 
 `className`, `classNames`, `style`, `ref` and native attributes reach the root.
 

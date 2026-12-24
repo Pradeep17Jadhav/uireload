@@ -336,6 +336,27 @@
 
   /* ---- Full width ---------------------------------------------------- */
 
+  .uir-button[data-shape="pill"] {
+    border-radius: var(--uir-radius-pill);
+  }
+
+  .uir-button[data-shape="square"] {
+    border-radius: 0;
+  }
+
+  /* With words, the indicator stands beside them and takes the place of the icons. */
+  .uir-button[data-loading="text"] .uir-button__loading {
+    position: static;
+  }
+
+  .uir-button[data-loading="text"] .uir-button__label {
+    opacity: 1;
+  }
+
+  .uir-button[data-loading="text"] .uir-button__icon {
+    display: none;
+  }
+
   .uir-button[data-full-width] {
     inline-size: 100%;
   }

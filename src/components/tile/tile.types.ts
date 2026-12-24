@@ -10,7 +10,7 @@ import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from 
 import type { Tone } from "../../foundations";
 
 /** Inner parts of a tile, for `classNames`: each takes a class next to the stable `uir-tile__<part>` one. */
-export type TilePart = "root" | "body" | "footer" | "header";
+export type TilePart = "root" | "body" | "footer" | "header" | "media";
 
 export interface TileOwnProps {
   /** What to render inside the tile. */
@@ -57,6 +57,9 @@ export interface TileOwnProps {
    */
   interactive?: boolean | undefined;
 
+  /** Marks the tile as the chosen one. An `interactive` tile then says so as a pressed button. */
+  selected?: boolean | undefined;
+
   /**
    * Where the tile leads, when `interactive`.
    *
@@ -80,6 +83,12 @@ export interface TileOwnProps {
    * a heading, a `Chip`, a row of actions — without the tile having to model each of them.
    */
   header?: ReactNode | undefined;
+
+  /** A picture, a map or a chart that goes up to the edges, over the header. */
+  media?: ReactNode | undefined;
+
+  /** `start` puts the media beside the text. On a phone it goes back to the top. @default "top" */
+  mediaPosition?: "top" | "start" | undefined;
 
   /**
    * Footer, below the body.

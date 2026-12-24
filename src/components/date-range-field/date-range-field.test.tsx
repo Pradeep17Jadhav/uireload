@@ -190,3 +190,57 @@ describe("DateRangeField with a saved preset", () => {
     expect(submitted()).toBe("April");
   });
 });
+
+describe("DateRangeField: nights", () => {
+  const stay = {
+    label: "Stay",
+    rangeUnit: "nights",
+    defaultValue: { start: "2026-03-06", end: "2026-03-10" },
+    locale: "en-GB",
+  } as const;
+  const day = (name: RegExp) => screen.getByRole("button", { name });
+
+  it("counts nights, writes them, and gives the dates to the footer", async () => {
+    render(
+      <DateRangeField
+        {...stay}
+        months={1}
+        showLength
+        footer={(range) => (range === null ? "Choose dates" : `${range.start} to ${range.end}`)}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Choose dates" }));
+    expect(screen.getByText("4 nights")).toBeInTheDocument();
+    expect(screen.getByText("2026-03-06 to 2026-03-10")).toBeInTheDocument();
+    await userEvent.click(day(/ 11 March/));
+    await userEvent.hover(day(/ 12 March/));
+    expect(screen.getByText("1 night")).toBeInTheDocument();
+  });
+
+  it("lets people leave on a taken day, and not stay over it", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <DateRangeField
+        {...stay}
+        months={1}
+        minDays={2}
+        shouldDisableDate={(date) => date === "2026-03-14"}
+        onValueChange={onValueChange}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Choose dates" }));
+    await userEvent.click(day(/ 11 March/));
+    expect(day(/ 12 March/)).toHaveAttribute("aria-disabled", "true");
+    expect(day(/ 15 March/)).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(day(/ 14 March/));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith({
+      start: "2026-03-11",
+      end: "2026-03-14",
+    });
+  });
+
+  it("says how many nights are missing", () => {
+    render(<DateRangeField {...stay} minDays={5} />);
+    expect(screen.getByText("Choose at least 5 nights")).toBeInTheDocument();
+  });
+});

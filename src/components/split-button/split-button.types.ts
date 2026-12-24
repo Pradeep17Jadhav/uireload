@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode, Ref } from "react";
-import type { Size, Tone, Variant } from "../../foundations";
+import type { Shape, Size, Tone, Variant } from "../../foundations";
 import type { Messages } from "../../i18n";
 import type { PartClassNames } from "../../types";
 import type { MenuEntry, MenuPlacement } from "../menu";
@@ -20,6 +20,9 @@ export interface SplitButtonOwnProps {
   tone?: Tone | undefined;
   /** Size of both halves. @default "md" */
   size?: Size | undefined;
+
+  /** Corners of the two buttons together. @default "rounded" */
+  shape?: Shape | undefined;
   /** Disables both halves. @default false */
   disabled?: boolean | undefined;
   /** Disables only the arrow, when there is no other way to do it right now. @default false */

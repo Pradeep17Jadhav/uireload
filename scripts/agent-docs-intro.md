@@ -22,7 +22,8 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
 
 - **Looks:** `variant` is emphasis (`ghost`, `outline`, `soft`, `solid`), `tone` is meaning (`primary`,
   `secondary`, `success`, `warning`, `danger`, `info`, `neutral`) and `size` is `sm`, `md` or `lg`. Each
-  page lists the ones that component takes. There is no `color` or `sx` prop.
+  page lists the ones that component takes. `shape` is `rounded`, `pill` or `square`,
+  on buttons, badges, chips and pagination. There is no `color` or `sx` prop.
 - **State:** pass a value and its callback to control a component, or a `default…` prop to let it keep its
   own state. Never both.
 - **Callbacks receive the value, not an event:**

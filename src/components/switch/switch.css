@@ -177,6 +177,90 @@
     cursor: not-allowed;
   }
 
+  .uir-switch__handle {
+    align-items: center;
+    color: var(--uir-switch-icon, var(--uir-control-handle-icon, var(--uir-text-muted)));
+    display: inline-flex;
+    justify-content: center;
+  }
+
+  .uir-switch[data-checked] .uir-switch__handle {
+    color: var(--uir-switch-icon, var(--_on));
+  }
+
+  .uir-switch__handle > svg {
+    block-size: 75%;
+    inline-size: 75%;
+  }
+
+  .uir-switch__spinner {
+    animation: uir-switch-spin var(--uir-duration-spin) linear infinite;
+    block-size: 70%;
+    border: var(--uir-border-width-medium) solid currentcolor;
+    border-block-start-color: transparent;
+    border-radius: 50%;
+    box-sizing: border-box;
+    inline-size: 70%;
+  }
+
+  @keyframes uir-switch-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  .uir-switch[data-loading] :is(.uir-switch__input, .uir-switch__label) {
+    cursor: progress;
+  }
+
+  /* The text is one column beside the switch. */
+  .uir-switch:has(> .uir-switch__helper) {
+    display: inline-grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .uir-switch[data-label-position="start"]:has(> .uir-switch__helper) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .uir-switch[data-label-position="start"]:has(> .uir-switch__helper) .uir-switch__track {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .uir-switch[data-label-position="start"]:has(> .uir-switch__helper) .uir-switch__label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .uir-switch__helper {
+    box-sizing: border-box;
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    grid-column: 2;
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-switch[data-label-position="start"] .uir-switch__helper {
+    grid-column: 1;
+  }
+
+  .uir-switch[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+    justify-content: space-between;
+  }
+
+  .uir-switch[data-full-width]:has(> .uir-switch__helper) {
+    display: grid;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-switch__spinner {
+      animation-duration: calc(var(--uir-duration-spin) * 3);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uir-switch__track,
     .uir-switch__handle {

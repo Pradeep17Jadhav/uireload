@@ -16,6 +16,8 @@ is recorded in `docs/references.md`, which is not published.
 | `onStepChange`     | `(index: number) => void`                      | —              | The component never moves.                                                                            |
 | `navigation`       | `"linear" \| "non-linear"`                     | `"linear"`     |                                                                                                       |
 | `orientation`      | `"horizontal" \| "vertical"`                   | `"horizontal"` |                                                                                                       |
+| `variant`          | `"numbered" \| "dots" \| "bar"`                | `"numbered"`   | `dots` is small, for a side note or a phone. `bar` is a row of lines that fill up, for a short form.  |
+| `size`             | `Size`                                         | `"md"`         | Size of the markers and the text.                                                                     |
 | `labelPlacement`   | `"inline-end" \| "block-start" \| "block-end"` | `"inline-end"` | Where the label sits relative to its marker.                                                          |
 | `showContent`      | `boolean`                                      | `false`        |                                                                                                       |
 | `children`         | `ReactNode`                                    | —              | Rendered when `showContent`.                                                                          |
@@ -218,7 +220,7 @@ find where they are.
 ## CSS contract
 
 ```
-.uir-stepper            the root; data-orientation, data-navigation,
+.uir-stepper            the root; data-orientation, data-navigation,, data-variant, data-size
                         data-label-placement, data-disabled, data-has-content
 .uir-stepper__strip     the <ol>
 .uir-stepper__item      an <li>; draws the connector on :not(:first-child)
@@ -233,6 +235,7 @@ find where they are.
 .uir-stepper__error     the described error text
 .uir-stepper__content   rendered when showContent
 .uir-stepper__status    the live region; visually hidden
+.uir-stepper__icon
 ```
 
 Per step: `data-state` (`completed` / `current` / `upcoming`), `data-optional`, `data-tone`,

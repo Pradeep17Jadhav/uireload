@@ -7,7 +7,7 @@ import type { PartClassNames } from "../../types";
  */
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Tone } from "../../foundations";
+import type { Size, Tone } from "../../foundations";
 import type { Messages } from "../../i18n";
 
 /**
@@ -23,6 +23,8 @@ export interface StepperStep {
 
   /** The step's heading. Announced, so plain text is the safe choice. */
   label: ReactNode;
+  /** Stands in the marker instead of the number. A finished step still shows a tick. */
+  icon?: ReactNode | undefined;
 
   /** Secondary text under the label. */
   description?: ReactNode | undefined;
@@ -77,7 +79,8 @@ export type StepperPart =
   | "step"
   | "strip"
   | "text"
-  | "tick";
+  | "tick"
+  | "icon";
 
 export interface StepperOwnProps {
   /** The steps. Order is the order. */
@@ -118,6 +121,12 @@ export interface StepperOwnProps {
    * @default "horizontal"
    */
   orientation?: "horizontal" | "vertical" | undefined;
+
+  /** `dots` is small, for a side note or a phone. `bar` is a row of lines that fill up, for a short form. @default "numbered" */
+  variant?: "numbered" | "dots" | "bar" | undefined;
+
+  /** Size of the markers and the text. @default "md" */
+  size?: Size | undefined;
 
   /**
    * Where a step's label sits relative to its marker.

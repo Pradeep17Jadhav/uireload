@@ -44,6 +44,7 @@ export const StatGroup = forwardRef<HTMLElement, StatGroupProps>(function StatGr
     align = "center",
     size = "md",
     tone = "neutral",
+    elevation,
     loading = false,
     locale,
     className,
@@ -57,6 +58,7 @@ export const StatGroup = forwardRef<HTMLElement, StatGroupProps>(function StatGr
       ref={ref}
       padding="none"
       tone={tone}
+      elevation={elevation}
       className={cx("uir-stat-group", classNames?.root, className)}
       data-layout={layout}
       data-columns={columns}

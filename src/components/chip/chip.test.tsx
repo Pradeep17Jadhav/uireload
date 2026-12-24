@@ -440,3 +440,24 @@ describe("Chip as a status", () => {
     expect(container.querySelector(".uir-chip__dot")).toBeInTheDocument();
   });
 });
+
+describe("Chip: selected", () => {
+  it("is read out as pressed or not, and only on a button", () => {
+    const { rerender } = render(
+      <Chip intent="button" selected>
+        Vegan
+      </Chip>
+    );
+    expect(screen.getByRole("button", { name: "Vegan", pressed: true })).toHaveAttribute(
+      "data-selected"
+    );
+    rerender(
+      <Chip intent="button" selected={false}>
+        Vegan
+      </Chip>
+    );
+    expect(screen.getByRole("button", { pressed: false })).not.toHaveAttribute("data-selected");
+    rerender(<Chip selected>Vegan</Chip>);
+    expect(document.querySelector("[aria-pressed], [data-selected]")).toBeNull();
+  });
+});

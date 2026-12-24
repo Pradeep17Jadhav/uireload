@@ -194,14 +194,12 @@ export const QRCode = forwardRef<HTMLDivElement, QRCodeProps>(function QRCode(in
       ) : null}
       {download === undefined || drawn === null ? null : (
         <Button
+          {...partProps("download", "uir-qr-code__download", classNames, slotProps)}
           variant="ghost"
           tone="neutral"
           size="sm"
           disabled={!isActive}
           startIcon={glyph("download")}
-          className={
-            partProps("download", "uir-qr-code__download", classNames, slotProps).className
-          }
           onClick={handleDownload}
         >
           {t("common.download")}

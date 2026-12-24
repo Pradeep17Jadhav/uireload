@@ -17,7 +17,7 @@ React.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
 - **Right-to-left and translations** work out of the box.
-- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 70 kB compressed.
+- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 75 kB compressed.
 - **Works with server rendering**, including Next.js.
 
 ## Install
@@ -60,9 +60,12 @@ Most components take the same three options:
 - **`tone`:** `primary`, `secondary`, `success`, `warning`, `danger`, `info` or `neutral`.
 - **`size`:** `sm`, `md` or `lg`.
 
+Buttons, badges and chips also take a **`shape`:** `rounded`, `pill` or `square`.
+
 ```tsx
 <Button variant="outline" tone="danger">Delete</Button>
 <Alert variant="soft" tone="success">Saved</Alert>
+<Badge shape="square" tone="info" content="New" />
 ```
 
 ## Components

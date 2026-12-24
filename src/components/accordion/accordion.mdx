@@ -84,6 +84,18 @@ With `lazy`, the content of a section is first rendered when it is opened. Use i
 
 <Canvas of={AccordionStories.SizesAndVariants} />
 
+### Looks
+
+Four looks. `separated` gives each item its own card, `filled` a quiet background.
+
+<Canvas of={AccordionStories.Looks} />
+
+### Icons and actions
+
+An icon and a second line in the button, something of its own beside it, and a plus in place of the arrow.
+
+<Canvas of={AccordionStories.IconsAndActions} />
+
 ## Props
 
 <ArgTypes of={AccordionStories} />
@@ -107,7 +119,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `icon` — `.uir-accordion__icon` — the CSS-drawn chevron, `aria-hidden`.
 - `panel` — `.uir-accordion__panel` — the content region.
 
-State is exposed as `data-selection-mode`, `data-size` and `data-variant` on the root; `data-expanded`, `data-disabled` and `data-tone` on each item; and `data-expanded` on each trigger, alongside `aria-expanded` and `aria-controls`.
+State is exposed as `aria-controls`, `aria-expanded`, `data-disabled`, `data-expanded`, `data-indicator`, `data-indicator-position`, `data-selection-mode`, `data-size`, `data-tone`, `data-variant`.
 
 ```css
 .uir-accordion           /* root */
@@ -126,6 +138,14 @@ Component tokens can be set at any scope:
 - `--uir-accordion-tone-text`
 - `--uir-accordion-tone-accent`
 - `--uir-accordion-trigger-height`
+
+`.uir-accordion__start` is stable too.
+
+`.uir-accordion__description` is stable too.
+
+`.uir-accordion__actions` is stable too.
+
+`.uir-accordion__row` is stable too.
 
 ## Accessibility
 

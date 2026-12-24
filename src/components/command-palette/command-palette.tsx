@@ -561,7 +561,10 @@ export const CommandPalette = forwardRef<HTMLDivElement, CommandPaletteProps>(
       <>
         {bindShortcuts
           ? flatten(items, true).map(({ item }) =>
-              item.shortcut === undefined || item.disabled === true || open ? null : (
+              item.shortcut === undefined ||
+              item.disabled === true ||
+              open ||
+              (item.onSelect === undefined && item.href === undefined) ? null : (
                 <Binding
                   key={item.id}
                   keys={item.shortcut}

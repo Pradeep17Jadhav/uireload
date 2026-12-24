@@ -37,7 +37,8 @@ export type DateRangeFieldPart =
   | "presets"
   | "preset"
   | "calendar"
-  | "footer";
+  | "footer"
+  | "summary";
 
 export interface DateRangeFieldOwnProps {
   /** The range, when controlled. `null` for none. */
@@ -52,12 +53,21 @@ export interface DateRangeFieldOwnProps {
   min?: string | undefined;
   /** Latest date allowed, as `YYYY-MM-DD`. */
   max?: string | undefined;
+
+  /** What the length counts. With `nights` the last day is not used, so it may be a day that `shouldDisableDate` turns off, as at a hotel. @default "days" */
+  rangeUnit?: "days" | "nights" | undefined;
   /** Fewest days in the range, counting both ends. */
   minDays?: number | undefined;
   /** Most days in the range, counting both ends. */
   maxDays?: number | undefined;
+
+  /** Writes the length under the calendar while choosing, such as "3 nights". @default false */
+  showLength?: boolean | undefined;
   /** Days that mean something, such as holidays, with a dot or a colour in the calendar. */
   marks?: readonly CalendarMark[] | undefined;
+
+  /** Draws something short under the number of a day, such as its price. The day is `YYYY-MM-DD`. */
+  renderDay?: ((date: string) => ReactNode) | undefined;
   /** Turns single dates off, given as `YYYY-MM-DD`. A range cannot include one either. */
   shouldDisableDate?: ((date: string) => boolean) | undefined;
   /** Lets a range run over dates that `shouldDisableDate` turns off, as long as its ends do not. @default false */
@@ -80,6 +90,12 @@ export interface DateRangeFieldOwnProps {
   showPreset?: boolean | undefined;
   /** Months shown side by side. A narrow screen always shows one. @default 2 */
   months?: 1 | 2 | undefined;
+
+  /** Writes the number of each week before its days. @default false */
+  showWeekNumbers?: boolean | undefined;
+
+  /** Content under the calendar, such as the total for the dates that are being chosen. */
+  footer?: ReactNode | ((range: DateRange | null) => ReactNode) | undefined;
   /** Holds the choice until an Apply button is pressed, for a page that reloads on every change. @default false */
   requireApply?: boolean | undefined;
   /** Closes the calendar once both dates are chosen. @default true */

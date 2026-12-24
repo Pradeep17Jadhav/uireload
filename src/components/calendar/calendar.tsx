@@ -16,6 +16,8 @@ import {
   useDefaultProps,
   useLocale,
   useTranslator,
+  canEndAt,
+  type RangeRules,
 } from "../../internal";
 import type { CalendarProps, CalendarRange } from "./calendar.types";
 
@@ -57,6 +59,13 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     renderDay,
     renderWeek,
     weekLabel,
+    showWeekNumbers,
+    showToday,
+    size = "md",
+    rangeUnit = "days",
+    minDays,
+    maxDays,
+    allowDisabledInside = true,
     onMonthChange,
     granularity = "day",
     min,
@@ -110,6 +119,18 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     (date: Date) => shouldDisableDate?.(toISO(date)) ?? false,
     [shouldDisableDate]
   );
+  const rules: RangeRules = {
+    min: fromISO(min),
+    max: fromISOUpper(max),
+    minLength: minDays,
+    maxLength: maxDays,
+    unit: rangeUnit,
+    isOff: shouldDisableDate === undefined ? undefined : isDisabled,
+    allowOffInside: allowDisabledInside,
+  };
+  /* Once a period has started, only the days that it can end on are left. */
+  const cannotEnd =
+    spans && from !== null ? (date: Date) => !canEndAt(from, date, rules) : undefined;
   const full = several && dates.length >= maxDates;
 
   const pick = (date: Date): void => {
@@ -129,7 +150,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     } else setValue(byDay ? iso : toISOMonth(date));
   };
 
-  const other = hovered ?? from;
+  const other = hovered !== null && cannotEnd?.(hovered) !== true ? hovered : from;
   const band = !spans
     ? undefined
     : from === null || other === null
@@ -167,15 +188,20 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
       renderDay={renderDay}
       renderWeek={renderWeek}
       weekLabel={weekLabel}
+      showWeekNumbers={showWeekNumbers}
+      showToday={showToday}
+      data-size={size}
       onMonthChange={onMonthChange}
       min={fromISO(min)}
       max={fromISOUpper(max)}
       isDisabled={
-        full
-          ? (date) => isDisabled(date) || !dates.includes(toISO(date))
-          : shouldDisableDate === undefined
-            ? undefined
-            : isDisabled
+        cannotEnd !== undefined
+          ? cannotEnd
+          : full
+            ? (date) => isDisabled(date) || !dates.includes(toISO(date))
+            : shouldDisableDate === undefined
+              ? undefined
+              : isDisabled
       }
       locale={locale}
       weekStartsOn={weekStartsOn}

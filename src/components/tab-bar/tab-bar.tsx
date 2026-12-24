@@ -70,6 +70,8 @@ export function TabBar(inProps: TabBarProps) {
     defaultValue,
     onValueChange,
     onReorder,
+    onClose,
+    actions,
     messages,
     lazy = false,
     orientation = "horizontal",
@@ -235,6 +237,24 @@ export function TabBar(inProps: TabBarProps) {
     [autoActivate, focusTab, select, setFocused]
   );
 
+  const canClose = (value: string): boolean =>
+    onClose !== undefined &&
+    !disabled &&
+    items.some((item) => item.value === value && item.closable !== false && item.disabled !== true);
+  /** The tab after the closed one takes its place, or the one before when it was the last. */
+  const closeTab = (value: string): void => {
+    const at = reachable.indexOf(value);
+    const next = reachable[at + 1] ?? reachable[at - 1];
+    const hadFocus = stripRef.current?.contains(stripRef.current.ownerDocument.activeElement);
+    onClose?.(value);
+    if (next === undefined) return;
+    if (value === selected) setSelected(next);
+    if (hadFocus === true) {
+      setFocused(next);
+      focusTab(next);
+    }
+  };
+
   const onKeyDownInner = (event: React.KeyboardEvent<HTMLDivElement>): void => {
     if (disabled || reorder.onKeyDown(event)) return;
 
@@ -247,7 +267,11 @@ export function TabBar(inProps: TabBarProps) {
     const target = event.target as HTMLElement;
     const value = target.dataset["uirValue"];
     if (value === undefined) return;
-
+    if (event.key === "Delete" && canClose(value)) {
+      event.preventDefault();
+      closeTab(value);
+      return;
+    }
     const index = reachable.indexOf(value);
     if (index === -1) return;
 
@@ -323,6 +347,7 @@ export function TabBar(inProps: TabBarProps) {
       data-scrollable={scrollable ? "" : undefined}
       data-indicator={indicatorPosition === "auto" ? "auto" : indicatorPosition}
       data-tone={selectedTone}
+      data-has-actions={isRenderable(actions) ? "" : undefined}
     >
       {/*
         The strip.
@@ -381,6 +406,7 @@ export function TabBar(inProps: TabBarProps) {
                 isRenderable(item.panel) ? `${baseId}-panel-${idPart(item.value)}` : undefined
               }
               aria-label={text}
+              aria-keyshortcuts={canClose(item.value) ? "Delete" : undefined}
               disabled={isDisabled}
               data-selected={isSelected ? "" : undefined}
               data-focused={isFocused ? "" : undefined}
@@ -407,6 +433,11 @@ export function TabBar(inProps: TabBarProps) {
                 select(item.value);
               }, undefined)}
             >
+              {isRenderable(item.icon) ? (
+                <span className={cx("uir-tab-bar__icon", classNames?.["icon"])} aria-hidden="true">
+                  {item.icon}
+                </span>
+              ) : null}
               <span className={cx("uir-tab-bar__label", classNames?.["label"])}>{item.label}</span>
 
               {/*
@@ -419,11 +450,29 @@ export function TabBar(inProps: TabBarProps) {
                   {item.badge}
                 </span>
               ) : null}
+              {canClose(item.value) ? (
+                /* For the pointer. The keyboard and screen readers have the Delete key, as a tab holds no button. */
+                <span
+                  className={cx("uir-tab-bar__close", classNames?.["close"])}
+                  aria-hidden="true"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    closeTab(item.value);
+                  }}
+                >
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="m7 7 10 10M17 7 7 17" />
+                  </svg>
+                </span>
+              ) : null}
             </button>
           );
         })}
       </div>
 
+      {isRenderable(actions) ? (
+        <div className={cx("uir-tab-bar__actions", classNames?.["actions"])}>{actions}</div>
+      ) : null}
       {movable ? (
         <span id={`${baseId}-help`} hidden>
           {t("reorder.help")}

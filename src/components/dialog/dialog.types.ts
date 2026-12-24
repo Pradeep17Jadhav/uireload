@@ -147,6 +147,15 @@ export interface DialogOwnProps {
   /** Cover the whole viewport, with no radius and no margin. @default false */
   fullScreen?: boolean | undefined;
 
+  /** Fills the screen on small windows only: under 600px with `sm`, under 900px with `md`. For long forms. */
+  fullScreenBelow?: "sm" | "md" | undefined;
+
+  /** `top` keeps it near the top, so that it does not move when what is in it grows, as in a search. @default "center" */
+  placement?: "center" | "top" | undefined;
+
+  /** What is behind it: darker, blurred, or as it was. @default "dim" */
+  backdrop?: "dim" | "blur" | "clear" | undefined;
+
   /**
    * Where a tall dialog scrolls. `paper` keeps the header and footer in view and scrolls the
    * content; `body` lets the whole dialog grow and scrolls the overlay instead.

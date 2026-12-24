@@ -24,6 +24,7 @@ choice — is recorded in `docs/references.md`, which is not published.
 | `labelPosition`   | `"start" \| "end"`           | `"end"`     | Logical, so it mirrors in RTL.                                                                        |
 | `value` / `name`  | `string`                     | —           | Form submission.                                                                                      |
 | `helperText`      | `ReactNode`                  | —           | Announced via `aria-describedby`.                                                                     |
+| `invalid`         | `boolean`                    | `false`     | Marks the box as wrong, such as terms that were not accepted, and `helperText` as the reason.         |
 | `className`       | `string`                     | —           | Merged onto the root.                                                                                 |
 | `ref`             | `Ref<HTMLInputElement>`      | —           | The input.                                                                                            |
 | `messages`        | `Messages`                   | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
@@ -96,7 +97,7 @@ Clicking the label toggles, because it is a real `<label for>`.
 ## CSS contract
 
 ```
-.uir-checkbox                  the root; data-size, data-tone, data-checked, data-indeterminate,
+.uir-checkbox                  the root; data-size, data-tone, data-checked, data-indeterminate,, data-invalid
                               data-disabled, data-required, data-label-position
 .uir-checkbox__input           the real input, stretched over the control and transparent
 .uir-checkbox__box             the drawn box; carries the tick via ::after

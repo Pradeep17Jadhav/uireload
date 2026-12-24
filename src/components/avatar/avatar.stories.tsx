@@ -37,7 +37,7 @@ const meta = {
   component: Avatar,
   parameters: { layout: "fullWidth" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["circular", "rounded"] },
+    variant: { control: "inline-radio", options: ["circular", "rounded", "square"] },
     size: { control: "inline-radio", options: ["xs", "sm", "md", "lg", "xl"] },
     tone: {
       control: "inline-radio",
@@ -233,6 +233,31 @@ export const Group: Story = {
       {["Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson"].map((who) => (
         <Avatar key={who} {...args} initials={initialsFrom(who)} size="sm" />
       ))}
+    </div>
+  ),
+};
+
+/** `status` says whether someone can be reached. Each has a form of its own, so it does not depend on the color. */
+export const Statuses: Story = {
+  render: () => (
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      {(["online", "away", "busy", "offline"] as const).map((status) => (
+        <Avatar key={status} alt="Asha Rao" initials="AR" size="lg" status={status} />
+      ))}
+      <Avatar alt="Design team" initials="DT" size="xl" variant="rounded" status="online" />
+    </div>
+  ),
+};
+
+/** Round for people, rounded or square for teams and companies. `tone="auto"` picks a color by the name. */
+export const ShapesAndColors: Story = {
+  render: () => (
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      {["Asha Rao", "Vikram Shah", "Meera Iyer", "Tom Baker", "Li Wei"].map((name) => (
+        <Avatar key={name} alt={name} initials={initialsFrom(name)} tone="auto" />
+      ))}
+      <Avatar alt="Acme" initials="A" variant="rounded" tone="auto" />
+      <Avatar alt="Northwind" initials="N" variant="square" tone="auto" />
     </div>
   ),
 };

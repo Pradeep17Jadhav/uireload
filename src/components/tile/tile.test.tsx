@@ -376,3 +376,24 @@ describe("Tile: loading and padding", () => {
     expect(sheet).not.toMatch(/\[data-padding="none"\]\s+\.uir-tile__/);
   });
 });
+
+describe("Tile: media and selected", () => {
+  it("is a pressed button when it is chosen, and says nothing when it cannot be", () => {
+    const { rerender } = render(
+      <Tile interactive selected>
+        A
+      </Tile>
+    );
+    expect(screen.getByRole("button", { pressed: true })).toHaveAttribute("data-selected");
+    rerender(<Tile interactive>A</Tile>);
+    expect(screen.getByRole("button")).not.toHaveAttribute("aria-pressed");
+  });
+
+  it("puts the media before the text", () => {
+    render(<Tile media={<img alt="Hills" src="x.png" />}>Text</Tile>);
+    const media = screen.getByRole("img", { name: "Hills" });
+    expect(media.compareDocumentPosition(screen.getByText("Text"))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING
+    );
+  });
+});

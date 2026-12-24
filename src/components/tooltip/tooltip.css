@@ -133,6 +133,56 @@
 
   /* ---- Forced colours ------------------------------------------------ */
 
+  .uir-tooltip:not([data-tone="neutral"]) {
+    --uir-tooltip-fill: var(--uir-tone);
+    --uir-tooltip-text: var(--uir-tone-contrast);
+  }
+
+  .uir-tooltip[data-variant="plain"] {
+    --uir-tooltip-fill: var(--uir-surface-raised);
+    --uir-tooltip-text: var(--uir-text);
+
+    border: var(--uir-border-width) solid var(--_edge);
+    box-shadow: var(--uir-shadow-lg);
+    --_edge: var(--uir-border);
+  }
+
+  .uir-tooltip[data-variant="plain"]:not([data-tone="neutral"]) {
+    --_edge: var(--uir-tone-border);
+  }
+
+  /* The two sides of the turned square that point away from the tooltip. */
+  .uir-tooltip[data-variant="plain"][data-arrow]::before {
+    border: 0 solid var(--_edge);
+    box-sizing: border-box;
+  }
+
+  .uir-tooltip[data-variant="plain"][data-placement="top"]::before {
+    border-block-end-width: var(--uir-border-width);
+    border-right-width: var(--uir-border-width); /* uir-css-disable: the turn does not mirror */
+  }
+
+  .uir-tooltip[data-variant="plain"][data-placement="bottom"]::before {
+    border-block-start-width: var(--uir-border-width);
+    border-left-width: var(--uir-border-width); /* uir-css-disable: the turn does not mirror */
+  }
+
+  .uir-tooltip[data-variant="plain"]:is(
+      [data-placement="start"]:dir(ltr),
+      [data-placement="end"]:dir(rtl)
+    )::before {
+    border-block-start-width: var(--uir-border-width);
+    border-right-width: var(--uir-border-width); /* uir-css-disable: the turn does not mirror */
+  }
+
+  .uir-tooltip[data-variant="plain"]:is(
+      [data-placement="end"]:dir(ltr),
+      [data-placement="start"]:dir(rtl)
+    )::before {
+    border-block-end-width: var(--uir-border-width);
+    border-left-width: var(--uir-border-width); /* uir-css-disable: the turn does not mirror */
+  }
+
   /*
    * A dark fill is almost certainly not a colour a forced-colours theme knows, and a tooltip whose
    * text colour is computed from one can end up unreadable — on a component whose entire job is to be

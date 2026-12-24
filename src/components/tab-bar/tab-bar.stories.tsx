@@ -10,6 +10,11 @@ import type { Meta, StoryObj } from "@storybook/react";
 
 import { Text } from "uireload/components/text";
 import { TabBar, type TabItem } from "uireload/components/tab-bar";
+import HomeOutlined from "uireload/icons/HomeOutlined";
+import PersonAddOutlined from "uireload/icons/PersonAddOutlined";
+import SettingsOutlined from "uireload/icons/SettingsOutlined";
+import Add from "uireload/icons/Add";
+import { IconButton } from "uireload/components/icon-button";
 
 const SECTIONS: TabItem[] = [
   { value: "overview", label: "Overview", panel: "What changed in this release." },
@@ -45,7 +50,7 @@ const meta = {
       control: "inline-radio",
       options: ["auto", "block-end", "block-start", "inline-end"],
     },
-    variant: { control: "inline-radio", options: ["underline", "pill"] },
+    variant: { control: "inline-radio", options: ["underline", "pill", "enclosed"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     fullWidth: { control: "boolean" },
     lazy: { control: "boolean" },
@@ -227,6 +232,61 @@ export const Controlled: Story = {
 /** Disabled. Every tab leaves the tab order. */
 export const Disabled: Story = {
   args: { disabled: true },
+};
+
+/** An `icon` before each label, in all three looks. */
+export const WithIcons: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "2rem" }}>
+      {(["underline", "pill", "enclosed"] as const).map((variant) => (
+        <TabBar
+          key={variant}
+          label={variant}
+          variant={variant}
+          defaultValue="home"
+          items={[
+            { value: "home", label: "Home", icon: <HomeOutlined /> },
+            { value: "people", label: "People", icon: <PersonAddOutlined />, badge: 3 },
+            { value: "settings", label: "Settings", icon: <SettingsOutlined /> },
+          ]}
+        />
+      ))}
+    </div>
+  ),
+};
+
+/** Tabs that can be closed, with the cross or the Delete key, and a button that opens another. */
+export const OpenFiles: Story = {
+  render: function OpenFiles() {
+    const [files, setFiles] = useState(["report.md", "budget.csv", "notes.txt"]);
+    const [current, setCurrent] = useState("report.md");
+    const [count, setCount] = useState(1);
+    return (
+      <TabBar
+        label="Open files"
+        variant="enclosed"
+        value={current}
+        onValueChange={setCurrent}
+        onClose={(name) => setFiles((list) => list.filter((file) => file !== name))}
+        actions={
+          <IconButton
+            aria-label="New file"
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              const name = `untitled-${count}.txt`;
+              setCount(count + 1);
+              setFiles([...files, name]);
+              setCurrent(name);
+            }}
+          >
+            <Add />
+          </IconButton>
+        }
+        items={files.map((name) => ({ value: name, label: name, panel: `The text of ${name}` }))}
+      />
+    );
+  },
 };
 
 /** RTL and high contrast. */

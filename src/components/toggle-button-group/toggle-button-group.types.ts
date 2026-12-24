@@ -6,7 +6,7 @@
  */
 
 import type { HTMLAttributes, ReactNode, Ref } from "react";
-import type { Size, Tone, Variant } from "../../foundations";
+import type { Shape, Size, Tone, Variant } from "../../foundations";
 
 /**
  * How many members may be pressed at once.
@@ -48,6 +48,12 @@ interface ToggleButtonGroupBaseProps {
    * @default "md"
    */
   size?: Size | undefined;
+
+  /** Corners of the group and of the mark inside it. @default "rounded" */
+  shape?: Shape | undefined;
+
+  /** Fills its container, with equally wide buttons. @default false */
+  fullWidth?: boolean | undefined;
 
   /**
    * Emphasis, applied to every member.

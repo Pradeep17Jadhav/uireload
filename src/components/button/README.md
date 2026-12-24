@@ -13,22 +13,24 @@ provides; nothing about activation is reimplemented here.
 
 ## Props
 
-| Prop               | Type                                                                                    | Default     | Notes                                                            |
-| ------------------ | --------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------- |
-| `variant`          | `"ghost" \| "outline" \| "soft" \| "solid"`                                             | `"outline"` | Emphasis. See `docs/foundations.md` §3.                          |
-| `tone`             | `"primary" \| "secondary" \| "success" \| "warning" \| "danger" \| "info" \| "neutral"` | `"neutral"` | Intent, orthogonal to `variant`. §4.                             |
-| `size`             | `"sm" \| "md" \| "lg"`                                                                  | `"md"`      | §2.                                                              |
-| `as`               | `ElementType`                                                                           | `"button"`  | Render another element or component (a router link).             |
-| `href`             | `string`                                                                                | —           | Renders an `<a>` unless `as` says otherwise.                     |
-| `disabled`         | `boolean`                                                                               | `false`     | Native on `<button>`; `aria-disabled` + `tabIndex=-1` otherwise. |
-| `loading`          | `boolean`                                                                               | `false`     | Busy state; blocks interaction.                                  |
-| `loadingIndicator` | `ReactNode`                                                                             | spinner     | Must be decorative.                                              |
-| `startIcon`        | `ReactNode`                                                                             | —           | Sized by `--uir-icon-size-*`.                                    |
-| `endIcon`          | `ReactNode`                                                                             | —           | Meaningless without a label.                                     |
-| `fullWidth`        | `boolean`                                                                               | `false`     | The only layout-affecting prop.                                  |
-| `type`             | `"button" \| "submit" \| "reset"`                                                       | `"button"`  | Narrowed from `string`. Only on a native `<button>`.             |
-| `classNames`       | `{ root, label, startIcon, endIcon, loading }`                                          | —           | Extra classes per part.                                          |
-| `slotProps`        | same keys, native attributes                                                            | —           | Attributes per part (`data-testid`, `aria-*`, `style`).          |
+| Prop               | Type                                                                                    | Default     | Notes                                                                                                |
+| ------------------ | --------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------- |
+| `variant`          | `"ghost" \| "outline" \| "soft" \| "solid"`                                             | `"outline"` | Emphasis. See `docs/foundations.md` §3.                                                              |
+| `tone`             | `"primary" \| "secondary" \| "success" \| "warning" \| "danger" \| "info" \| "neutral"` | `"neutral"` | Intent, orthogonal to `variant`. §4.                                                                 |
+| `size`             | `"sm" \| "md" \| "lg"`                                                                  | `"md"`      | §2.                                                                                                  |
+| `shape`            | `Shape`                                                                                 | `"rounded"` | Corners of the button. `pill` is round at the ends.                                                  |
+| `as`               | `ElementType`                                                                           | `"button"`  | Render another element or component (a router link).                                                 |
+| `href`             | `string`                                                                                | —           | Renders an `<a>` unless `as` says otherwise.                                                         |
+| `disabled`         | `boolean`                                                                               | `false`     | Native on `<button>`; `aria-disabled` + `tabIndex=-1` otherwise.                                     |
+| `loading`          | `boolean`                                                                               | `false`     | Busy state; blocks interaction.                                                                      |
+| `loadingIndicator` | `ReactNode`                                                                             | spinner     | Must be decorative.                                                                                  |
+| `loadingText`      | `ReactNode`                                                                             | —           | Words in place of the label while it is `loading`, such as "Saving", with the indicator beside them. |
+| `startIcon`        | `ReactNode`                                                                             | —           | Sized by `--uir-icon-size-*`.                                                                        |
+| `endIcon`          | `ReactNode`                                                                             | —           | Meaningless without a label.                                                                         |
+| `fullWidth`        | `boolean`                                                                               | `false`     | The only layout-affecting prop.                                                                      |
+| `type`             | `"button" \| "submit" \| "reset"`                                                       | `"button"`  | Narrowed from `string`. Only on a native `<button>`.                                                 |
+| `classNames`       | `{ root, label, startIcon, endIcon, loading }`                                          | —           | Extra classes per part.                                                                              |
+| `slotProps`        | same keys, native attributes                                                            | —           | Attributes per part (`data-testid`, `aria-*`, `style`).                                              |
 
 The rendered element's own attributes are forwarded: `form`, `name` and `value` on a
 `<button>`; `target`, `rel` and `download` on an `<a>`; anything a router link accepts with
@@ -117,7 +119,7 @@ Native `<button>` behaviour; nothing is reimplemented.
 ## CSS contract
 
 ```
-.uir-button                      root
+.uir-button                      root  data-shape
 .uir-button__loading             busy indicator, always present, `aria-hidden`
 .uir-button__spinner             default indicator
 .uir-button__label               label; takes the ellipsis

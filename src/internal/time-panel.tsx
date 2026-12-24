@@ -25,6 +25,8 @@ export interface TimePanelProps {
   max: number | null;
   /** Shown first, and used for the parts nobody has chosen, while there is no value. */
   openAt?: number | null | undefined;
+  /** Times that cannot be chosen, in seconds. */
+  isDisabled?: ((time: number) => boolean) | undefined;
   t: Translate;
   /** Move focus in once, on mount. */
   autoFocus?: boolean | undefined;
@@ -53,6 +55,7 @@ export function TimePanel({
   min,
   max,
   openAt = null,
+  isDisabled,
   t,
   autoFocus = false,
   className,
@@ -130,7 +133,29 @@ export function TimePanel({
     if (time < low) time = format.seconds ? low : Math.ceil(low / (step * 60)) * step * 60;
     if (time > high) time = format.seconds ? high : Math.floor(high / (step * 60)) * step * 60;
     if (time < low || time > high) time = time < low ? low : high;
+    if (isDisabled?.(time) === true) {
+      /* Another hour keeps the minutes, unless they are off there: then it takes the nearest that are not. */
+      const start = unit === "period" ? Math.floor(time / 43_200) * 43_200 : at.hour * 3600;
+      const end = start + (unit === "period" ? 43_200 : 3600);
+      let nearest: number | null = null;
+      for (let other = start; other < end; other += step * 60) {
+        if (other < low || other > high || isDisabled(other)) continue;
+        if (nearest === null || Math.abs(other - time) < Math.abs(nearest - time)) nearest = other;
+      }
+      if (nearest === null) return;
+      time = nearest;
+    }
     if (time !== value) onSelect(time);
+  };
+
+  /** Whether every time that an option of a column stands for is off. */
+  const isOff = (unit: Unit, option: { from: number; to: number }): boolean => {
+    if (isDisabled === undefined) return false;
+    const by = unit === "second" ? 1 : step * 60;
+    for (let time = option.from; time <= option.to; time += by) {
+      if (time >= low && time <= high && !isDisabled(time)) return false;
+    }
+    return true;
   };
 
   const optionsOf = (list: Element): HTMLElement[] =>
@@ -200,7 +225,9 @@ export function TimePanel({
   return (
     <div ref={rootRef} className={cx("uir-time-panel", className)}>
       {columns.map(({ unit, label, options, selected }) => {
-        const allowed = options.filter((option) => option.to >= low && option.from <= high);
+        const allowed = options.filter(
+          (option) => option.to >= low && option.from <= high && !isOff(unit, option)
+        );
         const wanted = { hour, minute, second: base % 60, period: hour < 12 ? 0 : 1 }[unit];
         /* A minute that is not one of the steps has no row, so the nearest row takes its tab stop. */
         const stop = allowed.reduce<number | undefined>(

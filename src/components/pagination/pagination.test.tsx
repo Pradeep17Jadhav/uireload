@@ -6,7 +6,7 @@
  * loads, and they are told nothing.
  */
 
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -340,5 +340,58 @@ describe("Pagination: name", () => {
   it("uses the aria-label it is given", () => {
     render(<Pagination pageCount={3} aria-label="Invoice pages" />);
     expect(screen.getByRole("navigation", { name: "Invoice pages" })).toBeInTheDocument();
+  });
+});
+
+describe("Pagination: range, jump, compact and links", () => {
+  it("writes what is on the last page", () => {
+    render(<Pagination page={2} pageCount={3} pageSize={20} totalItems={47} />);
+    expect(screen.getByText("41 to 47 of 47")).toBeInTheDocument();
+  });
+
+  it("jumps to a page, and to the last one when the number is too high", async () => {
+    const onPageChange = vi.fn();
+    render(<Pagination page={0} pageCount={30} showJump onPageChange={onPageChange} />);
+    const field = screen.getByRole("textbox", { name: "Go to page" });
+    await userEvent.type(field, "12{Enter}");
+    await userEvent.type(field, "99{Enter}");
+    await userEvent.type(field, "x{Enter}");
+    expect(onPageChange.mock.calls).toEqual([[11], [29]]);
+  });
+
+  it("shows no numbers when compact, and still moves", async () => {
+    const onPageChange = vi.fn();
+    render(
+      <Pagination
+        layout="compact"
+        showEdges={false}
+        page={1}
+        pageCount={4}
+        onPageChange={onPageChange}
+      />
+    );
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+    expect(screen.getByText("2 of 4")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(onPageChange).toHaveBeenCalledExactlyOnceWith(2);
+  });
+
+  it("makes links that lead somewhere, and leaves the arrow at the end off", () => {
+    const onPageChange = vi.fn();
+    render(
+      <Pagination
+        page={2}
+        pageCount={3}
+        getPageHref={(page) => `?page=${page + 1}`}
+        onPageChange={onPageChange}
+      />
+    );
+    const second = screen.getByRole("link", { name: "Page 2" });
+    expect(second).toHaveAttribute("href", "?page=2");
+    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled();
+    expect(fireEvent.click(second)).toBe(false);
+    expect(onPageChange).toHaveBeenCalledExactlyOnceWith(1);
+    fireEvent.click(second, { ctrlKey: true });
+    expect(onPageChange).toHaveBeenCalledOnce();
   });
 });

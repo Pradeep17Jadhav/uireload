@@ -23,7 +23,7 @@ const meta = {
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
     },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    variant: { control: "inline-radio", options: ["filled", "outlined", "status"] },
+    variant: { control: "inline-radio", options: ["filled", "outlined", "solid", "status"] },
     disabled: { control: "boolean" },
   },
   args: {
@@ -255,6 +255,51 @@ export const LongLabel: Story = {
       <Chip {...args} />
     </div>
   ),
+};
+
+/** `shape` for the corners, and `variant="solid"` for the few chips that must be seen first. */
+export const Shapes: Story = {
+  render: () => (
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      {(["pill", "rounded", "square"] as const).map((shape) => (
+        <Chip key={shape} shape={shape} tone="info">
+          {shape}
+        </Chip>
+      ))}
+      {(["pill", "rounded", "square"] as const).map((shape) => (
+        <Chip key={shape} shape={shape} variant="solid" tone="danger">
+          Sale
+        </Chip>
+      ))}
+    </div>
+  ),
+};
+
+/** `selected` makes a chip a choice that is on or off. For a group with one value, use `CheckboxGroup` or `RadioGroup`. */
+export const Selectable: Story = {
+  render: function SelectableStory() {
+    const [on, setOn] = useState(["Vegan"]);
+    return (
+      <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+        {["Vegan", "Gluten free", "Open now"].map((name) => (
+          <Chip
+            key={name}
+            intent="button"
+            tone="primary"
+            variant="outlined"
+            selected={on.includes(name)}
+            onClick={() =>
+              setOn((now) =>
+                now.includes(name) ? now.filter((one) => one !== name) : [...now, name]
+              )
+            }
+          >
+            {name}
+          </Chip>
+        ))}
+      </div>
+    );
+  },
 };
 
 /** RTL and high contrast. */

@@ -12,24 +12,31 @@ from the one that does and the live region is this component's own answer to a g
 
 ## Props
 
-| Prop               | Type                             | Default           | Notes                                                                                                 |
-| ------------------ | -------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------- |
-| `pageCount`        | `number`                         | —                 | **Required.**                                                                                         |
-| `page`             | `number`                         | `0`               | Zero-based. Clamped.                                                                                  |
-| `onPageChange`     | `(page: number) => void`         | —                 | Not called for no-op clicks.                                                                          |
-| `siblingCount`     | `"auto" \| "all" \| 1 \| 2 \| 3` | `"auto"`          |                                                                                                       |
-| `showEdges`        | `boolean`                        | `true`            | First / previous / next / last.                                                                       |
-| `announcePosition` | `boolean`                        | `true`            |                                                                                                       |
-| `pageLabel`        | `string`                         | `"Page"`          |                                                                                                       |
-| `previousLabel`    | `string`                         | `"Previous page"` |                                                                                                       |
-| `nextLabel`        | `string`                         | `"Next page"`     |                                                                                                       |
-| `firstLabel`       | `string`                         | `"First page"`    |                                                                                                       |
-| `lastLabel`        | `string`                         | `"Last page"`     |                                                                                                       |
-| `size`             | `Size`                           | `"md"`            |                                                                                                       |
-| `disabled`         | `boolean`                        | `false`           |                                                                                                       |
-| `className`        | `string`                         | —                 |                                                                                                       |
-| `ref`              | `Ref<HTMLElement>`               | —                 | The `<nav>`.                                                                                          |
-| `messages`         | `Messages`                       | —                 | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop               | Type                             | Default           | Notes                                                                                                                   |
+| ------------------ | -------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `pageCount`        | `number`                         | —                 | **Required.**                                                                                                           |
+| `page`             | `number`                         | `0`               | Zero-based. Clamped.                                                                                                    |
+| `onPageChange`     | `(page: number) => void`         | —                 | Not called for no-op clicks.                                                                                            |
+| `siblingCount`     | `"auto" \| "all" \| 1 \| 2 \| 3` | `"auto"`          |                                                                                                                         |
+| `showEdges`        | `boolean`                        | `true`            | First / previous / next / last.                                                                                         |
+| `layout`           | `"numbers" \| "compact"`         | `"numbers"`       | `compact` shows "3 of 12" between the arrows, for a phone or a narrow panel.                                            |
+| `variant`          | `"plain" \| "outlined"`          | `"plain"`         | `outlined` puts a line around each button.                                                                              |
+| `shape`            | `Shape`                          | `"rounded"`       | Shape of the corners.                                                                                                   |
+| `totalItems`       | `number`                         | —                 | How many items there are on all pages. With `pageSize`, writes "21 to 40 of 213" before the buttons.                    |
+| `pageSize`         | `number`                         | —                 | How many items there are on a page.                                                                                     |
+| `showJump`         | `boolean`                        | `false`           | Adds a field for the number of a page, when there are many.                                                             |
+| `getPageHref`      | `((page: number) => string)`     | —                 | Makes the pages links, so that they can be opened in a new tab and found by search engines. Gets a page counted from 0. |
+| `announcePosition` | `boolean`                        | `true`            |                                                                                                                         |
+| `pageLabel`        | `string`                         | `"Page"`          |                                                                                                                         |
+| `previousLabel`    | `string`                         | `"Previous page"` |                                                                                                                         |
+| `nextLabel`        | `string`                         | `"Next page"`     |                                                                                                                         |
+| `firstLabel`       | `string`                         | `"First page"`    |                                                                                                                         |
+| `lastLabel`        | `string`                         | `"Last page"`     |                                                                                                                         |
+| `size`             | `Size`                           | `"md"`            |                                                                                                                         |
+| `disabled`         | `boolean`                        | `false`           |                                                                                                                         |
+| `className`        | `string`                         | —                 |                                                                                                                         |
+| `ref`              | `Ref<HTMLElement>`               | —                 | The `<nav>`.                                                                                                            |
+| `messages`         | `Messages`                       | —                 | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.                   |
 
 ## `aria-current="page"`, never `aria-pressed`
 
@@ -176,13 +183,16 @@ announced as unavailable, which is true and useful ("you are on page 1").
 ## CSS contract
 
 ```
-.uir-pagination           the <nav>; data-size, data-disabled
+.uir-pagination           the <nav>; data-size, data-disabled, data-variant, data-shape
 .uir-pagination__control  first / previous / next / last;
                           data-direction on the inner chevron
 .uir-pagination__page     a page number; data-current
 .uir-pagination__chevron  the arrow, drawn from two borders
 .uir-pagination__gap      the ellipsis; aria-hidden
 .uir-pagination__status   the live region; visually hidden
+.uir-pagination__range
+.uir-pagination__current
+.uir-pagination__jump
 ```
 
 Component-local tokens: `--uir-pagination-size`, `--uir-pagination-fill`,

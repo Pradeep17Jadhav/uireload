@@ -100,8 +100,11 @@ export const ConfirmPopover = forwardRef<HTMLDivElement, ConfirmPopoverProps>(
     const opening = useRef(0);
     useEffect(() => {
       opening.current += 1;
-      setBusy(false);
-      setFailure(null);
+      /* On closing and not on opening, because a step without a question opens with its failure. */
+      if (!open) {
+        setBusy(false);
+        setFailure(null);
+      }
       return () => {
         opening.current += 1;
       };

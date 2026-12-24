@@ -1,6 +1,6 @@
 /** Countdown: the time left until a moment, or passed since one. */
 
-import { forwardRef, Fragment, useMemo, useRef, useState, type ReactNode } from "react";
+import { forwardRef, Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { announce } from "../../announce";
 import { useCountdown } from "../../hooks";
 import {
@@ -107,15 +107,19 @@ export const Countdown = forwardRef<HTMLDivElement, CountdownProps>(
           ? Math.ceil(known / 1000)
           : Math.floor(known / 1000);
 
+    /** What it started with, for the ring. */
+    const [whole, setWhole] = useState<number | null>(to === undefined ? seconds : null);
     /* A unit that was there stays, so that the row does not get shorter while it is looked at. */
     const most = useRef(0);
+    const target = to === undefined ? null : new Date(to).getTime();
+    useEffect(() => {
+      const start = target === null ? seconds : Math.ceil((target - Date.now()) / 1000);
+      most.current = 0;
+      setWhole(Math.max(0, start));
+    }, [seconds, target]);
     if (direction === "up" || left > most.current) most.current = left;
     const units = unitsProp ?? neededUnits(Math.max(most.current, left));
     const parts = splitTime(left, units);
-
-    /** What it started with, for the ring. */
-    const [whole, setWhole] = useState<number | null>(null);
-    if (known !== null && whole === null) setWhole(to === undefined ? seconds : left);
 
     const digits = useMemo(
       () => new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false }),

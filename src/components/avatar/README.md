@@ -9,22 +9,24 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop          | Type                                                       | Default      | Notes                                                            |
-| ------------- | ---------------------------------------------------------- | ------------ | ---------------------------------------------------------------- |
-| `src`         | `string`                                                   | —            |                                                                  |
-| `alt`         | `string`                                                   | —            | `""` is meaningful. See below.                                   |
-| `initials`    | `string`                                                   | —            | See `initialsFrom` below.                                        |
-| `variant`     | `"circular" \| "rounded"`                                  | `"circular"` |                                                                  |
-| `size`        | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| number \| string` | `"md"`       | Own ladder; a number is pixels, a string any CSS length (0.4.0). |
-| `fit`         | `"cover" \| "contain"`                                     | `"cover"`    | `contain` for logos (0.4.0).                                     |
-| `children`    | `ReactNode`                                                | —            | Fallback content, e.g. an icon or caller-made initials (0.4.0).  |
-| `slotProps`   | `{ img?: ImgHTMLAttributes }`                              | —            | Props for the inner `<img>`, e.g. `loading` (0.4.0).             |
-| `tone`        | `Tone`                                                     | `"neutral"`  | The fill when there is no image.                                 |
-| `interactive` | `boolean`                                                  | `false`      | Renders a `<button>`.                                            |
-| `badge`       | `ReactNode`                                                | —            | `aria-hidden`.                                                   |
-| `disabled`    | `boolean`                                                  | `false`      | Only meaningful with `interactive`.                              |
-| `className`   | `string`                                                   | —            |                                                                  |
-| `ref`         | `Ref<HTMLElement>`                                         | —            |                                                                  |
+| Prop          | Type                                                       | Default      | Notes                                                                                                     |
+| ------------- | ---------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------- |
+| `src`         | `string`                                                   | —            |                                                                                                           |
+| `alt`         | `string`                                                   | —            | `""` is meaningful. See below.                                                                            |
+| `initials`    | `string`                                                   | —            | See `initialsFrom` below.                                                                                 |
+| `variant`     | `"circular" \| "rounded" \| "square"`                      | `"circular"` |                                                                                                           |
+| `size`        | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| number \| string` | `"md"`       | Own ladder; a number is pixels, a string any CSS length (0.4.0).                                          |
+| `fit`         | `"cover" \| "contain"`                                     | `"cover"`    | `contain` for logos (0.4.0).                                                                              |
+| `children`    | `ReactNode`                                                | —            | Fallback content, e.g. an icon or caller-made initials (0.4.0).                                           |
+| `slotProps`   | `{ img?: ImgHTMLAttributes }`                              | —            | Props for the inner `<img>`, e.g. `loading` (0.4.0).                                                      |
+| `tone`        | `Tone`                                                     | `"neutral"`  | The fill when there is no image.                                                                          |
+| `interactive` | `boolean`                                                  | `false`      | Renders a `<button>`.                                                                                     |
+| `badge`       | `ReactNode`                                                | —            | `aria-hidden`.                                                                                            |
+| `status`      | `AvatarStatus`                                             | —            | Whether the person can be reached, as a mark in the corner that is also read out. `badge` goes before it. |
+| `messages`    | `Messages`                                                 | —            | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.     |
+| `disabled`    | `boolean`                                                  | `false`      | Only meaningful with `interactive`.                                                                       |
+| `className`   | `string`                                                   | —            |                                                                                                           |
+| `ref`         | `Ref<HTMLElement>`                                         | —            |                                                                                                           |
 
 ## An image failing is normal, not exceptional
 
@@ -158,6 +160,7 @@ of twenty should not cost twenty tab presses.
 .uir-avatar__initials    the derived or supplied initials
 .uir-avatar__glyph       the empty-state mark
 .uir-avatar__badge       the decorative overlay; aria-hidden
+.uir-avatar__status  data-status
 ```
 
 Component tokens: `--uir-avatar-size`, `--uir-avatar-fill`, `--uir-avatar-text`, `--uir-avatar-border`, `--uir-avatar-hover`, `--uir-avatar-badge-fill`, `--uir-avatar-badge-text`. The corner radius follows `variant` (`circular` or `rounded`).

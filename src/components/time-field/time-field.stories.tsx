@@ -67,6 +67,18 @@ export const SizesAndStates: Story = {
   ),
 };
 
+/** `shouldDisableTime` turns off times that are taken. An hour that is taken whole is off as well. */
+export const BookedTimes: Story = {
+  args: {
+    label: "Appointment",
+    min: "09:00",
+    max: "17:00",
+    minuteStep: 30,
+    defaultValue: "10:30",
+    shouldDisableTime: (time) => ["09:30", "10:00", "12:00", "12:30"].includes(time),
+  },
+};
+
 /** Right to left in the high contrast scheme. */
 export const HighContrastRtl: Story = {
   args: { required: true },

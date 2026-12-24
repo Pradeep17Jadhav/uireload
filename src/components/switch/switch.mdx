@@ -99,6 +99,24 @@ Several settings in one list. Give each a short label that says what is on when 
 
 <Canvas of={SwitchStories.SettingsGroup} />
 
+### In settings
+
+Settings: the label at one side, the switch at the other, and a second line that says what it does.
+
+<Canvas of={SwitchStories.InSettings} />
+
+### Saving
+
+`loading` holds the switch while the change is saved, and keeps the focus on it.
+
+<Canvas of={SwitchStories.Saving} />
+
+### Icons in the handle
+
+An icon for each state, so that it does not depend on color alone.
+
+<Canvas of={SwitchStories.IconsInTheHandle} />
+
 ## Props
 
 <ArgTypes of={SwitchStories} />
@@ -144,6 +162,10 @@ Component tokens can be set on any ancestor or on one switch:
 `--uir-switch-track-height` is derived internally.
 
 The native checkbox cannot be `display: none`, because it carries focus, form participation, the `Space` key and `:checked`. It is `opacity: 0` and absolutely positioned over the root instead, so the visible control is the element being clicked. Its own `:focus-visible` outline draws the focus ring around the whole control. The handle moves with `translateX` over a distance computed from the track width, handle size and inset, and a `[dir="rtl"]` rule negates the calculation so the handle travels in the track's direction.
+
+More state: `data-loading`, `data-full-width`.
+
+`.uir-switch__helper` is stable too.
 
 ## Accessibility
 

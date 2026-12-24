@@ -87,6 +87,8 @@ export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
     label,
     orientation = "horizontal",
     size = "md",
+    shape = "rounded",
+    fullWidth = false,
     variant = "outline",
     tone = "neutral",
     disabled = false,
@@ -270,6 +272,8 @@ export function ToggleButtonGroup(inProps: ToggleButtonGroupProps) {
       ref={composeRefs(containerRef, ref)}
       className={cx("uir-toggle-button-group", className)}
       data-orientation={orientation}
+      data-shape={shape === "rounded" ? undefined : shape}
+      data-full-width={fullWidth ? "" : undefined}
       data-selection-mode={mode}
       // Single selection is "choose exactly one": a radiogroup. Multiple selection has
       // no APG equivalent, so it stays a group of individually-tabbable buttons.

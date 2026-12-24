@@ -143,4 +143,14 @@
       --uir-grid-offset: var(--uir-grid-offset-xl, 0);
     }
   }
+
+  .uir-grid[data-container][data-auto] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--uir-grid-min, 100%)), 1fr));
+  }
+
+  .uir-grid[data-auto] > .uir-grid[data-item] {
+    inline-size: auto;
+    margin-inline-start: 0;
+  }
 }

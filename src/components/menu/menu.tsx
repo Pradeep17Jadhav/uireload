@@ -33,6 +33,7 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from "react";
 import {
   composeHandlers,
@@ -71,6 +72,9 @@ const ITEM_SELECTOR = '[role^="menuitem"]';
 
 const hasSubmenu = (item: MenuItem): item is MenuItem & { items: readonly MenuEntry[] } =>
   item.items !== undefined && item.items.length > 0;
+
+const isHeading = (entry: MenuEntry): entry is Extract<MenuEntry, { type: "heading" }> =>
+  "type" in entry && entry.type === "heading";
 
 const isSeparator = (entry: MenuEntry): entry is Extract<MenuEntry, { type: "separator" }> =>
   "type" in entry && entry.type === "separator";
@@ -302,7 +306,7 @@ const MenuLevel = forwardRef<
   /* ---- Focus management ----------------------------------------------- */
 
   const itemEntries = useMemo(
-    () => items.filter((entry): entry is MenuItem => !isSeparator(entry)),
+    () => items.filter((entry): entry is MenuItem => !isSeparator(entry) && !isHeading(entry)),
     [items]
   );
 
@@ -310,6 +314,7 @@ const MenuLevel = forwardRef<
     orientation: "vertical",
     loop: true,
     itemSelector: ITEM_SELECTOR,
+    within: surfaceRef,
   });
 
   /**
@@ -581,7 +586,8 @@ const MenuLevel = forwardRef<
       if (rowEntry !== undefined && focusedRow !== null) {
         // Space on a row scrolls the page unless it is prevented; Enter and Space are the activation keys.
         event.preventDefault();
-        if (!hasSubmenu(rowEntry)) activate(rowEntry);
+        if (rowEntry.href !== undefined) focusedRow.click();
+        else if (!hasSubmenu(rowEntry)) activate(rowEntry);
         else if (rowEntry.disabled !== true) openChild(rowEntry.id, focusedRow, true);
         return;
       }
@@ -618,6 +624,166 @@ const MenuLevel = forwardRef<
   const childEntry = itemEntries.find((entry) => entry.id === child?.id);
   const labelId = (id: string): string => `${baseId}-${idPart(id)}`;
 
+  const rows = items.map((entry, entryIndex) => {
+    if (isHeading(entry)) return null;
+    if (isSeparator(entry)) {
+      /*
+       * `role="separator"`, no tab stop and no interactivity. A focusable divider is a row the user
+       * can land on and cannot use, which is worse than not being able to reach it.
+       */
+      return (
+        <div
+          key={entry.id ?? `separator-${entryIndex}`}
+          className={cx("uir-menu__separator", classNames?.["separator"])}
+          role="separator"
+        />
+      );
+    }
+
+    const parent = hasSubmenu(entry);
+    const expanded = parent && child?.id === entry.id;
+    const checkable = !parent && entry.role !== undefined && entry.role !== "menuitem";
+    const checked = checkable && entry.checked === true;
+    const current = rowIndex;
+    rowIndex += 1;
+
+    const Row = (entry.href !== undefined && entry.disabled !== true ? "a" : "div") as "div";
+    return (
+      <Row
+        key={entry.id}
+        {...(Row === ("a" as string) ? { href: entry.href } : {})}
+        data-tone={entry.tone}
+        {...getItemProps(current)}
+        className={cx("uir-menu__item", classNames?.["item"])}
+        /*
+         * Roving navigation is attached to each *row*, not to the surface.
+         *
+         * The hook derives both the group and the current row from `event.currentTarget` and that
+         * target's parent, which is the only way it can work without being told what the group is. On
+         * the surface, `currentTarget` would be the surface itself, `indexOf` would find nothing, and
+         * every arrow key would be silently ignored.
+         *
+         * Arrow keys and Home/End are handled here and stopped; printable characters and Enter/Space
+         * fall through to bubble to the surface, which is where activation and typeahead belong.
+         *
+         * A modified arrow key is declined here rather than in the shared hook. `Ctrl`/`Cmd` + Arrow is
+         * the conventional "open the submenu" chord and `Alt` + Arrow is a browser navigation chord, so
+         * treating either as "next item" would steal a shortcut the page may legitimately own. The hook
+         * stays generic and each component decides whether a modified arrow belongs to it.
+         */
+        onKeyDown={(event) => {
+          if (event.ctrlKey || event.metaKey || event.altKey) return;
+          handleKeyDown(event);
+        }}
+        /*
+         * The id is mirrored onto a data attribute purely so the keyboard handler can map the focused
+         * element back to its entry. `aria-*` and `role` already say what the row *is*; this says which
+         * one it is, which the DOM cannot otherwise express.
+         */
+        data-menu-id={entry.id}
+        role={checkable ? entry.role : "menuitem"}
+        aria-haspopup={parent ? "menu" : undefined}
+        aria-expanded={parent ? expanded : undefined}
+        data-open={expanded ? "" : undefined}
+        onPointerEnter={(event) => hoverRow(event, entry)}
+        onFocus={() => {
+          // The arrow keys moved on, so the submenu of the row before is no longer wanted.
+          if (child !== null && child.id !== entry.id) setChild(null);
+        }}
+        /*
+         * `aria-checked` is **required** on `menuitemcheckbox` and `menuitemradio`, so it is emitted for
+         * them unconditionally - defaulting to `"false"` rather than being omitted when the caller
+         * passes no `checked`. Omitting it leaves a menu item with an incomplete role, which assistive
+         * technology reports as a critical failure rather than as "off".
+         *
+         * A plain `menuitem` must **not** carry the attribute at all: `aria-checked` is not valid for
+         * that role, and a state on a role that has no states is worse than no state.
+         */
+        aria-checked={checkable ? checked : undefined}
+        aria-disabled={entry.disabled === true ? true : undefined}
+        data-checked={checked ? "" : undefined}
+        data-disabled={entry.disabled === true ? "" : undefined}
+        onClick={(event) => {
+          if (entry.disabled === true) {
+            event.preventDefault();
+            return;
+          }
+          if (parent) openChild(entry.id, event.currentTarget, true);
+          else activate(entry);
+        }}
+      >
+        {entry.icon !== undefined ? (
+          <span className={cx("uir-menu__icon", classNames?.["icon"])} aria-hidden="true">
+            {entry.icon}
+          </span>
+        ) : null}
+
+        <span
+          id={parent ? labelId(entry.id) : undefined}
+          className={cx("uir-menu__label", classNames?.["label"])}
+        >
+          {entry.label}
+        </span>
+
+        {entry.description !== undefined ? (
+          <span className={cx("uir-menu__description", classNames?.["description"])}>
+            {entry.description}
+          </span>
+        ) : null}
+
+        {/*
+         * The check mark is decorative. `aria-checked` on the row is what a screen reader reports,
+         * and a tick read as a character on top of that is the same fact twice.
+         */}
+        {entry.shortcut !== undefined ? (
+          <span className={cx("uir-menu__shortcut", classNames?.["shortcut"])}>
+            {entry.shortcut}
+          </span>
+        ) : null}
+        {checked ? (
+          <span className={cx("uir-menu__check", classNames?.["check"])} aria-hidden="true" />
+        ) : null}
+
+        {parent ? (
+          <span className={cx("uir-menu__chevron", classNames?.["chevron"])} aria-hidden="true">
+            {glyph("chevron-end")}
+          </span>
+        ) : null}
+      </Row>
+    );
+  });
+  /* The rows after a heading are a group that it names. */
+  const grouped: ReactNode[] = [];
+  let group: { label: string; at: number; rows: ReactNode[] } | null = null;
+  const endGroup = (): void => {
+    if (group === null) return;
+    const id = `${baseId}-group-${group.at}`;
+    grouped.push(
+      <div
+        key={id}
+        role="group"
+        aria-labelledby={id}
+        className={cx("uir-menu__group", classNames?.["group"])}
+      >
+        <div
+          id={id}
+          role="presentation"
+          className={cx("uir-menu__heading", classNames?.["heading"])}
+        >
+          {group.label}
+        </div>
+        {group.rows}
+      </div>
+    );
+    group = null;
+  };
+  items.forEach((entry, at) => {
+    if (isHeading(entry) || isSeparator(entry)) endGroup();
+    if (isHeading(entry)) group = { label: entry.label, at, rows: [] };
+    else (group?.rows ?? grouped).push(rows[at]);
+  });
+  endGroup();
+
   return (
     <Portal>
       <div
@@ -644,128 +810,7 @@ const MenuLevel = forwardRef<
         data-placement={position?.placement ?? placement}
         onKeyDown={composeHandlers(onMenuKeyDown, onKeyDown)}
       >
-        {items.map((entry, entryIndex) => {
-          if (isSeparator(entry)) {
-            /*
-             * `role="separator"`, no tab stop and no interactivity. A focusable divider is a row the user
-             * can land on and cannot use, which is worse than not being able to reach it.
-             */
-            return (
-              <div
-                key={entry.id ?? `separator-${entryIndex}`}
-                className={cx("uir-menu__separator", classNames?.["separator"])}
-                role="separator"
-              />
-            );
-          }
-
-          const parent = hasSubmenu(entry);
-          const expanded = parent && child?.id === entry.id;
-          const checkable = !parent && entry.role !== undefined && entry.role !== "menuitem";
-          const checked = checkable && entry.checked === true;
-          const current = rowIndex;
-          rowIndex += 1;
-
-          return (
-            <div
-              key={entry.id}
-              {...getItemProps(current)}
-              className={cx("uir-menu__item", classNames?.["item"])}
-              /*
-               * Roving navigation is attached to each *row*, not to the surface.
-               *
-               * The hook derives both the group and the current row from `event.currentTarget` and that
-               * target's parent, which is the only way it can work without being told what the group is. On
-               * the surface, `currentTarget` would be the surface itself, `indexOf` would find nothing, and
-               * every arrow key would be silently ignored.
-               *
-               * Arrow keys and Home/End are handled here and stopped; printable characters and Enter/Space
-               * fall through to bubble to the surface, which is where activation and typeahead belong.
-               *
-               * A modified arrow key is declined here rather than in the shared hook. `Ctrl`/`Cmd` + Arrow is
-               * the conventional "open the submenu" chord and `Alt` + Arrow is a browser navigation chord, so
-               * treating either as "next item" would steal a shortcut the page may legitimately own. The hook
-               * stays generic and each component decides whether a modified arrow belongs to it.
-               */
-              onKeyDown={(event) => {
-                if (event.ctrlKey || event.metaKey || event.altKey) return;
-                handleKeyDown(event);
-              }}
-              /*
-               * The id is mirrored onto a data attribute purely so the keyboard handler can map the focused
-               * element back to its entry. `aria-*` and `role` already say what the row *is*; this says which
-               * one it is, which the DOM cannot otherwise express.
-               */
-              data-menu-id={entry.id}
-              role={checkable ? entry.role : "menuitem"}
-              aria-haspopup={parent ? "menu" : undefined}
-              aria-expanded={parent ? expanded : undefined}
-              data-open={expanded ? "" : undefined}
-              onPointerEnter={(event) => hoverRow(event, entry)}
-              onFocus={() => {
-                // The arrow keys moved on, so the submenu of the row before is no longer wanted.
-                if (child !== null && child.id !== entry.id) setChild(null);
-              }}
-              /*
-               * `aria-checked` is **required** on `menuitemcheckbox` and `menuitemradio`, so it is emitted for
-               * them unconditionally - defaulting to `"false"` rather than being omitted when the caller
-               * passes no `checked`. Omitting it leaves a menu item with an incomplete role, which assistive
-               * technology reports as a critical failure rather than as "off".
-               *
-               * A plain `menuitem` must **not** carry the attribute at all: `aria-checked` is not valid for
-               * that role, and a state on a role that has no states is worse than no state.
-               */
-              aria-checked={checkable ? checked : undefined}
-              aria-disabled={entry.disabled === true ? true : undefined}
-              data-checked={checked ? "" : undefined}
-              data-disabled={entry.disabled === true ? "" : undefined}
-              onClick={(event) => {
-                if (entry.disabled === true) {
-                  event.preventDefault();
-                  return;
-                }
-                if (parent) openChild(entry.id, event.currentTarget, true);
-                else activate(entry);
-              }}
-            >
-              {entry.icon !== undefined ? (
-                <span className={cx("uir-menu__icon", classNames?.["icon"])} aria-hidden="true">
-                  {entry.icon}
-                </span>
-              ) : null}
-
-              <span
-                id={parent ? labelId(entry.id) : undefined}
-                className={cx("uir-menu__label", classNames?.["label"])}
-              >
-                {entry.label}
-              </span>
-
-              {entry.description !== undefined ? (
-                <span className={cx("uir-menu__description", classNames?.["description"])}>
-                  {entry.description}
-                </span>
-              ) : null}
-
-              {/*
-               * The check mark is decorative. `aria-checked` on the row is what a screen reader reports,
-               * and a tick read as a character on top of that is the same fact twice.
-               */}
-              {checked ? (
-                <span className={cx("uir-menu__check", classNames?.["check"])} aria-hidden="true" />
-              ) : null}
-
-              {parent ? (
-                <span
-                  className={cx("uir-menu__chevron", classNames?.["chevron"])}
-                  aria-hidden="true"
-                >
-                  {glyph("chevron-end")}
-                </span>
-              ) : null}
-            </div>
-          );
-        })}
+        {grouped}
       </div>
 
       {child !== null && childEntry !== undefined && hasSubmenu(childEntry) ? (

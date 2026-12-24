@@ -152,6 +152,11 @@ export const EditableText = forwardRef<HTMLElement, EditableTextProps>(
       finish(refocus);
       onCancel?.();
     };
+    /** False once people went on to something else while it was saving. */
+    const isHere = (): boolean => {
+      const now = document.activeElement;
+      return now === null || now === document.body || root.current?.contains(now) === true;
+    };
     const save = (refocus: boolean): void => {
       if (busy) return;
       const next = multiline ? draft : draft.trim();
@@ -182,7 +187,7 @@ export const EditableText = forwardRef<HTMLElement, EditableTextProps>(
           if (round.current !== mine) return;
           setBusy(false);
           setOwn(next);
-          finish(refocus);
+          finish(refocus && isHere());
         },
         (error: unknown) => {
           if (round.current !== mine) return;
@@ -190,7 +195,7 @@ export const EditableText = forwardRef<HTMLElement, EditableTextProps>(
           setProblem(
             (typeof errorText === "function" ? errorText(error) : errorText) ?? t("common.error")
           );
-          input.current?.focus({ preventScroll: true });
+          if (isHere()) input.current?.focus({ preventScroll: true });
         }
       );
     };
@@ -201,7 +206,7 @@ export const EditableText = forwardRef<HTMLElement, EditableTextProps>(
         /* Only the field: the dialog it may stand in stays open. */
         event.preventDefault();
         event.stopPropagation();
-        cancel(true);
+        if (!busy) cancel(true);
       } else if (event.key === "Enter" && (!multiline || event.ctrlKey || event.metaKey)) {
         event.preventDefault();
         save(true);

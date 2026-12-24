@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 
 import { Divider } from "uireload/components/divider";
 import { Stack } from "uireload/components/stack";
+import { Tile } from "uireload/components/tile";
 
 const item = {
   background: "var(--uir-surface)",
@@ -49,5 +50,16 @@ export const WithDividers: Story = {
         <div style={item}>Tax</div>
       </Stack>
     </div>
+  ),
+};
+
+/** A `direction` and a `spacing` for each width of the window. Make the window narrower to see them change. */
+export const ForEachWidth: Story = {
+  render: () => (
+    <Stack direction={{ xs: "column", sm: "row" }} spacing={{ xs: 0.5, md: 2 }}>
+      <Tile>One</Tile>
+      <Tile>Two</Tile>
+      <Tile>Three</Tile>
+    </Stack>
   ),
 };

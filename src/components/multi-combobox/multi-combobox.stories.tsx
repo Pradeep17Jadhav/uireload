@@ -107,6 +107,9 @@ export const SizesAndStates: Story = {
   ),
 };
 
+/** `highlightMatches` marks what was typed in each option. Type "an". */
+export const HighlightMatches: Story = { args: { highlightMatches: true } };
+
 /** Right to left in the high contrast scheme. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

@@ -18,28 +18,29 @@ A time that can be typed or picked, on a 12 or 24-hour clock.
 
 ## Props
 
-| Prop              | Type                                | Default | Notes                                                                                                            |
-| ----------------- | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
-| `value`           | `string \| null`                    | —       | The time as `"HH:mm"`, or `"HH:mm:ss"` with `seconds`, always on a 24-hour clock. `null` is empty.               |
-| `defaultValue`    | `string \| null`                    | `null`  | The time to start with, when the field keeps its own value.                                                      |
-| `onValueChange`   | `((value: string \| null) => void)` | —       | Called with the new time, or `null` when the field is cleared. Not called for unfinished text.                   |
-| `hour12`          | `boolean`                           | —       | Shows a 12-hour clock with AM and PM. Follows `locale`, and is off without one.                                  |
-| `seconds`         | `boolean`                           | `false` | Adds seconds to the field and its value.                                                                         |
-| `minuteStep`      | `number`                            | `5`     | Minutes between two choices in the picker. Any minute can be typed.                                              |
-| `min`             | `string`                            | —       | The earliest time allowed.                                                                                       |
-| `max`             | `string`                            | —       | The latest time allowed.                                                                                         |
-| `openTo`          | `string`                            | —       | Where the picker starts while the field is empty, such as `"09:00"`.                                             |
-| `locale`          | `string`                            | —       | Language of AM and PM, and of the clock when `hour12` is not set: `"en-US"`.                                     |
-| `label`           | `ReactNode`                         | —       | The field's label.                                                                                               |
-| `helperText`      | `ReactNode`                         | —       | Help under the field.                                                                                            |
-| `invalidTimeText` | `ReactNode`                         | —       | Shown when the text is not a time, or not an allowed one.                                                        |
-| `invalid`         | `boolean`                           | `false` | Marks the field as wrong.                                                                                        |
-| `status`          | `"warning" \| "success" \| "info"`  | —       | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
-| `size`            | `Size`                              | `"md"`  | Height and text size.                                                                                            |
-| `fullWidth`       | `boolean`                           | `false` | Fills the width.                                                                                                 |
-| `name`            | `string`                            | —       | Name in a form. The value sent is the `"HH:mm"` one.                                                             |
-| `messages`        | `Messages`                          | —       | Replaces the built-in strings, for translation.                                                                  |
-| `slotProps`       | `PartSlotProps<TimeFieldPart>`      | —       | Native attributes per inner part.                                                                                |
+| Prop                | Type                                | Default | Notes                                                                                                            |
+| ------------------- | ----------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
+| `value`             | `string \| null`                    | —       | The time as `"HH:mm"`, or `"HH:mm:ss"` with `seconds`, always on a 24-hour clock. `null` is empty.               |
+| `defaultValue`      | `string \| null`                    | `null`  | The time to start with, when the field keeps its own value.                                                      |
+| `onValueChange`     | `((value: string \| null) => void)` | —       | Called with the new time, or `null` when the field is cleared. Not called for unfinished text.                   |
+| `hour12`            | `boolean`                           | —       | Shows a 12-hour clock with AM and PM. Follows `locale`, and is off without one.                                  |
+| `seconds`           | `boolean`                           | `false` | Adds seconds to the field and its value.                                                                         |
+| `minuteStep`        | `number`                            | `5`     | Minutes between two choices in the picker. Any minute can be typed.                                              |
+| `min`               | `string`                            | —       | The earliest time allowed.                                                                                       |
+| `max`               | `string`                            | —       | The latest time allowed.                                                                                         |
+| `shouldDisableTime` | `((time: string) => boolean)`       | —       | Times that cannot be chosen, such as those already booked. Gets each time as `"HH:mm"`.                          |
+| `openTo`            | `string`                            | —       | Where the picker starts while the field is empty, such as `"09:00"`.                                             |
+| `locale`            | `string`                            | —       | Language of AM and PM, and of the clock when `hour12` is not set: `"en-US"`.                                     |
+| `label`             | `ReactNode`                         | —       | The field's label.                                                                                               |
+| `helperText`        | `ReactNode`                         | —       | Help under the field.                                                                                            |
+| `invalidTimeText`   | `ReactNode`                         | —       | Shown when the text is not a time, or not an allowed one.                                                        |
+| `invalid`           | `boolean`                           | `false` | Marks the field as wrong.                                                                                        |
+| `status`            | `"warning" \| "success" \| "info"`  | —       | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
+| `size`              | `Size`                              | `"md"`  | Height and text size.                                                                                            |
+| `fullWidth`         | `boolean`                           | `false` | Fills the width.                                                                                                 |
+| `name`              | `string`                            | —       | Name in a form. The value sent is the `"HH:mm"` one.                                                             |
+| `messages`          | `Messages`                          | —       | Replaces the built-in strings, for translation.                                                                  |
+| `slotProps`         | `PartSlotProps<TimeFieldPart>`      | —       | Native attributes per inner part.                                                                                |
 
 `className` and `style` go to the root. `ref` and native attributes reach the input. `classNames` takes a class for each inner part, and `slotProps` its attributes.
 

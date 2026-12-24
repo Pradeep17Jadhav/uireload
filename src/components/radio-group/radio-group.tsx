@@ -103,6 +103,9 @@ export function RadioGroup(inProps: RadioGroupProps) {
     tone = "primary",
     name,
     helperText,
+    invalid = field?.invalid ?? false,
+    variant = "plain",
+    columns,
     clearable = false,
     classNames,
     messages,
@@ -348,6 +351,9 @@ export function RadioGroup(inProps: RadioGroupProps) {
       aria-describedby={rest["aria-describedby"] ?? helperId}
       aria-orientation={orientation}
       aria-required={required || undefined}
+      aria-invalid={invalid || undefined}
+      data-variant={variant === "plain" ? undefined : variant}
+      data-invalid={invalid ? "" : undefined}
       data-orientation={orientation}
       data-size={size}
       data-tone={tone}
@@ -370,6 +376,12 @@ export function RadioGroup(inProps: RadioGroupProps) {
       <div
         className={cx("uir-radio-group__options", classNames?.["options"])}
         ref={containerRef}
+        data-columns={columns === undefined ? undefined : ""}
+        style={
+          columns === undefined
+            ? undefined
+            : ({ "--uir-radio-columns": columns } as React.CSSProperties)
+        }
         onKeyDown={onKeyDown}
       >
         {options.map((option, index) => (
@@ -427,7 +439,8 @@ function Option({
   classNames,
 }: OptionProps) {
   // `aria-label` leaves the detail out of the name, so it is pointed at as the description.
-  const hasDetail = isRenderable(option.children);
+  const detail = option.description ?? option.children;
+  const hasDetail = isRenderable(detail);
   const detailId = `${id}-detail`;
   const name = option.textValue ?? (typeof option.label === "string" ? option.label : undefined);
 
@@ -468,6 +481,11 @@ function Option({
 
       <span className={cx("uir-radio-group__dot", classNames?.["dot"])} aria-hidden="true" />
 
+      {isRenderable(option.icon) ? (
+        <span className={cx("uir-radio-group__icon", classNames?.["icon"])} aria-hidden="true">
+          {option.icon}
+        </span>
+      ) : null}
       <label
         className={cx("uir-radio-group__option-label", classNames?.["option-label"])}
         htmlFor={id}
@@ -478,7 +496,7 @@ function Option({
             className={cx("uir-radio-group__option-detail", classNames?.["option-detail"])}
             id={detailId}
           >
-            {option.children}
+            {detail}
           </span>
         ) : null}
       </label>

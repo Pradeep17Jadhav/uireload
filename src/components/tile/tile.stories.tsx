@@ -10,6 +10,21 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "uireload/components/button";
 import { Text } from "uireload/components/text";
 import { Tile } from "uireload/components/tile";
+import { useState } from "react";
+
+const HILLS = (
+  <svg
+    viewBox="0 0 320 180"
+    role="img"
+    aria-label="Hills at sunset"
+    preserveAspectRatio="xMidYMid slice"
+    style={{ blockSize: "100%", display: "block", inlineSize: "100%" }}
+  >
+    <rect width="320" height="180" fill="var(--uir-warning-soft)" />
+    <circle cx="232" cy="72" r="28" fill="var(--uir-warning)" />
+    <path d="M0 140 90 70l70 60 50-34 110 70v14H0z" fill="var(--uir-primary)" />
+  </svg>
+);
 
 const meta = {
   title: "Components/Tile",
@@ -290,6 +305,41 @@ export const Bounded: Story = {
       </Tile>
     </div>
   ),
+};
+
+/** A picture up to the edges, over the text or beside it. */
+export const Media: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.5rem", inlineSize: "min(36rem, 85vw)" }}>
+      <Tile media={HILLS} footer="From €95 a night" style={{ maxInlineSize: "18rem" }}>
+        A cabin with a view
+      </Tile>
+      <Tile media={HILLS} mediaPosition="start" footer="From €95 a night">
+        A cabin with a view, two beds and a stove. Ten minutes from the lake.
+      </Tile>
+    </div>
+  ),
+};
+
+/** Tiles that are chosen by pressing them. */
+export const Selected: Story = {
+  render: function Selected() {
+    const [plan, setPlan] = useState("team");
+    return (
+      <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(3, 1fr)" }}>
+        {["Solo", "Team", "Company"].map((name) => (
+          <Tile
+            key={name}
+            interactive
+            selected={plan === name.toLowerCase()}
+            onClick={() => setPlan(name.toLowerCase())}
+          >
+            {name}
+          </Tile>
+        ))}
+      </div>
+    );
+  },
 };
 
 /** RTL and high contrast. */

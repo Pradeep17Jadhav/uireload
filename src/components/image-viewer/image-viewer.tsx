@@ -167,13 +167,12 @@ export const ImageViewer = forwardRef<HTMLDivElement, ImageViewerProps>(
     });
 
     /* The ones beside it are ready before they are asked for. */
+    const after = images[(index + 1) % count]?.src;
+    const before = images[(index - 1 + count) % count]?.src;
     useEffect(() => {
       if (!open || count < 2) return;
-      for (const at of [index + 1, index - 1]) {
-        const next = images[(at + count) % count];
-        if (next !== undefined) new Image().src = next.src;
-      }
-    }, [count, images, index, open]);
+      for (const src of [after, before]) if (src !== undefined) new Image().src = src;
+    }, [after, before, count, open]);
     useEffect(() => {
       if (!open) return;
       strip.current

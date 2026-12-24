@@ -83,6 +83,18 @@ Lines between the sections of a long form or settings page. The last one separat
 
 <Canvas of={DividerStories.FormSections} />
 
+### Lines
+
+`variant` draws the line solid, dashed or dotted.
+
+<Canvas of={DividerStories.Lines} />
+
+### Label align
+
+`labelAlign` puts the label at the start or the end, as the heading of a section.
+
+<Canvas of={DividerStories.LabelAlign} />
+
 ## Props
 
 <ArgTypes of={DividerStories} />
@@ -98,7 +110,7 @@ Every styled part has a stable class and a matching `classNames` key. Classes pa
 - `root` — `.uir-divider` — the rule element.
 - `label` — `.uir-divider__label` — the text inside a labelled rule.
 
-State is exposed as `data-orientation`, `data-weight` and `data-labelled` (when a `label` is present) attributes.
+State is exposed as `data-label-align`, `data-labelled`, `data-orientation`, `data-variant`, `data-weight`, `label`.
 
 ```css
 .uir-divider              the root; data-orientation, data-weight,

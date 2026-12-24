@@ -68,6 +68,8 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
     tone = "neutral",
     size = "md",
     variant = "filled",
+    shape = "pill",
+    selected,
     icon,
     dot = false,
     pulse = false,
@@ -101,6 +103,8 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
     "data-tone": tone,
     "data-size": size,
     "data-variant": variant,
+    "data-shape": shape,
+    "data-selected": intent === "button" && selected ? "" : undefined,
     "data-disabled": disabled ? "" : undefined,
   };
 
@@ -218,6 +222,7 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
         style={style}
         {...data}
         aria-label={buttonLabel}
+        aria-pressed={selected}
         disabled={disabled}
         /*
          * Passed straight through rather than composed.

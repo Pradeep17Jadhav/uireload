@@ -225,33 +225,33 @@ export const Wizard = forwardRef<HTMLFormElement, WizardProps>(function Wizard(i
                 hidden={!current}
                 className={cx("uir-wizard__panel", classNames?.panel)}
               >
-                <div
-                  ref={current ? headingRef : undefined}
-                  tabIndex={-1}
-                  className={cx(
-                    "uir-wizard__heading",
-                    hideHeading && "uir-visually-hidden",
-                    classNames?.heading
-                  )}
-                >
-                  <Text
-                    as={titleAs}
-                    variant="h3"
-                    id={`${baseId}-${index}`}
-                    className={cx("uir-wizard__title", classNames?.title)}
+                {/* Hidden by what is around it: a hidden element shows itself while it has the focus. */}
+                <div className={hideHeading ? "uir-visually-hidden" : undefined}>
+                  {" "}
+                  <div
+                    ref={current ? headingRef : undefined}
+                    tabIndex={-1}
+                    className={cx("uir-wizard__heading", classNames?.heading)}
                   >
-                    {item.label}
-                  </Text>
-                  {isRenderable(item.description) ? (
                     <Text
-                      as="div"
-                      tone="muted"
-                      className={cx("uir-wizard__description", classNames?.description)}
+                      as={titleAs}
+                      variant="h3"
+                      id={`${baseId}-${index}`}
+                      className={cx("uir-wizard__title", classNames?.title)}
                     >
-                      {item.description}
+                      {item.label}
                     </Text>
-                  ) : null}
-                </div>
+                    {isRenderable(item.description) ? (
+                      <Text
+                        as="div"
+                        tone="muted"
+                        className={cx("uir-wizard__description", classNames?.description)}
+                      >
+                        {item.description}
+                      </Text>
+                    ) : null}
+                  </div>
+                </div>{" "}
                 <div className={cx("uir-wizard__content", classNames?.content)}>{item.content}</div>
               </div>
             );

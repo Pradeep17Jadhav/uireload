@@ -15,7 +15,7 @@ import type { Tone } from "../../foundations";
 export type SpinnerSize = "sm" | "md" | "lg";
 
 /** Inner parts of a spinner, for `classNames`: each takes a class next to the stable `uir-spinner__<part>` one. */
-export type SpinnerPart = "root" | "arc" | "track";
+export type SpinnerPart = "root" | "arc" | "track" | "mark";
 
 export interface SpinnerOwnProps {
   /**
@@ -28,6 +28,9 @@ export interface SpinnerOwnProps {
    * @default "md"
    */
   size?: SpinnerSize | number | (string & {}) | undefined;
+
+  /** What moves. `dots` suits "someone is typing", and `bars` sound or a live feed. @default "ring" */
+  variant?: "ring" | "dots" | "bars" | undefined;
 
   /**
    * What is loading, for assistive technology.

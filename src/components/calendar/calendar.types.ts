@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import type { CalendarMark } from "../../internal/calendar-panel";
 import type { Messages } from "../../i18n";
+import type { Size } from "../../types";
 
 export type { CalendarMark, CalendarMarkDate } from "../../internal/calendar-panel";
 
@@ -35,6 +36,18 @@ export interface CalendarOwnProps {
   defaultRange?: CalendarRange | null | undefined;
   /** Called with a period once both of its ends are chosen. */
   onRangeChange?: ((range: CalendarRange) => void) | undefined;
+
+  /** What the length of a `range` counts. With `nights` the last day is not used, so it may be a day that `shouldDisableDate` turns off, as at a hotel. @default "days" */
+  rangeUnit?: "days" | "nights" | undefined;
+
+  /** Shortest `range`, in days or, with `rangeUnit`, in nights. */
+  minDays?: number | undefined;
+
+  /** Longest `range`, in days or, with `rangeUnit`, in nights. */
+  maxDays?: number | undefined;
+
+  /** Lets a `range` go over days that `shouldDisableDate` turns off. @default true */
+  allowDisabledInside?: boolean | undefined;
   /** Days that mean something, such as holidays, with a dot or a colour. */
   marks?: readonly CalendarMark[] | undefined;
   /** Writes what the marks mean under the days. @default true */
@@ -45,12 +58,21 @@ export interface CalendarOwnProps {
    * @default "compact"
    */
   layout?: "compact" | "board" | undefined;
+
+  /** Size of the days with `compact`. @default "md" */
+  size?: Size | undefined;
   /** Draws something under the number of a day, such as its total. The day is `YYYY-MM-DD`. */
   renderDay?: ((date: string) => ReactNode) | undefined;
   /** Adds a column after the days for something about each week, such as its total. */
   renderWeek?: ((week: CalendarRange) => ReactNode) | undefined;
   /** The heading of that column. @default "Week" */
   weekLabel?: string | undefined;
+
+  /** Writes the number of each week before its days. @default false */
+  showWeekNumbers?: boolean | undefined;
+
+  /** Adds a button that goes back to the month of today. @default false */
+  showToday?: boolean | undefined;
   /** Called when another month comes into view, with its first day. */
   onMonthChange?: ((month: string) => void) | undefined;
   /** Months side by side. @default 1 */

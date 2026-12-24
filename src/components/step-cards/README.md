@@ -23,13 +23,14 @@ A secondary component: built on `List`, `Tile` and `Text`.
 
 ## Props
 
-| Prop      | Type                       | Default     | Notes                                                                     |
-| --------- | -------------------------- | ----------- | ------------------------------------------------------------------------- |
-| `items`   | `readonly StepCardsItem[]` | required    | The steps, in order.                                                      |
-| `columns` | `1 \| 2 \| 3 \| 4`         | `3`         | The most columns to show.                                                 |
-| `start`   | `number`                   | `1`         | The first step's number, for a sequence that continues from another list. |
-| `tone`    | `Tone`                     | `"primary"` | Colour of the numbers.                                                    |
-| `titleAs` | `ElementType`              | `"h3"`      | The titles' element.                                                      |
+| Prop        | Type                               | Default     | Notes                                                                     |
+| ----------- | ---------------------------------- | ----------- | ------------------------------------------------------------------------- |
+| `items`     | `readonly StepCardsItem[]`         | required    | The steps, in order.                                                      |
+| `columns`   | `1 \| 2 \| 3 \| 4`                 | `3`         | The most columns to show.                                                 |
+| `start`     | `number`                           | `1`         | The first step's number, for a sequence that continues from another list. |
+| `tone`      | `Tone`                             | `"primary"` | Colour of the numbers.                                                    |
+| `elevation` | `"flat" \| "raised" \| "floating"` | `"flat"`    | How far the card seems to be above the page.                              |
+| `titleAs`   | `ElementType`                      | `"h3"`      | The titles' element.                                                      |
 
 `className`, `classNames`, `style`, `ref` and native attributes reach the root.
 

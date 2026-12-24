@@ -198,6 +198,58 @@ export const InTableFooter: Story = {
   },
 };
 
+/** Plain and outlined, with rounded, round and square corners. */
+export const Looks: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      {(["rounded", "pill", "square"] as const).map((shape) => (
+        <Pagination
+          key={shape}
+          aria-label={shape}
+          variant="outlined"
+          shape={shape}
+          page={3}
+          pageCount={9}
+        />
+      ))}
+    </div>
+  ),
+};
+
+/** `totalItems` with `pageSize` says what is on the page, and `showJump` adds a field for a page number. */
+export const RangeAndJump: Story = {
+  render: function RangeAndJump() {
+    const [page, setPage] = useState(1);
+    return (
+      <Pagination
+        page={page}
+        onPageChange={setPage}
+        pageCount={54}
+        pageSize={20}
+        totalItems={1073}
+        showJump
+      />
+    );
+  },
+};
+
+/** Only the position between the arrows, for a phone. */
+export const Compact: Story = {
+  render: function Compact() {
+    const [page, setPage] = useState(2);
+    return (
+      <Pagination
+        layout="compact"
+        showEdges={false}
+        variant="outlined"
+        page={page}
+        onPageChange={setPage}
+        pageCount={12}
+      />
+    );
+  },
+};
+
 /** RTL and high contrast. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

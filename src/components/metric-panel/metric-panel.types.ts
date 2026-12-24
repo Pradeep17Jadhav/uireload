@@ -59,6 +59,9 @@ export interface MetricPanelOwnProps {
   variant?: Variant | undefined;
   /** Colour of the panel when `soft` or `solid`. @default "primary" */
   tone?: Tone | undefined;
+
+  /** How far the card seems to be above the page. @default "flat" */
+  elevation?: "flat" | "raised" | "floating" | undefined;
   /** Size of the figure and the space around it. @default "md" */
   size?: Size | undefined;
   /** The label's element. Pick the rank that fits the page outline. @default "h3" */

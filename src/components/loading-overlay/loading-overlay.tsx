@@ -4,7 +4,6 @@ import { forwardRef, useEffect, useRef, useState, type ReactNode } from "react";
 import { announce } from "../../announce";
 import {
   composeRefs,
-  cx,
   isRenderable,
   partProps,
   Portal,
@@ -214,10 +213,10 @@ export const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
           ) : null}
           {onCancel === undefined ? null : (
             <Button
+              {...partProps("cancel", "uir-loading-overlay__cancel", classNames, slotProps)}
               variant="outline"
               tone="neutral"
               size="sm"
-              className={cx("uir-loading-overlay__cancel", classNames?.cancel)}
               onClick={onCancel}
             >
               {cancelLabel ?? t("confirmDialog.cancel")}

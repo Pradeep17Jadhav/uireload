@@ -35,10 +35,18 @@ export interface ColorPickerOwnProps {
   value?: string | null | undefined;
   /** The colour it starts with. @default null */
   defaultValue?: string | null | undefined;
-  /** Called with the new colour, also while a thumb is dragged. */
+  /** Called with the new colour, also while a thumb is dragged: once in every `changeDelay`. */
   onValueChange?: ((value: string | null) => void) | undefined;
   /** Called once a drag, a key press or typing has settled on a colour. The place to save it. */
   onValueCommit?: ((value: string | null) => void) | undefined;
+  /**
+   * The least time between two calls of `onValueChange` during a drag, in milliseconds. The picker itself
+   * follows the pointer at once. Raise it when the page is slow to take a new colour. `0` reports every
+   * step. The colour a drag ends on is always reported, at once.
+   *
+   * @default 100
+   */
+  changeDelay?: number | undefined;
   /** Lets people choose how see-through the colour is. @default false */
   alpha?: boolean | undefined;
   /** Colours to choose from with one press. */

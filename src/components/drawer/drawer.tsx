@@ -76,6 +76,8 @@ export function Drawer(inProps: DrawerProps) {
     placement = "inline-start",
     modal = false,
     size,
+    floating = false,
+    backdrop = "dim",
     title,
     handle,
     showClose = true,
@@ -271,6 +273,7 @@ export function Drawer(inProps: DrawerProps) {
             <div
               ref={backdropRef}
               data-transition={transition}
+              data-backdrop={backdrop === "dim" ? undefined : backdrop}
               data-closing={closing ? "" : undefined}
               className={cx("uir-drawer__backdrop", classNames?.["backdrop"])}
               onClick={onBackdropClick}
@@ -310,6 +313,7 @@ export function Drawer(inProps: DrawerProps) {
                 : { transform: `translateY(${dragOffset * sign}px)`, transition: "none" }),
             }}
             data-placement={placement}
+            data-floating={floating ? "" : undefined}
             data-transition={transition}
             data-closing={closing ? "" : undefined}
             aria-hidden={closing ? true : rest["aria-hidden"]}

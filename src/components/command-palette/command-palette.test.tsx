@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -162,5 +162,43 @@ describe("CommandPalette", () => {
     rerender(<CommandPalette items={bound} bindShortcuts />);
     fireEvent.keyDown(document.body, { key: "s", ctrlKey: true });
     expect(run).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("CommandPalette: keys of the page", () => {
+  const press = (key: string): KeyboardEvent => {
+    const event = new KeyboardEvent("keydown", {
+      key,
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    act(() => void document.body.dispatchEvent(event));
+    return event;
+  };
+
+  it("leaves a shortcut to the browser when its item has nothing to do", () => {
+    const onSelect = vi.fn();
+    render(
+      <CommandPalette
+        bindShortcuts
+        items={[
+          { id: "a", label: "A", shortcut: "mod+j", items: [{ id: "b", label: "B" }] },
+          { id: "c", label: "C", shortcut: "mod+i", onSelect },
+        ]}
+      />
+    );
+    expect(press("j").defaultPrevented).toBe(false);
+    expect(press("i").defaultPrevented).toBe(true);
+    expect(onSelect).toHaveBeenCalledOnce();
+  });
+
+  it("opens with the key of hotkey, and with none for null", () => {
+    const { rerender } = render(<CommandPalette items={[]} hotkey={null} />);
+    press("k");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    rerender(<CommandPalette items={[]} hotkey="mod+p" />);
+    press("p");
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 });

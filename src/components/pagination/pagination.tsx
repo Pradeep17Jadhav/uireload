@@ -9,8 +9,8 @@
  * user has pressed something and been told nothing.
  */
 
-import { forwardRef, useMemo } from "react";
-import { composeHandlers, cx, useDefaultProps, useTranslator } from "../../internal";
+import { forwardRef, Fragment, useMemo } from "react";
+import { cx, useDefaultProps, useLocale, useTranslator } from "../../internal";
 import { formatMessage } from "../../i18n";
 
 /*
@@ -53,6 +53,13 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       onPageChange,
       siblingCount = "auto",
       showEdges = true,
+      layout = "numbers",
+      variant = "plain",
+      shape = "rounded",
+      totalItems,
+      pageSize,
+      showJump = false,
+      getPageHref,
       announcePosition = true,
       pageLabel,
       previousLabel,
@@ -67,7 +74,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       style,
       ...rest
     } = props;
+    const locale = useLocale(undefined);
     const t = useTranslator(messages);
+    const compact = layout === "compact";
 
     const noun = pageLabel ?? t("common.page");
     const prevName = previousLabel ?? t("common.previousPage");
@@ -117,22 +126,52 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
      */
     if (last < 1) return null;
 
-    const item = (
-      <button
-        key="edge"
-        type="button"
-        className={cx("uir-pagination__control", classNames?.["control"])}
-        aria-label={firstName}
-        disabled={disabled || current === 0}
-        onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(() => go(0), undefined)}
-      >
-        <span
-          className={cx("uir-pagination__chevron", classNames?.["chevron"])}
-          data-direction="first"
-          aria-hidden="true"
-        />
-      </button>
+    /** A button, or a link when the pages have addresses. */
+    const step = (
+      target: number,
+      name: string,
+      part: "control" | "page",
+      content: React.ReactNode
+    ): React.ReactNode => {
+      const here = part === "page" && target === current;
+      const off =
+        disabled || target < 0 || target > last || (part === "control" && target === current);
+      const shared = {
+        className: cx(`uir-pagination__${part}`, classNames?.[part]),
+        "aria-label": name,
+        "aria-current": here ? ("page" as const) : undefined,
+        "data-current": here ? "" : undefined,
+      };
+      if (getPageHref !== undefined && !off) {
+        return (
+          <a
+            {...shared}
+            href={getPageHref(target)}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || onPageChange === undefined)
+                return;
+              event.preventDefault();
+              go(target);
+            }}
+          >
+            {content}
+          </a>
+        );
+      }
+      return (
+        <button {...shared} type="button" disabled={off} onClick={() => go(target)}>
+          {content}
+        </button>
+      );
+    };
+    const arrow = (direction: "first" | "prev" | "next" | "last") => (
+      <span
+        className={cx("uir-pagination__chevron", classNames?.["chevron"])}
+        data-direction={direction}
+        aria-hidden="true"
+      />
     );
+    const number = (value: number): string => value.toLocaleString(locale);
 
     return (
       <nav
@@ -150,120 +189,67 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         className={cx("uir-pagination", classNames?.root, className)}
         style={style}
         data-size={size}
+        data-variant={variant === "plain" ? undefined : variant}
+        data-shape={shape === "rounded" ? undefined : shape}
         data-disabled={disabled ? "" : undefined}
       >
-        {showEdges ? item : null}
-
-        {showEdges ? (
-          <button
-            type="button"
-            className={cx("uir-pagination__control", classNames?.["control"])}
-            aria-label={prevName}
-            disabled={disabled || current === 0}
-            onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(
-              () => go(current - 1),
-              undefined
-            )}
-          >
-            <span
-              className={cx("uir-pagination__chevron", classNames?.["chevron"])}
-              data-direction="prev"
-              aria-hidden="true"
-            />
-          </button>
+        {totalItems !== undefined && pageSize !== undefined && totalItems > 0 ? (
+          <span className={cx("uir-pagination__range", classNames?.["range"])}>
+            {t("dataTable.range", {
+              from: number(current * pageSize + 1),
+              to: number(Math.min((current + 1) * pageSize, totalItems)),
+              total: number(totalItems),
+            })}
+          </span>
         ) : null}
-
-        {slots.map((slot) =>
-          slot === GAP_START || slot === GAP_END ? (
-            /*
-             * The gap.
-             *
-             * `aria-hidden`, because it carries no information a screen reader can use: the gap is a
-             * visual compression of a range, and announcing "ellipsis" is announcing a piece of CSS.
-             */
-            <span
-              /*
-               * Each gap has its own key. Both used to share `key="gap"`, and React then reused stale
-               * gap nodes across page changes, so ellipses piled up ("1 … … 2 … 20").
-               */
-              key={slot}
-              className={cx("uir-pagination__gap", classNames?.["gap"])}
-              aria-hidden="true"
-            >
-              …
-            </span>
-          ) : (
-            <button
-              key={slot}
-              type="button"
-              className={cx("uir-pagination__page", classNames?.["page"])}
-              /*
-               * `aria-current="page"`, not `aria-pressed`.
-               *
-               * The current page is a position, not a toggle the user pressed. `aria-pressed` tells a
-               * screen reader "this button is on", which is a claim about the control; `aria-current`
-               * says "this is where you are", which is a claim about the collection — and it is the one
-               * a user moving through pages needs.
-               */
-              aria-current={slot === current ? "page" : undefined}
-              aria-label={`${noun} ${slot + 1}`}
-              disabled={disabled}
-              data-current={slot === current ? "" : undefined}
-              onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(
-                () => go(slot),
-                undefined
-              )}
-            >
-              {slot + 1}
-            </button>
+        {showEdges ? step(0, firstName, "control", arrow("first")) : null}
+        {showEdges || compact ? step(current - 1, prevName, "control", arrow("prev")) : null}
+        {compact ? (
+          <span
+            className={cx("uir-pagination__current", classNames?.["current"])}
+            aria-hidden={announcePosition || undefined}
+          >
+            {formatMessage(`{current} ${t("common.of")}`, {
+              current: number(current + 1),
+              total: number(last + 1),
+            })}
+          </span>
+        ) : (
+          slots.map((slot) =>
+            slot === GAP_START || slot === GAP_END ? (
+              <span
+                key={slot}
+                className={cx("uir-pagination__gap", classNames?.["gap"])}
+                aria-hidden="true"
+              >
+                …
+              </span>
+            ) : (
+              <Fragment key={slot}>{step(slot, `${noun} ${slot + 1}`, "page", slot + 1)}</Fragment>
+            )
           )
         )}
-
-        {showEdges ? (
-          <button
-            type="button"
-            className={cx("uir-pagination__control", classNames?.["control"])}
-            aria-label={nextName}
-            disabled={disabled || current === last}
-            onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(
-              () => go(current + 1),
-              undefined
-            )}
-          >
-            <span
-              className={cx("uir-pagination__chevron", classNames?.["chevron"])}
-              data-direction="next"
-              aria-hidden="true"
+        {showEdges || compact ? step(current + 1, nextName, "control", arrow("next")) : null}
+        {showEdges ? step(last, lastName, "control", arrow("last")) : null}
+        {showJump ? (
+          <label className={cx("uir-pagination__jump", classNames?.["jump"])}>
+            <span>{t("pagination.goTo")}</span>
+            <input
+              key={current}
+              type="text"
+              inputMode="numeric"
+              className="uir-pagination__input"
+              disabled={disabled}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter") return;
+                event.preventDefault();
+                const wanted = Number.parseInt(event.currentTarget.value, 10);
+                event.currentTarget.value = "";
+                if (!Number.isNaN(wanted)) go(Math.min(Math.max(wanted - 1, 0), last));
+              }}
             />
-          </button>
+          </label>
         ) : null}
-
-        {showEdges ? (
-          <button
-            type="button"
-            className={cx("uir-pagination__control", classNames?.["control"])}
-            aria-label={lastName}
-            disabled={disabled || current === last}
-            onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(
-              () => go(last),
-              undefined
-            )}
-          >
-            <span
-              className={cx("uir-pagination__chevron", classNames?.["chevron"])}
-              data-direction="last"
-              aria-hidden="true"
-            />
-          </button>
-        ) : null}
-
-        {/*
-        The status region.
-       *
-        Always present, never conditionally rendered — a live region that appears with its content is
-        the same failure `Snackbar` documents. `aria-live="polite"`, because a page change is
-        announced after whatever the user is currently reading rather than cutting it off.
-       */}
         {announcePosition ? (
           <span
             className={cx("uir-pagination__status", classNames?.["status"])}

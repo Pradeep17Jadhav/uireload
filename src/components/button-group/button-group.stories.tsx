@@ -89,6 +89,27 @@ export const ApartAndFullWidth: Story = {
 /** Disabled as a whole. */
 export const Disabled: Story = { args: { disabled: true } };
 
+/** `shape` changes the corners of the group, or of each button when they stand apart. */
+export const Shapes: Story = {
+  render: () => (
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      <ButtonGroup shape="pill" label="View">
+        <Button>Day</Button>
+        <Button>Week</Button>
+        <Button>Month</Button>
+      </ButtonGroup>
+      <ButtonGroup shape="pill" attached={false} label="Actions">
+        <Button>Share</Button>
+        <Button>Export</Button>
+      </ButtonGroup>
+      <ButtonGroup shape="square" label="Order">
+        <Button>First</Button>
+        <Button>Last</Button>
+      </ButtonGroup>
+    </div>
+  ),
+};
+
 /** Right to left in the high contrast scheme. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

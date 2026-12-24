@@ -21,7 +21,13 @@
  */
 
 import { forwardRef, useEffect, useId, useMemo, useRef, useState } from "react";
-import { composeHandlers, cx, useControllableState, useDefaultProps } from "../../internal";
+import {
+  composeHandlers,
+  cx,
+  isRenderable,
+  useControllableState,
+  useDefaultProps,
+} from "../../internal";
 
 import type { AccordionItem, AccordionProps } from "./accordion.types";
 
@@ -57,6 +63,8 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
       headingLevel = 3,
       variant = "outlined",
       size = "md",
+      indicator = "chevron",
+      indicatorPosition = "end",
       lazy = false,
       disabled = false,
       classNames,
@@ -195,6 +203,8 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
         data-selection-mode={selectionMode}
         data-size={size}
         data-variant={variant}
+        data-indicator={indicator === "chevron" ? undefined : indicator}
+        data-indicator-position={indicatorPosition === "end" ? undefined : indicatorPosition}
         onClick={(event) => {
           if (headerClick.current !== event.nativeEvent) onClick?.(event);
         }}
@@ -227,8 +237,9 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
               data-disabled={itemDisabled ? "" : undefined}
               data-tone={item.tone}
             >
-              <Heading className={cx("uir-accordion__heading", classNames?.["heading"])}>
-                {/*
+              <div className="uir-accordion__row">
+                <Heading className={cx("uir-accordion__heading", classNames?.["heading"])}>
+                  {/*
                 The button is the *only* thing inside the heading element.
 
                 The pattern says so explicitly, and it is what keeps the heading's accessible name equal
@@ -236,38 +247,59 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
                 make the heading read as "Title Collapse", which is a different label from the one the
                 button announces.
               */}
-                <button
-                  type="button"
-                  id={triggerId}
-                  className={cx("uir-accordion__trigger", classNames?.["trigger"])}
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  aria-disabled={cannotCollapse || undefined}
-                  disabled={itemDisabled}
-                  data-expanded={isOpen ? "" : undefined}
-                  onClick={(event) => {
-                    composeHandlers(
-                      () => toggle(item),
-                      onClick as ((event: { defaultPrevented: boolean }) => void) | undefined
-                    )(event);
+                  <button
+                    type="button"
+                    id={triggerId}
+                    className={cx("uir-accordion__trigger", classNames?.["trigger"])}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    aria-disabled={cannotCollapse || undefined}
+                    disabled={itemDisabled}
+                    data-expanded={isOpen ? "" : undefined}
+                    onClick={(event) => {
+                      composeHandlers(
+                        () => toggle(item),
+                        onClick as ((event: { defaultPrevented: boolean }) => void) | undefined
+                      )(event);
 
-                    headerClick.current = event.nativeEvent;
-                  }}
-                >
-                  <span className={cx("uir-accordion__title", classNames?.["title"])}>
-                    {item.title}
-                  </span>
-                  {/*
+                      headerClick.current = event.nativeEvent;
+                    }}
+                  >
+                    {isRenderable(item.icon) ? (
+                      <span
+                        className={cx("uir-accordion__start", classNames?.["start"])}
+                        aria-hidden="true"
+                      >
+                        {item.icon}
+                      </span>
+                    ) : null}
+                    <span className={cx("uir-accordion__title", classNames?.["title"])}>
+                      {item.title}
+                      {isRenderable(item.description) ? (
+                        <span
+                          className={cx("uir-accordion__description", classNames?.["description"])}
+                        >
+                          {item.description}
+                        </span>
+                      ) : null}
+                    </span>
+                    {/*
                   A CSS-drawn chevron, matching how every other disclosure affordance in the library is
                   drawn: no icon import, no `sx`, and `aria-hidden` because "collapsed" is already carried
                   by `aria-expanded` and saying it twice is noise.
                 */}
-                  <span
-                    className={cx("uir-accordion__icon", classNames?.["icon"])}
-                    aria-hidden="true"
-                  />
-                </button>
-              </Heading>
+                    <span
+                      className={cx("uir-accordion__icon", classNames?.["icon"])}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </Heading>
+                {isRenderable(item.actions) ? (
+                  <div className={cx("uir-accordion__actions", classNames?.["actions"])}>
+                    {item.actions}
+                  </div>
+                ) : null}
+              </div>
 
               <div
                 id={panelId}

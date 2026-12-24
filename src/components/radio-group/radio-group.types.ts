@@ -25,6 +25,10 @@ export interface RadioOption {
 
   /** What the user reads. */
   label: ReactNode;
+  /** An icon or a small picture before the label. Decorative. */
+  icon?: ReactNode | undefined;
+  /** A second line under the label. */
+  description?: ReactNode | undefined;
 
   /**
    * Not selectable.
@@ -42,7 +46,7 @@ export interface RadioOption {
    */
   textValue?: string | undefined;
 
-  /** Rendered after the label, inside the row. Decorative by default; see `textValue`. */
+  /** The older way to write a `description`. */
   children?: ReactNode | undefined;
 }
 
@@ -56,7 +60,8 @@ export type RadioGroupPart =
   | "option"
   | "option-detail"
   | "option-label"
-  | "options";
+  | "options"
+  | "icon";
 
 export interface RadioGroupOwnProps {
   /**
@@ -118,6 +123,12 @@ export interface RadioGroupOwnProps {
    */
   orientation?: "horizontal" | "vertical" | undefined;
 
+  /** `card` frames each option and can be pressed anywhere, for plans and addresses. `chip` is small pills, for sizes and time slots. @default "plain" */
+  variant?: "plain" | "card" | "chip" | undefined;
+
+  /** Most options beside each other, all as wide as each other. There are fewer on a narrow screen. */
+  columns?: number | undefined;
+
   /** Size, applied to every option. @default "md" */
   size?: Size | undefined;
 
@@ -137,6 +148,9 @@ export interface RadioGroupOwnProps {
    * The same contract as `Textbox`'s `helperText`: it exists to be announced, not merely rendered.
    */
   helperText?: ReactNode | undefined;
+
+  /** Marks the group as wrong, and `helperText` as the reason. @default false */
+  invalid?: boolean | undefined;
 
   /**
    * Whether the selection can be cleared by selecting the already-selected option.

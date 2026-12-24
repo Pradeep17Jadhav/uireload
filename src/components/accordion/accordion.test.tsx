@@ -622,3 +622,31 @@ describe("Accordion: events and lazy panels", () => {
     expect(seen.length).toBeGreaterThan(0);
   });
 });
+
+describe("Accordion: actions", () => {
+  it("keeps the actions out of the button and out of its name", async () => {
+    const edit = vi.fn();
+    const onExpandedChange = vi.fn();
+    render(
+      <Accordion
+        onExpandedChange={onExpandedChange}
+        items={[
+          {
+            id: "a",
+            title: "Address",
+            description: "12 Hill Road",
+            icon: <svg />,
+            actions: <button onClick={edit}>Edit</button>,
+            children: "Text",
+          },
+        ]}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Edit" }));
+    expect(edit).toHaveBeenCalledOnce();
+    expect(onExpandedChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("heading")).not.toHaveTextContent("Edit");
+    await userEvent.click(screen.getByRole("button", { name: /Address/ }));
+    expect(onExpandedChange).toHaveBeenCalledExactlyOnceWith("a");
+  });
+});

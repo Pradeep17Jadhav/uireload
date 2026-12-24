@@ -48,6 +48,7 @@ export const SplitButton = forwardRef<HTMLButtonElement, SplitButtonProps>(
       variant = "outline",
       tone = "neutral",
       size = "md",
+      shape,
       disabled = false,
       menuDisabled = false,
       loading = false,
@@ -96,6 +97,7 @@ export const SplitButton = forwardRef<HTMLButtonElement, SplitButtonProps>(
           variant={variant}
           tone={tone}
           size={size}
+          shape={shape}
           fullWidth={fullWidth}
           className={cx("uir-split-button", classNames?.root, className)}
           style={style}

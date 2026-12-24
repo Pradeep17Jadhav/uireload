@@ -123,3 +123,6 @@ export const Groups: Story = {
   ...Default,
   args: { id: "city", label: "City", options: PLACES, helperText: "Where you live" },
 };
+
+/** `highlightMatches` marks what was typed in each option. Type "an". */
+export const HighlightMatches: Story = { args: { highlightMatches: true } };

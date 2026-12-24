@@ -15,6 +15,17 @@ const NAMED = [
   { ...PRESETS[2]!, id: "two-weeks" },
 ];
 
+const DAY = 86_400_000;
+const priceOf = (date: string): number => (new Date(date).getUTCDay() % 6 === 0 ? 140 : 95);
+/** Every night of a stay, without the day of leaving. */
+const totalOf = ({ start, end }: { start: string; end: string }): number => {
+  let sum = 0;
+  for (let at = Date.parse(start); at < Date.parse(end); at += DAY) {
+    sum += priceOf(new Date(at).toISOString());
+  }
+  return sum;
+};
+
 const meta = {
   title: "Components/DateRangeField",
   component: DateRangeField,
@@ -81,6 +92,23 @@ export const SizesAndStates: Story = {
       <DateRangeField {...args} label="Disabled" disabled />
     </div>
   ),
+};
+
+/** A stay: prices under the days, booked days that can still be the day of leaving, the number of nights and the total. */
+export const HotelBooking: Story = {
+  args: {
+    label: "Your stay",
+    startLabel: "Arrival",
+    endLabel: "Departure",
+    defaultValue: { start: "2026-03-06", end: "2026-03-10" },
+    rangeUnit: "nights",
+    minDays: 2,
+    maxDays: 14,
+    showLength: true,
+    shouldDisableDate: (date) => date >= "2026-03-14" && date <= "2026-03-17",
+    renderDay: (date) => `€${priceOf(date)}`,
+    footer: (range) => (range === null ? null : <strong>{`€${totalOf(range)} in total`}</strong>),
+  },
 };
 
 /** Right to left in the high contrast scheme. */

@@ -77,7 +77,16 @@ export function isOptionGroup(item: SelectItem): item is SelectOptionGroup {
 
 /** The parts `classNames` and `slotProps` can address. */
 export type SelectPart =
-  "root" | "label" | "trigger" | "value" | "helper" | "popup" | "listbox" | "option";
+  | "root"
+  | "label"
+  | "trigger"
+  | "value"
+  | "helper"
+  | "popup"
+  | "listbox"
+  | "option"
+  | "clear"
+  | "select-all";
 
 /** Single selection: one value, a string. */
 export interface SelectSingleProps {
@@ -132,6 +141,15 @@ export interface SelectOwnProps {
 
   /** Text shown when no option is selected. Also the accessible name of the listbox. @default "Select an option" */
   placeholder?: string | undefined;
+
+  /** Adds a button that empties the field while something is chosen. Backspace and Delete do the same. @default false */
+  clearable?: boolean | undefined;
+
+  /** Shows a spinner in place of the arrow, and "Loading" in the list while there are no options. @default false */
+  loading?: boolean | undefined;
+
+  /** With `multiple`, a button above the options that chooses all, or none. Ctrl+A does the same. @default false */
+  showSelectAll?: boolean | undefined;
 
   /**
    * Announced description, wired to `aria-describedby`.

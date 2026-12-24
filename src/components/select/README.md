@@ -30,6 +30,9 @@ the selection; `Home` / `End` move to the first and last option; and typing sele
 | `popupClassName`                  | `string`                                    | —                    | On the popup surface.                                                                                            |
 | `classNames` / `slotProps`        | per part                                    | —                    | Parts: root, label, trigger, value, helper, popup, listbox, option.                                              |
 | `placeholder`                     | `string`                                    | `"Select an option"` | Shown when nothing matches.                                                                                      |
+| `clearable`                       | `boolean`                                   | `false`              | Adds a button that empties the field while something is chosen. Backspace and Delete do the same.                |
+| `loading`                         | `boolean`                                   | `false`              | Shows a spinner in place of the arrow, and "Loading" in the list while there are no options.                     |
+| `showSelectAll`                   | `boolean`                                   | `false`              | With `multiple`, a button above the options that chooses all, or none. Ctrl+A does the same.                     |
 | `helperText`                      | `ReactNode`                                 | —                    | Announced via `aria-describedby`.                                                                                |
 | `size`                            | `"sm" \| "md" \| "lg"`                      | `"md"`               | Shared ladder.                                                                                                   |
 | `variant`                         | `"ghost" \| "outline" \| "soft" \| "solid"` | `"outline"`          | Box emphasis.                                                                                                    |
@@ -135,7 +138,7 @@ Not implemented, and recorded rather than approximated: `PageUp`/`PageDown` (UI5
 ## CSS contract
 
 ```
-.uir-select                  the root; data-size, data-variant, data-tone, data-empty
+.uir-select                  the root; data-size, data-variant, data-tone, data-empty, data-clearable, data-loading
 .uir-select__label           <label for>; carries the id that aria-labelledby points at
 .uir-select__trigger         the <button>; aria-haspopup="listbox", aria-expanded
 .uir-select__value           the selected label or the placeholder; absorbs the ellipsis
@@ -148,6 +151,8 @@ Not implemented, and recorded rather than approximated: `PageUp`/`PageDown` (UI5
 .uir-select__group-label     aria-hidden; the group's name comes from the role
 .uir-select__option          role="option"; data-active, data-selected, data-disabled
 .uir-select__option-label    the label plus the optional detail
+.uir-select__clear
+.uir-select__all
 ```
 
 State attributes on the root: `data-size`, `data-status`, `data-variant`, `data-tone`, `data-invalid`,

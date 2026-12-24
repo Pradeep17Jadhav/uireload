@@ -16,7 +16,7 @@ import type { Messages } from "../../i18n";
 export type LoaderSize = "sm" | "md" | "lg";
 
 /** Inner parts of a loader, for `classNames`: each takes a class next to the stable `uir-loader__<part>` one. */
-export type LoaderPart = "root" | "fill" | "track" | "value";
+export type LoaderPart = "root" | "fill" | "track" | "value" | "buffer";
 
 export interface LoaderOwnProps {
   /**
@@ -41,6 +41,9 @@ export interface LoaderOwnProps {
    * @default 100
    */
   max?: number | undefined;
+
+  /** How much is ready ahead of `value`, on the same scale: the loaded part of a video, or the files that wait. */
+  buffer?: number | undefined;
 
   /**
    * What is loading, for assistive technology.
@@ -77,6 +80,12 @@ export interface LoaderOwnProps {
    * @default "md"
    */
   size?: LoaderSize | undefined;
+
+  /** Cuts the bar into this many equal parts, for a task with a known number of steps. */
+  segments?: number | undefined;
+
+  /** Moving stripes on the filled part, for work that goes on while the number stands still. @default false */
+  striped?: boolean | undefined;
 
   /**
    * Colour.

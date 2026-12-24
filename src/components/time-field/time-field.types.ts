@@ -24,6 +24,9 @@ export interface TimeFieldOwnProps {
   min?: string | undefined;
   /** The latest time allowed. */
   max?: string | undefined;
+
+  /** Times that cannot be chosen, such as those already booked. Gets each time as `"HH:mm"`. */
+  shouldDisableTime?: ((time: string) => boolean) | undefined;
   /** Where the picker starts while the field is empty, such as `"09:00"`. */
   openTo?: string | undefined;
   /** Language of AM and PM, and of the clock when `hour12` is not set: `"en-US"`. */

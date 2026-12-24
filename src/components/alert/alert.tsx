@@ -47,6 +47,9 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(inPro
     urgency: urgencyProp,
     tone = "info",
     variant = "soft",
+    size = "md",
+    banner = false,
+    actionPlacement = "below",
     title,
     titleLevel = "h3",
     action,
@@ -105,6 +108,9 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(inPro
       aria-atomic="true"
       data-tone={tone}
       data-variant={variant}
+      data-size={size === "md" ? undefined : size}
+      data-banner={banner ? "" : undefined}
+      data-action-placement={actionPlacement === "below" ? undefined : actionPlacement}
       data-urgency={urgency}
       data-dismissible={dismissible ? "" : undefined}
       data-has-title={isRenderable(title) ? "" : undefined}

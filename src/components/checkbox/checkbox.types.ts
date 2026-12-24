@@ -116,6 +116,9 @@ export interface CheckboxOwnProps {
    */
   helperText?: ReactNode | undefined;
 
+  /** Marks the box as wrong, such as terms that were not accepted, and `helperText` as the reason. @default false */
+  invalid?: boolean | undefined;
+
   /** Merged onto the component root, never onto the input. */
   className?: string | undefined;
 

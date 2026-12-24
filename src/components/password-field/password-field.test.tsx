@@ -76,3 +76,29 @@ describe("PasswordField", () => {
     expect(passwordStrength("Tr0ub4dor&3-horse")).toBe(4);
   });
 });
+
+describe("PasswordField: with a form and Caps Lock", () => {
+  it("goes back to its first value with its form", () => {
+    render(
+      <form data-testid="form">
+        <PasswordField label="Password" defaultValue="old" />
+      </form>
+    );
+    const input = screen.getByLabelText("Password");
+    fireEvent.change(input, { target: { value: "new" } });
+    act(() => screen.getByTestId<HTMLFormElement>("form").reset());
+    expect(input).toHaveValue("old");
+  });
+
+  it("says nothing about Caps Lock with capsLockWarning={false}", () => {
+    const { rerender } = render(<PasswordField label="Password" />);
+    const press = () =>
+      fireEvent.keyDown(screen.getByLabelText("Password"), { key: "A", modifierCapsLock: true });
+    press();
+    expect(document.querySelector(".uir-password-field__caps-lock")).not.toBeNull();
+    fireEvent.blur(screen.getByLabelText("Password"));
+    rerender(<PasswordField label="Password" capsLockWarning={false} />);
+    press();
+    expect(document.querySelector(".uir-password-field__caps-lock")).toBeNull();
+  });
+});

@@ -35,7 +35,7 @@ A search over the page for things to do and places to go, opened with Ctrl or Co
 - Show a button for it too, with `open` and `onOpenChange`, because nobody guesses a key.
 - An item with `href` is a link. In `onSelect` of the palette, `event.preventDefault()` lets your router take over.
 - An item with `items` opens a list of its own. Search finds what is inside it as well, unless `searchInside` is `false`.
-- `shortcut` shows a key at the end of a row. `bindShortcuts` makes it work on the page.
+- `shortcut` shows a key at the end of a row. `bindShortcuts` makes it work on the page, for items with an `onSelect` or `href` of their own.
 - For results from a server, set `filter={false}`, fetch on `onQueryChange`, and pass `loading` meanwhile.
 - `recent` takes ids to show first. Save the ones from `onSelect`, for example with `useStoredState`.
 - `display="inline"` draws it where it stands, for a start page.

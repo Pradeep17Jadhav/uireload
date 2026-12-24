@@ -33,6 +33,7 @@ const IconButtonImpl = forwardRef<HTMLButtonElement, IconButtonImplProps>(
       variant = "ghost",
       tone = "neutral",
       size = "md",
+      shape = "rounded",
       disabled = false,
       loading = false,
       loadingIndicator,
@@ -51,6 +52,7 @@ const IconButtonImpl = forwardRef<HTMLButtonElement, IconButtonImplProps>(
         variant={variant}
         tone={tone}
         size={size}
+        shape={shape}
         disabled={disabled}
         loading={loading}
         loadingIndicator={loadingIndicator}

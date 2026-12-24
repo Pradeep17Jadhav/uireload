@@ -230,3 +230,18 @@ describe("Combobox with groups", () => {
     expect(screen.getByRole("group", { name: "Japan" })).toBeInTheDocument();
   });
 });
+
+describe("Combobox: marks", () => {
+  it("marks what was typed, and not while it only shows the choice", async () => {
+    render(
+      <Combobox label="City" highlightMatches defaultValue="Zürich" options={["Zürich", "Oslo"]} />
+    );
+    const input = screen.getByRole("combobox");
+    await userEvent.click(input);
+    expect(document.querySelector("mark")).toBeNull();
+    await userEvent.clear(input);
+    await userEvent.type(input, "zur");
+    expect(document.querySelector("mark")).toHaveTextContent("Zür");
+    expect(screen.getByRole("option")).toHaveTextContent("Zürich");
+  });
+});

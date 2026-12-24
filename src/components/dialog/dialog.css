@@ -315,6 +315,43 @@
     }
   }
 
+  .uir-dialog__backdrop[data-backdrop="blur"] {
+    backdrop-filter: blur(var(--uir-space-8));
+  }
+
+  .uir-dialog__backdrop[data-backdrop="clear"] {
+    background-color: transparent;
+  }
+
+  .uir-dialog[data-placement="top"]:not([data-full-screen]) {
+    margin-block-start: min(12vh, var(--uir-size-2xs));
+    max-block-size: calc(100vh - min(12vh, var(--uir-size-2xs)) - var(--uir-space));
+  }
+
+  @media (width < 600px) {
+    .uir-dialog[data-full-screen-below]:not([data-full-screen]) {
+      block-size: 100%;
+      border: 0;
+      border-radius: 0;
+      inline-size: 100%;
+      margin: 0;
+      max-block-size: none;
+      max-inline-size: none;
+    }
+  }
+
+  @media (width < 900px) {
+    .uir-dialog[data-full-screen-below="md"]:not([data-full-screen]) {
+      block-size: 100%;
+      border: 0;
+      border-radius: 0;
+      inline-size: 100%;
+      margin: 0;
+      max-block-size: none;
+      max-inline-size: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uir-dialog,
     .uir-dialog[data-closing],

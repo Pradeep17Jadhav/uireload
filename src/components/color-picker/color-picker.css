@@ -133,13 +133,21 @@
     );
   }
 
+  /* Room for the widest code. The letters of a colour differ in width, and the field must not follow them. */
   .uir-color-picker__value {
+    --_characters: 7;
+
     flex: 1 1 auto;
     font-variant-numeric: tabular-nums;
-    min-inline-size: 0;
+    /* uir-allow-literal: a width in characters, a little over that of a digit, for the wide letters. */
+    min-inline-size: calc(var(--_characters) * 1.15ch);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .uir-color-picker[data-alpha] .uir-color-picker__value {
+    --_characters: 9;
   }
 
   .uir-color-picker__value[data-empty],

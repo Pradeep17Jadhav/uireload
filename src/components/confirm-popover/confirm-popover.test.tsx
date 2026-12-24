@@ -116,3 +116,32 @@ describe("ConfirmPopover", () => {
     expect(screen.getByRole("dialog", { name: "Team" })).toBeInTheDocument();
   });
 });
+
+describe("ConfirmPopover: more", () => {
+  it("opens with the error when a step without a question fails", async () => {
+    render(
+      <ConfirmPopover
+        skip
+        title="Remove it?"
+        errorText="It is still there"
+        onConfirm={() => Promise.reject(new Error("offline"))}
+      >
+        <button type="button">Remove</button>
+      </ConfirmPopover>
+    );
+    await userEvent.click(screen.getByText("Remove"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("It is still there");
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("puts the focus on the button of initialFocus", async () => {
+    render(
+      <ConfirmPopover title="Remove it?" initialFocus="cancel">
+        <button type="button">Remove</button>
+      </ConfirmPopover>
+    );
+    await userEvent.click(screen.getByText("Remove"));
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+  });
+});

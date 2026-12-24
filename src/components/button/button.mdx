@@ -28,6 +28,7 @@ A button can be disabled, loading, full width, or rendered as another element:
 - `startIcon` and `endIcon` accept decorative icons sized by the library. An `endIcon` without a label is not useful; use `startIcon` or a labelled button.
 - `as` or `href` renders the button as a link or router component while keeping the button's visual styling.
 - Long labels truncate with an ellipsis rather than wrapping, so rows stay aligned.
+- `shape` is `rounded`, `pill` or `square`. To change every button of an app, set `--uir-button-radius` or the default prop in `UIReloadConfigProvider`.
 
 ## Examples
 
@@ -85,6 +86,18 @@ A label that does not fit is cut with an ellipsis instead of wrapping. Keep labe
 
 <Canvas of={ButtonStories.LongLabel} />
 
+### Shapes
+
+`shape` changes the corners.
+
+<Canvas of={ButtonStories.Shapes} />
+
+### Loading text
+
+`loadingText` says what is going on, beside the indicator.
+
+<Canvas of={ButtonStories.LoadingText} />
+
 ## Props
 
 <ArgTypes of={ButtonStories} />
@@ -105,7 +118,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `endIcon` — `.uir-button__icon--end` — the trailing icon.
 - `loading` — `.uir-button__loading` — the busy indicator, `aria-hidden`.
 
-State is exposed as `data-variant`, `data-tone`, `data-size`, `data-disabled`, `data-loading`, `data-full-width` and `data-grouped` attributes.
+State is exposed as `data-disabled`, `data-full-width`, `data-grouped`, `data-loading`, `data-shape`, `data-size`, `data-tone`, `data-variant`.
 
 Component tokens can be set on any ancestor or on one button:
 

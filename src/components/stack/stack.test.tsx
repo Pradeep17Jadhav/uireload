@@ -33,3 +33,19 @@ describe("Stack", () => {
     expect(stack).toHaveAttribute("data-stack-below-sm", "");
   });
 });
+
+describe("Stack: a value for each width", () => {
+  it("fills the widths that are left out from the one before", () => {
+    render(
+      <Stack data-testid="stack" direction={{ sm: "row" }} spacing={{ xs: 1, md: "2px" }}>
+        a
+      </Stack>
+    );
+    const { style } = screen.getByTestId("stack");
+    expect(style.getPropertyValue("--uir-stack-direction-xs")).toBe("column");
+    expect(style.getPropertyValue("--uir-stack-direction-xl")).toBe("row");
+    expect(style.getPropertyValue("--uir-stack-gap-sm")).toBe("calc(var(--uir-space) * 1)");
+    expect(style.getPropertyValue("--uir-stack-gap-lg")).toBe("2px");
+    expect(style.gap).toBe("");
+  });
+});

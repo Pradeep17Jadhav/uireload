@@ -3,7 +3,6 @@
 import { forwardRef, useEffect, useRef, type CSSProperties } from "react";
 import {
   composeRefs,
-  cx,
   getFieldContext,
   glyph,
   isRenderable,
@@ -217,7 +216,7 @@ export const CheckboxGroup = forwardRef<HTMLFieldSetElement, CheckboxGroupProps>
                     </span>
                   ) : null}
                   <Checkbox
-                    className={cx("uir-checkbox-group__checkbox")}
+                    className="uir-checkbox-group__checkbox"
                     label={option.label}
                     helperText={option.description}
                     checked={checked}

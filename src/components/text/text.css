@@ -216,4 +216,76 @@
    * `data-tone="subtle"` is the exception in spirit: it maps to the disabled token, which a
    * forced-colours theme does redefine, so it follows along.
    */
+
+  .uir-text[data-size="xs"] {
+    font-size: var(--uir-font-size-xs);
+  }
+
+  .uir-text[data-size="sm"] {
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-text[data-size="md"] {
+    font-size: var(--uir-font-size-md);
+  }
+
+  .uir-text[data-size="lg"] {
+    font-size: var(--uir-font-size-lg);
+  }
+
+  .uir-text[data-size="xl"] {
+    font-size: var(--uir-font-size-xl);
+  }
+
+  .uir-text[data-size="2xl"] {
+    font-size: var(--uir-font-size-2xl);
+  }
+
+  .uir-text[data-size="3xl"] {
+    font-size: var(--uir-font-size-3xl);
+  }
+
+  .uir-text[data-size="4xl"] {
+    font-size: var(--uir-font-size-4xl);
+  }
+
+  .uir-text[data-weight="regular"] {
+    font-weight: var(--uir-font-weight-regular);
+  }
+
+  .uir-text[data-weight="medium"] {
+    font-weight: var(--uir-font-weight-medium);
+  }
+
+  .uir-text[data-weight="semibold"] {
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  .uir-text[data-weight="bold"] {
+    font-weight: var(--uir-font-weight-bold);
+  }
+
+  .uir-text:is(
+    [data-tone="primary"],
+    [data-tone="secondary"],
+    [data-tone="success"],
+    [data-tone="warning"],
+    [data-tone="danger"],
+    [data-tone="info"]
+  ) {
+    color: var(--uir-tone-text);
+  }
+
+  .uir-text[data-lines] {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    -webkit-line-clamp: var(--uir-text-lines, 1);
+    line-clamp: var(--uir-text-lines, 1);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .uir-text[data-tabular] {
+    font-variant-numeric: tabular-nums;
+  }
 }

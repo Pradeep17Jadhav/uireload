@@ -10,7 +10,6 @@ import {
   fromISOUpper,
   glyph,
   isRenderable,
-  outOfRange,
   parseDate,
   partProps,
   toISO,
@@ -23,6 +22,10 @@ import {
   useFormReset,
   useLocale,
   withStatus,
+  canEndAt,
+  rangeLength,
+  rangeProblem,
+  type RangeRules,
 } from "../../internal";
 import { breakpointQuery } from "../../foundations";
 import { Button } from "../button";
@@ -35,15 +38,10 @@ interface Ends {
   end: Date | null;
 }
 
-const DAY = 86_400_000;
 const EMPTY: Ends = { start: null, end: null };
 
 function toEnds(range: DateRange | null): Ends {
   return range === null ? EMPTY : { start: fromISO(range.start), end: fromISO(range.end) };
-}
-
-function daysBetween(from: Date, to: Date): number {
-  return Math.round((to.getTime() - from.getTime()) / DAY) + 1;
 }
 
 function rangeOf(preset: DateRangePreset): DateRange {
@@ -93,6 +91,11 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       max,
       minDays,
       maxDays,
+      rangeUnit = "days",
+      showLength = false,
+      renderDay,
+      showWeekNumbers = false,
+      footer,
       shouldDisableDate,
       marks,
       allowDisabledInside = false,
@@ -187,29 +190,37 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
     const off = (date: Date): boolean => shouldDisableDate?.(toISO(date)) ?? false;
 
     /** What is wrong with a complete range, or `null` when it can be used. */
+    const nights = rangeUnit === "nights";
+    const rules: RangeRules = {
+      min: minDate,
+      max: maxDate,
+      minLength: minDays,
+      maxLength: maxDays,
+      unit: rangeUnit,
+      isOff: shouldDisableDate === undefined ? undefined : off,
+      allowOffInside: allowDisabledInside,
+    };
+    /** The message with the number, or the one for a single day or night. */
+    const counted = (
+      many: "nights" | "days" | "tooFewNights" | "tooManyNights" | "tooShort" | "tooLong",
+      count: number
+    ): string => (count === 1 ? t(`dateRange.${many}One`) : t(`dateRange.${many}`, { count }));
+    /** Why two days are no valid range, in words, or `null`. */
     const problemWith = (start: Date, end: Date): string | null => {
-      if (end.getTime() < start.getTime()) return t("dateRange.order");
-      if (outOfRange(start, minDate, maxDate) || outOfRange(end, minDate, maxDate)) {
-        return t("date.outOfRange");
+      switch (rangeProblem(start, end, rules)) {
+        case null:
+          return null;
+        case "order":
+          return t("dateRange.order");
+        case "outOfRange":
+          return t("date.outOfRange");
+        case "tooShort":
+          return counted(nights ? "tooFewNights" : "tooShort", minDays ?? 1);
+        case "tooLong":
+          return counted(nights ? "tooManyNights" : "tooLong", maxDays ?? 1);
+        case "unavailable":
+          return t("dateRange.unavailable");
       }
-      const days = daysBetween(start, end);
-      if (minDays !== undefined && days < minDays) {
-        return minDays === 1
-          ? t("dateRange.tooShortOne")
-          : t("dateRange.tooShort", { count: minDays });
-      }
-      if (maxDays !== undefined && days > maxDays) {
-        return maxDays === 1
-          ? t("dateRange.tooLongOne")
-          : t("dateRange.tooLong", { count: maxDays });
-      }
-      if (shouldDisableDate !== undefined) {
-        const every = allowDisabledInside ? Math.max(1, days - 1) : 1;
-        for (let day = 0; day < days; day += every) {
-          if (off(new Date(start.getTime() + day * DAY))) return t("dateRange.unavailable");
-        }
-      }
-      return null;
     };
 
     const active = chosen !== null && sameRange(chosen.range, value) ? chosen : null;
@@ -311,13 +322,8 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
 
     /* While the end is being chosen, dates that would break the length limits cannot be picked. */
     const choosingEnd = next === "end" && shown.start !== null;
-    const dayDisabled = (date: Date): boolean => {
-      if (off(date)) return true;
-      if (!choosingEnd || shown.start === null) return false;
-      const [from, to] =
-        date.getTime() < shown.start.getTime() ? [date, shown.start] : [shown.start, date];
-      return problemWith(from, to) !== null;
-    };
+    const dayDisabled = (date: Date): boolean =>
+      choosingEnd && shown.start !== null ? !canEndAt(shown.start, date, rules) : off(date);
 
     let band = shown;
     if (choosingEnd && hovered !== null && shown.start !== null && !dayDisabled(hovered)) {
@@ -328,6 +334,15 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
     } else if (choosingEnd) {
       band = { start: shown.start, end: null };
     }
+
+    const under =
+      typeof footer === "function"
+        ? footer(
+            band.start === null || band.end === null
+              ? null
+              : { start: toISO(band.start), end: toISO(band.end) }
+          )
+        : footer;
 
     const badText = (["start", "end"] as const).some((which) => {
       const text = draft[which];
@@ -611,11 +626,26 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
                 isDisabled={dayDisabled}
                 locale={locale}
                 weekStartsOn={weekStartsOn}
+                renderDay={renderDay}
+                showWeekNumbers={showWeekNumbers}
                 autoFocus
               />
               <div className="uir-visually-hidden" aria-live="polite">
                 {pending !== null && pending.end === null ? t("dateRange.pickEnd") : ""}
               </div>
+              {showLength || isRenderable(under) ? (
+                <div
+                  {...partProps("summary", "uir-date-range-field__summary", classNames, slotProps)}
+                  aria-live="polite"
+                >
+                  {showLength && band.start !== null && band.end !== null ? (
+                    <span className="uir-date-range-field__length">
+                      {counted(rangeUnit, rangeLength(band.start, band.end, rangeUnit))}
+                    </span>
+                  ) : null}
+                  {under}
+                </div>
+              ) : null}
               {requireApply ? (
                 <div
                   {...partProps("footer", "uir-date-range-field__footer", classNames, slotProps)}

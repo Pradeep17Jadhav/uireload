@@ -73,7 +73,12 @@ const config: StorybookConfig = {
    * requires renaming every `example` occurrence when copying it, so this suffix is renamed too.
    */
   // The written pages come first, so that a component opens on its page and not on an example.
-  stories: ["./pages/*.mdx", "../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
+  stories: [
+    "./pages/*.mdx",
+    "../src/**/*.mdx",
+    "../src/**/*.stories.@(ts|tsx)",
+    "./examples/*.stories.tsx",
+  ],
   addons: ["@storybook/addon-essentials", "@storybook/addon-a11y"],
   framework: {
     name: "@storybook/react-vite",

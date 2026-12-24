@@ -114,3 +114,85 @@ describe("EditableText", () => {
     );
   });
 });
+
+describe("EditableText: while it saves", () => {
+  function setup() {
+    let settle: { done: () => void; fail: () => void } | undefined;
+    render(
+      <>
+        <EditableText
+          label="Name"
+          defaultValue="a"
+          onValueChange={() =>
+            new Promise<void>((done, fail) => {
+              settle = { done, fail: () => fail(new Error("offline")) };
+            })
+          }
+        />
+        <input aria-label="Other" />
+      </>
+    );
+    return {
+      done: () => act(() => Promise.resolve(settle?.done())),
+      fail: () => act(() => Promise.resolve(settle?.fail())),
+    };
+  }
+  const edit = async (keys: string) => {
+    await userEvent.click(screen.getByRole("button", { name: "Edit: Name" }));
+    await userEvent.type(screen.getByRole("textbox", { name: "Name" }), keys);
+  };
+
+  it("does not let go with Escape, because the text is on its way", async () => {
+    const { done } = setup();
+    await edit("b{Enter}{Escape}");
+    expect(screen.getByRole("textbox", { name: "Name" })).toBeInTheDocument();
+    await done();
+    expect(screen.getByText("ab")).toBeInTheDocument();
+  });
+
+  it("leaves the focus where people went meanwhile", async () => {
+    const { done } = setup();
+    await edit("b{Enter}");
+    await userEvent.click(screen.getByLabelText("Other"));
+    await done();
+    expect(screen.getByLabelText("Other")).toHaveFocus();
+  });
+
+  it("does not take the focus back when saving failed either", async () => {
+    const { fail } = setup();
+    await edit("b{Enter}");
+    await userEvent.click(screen.getByLabelText("Other"));
+    await fail();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    expect(screen.getByLabelText("Other")).toHaveFocus();
+  });
+});
+
+describe("EditableText: ways to start", () => {
+  it("selects the text, or puts the caret at its end", async () => {
+    const { unmount } = render(<EditableText label="Name" defaultValue="Plan" />);
+    await userEvent.click(screen.getByText("Plan"));
+    const input = () => screen.getByRole<HTMLInputElement>("textbox");
+    expect([input().selectionStart, input().selectionEnd]).toEqual([0, 4]);
+    unmount();
+    render(<EditableText label="Name" defaultValue="Plan" selectOnEdit={false} />);
+    await userEvent.click(screen.getByText("Plan"));
+    expect([input().selectionStart, input().selectionEnd]).toEqual([4, 4]);
+  });
+
+  it("waits for a double press, or for the pencil", async () => {
+    const { rerender } = render(
+      <EditableText label="Name" defaultValue="Plan" trigger="double-press" />
+    );
+    await userEvent.click(screen.getByText("Plan"));
+    expect(screen.queryByRole("textbox")).toBeNull();
+    await userEvent.dblClick(screen.getByText("Plan"));
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+    rerender(<EditableText label="Name" defaultValue="Plan" trigger="icon" />);
+    await userEvent.dblClick(screen.getByText("Plan"));
+    expect(screen.queryByRole("textbox")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Edit: Name" }));
+    expect(screen.getByRole("textbox")).toBeInTheDocument();
+  });
+});

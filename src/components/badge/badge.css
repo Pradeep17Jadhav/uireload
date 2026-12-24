@@ -48,6 +48,14 @@
     padding-inline: var(--uir-space-8);
   }
 
+  .uir-badge__mark[data-shape="rounded"] {
+    border-radius: var(--uir-badge-radius, var(--uir-radius-xs));
+  }
+
+  .uir-badge__mark[data-shape="square"] {
+    border-radius: var(--uir-badge-radius, 0);
+  }
+
   .uir-badge__mark[data-dot] {
     block-size: var(--uir-badge-size, var(--_badge-dot));
     inline-size: var(--uir-badge-size, var(--_badge-dot));

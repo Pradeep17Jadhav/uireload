@@ -4,7 +4,12 @@
 
 import { Children, Fragment, forwardRef, isValidElement } from "react";
 import { cx, useDefaultProps } from "../../internal";
-import type { StackProps } from "./stack.types";
+import type { StackDirection, StackProps } from "./stack.types";
+
+const WIDTHS = ["xs", "sm", "md", "lg", "xl"] as const;
+
+const space = (value: number | string): string =>
+  typeof value === "number" ? `calc(var(--uir-space) * ${value})` : value;
 
 /**
  * Places children in one row or column with an even gap.
@@ -53,18 +58,38 @@ export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(inProps,
           </Fragment>
         ));
 
+  /* A value for each width goes into variables, which the stylesheet reads in its media queries. */
+  const perWidth: Record<string, string> = {};
+  const directions = typeof direction === "object" ? direction : undefined;
+  const spacings = typeof spacing === "object" ? spacing : undefined;
+  let lastDirection: StackDirection = "column";
+  let lastSpace = "0px";
+  for (const width of WIDTHS) {
+    if (directions !== undefined) {
+      lastDirection = directions[width] ?? lastDirection;
+      perWidth[`--uir-stack-direction-${width}`] = lastDirection;
+    }
+    if (spacings !== undefined) {
+      const given = spacings[width];
+      if (given !== undefined) lastSpace = space(given);
+      perWidth[`--uir-stack-gap-${width}`] = lastSpace;
+    }
+  }
+
   return (
     <Element
       {...rest}
       ref={ref}
       className={cx("uir-stack", className)}
       style={{
-        gap: typeof spacing === "number" ? `calc(var(--uir-space) * ${spacing})` : spacing,
+        gap: typeof spacing === "object" ? undefined : space(spacing),
         alignItems,
         justifyContent,
+        ...perWidth,
         ...style,
       }}
-      data-direction={direction}
+      data-direction={typeof direction === "object" ? "responsive" : direction}
+      data-spacing={spacings === undefined ? undefined : "responsive"}
       data-wrap={wrap ? "" : undefined}
       data-stack-below-sm={stackBelowSm ? "" : undefined}
     >

@@ -33,6 +33,13 @@ export const VARIANTS = ["ghost", "outline", "soft", "solid"] as const;
 export type Variant = (typeof VARIANTS)[number];
 
 /**
+ * The outline of a control. `rounded` is the corner of the theme, `pill` is round at the ends (a circle, when
+ * the control is as wide as it is high), and `square` has no rounding.
+ */
+export const SHAPES = ["rounded", "pill", "square"] as const;
+export type Shape = (typeof SHAPES)[number];
+
+/**
  * Intent. Independent of emphasis, so every tone exists at every variant.
  *
  * | Tone        | Meaning                                         |

@@ -44,6 +44,10 @@ Typing is lenient: any separator works (`7-3-2026`, `07.03.2026`), so do digits 
 | `classNames` / `slotProps`                    | per part                           | —              | root, label, control, input, button, helper, popup, calendar.                                                    |
 | `messages`                                    | `Messages`                         | —              | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.            |
 | `marks`                                       | `readonly CalendarMark[]`          | —              | Days that mean something, such as holidays, with a dot or a colour in the calendar.                              |
+| `renderDay`                                   | `((date: string) => ReactNode)`    | —              | Draws something short under the number of a day, such as its price. The day is `YYYY-MM-DD`.                     |
+| `presets`                                     | `readonly DateFieldPreset[]`       | —              | Quick choices under the calendar, such as "Today", "Tomorrow" or "In a week".                                    |
+| `showWeekNumbers`                             | `boolean`                          | `false`        | Writes the number of each week before its days.                                                                  |
+| `clearable`                                   | `boolean`                          | `false`        | Adds a button that empties the field while it has a date.                                                        |
 
 Other input attributes go to the text `<input>`.
 
@@ -69,6 +73,7 @@ Inside the calendar, see `Calendar`. Picking returns focus to the input.
 .uir-date-field__helper
 .uir-date-field__popover   the Popover surface, holding .uir-calendar
 .uir-date-field__required
+.uir-date-field__presets
 ```
 
 Tokens (read, never declared): `--uir-date-field-border`, `--uir-date-field-border-hover`,

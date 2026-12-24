@@ -17,14 +17,16 @@
   /* ---- Horizontal ---------------------------------------------------- */
 
   .uir-divider[data-orientation="horizontal"] {
-    border-block-end: var(--uir-divider-weight) solid var(--uir-divider-color);
+    border-block-end: var(--uir-divider-weight) var(--uir-divider-style, solid)
+      var(--uir-divider-color);
     block-size: 0;
     inline-size: 100%;
   }
 
   .uir-divider[data-orientation="vertical"] {
     align-self: stretch;
-    border-inline-end: var(--uir-divider-weight) solid var(--uir-divider-color);
+    border-inline-end: var(--uir-divider-weight) var(--uir-divider-style, solid)
+      var(--uir-divider-color);
     inline-size: 0;
     /*
      * Never shrink.
@@ -56,7 +58,8 @@
   .uir-divider[data-orientation="horizontal"][data-labelled]::before,
   .uir-divider[data-orientation="horizontal"][data-labelled]::after {
     block-size: 0;
-    border-block-start: var(--uir-divider-weight) solid var(--uir-divider-color);
+    border-block-start: var(--uir-divider-weight) var(--uir-divider-style, solid)
+      var(--uir-divider-color);
     content: "";
     flex: 1 1 auto;
   }
@@ -89,6 +92,20 @@
   }
 
   /* ---- Forced colours ------------------------------------------------ */
+
+  .uir-divider[data-variant="dashed"] {
+    --uir-divider-style: dashed;
+  }
+
+  .uir-divider[data-variant="dotted"] {
+    --uir-divider-style: dotted;
+  }
+
+  /* A short piece of the line stays, so that the label still stands on it. */
+  .uir-divider[data-orientation="horizontal"][data-labelled][data-label-align="start"]::before,
+  .uir-divider[data-orientation="horizontal"][data-labelled][data-label-align="end"]::after {
+    flex: 0 0 var(--uir-space-24);
+  }
 
   /*
    * A divider is `CanvasText` in a forced-colours theme, not a token.

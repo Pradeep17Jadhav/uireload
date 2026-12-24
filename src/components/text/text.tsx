@@ -6,7 +6,7 @@
  * can disagree.
  */
 
-import { forwardRef } from "react";
+import { forwardRef, type CSSProperties } from "react";
 import { cx, useDefaultProps } from "../../internal";
 
 /*
@@ -71,6 +71,10 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(inProps, re
   const {
     children,
     variant = "body",
+    size,
+    weight,
+    lines,
+    tabularNums = false,
     tone = "inherit",
     as,
     align = "start",
@@ -90,7 +94,9 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(inProps, re
       {...rest}
       ref={ref}
       className={cx("uir-text", className)}
-      style={style}
+      style={
+        lines === undefined ? style : ({ "--uir-text-lines": lines, ...style } as CSSProperties)
+      }
       data-variant={variant}
       data-tone={tone}
       data-align={align}
@@ -102,6 +108,10 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(inProps, re
        */
       data-measure={measure === "none" ? undefined : measure}
       data-nowrap={noWrap ? "" : undefined}
+      data-size={size}
+      data-weight={weight}
+      data-lines={lines === undefined ? undefined : ""}
+      data-tabular={tabularNums ? "" : undefined}
       data-gutter={gutterBottom ? "" : undefined}
     >
       {children}

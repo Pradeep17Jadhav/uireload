@@ -135,6 +135,56 @@
 
   /* ---- Reduced motion ------------------------------------------------ */
 
+  .uir-spinner:not([data-variant="ring"]) {
+    align-items: center;
+    display: inline-flex;
+    gap: 12%;
+    justify-content: center;
+  }
+
+  .uir-spinner__mark {
+    animation: uir-spinner-fade var(--uir-duration-loop) var(--uir-easing) infinite;
+    background-color: var(--uir-spinner-fill);
+    block-size: 24%;
+    border-radius: var(--uir-radius-pill);
+    flex: none;
+    inline-size: 24%;
+    opacity: var(--uir-opacity-50);
+  }
+
+  .uir-spinner[data-variant="bars"] .uir-spinner__mark {
+    animation-name: uir-spinner-grow;
+    block-size: 80%;
+    inline-size: 18%;
+  }
+
+  .uir-spinner__mark:nth-child(2) {
+    animation-delay: calc(var(--uir-duration-loop) / 7);
+  }
+
+  .uir-spinner__mark:nth-child(3) {
+    animation-delay: calc(var(--uir-duration-loop) / 3.5);
+  }
+
+  @keyframes uir-spinner-fade {
+    40% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes uir-spinner-grow {
+    0%,
+    80%,
+    100% {
+      scale: 1 0.4;
+    }
+
+    40% {
+      opacity: 1;
+      scale: 1 1;
+    }
+  }
+
   /*
    * The rotation stops; the ring does not.
    *
@@ -147,6 +197,11 @@
    * the outcome this rule exists to prevent.
    */
   @media (prefers-reduced-motion: reduce) {
+    .uir-spinner__mark {
+      animation: none;
+      opacity: 1;
+    }
+
     .uir-spinner__arc {
       animation: none;
     }

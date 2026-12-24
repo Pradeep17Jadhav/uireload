@@ -5,9 +5,26 @@ import type { CalendarMark } from "../../internal/calendar-panel";
 import type { Messages } from "../../i18n";
 
 export type DateFieldPart =
-  "root" | "label" | "control" | "input" | "button" | "helper" | "popup" | "calendar";
+  | "root"
+  | "label"
+  | "control"
+  | "input"
+  | "button"
+  | "helper"
+  | "popup"
+  | "calendar"
+  | "clear"
+  | "presets";
 
 export type DateFieldView = "day" | "month" | "year";
+
+/** A quick choice under the calendar. */
+export interface DateFieldPreset {
+  /** The text of the button: "Tomorrow". */
+  label: string;
+  /** The date, `YYYY-MM-DD` (or `YYYY-MM` for months), or a function that works it out when it is needed. */
+  date: string | (() => string);
+}
 
 export interface DateFieldOwnProps {
   /** Controlled value: `YYYY-MM-DD` (or `YYYY-MM` for months). `null` or `""` is empty. */
@@ -34,6 +51,18 @@ export interface DateFieldOwnProps {
   max?: string | undefined;
   /** Days that mean something, such as holidays, with a dot or a colour in the calendar. */
   marks?: readonly CalendarMark[] | undefined;
+
+  /** Draws something short under the number of a day, such as its price. The day is `YYYY-MM-DD`. */
+  renderDay?: ((date: string) => ReactNode) | undefined;
+
+  /** Quick choices under the calendar, such as "Today", "Tomorrow" or "In a week". */
+  presets?: readonly DateFieldPreset[] | undefined;
+
+  /** Writes the number of each week before its days. @default false */
+  showWeekNumbers?: boolean | undefined;
+
+  /** Adds a button that empties the field while it has a date. @default false */
+  clearable?: boolean | undefined;
   /** Disable individual days, given as `YYYY-MM-DD`. */
   shouldDisableDate?: ((date: string) => boolean) | undefined;
   /** BCP 47 locale for month and weekday names. */

@@ -9,6 +9,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Alert } from "uireload/components/alert";
+import { Button } from "uireload/components/button";
 
 const meta = {
   title: "Components/Alert",
@@ -19,7 +20,7 @@ const meta = {
       control: "inline-radio",
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
     },
-    variant: { control: "inline-radio", options: ["soft", "outlined", "solid"] },
+    variant: { control: "inline-radio", options: ["soft", "outlined", "solid", "accent"] },
     urgency: { control: "inline-radio", options: ["polite", "assertive"] },
     dismissible: { control: "boolean" },
     titleLevel: { control: { type: "select" }, options: ["h2", "h3", "h4"] },
@@ -234,6 +235,32 @@ export const ContradictoryUrgency: Story = {
     urgency: "assertive",
     children: "This warns in the console: role and urgency disagree.",
   },
+};
+
+/** A banner over the whole page, a small alert for a form, and a colored line at the side. */
+export const BannerAndSizes: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.5rem" }}>
+      <Alert
+        banner
+        tone="warning"
+        actionPlacement="end"
+        action={
+          <Button size="sm" variant="outline">
+            Update card
+          </Button>
+        }
+      >
+        Your card expires this month.
+      </Alert>
+      <Alert size="sm" tone="info">
+        Only you can see this.
+      </Alert>
+      <Alert variant="accent" tone="success" title="Saved">
+        Everybody in the team can see the new address.
+      </Alert>
+    </div>
+  ),
 };
 
 /** RTL and high contrast. */

@@ -766,3 +766,24 @@ describe("Slider: in a FormField", () => {
     expect(screen.getByText("Price").closest("label")).toHaveAttribute("for", thumb(0).id);
   });
 });
+
+describe("Slider: minDistance", () => {
+  it("keeps the thumbs apart from both sides", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Slider
+        label="Hours"
+        min={0}
+        max={24}
+        minDistance={2}
+        defaultValue={[9, 12]}
+        onValueChange={onValueChange}
+      />
+    );
+    const [low, high] = screen.getAllByRole("slider") as [HTMLElement, HTMLElement];
+    fireEvent.change(low, { target: { value: "12" } });
+    expect(onValueChange).toHaveBeenLastCalledWith([10, 12]);
+    fireEvent.change(high, { target: { value: "3" } });
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
+});

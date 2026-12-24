@@ -43,6 +43,17 @@ Then the two apps that will move to this library were read. That gave 31 icons, 
 and a `DataTable` for apps that live in their tables: search, groups, rows in rows, editing, pinned columns, saved views
 and thousands of rows. See [`new-components.md`](./new-components.md#the-fourth-round).
 
+### 0.8.1, a review of the new components
+
+Every prop and part of the 25 components was tried, and what did not work was fixed. `tests/component-props.test.tsx`
+keeps it that way.
+
+### 0.8.2, more in the components that exist
+
+No new component, but more options in about 45 of them: bookings by the night in the date components, a `shape` for
+buttons, badges and chips, cards and chips in `RadioGroup`, tabs that close, and more. An option was added only when a
+common screen needs it, and none of them changes a default. The examples page of the documentation puts them together.
+
 ## Done: 0.7.2, a smaller package
 
 0.7.2 cuts the download from 2.1 MB to 0.9 MB by publishing without source maps and internal comments. `npm run size`
@@ -65,28 +76,26 @@ for AI coding agents, are in the same release.
 
 ## Next
 
-| Candidate                                            | Why                                                                                                                                        |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Virtualised `List` and `Table`                       | Only when a consumer's row count makes rendering every row measurable.                                                                     |
-| Responsive `spacing` / `direction` on Grid and Stack | Per-breakpoint objects, if inline media queries in consumers keep appearing.                                                               |
-| Pasting over several cells in `DataTable`            | Cells are edited one at a time. Add it when a consumer moves work from a spreadsheet.                                                      |
-| Split `BASE_MESSAGES` into one per component         | Every component with a built-in string brings all of them, about 2.5 kB gzipped once per app. Splitting them touches every such component. |
-| Times in `DateRangeField`                            | It picks whole days. Add it with `TimeField` when a consumer needs it.                                                                     |
+| Candidate                                    | Why                                                                                                                                        |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Virtualised `List` and `Table`               | Only when a consumer's row count makes rendering every row measurable.                                                                     |
+| Responsive `spacing` on Grid                 | `Stack` has it. Add it to Grid when a consumer needs it.                                                                                   |
+| Pasting over several cells in `DataTable`    | Cells are edited one at a time. Add it when a consumer moves work from a spreadsheet.                                                      |
+| Split `BASE_MESSAGES` into one per component | Every component with a built-in string brings all of them, about 2.5 kB gzipped once per app. Splitting them touches every such component. |
+| Times in `DateRangeField`                    | It picks whole days. Add it with `TimeField` when a consumer needs it.                                                                     |
 
 ## Known gaps
 
 Found while building the secondary components and the agent docs, and not fixed yet.
 
-| Gap                                                                                                                                                                                               | What to do                                                                                                                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Select`, `Combobox`, `DateField`, `MonthPicker` and `Calendar` have two names for one callback: `onValueChange`, and `onChange` from before                                                      | Remove `onChange` in the next major release. `npx uireload codemod value-callbacks` already renames it.                                                                                                     |
-| The six language packs were not reviewed by native speakers                                                                                                                                       | Have each read by someone who speaks it, and note it in `i18n.md`.                                                                                                                                          |
-| Reordering has no way to drag with a finger in `TabBar` and `Tree`, where that scrolls                                                                                                            | Add an optional handle, as in `List` and `DataTable`.                                                                                                                                                       |
-| Components cannot be imported straight into a Next.js server component, because the build does not mark them as client code                                                                       | Add `"use client"` to the component entry points, not to the barrel or `color-scheme-script`, whose plain functions a server calls. Until then, import them from a file that has it.                        |
-| `Tooltip` with `describe="label"` names its own wrapper and not the control in it, and a button in a `Tooltip` has two tab stops                                                                  | Put the name, the description and the handlers on the child when it can take focus. It changes where `ref` and `aria-*` land, so it is a breaking change. Until then, give the button its own `aria-label`. |
-| `MetricPanel`, `StatGroup`, `ActionCard`, `CallToAction`, `FeatureList` and `StepCards` always use a flat `Tile`                                                                                  | Add an optional `elevation` that is passed on to `Tile`.                                                                                                                                                    |
-| `Textbox`, `Select` and the other older fields with `variant="filled"`, and the chips of `MultiCombobox`, have no edge in the high contrast scheme, where the soft fill is the colour of the page | Draw the edge there, as `TreeSelect` and `MentionField` do.                                                                                                                                                 |
-| No measurement of how well an agent uses the library                                                                                                                                              | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                                                                     |
+| Gap                                                                                                                                          | What to do                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Select`, `Combobox`, `DateField`, `MonthPicker` and `Calendar` have two names for one callback: `onValueChange`, and `onChange` from before | Remove `onChange` in the next major release. `npx uireload codemod value-callbacks` already renames it.                                                                                                     |
+| The six language packs were not reviewed by native speakers                                                                                  | Have each read by someone who speaks it, and note it in `i18n.md`.                                                                                                                                          |
+| Reordering has no way to drag with a finger in `TabBar` and `Tree`, where that scrolls                                                       | Add an optional handle, as in `List` and `DataTable`.                                                                                                                                                       |
+| Components cannot be imported straight into a Next.js server component, because the build does not mark them as client code                  | Add `"use client"` to the component entry points, not to the barrel or `color-scheme-script`, whose plain functions a server calls. Until then, import them from a file that has it.                        |
+| `Tooltip` with `describe="label"` names its own wrapper and not the control in it, and a button in a `Tooltip` has two tab stops             | Put the name, the description and the handlers on the child when it can take focus. It changes where `ref` and `aria-*` land, so it is a breaking change. Until then, give the button its own `aria-label`. |
+| No measurement of how well an agent uses the library                                                                                         | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                                                                     |
 
 ## Secondary components
 

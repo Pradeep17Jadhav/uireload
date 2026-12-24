@@ -52,6 +52,9 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
     target,
     rel,
     header,
+    media,
+    mediaPosition = "top",
+    selected,
     footer,
     tone = "neutral",
     padding = "md",
@@ -101,6 +104,8 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
     "data-link": href !== undefined ? "" : undefined,
     "data-full-height": fullHeight ? "" : undefined,
     "data-loading": loading ? "" : undefined,
+    "data-selected": selected === true ? "" : undefined,
+    "data-media": isRenderable(media) ? mediaPosition : undefined,
     "data-has-header": isRenderable(header) ? "" : undefined,
     "data-has-footer": isRenderable(footer) ? "" : undefined,
   };
@@ -124,7 +129,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
   }
   const rootStyle = Object.keys(custom).length === 0 ? style : { ...custom, ...style };
 
-  const body = (
+  const parts = (
     <>
       {isRenderable(header) ? (
         <div className={cx("uir-tile__header", classNames?.["header"])} data-uir-part="header">
@@ -153,6 +158,17 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
           {footer}
         </div>
       ) : null}
+    </>
+  );
+  const beside = isRenderable(media) && mediaPosition === "start";
+  const body = (
+    <>
+      {isRenderable(media) ? (
+        <div className={cx("uir-tile__media", classNames?.["media"])} data-uir-part="media">
+          {media}
+        </div>
+      ) : null}
+      {beside ? <div className="uir-tile__column">{parts}</div> : parts}
     </>
   );
 
@@ -200,6 +216,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
         style={rootStyle}
         {...data}
         aria-busy={loading || undefined}
+        aria-pressed={selected}
         disabled={loading}
         onClick={onClick}
       >

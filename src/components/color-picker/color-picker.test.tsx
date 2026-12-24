@@ -1,4 +1,6 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { readFileSync } from "node:fs";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -40,7 +42,7 @@ describe("ColorPicker", () => {
   });
 
   it("follows a drag on the area, and commits once", () => {
-    const { onValueChange, onValueCommit } = setup({ inline: true });
+    const { onValueChange, onValueCommit } = setup({ inline: true, changeDelay: 0 });
     area().getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect;
     point(area(), "pointerdown", 100, 50);
     point(window, "pointermove", 500, 0);
@@ -59,6 +61,84 @@ describe("ColorPicker", () => {
     expect(screen.getByRole("slider", { name: "Hue" })).toHaveValue("240");
     fireEvent.keyDown(area(), { key: "PageUp" });
     expect(onValueChange.mock.calls.flat()).toEqual(["#000000", "#0000ff"]);
+  });
+
+  it("shows every step of a drag at once, and reports it at the pace of changeDelay", () => {
+    vi.useFakeTimers();
+    try {
+      const { onValueChange, onValueCommit } = setup({ inline: true, changeDelay: 200 });
+      const hue = screen.getByRole("slider", { name: "Hue" });
+      const drag = (to: string) => fireEvent.change(hue, { target: { value: to } });
+      const reported = (): unknown[] => onValueChange.mock.calls.flat() as unknown[];
+      drag("60");
+      drag("120");
+      drag("180");
+      expect(hue).toHaveValue("180");
+      expect(screen.getByRole("textbox")).toHaveValue("#00ffff");
+      expect(reported()).toEqual(["#ffff00"]);
+      act(() => void vi.advanceTimersByTime(200));
+      expect(reported()).toEqual(["#ffff00", "#00ffff"]);
+      drag("240");
+      expect(onValueCommit).not.toHaveBeenCalled();
+      fireEvent.pointerUp(hue);
+      act(() => void vi.advanceTimersByTime(1000));
+      expect(reported()).toEqual(["#ffff00", "#00ffff", "#0000ff"]);
+      expect(onValueCommit).toHaveBeenCalledExactlyOnceWith("#0000ff");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("follows a drag when the page only listens to onValueCommit", () => {
+    const Saved = () => {
+      const [color, setColor] = useState<string | null>("#ff0000");
+      return <ColorPicker inline label="Brand" value={color} onValueCommit={setColor} />;
+    };
+    render(<Saved />);
+    const hue = screen.getByRole("slider", { name: "Hue" });
+    fireEvent.change(hue, { target: { value: "120" } });
+    expect(hue).toHaveValue("120");
+    fireEvent.change(hue, { target: { value: "240" } });
+    fireEvent.pointerUp(hue);
+    expect(hue).toHaveValue("240");
+    expect(screen.getByRole("textbox")).toHaveValue("#0000ff");
+  });
+
+  it("commits a colour again after the page has set another one", async () => {
+    const onValueCommit = vi.fn();
+    const picker = (value: string) => (
+      <ColorPicker
+        inline
+        label="Brand"
+        value={value}
+        swatches={["#0000ff"]}
+        onValueCommit={onValueCommit}
+      />
+    );
+    const { rerender } = render(picker("#ff0000"));
+    await userEvent.click(screen.getByRole("button", { name: "#0000ff" }));
+    rerender(picker("#0000ff"));
+    rerender(picker("#ff0000"));
+    await userEvent.click(screen.getByRole("button", { name: "#0000ff" }));
+    expect(onValueCommit).toHaveBeenCalledTimes(2);
+  });
+
+  it("goes back to the value when the page refuses the colour of a drag", () => {
+    render(<ColorPicker inline label="Brand" value="#ff0000" />);
+    const hue = screen.getByRole("slider", { name: "Hue" });
+    fireEvent.change(hue, { target: { value: "120" } });
+    expect(hue).toHaveValue("120");
+    fireEvent.pointerUp(hue);
+    expect(hue).toHaveValue("0");
+  });
+
+  it("keeps the colour of a drag that Escape ends", async () => {
+    const { onValueCommit } = setup();
+    await userEvent.click(screen.getByRole("button", { name: /Brand/ }));
+    fireEvent.change(screen.getByRole("slider", { name: "Hue" }), { target: { value: "120" } });
+    await userEvent.keyboard("{Escape}");
+    expect(onValueCommit).toHaveBeenCalledExactlyOnceWith("#00ff00");
+    expect(screen.getByRole("button", { name: /Brand/ })).toHaveTextContent("#00ff00");
   });
 
   it("changes hue and opacity", () => {
@@ -137,5 +217,15 @@ describe("ColorPicker", () => {
     fireEvent.keyDown(area(), { key: "End" });
     expect(trigger).toHaveTextContent("Choose a color");
     expect(screen.getByRole("button", { name: "Clear" })).toBeDisabled();
+  });
+});
+
+describe("ColorPicker: the width of the field", () => {
+  it("has room for the widest code, so that it does not move with the color", () => {
+    const css = readFileSync("src/components/color-picker/color-picker.css", "utf8");
+    const value = /\.uir-color-picker__value \{([^}]*)\}/.exec(css)?.[1];
+    expect(value).toContain("min-inline-size: calc(var(--_characters)");
+    render(<ColorPicker label="Brand" alpha />);
+    expect(document.querySelector(".uir-color-picker")).toHaveAttribute("data-alpha");
   });
 });

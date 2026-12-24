@@ -36,13 +36,15 @@ a single choice.
 
 ## Props
 
-| Prop                                       | Type                             | Default        | Notes                                     |
-| ------------------------------------------ | -------------------------------- | -------------- | ----------------------------------------- |
+| Prop                                       | Type                             | Default        | Notes                                           |
+| ------------------------------------------ | -------------------------------- | -------------- | ----------------------------------------------- |
 | `selectionMode`                            | `"single" \| "multiple"`         | `"single"`     |
-| `label`                                    | `string`                         | —              | Accessible name, applied as `aria-label`. |
-| `orientation`                              | `"horizontal" \| "vertical"`     | `"horizontal"` | Also selects the arrow-key axis.          |
-| `size` / `variant` / `tone`                | as `Button`                      | as `Button`    | Applied to every member.                  |
-| `disabled`                                 | `boolean`                        | `false`        | Applies to every member.                  |
+| `label`                                    | `string`                         | —              | Accessible name, applied as `aria-label`.       |
+| `orientation`                              | `"horizontal" \| "vertical"`     | `"horizontal"` | Also selects the arrow-key axis.                |
+| `size` / `variant` / `tone`                | as `Button`                      | as `Button`    | Applied to every member.                        |
+| `shape`                                    | `Shape`                          | `"rounded"`    | Corners of the group and of the mark inside it. |
+| `fullWidth`                                | `boolean`                        | `false`        | Fills its container, with equally wide buttons. |
+| `disabled`                                 | `boolean`                        | `false`        | Applies to every member.                        |
 | `value` / `defaultValue` / `onValueChange` | discriminated on `selectionMode` | —              |
 
 The value shape and the callback signature are tied to `selectionMode` by a
@@ -104,7 +106,7 @@ Navigation wraps. Selection follows focus, as APG requires.
 ## CSS contract
 
 ```
-.uir-toggle-button-group    root
+.uir-toggle-button-group    root  data-shape, data-full-width
 ```
 
 State attributes: `data-orientation`, `data-selection-mode`. Members carry

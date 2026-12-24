@@ -83,6 +83,12 @@ Pass your own `icon`, or `false` for none. The icon is decoration, so the text s
 
 <Canvas of={AlertStories.ContradictoryUrgency} />
 
+### Banner and sizes
+
+A banner over the whole page, a small alert for a form, and a colored line at the side.
+
+<Canvas of={AlertStories.BannerAndSizes} />
+
 ## Props
 
 <ArgTypes of={AlertStories} />
@@ -107,7 +113,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `action` — `.uir-alert__action` — the action area.
 - `dismiss` — `.uir-alert__dismiss` — the dismiss control.
 
-State is exposed as `data-tone`, `data-variant`, `data-urgency`, `data-has-title`, `data-has-action` and `data-dismissible` on the root.
+State is exposed as `data-action-placement`, `data-banner`, `data-dismissible`, `data-has-action`, `data-has-title`, `data-size`, `data-tone`, `data-urgency`, `data-variant`.
 
 ```css
 .uir-alert                  /* root */

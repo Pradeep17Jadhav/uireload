@@ -37,6 +37,9 @@ import { Avatar, initialsFrom } from "uireload/components/avatar";
 <Avatar initials={initialsFrom(user.displayName)} alt={user.displayName} />;
 ```
 
+- `status` marks someone as online, away, busy or offline. Each has its own form as well as its own colour, and is read out.
+- `tone="auto"` gives each name a colour of its own, always the same one.
+
 ## Examples
 
 ### Default
@@ -93,6 +96,18 @@ A disabled avatar button cannot be clicked and is skipped by Tab.
 
 <Canvas of={AvatarStories.WithBadge} />
 
+### Statuses
+
+`status` says whether someone can be reached. Each has a form of its own, so it does not depend on the color.
+
+<Canvas of={AvatarStories.Statuses} />
+
+### Shapes and colors
+
+Round for people, rounded or square for teams and companies. `tone="auto"` picks a color by the name.
+
+<Canvas of={AvatarStories.ShapesAndColors} />
+
 ## Props
 
 <ArgTypes of={AvatarStories} />
@@ -136,6 +151,10 @@ Component tokens can be set at any scope:
 - `--uir-avatar-badge-text`
 
 The corner radius follows `variant` (`circular` or `rounded`).
+
+`.uir-avatar__status` is stable too.
+
+More state: `data-status`.
 
 ## Accessibility
 

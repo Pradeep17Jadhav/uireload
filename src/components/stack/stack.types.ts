@@ -1,10 +1,15 @@
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 
+export type StackDirection = "row" | "row-reverse" | "column" | "column-reverse";
+
+/** One value, or one for each width of the window. A width that is left out takes the one before it. */
+export type StackResponsive<T> = T | Partial<Record<"xs" | "sm" | "md" | "lg" | "xl", T>>;
+
 export interface StackOwnProps {
   /** Which way the children flow. @default "column" */
-  direction?: "row" | "row-reverse" | "column" | "column-reverse" | undefined;
+  direction?: StackResponsive<StackDirection> | undefined;
   /** Gap in multiples of `--uir-space` (a number) or a CSS length. @default 0 */
-  spacing?: number | string | undefined;
+  spacing?: StackResponsive<number | string> | undefined;
   /** CSS `align-items` for the children. */
   alignItems?: CSSProperties["alignItems"] | undefined;
   /** CSS `justify-content` for the children. */

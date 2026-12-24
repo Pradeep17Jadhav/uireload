@@ -74,6 +74,12 @@ When a text on the page already names the group, point to it with `aria-labelled
 
 <Canvas of={ToggleButtonGroupStories.Disabled} />
 
+### Shape and width
+
+`shape` changes the corners, and `fullWidth` fills the container with equally wide buttons.
+
+<Canvas of={ToggleButtonGroupStories.ShapeAndWidth} />
+
 ## Props
 
 <ArgTypes of={ToggleButtonGroupStories} />
@@ -105,6 +111,8 @@ The group has one stable class. Its state and layout are exposed as attributes:
 ```
 
 Members carry `data-grouped` so `Button` can collapse the shared seam. The group is rounded only on its outer ends and keeps interior corners square, so it reads as one control. Seams are collapsed with a negative margin in the block axis for a vertical group and the inline axis for a horizontal one, both logical. Members keep their natural width; apply `display: grid; grid-auto-columns: 1fr` to the group if equal-width members are wanted.
+
+More state: `data-shape`, `data-full-width`.
 
 ## Accessibility
 

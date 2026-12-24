@@ -33,6 +33,7 @@ Options are supplied as data rather than children, so `options` can be filtered 
 - `disabled` applies the native attribute to every option; individual options can also be disabled. Disabled styling uses opacity with `pointer-events` intact, so a tooltip can still explain why the option is unavailable.
 - `required` applies the native `required` attribute to every option and adds a visually hidden "Required" next to an `aria-hidden` asterisk.
 - `clearable` is off by default. When enabled, clicking or activating the already-selected option clears the selection and reports `null`. It is opt-in on purpose, so a keyboard user cannot empty a required field by pressing the answer they already chose.
+- `variant="card"` for a few choices that need a second line, such as plans or addresses, and `variant="chip"` for many short ones, such as sizes or times.
 
 ## Examples
 
@@ -90,6 +91,24 @@ Keep the answer in your own state with `value` and `onValueChange` when the rest
 
 <Canvas of={RadioGroupStories.Controlled} />
 
+### Cards
+
+Each option in a frame that can be pressed anywhere, with an icon and a second line. They stack on a phone.
+
+<Canvas of={RadioGroupStories.Cards} />
+
+### Chips
+
+Short choices, such as the times that are left on a day.
+
+<Canvas of={RadioGroupStories.Chips} />
+
+### Invalid
+
+`invalid` marks the group, and `helperText` says what to do.
+
+<Canvas of={RadioGroupStories.Invalid} />
+
 ## Props
 
 <ArgTypes of={RadioGroupStories} />
@@ -119,7 +138,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `option-label` — `.uir-radio-group__option-label` — the real `<label for>`.
 - `options` — `.uir-radio-group__options` — the flex row or column of options.
 
-State is exposed as `data-orientation`, `data-size`, `data-tone`, `data-disabled` and `data-required` on the root, and `data-checked` and `data-disabled` on each option.
+State is exposed as `data-checked`, `data-columns`, `data-disabled`, `data-invalid`, `data-orientation`, `data-required`, `data-size`, `data-tone`, `data-variant`.
 
 ```
 .uir-radio-group                       the <fieldset>; data-orientation, data-size, data-tone,
@@ -152,6 +171,8 @@ Notes:
 - The dot is `aria-hidden`: the input's own checkedness states the value, and announcing both would say the same thing twice.
 - The legend uses `float: inline-start` and the options container uses `clear: both`, so a long helper text is not pulled up beside the legend.
 - Disabled uses `opacity` with `pointer-events` intact, and forced colours switch the fill to `Highlight` / `HighlightText`.
+
+`.uir-radio-group__icon` is stable too.
 
 ## Accessibility
 

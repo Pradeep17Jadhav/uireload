@@ -65,6 +65,9 @@ export interface SkeletonOwnProps {
    */
   animate?: boolean | undefined;
 
+  /** How it moves while `animate` is on: a sheen that passes over it, or a slow fade. @default "wave" */
+  animation?: "wave" | "pulse" | undefined;
+
   /**
    * Announced description of what is loading.
    *

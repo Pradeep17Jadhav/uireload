@@ -95,6 +95,25 @@ export const Sizes: Story = {
   ),
 };
 
+/** `shape` changes the corners: a pill, rounded or square. A dot follows it too. */
+export const Shapes: Story = {
+  render: () => (
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      {(["pill", "rounded", "square"] as const).map((shape) => (
+        <Badge key={shape} content="New" shape={shape} tone="primary" />
+      ))}
+      {(["pill", "rounded", "square"] as const).map((shape) => (
+        <Badge key={shape} content={8} shape={shape} label="8 unread">
+          <Avatar initials="AR" variant={shape === "pill" ? "circular" : shape} size="lg" />
+        </Badge>
+      ))}
+      {(["pill", "square"] as const).map((shape) => (
+        <Badge key={shape} dot shape={shape} tone="success" label="Active" />
+      ))}
+    </div>
+  ),
+};
+
 /** Right to left in the high contrast scheme. */
 export const HighContrastRtl: Story = {
   ...Counts,

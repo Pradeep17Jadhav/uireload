@@ -107,3 +107,44 @@ describe("ImageViewer", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
+
+describe("ImageViewer: zoom and backdrop", () => {
+  const images = [{ src: "/1.jpg", alt: "One" }];
+  const scale = () =>
+    /scale\(([\d.]+)\)/.exec(
+      document.querySelector<HTMLElement>(".uir-image-viewer__image")?.style.transform ?? ""
+    )?.[1];
+
+  it("zooms by zoomStep, up to maxZoom", async () => {
+    render(<ImageViewer images={images} defaultOpen zoomStep={1} maxZoom={2.5} />);
+    await userEvent.keyboard("+");
+    expect(scale()).toBe("2");
+    await userEvent.keyboard("+");
+    expect(scale()).toBe("2.5");
+  });
+
+  it("zooms with the wheel unless wheelZoom is off", () => {
+    const { unmount } = render(<ImageViewer images={images} defaultOpen />);
+    const stage = () => document.querySelector(".uir-image-viewer__stage") as Element;
+    fireEvent.wheel(stage(), { deltaY: -400 });
+    expect(Number(scale())).toBeGreaterThan(1);
+    unmount();
+    render(<ImageViewer images={images} defaultOpen wheelZoom={false} />);
+    fireEvent.wheel(stage(), { deltaY: -400 });
+    expect(scale()).toBe("1");
+  });
+
+  it("closes on a press beside the picture unless that is off", async () => {
+    const onOpenChange = vi.fn();
+    const viewer = (close: boolean) => (
+      <ImageViewer images={images} open onOpenChange={onOpenChange} closeOnBackdropPress={close} />
+    );
+    const { rerender } = render(viewer(false));
+    const stage = document.querySelector(".uir-image-viewer__stage") as Element;
+    await userEvent.click(stage);
+    expect(onOpenChange).not.toHaveBeenCalled();
+    rerender(viewer(true));
+    await userEvent.click(stage);
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+  });
+});

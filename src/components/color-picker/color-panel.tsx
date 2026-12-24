@@ -29,6 +29,8 @@ export interface ColorPanelProps {
   disabled: boolean;
   /** `settled` is false in the middle of a drag. */
   onPick: (value: string | null, settled: boolean) => void;
+  /** Ends a drag that is still going on, at the colour it is at. */
+  onSettle: () => void;
   classNames: PartClassNames<ColorPickerPart> | undefined;
   t: Translate;
 }
@@ -45,6 +47,7 @@ export function ColorPanel({
   clearable,
   disabled,
   onPick,
+  onSettle,
   classNames,
   t,
 }: ColorPanelProps): ReactElement {
@@ -68,12 +71,18 @@ export function ColorPanel({
   };
 
   const areaRef = useRef<HTMLDivElement>(null);
-  const live = useRef({ color, place });
+  const live = useRef({ color, place, onSettle });
   useEffect(() => {
-    live.current = { color, place };
+    live.current = { color, place, onSettle };
   });
   const stopDrag = useRef<(() => void) | null>(null);
-  useEffect(() => () => stopDrag.current?.(), []);
+  useEffect(
+    () => () => {
+      stopDrag.current?.();
+      live.current.onSettle();
+    },
+    []
+  );
 
   const startDrag = (event: PointerEvent<HTMLDivElement>): void => {
     const area = areaRef.current;
@@ -171,6 +180,10 @@ export function ColorPanel({
     dir: "ltr",
     className: cx("uir-color-picker__bar", `uir-color-picker__${part}`, classNames?.[part]),
     "aria-label": t(part === "hue" ? "colorPicker.hue" : "colorPicker.alpha"),
+    onPointerUp: onSettle,
+    onPointerCancel: onSettle,
+    onKeyUp: onSettle,
+    onBlur: onSettle,
   });
 
   return (
@@ -222,8 +235,6 @@ export function ColorPanel({
             onChange={(event: ChangeEvent<HTMLInputElement>) =>
               place({ ...color, h: Number(event.target.value) }, false)
             }
-            onPointerUp={() => value !== null && onPick(value, true)}
-            onKeyUp={() => value !== null && onPick(value, true)}
           />
           {alpha ? (
             <input
@@ -235,8 +246,6 @@ export function ColorPanel({
               onChange={(event: ChangeEvent<HTMLInputElement>) =>
                 place({ ...color, a: Number(event.target.value) / 100 }, false)
               }
-              onPointerUp={() => value !== null && onPick(value, true)}
-              onKeyUp={() => value !== null && onPick(value, true)}
             />
           ) : null}
           <div className="uir-color-picker__row">

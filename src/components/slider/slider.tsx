@@ -148,6 +148,7 @@ export function Slider(inProps: SliderProps) {
     min = 0,
     max = 100,
     step = 1,
+    minDistance = 0,
     marks,
     showLabels = true,
     getAriaValueText,
@@ -323,15 +324,17 @@ export function Slider(inProps: SliderProps) {
        * inputs will happily cross, and a slider whose thumbs have swapped is a slider reporting a
        * minimum above its maximum.
        */
-      const floor = index > 0 ? (values[index - 1] as number) : min;
-      const ceiling = index < values.length - 1 ? (values[index + 1] as number) : max;
+      const floor = index > 0 ? (values[index - 1] as number) + minDistance : min;
+      const ceiling = index < values.length - 1 ? (values[index + 1] as number) - minDistance : max;
+      /* The ends given from outside may already be too close. Then this one can only move away. */
+      if (floor > ceiling) return;
 
       const ordered = [...values];
       ordered[index] = Math.min(Math.max(target, floor), ceiling);
 
       emit(ordered, phase);
     },
-    [disabled, emit, grid, max, min]
+    [disabled, emit, grid, max, min, minDistance]
   );
 
   /** A drag or key sequence has begun. */

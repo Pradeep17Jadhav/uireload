@@ -144,3 +144,25 @@ describe("Wizard", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 });
+
+describe("Wizard: hideHeading", () => {
+  it("keeps the heading hidden while it has the focus", async () => {
+    render(
+      <Wizard
+        label="Setup"
+        hideHeading
+        steps={[
+          { id: "a", label: "First", content: "A" },
+          { id: "b", label: "Second", content: "B" },
+        ]}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+    const heading = document.activeElement;
+    expect(heading).toHaveClass("uir-wizard__heading");
+    expect(heading).toHaveTextContent("Second");
+    /* The class shows an element that has the focus itself, so it has to be on one around it. */
+    expect(heading).not.toHaveClass("uir-visually-hidden");
+    expect(heading?.closest(".uir-visually-hidden")).not.toBeNull();
+  });
+});

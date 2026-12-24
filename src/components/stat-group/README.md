@@ -26,16 +26,17 @@ A secondary component: built on `Tile`, `Text`, `TrendValue` and `Skeleton`.
 
 ## Props
 
-| Prop      | Type                       | Default                      | Notes                                                                       |
-| --------- | -------------------------- | ---------------------------- | --------------------------------------------------------------------------- |
-| `items`   | `readonly StatGroupItem[]` | required                     | The figures, in reading order.                                              |
-| `layout`  | `"joined" \| "plain"`      | `"joined"`                   | `joined` puts the figures in one framed strip with a hairline between them. |
-| `columns` | `1 \| 2 \| 3 \| 4`         | the number of items, up to 4 | How many columns when there is room.                                        |
-| `align`   | `"start" \| "center"`      | `"center"`                   | Where the text sits in each cell.                                           |
-| `size`    | `Size`                     | `"md"`                       | Size of the figures and the space around them.                              |
-| `loading` | `boolean`                  | `false`                      | Shows placeholders in place of the figures.                                 |
-| `locale`  | `string`                   | —                            | Locale for writing `trend`. The browser's by default.                       |
-| `tone`    | `Tone`                     | `"neutral"`                  | Colour of the figures.                                                      |
+| Prop        | Type                               | Default                      | Notes                                                                       |
+| ----------- | ---------------------------------- | ---------------------------- | --------------------------------------------------------------------------- |
+| `items`     | `readonly StatGroupItem[]`         | required                     | The figures, in reading order.                                              |
+| `layout`    | `"joined" \| "plain"`              | `"joined"`                   | `joined` puts the figures in one framed strip with a hairline between them. |
+| `columns`   | `1 \| 2 \| 3 \| 4`                 | the number of items, up to 4 | How many columns when there is room.                                        |
+| `align`     | `"start" \| "center"`              | `"center"`                   | Where the text sits in each cell.                                           |
+| `size`      | `Size`                             | `"md"`                       | Size of the figures and the space around them.                              |
+| `loading`   | `boolean`                          | `false`                      | Shows placeholders in place of the figures.                                 |
+| `locale`    | `string`                           | —                            | Locale for writing `trend`. The browser's by default.                       |
+| `tone`      | `Tone`                             | `"neutral"`                  | Colour of the figures.                                                      |
+| `elevation` | `"flat" \| "raised" \| "floating"` | `"flat"`                     | How far the card seems to be above the page.                                |
 
 A figure is `{ value, label, id?, description?, icon?, trend?, lowerIsBetter?, chart?, tone? }`.
 

@@ -293,6 +293,23 @@
     }
   }
 
+  .uir-date-range-field__summary {
+    align-items: center;
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--uir-control-font-size-sm);
+    gap: var(--uir-space-4) var(--uir-space-16);
+    justify-content: space-between;
+    min-block-size: var(--uir-space-40);
+    padding: var(--uir-space-8) var(--uir-space-12);
+  }
+
+  .uir-date-range-field__length {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uir-date-range-field__control {
       transition-duration: 0ms;

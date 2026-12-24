@@ -129,3 +129,27 @@ describe("ChatComposer", () => {
     expect(field()).toHaveAccessibleDescription("Be kind");
   });
 });
+
+describe("ChatComposer: files", () => {
+  it("refuses a file over maxFileSize, and reports the ones it takes", () => {
+    const onFilesChange = vi.fn();
+    const onFileReject = vi.fn();
+    render(
+      <ChatComposer
+        onSend={() => undefined}
+        attachable
+        maxFileSize={3}
+        onFilesChange={onFilesChange}
+        onFileReject={onFileReject}
+        classNames={{ error: "x-error" }}
+      />
+    );
+    const input = document.querySelector("input[type=file]") as HTMLInputElement;
+    const small = new File(["ab"], "small.txt");
+    const large = new File(["abcdef"], "large.txt");
+    fireEvent.change(input, { target: { files: [small, large] } });
+    expect(onFilesChange).toHaveBeenCalledExactlyOnceWith([small]);
+    expect(onFileReject).toHaveBeenCalledExactlyOnceWith(large, "too-large");
+    expect(document.querySelector(".x-error")).toHaveTextContent("large.txt");
+  });
+});

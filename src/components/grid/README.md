@@ -33,24 +33,25 @@ spans add up to a full row whatever the spacing.
 
 ## Props
 
-| Prop                           | Type                                      | Default       | Notes                                                          |
-| ------------------------------ | ----------------------------------------- | ------------- | -------------------------------------------------------------- |
-| `container`                    | `boolean`                                 | `false`       | Lays children out on the grid.                                 |
-| `columns`                      | `number`                                  | `12`          | Columns in this container.                                     |
-| `spacing`                      | `number \| string`                        | `0`           | Gap; a number is a multiple of `--uir-space`.                  |
-| `rowSpacing` / `columnSpacing` | `number \| string`                        | —             | One axis only.                                                 |
-| `direction`, `wrap`            | flex values                               | `row`, `wrap` |                                                                |
-| `alignItems`, `justifyContent` | CSS values                                | —             |                                                                |
-| `size`                         | `GridSpan \| { xs?, sm?, md?, lg?, xl? }` | —             | A number of columns, `"auto"` (content width) or `"grow"`.     |
-| `xs` `sm` `md` `lg` `xl`       | `GridSpan \| true`                        | —             | Shorthand for `size`; `true` is `"grow"`.                      |
-| `offset`                       | `number \| { xs?, … }`                    | —             | Columns to skip before the item.                               |
-| `item`                         | `boolean`                                 | —             | Accepted for migration; every child of a container is an item. |
-| `as`                           | `ElementType`                             | `"div"`       |                                                                |
+| Prop                           | Type                                      | Default       | Notes                                                                                                                                                    |
+| ------------------------------ | ----------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `container`                    | `boolean`                                 | `false`       | Lays children out on the grid.                                                                                                                           |
+| `columns`                      | `number`                                  | `12`          | Columns in this container.                                                                                                                               |
+| `minItemWidth`                 | `number \| string`                        | —             | Lets a `container` decide how many columns fit: as many as can be this wide, all as wide as each other. The items need no `size`. A number is in pixels. |
+| `spacing`                      | `number \| string`                        | `0`           | Gap; a number is a multiple of `--uir-space`.                                                                                                            |
+| `rowSpacing` / `columnSpacing` | `number \| string`                        | —             | One axis only.                                                                                                                                           |
+| `direction`, `wrap`            | flex values                               | `row`, `wrap` |                                                                                                                                                          |
+| `alignItems`, `justifyContent` | CSS values                                | —             |                                                                                                                                                          |
+| `size`                         | `GridSpan \| { xs?, sm?, md?, lg?, xl? }` | —             | A number of columns, `"auto"` (content width) or `"grow"`.                                                                                               |
+| `xs` `sm` `md` `lg` `xl`       | `GridSpan \| true`                        | —             | Shorthand for `size`; `true` is `"grow"`.                                                                                                                |
+| `offset`                       | `number \| { xs?, … }`                    | —             | Columns to skip before the item.                                                                                                                         |
+| `item`                         | `boolean`                                 | —             | Accepted for migration; every child of a container is an item.                                                                                           |
+| `as`                           | `ElementType`                             | `"div"`       |                                                                                                                                                          |
 
 ## CSS contract
 
 ```
-.uir-grid   data-container, data-item (a child of a container),
+.uir-grid   data-container, data-item (a child of a container),, data-auto
             data-xs | data-sm | data-md | data-lg | data-xl  = span | auto | grow,
             data-offset-xs, data-offset-sm, data-offset-md, data-offset-lg, data-offset-xl
 ```

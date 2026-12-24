@@ -40,6 +40,7 @@ export const FeatureList = forwardRef<HTMLUListElement, FeatureListProps>(
       columns = 2,
       layout = "inline",
       tone = "primary",
+      elevation,
       titleAs = "h3",
       className,
       classNames,
@@ -102,6 +103,7 @@ export const FeatureList = forwardRef<HTMLUListElement, FeatureListProps>(
               key={item.id ?? index}
               as="li"
               fullHeight
+              elevation={elevation}
               className={itemClass}
               classNames={{ body: bodyClass }}
             >

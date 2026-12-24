@@ -35,6 +35,9 @@ export interface FeatureListOwnProps {
   layout?: "inline" | "card" | undefined;
   /** Colour of the icons. @default "primary" */
   tone?: Tone | undefined;
+
+  /** How far the card seems to be above the page. With `layout="card"`. @default "flat" */
+  elevation?: "flat" | "raised" | "floating" | undefined;
   /** The titles' element. Pick the rank that fits the page outline. @default "h3" */
   titleAs?: ElementType | undefined;
   /** Extra class names per inner part. */

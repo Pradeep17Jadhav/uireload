@@ -1278,3 +1278,8 @@ export const Count: Story = {
     </div>
   ),
 };
+
+/** A button that empties the field and keeps the focus in it. */
+export const Clearable: Story = {
+  args: { label: "Website", defaultValue: "https://example.com", clearable: true },
+};

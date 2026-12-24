@@ -6,6 +6,7 @@
  */
 
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
+import type { Tone } from "../../foundations";
 
 /**
  * The type scale.
@@ -22,7 +23,7 @@ export type TextVariant = "body" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
  * something about contrast it cannot see. A component whose default is a specific colour imposes that
  * decision on every call site.
  */
-export type TextTone = "inherit" | "default" | "muted" | "subtle";
+export type TextTone = "inherit" | "default" | "muted" | "subtle" | Exclude<Tone, "neutral">;
 
 export interface TextOwnProps {
   /** What to render. */
@@ -40,6 +41,12 @@ export interface TextOwnProps {
    * @default "body"
    */
   variant?: TextVariant | undefined;
+
+  /** Size of the letters, when it is not the one of the `variant`. */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | undefined;
+
+  /** Weight of the letters, when it is not the one of the `variant`. */
+  weight?: "regular" | "medium" | "semibold" | "bold" | undefined;
 
   /**
    * Semantic colour.
@@ -82,6 +89,12 @@ export interface TextOwnProps {
    * @default false
    */
   noWrap?: boolean | undefined;
+
+  /** Most lines to show. The rest is cut off with an ellipsis. Use `ExpandableText` when people need the rest. */
+  lines?: number | undefined;
+
+  /** Makes all digits as wide as each other, so that numbers in a column line up. @default false */
+  tabularNums?: boolean | undefined;
 
   /**
    * Space below, for when the element is not in a flow that already spaces it.

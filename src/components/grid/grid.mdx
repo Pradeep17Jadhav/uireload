@@ -47,6 +47,12 @@ The older `item xs` way of writing sizes still works, to make moving existing co
 
 <Canvas of={GridStories.LegacyShorthand} />
 
+### As many as fit
+
+With `minItemWidth` the grid decides how many columns fit. There are no breakpoints to choose.
+
+<Canvas of={GridStories.AsManyAsFit} />
+
 ## Props
 
 <ArgTypes of={GridStories} />
@@ -74,6 +80,8 @@ Custom properties are set inline by the component:
 - `--uir-grid-offset-xs` through `--uir-grid-offset-xl` — offsets.
 - `--uir-grid-parent-columns` — the parent container's column count.
 - `--uir-grid-parent-gap` — the parent container's column gap.
+
+More state: `data-auto`.
 
 ## Accessibility
 

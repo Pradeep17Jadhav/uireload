@@ -46,6 +46,31 @@
     }
   }
 
+  .uir-drawer__backdrop[data-backdrop="blur"] {
+    backdrop-filter: blur(var(--uir-space-8));
+  }
+
+  .uir-drawer__backdrop[data-backdrop="clear"] {
+    background-color: transparent;
+  }
+
+  .uir-drawer[data-floating] {
+    --_gap: var(--uir-drawer-gap, var(--uir-space-12));
+
+    border: var(--uir-control-border-width) solid var(--uir-border);
+    border-radius: var(--uir-drawer-radius, var(--uir-radius-xl));
+    margin: var(--_gap);
+  }
+
+  .uir-drawer[data-floating][data-vertical] {
+    block-size: auto;
+    max-inline-size: calc(100vw - var(--_gap) * 2);
+  }
+
+  .uir-drawer[data-floating]:not([data-vertical]) {
+    inline-size: auto;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uir-drawer__backdrop {
       animation: none;

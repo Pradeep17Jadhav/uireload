@@ -417,6 +417,10 @@
     }
   }
 
+  [data-uir-scheme="high-contrast"] .uir-multi-combobox__chip {
+    box-shadow: inset 0 0 0 var(--uir-border-width) currentcolor;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uir-multi-combobox__control,
     .uir-multi-combobox__toggle > svg {

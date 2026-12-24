@@ -317,6 +317,61 @@
    * elevation tiers are kept as border weights rather than shadows: a tier that cannot be seen should
    * fall back to something that can.
    */
+
+  .uir-tile__media {
+    border-start-end-radius: calc(var(--uir-tile-radius) - var(--uir-control-border-width));
+    border-start-start-radius: calc(var(--uir-tile-radius) - var(--uir-control-border-width));
+    display: grid;
+    flex: none;
+    overflow: hidden;
+  }
+
+  .uir-tile__media > img,
+  .uir-tile__media > video {
+    aspect-ratio: var(--uir-tile-media-ratio, 16 / 9);
+    block-size: 100%;
+    display: block;
+    inline-size: 100%;
+    object-fit: cover;
+  }
+
+  .uir-tile__column {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  @media (width >= 600px) {
+    .uir-tile[data-media="start"] {
+      flex-direction: row;
+    }
+
+    .uir-tile[data-media="start"] > .uir-tile__media {
+      border-end-start-radius: calc(var(--uir-tile-radius) - var(--uir-control-border-width));
+      border-start-end-radius: 0;
+      inline-size: var(--uir-tile-media-width, 35%);
+    }
+
+    .uir-tile[data-media="start"] > .uir-tile__media > :is(img, video) {
+      aspect-ratio: auto;
+    }
+  }
+
+  .uir-tile[data-selected] {
+    --uir-tile-border: var(--uir-primary);
+
+    background-color: var(--uir-tile-selected, var(--uir-primary-soft));
+    box-shadow:
+      var(--uir-tile-shadow),
+      0 0 0 var(--uir-border-width) var(--uir-primary);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-tile[data-interactive][data-selected]:not([data-loading]):hover {
+      background-color: var(--uir-tile-selected, var(--uir-primary-soft));
+    }
+  }
   @media (forced-colors: active) {
     .uir-tile {
       background-color: Canvas;
@@ -337,6 +392,10 @@
 
     .uir-tile[data-loading] .uir-tile__body {
       background-color: GrayText;
+    }
+
+    .uir-tile[data-selected] {
+      outline: var(--uir-border-width-thick) solid Highlight;
     }
   }
 }

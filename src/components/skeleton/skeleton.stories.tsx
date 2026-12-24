@@ -178,6 +178,16 @@ export const Sizes: Story = {
   ),
 };
 
+/** A sheen that passes over it, or a slow fade for pages with many of them. */
+export const Animations: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "2rem" }}>
+      <Skeleton lines={3} animation="wave" />
+      <Skeleton lines={3} animation="pulse" />
+    </div>
+  ),
+};
+
 /** RTL and high contrast. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

@@ -54,6 +54,7 @@ An item without a `panel` renders as a tab only and gets no `aria-controls`. In 
 - `scrollable` defaults to `true`, so a strip that overflows scrolls rather than wrapping or clipping tabs.
 - A disabled tab stays rendered and visible and is skipped by the arrow keys and `Home` / `End`. Setting `disabled` on the bar removes every tab from the tab order.
 - `ref` is forwarded to the `tablist` element.
+- `variant="enclosed"` draws folder tabs, for open files or records. With `onClose` people can close them, and `actions` holds the button that opens another.
 
 ## Examples
 
@@ -129,6 +130,18 @@ With `onReorder` the user can drag a tab, or press `Alt` and an arrow key to mov
 
 <Canvas of={TabBarStories.Reorderable} />
 
+### With icons
+
+An `icon` before each label, in all three looks.
+
+<Canvas of={TabBarStories.WithIcons} />
+
+### Open files
+
+Tabs that can be closed, with the cross or the Delete key, and a button that opens another.
+
+<Canvas of={TabBarStories.OpenFiles} />
+
 ## Props
 
 <ArgTypes of={TabBarStories} />
@@ -178,6 +191,14 @@ Component tokens can be set on any ancestor or on one tab bar:
 - `--uir-tab-bar-track`, `--uir-tab-bar-thumb`, `--uir-tab-bar-radius` — the track, the chosen tab and the corners of `pill`.
 
 The selection indicator is an `::after` pseudo-element on the tab rather than a separate element, so it is always exactly as wide as the tab it marks and needs no measurement in JavaScript. `data-focused` is styled alongside `:focus-visible`, so a focused tab that is not selected stays visibly distinct under manual activation.
+
+More state: `data-has-actions`.
+
+`.uir-tab-bar__icon` is stable too.
+
+`.uir-tab-bar__close` is stable too.
+
+`.uir-tab-bar__actions` is stable too.
 
 ## Accessibility
 

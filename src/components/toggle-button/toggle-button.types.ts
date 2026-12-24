@@ -5,7 +5,7 @@
  */
 
 import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
-import type { Size, Tone, Variant } from "../../foundations";
+import type { Shape, Size, Tone, Variant } from "../../foundations";
 
 /**
  * The ARIA role a toggle button renders.
@@ -42,6 +42,9 @@ export interface ToggleButtonOwnProps {
    * @default "md"
    */
   size?: Size | undefined;
+
+  /** Corners of the button. A `ToggleButtonGroup` decides for its members. @default "rounded" */
+  shape?: Shape | undefined;
 
   /**
    * Whether the button is in its pressed state.

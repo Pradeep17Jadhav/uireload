@@ -73,6 +73,9 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   filterOptions?: ((options: readonly T[], inputValue: string) => readonly T[]) | undefined;
   /** Custom content for one option. The option element and its ARIA stay the component's. */
   renderOption?: ((option: T, state: ComboboxOptionState) => ReactNode) | undefined;
+
+  /** Marks the letters that were typed in each option. @default false */
+  highlightMatches?: boolean | undefined;
   /**
    * Keep whatever the user typed when the field loses focus, instead of putting back the
    * selected option's label. For search boxes and free-text entry; read the text through

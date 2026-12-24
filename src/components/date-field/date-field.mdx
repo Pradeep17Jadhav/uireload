@@ -37,6 +37,8 @@ The typed text is the source of truth while the user types:
 - `label` and `helperText` render the visible label and description. `invalid`, `required`, `disabled` and `readOnly` are read from an enclosing `FormField` when unset.
 - `size` is `sm`, `md` (the default) or `lg`; `fullWidth` stretches the field to its container.
 - `name` submits the ISO value through a hidden input. Other input attributes go to the text `<input>`.
+- `presets` puts quick choices under the calendar, such as "Tomorrow" or "In two weeks". Give a function when the date depends on today.
+- `renderDay` writes something short under each day, such as the price of a flight.
 
 ## Examples
 
@@ -69,6 +71,18 @@ Set `invalid` and say what is wrong in `helperText`. A date that cannot be read 
 Days that mean something are marked in the calendar, with a legend under it.
 
 <Canvas of={DateFieldStories.Marks} />
+
+### Quick choices
+
+Quick choices under the calendar, week numbers, and a button that empties the field.
+
+<Canvas of={DateFieldStories.QuickChoices} />
+
+### Price under each day
+
+`renderDay` with the cheapest flight of each day. Sundays have none.
+
+<Canvas of={DateFieldStories.PriceUnderEachDay} />
 
 ## Props
 
@@ -115,6 +129,8 @@ Component tokens are read, never declared, so they can be set on any ancestor or
 - `--uir-date-field-ring` — focus ring inside the control.
 - `--uir-date-field-fill` — control background.
 - `--uir-date-field-radius` — control corner radius.
+
+`.uir-date-field__presets` is stable too.
 
 ## Accessibility
 

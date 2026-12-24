@@ -28,6 +28,8 @@ Appearance props:
 
 Labels truncate with an ellipsis rather than wrapping.
 
+- `shape` is `pill`, `rounded` or `square`. `selected` on a chip with `intent="button"` makes it a filter that is on or off.
+
 ## Examples
 
 ### Default
@@ -90,6 +92,18 @@ The chip does not remove itself: `onRemove` tells you to update your list. Give 
 
 <Canvas of={ChipStories.Status} />
 
+### Shapes
+
+`shape` for the corners, and `variant="solid"` for the few chips that must be seen first.
+
+<Canvas of={ChipStories.Shapes} />
+
+### Selectable
+
+`selected` makes a chip a choice that is on or off. For a group with one value, use `CheckboxGroup` or `RadioGroup`.
+
+<Canvas of={ChipStories.Selectable} />
+
 ## Props
 
 <ArgTypes of={ChipStories} />
@@ -112,7 +126,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `remove` — `.uir-chip__remove` — the remove button for `intent="remove"`.
 - `remove-glyph` — `.uir-chip__remove-glyph` — the cross, drawn from two rotated borders.
 
-State is exposed as `data-intent`, `data-tone`, `data-size`, `data-variant` and `data-disabled` on the root. Hover styles are gated on `data-intent="button"`, so a static chip does not signal that it is clickable.
+State is exposed as `data-disabled`, `data-intent`, `data-intent="button"`, `data-selected`, `data-shape`, `data-size`, `data-tone`, `data-variant`.
 
 ```css
 .uir-chip                  /* root */

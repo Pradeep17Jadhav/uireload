@@ -27,6 +27,9 @@ Keyboard and focus follow the WAI-ARIA APG Dialog pattern, implemented by `useFo
 | `maxWidth`             | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| false`  | —           | Breakpoint caps (444/600/900/1200/1536px); overrides `size`.                                          |
 | `fullWidth`            | `boolean`                                        | `false`     | Fill the cap instead of shrinking to content.                                                         |
 | `fullScreen`           | `boolean`                                        | `false`     | Cover the viewport; no radius.                                                                        |
+| `fullScreenBelow`      | `"sm" \| "md"`                                   | —           | Fills the screen on small windows only: under 600px with `sm`, under 900px with `md`. For long forms. |
+| `placement`            | `"center" \| "top"`                              | `"center"`  | `top` keeps it near the top, so that it does not move when what is in it grows, as in a search.       |
+| `backdrop`             | `"dim" \| "blur" \| "clear"`                     | `"dim"`     | What is behind it: darker, blurred, or as it was.                                                     |
 | `scroll`               | `"paper" \| "body"`                              | `"paper"`   | Scroll the content, or the whole overlay.                                                             |
 | `initialFocus`         | `"auto" \| "container" \| RefObject`             | `"auto"`    | Where focus lands on open. A ref names the element.                                                   |
 | `restoreFocus`         | `boolean`                                        | `true`      |                                                                                                       |
@@ -120,8 +123,8 @@ had it before.
 ## CSS contract
 
 ```
-.uir-dialog                  the surface; role=dialog | alertdialog, aria-modal, tabindex=-1
-.uir-dialog__backdrop        covers the viewport, blocks pointer events, aria-hidden
+.uir-dialog                  the surface; role=dialog | alertdialog, aria-modal, tabindex=-1  data-placement, data-full-screen-below
+.uir-dialog__backdrop        covers the viewport, blocks pointer events, aria-hidden  data-backdrop
 .uir-dialog__header          UI5's @csspart header
 .uir-dialog__title           the heading, and the aria-labelledby target
 .uir-dialog__content         UI5's @csspart content; the only scrolling region

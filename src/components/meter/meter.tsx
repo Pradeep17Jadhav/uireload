@@ -1,7 +1,14 @@
 /** Meter: where a value lies on a scale that has a start and an end. */
 
-import { forwardRef, useId, type CSSProperties } from "react";
-import { cx, isRenderable, useDefaultProps, useLocale, useTranslator } from "../../internal";
+import { forwardRef, type CSSProperties } from "react";
+import {
+  cx,
+  isRenderable,
+  useDefaultProps,
+  useLocale,
+  useSafeId,
+  useTranslator,
+} from "../../internal";
 import type { Tone } from "../../foundations";
 import type { MeterProps } from "./meter.types";
 
@@ -61,7 +68,7 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(inPro
   } = useDefaultProps("Meter", inProps);
   const locale = useLocale(localeProp);
   const t = useTranslator(messages, locale);
-  const id = useId();
+  const id = useSafeId("uir-meter");
 
   const write = (number: number): string =>
     formatValue?.(number) ?? number.toLocaleString(locale, { maximumFractionDigits: 2 });

@@ -1,0 +1,32 @@
+import { Canvas, Meta } from "@storybook/blocks";
+import * as Screens from "../examples/screens.stories";
+
+<Meta title="Getting started/Examples" />
+
+# Examples
+
+Whole screens, built only from the components. They have no CSS of their own but a width and some space. Press "Show code" under each one to copy it, and use the toolbar to see it dark, right to left or denser.
+
+## Booking a stay
+
+A [DateRangeField](?path=/docs/components-daterangefield--docs) that counts nights: prices under the days, booked days that can still be the day of leaving, and the length of the stay. The rooms are a [RadioGroup](?path=/docs/components-radiogroup--docs) with `variant="card"`.
+
+<Canvas of={Screens.BookingAStay} />
+
+## Checkout
+
+A [Stepper](?path=/docs/components-stepper--docs) with icons, a [DateField](?path=/docs/components-datefield--docs) with quick choices, and a [TimeField](?path=/docs/components-timefield--docs) where the times that are taken cannot be chosen.
+
+<Canvas of={Screens.Checkout} />
+
+## Account settings
+
+A [Switch](?path=/docs/components-switch--docs) for each setting. The first one saves when it is pressed and shows that with `loading`.
+
+<Canvas of={Screens.AccountSettings} />
+
+## Invoices
+
+Each filter is a [Chip](?path=/docs/components-chip--docs) with `selected`. The menu of a row (`rowActions`) shows shortcuts and a red item, and [Pagination](?path=/docs/components-pagination--docs) says what is on the page.
+
+<Canvas of={Screens.Invoices} />

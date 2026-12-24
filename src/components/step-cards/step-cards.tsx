@@ -40,6 +40,7 @@ export const StepCards = forwardRef<HTMLOListElement, StepCardsProps>(
       columns = 3,
       start = 1,
       tone = "primary",
+      elevation,
       titleAs = "h3",
       className,
       classNames,
@@ -65,6 +66,7 @@ export const StepCards = forwardRef<HTMLOListElement, StepCardsProps>(
             key={item.id ?? index}
             as="li"
             fullHeight
+            elevation={elevation}
             className={cx("uir-step-cards__item", classNames?.item)}
             classNames={{ body: cx("uir-step-cards__body", classNames?.body) }}
           >

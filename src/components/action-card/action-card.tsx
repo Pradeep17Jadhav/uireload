@@ -47,6 +47,7 @@ export const ActionCard = forwardRef<HTMLElement, ActionCardProps>(
       orientation = "horizontal",
       arrow = true,
       tone = "primary",
+      elevation,
       titleAs = "h3",
       className,
       classNames,
@@ -60,6 +61,7 @@ export const ActionCard = forwardRef<HTMLElement, ActionCardProps>(
         {...rest}
         ref={ref}
         tone={tone}
+        elevation={elevation}
         fullHeight
         className={cx("uir-action-card", classNames?.root, className)}
         classNames={{ body: cx("uir-action-card__body", classNames?.body) }}

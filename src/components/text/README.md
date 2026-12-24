@@ -9,19 +9,23 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop           | Type                                            | Default     | Notes                                    |
-| -------------- | ----------------------------------------------- | ----------- | ---------------------------------------- |
-| `children`     | `ReactNode`                                     | —           |                                          |
-| `variant`      | `"body" \| "h1" … "h6"`                         | `"body"`    | Also chooses the **element**.            |
-| `tone`         | `"inherit" \| "default" \| "muted" \| "subtle"` | `"inherit"` |                                          |
-| `as`           | `ElementType`                                   | —           | Escape hatch. Element only, not styling. |
-| `align`        | `"start" \| "center" \| "end" \| "justify"`     | `"start"`   | Logical, not left/right.                 |
-| `noWrap`       | `boolean`                                       | `false`     | One line, truncated.                     |
-| `gutterBottom` | `boolean`                                       | `false`     |                                          |
-| `measure`      | `"none" \| "short" \| "long"`                   | `"none"`    | Capped in `ch`.                          |
-| `overline`     | `boolean`                                       | `false`     |                                          |
-| `className`    | `string`                                        | —           |                                          |
-| `ref`          | `Ref<HTMLElement>`                              | —           | Whatever `as` or `variant` renders.      |
+| Prop           | Type                                                                                                                        | Default     | Notes                                                                                                     |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| `children`     | `ReactNode`                                                                                                                 | —           |                                                                                                           |
+| `variant`      | `"body" \| "h1" … "h6"`                                                                                                     | `"body"`    | Also chooses the **element**.                                                                             |
+| `size`         | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl" \| "4xl"`                                                           | —           | Size of the letters, when it is not the one of the `variant`.                                             |
+| `weight`       | `"regular" \| "medium" \| "semibold" \| "bold"`                                                                             | —           | Weight of the letters, when it is not the one of the `variant`.                                           |
+| `tone`         | `"inherit" \| "default" \| "muted" \| "subtle" \| "primary" \| "secondary" \| "success" \| "warning" \| "danger" \| "info"` | `"inherit"` | Colour. The named tones are for text that means something, such as an amount that is late.                |
+| `as`           | `ElementType`                                                                                                               | —           | Escape hatch. Element only, not styling.                                                                  |
+| `align`        | `"start" \| "center" \| "end" \| "justify"`                                                                                 | `"start"`   | Logical, not left/right.                                                                                  |
+| `noWrap`       | `boolean`                                                                                                                   | `false`     | One line, truncated.                                                                                      |
+| `lines`        | `number`                                                                                                                    | —           | Most lines to show. The rest is cut off with an ellipsis. Use `ExpandableText` when people need the rest. |
+| `tabularNums`  | `boolean`                                                                                                                   | `false`     | Makes all digits as wide as each other, so that numbers in a column line up.                              |
+| `gutterBottom` | `boolean`                                                                                                                   | `false`     |                                                                                                           |
+| `measure`      | `"none" \| "short" \| "long"`                                                                                               | `"none"`    | Capped in `ch`.                                                                                           |
+| `overline`     | `boolean`                                                                                                                   | `false`     |                                                                                                           |
+| `className`    | `string`                                                                                                                    | —           |                                                                                                           |
+| `ref`          | `Ref<HTMLElement>`                                                                                                          | —           | Whatever `as` or `variant` renders.                                                                       |
 
 ## The variant chooses the element
 
@@ -118,7 +122,7 @@ None. `Text` renders no focusable element and handles no keys.
 ## CSS contract
 
 ```
-.uir-text   the root element; data-variant, data-tone, data-align
+.uir-text   the root element; data-variant, data-tone, data-align, data-size, data-weight, data-lines, data-tabular
             and, when set, data-overline, data-measure, data-nowrap, data-gutter
 ```
 

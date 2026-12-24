@@ -139,6 +139,7 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
     });
 
     const go = (index: number): void => {
+      if (count === 0) return;
       const next = Math.min(count - 1, Math.max(0, index));
       setAt(next);
       plot.current?.children[next]?.scrollIntoView?.({ block: "nearest", inline: "nearest" });

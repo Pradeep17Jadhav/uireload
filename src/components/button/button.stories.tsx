@@ -170,3 +170,21 @@ export const LongLabel: Story = {
     </div>
   ),
 };
+
+/** `shape` changes the corners. */
+export const Shapes: Story = {
+  render: (args) => (
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      {(["rounded", "pill", "square"] as const).map((shape) => (
+        <Button key={shape} {...args} shape={shape} variant="solid">
+          {shape}
+        </Button>
+      ))}
+    </div>
+  ),
+};
+
+/** `loadingText` says what is going on, beside the indicator. */
+export const LoadingText: Story = {
+  args: { loading: true, loadingText: "Saving…", variant: "solid" },
+};

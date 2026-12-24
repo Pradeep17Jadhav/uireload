@@ -50,6 +50,9 @@ export interface StatGroupOwnProps {
   size?: Size | undefined;
   /** Colour of the figures. `neutral` is the text colour. @default "neutral" */
   tone?: Tone | undefined;
+
+  /** How far the card seems to be above the page. @default "flat" */
+  elevation?: "flat" | "raised" | "floating" | undefined;
   /** Shows placeholders in place of the figures. @default false */
   loading?: boolean | undefined;
   /** Locale for writing `trend`. The browser's by default. */

@@ -1,2 +1,8 @@
 export { Avatar, initialsFrom } from "./avatar";
-export type { AvatarProps, AvatarOwnProps, AvatarShape, AvatarSize } from "./avatar.types";
+export type {
+  AvatarProps,
+  AvatarOwnProps,
+  AvatarShape,
+  AvatarSize,
+  AvatarStatus,
+} from "./avatar.types";

@@ -10,18 +10,21 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop         | Type                   | Default     | Notes                                                                                                 |
-| ------------ | ---------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `value`      | `number`               | —           | **Omitted means indeterminate.** Clamped to `0..max`.                                                 |
-| `max`        | `number`               | `100`       | The value that means complete.                                                                        |
-| `label`      | `string`               | `"Loading"` | The accessible name.                                                                                  |
-| `showValue`  | `boolean`              | `false`     | Render the number beside the bar.                                                                     |
-| `valueLabel` | `string`               | —           | A description of the step. Becomes `aria-valuetext`.                                                  |
-| `size`       | `"sm" \| "md" \| "lg"` | `"md"`      | Bar height.                                                                                           |
-| `tone`       | `Tone`                 | `"primary"` |                                                                                                       |
-| `className`  | `string`               | —           |                                                                                                       |
-| `ref`        | `Ref<HTMLDivElement>`  | —           |                                                                                                       |
-| `messages`   | `Messages`             | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop         | Type                   | Default     | Notes                                                                                                      |
+| ------------ | ---------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| `value`      | `number`               | —           | **Omitted means indeterminate.** Clamped to `0..max`.                                                      |
+| `max`        | `number`               | `100`       | The value that means complete.                                                                             |
+| `buffer`     | `number`               | —           | How much is ready ahead of `value`, on the same scale: the loaded part of a video, or the files that wait. |
+| `label`      | `string`               | `"Loading"` | The accessible name.                                                                                       |
+| `showValue`  | `boolean`              | `false`     | Render the number beside the bar.                                                                          |
+| `valueLabel` | `string`               | —           | A description of the step. Becomes `aria-valuetext`.                                                       |
+| `size`       | `"sm" \| "md" \| "lg"` | `"md"`      | Bar height.                                                                                                |
+| `segments`   | `number`               | —           | Cuts the bar into this many equal parts, for a task with a known number of steps.                          |
+| `striped`    | `boolean`              | `false`     | Moving stripes on the filled part, for work that goes on while the number stands still.                    |
+| `tone`       | `Tone`                 | `"primary"` |                                                                                                            |
+| `className`  | `string`               | —           |                                                                                                            |
+| `ref`        | `Ref<HTMLDivElement>`  | —           |                                                                                                            |
+| `messages`   | `Messages`             | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.      |
 
 ## `value` is optional, and that is the whole design
 
@@ -86,10 +89,11 @@ None. A loader is not interactive and has no tab stop.
 ## CSS contract
 
 ```
-.uir-loader          the root; data-size, data-tone, data-determinate (when determinate)
+.uir-loader          the root; data-size, data-tone, data-determinate (when determinate), data-striped, data-segmented
 .uir-loader__track   the whole range
 .uir-loader__fill    the filled portion
 .uir-loader__value   the number, or the valueLabel
+.uir-loader__buffer
 ```
 
 Component-local tokens: `--uir-loader-height`, `--uir-loader-fill`, `--uir-loader-track`,

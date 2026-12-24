@@ -191,3 +191,49 @@ describe("TreeSelect", () => {
     expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
   });
 });
+
+describe("TreeSelect: opening, closing and searching", () => {
+  const items = [
+    { id: "a", label: "Alpha", items: [{ id: "b", label: "Beta" }] },
+    { id: "c", label: "Gamma" },
+  ];
+
+  it("closes without a change when the chosen item is pressed again", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <TreeSelect label="Team" items={items} defaultValue={["c"]} onValueChange={onValueChange} />
+    );
+    const field = screen.getByRole("button", { name: /^Team/ });
+    await userEvent.click(field);
+    await userEvent.click(screen.getByRole("treeitem", { name: "Gamma" }));
+    expect(screen.queryByRole("tree")).toBeNull();
+    await userEvent.click(field);
+    screen.getByRole("treeitem", { name: "Gamma" }).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(screen.queryByRole("tree")).toBeNull();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("stays open with closeOnSelect={false}", async () => {
+    render(<TreeSelect label="Team" items={items} closeOnSelect={false} />);
+    await userEvent.click(screen.getByRole("button", { name: /^Team/ }));
+    await userEvent.click(screen.getByRole("treeitem", { name: "Gamma" }));
+    expect(screen.getByRole("tree")).toBeInTheDocument();
+  });
+
+  it("forgets the search when the page closes it", async () => {
+    const { rerender } = render(<TreeSelect label="Team" items={items} open />);
+    await userEvent.type(screen.getByRole("textbox"), "gam");
+    rerender(<TreeSelect label="Team" items={items} open={false} />);
+    rerender(<TreeSelect label="Team" items={items} open />);
+    expect(screen.getByRole("textbox")).toHaveValue("");
+  });
+
+  it("searches in the text of getItemText", async () => {
+    render(
+      <TreeSelect label="Team" items={items} open getItemText={(item) => `number ${item.id}`} />
+    );
+    await userEvent.type(screen.getByRole("textbox"), "number c");
+    expect(screen.getAllByRole("treeitem")).toHaveLength(1);
+  });
+});

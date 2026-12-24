@@ -84,3 +84,71 @@ describe("MentionField", () => {
     expect(found.map((one) => one.option.value)).toEqual(["asha", "arun"]);
   });
 });
+
+describe("MentionField: more", () => {
+  const options = [
+    { value: "1", label: "Asha" },
+    { value: "2", label: "Ben", disabled: true },
+  ];
+
+  it("does not offer the answer to one sign under another", async () => {
+    render(
+      <MentionField
+        label="Note"
+        searchDelay={0}
+        triggers={[
+          { sign: "@", options: () => options },
+          { sign: "#", options: () => new Promise<never>(() => undefined) },
+        ]}
+      />
+    );
+    const field = screen.getByLabelText("Note");
+    await userEvent.type(field, "@");
+    await screen.findByRole("option", { name: "Asha" });
+    await userEvent.type(field, "{Backspace}#");
+    expect(screen.queryByRole("option")).toBeNull();
+    expect(screen.getByText("Loading", { exact: false })).toBeInTheDocument();
+  });
+
+  it("gives the parts of its list their class and attributes", async () => {
+    render(
+      <MentionField
+        label="Note"
+        options={options}
+        classNames={{ popup: "x-popup", listbox: "x-listbox", option: "x-option" }}
+        slotProps={{ popup: { lang: "en" }, option: { lang: "en" } }}
+        renderOption={(option, { active }) => `${option.label}${active ? " now" : ""}`}
+      />
+    );
+    await userEvent.type(screen.getByLabelText("Note"), "@");
+    expect(document.querySelector(".x-popup")).toHaveAttribute("lang", "en");
+    expect(document.querySelector(".x-popup .x-listbox .x-option")).toHaveAttribute("lang", "en");
+    expect(screen.getByRole("option", { name: "Asha now" })).toBeInTheDocument();
+  });
+
+  it("deletes a mention in one step, or by the letter", async () => {
+    const { unmount } = render(
+      <MentionField label="Note" options={options} defaultValue="@Asha" />
+    );
+    await userEvent.type(screen.getByLabelText("Note"), "{Backspace}");
+    expect(screen.getByLabelText("Note")).toHaveValue("");
+    unmount();
+    render(
+      <MentionField label="Note" options={options} defaultValue="@Asha" deleteWhole={false} />
+    );
+    await userEvent.type(screen.getByLabelText("Note"), "{Backspace}");
+    expect(screen.getByLabelText("Note")).toHaveValue("@Ash");
+  });
+
+  it("says noOptionsText, and submits with Enter", async () => {
+    const onSubmit = vi.fn();
+    render(
+      <MentionField label="Note" options={options} noOptionsText="Nobody" onSubmit={onSubmit} />
+    );
+    await userEvent.type(screen.getByLabelText("Note"), "@zz");
+    expect(screen.getByText("Nobody")).toBeInTheDocument();
+    await userEvent.clear(screen.getByLabelText("Note"));
+    await userEvent.type(screen.getByLabelText("Note"), "Hello{Enter}");
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith("Hello", []);
+  });
+});

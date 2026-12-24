@@ -18,6 +18,7 @@ A small count, word or dot, on its own or on the corner of something else.
 - `label` is what a screen reader hears in place of the bare number or dot: "3 unread notifications".
 - Use `overlap="circular"` over an avatar or a round button, so that the mark meets the edge.
 - For something to press, remove or filter by, use `Chip`.
+- `shape` is `pill`, `rounded` or `square`. Keep one shape for all badges of an app.
 
 ## Props
 
@@ -32,6 +33,7 @@ A small count, word or dot, on its own or on the corner of something else.
 | `tone`      | `Tone`                           | `"danger"`      | Colour of the badge.                                                                              |
 | `variant`   | `"outline" \| "soft" \| "solid"` | `"solid"`       | How strongly the badge is painted.                                                                |
 | `size`      | `Size`                           | `"md"`          | Size of the badge.                                                                                |
+| `shape`     | `Shape`                          | `"pill"`        | Corners of the badge and of the dot.                                                              |
 | `placement` | `BadgePlacement`                 | `"top-end"`     | Corner of the content that the badge sits on.                                                     |
 | `overlap`   | `"rectangular" \| "circular"`    | `"rectangular"` | Shape of the content. `circular` moves the badge in, so that it touches a round edge.             |
 | `ring`      | `boolean`                        | `true`          | Draws a ring in the page colour around the badge, to separate it from the content.                |
@@ -52,7 +54,7 @@ Provenance is in `docs/references.md`.
 
 ```
 .uir-badge        data-standalone, data-placement, data-overlap
-.uir-badge__mark  data-tone, data-variant, data-size, data-dot, data-ring, data-pulse
+.uir-badge__mark  data-tone, data-variant, data-size, data-dot, data-ring, data-pulse, data-shape
 ```
 
 Variables (read, never declared): `--uir-badge-fill`, `--uir-badge-offset-block`, `--uir-badge-offset-inline`, `--uir-badge-radius`, `--uir-badge-ring`, `--uir-badge-size`, `--uir-badge-text`.

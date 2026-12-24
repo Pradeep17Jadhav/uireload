@@ -9,25 +9,28 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop            | Type                              | Default      | Notes                                                                                                 |
-| --------------- | --------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| `label`         | `ReactNode`                       | —            | Visible `<legend>`. Needs an `id`.                                                                    |
-| `options`       | `readonly RadioOption[]`          | —            | Required.                                                                                             |
-| `value`         | `string \| null`                  | —            | Controlled. `null` means nothing chosen.                                                              |
-| `defaultValue`  | `string \| null`                  | `null`       | Uncontrolled, read at mount only.                                                                     |
-| `onValueChange` | `(value: string \| null) => void` | —            | Reports `null` when cleared.                                                                          |
-| `labelId`       | `string`                          | —            | Names the group when `label` is absent.                                                               |
-| `orientation`   | `"horizontal" \| "vertical"`      | `"vertical"` | Also selects the arrow axis.                                                                          |
-| `size`          | `"sm" \| "md" \| "lg"`            | `"md"`       | Applied to every option.                                                                              |
-| `tone`          | `Tone`                            | `"primary"`  | Selected dot only.                                                                                    |
-| `disabled`      | `boolean`                         | `false`      | Native attribute on every option.                                                                     |
-| `required`      | `boolean`                         | `false`      | Native `required` on every option.                                                                    |
-| `clearable`     | `boolean`                         | `false`      | See below — opt-in on purpose.                                                                        |
-| `name`          | `string`                          | derived      | Form submission. Defaults from `id`.                                                                  |
-| `helperText`    | `ReactNode`                       | —            | Announced via `aria-describedby`.                                                                     |
-| `className`     | `string`                          | —            | Merged onto the root.                                                                                 |
-| `ref`           | `Ref<HTMLFieldSetElement>`        | —            | The `<fieldset>`.                                                                                     |
-| `messages`      | `Messages`                        | —            | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop            | Type                              | Default      | Notes                                                                                                                            |
+| --------------- | --------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| `label`         | `ReactNode`                       | —            | Visible `<legend>`. Needs an `id`.                                                                                               |
+| `options`       | `readonly RadioOption[]`          | —            | Required.                                                                                                                        |
+| `value`         | `string \| null`                  | —            | Controlled. `null` means nothing chosen.                                                                                         |
+| `defaultValue`  | `string \| null`                  | `null`       | Uncontrolled, read at mount only.                                                                                                |
+| `onValueChange` | `(value: string \| null) => void` | —            | Reports `null` when cleared.                                                                                                     |
+| `labelId`       | `string`                          | —            | Names the group when `label` is absent.                                                                                          |
+| `orientation`   | `"horizontal" \| "vertical"`      | `"vertical"` | Also selects the arrow axis.                                                                                                     |
+| `variant`       | `"plain" \| "card" \| "chip"`     | `"plain"`    | `card` frames each option and can be pressed anywhere, for plans and addresses. `chip` is small pills, for sizes and time slots. |
+| `columns`       | `number`                          | —            | Most options beside each other, all as wide as each other. There are fewer on a narrow screen.                                   |
+| `size`          | `"sm" \| "md" \| "lg"`            | `"md"`       | Applied to every option.                                                                                                         |
+| `tone`          | `Tone`                            | `"primary"`  | Selected dot only.                                                                                                               |
+| `disabled`      | `boolean`                         | `false`      | Native attribute on every option.                                                                                                |
+| `required`      | `boolean`                         | `false`      | Native `required` on every option.                                                                                               |
+| `clearable`     | `boolean`                         | `false`      | See below — opt-in on purpose.                                                                                                   |
+| `name`          | `string`                          | derived      | Form submission. Defaults from `id`.                                                                                             |
+| `helperText`    | `ReactNode`                       | —            | Announced via `aria-describedby`.                                                                                                |
+| `invalid`       | `boolean`                         | `false`      | Marks the group as wrong, and `helperText` as the reason.                                                                        |
+| `className`     | `string`                          | —            | Merged onto the root.                                                                                                            |
+| `ref`           | `Ref<HTMLFieldSetElement>`        | —            | The `<fieldset>`.                                                                                                                |
+| `messages`      | `Messages`                        | —            | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.                            |
 
 ### `RadioOption`
 
@@ -131,7 +134,7 @@ Both arrow axes are accepted regardless of `orientation` — see above.
 ## CSS contract
 
 ```
-.uir-radio-group                       the <fieldset>; data-orientation, data-size, data-tone,
+.uir-radio-group                       the <fieldset>; data-orientation, data-size, data-tone,, data-variant, data-invalid, data-columns
                                         data-disabled, data-required
 .uir-radio-group__label                the real <legend>
 .uir-radio-group__options              the flex row/column of options
@@ -141,6 +144,7 @@ Both arrow axes are accepted regardless of `orientation` — see above.
 .uir-radio-group__option-label         real <label for>
 .uir-radio-group__option-detail        secondary line inside a row
 .uir-radio-group__helper               the announced description
+.uir-radio-group__icon
 ```
 
 Component tokens, read with fallbacks and never declared: `--uir-radio-size`, `--uir-radio-bg`, `--uir-radio-border`, `--uir-radio-border-hover`, `--uir-radio-checked`, `--uir-radio-gap`, `--uir-radio-option-gap`, `--uir-radio-label-color`, `--uir-radio-legend-color`.

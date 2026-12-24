@@ -15,7 +15,7 @@
  *    arrived at the element and there is no accidental-pass-through equivalent.
  */
 
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   composeHandlers,
   composeRefs,
@@ -90,6 +90,9 @@ export function Tooltip(inProps: TooltipProps) {
     touchDelay = 700,
     touchHideDelay = 1500,
     arrow = true,
+    tone = "neutral",
+    variant = "solid",
+    maxWidth,
     hideDelay = 200,
     open: openProp,
     onOpenChange,
@@ -387,21 +390,17 @@ export function Tooltip(inProps: TooltipProps) {
             }}
             data-placement={position?.side ?? toOverlay(placement)}
             data-arrow={arrow ? "" : undefined}
+            data-tone={tone}
+            data-variant={variant}
             hidden={!open}
-            style={
-              /*
-               * Coordinates only. `position: fixed` is in the stylesheet, so the surface is already
-               * shrink-to-fit at the moment it is measured — measuring a static block read its
-               * container's width instead of its own and put the tooltip beside its trigger.
-               */
-              position === null
-                ? undefined
-                : ({
-                    top: position.top,
-                    left: position.left,
-                    "--uir-tooltip-arrow-start": `${position.arrow}%`,
-                  } as CSSProperties)
-            }
+            style={{
+              maxInlineSize: maxWidth,
+              ...(position !== null && {
+                top: position.top,
+                left: position.left,
+                "--uir-tooltip-arrow-start": `${position.arrow}%`,
+              }),
+            }}
           >
             {label}
           </div>

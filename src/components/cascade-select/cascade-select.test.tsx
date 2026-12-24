@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -140,5 +140,81 @@ describe("CascadeSelect", () => {
     const form = screen.getByTestId<HTMLFormElement>("form");
     expect(new FormData(form).getAll("city")).toEqual(["mh", "nagpur"]);
     expect(field()).toHaveAccessibleName("City Maharashtra / nagpur");
+  });
+});
+
+describe("CascadeSelect: opening", () => {
+  const options = [
+    { value: "p", label: "Papa", options: [{ value: "x", label: "Xray" }] },
+    { value: "q", label: "Quebec", options: [{ value: "y", label: "Yoke" }] },
+  ];
+
+  it("loads the options that lead to the value", async () => {
+    const loadOptions = vi.fn(() => Promise.resolve([{ value: "x", label: "Xray" }]));
+    render(
+      <CascadeSelect
+        label="City"
+        options={[{ value: "p", label: "Papa", hasOptions: true }]}
+        loadOptions={loadOptions}
+        defaultValue={["p", "x"]}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: /^City / }));
+    expect(await screen.findByRole("treeitem", { name: "Xray" })).toBeInTheDocument();
+    expect(loadOptions).toHaveBeenCalledOnce();
+  });
+
+  it("does not ask again by itself after loading failed", async () => {
+    const loadOptions = vi.fn(() => Promise.reject(new Error("offline")));
+    render(
+      <CascadeSelect
+        label="City"
+        options={[{ value: "p", label: "Papa", hasOptions: true }]}
+        loadOptions={loadOptions}
+        defaultValue={["p", "x"]}
+        defaultOpen
+      />
+    );
+    await screen.findByText("Something went wrong", { exact: false });
+    expect(loadOptions).toHaveBeenCalledOnce();
+  });
+
+  it("shows the error when loadOptions throws before it returns a promise", async () => {
+    render(
+      <CascadeSelect
+        label="City"
+        options={[{ value: "p", label: "Papa", hasOptions: true }]}
+        loadOptions={() => {
+          throw new Error("offline");
+        }}
+        defaultOpen
+      />
+    );
+    await userEvent.click(screen.getByRole("treeitem", { name: "Papa" }));
+    expect(await screen.findByText("Something went wrong", { exact: false })).toBeInTheDocument();
+  });
+
+  it("opens at the value when the page opens it", () => {
+    const { rerender } = render(
+      <CascadeSelect label="City" options={options} value={["p", "x"]} open={false} />
+    );
+    rerender(<CascadeSelect label="City" options={options} value={["q", "y"]} open />);
+    expect(screen.getByRole("treeitem", { name: "Yoke" })).toBeInTheDocument();
+  });
+
+  it('opens the next step under the pointer with expandOn="hover"', () => {
+    render(<CascadeSelect label="City" options={options} defaultOpen expandOn="hover" />);
+    const papa = screen.getByRole("treeitem", { name: "Papa" });
+    const enter = new MouseEvent("pointerover", { bubbles: true });
+    Object.defineProperty(enter, "pointerType", { value: "mouse" });
+    fireEvent(papa, enter);
+    expect(screen.getByRole("treeitem", { name: "Xray" })).toBeInTheDocument();
+  });
+
+  it("gives its popup the attributes of slotProps", () => {
+    render(
+      <CascadeSelect label="City" options={options} open slotProps={{ popup: { lang: "en" } }} />
+    );
+    expect(document.querySelector(".uir-cascade-select__popup")).toHaveAttribute("lang", "en");
   });
 });

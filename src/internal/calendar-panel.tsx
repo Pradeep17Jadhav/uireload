@@ -98,6 +98,10 @@ export interface CalendarPanelProps extends Omit<
   /** Something after each week, in a column of its own. */
   renderWeek?: ((week: { start: string; end: string }) => ReactNode) | undefined;
   weekLabel?: string | undefined;
+  /** A column before the days with the number of each week. */
+  showWeekNumbers?: boolean | undefined;
+  /** A button beside the arrows that goes back to the month of today. */
+  showToday?: boolean | undefined;
   /** Another month is in view. `YYYY-MM-DD`, its first day. */
   onMonthChange?: ((month: string) => void) | undefined;
   /** How many months the day view shows side by side. */
@@ -158,6 +162,18 @@ function useMarks(marks: readonly CalendarMark[]) {
   };
 }
 
+/**
+ * The number of a week. A week belongs to the year that most of its days are in, as in ISO 8601, whatever
+ * day it starts on.
+ */
+function weekNumber(first: Date, weekStartsOn: number): number {
+  const middle = addDays(first, 3);
+  const january = makeDate(middle.getUTCFullYear(), 0, 1);
+  const lead = (january.getUTCDay() - weekStartsOn + 7) % 7;
+  const start = addDays(january, lead <= 3 ? -lead : 7 - lead);
+  return Math.round((first.getTime() - start.getTime()) / 604_800_000) + 1;
+}
+
 const NO_MARKS: readonly CalendarMark[] = [];
 
 function chevron(direction: "previous" | "next"): ReactNode {
@@ -184,6 +200,8 @@ export function CalendarPanel(props: CalendarPanelProps) {
     renderDay,
     renderWeek,
     weekLabel,
+    showWeekNumbers = false,
+    showToday = false,
     onMonthChange,
     min = null,
     max = null,
@@ -476,6 +494,12 @@ export function CalendarPanel(props: CalendarPanelProps) {
       ) : null}
       <thead>
         <tr>
+          {showWeekNumbers ? (
+            <th scope="col" className="uir-calendar__weekday" abbr={t("calendar.weekNumber")}>
+              <span aria-hidden="true">#</span>
+              <span className="uir-visually-hidden">{t("calendar.weekNumber")}</span>
+            </th>
+          ) : null}
           {weekdays.map((name, index) => (
             <th
               key={weekdaysLong[index]}
@@ -496,6 +520,12 @@ export function CalendarPanel(props: CalendarPanelProps) {
       <tbody>
         {weeksOf(shown).map((week) => (
           <tr key={week[0]?.getTime()}>
+            {showWeekNumbers ? (
+              <th scope="row" className="uir-calendar__number">
+                <span className="uir-visually-hidden">{`${t("calendar.weekNumber")} `}</span>
+                {weekNumber(week[0] ?? shown, weekStartsOn)}
+              </th>
+            ) : null}
             {week.map((date) => {
               const outside = date.getUTCMonth() !== shown.getUTCMonth();
               const isStart = range !== undefined && sameDay(date, range.start);
@@ -597,6 +627,8 @@ export function CalendarPanel(props: CalendarPanelProps) {
       data-mode={mode}
       data-layout={layout}
       data-months={several ? "" : undefined}
+      data-week-numbers={showWeekNumbers ? "" : undefined}
+      data-roomy={renderDay !== undefined && layout === "compact" ? "" : undefined}
     >
       <div className="uir-calendar__header">
         <button
@@ -622,6 +654,19 @@ export function CalendarPanel(props: CalendarPanelProps) {
           </svg>
         </button>
         <div className="uir-calendar__nav">
+          {showToday ? (
+            <button
+              type="button"
+              className="uir-calendar__today"
+              disabled={outOfRange(todayDate, min, max)}
+              onClick={() => {
+                moveTo(todayDate);
+                setView(mode === "month" ? "month" : "day");
+              }}
+            >
+              {t("common.today")}
+            </button>
+          ) : null}
           <button
             type="button"
             className="uir-calendar__nav-button"

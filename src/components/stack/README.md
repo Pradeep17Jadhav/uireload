@@ -15,16 +15,16 @@ A one-dimensional flex layout with a gap, and optional dividers between children
 
 ## Props
 
-| Prop             | Type                                                     | Default    | Notes                                    |
-| ---------------- | -------------------------------------------------------- | ---------- | ---------------------------------------- |
-| `direction`      | `"row" \| "row-reverse" \| "column" \| "column-reverse"` | `"column"` |                                          |
-| `spacing`        | `number \| string`                                       | `0`        | A number is a multiple of `--uir-space`. |
-| `alignItems`     | CSS value                                                | —          |                                          |
-| `justifyContent` | CSS value                                                | —          |                                          |
-| `wrap`           | `boolean`                                                | `false`    |                                          |
-| `divider`        | `ReactNode`                                              | —          | Rendered between every pair of children. |
-| `stackBelowSm`   | `boolean`                                                | `false`    | A row becomes a column below 600px.      |
-| `as`             | `ElementType`                                            | `"div"`    |                                          |
+| Prop             | Type                                                     | Default    | Notes                                                                               |
+| ---------------- | -------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------- |
+| `direction`      | `"row" \| "row-reverse" \| "column" \| "column-reverse"` | `"column"` | Or one for each width: `{ xs: "column", md: "row" }`.                               |
+| `spacing`        | `number \| string`                                       | `0`        | A number is a multiple of `--uir-space`. Or one for each width: `{ xs: 1, md: 3 }`. |
+| `alignItems`     | CSS value                                                | —          |                                                                                     |
+| `justifyContent` | CSS value                                                | —          |                                                                                     |
+| `wrap`           | `boolean`                                                | `false`    |                                                                                     |
+| `divider`        | `ReactNode`                                              | —          | Rendered between every pair of children.                                            |
+| `stackBelowSm`   | `boolean`                                                | `false`    | A row becomes a column below 600px.                                                 |
+| `as`             | `ElementType`                                            | `"div"`    |                                                                                     |
 
 ## Design notes
 
@@ -34,7 +34,7 @@ is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-stack   data-direction, data-wrap, data-stack-below-sm
+.uir-stack   data-direction, data-wrap, data-stack-below-sm, data-spacing
 ```
 
 ## Accessibility

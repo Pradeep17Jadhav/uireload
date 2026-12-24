@@ -72,6 +72,10 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       max,
       shouldDisableDate,
       marks,
+      renderDay,
+      presets,
+      showWeekNumbers = false,
+      clearable = false,
       locale: localeProp,
       weekStartsOn,
       openTo,
@@ -288,6 +292,24 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
             }}
             onKeyDown={handleKeyDown}
           />
+          {clearable && value !== null && !disabled && !readOnly ? (
+            <button
+              {...partProps("clear", "uir-date-field__button", classNames, slotProps)}
+              type="button"
+              aria-label={t("combobox.clear")}
+              onClick={() => {
+                editing.current = false;
+                setBadText(false);
+                setText("");
+                setValue(null);
+                inputRef.current?.focus({ preventScroll: true });
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m7 7 10 10M17 7 7 17" />
+              </svg>
+            </button>
+          ) : null}
           <button
             {...partProps("button", "uir-date-field__button", classNames, slotProps)}
             ref={buttonRef}
@@ -337,6 +359,8 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
           <CalendarPanel
             t={t}
             marks={marks}
+            renderDay={renderDay}
+            showWeekNumbers={showWeekNumbers}
             className={cx(classNames?.calendar, slotProps?.calendar?.className)}
             mode={month ? "month" : "date"}
             value={fromISO(value)}
@@ -349,6 +373,29 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
             initialView={openTo}
             autoFocus
           />
+          {presets === undefined || presets.length === 0 ? null : (
+            <div {...partProps("presets", "uir-date-field__presets", classNames, slotProps)}>
+              {presets.map((preset) => {
+                const date = fromISO(
+                  typeof preset.date === "function" ? preset.date() : preset.date
+                );
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    className="uir-date-field__preset"
+                    disabled={!acceptable(date)}
+                    aria-pressed={date !== null && toValue(date) === value}
+                    onClick={() => {
+                      if (acceptable(date)) pick(date);
+                    }}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </Popover>
       </div>
     );

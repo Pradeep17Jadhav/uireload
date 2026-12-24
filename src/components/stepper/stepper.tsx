@@ -63,6 +63,8 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     onStepChange,
     navigation = "linear",
     orientation = "horizontal",
+    variant = "numbered",
+    size = "md",
     labelPlacement: labelPlacementProp,
     showContent = false,
     children,
@@ -96,7 +98,12 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
    * orientation is worse than one that resolves to the right thing.
    */
   const labelPlacement =
-    labelPlacementProp ?? (orientation === "vertical" ? "inline-end" : "block-start");
+    labelPlacementProp ??
+    (orientation === "vertical"
+      ? "inline-end"
+      : variant === "numbered"
+        ? "block-start"
+        : "block-end");
 
   /*
    * Per-instance, so two steppers on one page cannot collide on an error description's id — and a
@@ -154,6 +161,8 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
       {state === "completed" ? (
         /* Two borders rotated, so the tick is `currentcolor` and needs nothing in forced colours. */
         <span className={cx("uir-stepper__tick", classNames?.["tick"])} />
+      ) : item.icon !== undefined ? (
+        <span className={cx("uir-stepper__icon", classNames?.["icon"])}>{item.icon}</span>
       ) : (
         <span className={cx("uir-stepper__number", classNames?.["number"])}>{index + 1}</span>
       )}
@@ -291,6 +300,8 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
       aria-label={label ?? rest["aria-label"]}
       data-orientation={orientation}
       data-navigation={navigation}
+      data-variant={variant}
+      data-size={size}
       data-label-placement={labelPlacement}
       data-disabled={disabled ? "" : undefined}
       data-has-content={showContent ? "" : undefined}

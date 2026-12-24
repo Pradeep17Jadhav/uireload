@@ -114,3 +114,43 @@ describe("Tour", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
+
+describe("Tour: more", () => {
+  const steps = [{ title: "One" }, { title: "Two" }];
+
+  it("keeps its last step on the card until it is gone", async () => {
+    let gone: (() => void) | undefined;
+    const animation = {
+      effect: { getComputedTiming: () => ({ endTime: 100 }) },
+      finished: new Promise<void>((done) => {
+        gone = done;
+      }),
+    };
+    Object.defineProperty(HTMLElement.prototype, "getAnimations", {
+      configurable: true,
+      value: () => [animation],
+    });
+    try {
+      render(<Tour defaultOpen defaultStep={1} steps={steps} />);
+      await userEvent.click(screen.getByRole("button", { name: "Done" }));
+      const card = document.querySelector(".uir-tour__card");
+      expect(card).toHaveTextContent("Two");
+      expect(card).toHaveTextContent("Step 2 of 2");
+      await act(() => Promise.resolve(gone?.()));
+    } finally {
+      Reflect.deleteProperty(HTMLElement.prototype, "getAnimations");
+    }
+    expect(document.querySelector(".uir-tour__card")).toBeNull();
+  });
+
+  it("leaves the arrow keys alone with arrowKeys={false}", async () => {
+    const onStepChange = vi.fn();
+    const { unmount } = render(<Tour defaultOpen steps={steps} onStepChange={onStepChange} />);
+    await userEvent.keyboard("{ArrowRight}");
+    expect(onStepChange).toHaveBeenCalledExactlyOnceWith(1);
+    unmount();
+    render(<Tour defaultOpen arrowKeys={false} steps={steps} onStepChange={onStepChange} />);
+    await userEvent.keyboard("{ArrowRight}");
+    expect(onStepChange).toHaveBeenCalledOnce();
+  });
+});

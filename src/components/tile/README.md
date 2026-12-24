@@ -9,26 +9,29 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop          | Type                                                 | Default      | Notes                                          |
-| ------------- | ---------------------------------------------------- | ------------ | ---------------------------------------------- |
-| `children`    | `ReactNode`                                          | —            | The body.                                      |
-| `elevation`   | `"flat" \| "raised" \| "floating" \| number`         | `"flat"`     | 0–5 picks a shadow step (0.4.0).               |
-| `radius`      | `"none" \| "sm" \| "md" \| "lg" \| number \| string` | theme radius | A number is pixels (0.4.0).                    |
-| `outlined`    | `boolean`                                            | `true`       | `false` drops the border (0.4.0).              |
-| `interactive` | `boolean`                                            | inferred     | Renders a `<button>`.                          |
-| `href`        | `string`                                             | —            | Renders an `<a>`. Implies interactive.         |
-| `target`      | `string`                                             | —            | With `href`.                                   |
-| `rel`         | `string`                                             | —            | With `href`. Never defaulted.                  |
-| `header`      | `ReactNode`                                          | —            |                                                |
-| `footer`      | `ReactNode`                                          | —            |                                                |
-| `tone`        | `Tone`                                               | `"neutral"`  | The block-start edge bar.                      |
-| `padding`     | `"none" \| "sm" \| "md" \| "lg"`                     | `"md"`       |                                                |
-| `maxHeight`   | `number \| string`                                   | —            | Bound for an internally-scrolling body.        |
-| `fullHeight`  | `boolean`                                            | `false`      | Fills its grid or flex cell, so a row matches. |
-| `loading`     | `boolean`                                            | `false`      | Skeleton; `aria-busy`.                         |
-| `as`          | `ElementType`                                        | `"div"`      | When not interactive.                          |
-| `className`   | `string`                                             | —            |                                                |
-| `ref`         | `Ref<HTMLElement>`                                   | —            | The interactive element, or the root.          |
+| Prop            | Type                                                 | Default      | Notes                                                                                     |
+| --------------- | ---------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------- |
+| `children`      | `ReactNode`                                          | —            | The body.                                                                                 |
+| `elevation`     | `"flat" \| "raised" \| "floating" \| number`         | `"flat"`     | 0–5 picks a shadow step (0.4.0).                                                          |
+| `radius`        | `"none" \| "sm" \| "md" \| "lg" \| number \| string` | theme radius | A number is pixels (0.4.0).                                                               |
+| `outlined`      | `boolean`                                            | `true`       | `false` drops the border (0.4.0).                                                         |
+| `interactive`   | `boolean`                                            | inferred     | Renders a `<button>`.                                                                     |
+| `selected`      | `boolean`                                            | —            | Marks the tile as the chosen one. An `interactive` tile then says so as a pressed button. |
+| `href`          | `string`                                             | —            | Renders an `<a>`. Implies interactive.                                                    |
+| `target`        | `string`                                             | —            | With `href`.                                                                              |
+| `rel`           | `string`                                             | —            | With `href`. Never defaulted.                                                             |
+| `header`        | `ReactNode`                                          | —            |                                                                                           |
+| `media`         | `ReactNode`                                          | —            | A picture, a map or a chart that goes up to the edges, over the header.                   |
+| `mediaPosition` | `"top" \| "start"`                                   | `"top"`      | `start` puts the media beside the text. On a phone it goes back to the top.               |
+| `footer`        | `ReactNode`                                          | —            |                                                                                           |
+| `tone`          | `Tone`                                               | `"neutral"`  | The block-start edge bar.                                                                 |
+| `padding`       | `"none" \| "sm" \| "md" \| "lg"`                     | `"md"`       |                                                                                           |
+| `maxHeight`     | `number \| string`                                   | —            | Bound for an internally-scrolling body.                                                   |
+| `fullHeight`    | `boolean`                                            | `false`      | Fills its grid or flex cell, so a row matches.                                            |
+| `loading`       | `boolean`                                            | `false`      | Skeleton; `aria-busy`.                                                                    |
+| `as`            | `ElementType`                                        | `"div"`      | When not interactive.                                                                     |
+| `className`     | `string`                                             | —            |                                                                                           |
+| `ref`           | `Ref<HTMLElement>`                                   | —            | The interactive element, or the root.                                                     |
 
 ## The element is the interaction
 
@@ -126,13 +129,14 @@ A plain tile has no keyboard interaction. A link tile follows it.
 ## CSS contract
 
 ```
-.uir-tile             the root; data-elevation (… | custom), data-shadow (0–5), data-radius,
+.uir-tile             the root; data-elevation (… | custom), data-shadow (0–5), data-radius,, data-media, data-selected
                       data-outlined (true | false), data-tone, data-padding, data-interactive,
                       data-link, data-loading, data-full-height, data-has-header,
                       data-has-footer
 .uir-tile__header     above the body
 .uir-tile__body       the body; aria-hidden while loading
 .uir-tile__footer     below the body
+.uir-tile__media
 ```
 
 Component-local tokens: `--uir-tile-fill`, `--uir-tile-border`, `--uir-tile-divider`,

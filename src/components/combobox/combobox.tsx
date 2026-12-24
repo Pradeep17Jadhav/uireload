@@ -33,6 +33,7 @@ import {
   useTranslator,
   withStatus,
 } from "../../internal";
+import { markText } from "../../internal/pick-field";
 import { Popover } from "../popover";
 import type { ComboboxInputReason, ComboboxOption, ComboboxProps } from "./combobox.types";
 
@@ -101,6 +102,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     isOptionEqualToValue,
     filterOptions,
     renderOption,
+    highlightMatches = false,
     allowCustomValue = false,
     loading = false,
     noOptionsText,
@@ -423,7 +425,11 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
           })
         ) : (
           <>
-            <span className="uir-combobox__option-label">{labelOf(option)}</span>
+            <span className="uir-combobox__option-label">
+              {highlightMatches
+                ? markText(labelOf(option), filtering ? inputValue : "")
+                : labelOf(option)}
+            </span>
             {description === undefined ? null : (
               <span className="uir-combobox__option-description">{description}</span>
             )}

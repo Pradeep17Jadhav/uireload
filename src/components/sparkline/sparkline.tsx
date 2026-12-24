@@ -5,13 +5,14 @@
  * the pointer are elements over it, because stretching would flatten them.
  */
 
-import { forwardRef, useId, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { forwardRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import {
   composeHandlers,
   cssLength,
   cx,
   useDefaultProps,
   useLocale,
+  useSafeId,
   useTranslator,
 } from "../../internal";
 import type { Tone } from "../../foundations";
@@ -70,7 +71,7 @@ export const Sparkline = forwardRef<HTMLSpanElement, SparklineProps>(
     } = useDefaultProps("Sparkline", inProps);
     const locale = useLocale(localeProp);
     const t = useTranslator(messages, locale);
-    const gradient = `uir-spark-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+    const gradient = useSafeId("uir-spark");
     const [at, setAt] = useState<number | null>(null);
 
     const points = values.map((entry) =>

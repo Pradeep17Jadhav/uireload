@@ -7,7 +7,7 @@ import type { PartClassNames } from "../../types";
  */
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Size, Tone } from "../../foundations";
+import type { Shape, Size, Tone } from "../../foundations";
 import type { Messages } from "../../i18n";
 
 /** Inner parts of a chip, for `classNames`: each takes a class next to the stable `uir-chip__<part>` one. */
@@ -59,7 +59,10 @@ export interface ChipOwnProps {
    *
    * @default "filled"
    */
-  variant?: "filled" | "outlined" | "status" | undefined;
+  variant?: "filled" | "outlined" | "solid" | "status" | undefined;
+
+  /** Corners of the chip. @default "pill" */
+  shape?: Shape | undefined;
 
   /** A dot of the tone before the text. `status` always has one, unless there is an `icon`. @default false */
   dot?: boolean | undefined;
@@ -98,6 +101,9 @@ export interface ChipOwnProps {
 
   /** Not actionable. The whole chip, including its remove control. @default false */
   disabled?: boolean | undefined;
+
+  /** Turns an `intent="button"` chip into a choice that is on or off, such as a filter. Read out as pressed or not. */
+  selected?: boolean | undefined;
 
   /**
    * Label announced for an activatable chip, when the children are not plain text.

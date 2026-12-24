@@ -9,6 +9,9 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { RadioGroup } from "uireload/components/radio-group";
+import BoltOutlined from "uireload/icons/BoltOutlined";
+import StorefrontOutlined from "uireload/icons/StorefrontOutlined";
+import TruckOutlined from "uireload/icons/TruckOutlined";
 
 const CONTACT = [
   { value: "sms", label: "Text message" },
@@ -181,6 +184,60 @@ export const Controlled: Story = {
  */
 export const KeyboardContract: Story = {
   args: { defaultValue: "sms", label: "Tab in, arrow around, Tab out" },
+};
+
+/** Each option in a frame that can be pressed anywhere, with an icon and a second line. They stack on a phone. */
+export const Cards: Story = {
+  args: {
+    label: "Delivery",
+    variant: "card",
+    columns: 3,
+    defaultValue: "standard",
+    options: [
+      {
+        value: "standard",
+        label: "Standard",
+        description: "3 to 5 days, free",
+        icon: <TruckOutlined />,
+      },
+      { value: "express", label: "Express", description: "Tomorrow, €9", icon: <BoltOutlined /> },
+      {
+        value: "pickup",
+        label: "Pick up",
+        description: "Not in your area",
+        icon: <StorefrontOutlined />,
+        disabled: true,
+      },
+    ],
+  },
+};
+
+/** Short choices, such as the times that are left on a day. */
+export const Chips: Story = {
+  args: {
+    label: "Time",
+    variant: "chip",
+    orientation: "horizontal",
+    defaultValue: "10:30",
+    options: ["09:00", "09:30", "10:00", "10:30", "11:00", "14:00", "14:30"].map((time) => ({
+      value: time,
+      label: time,
+      disabled: time === "09:30" || time === "11:00",
+    })),
+  },
+};
+
+/** `invalid` marks the group, and `helperText` says what to do. */
+export const Invalid: Story = {
+  args: {
+    label: "Delivery",
+    invalid: true,
+    helperText: "Choose how we should send it",
+    options: [
+      { value: "standard", label: "Standard" },
+      { value: "express", label: "Express" },
+    ],
+  },
 };
 
 /** RTL and high contrast. */

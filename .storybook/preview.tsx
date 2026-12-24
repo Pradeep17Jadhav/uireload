@@ -101,6 +101,7 @@ const preview: Preview = {
           "Getting started",
           [
             "Overview",
+            "Examples",
             "Changelog",
             "Installation",
             "Usage",
@@ -128,6 +129,7 @@ const preview: Preview = {
           "Secondary components",
           ["Blocks for apps", "Blocks for data", "Blocks for sites", "Other"],
           "Icons",
+          "Examples",
         ],
       },
     },

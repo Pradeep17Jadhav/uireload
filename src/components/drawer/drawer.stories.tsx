@@ -285,6 +285,30 @@ export const DismissReasons: Story = {
   },
 };
 
+/** A card at the side of the page, with room around it. */
+export const Floating: Story = {
+  render: function Floating() {
+    const [open, setOpen] = useState(false);
+    return (
+      <div style={{ padding: "2rem", minHeight: "60vh" }}>
+        <Button onClick={() => setOpen(true)}>Filters</Button>
+        <Drawer
+          floating
+          modal
+          backdrop="blur"
+          transition="slide"
+          placement="inline-end"
+          title="Filters"
+          open={open}
+          onClose={() => setOpen(false)}
+        >
+          <Text>What you put here stays readable, and the page behind it is out of the way.</Text>
+        </Drawer>
+      </div>
+    );
+  },
+};
+
 /** RTL and high contrast. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

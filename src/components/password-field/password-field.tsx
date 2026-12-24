@@ -6,6 +6,7 @@
 import {
   forwardRef,
   useEffect,
+  useRef,
   useState,
   type FocusEvent,
   type KeyboardEvent,
@@ -19,6 +20,7 @@ import {
   useControllableState,
   useDefaultProps,
   useFieldContext,
+  useFormReset,
   useSafeId,
   useTranslator,
 } from "../../internal";
@@ -94,11 +96,13 @@ export const PasswordField = forwardRef<TextboxElement, PasswordFieldProps>(
     const t = useTranslator(messages);
     const id = useSafeId("uir-password");
 
-    const [value, setValue] = useControllableState<string>({
+    const [value, setValue, resetValue] = useControllableState<string>({
       value: valueProp,
       defaultValue,
       onChange: onValueChange,
     });
+    const root = useRef<HTMLDivElement | null>(null);
+    useFormReset(root, resetValue);
     const [visible, setVisible] = useControllableState<boolean>({
       value: visibleProp,
       defaultValue: defaultVisible,
@@ -144,6 +148,7 @@ export const PasswordField = forwardRef<TextboxElement, PasswordFieldProps>(
 
     return (
       <div
+        ref={root}
         className={cx("uir-password-field", classNames?.root, className)}
         style={style}
         data-size={size}

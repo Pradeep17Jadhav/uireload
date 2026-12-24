@@ -7,11 +7,12 @@ import type { PartClassNames } from "../../types";
  */
 
 import type { CSSProperties, HTMLAttributes, Ref } from "react";
-import type { Size } from "../../foundations";
+import type { Shape, Size } from "../../foundations";
 import type { Messages } from "../../i18n";
 
 /** Inner parts of a pagination, for `classNames`: each takes a class next to the stable `uir-pagination__<part>` one. */
-export type PaginationPart = "root" | "chevron" | "control" | "gap" | "page" | "status";
+export type PaginationPart =
+  "root" | "chevron" | "control" | "gap" | "page" | "status" | "range" | "jump" | "current";
 
 export interface PaginationOwnProps {
   /**
@@ -58,6 +59,27 @@ export interface PaginationOwnProps {
    * @default true
    */
   showEdges?: boolean | undefined;
+
+  /** `compact` shows "3 of 12" between the arrows, for a phone or a narrow panel. @default "numbers" */
+  layout?: "numbers" | "compact" | undefined;
+
+  /** `outlined` puts a line around each button. @default "plain" */
+  variant?: "plain" | "outlined" | undefined;
+
+  /** Shape of the corners. @default "rounded" */
+  shape?: Shape | undefined;
+
+  /** How many items there are on all pages. With `pageSize`, writes "21 to 40 of 213" before the buttons. */
+  totalItems?: number | undefined;
+
+  /** How many items there are on a page. */
+  pageSize?: number | undefined;
+
+  /** Adds a field for the number of a page, when there are many. @default false */
+  showJump?: boolean | undefined;
+
+  /** Makes the pages links, so that they can be opened in a new tab and found by search engines. Gets a page counted from 0. */
+  getPageHref?: ((page: number) => string) | undefined;
 
   /**
    * How the current position is announced.

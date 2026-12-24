@@ -11,6 +11,8 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Switch } from "uireload/components/switch";
+import Check from "uireload/icons/Check";
+import Close from "uireload/icons/Close";
 
 const meta = {
   title: "Components/Switch",
@@ -227,4 +229,67 @@ export const HighContrastRtl: Story = {
     defaultChecked: true,
     labelPosition: "start",
   },
+};
+
+/** Settings: the label at one side, the switch at the other, and a second line that says what it does. */
+export const InSettings: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1rem", inlineSize: "min(24rem, 70vw)" }}>
+      <Switch
+        {...args}
+        label="Two-step sign-in"
+        helperText="Asks for a code when you sign in on a new device"
+        fullWidth
+        labelPosition="start"
+        defaultChecked
+      />
+      <Switch
+        {...args}
+        label="Weekly summary"
+        helperText="Every Monday morning"
+        fullWidth
+        labelPosition="start"
+      />
+    </div>
+  ),
+};
+
+/** `loading` holds the switch while the change is saved, and keeps the focus on it. */
+export const Saving: Story = {
+  render: function Saving(args) {
+    const [on, setOn] = useState(false);
+    const [saving, setSaving] = useState(false);
+    return (
+      <Switch
+        {...args}
+        label="Share my location"
+        checked={on}
+        loading={saving}
+        onCheckedChange={(next) => {
+          setOn(next);
+          setSaving(true);
+          setTimeout(() => setSaving(false), 1500);
+        }}
+      />
+    );
+  },
+};
+
+/** An icon for each state, so that it does not depend on color alone. */
+export const IconsInTheHandle: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5rem" }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <Switch
+          key={size}
+          {...args}
+          size={size}
+          label={size}
+          defaultChecked={size !== "sm"}
+          checkedIcon={<Check />}
+          uncheckedIcon={<Close />}
+        />
+      ))}
+    </div>
+  ),
 };

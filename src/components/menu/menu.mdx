@@ -61,6 +61,9 @@ An item with `items` of its own opens a menu beside its row, on hover, on a pres
 
 A menubar is not part of this component.
 
+- `{ type: "heading", label: "Share" }` writes a small title over the items after it, and `shortcut` shows the keys that do the same.
+- Set `tone: "danger"` on the item that removes something, and put it last.
+
 ## Examples
 
 ### Default
@@ -123,6 +126,12 @@ Right-click in the box to open the menu where the pointer is. Offer the same act
 
 <Canvas of={MenuStories.AtPointer} />
 
+### Headings shortcuts and tone
+
+Titles over groups of items, the keys that do the same, a link, and a red item for what cannot be taken back.
+
+<Canvas of={MenuStories.HeadingsShortcutsAndTone} />
+
 ## Props
 
 <ArgTypes of={MenuStories} />
@@ -177,6 +186,14 @@ Component-local tokens:
 - `--uir-menu-item-height` — row height.
 
 The surface uses `position: fixed` in CSS, with only `top` and `left` applied inline. Rows carry their own padding rather than the surface using a `gap`, so a row's hover and focus background reaches the surface edge. The check mark is drawn in CSS from two borders, so it mirrors in RTL.
+
+More state: `data-tone`.
+
+`.uir-menu__shortcut` is stable too.
+
+`.uir-menu__heading` is stable too.
+
+`.uir-menu__group` is stable too.
 
 ## Accessibility
 

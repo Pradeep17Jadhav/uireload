@@ -409,6 +409,49 @@
     translate: 0 0;
   }
 
+  .uir-textbox__clear {
+    align-items: center;
+    appearance: none;
+    background: transparent;
+    block-size: var(--uir-space-24);
+    border: 0;
+    border-radius: var(--uir-radius-pill);
+    color: var(--uir-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    inline-size: var(--uir-space-24);
+    justify-content: center;
+    padding: 0;
+  }
+
+  .uir-textbox__clear svg {
+    block-size: var(--uir-space-16);
+    fill: none;
+    inline-size: var(--uir-space-16);
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-width: 1.75;
+  }
+
+  .uir-textbox__clear:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset-tight);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-textbox__clear:hover {
+      background-color: var(--uir-neutral-wash);
+      color: var(--uir-text);
+    }
+  }
+
+  /* The soft fill is the colour of the page there, so the field needs an edge. */
+  [data-uir-scheme="high-contrast"]
+    .uir-textbox[data-variant="filled"]:not([data-status], [data-invalid])
+    .uir-textbox__control:not(:focus-within) {
+    border-color: var(--uir-border-strong);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uir-textbox__label,
     .uir-textbox__control,

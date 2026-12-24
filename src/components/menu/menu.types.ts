@@ -11,6 +11,7 @@ import type { PartClassNames } from "../../types";
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref, RefObject } from "react";
 import type { OverlayPlacement } from "../../internal";
 import type { Messages } from "../../i18n";
+import type { Tone } from "../../foundations";
 
 /**
  * Item semantics.
@@ -59,6 +60,12 @@ export interface MenuItem {
 
   /** Leading adornment. Decorative by default; give it an `aria-hidden` icon. */
   icon?: ReactNode | undefined;
+  /** The keys that do the same, such as `"Ctrl+C"`. Only shown: listen for them where you need them. */
+  shortcut?: string | undefined;
+  /** Color of the text. `danger` for what removes something. */
+  tone?: Tone | undefined;
+  /** Makes the item a link. */
+  href?: string | undefined;
 
   /** Secondary text under or beside the label. */
   description?: ReactNode | undefined;
@@ -92,8 +99,16 @@ export interface MenuSeparator {
   id?: string | undefined;
 }
 
+/** A small title over the items that follow it, up to the next title or line. */
+export interface MenuHeading {
+  /** Writes a title over the items that follow. */
+  type: "heading";
+  /** The title. */
+  label: string;
+}
+
 /** Anything that can appear in `Menu`'s `items`. */
-export type MenuEntry = MenuItem | MenuSeparator;
+export type MenuEntry = MenuItem | MenuSeparator | MenuHeading;
 
 /** Where the surface sits relative to its anchor, in logical terms. */
 export type MenuPlacement = OverlayPlacement;
@@ -103,7 +118,17 @@ export type MenuInitialFocus = "first" | "last";
 
 /** Inner parts of a menu, for `classNames`: each takes a class next to the stable `uir-menu__<part>` one. */
 export type MenuPart =
-  "root" | "check" | "chevron" | "description" | "icon" | "item" | "label" | "separator";
+  | "root"
+  | "check"
+  | "chevron"
+  | "description"
+  | "icon"
+  | "item"
+  | "label"
+  | "separator"
+  | "shortcut"
+  | "heading"
+  | "group";
 
 export interface MenuOwnProps {
   /** The rows to render, in order. Interleave {@link MenuSeparator}s freely. */

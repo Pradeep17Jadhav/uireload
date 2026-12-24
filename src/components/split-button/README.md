@@ -35,6 +35,7 @@ A main action with a menu of alternatives beside it.
 | `variant`      | `Variant`                   | `"outline"`      | Look of both halves.                                                             |
 | `tone`         | `Tone`                      | `"neutral"`      | Colour of both halves.                                                           |
 | `size`         | `Size`                      | `"md"`           | Size of both halves.                                                             |
+| `shape`        | `Shape`                     | `"rounded"`      | Corners of the two buttons together.                                             |
 | `disabled`     | `boolean`                   | `false`          | Disables both halves.                                                            |
 | `menuDisabled` | `boolean`                   | `false`          | Disables only the arrow, when there is no other way to do it right now.          |
 | `loading`      | `boolean`                   | `false`          | Shows that the main action is running, and keeps both halves from being pressed. |

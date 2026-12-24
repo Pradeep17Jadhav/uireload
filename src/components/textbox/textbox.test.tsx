@@ -1012,3 +1012,14 @@ describe("Textbox with a count", () => {
     expect(screen.getByText("2 / 3")).toBeInTheDocument();
   });
 });
+
+describe("Textbox: clearable", () => {
+  it("empties the field and keeps the focus in it", async () => {
+    const onValueChange = vi.fn();
+    render(<Textbox label="Site" clearable defaultValue="abc" onValueChange={onValueChange} />);
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith("");
+    expect(screen.getByRole("textbox")).toHaveFocus();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+});

@@ -154,7 +154,7 @@ characters cycle — typing `s` three times over "Save / Share / Sign out" reach
 
 ```
 .uir-menu               the surface; role=menu, data-placement
-.uir-menu__item         one row; role=menuitem*, data-checked, data-disabled,
+.uir-menu__item         one row; role=menuitem*, data-checked, data-disabled,, data-tone
                         data-open, data-menu-id
 .uir-menu__icon         leading adornment; aria-hidden
 .uir-menu__label        the label
@@ -162,6 +162,9 @@ characters cycle — typing `s` three times over "Save / Share / Sign out" reach
 .uir-menu__check        the tick; CSS-drawn, aria-hidden
 .uir-menu__chevron      the arrow of a row with a submenu; aria-hidden
 .uir-menu__separator    role=separator, no tab stop
+.uir-menu__shortcut
+.uir-menu__heading
+.uir-menu__group
 ```
 
 Component-local tokens: `--uir-menu-min-width`, `--uir-menu-surface`, `--uir-menu-border`, `--uir-menu-text`,

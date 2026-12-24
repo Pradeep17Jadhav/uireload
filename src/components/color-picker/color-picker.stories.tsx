@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { ColorPicker } from "uireload/components/color-picker";
@@ -32,6 +33,22 @@ export const Default: Story = {};
 /** `inline` puts the panel in the page. `alpha` adds a bar for how see-through the colour is. */
 export const Inline: Story = {
   args: { inline: true, alpha: true, defaultValue: "#4f46e580", clearable: true },
+};
+
+/** `changeDelay` is the least time between two reports during a drag. `0` reports every step. */
+export const ChangeDelay: Story = {
+  render: function ChangeDelayStory(args) {
+    const [color, setColor] = useState<string | null>("#4f46e5");
+    return (
+      <ColorPicker
+        {...args}
+        changeDelay={500}
+        value={color}
+        onValueChange={setColor}
+        helperText={`The page has ${color ?? "no color"}`}
+      />
+    );
+  },
 };
 
 /** `swatchesOnly` for a fixed set of colours. */

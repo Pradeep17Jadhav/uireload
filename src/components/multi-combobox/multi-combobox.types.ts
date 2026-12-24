@@ -75,6 +75,9 @@ export interface MultiComboboxOwnProps<T = MultiComboboxOption> {
   filterOptions?: ((options: readonly T[], inputValue: string) => readonly T[]) | undefined;
   /** Draws the content of a row. */
   renderOption?: ((option: T, state: MultiComboboxOptionState) => ReactNode) | undefined;
+
+  /** Marks the letters that were typed in each option. @default false */
+  highlightMatches?: boolean | undefined;
   /** Draws the content of a chip, in place of its text and remove button. */
   renderChip?: ((option: T, state: MultiComboboxChipState) => ReactNode) | undefined;
   /**

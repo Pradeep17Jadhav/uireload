@@ -433,3 +433,42 @@ export const RichOptions: Story = {
     </div>
   ),
 };
+
+/** A button that empties the field, and a spinner while the options arrive. */
+export const ClearableAndLoading: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem", inlineSize: "min(18rem, 80vw)" }}>
+      <Select
+        fullWidth
+        clearable
+        label="Assignee"
+        defaultValue="asha"
+        options={[
+          { value: "asha", label: "Asha Rao", children: "Design" },
+          { value: "victor", label: "Victor Silva", children: "Engineering" },
+        ]}
+      />
+      <Select fullWidth loading label="Project" options={[]} />
+    </div>
+  ),
+};
+
+/** With `multiple`, one button chooses all, or none. */
+export const SelectAll: Story = {
+  render: () => (
+    <Select
+      multiple
+      clearable
+      showSelectAll
+      label="Send on"
+      defaultValue={["mon", "wed"]}
+      options={[
+        { value: "mon", label: "Monday" },
+        { value: "tue", label: "Tuesday" },
+        { value: "wed", label: "Wednesday" },
+        { value: "thu", label: "Thursday" },
+        { value: "fri", label: "Friday" },
+      ]}
+    />
+  ),
+};

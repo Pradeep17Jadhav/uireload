@@ -570,6 +570,92 @@
 
   /* ---- Forced colours ------------------------------------------------ */
 
+  .uir-stepper[data-size="sm"] {
+    --uir-stepper-marker: var(--uir-space-24);
+  }
+
+  .uir-stepper[data-size="lg"] {
+    --uir-stepper-marker: var(--uir-space-40);
+  }
+
+  .uir-stepper[data-size="sm"] .uir-stepper__label {
+    font-size: var(--uir-control-font-size-xs);
+  }
+
+  .uir-stepper[data-size="lg"] .uir-stepper__label {
+    font-size: var(--uir-control-font-size-md);
+  }
+
+  .uir-stepper__icon {
+    display: inline-flex;
+  }
+
+  .uir-stepper__icon > svg {
+    block-size: calc(var(--uir-stepper-marker) * 0.5);
+    inline-size: calc(var(--uir-stepper-marker) * 0.5);
+  }
+
+  .uir-stepper[data-variant="dots"] {
+    --uir-stepper-marker: var(--uir-space-12);
+  }
+
+  .uir-stepper[data-variant="dots"][data-size="sm"] {
+    --uir-stepper-marker: var(--uir-space-8);
+  }
+
+  .uir-stepper[data-variant="dots"][data-size="lg"] {
+    --uir-stepper-marker: var(--uir-space-16);
+  }
+
+  .uir-stepper:is([data-variant="dots"], [data-variant="bar"]) .uir-stepper__marker > * {
+    display: none;
+  }
+
+  .uir-stepper[data-variant="dots"][data-orientation="vertical"] .uir-stepper__marker {
+    margin-block-start: var(--uir-space-2);
+  }
+
+  .uir-stepper[data-variant="bar"] {
+    --uir-stepper-gap: var(--uir-space-8);
+    --uir-stepper-marker: var(--uir-space-4);
+  }
+
+  .uir-stepper[data-variant="bar"][data-size="lg"] {
+    --uir-stepper-marker: var(--uir-space-6);
+  }
+
+  .uir-stepper[data-variant="bar"] .uir-stepper__item:not(:first-child)::before,
+  .uir-stepper[data-variant="bar"] .uir-stepper__item:not(:last-child)::after {
+    content: none;
+  }
+
+  .uir-stepper[data-variant="bar"] .uir-stepper__step {
+    justify-items: start;
+    text-align: start;
+  }
+
+  .uir-stepper[data-variant="bar"] .uir-stepper__marker {
+    background-color: var(--uir-stepper-connector);
+    border: 0;
+    border-radius: var(--uir-radius-pill);
+    box-shadow: none;
+    inline-size: 100%;
+  }
+
+  .uir-stepper[data-variant="bar"][data-orientation="vertical"] .uir-stepper__marker {
+    block-size: 100%;
+    inline-size: var(--uir-stepper-marker);
+  }
+
+  .uir-stepper[data-variant="bar"]
+    .uir-stepper__marker:is([data-state="completed"], [data-state="current"]) {
+    background-color: var(--uir-primary);
+  }
+
+  .uir-stepper[data-variant="bar"] .uir-stepper__marker[data-tone="danger"] {
+    background-color: var(--uir-danger);
+  }
+
   /*
    * The states, restated.
    *

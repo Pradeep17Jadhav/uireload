@@ -26,18 +26,19 @@ A secondary component: built on `Tile` and `SectionHeader`.
 
 ## Props
 
-| Prop          | Type                   | Default     | Notes                                                                     |
-| ------------- | ---------------------- | ----------- | ------------------------------------------------------------------------- |
-| `title`       | `ReactNode`            | required    | The invitation, as a heading.                                             |
-| `eyebrow`     | `ReactNode`            | —           | A short line above the heading.                                           |
-| `description` | `ReactNode`            | —           | What the reader gets, in a sentence or two.                               |
-| `actions`     | `ReactNode`            | —           | The buttons.                                                              |
-| `footnote`    | `ReactNode`            | —           | Small print under the actions, such as "No card needed" or a `CheckList`. |
-| `layout`      | `"stacked" \| "split"` | `"stacked"` | `stacked` centres everything.                                             |
-| `variant`     | `Variant`              | `"soft"`    | How much the band stands out, from `ghost` (no surface) to `solid`.       |
-| `tone`        | `Tone`                 | `"primary"` | Colour of the band.                                                       |
-| `size`        | `Size`                 | `"md"`      | Size of the text and the space around it.                                 |
-| `titleAs`     | `ElementType`          | `"h2"`      | The title's element.                                                      |
+| Prop          | Type                               | Default     | Notes                                                                     |
+| ------------- | ---------------------------------- | ----------- | ------------------------------------------------------------------------- |
+| `title`       | `ReactNode`                        | required    | The invitation, as a heading.                                             |
+| `eyebrow`     | `ReactNode`                        | —           | A short line above the heading.                                           |
+| `description` | `ReactNode`                        | —           | What the reader gets, in a sentence or two.                               |
+| `actions`     | `ReactNode`                        | —           | The buttons.                                                              |
+| `footnote`    | `ReactNode`                        | —           | Small print under the actions, such as "No card needed" or a `CheckList`. |
+| `layout`      | `"stacked" \| "split"`             | `"stacked"` | `stacked` centres everything.                                             |
+| `variant`     | `Variant`                          | `"soft"`    | How much the band stands out, from `ghost` (no surface) to `solid`.       |
+| `tone`        | `Tone`                             | `"primary"` | Colour of the band.                                                       |
+| `elevation`   | `"flat" \| "raised" \| "floating"` | `"flat"`    | How far the card seems to be above the page.                              |
+| `size`        | `Size`                             | `"md"`      | Size of the text and the space around it.                                 |
+| `titleAs`     | `ElementType`                      | `"h2"`      | The title's element.                                                      |
 
 `className`, `classNames`, `style`, `ref` and native attributes reach the root.
 

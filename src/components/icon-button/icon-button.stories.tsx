@@ -122,3 +122,14 @@ export const Disabled: Story = {
 export const Loading: Story = {
   args: { loading: true },
 };
+
+/** `shape="pill"` makes a circle. */
+export const Shapes: Story = {
+  render: (args) => (
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+      {(["rounded", "pill", "square"] as const).map((shape) => (
+        <IconButton key={shape} {...args} aria-label={shape} shape={shape} variant="soft" />
+      ))}
+    </div>
+  ),
+};

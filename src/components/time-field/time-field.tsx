@@ -54,6 +54,7 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
       minuteStep = 5,
       min: minProp,
       max: maxProp,
+      shouldDisableTime,
       openTo,
       locale: localeProp,
       label,
@@ -76,8 +77,12 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
     const format = { hour12, seconds, locale };
     const min = fromISOTime(minProp);
     const max = fromISOTime(maxProp);
+    const isOff =
+      shouldDisableTime === undefined
+        ? undefined
+        : (time: number) => shouldDisableTime(toISOTime(time, seconds));
     const allowed = (time: number): boolean =>
-      (min === null || time >= min) && (max === null || time <= max);
+      (min === null || time >= min) && (max === null || time <= max) && isOff?.(time) !== true;
 
     const parse = (text: string, whole: boolean): string | null => {
       const time = parseTime(text, format, { whole });
@@ -86,7 +91,11 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
 
     const example = formatTime(14 * 3600 + 30 * 60, format);
     const problem = (text: string): string => {
-      if (parseTime(text, format) === null) return t("timeField.invalid", { example });
+      const time = parseTime(text, format);
+      if (time === null) return t("timeField.invalid", { example });
+      if ((min === null || time >= min) && (max === null || time <= max)) {
+        return t("timeField.unavailable");
+      }
       const from = min === null ? null : formatTime(min, format);
       const to = max === null ? null : formatTime(max, format);
       if (from !== null && to !== null) return t("timeField.between", { min: from, max: to });
@@ -143,6 +152,7 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
             minuteStep={minuteStep}
             min={min}
             max={max}
+            isDisabled={isOff}
             openAt={fromISOTime(openTo)}
             t={t}
             autoFocus

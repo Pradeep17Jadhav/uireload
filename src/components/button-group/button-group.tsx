@@ -42,6 +42,7 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
       variant,
       tone,
       size,
+      shape,
       disabled,
       orientation = "horizontal",
       attached = true,
@@ -58,10 +59,14 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
         ref={ref}
         className={cx("uir-button-group", className)}
         data-orientation={orientation}
+        data-shape={attached ? shape : undefined}
         data-attached={attached ? "" : undefined}
         data-full-width={fullWidth ? "" : undefined}
       >
-        <MemberDefaults names={MEMBERS} props={{ variant, tone, size, disabled }}>
+        <MemberDefaults
+          names={MEMBERS}
+          props={{ variant, tone, size, shape: attached ? undefined : shape, disabled }}
+        >
           {children}
         </MemberDefaults>
       </div>

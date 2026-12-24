@@ -37,6 +37,7 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(
       variant = "outline",
       tone = "neutral",
       size = "md",
+      shape = "rounded",
       pressed: pressedProp,
       defaultPressed = false,
       onPressedChange,
@@ -70,6 +71,7 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(
         variant={variant}
         tone={tone}
         size={size}
+        shape={shape}
         disabled={disabled}
         startIcon={startIcon}
         className={cx("uir-toggle-button", className)}

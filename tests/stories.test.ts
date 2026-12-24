@@ -96,9 +96,13 @@ describe("which stories Storybook publishes", () => {
     ).toEqual(onDisk.sort());
 
     const config = readFileSync(join(root, ".storybook", "main.ts"), "utf8");
-    expect(config).toContain(
-      'stories: ["./pages/*.mdx", "../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"]'
-    );
+    const globs = /stories: \[([^\]]*)\]/.exec(config)?.[1]?.match(/"[^"]+"/g);
+    expect(globs).toEqual([
+      '"./pages/*.mdx"',
+      '"../src/**/*.mdx"',
+      '"../src/**/*.stories.@(ts|tsx)"',
+      '"./examples/*.stories.tsx"',
+    ]);
   });
 });
 

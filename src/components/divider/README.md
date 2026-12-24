@@ -9,14 +9,16 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop          | Type                         | Default        | Notes                                     |
-| ------------- | ---------------------------- | -------------- | ----------------------------------------- |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | `vertical` adds `aria-orientation`.       |
-| `weight`      | `"thin" \| "thick"`          | `"thin"`       |                                           |
-| `label`       | `ReactNode`                  | —              | Horizontal only. Coerces the orientation. |
-| `decorative`  | `boolean`                    | `false`        | `role="presentation"`.                    |
-| `className`   | `string`                     | —              |                                           |
-| `ref`         | `Ref<HTMLDivElement>`        | —              |                                           |
+| Prop          | Type                              | Default        | Notes                                     |
+| ------------- | --------------------------------- | -------------- | ----------------------------------------- |
+| `orientation` | `"horizontal" \| "vertical"`      | `"horizontal"` | `vertical` adds `aria-orientation`.       |
+| `weight`      | `"thin" \| "thick"`               | `"thin"`       |                                           |
+| `variant`     | `"solid" \| "dashed" \| "dotted"` | `"solid"`      | How the line is drawn.                    |
+| `label`       | `ReactNode`                       | —              | Horizontal only. Coerces the orientation. |
+| `labelAlign`  | `"start" \| "center" \| "end"`    | `"center"`     | Where on the line the `label` stands.     |
+| `decorative`  | `boolean`                         | `false`        | `role="presentation"`.                    |
+| `className`   | `string`                          | —              |                                           |
+| `ref`         | `Ref<HTMLDivElement>`             | —              |                                           |
 
 Plus `aria-label` and any other native `<div>` attribute, forwarded to the root.
 
@@ -96,7 +98,7 @@ so the distinction does not arise.
 ## CSS contract
 
 ```
-.uir-divider              the root; data-orientation, data-weight,
+.uir-divider              the root; data-orientation, data-weight,, data-variant, data-label-align
                           data-labelled (when labelled)
 .uir-divider__label       the in-rule label text
 ```

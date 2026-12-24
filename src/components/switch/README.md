@@ -16,15 +16,20 @@ Keyboard and semantics follow the WAI-ARIA APG Switch pattern, which a native
 | Prop              | Type                         | Default     | Notes                                                                                                 |
 | ----------------- | ---------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
 | `label`           | `ReactNode`                  | —           | Visible `<label for>`.                                                                                |
+| `helperText`      | `ReactNode`                  | —           | A second line under the label.                                                                        |
 | `checked`         | `boolean`                    | —           | Controlled state.                                                                                     |
 | `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled initial state.                                                                           |
 | `onCheckedChange` | `(checked: boolean) => void` | —           | Every change.                                                                                         |
 | `disabled`        | `boolean`                    | `false`     | Native `disabled`.                                                                                    |
+| `loading`         | `boolean`                    | `false`     | Shows a spinner in the handle and holds the switch, while the change is being saved.                  |
 | `readOnly`        | `never`                      | —           | Not implemented. See the gap below.                                                                   |
 | `required`        | `boolean`                    | `false`     | Native `required` + a hidden "Required".                                                              |
 | `size`            | `"sm" \| "md" \| "lg"`       | `"md"`      | `docs/foundations.md` §2.                                                                             |
 | `tone`            | `Tone`                       | `"primary"` | The colour of the track when on.                                                                      |
+| `checkedIcon`     | `ReactNode`                  | —           | A small icon in the handle while it is on.                                                            |
+| `uncheckedIcon`   | `ReactNode`                  | —           | A small icon in the handle while it is off.                                                           |
 | `labelPosition`   | `"end" \| "start"`           | `"end"`     | Logical, so it mirrors in RTL.                                                                        |
+| `fullWidth`       | `boolean`                    | `false`     | Fills the width, with the switch at one end and the label at the other, as in a list of settings.     |
 | `ref`             | `Ref<HTMLInputElement>`      | —           | The `<input>`.                                                                                        |
 | `className`       | `string`                     | —           | Always merged onto the **root**.                                                                      |
 | `messages`        | `Messages`                   | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
@@ -137,11 +142,12 @@ Use `disabled`, or the controlled-and-declined pattern above. Recorded here and 
 ## CSS contract
 
 ```
-.uir-switch                  root
+.uir-switch                  root  data-loading, data-full-width
 .uir-switch__input           the real checkbox, transparent, covering the control
 .uir-switch__track           aria-hidden, carries the on/off colour
 .uir-switch__handle          aria-hidden, moved by a transform
 .uir-switch__label           <label for>
+.uir-switch__helper
 ```
 
 State attributes on the root: `data-size`, `data-tone`, `data-checked`, `data-disabled`,

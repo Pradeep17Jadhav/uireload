@@ -370,6 +370,18 @@ export const InAForm: Story = {
   },
 };
 
+/** `minDistance` keeps the two ends apart: here at least two hours. */
+export const MinDistance: Story = {
+  args: {
+    label: "Quiet hours",
+    min: 0,
+    max: 24,
+    minDistance: 2,
+    defaultValue: [9, 17],
+    getAriaValueText: (value) => `${String(value).padStart(2, "0")}:00`,
+  },
+};
+
 /** RTL and high contrast. The fill mirrors; the keyboard contract is identical. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

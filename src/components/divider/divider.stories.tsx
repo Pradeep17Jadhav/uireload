@@ -131,6 +131,28 @@ export const FormSections: Story = {
   ),
 };
 
+/** `variant` draws the line solid, dashed or dotted. */
+export const Lines: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.5rem" }}>
+      {(["solid", "dashed", "dotted"] as const).map((variant) => (
+        <Divider key={variant} variant={variant} label={variant} />
+      ))}
+    </div>
+  ),
+};
+
+/** `labelAlign` puts the label at the start or the end, as the heading of a section. */
+export const LabelAlign: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.5rem" }}>
+      {(["start", "center", "end"] as const).map((align) => (
+        <Divider key={align} labelAlign={align} label="Billing address" />
+      ))}
+    </div>
+  ),
+};
+
 /** RTL and high contrast. The rule runs the same way; only the page's alignment changes. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

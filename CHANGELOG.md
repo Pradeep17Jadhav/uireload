@@ -7,6 +7,90 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-24
+
+0.8.2 gives the components you already use more to choose from. Everything new is optional, and nothing changes until you
+ask for it. 0.8.1 was not published by itself, so its fixes, listed below, arrive with this version too.
+
+### Added
+
+- **Dates, for bookings and planning:**
+  - `Calendar` and `DateRangeField` count nights with `rangeUnit="nights"`, keep a stay between `minDays` and `maxDays`,
+    and do not let one run over days that are taken. A taken day can still be the day of leaving.
+  - `renderDay` puts a price or a mark under each day, now in `DateField` and `DateRangeField` too, and `showLength`
+    says "4 nights".
+  - `DateField` has `presets` ("Tomorrow", "Next Monday") and `clearable`. `Calendar` has `showWeekNumbers`, `showToday`
+    and `size`, `DateRangeField` has a `footer`, and `TimeField` has `shouldDisableTime`.
+- **Shapes:** `shape` is `rounded`, `pill` or `square` on `Badge`, `Chip`, `Button`, `IconButton`, `ToggleButton`,
+  `SplitButton`, `ButtonGroup`, `ToggleButtonGroup` and `Pagination`. `Avatar` has `variant="square"`.
+- **Choosing:**
+  - `RadioGroup` as `card` or `chip`, in `columns`, with an icon and a description for each option.
+  - `Switch` with `helperText`, `fullWidth`, `loading` while a setting is saved, and icons in the thumb.
+  - `Select` with `clearable`, `loading` and `showSelectAll`. `Combobox` and `MultiCombobox` mark the letters that match
+    with `highlightMatches`.
+  - `Textbox` with `clearable`, `Slider` with `minDistance` between two thumbs, and `invalid` on `Checkbox` and
+    `RadioGroup`.
+- **Moving around:**
+  - `TabBar` with `variant="enclosed"`, icons, tabs that close with `onClose`, and `actions` beside them.
+  - `Stepper` as numbers, dots or a bar, with icons and two sizes.
+  - `Pagination` with `layout="compact"`, outlined pages, "1 to 10 of 48" from `totalItems`, a field to jump to a page,
+    and real links from `getPageHref`.
+  - `Menu` with headings, `shortcut`, `tone="danger"` and `href`.
+  - `Accordion` as separate or filled boxes, with a plus sign, icons, descriptions, and buttons in a heading.
+- **Surfaces and layout:**
+  - `Dialog` at the top of the page or over the whole of a small screen, `Drawer` that floats, and a blurred or clear
+    `backdrop` for both.
+  - `Alert` with `variant="accent"`, `size="sm"`, `banner` for the top of a page, and `actionPlacement="end"`.
+  - `Tile` with `media` and `selected`. `Text` with `size`, `weight`, `lines` and `tabularNums`.
+  - `Grid` fits as many columns as there is room for with `minItemWidth`. `Stack` takes a `direction` and a `spacing` for
+    each screen width.
+  - `elevation` on `MetricPanel`, `StatGroup`, `ActionCard`, `CallToAction`, `FeatureList` and `StepCards`.
+- **Small things that show a state:** `Avatar` has `status` and picks a color by the name with `tone="auto"`, `Chip` has
+  `selected` and a solid look, and `Button` has `loadingText`. `Spinner` comes as dots or bars, `Skeleton` can pulse,
+  `Loader` has `buffer`, `segments` and `striped`, `Divider` can be dashed or dotted, and `Tooltip` has `tone`, a plain
+  look and `maxWidth`.
+- **An [Examples](https://uireload.pradeepjadhav.com/documentation/?path=/docs/getting-started-examples--docs) page in the
+  documentation:** a booking, a checkout, account settings and a list of invoices, each made only of components, to copy.
+
+### Fixed
+
+- **`Textbox` with `variant="filled"`, `Select` with `variant="solid"` and the chips of `MultiCombobox`** have an edge in
+  the high contrast scheme.
+- **`Menu`:** the arrow keys go from one group to the next, and no longer stop at the end of a group.
+- **`Select`:** opens at the first option that can be chosen, and not at a disabled one.
+
+## [0.8.1] - 2026-12-24
+
+0.8.1 is a review of the 25 components of 0.8.0: every prop and every part was tried, and what did not work was fixed.
+
+### Added
+
+- **`changeDelay` on `ColorPicker`:** the least time between two calls of `onValueChange` while a color is dragged. It is
+  100 milliseconds by default, so a page that repaints with the color no longer slows the drag down. The picker itself
+  follows the pointer at once, and the last color is always reported. Set `0` to get every step, as in 0.8.0.
+
+### Fixed
+
+- **`ColorPicker`:** the button keeps its width while the color changes, so it and the open panel no longer flicker. A drag
+  works with `value` and only `onValueCommit`.
+- **`TreeSelect`:** pressing the chosen item again closes the list, and a search is forgotten however the list closes.
+- **`CascadeSelect`:** opens at its value when you control `open`, loads the options that lead to the value, and shows its
+  error when `loadOptions` throws.
+- **`TreeSelect` and `CascadeSelect`:** `slotProps.popup` reaches the popup.
+- **`PasswordField`:** goes back to its `defaultValue` when its form is reset.
+- **`EditableText`:** Escape no longer hides a text that is being saved, and the end of a save no longer takes the focus
+  from another field.
+- **`ConfirmPopover`:** shows its error when a step with `skip` fails.
+- **`MentionField`:** does not offer the options of one sign under another while they load, and `slotProps.popup` works.
+- **`Tour`:** does not jump to another step while it closes. `slotProps` works for `title`, `skip`, `back` and `next`.
+- **`LoadingOverlay` and `QRCode`:** `slotProps` works for `cancel` and `download`.
+- **`Chat`:** opens at the end of another conversation, and no longer marks or reads out its messages as new.
+- **`Countdown`:** the ring and the units follow a new `seconds` or `to`.
+- **`CommandPalette`:** `bindShortcuts` leaves a key to the browser when its item has nothing to do.
+- **`CalendarHeatmap`:** the arrow keys no longer fail when there are no days.
+- **`Wizard`:** with `hideHeading`, the heading stays hidden when it gets the focus, and a press on "Next" is not lost.
+- **`ImageViewer`:** does not ask for the pictures beside the open one again each time the page is drawn.
+
 ## [0.8.0] - 2026-12-23
 
 0.8.0 brings 25 new components, advanced tables, and the rest of the icons that dashboards and finance apps need.

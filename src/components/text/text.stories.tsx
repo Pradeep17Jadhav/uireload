@@ -17,7 +17,20 @@ const meta = {
   },
   argTypes: {
     variant: { control: "inline-radio", options: ["body", "h1", "h2", "h3", "h4", "h5", "h6"] },
-    tone: { control: "inline-radio", options: ["inherit", "default", "muted", "subtle"] },
+    tone: {
+      control: "inline-radio",
+      options: [
+        "inherit",
+        "default",
+        "muted",
+        "subtle",
+        "primary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+      ],
+    },
     align: { control: "inline-radio", options: ["start", "center", "end", "justify"] },
     measure: { control: "inline-radio", options: ["none", "short", "long"] },
     noWrap: { control: "boolean" },
@@ -221,6 +234,24 @@ export const CustomElement: Story = {
           `as` is what makes this possible: the heading cannot be a child of summary.
         </Text>
       </details>
+    </div>
+  ),
+};
+
+/** A size and a weight of its own, a tone that means something, and a text cut off after two lines. */
+export const SizeWeightAndLines: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "0.75rem", maxInlineSize: "24rem" }}>
+      <Text size="3xl" weight="bold" tabularNums>
+        €1,204.50
+      </Text>
+      <Text size="sm" tone="success" weight="medium">
+        12% more than last month
+      </Text>
+      <Text size="sm" tone="muted" lines={2}>
+        The total holds every invoice that was paid this month, those from before that were paid
+        late, and the ones that were refunded, which count as less than nothing.
+      </Text>
     </div>
   ),
 };

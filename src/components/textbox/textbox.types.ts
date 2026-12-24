@@ -62,7 +62,15 @@ export type TextboxType =
 
 /** The parts `classNames` and `slotProps` can address. */
 export type TextboxPart =
-  "root" | "label" | "control" | "input" | "helper" | "count" | "startAdornment" | "endAdornment";
+  | "root"
+  | "label"
+  | "control"
+  | "input"
+  | "helper"
+  | "count"
+  | "startAdornment"
+  | "endAdornment"
+  | "clear";
 
 /**
  * Props specific to `Textbox`. Everything else comes from the native element.
@@ -120,6 +128,9 @@ export interface TextboxOwnProps {
    * @default false
    */
   showCount?: boolean | undefined;
+
+  /** Adds a button that empties the field while it has text. @default false */
+  clearable?: boolean | undefined;
 
   /**
    * Lets people type past `maxLength`, and turns the count red. For text that is pasted and then cut down,

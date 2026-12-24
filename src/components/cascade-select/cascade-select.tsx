@@ -1,6 +1,14 @@
 /** CascadeSelect: a field to choose step by step, with a column for each step. */
 
-import { forwardRef, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { announce } from "../../announce";
 import {
   foldText,
@@ -127,7 +135,7 @@ export const CascadeSelect = forwardRef<HTMLButtonElement, CascadeSelectProps>(
       defaultValue,
       onChange: (next) => onValueChange?.([...next], follow(next)),
     });
-    const [open, setOpenState] = useControllableState<boolean>({
+    const [open, setOpen] = useControllableState<boolean>({
       value: openProp,
       defaultValue: defaultOpen,
       onChange: onOpenChange,
@@ -137,15 +145,16 @@ export const CascadeSelect = forwardRef<HTMLButtonElement, CascadeSelectProps>(
     const [active, setActive] = useState<readonly string[]>(value);
     /** Where the focus is: a path that ends with the option. */
     const [current, setCurrent] = useState<readonly string[] | null>(null);
-    const setOpen = (next: boolean): void => {
-      if (next !== open) setOpenState(next);
-      if (next) {
+    const [wasOpen, setWasOpen] = useState(open);
+    if (open !== wasOpen) {
+      setWasOpen(open);
+      if (open) {
         setActive(value);
         setCurrent(value.length > 0 ? value : null);
       } else {
         setQuery("");
       }
-    };
+    }
 
     const load = (path: readonly string[]): void => {
       const chain = follow(path);
@@ -155,18 +164,28 @@ export const CascadeSelect = forwardRef<HTMLButtonElement, CascadeSelectProps>(
       if (option.options !== undefined || option.hasOptions !== true) return;
       if (loaded[key] !== undefined && loaded[key] !== "error") return;
       setLoaded((now) => ({ ...now, [key]: "loading" }));
-      loadOptions(chain).then(
+      new Promise<readonly CascadeSelectOption[]>((resolve) => resolve(loadOptions(chain))).then(
         (next) => setLoaded((now) => ({ ...now, [key]: next })),
         () => setLoaded((now) => ({ ...now, [key]: "error" }))
       );
     };
+
+    /* The options that lead to the value may not be there yet when it opens. */
+    useEffect(() => {
+      if (!open) return;
+      active.forEach((_, at) => {
+        const path = active.slice(0, at + 1);
+        if (loaded[keyOf(path)] === undefined) load(path);
+      });
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- `load` only reads `loaded` and `options`.
+    }, [active, loaded, open, options]);
 
     /* ---- Columns ------------------------------------------------------------- */
 
     interface Column {
       path: readonly string[];
       options: readonly CascadeSelectOption[];
-      state?: "loading" | "error" | "empty";
+      state?: "loading" | "error";
     }
     const columns: Column[] = [{ path: NONE, options }];
     active.every((step, at) => {

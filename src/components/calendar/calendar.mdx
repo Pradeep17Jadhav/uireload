@@ -21,6 +21,8 @@ Use `Calendar` when the date grid is part of the page. It is built on `Intl` wit
 - `marks` gives days that mean something a dot, a colour or a ring. A legend says what each mark means, and so does the name of the day. A mark can have a `note` for a single day.
 - `renderDay` draws something under the number of a day, such as its total, and `renderWeek` adds a column after the days. With `layout="board"` the calendar fills the page, with a box for each day. `onMonthChange` says which month to fetch.
 - Other `div` attributes are forwarded to the root.
+- For a stay, `selectionMode="range"` with `rangeUnit="nights"`: the length counts nights, and the day of leaving may be a day that is already taken.
+- `renderDay` puts something short under each day, such as a price. The days get more room for it.
 
 ## Examples
 
@@ -71,6 +73,18 @@ Keep the date in your own state with `value` and `onValueChange` when the rest o
 `layout="board"` fills the page, `renderDay` puts something in each day, and `renderWeek` after each week.
 
 <Canvas of={CalendarStories.Board} />
+
+### Hotel stay
+
+A stay: prices under the days, at least two nights, and booked days that can still be the day of leaving.
+
+<Canvas of={CalendarStories.HotelStay} />
+
+### Week numbers and today
+
+`showWeekNumbers` writes the number of each week, `showToday` adds a way back to today, and `size` changes the days.
+
+<Canvas of={CalendarStories.WeekNumbersAndToday} />
 
 ## Props
 
@@ -123,6 +137,8 @@ Tokens are read with fallbacks and never declared, so they can be set at any sco
 - `--uir-calendar-today`
 - `--uir-calendar-radius`
 - `--uir-calendar-board-height`, `--uir-calendar-board-gap` and `--uir-calendar-board-fill`, with `layout="board"`
+
+More state: `data-size`, `data-week-numbers`, `data-roomy`.
 
 ## Accessibility
 

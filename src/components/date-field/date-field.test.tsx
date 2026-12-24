@@ -207,3 +207,36 @@ describe("DateField: an input method", () => {
     expect(input).toHaveAttribute("aria-invalid", "true");
   });
 });
+
+describe("DateField: quick choices", () => {
+  it("picks a preset, and turns off one that is out of range", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <DateField
+        label="Due"
+        max="2026-03-20"
+        onValueChange={onValueChange}
+        presets={[
+          { label: "Monday", date: () => "2026-03-16" },
+          { label: "End of the month", date: "2026-03-31" },
+        ]}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Choose date" }));
+    expect(screen.getByRole("button", { name: "End of the month" })).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "Monday" }));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith("2026-03-16");
+    expect(screen.getByRole("textbox")).toHaveValue("16/03/2026");
+  });
+
+  it("empties the field and keeps the focus in it", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <DateField label="Due" clearable defaultValue="2026-03-16" onValueChange={onValueChange} />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+    expect(screen.getByRole("textbox")).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
+  });
+});

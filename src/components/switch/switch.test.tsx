@@ -544,3 +544,25 @@ describe("Switch: in a FormField", () => {
     expect(screen.getByRole("switch", { name: "By email" })).toBeInTheDocument();
   });
 });
+
+describe("Switch: loading and help", () => {
+  it("holds while it saves, and keeps the focus", async () => {
+    const onCheckedChange = vi.fn();
+    const { rerender } = render(<Switch label="Wifi" onCheckedChange={onCheckedChange} />);
+    const input = screen.getByRole("switch");
+    await userEvent.click(input);
+    expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(true);
+    rerender(<Switch label="Wifi" loading onCheckedChange={onCheckedChange} />);
+    expect(input).toHaveFocus();
+    expect(input).toHaveAttribute("aria-busy", "true");
+    await userEvent.click(input);
+    await userEvent.keyboard(" ");
+    expect(onCheckedChange).toHaveBeenCalledOnce();
+    expect(input).toBeChecked();
+  });
+
+  it("reads the help", () => {
+    render(<Switch label="Wifi" helperText="At home" />);
+    expect(screen.getByRole("switch", { name: "Wifi" })).toHaveAccessibleDescription("At home");
+  });
+});

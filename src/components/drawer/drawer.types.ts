@@ -82,6 +82,9 @@ export interface DrawerOwnProps {
    */
   modal?: boolean | undefined;
 
+  /** What is behind it with `modal`: darker, blurred, or as it was. @default "dim" */
+  backdrop?: "dim" | "blur" | "clear" | undefined;
+
   /**
    * Width or height, as a CSS length.
    *
@@ -89,6 +92,9 @@ export interface DrawerOwnProps {
    * drawer is 16rem, a filter panel is `min(28rem, 100vw)`, and a token cannot be right for both.
    */
   size?: string | undefined;
+
+  /** Leaves room around it and rounds its corners, like a card over the page. @default false */
+  floating?: boolean | undefined;
 
   /** Visible heading, rendered as a real `<h2>`. */
   title?: ReactNode | undefined;

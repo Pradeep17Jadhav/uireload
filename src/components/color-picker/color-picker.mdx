@@ -23,7 +23,8 @@ Lets people choose a colour: on an area, from swatches, or by typing its hex cod
 ```
 
 - The value is hex text, `#rrggbb`. With `alpha` a see-through colour is `#rrggbbaa`. `null` is none.
-- `onValueChange` reports every step of a drag, and `onValueCommit` the colour it ends on.
+- `onValueChange` reports a drag as it goes, and `onValueCommit` the colour it ends on.
+- During a drag `onValueChange` is called at most once in every `changeDelay`, 100 milliseconds unless you change it. The picker itself follows the pointer at once. Raise it for a page that is slow to repaint, and set `0` to get every step.
 - `swatches` are hex texts, or `{ value, label }` with a name that is read out.
 - `swatchesOnly` offers those and nothing else. `inline` shows the panel in the page.
 - `clearable` adds a button that goes back to none.
@@ -95,7 +96,7 @@ These classes are stable:
 
 `classNames` has a key for each of these parts: `root`, `label`, `trigger`, `preview`, `value`, `helper`, `popup`, `panel`, `area`, `thumb`, `hue`, `alpha`, `input`, `eyedropper`, `swatches`, `swatch`.
 
-State is exposed as `data-disabled`, `data-empty`, `data-inline`, `data-invalid`, `data-large`, `data-light`, `data-size`.
+State is exposed as `data-alpha`, `data-disabled`, `data-empty`, `data-inline`, `data-invalid`, `data-large`, `data-light`, `data-size`.
 
 Set these on the component or any ancestor: `--uir-color-picker-area-height`, `--uir-color-picker-border`, `--uir-color-picker-border-hover`, `--uir-color-picker-fill`, `--uir-color-picker-radius`, `--uir-color-picker-ring`, `--uir-color-picker-swatch-radius`, `--uir-color-picker-swatch-size`, `--uir-color-picker-width`.
 

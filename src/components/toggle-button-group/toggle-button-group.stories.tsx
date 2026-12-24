@@ -137,3 +137,24 @@ export const Disabled: Story = {
   args: { disabled: true, defaultValue: "grid" },
   render: (args) => <ToggleButtonGroup {...args}>{members}</ToggleButtonGroup>,
 };
+
+/** `shape` changes the corners, and `fullWidth` fills the container with equally wide buttons. */
+export const ShapeAndWidth: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem", inlineSize: "min(24rem, 80vw)" }}>
+      {(["rounded", "pill", "square"] as const).map((shape) => (
+        <ToggleButtonGroup
+          key={shape}
+          label={`Period, ${shape}`}
+          shape={shape}
+          fullWidth
+          defaultValue="week"
+        >
+          <ToggleButton value="day">Day</ToggleButton>
+          <ToggleButton value="week">Week</ToggleButton>
+          <ToggleButton value="month">Month</ToggleButton>
+        </ToggleButtonGroup>
+      ))}
+    </div>
+  ),
+};

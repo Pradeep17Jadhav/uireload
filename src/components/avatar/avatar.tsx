@@ -7,7 +7,8 @@
  */
 
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { cx, useDefaultProps } from "../../internal";
+import { TONES, type Tone } from "../../foundations";
+import { cx, useDefaultProps, useTranslator } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./avatar.css".
@@ -46,6 +47,15 @@ function initialsFrom(name: string): string {
   return `${first}${last}`.toUpperCase();
 }
 
+/** The same tone for the same name, and each tone about as often as the others. */
+function toneOf(name: string): Tone {
+  if (name === "") return "neutral";
+  const tones = TONES.filter((tone) => tone !== "neutral");
+  let sum = 0;
+  for (const letter of name) sum = (sum * 31 + (letter.codePointAt(0) ?? 0)) % 9973;
+  return tones[sum % tones.length] ?? "neutral";
+}
+
 /**
  * A picture, initials or icon that stands for a person or thing.
  *
@@ -74,6 +84,8 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
     tone = "neutral",
     interactive = false,
     badge,
+    status,
+    messages,
     disabled = false,
     fit = "cover",
     slotProps,
@@ -83,6 +95,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
     style,
     ...rest
   } = props;
+  const t = useTranslator(messages);
 
   const namedSize =
     size === "xs" || size === "sm" || size === "md" || size === "lg" || size === "xl";
@@ -167,7 +180,14 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
         <span className={cx("uir-avatar__badge", classNames?.["badge"])} aria-hidden="true">
           {badge}
         </span>
-      ) : null}
+      ) : status === undefined ? null : (
+        <span
+          className={cx("uir-avatar__status", classNames?.["status"])}
+          data-status={status}
+          role="img"
+          aria-label={t(`avatar.${status}`)}
+        />
+      )}
     </>
   );
 
@@ -175,7 +195,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
     "data-variant": variant,
     "data-size": namedSize ? size : "custom",
     "data-fit": showImage && fit === "contain" ? "contain" : undefined,
-    "data-tone": tone,
+    "data-tone": tone === "auto" ? toneOf(alt.trim() || (initials ?? "")) : tone,
     "data-interactive": interactive ? "" : undefined,
     "data-disabled": disabled ? "" : undefined,
     "data-has-image": showImage ? "" : undefined,

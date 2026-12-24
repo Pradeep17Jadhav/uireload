@@ -35,6 +35,7 @@ A row of page numbers plus a screen-reader announcement of the current position.
 - Labels can be customized: `pageLabel` (default `"Page"`), `previousLabel` (`"Previous page"`), `nextLabel` (`"Next page"`), `firstLabel` (`"First page"`) and `lastLabel` (`"Last page"`).
 - `announcePosition` defaults to `true`. A visually hidden `role="status"` live region with `aria-live="polite"` reads "Page 3 of 12" and is always mounted, so assistive technology observes changes inside a region it already knows about. Set it to `false` only when the consumer already announces the position elsewhere.
 - The root is a `<nav>` landmark with an `aria-label`.
+- For the pages of a public site, `getPageHref` makes each page a link.
 
 ## Examples
 
@@ -92,6 +93,24 @@ Below a table, together with the rows that are showing. `sm` fits the size of mo
 
 <Canvas of={PaginationStories.InTableFooter} />
 
+### Looks
+
+Plain and outlined, with rounded, round and square corners.
+
+<Canvas of={PaginationStories.Looks} />
+
+### Range and jump
+
+`totalItems` with `pageSize` says what is on the page, and `showJump` adds a field for a page number.
+
+<Canvas of={PaginationStories.RangeAndJump} />
+
+### Compact
+
+Only the position between the arrows, for a phone.
+
+<Canvas of={PaginationStories.Compact} />
+
 ## Props
 
 <ArgTypes of={PaginationStories} />
@@ -115,7 +134,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `page` — `.uir-pagination__page` — a page number button; carries `data-current`.
 - `status` — `.uir-pagination__status` — the visually hidden live region.
 
-State is exposed as `data-size` and `data-disabled` on the root, `data-direction` on the inner chevron, and `data-current` on the current page button.
+State is exposed as `data-current`, `data-direction`, `data-disabled`, `data-shape`, `data-size`, `data-variant`.
 
 ```
 .uir-pagination           the <nav>; data-size, data-disabled
@@ -139,6 +158,12 @@ Component-local tokens can be set on any ancestor or on the pagination itself:
 - `--uir-pagination-disabled-opacity` — opacity of disabled controls.
 
 Every control is square and sized off `--uir-control-height-md`, including the edge controls, so "next" is no harder to hit than a page number. Page numbers use `tabular-nums`, so the row does not shuffle sideways as the current page changes. The row wraps with `flex-wrap: wrap`, so long rows never overflow into unreachable pages. The current page uses a solid accent fill, not an outline.
+
+`.uir-pagination__range` is stable too.
+
+`.uir-pagination__current` is stable too.
+
+`.uir-pagination__jump` is stable too.
 
 ## Accessibility
 

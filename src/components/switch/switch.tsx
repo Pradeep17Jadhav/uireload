@@ -37,6 +37,9 @@ import type { SwitchProps } from "./switch.types";
  * Whether a slot has anything to render. `0` and `""` count as renderable; only
  * `undefined`, `null` and `false` mean "not supplied".
  */
+/** While it is saving, neither the switch nor its `onChange` hears about a press. */
+const held = (): void => undefined;
+
 function isRenderable(node: unknown): boolean {
   return node !== undefined && node !== null && node !== false;
 }
@@ -91,6 +94,11 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     size = "md",
     tone = "primary",
     labelPosition = "end",
+    helperText,
+    fullWidth = false,
+    loading = false,
+    checkedIcon,
+    uncheckedIcon,
     classNames,
     messages,
     className,
@@ -106,7 +114,13 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   // In a `FormField` a switch with no label of its own is the field's control. One that has a label may be
   // one of several, so it keeps an id of its own.
   const inField = field !== null && !isRenderable(label);
-  const id = idProp ?? (inField ? field.id : isRenderable(label) ? generatedId : undefined);
+  const id =
+    idProp ??
+    (inField
+      ? field.id
+      : isRenderable(label) || isRenderable(helperText)
+        ? generatedId
+        : undefined);
 
   /*
    * `readOnly` is destructured and dropped.
@@ -155,6 +169,9 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   });
 
   const hasLabel = isRenderable(label);
+  const hasHelper = isRenderable(helperText);
+  const helperId = hasHelper && id !== undefined ? `${id}-helper` : undefined;
+  const icon = checked ? checkedIcon : uncheckedIcon;
   const labelledBy = rest["aria-label"] ?? rest["aria-labelledby"];
 
   /*
@@ -198,6 +215,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       data-disabled={disabled ? "" : undefined}
       data-required={required ? "" : undefined}
       data-label-position={labelPosition}
+      data-loading={loading ? "" : undefined}
+      data-full-width={fullWidth ? "" : undefined}
     >
       {/*
         `type="checkbox"` with `role="switch"` rather than a `<div role="switch">` plus a
@@ -216,12 +235,18 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         disabled={disabled}
         required={required}
         aria-checked={checked}
-        aria-describedby={rest["aria-describedby"] ?? (inField ? field.helperId : undefined)}
-        onChange={composeHandlers(handleChange, onChange)}
+        aria-disabled={loading || rest["aria-disabled"]}
+        aria-busy={loading || undefined}
+        aria-describedby={
+          rest["aria-describedby"] ?? helperId ?? (inField ? field.helperId : undefined)
+        }
+        onChange={loading ? held : composeHandlers(handleChange, onChange)}
       />
 
       <span className={cx("uir-switch__track", classNames?.["track"])} aria-hidden="true">
-        <span className={cx("uir-switch__handle", classNames?.["handle"])} />
+        <span className={cx("uir-switch__handle", classNames?.["handle"])}>
+          {loading ? <span className="uir-switch__spinner" /> : isRenderable(icon) ? icon : null}
+        </span>
       </span>
 
       {hasLabel ? (
@@ -238,6 +263,11 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
             </>
           ) : null}
         </label>
+      ) : null}
+      {hasHelper ? (
+        <span className={cx("uir-switch__helper", classNames?.["helper"])} id={helperId}>
+          {helperText}
+        </span>
       ) : null}
     </span>
   );

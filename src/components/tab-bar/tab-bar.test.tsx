@@ -568,3 +568,44 @@ describe("TabBar: reachability", () => {
     expect(tab(0)).toHaveAttribute("aria-selected", "true");
   });
 });
+
+describe("TabBar: closing", () => {
+  function Files({ onClose }: { onClose: (value: string) => void }) {
+    const [files, setFiles] = useState(["a", "b", "c"]);
+    return (
+      <TabBar
+        label="Files"
+        defaultValue="b"
+        items={files.map((value) => ({ value, label: value, closable: value !== "a" }))}
+        onClose={(value) => {
+          onClose(value);
+          setFiles(files.filter((file) => file !== value));
+        }}
+      />
+    );
+  }
+
+  it("closes with Delete and moves on to the next tab", async () => {
+    const onClose = vi.fn();
+    render(<Files onClose={onClose} />);
+    screen.getByRole("tab", { name: "b" }).focus();
+    await userEvent.keyboard("{Delete}");
+    expect(onClose).toHaveBeenCalledExactlyOnceWith("b");
+    const next = screen.getByRole("tab", { name: "c" });
+    expect(next).toHaveFocus();
+    expect(next).toHaveAttribute("aria-selected", "true");
+    await userEvent.keyboard("{Delete}");
+    expect(screen.getByRole("tab", { name: "a" })).toHaveFocus();
+    await userEvent.keyboard("{Delete}");
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
+
+  it("closes with the cross and does not choose that tab", async () => {
+    const onClose = vi.fn();
+    render(<Files onClose={onClose} />);
+    const tab = screen.getByRole("tab", { name: "c" });
+    await userEvent.click(tab.querySelector(".uir-tab-bar__close") as HTMLElement);
+    expect(onClose).toHaveBeenCalledExactlyOnceWith("c");
+    expect(screen.getByRole("tab", { name: "b" })).toHaveAttribute("aria-selected", "true");
+  });
+});

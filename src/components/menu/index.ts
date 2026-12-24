@@ -5,6 +5,7 @@ export type {
   MenuItem,
   MenuSeparator,
   MenuEntry,
+  MenuHeading,
   MenuItemRole,
   MenuPlacement,
   MenuInitialFocus,

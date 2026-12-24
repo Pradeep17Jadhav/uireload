@@ -31,6 +31,8 @@ A start and an end date, typed or picked from a calendar.
 - For one date, use `DateField`. For a calendar that is always there, use `Calendar`.
 - `onPresetChange` says which preset was chosen. Save its `id`, and pass it as `defaultPreset` next time: a saved "Last 7 days" is then the last 7 days of that day.
 - `marks` gives days a dot, a colour or a ring, with a legend under the calendar.
+- For a hotel or a rental, set `rangeUnit="nights"`: the length counts nights, and people can leave on a day that somebody else arrives.
+- `renderDay` puts a price under each day, `showLength` writes "3 nights", and `footer` gets the dates while they are chosen, for a total.
 
 ## Examples
 
@@ -70,6 +72,12 @@ The sizes, other date formats, and the states a field in a form can be in.
 
 <Canvas of={DateRangeFieldStories.SavedPreset} />
 
+### Hotel booking
+
+A stay: prices under the days, booked days that can still be the day of leaving, the number of nights and the total.
+
+<Canvas of={DateRangeFieldStories.HotelBooking} />
+
 ## Props
 
 <ArgTypes of={DateRangeFieldStories} />
@@ -103,8 +111,9 @@ These classes are stable:
 - `.uir-date-range-field__main`
 - `.uir-date-range-field__footer`
 - `.uir-date-range-field__chosen`
+- `.uir-date-range-field__summary`
 
-`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `separator`, `clear`, `button`, `helper`, `popup`, `presets`, `preset`, `calendar`, `footer`.
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `separator`, `clear`, `button`, `helper`, `popup`, `presets`, `preset`, `calendar`, `footer`, `summary`.
 
 State is exposed as `data-active`, `data-disabled`, `data-full-width`, `data-invalid`, `data-open`, `data-selected`, `data-size`.
 

@@ -113,6 +113,10 @@
    * `line-height: 1` as well, so the line box cannot be taller than the circle and push the glyphs
    * off the centre.
    */
+  .uir-avatar[data-variant="square"] {
+    border-radius: 0;
+  }
+
   .uir-avatar__initials,
   .uir-avatar__image {
     align-items: center;
@@ -276,6 +280,67 @@
 
   /* ---- Forced colours ------------------------------------------------ */
 
+  /* Each state has a form of its own, so that it is not told by the colour alone. */
+  .uir-avatar__status {
+    --_status: var(--uir-success);
+
+    background-color: var(--_status);
+    block-size: max(var(--uir-space-8), calc(var(--uir-avatar-size) * 0.26));
+    border-radius: var(--uir-radius-pill);
+    box-shadow: 0 0 0 var(--uir-border-width-thick) var(--uir-avatar-ring, var(--uir-background));
+    box-sizing: border-box;
+    inline-size: max(var(--uir-space-8), calc(var(--uir-avatar-size) * 0.26));
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    position: absolute;
+  }
+
+  .uir-avatar[data-variant="rounded"] .uir-avatar__status,
+  .uir-avatar[data-variant="square"] .uir-avatar__status {
+    translate: 25% 25%;
+  }
+
+  .uir-avatar__status:dir(rtl) {
+    scale: -1 1;
+  }
+
+  .uir-avatar[data-variant="rounded"] .uir-avatar__status:dir(rtl),
+  .uir-avatar[data-variant="square"] .uir-avatar__status:dir(rtl) {
+    translate: -25% 25%;
+  }
+
+  .uir-avatar__status[data-status="away"] {
+    --_status: var(--uir-warning);
+  }
+
+  .uir-avatar__status[data-status="busy"] {
+    --_status: var(--uir-danger);
+  }
+
+  .uir-avatar__status[data-status="offline"] {
+    background-color: var(--uir-background);
+    border: var(--uir-stroke-width-thick) solid var(--uir-text-muted);
+  }
+
+  /* The hands of a clock, and the bar of a no-entry sign. */
+  .uir-avatar__status[data-status="away"]::after,
+  .uir-avatar__status[data-status="busy"]::after {
+    content: "";
+    inset: 22%;
+    position: absolute;
+  }
+
+  .uir-avatar__status[data-status="away"]::after {
+    border-block-end: var(--uir-stroke-width) solid var(--uir-warning-contrast);
+    border-inline-start: var(--uir-stroke-width) solid var(--uir-warning-contrast);
+    inset: 18% 18% 42% 46%;
+  }
+
+  .uir-avatar__status[data-status="busy"]::after {
+    background-color: var(--uir-danger-contrast);
+    inset-block: calc(50% - var(--uir-stroke-width) / 2);
+  }
+
   /*
    * The initials and the glyph follow `currentcolor`, so they need nothing. The *fill* is the part that
    * does: a wash is a light tint and a light tint in a forced-colours theme is very likely to be
@@ -287,6 +352,20 @@
       border-color: CanvasText;
       color: CanvasText;
       forced-color-adjust: none;
+    }
+
+    .uir-avatar__status {
+      background-color: CanvasText;
+      box-shadow: 0 0 0 var(--uir-border-width-thick) Canvas;
+    }
+
+    .uir-avatar__status::after {
+      border-color: Canvas;
+    }
+
+    .uir-avatar__status[data-status="busy"]::after,
+    .uir-avatar__status[data-status="offline"] {
+      background-color: Canvas;
     }
 
     .uir-avatar[data-interactive]:focus-visible {

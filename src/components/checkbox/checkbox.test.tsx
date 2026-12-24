@@ -387,3 +387,12 @@ describe("Checkbox: in a FormField", () => {
     expect(screen.getByRole("checkbox", { name: "By email" })).toBeInTheDocument();
   });
 });
+
+describe("Checkbox: invalid", () => {
+  it("says so, with the reason", () => {
+    render(<Checkbox label="I accept" invalid helperText="Accept to continue" />);
+    const box = screen.getByRole("checkbox");
+    expect(box).toHaveAttribute("aria-invalid", "true");
+    expect(box).toHaveAccessibleDescription("Accept to continue");
+  });
+});

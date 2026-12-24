@@ -1,6 +1,6 @@
 {
   "name": "uireload",
-  "version": "0.8.0",
+  "version": "0.8.2",
   "description": "Accessible, themeable React components and icons with no runtime dependencies: 121 components, 721 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",

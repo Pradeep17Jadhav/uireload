@@ -6,6 +6,7 @@
  */
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
+import type { Tone } from "../../foundations";
 
 /**
  * Where the tooltip sits relative to its trigger.
@@ -92,6 +93,15 @@ export interface TooltipOwnProps {
    * @default true
    */
   arrow?: boolean | undefined;
+
+  /** Colour of the tooltip. @default "neutral" */
+  tone?: Tone | undefined;
+
+  /** `plain` is the surface of the page with an edge, for longer text and for content with colours of its own. @default "solid" */
+  variant?: "solid" | "plain" | undefined;
+
+  /** Widest it gets before the text goes to a second line. A number is pixels. */
+  maxWidth?: number | string | undefined;
 
   /**
    * Controlled open state. Leave it out and the tooltip opens on hover and focus.

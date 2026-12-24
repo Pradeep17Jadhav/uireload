@@ -206,6 +206,36 @@ export const NoLabel: Story = {
   ),
 };
 
+/** `variant="plain"` is a quiet surface for longer text, and `tone` colors it. `maxWidth` sets where the text wraps. */
+export const Looks: Story = {
+  render: () => (
+    <div
+      style={{
+        alignItems: "center",
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "6rem",
+        padding: "5rem 2rem",
+      }}
+    >
+      <Tooltip open label="Copied to the clipboard" tone="success">
+        <span>Success</span>
+      </Tooltip>
+      <Tooltip open label="This cannot be undone" tone="danger" placement="bottom">
+        <span>Danger</span>
+      </Tooltip>
+      <Tooltip
+        open
+        variant="plain"
+        maxWidth={200}
+        label="The rate is set at the end of each day. Payments that arrive later count for the next day."
+      >
+        <span>How is this worked out?</span>
+      </Tooltip>
+    </div>
+  ),
+};
+
 /** RTL and high contrast. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

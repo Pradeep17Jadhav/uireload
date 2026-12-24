@@ -15,6 +15,7 @@ import {
   composeHandlers,
   composeRefs,
   cx,
+  foldText,
   isRenderable,
   isThenable,
   partProps,
@@ -33,20 +34,16 @@ import type { MentionFieldProps, MentionOption, MentionTrigger } from "./mention
 
 const NONE: readonly MentionOption[] = [];
 
-/** Text for comparing: without case or accents, so "jose" finds "José". */
-const fold = (text: string): string =>
-  text.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
-
 /** Those that fit, with the ones that start with it first. */
 function search(options: readonly MentionOption[], query: string): readonly MentionOption[] {
-  const needle = fold(query);
+  const needle = foldText(query.trim());
   if (needle === "") return options;
   const starts = (option: MentionOption): boolean =>
-    fold(option.label)
+    foldText(option.label)
       .split(/\s+/)
-      .some((word) => word.startsWith(needle)) || fold(option.label).startsWith(needle);
+      .some((word) => word.startsWith(needle)) || foldText(option.label).startsWith(needle);
   const fits = options.filter((option) =>
-    fold(`${option.label} ${option.description ?? ""}`).includes(needle)
+    foldText(`${option.label} ${option.description ?? ""}`).includes(needle)
   );
   return [...fits.filter(starts), ...fits.filter((option) => !starts(option))];
 }
@@ -202,7 +199,10 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
       asked === null
         ? NONE
         : typeof asked.trigger.options === "function"
-          ? (found?.options ?? NONE)
+          ? /* The last answer stays until the next one is there, but not under another sign. */
+            found?.key.startsWith(asked.trigger.sign) === true
+            ? found.options
+            : NONE
           : search(asked.trigger.options, text);
     const loading = asks && found?.key !== key;
     /* After a space it is only a name while a name still fits. Otherwise it is the next word. */
@@ -457,6 +457,7 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
           </div>
         ) : null}
         <Popover
+          {...partProps("popup", "uir-mention-field__popup", classNames, slotProps)}
           open={open}
           onOpenChange={(next) => {
             if (!next && asked !== null) setClosed(asked.start);
@@ -471,7 +472,6 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
           /* Leaving the field closes it. A press in the text beside it does not. */
           closeOnOutsidePress={false}
           closeOnAnchorOutOfView={false}
-          className={cx("uir-mention-field__popup", classNames?.popup, slotProps?.popup?.className)}
           label={popupName}
         >
           <div

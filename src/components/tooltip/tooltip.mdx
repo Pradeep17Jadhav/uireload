@@ -96,6 +96,12 @@ Without a `label` there is nothing to show, so no tooltip appears.
 
 <Canvas of={TooltipStories.NoLabel} />
 
+### Looks
+
+`variant="plain"` is a quiet surface for longer text, and `tone` colors it. `maxWidth` sets where the text wraps.
+
+<Canvas of={TooltipStories.Looks} />
+
 ## Props
 
 <ArgTypes of={TooltipStories} />
@@ -122,6 +128,8 @@ Component tokens:
 - `--uir-tooltip-radius` — surface corner radius.
 
 The arrow is a `::before` pseudo-element, so the label stays a plain text node. Its position along the edge is set with `--uir-tooltip-arrow-start`. The surface is `position: fixed` and its coordinates come from the shared overlay positioning logic; no stylesheet rule positions it.
+
+More state: `data-variant`, `data-tone`.
 
 ## Accessibility
 

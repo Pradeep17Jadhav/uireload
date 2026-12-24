@@ -213,6 +213,15 @@ export const Controlled: Story = {
   },
 };
 
+/** `invalid` marks the box, and `helperText` says what to do. */
+export const Invalid: Story = {
+  args: {
+    label: "I accept the terms",
+    invalid: true,
+    helperText: "Accept the terms to continue",
+  },
+};
+
 /** RTL and high contrast. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

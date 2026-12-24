@@ -169,6 +169,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     maxRows,
     reserveHelperSpace = false,
     showCount = false,
+    clearable = false,
     allowOver = false,
     getCount,
     maxLength,
@@ -486,6 +487,23 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
           </span>
         ) : null}
 
+        {clearable && value !== "" && !disabled && !readOnly ? (
+          <span className="uir-textbox__action uir-textbox__action--end">
+            <button
+              {...partProps("clear", "uir-textbox__clear", classNames, slotProps)}
+              type="button"
+              aria-label={t("combobox.clear")}
+              onClick={() => {
+                setValue("");
+                fieldNode.current?.focus();
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m7 7 10 10M17 7 7 17" />
+              </svg>
+            </button>
+          </span>
+        ) : null}
         {isRenderable(endAction) ? (
           <span className="uir-textbox__action uir-textbox__action--end">{endAction}</span>
         ) : null}

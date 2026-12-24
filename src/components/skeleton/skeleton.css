@@ -181,12 +181,30 @@
 
   /* ---- Reduced motion ------------------------------------------------ */
 
+  .uir-skeleton[data-animation="pulse"] :is(.uir-skeleton__bar, .uir-skeleton__shape) {
+    animation: uir-skeleton-pulse var(--uir-skeleton-duration) var(--uir-easing) infinite alternate;
+  }
+
+  .uir-skeleton[data-animation="pulse"] :is(.uir-skeleton__bar, .uir-skeleton__shape)::after {
+    display: none;
+  }
+
+  @keyframes uir-skeleton-pulse {
+    to {
+      opacity: var(--uir-opacity-50);
+    }
+  }
+
   /*
    * Slower, not stopped. See the header comment.
    *
    * 2.4s, the same figure the loading spinner in `button.css` uses for the same reason.
    */
   @media (prefers-reduced-motion: reduce) {
+    .uir-skeleton[data-animation="pulse"] :is(.uir-skeleton__bar, .uir-skeleton__shape) {
+      animation: none;
+    }
+
     .uir-skeleton__bar::after,
     .uir-skeleton__shape::after {
       animation-duration: var(--uir-duration-loop-slow);

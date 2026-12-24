@@ -11,21 +11,23 @@ recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop               | Type                                                                 | Default      | Notes                                         |
-| ------------------ | -------------------------------------------------------------------- | ------------ | --------------------------------------------- |
-| `items`            | `readonly AccordionItem[]`                                           | —            | Required. Each has `id`, `title`, `children`. |
-| `selectionMode`    | `"single" \| "multiple"`                                             | `"single"`   | A discriminator, not a flag. See below.       |
-| `value`            | `string \| null` \| `readonly string[]`                              | —            | Depends on `selectionMode`.                   |
-| `defaultValue`     | same as `value`                                                      | —            | Uncontrolled initial state.                   |
-| `onExpandedChange` | `(id: string \| null) => void` \| `(ids: readonly string[]) => void` | —            | Depends on `selectionMode`.                   |
-| `allowAllClosed`   | `boolean`                                                            | `true`       | `"single"` only.                              |
-| `headingLevel`     | `2 \| 3 \| 4 \| 5 \| 6`                                              | `3`          | `1` is not offered.                           |
-| `variant`          | `"outlined" \| "plain"`                                              | `"outlined"` |                                               |
-| `size`             | `Size`                                                               | `"md"`       |                                               |
-| `lazy`             | `boolean`                                                            | `false`      |                                               |
-| `disabled`         | `boolean`                                                            | `false`      | All items.                                    |
-| `className`        | `string`                                                             | —            |                                               |
-| `ref`              | `Ref<HTMLDivElement>`                                                | —            |                                               |
+| Prop                | Type                                                                 | Default      | Notes                                                                                 |
+| ------------------- | -------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------- |
+| `items`             | `readonly AccordionItem[]`                                           | —            | Required. Each has `id`, `title`, `children`.                                         |
+| `selectionMode`     | `"single" \| "multiple"`                                             | `"single"`   | A discriminator, not a flag. See below.                                               |
+| `value`             | `string \| null` \| `readonly string[]`                              | —            | Depends on `selectionMode`.                                                           |
+| `defaultValue`      | same as `value`                                                      | —            | Uncontrolled initial state.                                                           |
+| `onExpandedChange`  | `(id: string \| null) => void` \| `(ids: readonly string[]) => void` | —            | Depends on `selectionMode`.                                                           |
+| `allowAllClosed`    | `boolean`                                                            | `true`       | `"single"` only.                                                                      |
+| `headingLevel`      | `2 \| 3 \| 4 \| 5 \| 6`                                              | `3`          | `1` is not offered.                                                                   |
+| `variant`           | `"outlined" \| "plain" \| "separated" \| "filled"`                   | `"outlined"` |                                                                                       |
+| `indicator`         | `"chevron" \| "plus"`                                                | `"chevron"`  | What shows that an item is open: an arrow that turns, or a plus that becomes a minus. |
+| `indicatorPosition` | `"start" \| "end"`                                                   | `"end"`      | Where that sign is.                                                                   |
+| `size`              | `Size`                                                               | `"md"`       |                                                                                       |
+| `lazy`              | `boolean`                                                            | `false`      |                                                                                       |
+| `disabled`          | `boolean`                                                            | `false`      | All items.                                                                            |
+| `className`         | `string`                                                             | —            |                                                                                       |
+| `ref`               | `Ref<HTMLDivElement>`                                                | —            |                                                                                       |
 
 `AccordionItem` is `{ id, title, children?, disabled?, tone? }`.
 
@@ -112,13 +114,17 @@ toggle would make the second open slower than the first.
 ## CSS contract
 
 ```
-.uir-accordion          the root; data-selection-mode, data-size, data-variant
+.uir-accordion          the root; data-selection-mode, data-size, data-variant, data-indicator, data-indicator-position
 .uir-accordion__item    one section; data-expanded, data-disabled, data-tone
 .uir-accordion__heading the heading element; contains nothing but the trigger
 .uir-accordion__trigger the button; data-expanded, aria-expanded, aria-controls
 .uir-accordion__title   the label
 .uir-accordion__icon    the chevron; CSS-drawn, aria-hidden
 .uir-accordion__panel   role=region, aria-labelledby, hidden when collapsed
+.uir-accordion__start
+.uir-accordion__description
+.uir-accordion__actions
+.uir-accordion__row
 ```
 
 Component-local tokens: `--uir-accordion-border`, `--uir-accordion-surface`, `--uir-accordion-tone-text`,

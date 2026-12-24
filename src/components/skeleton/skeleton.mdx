@@ -89,6 +89,12 @@ One row of placeholders for each row that you expect in the table.
 
 <Canvas of={SkeletonStories.Table} />
 
+### Animations
+
+A sheen that passes over it, or a slow fade for pages with many of them.
+
+<Canvas of={SkeletonStories.Animations} />
+
 ## Props
 
 <ArgTypes of={SkeletonStories} />
@@ -105,7 +111,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `bar` — `.uir-skeleton__bar` — one line of text; `aria-hidden`.
 - `shape` — `.uir-skeleton__shape` — a rounded or circular block; `aria-hidden`.
 
-State is exposed as `data-variant` and `data-lines` on the root, plus `data-animate` while animating.
+State is exposed as `data-animate`, `data-animation`, `data-lines`, `data-variant`.
 
 ```
 .uir-skeleton          the root; data-variant, data-lines,

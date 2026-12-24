@@ -19,6 +19,10 @@ export interface TabItem {
 
   /** What the user reads. */
   label: ReactNode;
+  /** An icon before the label. Decorative. */
+  icon?: ReactNode | undefined;
+  /** Leaves the cross out with `false`, when the bar has `onClose`. */
+  closable?: boolean | undefined;
 
   /**
    * Not selectable.
@@ -66,7 +70,8 @@ export interface TabItem {
 }
 
 /** Inner parts of a tab bar, for `classNames`: each takes a class next to the stable `uir-tab-bar__<part>` one. */
-export type TabBarPart = "root" | "badge" | "label" | "panel" | "strip" | "tab";
+export type TabBarPart =
+  "root" | "badge" | "label" | "panel" | "strip" | "tab" | "icon" | "close" | "actions";
 
 export interface TabBarOwnProps {
   /** Accessible name for the whole tab bar. */
@@ -95,6 +100,12 @@ export interface TabBarOwnProps {
    * the values in their new order. Reorder `items` by it.
    */
   onReorder?: ((order: string[]) => void) | undefined;
+
+  /** Adds a cross to each tab, for pages or files that people open and close. The Delete key does the same. Take the tab out of `items`. */
+  onClose?: ((value: string) => void) | undefined;
+
+  /** Something at the end of the row, such as a button that adds a tab. */
+  actions?: ReactNode | undefined;
 
   /** Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. */
   messages?: Messages | undefined;
@@ -127,7 +138,7 @@ export interface TabBarOwnProps {
    *
    * @default "underline"
    */
-  variant?: "underline" | "pill" | undefined;
+  variant?: "underline" | "pill" | "enclosed" | undefined;
 
   /** Height and text size of the tabs. @default "md" */
   size?: Size | undefined;
