@@ -509,3 +509,14 @@ describe("Drawer: focus and Escape", () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 });
+
+describe("Drawer: padding", () => {
+  it("marks a drawer without padding", () => {
+    render(
+      <Drawer open modal title="Menu" padding="none">
+        Links
+      </Drawer>
+    );
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-padding", "none");
+  });
+});

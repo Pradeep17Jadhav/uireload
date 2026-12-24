@@ -107,7 +107,8 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  .uir-combobox[data-disabled] .uir-combobox__control {
+  .uir-combobox[data-disabled] .uir-combobox__control,
+  .uir-combobox[data-disabled] .uir-combobox__control :is(input, textarea, button) {
     cursor: not-allowed;
   }
 
@@ -161,6 +162,10 @@
     padding: 0;
   }
 
+  .uir-combobox__toggle:disabled {
+    cursor: not-allowed;
+  }
+
   .uir-combobox__clear svg,
   .uir-combobox__toggle svg {
     block-size: var(--uir-space-18);
@@ -192,6 +197,10 @@
     color: var(--uir-text-muted);
     font-size: var(--uir-control-font-size-xs);
     line-height: var(--uir-line-height);
+  }
+
+  .uir-combobox__helper[data-reserved] {
+    min-block-size: calc(var(--uir-control-font-size-xs) * var(--uir-line-height));
   }
 
   .uir-combobox[data-invalid] .uir-combobox__helper {
@@ -352,5 +361,84 @@
   .uir-combobox[data-status] .uir-combobox__helper {
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);
+  }
+
+  /* ---- Floating label ---------------------------------------------------- */
+
+  /* As the outlined Textbox: the label rests in the box, and goes up into the edge once there is a value. */
+  .uir-combobox[data-floating-label] {
+    --_label-inline: var(--uir-control-pad-inline-md);
+
+    padding-block-start: calc(var(--uir-control-font-size-xs) * var(--uir-line-height-tight) / 2);
+  }
+
+  .uir-combobox[data-floating-label][data-size="sm"] {
+    --_label-inline: var(--uir-control-pad-inline-sm);
+  }
+
+  .uir-combobox[data-floating-label][data-size="lg"] {
+    --_label-inline: var(--uir-control-pad-inline-lg);
+  }
+
+  .uir-combobox[data-floating-label][data-has-start-adornment]:not([data-raised]) {
+    --_label-inline: calc(
+      var(--uir-control-pad-inline-md) + var(--uir-icon-size-md) + var(--uir-control-gap)
+    );
+  }
+
+  .uir-combobox[data-floating-label] .uir-combobox__label {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-md);
+    font-weight: var(--uir-font-weight-regular);
+    inset-block-start: 50%;
+    inset-inline-start: var(--_label-inline);
+    max-inline-size: calc(100% - var(--_label-inline) - var(--uir-space-32));
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    text-overflow: ellipsis;
+    transition:
+      font-size var(--uir-duration) var(--uir-easing),
+      inset-block-start var(--uir-duration) var(--uir-easing);
+    translate: 0 -50%;
+    white-space: nowrap;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  .uir-combobox[data-floating-label]
+    .uir-combobox__control:has(:is(:autofill, :-webkit-autofill))
+    .uir-combobox__label,
+  .uir-combobox[data-floating-label][data-raised] .uir-combobox__label,
+  .uir-combobox[data-floating-label] .uir-combobox__control:focus-within .uir-combobox__label {
+    background-color: var(--uir-combobox-notch-bg, var(--uir-surface-raised));
+    font-size: var(--uir-control-font-size-xs);
+    font-weight: var(--uir-font-weight-medium);
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--_label-inline) - var(--uir-space-5));
+    padding-inline: var(--uir-space-5);
+  }
+
+  /* The lower half of the notch lies on the box, which has another colour then. */
+  @media (forced-colors: none) {
+    .uir-combobox[data-floating-label]
+      .uir-combobox__control:has(:is(:autofill, :-webkit-autofill))
+      .uir-combobox__label {
+      background-image: linear-gradient(transparent 50%, var(--_autofill) 50%);
+    }
+  }
+
+  .uir-combobox[data-floating-label][data-invalid] .uir-combobox__label {
+    color: var(--uir-danger-text);
+  }
+
+  /* A resting label stands where the placeholder would, so only one of them is drawn. */
+  .uir-combobox[data-floating-label]:not([data-raised])
+    .uir-combobox__control:not(:focus-within)
+    .uir-combobox__input::placeholder {
+    color: transparent;
+  }
+
+  .uir-combobox[data-floating-label] .uir-combobox__control {
+    position: relative;
   }
 }

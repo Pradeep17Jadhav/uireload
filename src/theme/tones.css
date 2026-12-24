@@ -1,0 +1,84 @@
+/*
+ * Tones from one colour each.
+ *
+ * Optional. Import it after `uireload/styles.css`. A tone then needs only `--uir-<tone>`, and
+ * `--uir-<tone>-contrast` for the text on it. The other nine variables are mixed from that one and from
+ * the page's own `--uir-background` and `--uir-text`, so one set of rules serves light and dark. The
+ * shares are close to those of `createTheme`.
+ *
+ * A mixed colour is worked out on the element that declares it. If your colours are set on another one
+ * than `:root`, such as `<body>`, give it `data-uir-tones`.
+ */
+:root,
+[data-uir-scheme],
+[data-uir-tones] {
+  --uir-primary-hover: color-mix(in oklab, var(--uir-primary) 86%, var(--uir-text));
+  --uir-primary-active: color-mix(in oklab, var(--uir-primary) 74%, var(--uir-text));
+  --uir-primary-text: color-mix(in oklab, var(--uir-primary) 80%, var(--uir-text));
+  --uir-primary-border: var(--uir-primary);
+  --uir-primary-soft: color-mix(in oklab, var(--uir-primary) 12%, var(--uir-background));
+  --uir-primary-on-soft: color-mix(in oklab, var(--uir-primary) 55%, var(--uir-text));
+  --uir-primary-wash: color-mix(in oklab, var(--uir-primary) 20%, var(--uir-background));
+  --uir-primary-wash-active: color-mix(in oklab, var(--uir-primary) 30%, var(--uir-background));
+  --uir-primary-on-wash: color-mix(in oklab, var(--uir-primary) 50%, var(--uir-text));
+
+  --uir-secondary-hover: color-mix(in oklab, var(--uir-secondary) 86%, var(--uir-text));
+  --uir-secondary-active: color-mix(in oklab, var(--uir-secondary) 74%, var(--uir-text));
+  --uir-secondary-text: color-mix(in oklab, var(--uir-secondary) 80%, var(--uir-text));
+  --uir-secondary-border: var(--uir-secondary);
+  --uir-secondary-soft: color-mix(in oklab, var(--uir-secondary) 12%, var(--uir-background));
+  --uir-secondary-on-soft: color-mix(in oklab, var(--uir-secondary) 55%, var(--uir-text));
+  --uir-secondary-wash: color-mix(in oklab, var(--uir-secondary) 20%, var(--uir-background));
+  --uir-secondary-wash-active: color-mix(in oklab, var(--uir-secondary) 30%, var(--uir-background));
+  --uir-secondary-on-wash: color-mix(in oklab, var(--uir-secondary) 50%, var(--uir-text));
+
+  --uir-success-hover: color-mix(in oklab, var(--uir-success) 86%, var(--uir-text));
+  --uir-success-active: color-mix(in oklab, var(--uir-success) 74%, var(--uir-text));
+  --uir-success-text: color-mix(in oklab, var(--uir-success) 80%, var(--uir-text));
+  --uir-success-border: var(--uir-success);
+  --uir-success-soft: color-mix(in oklab, var(--uir-success) 12%, var(--uir-background));
+  --uir-success-on-soft: color-mix(in oklab, var(--uir-success) 55%, var(--uir-text));
+  --uir-success-wash: color-mix(in oklab, var(--uir-success) 20%, var(--uir-background));
+  --uir-success-wash-active: color-mix(in oklab, var(--uir-success) 30%, var(--uir-background));
+  --uir-success-on-wash: color-mix(in oklab, var(--uir-success) 50%, var(--uir-text));
+
+  --uir-warning-hover: color-mix(in oklab, var(--uir-warning) 86%, var(--uir-text));
+  --uir-warning-active: color-mix(in oklab, var(--uir-warning) 74%, var(--uir-text));
+  --uir-warning-text: color-mix(in oklab, var(--uir-warning) 80%, var(--uir-text));
+  --uir-warning-border: var(--uir-warning);
+  --uir-warning-soft: color-mix(in oklab, var(--uir-warning) 12%, var(--uir-background));
+  --uir-warning-on-soft: color-mix(in oklab, var(--uir-warning) 55%, var(--uir-text));
+  --uir-warning-wash: color-mix(in oklab, var(--uir-warning) 20%, var(--uir-background));
+  --uir-warning-wash-active: color-mix(in oklab, var(--uir-warning) 30%, var(--uir-background));
+  --uir-warning-on-wash: color-mix(in oklab, var(--uir-warning) 50%, var(--uir-text));
+
+  --uir-danger-hover: color-mix(in oklab, var(--uir-danger) 86%, var(--uir-text));
+  --uir-danger-active: color-mix(in oklab, var(--uir-danger) 74%, var(--uir-text));
+  --uir-danger-text: color-mix(in oklab, var(--uir-danger) 80%, var(--uir-text));
+  --uir-danger-border: var(--uir-danger);
+  --uir-danger-soft: color-mix(in oklab, var(--uir-danger) 12%, var(--uir-background));
+  --uir-danger-on-soft: color-mix(in oklab, var(--uir-danger) 55%, var(--uir-text));
+  --uir-danger-wash: color-mix(in oklab, var(--uir-danger) 20%, var(--uir-background));
+  --uir-danger-wash-active: color-mix(in oklab, var(--uir-danger) 30%, var(--uir-background));
+  --uir-danger-on-wash: color-mix(in oklab, var(--uir-danger) 50%, var(--uir-text));
+
+  --uir-info-hover: color-mix(in oklab, var(--uir-info) 86%, var(--uir-text));
+  --uir-info-active: color-mix(in oklab, var(--uir-info) 74%, var(--uir-text));
+  --uir-info-text: color-mix(in oklab, var(--uir-info) 80%, var(--uir-text));
+  --uir-info-border: var(--uir-info);
+  --uir-info-soft: color-mix(in oklab, var(--uir-info) 12%, var(--uir-background));
+  --uir-info-on-soft: color-mix(in oklab, var(--uir-info) 55%, var(--uir-text));
+  --uir-info-wash: color-mix(in oklab, var(--uir-info) 20%, var(--uir-background));
+  --uir-info-wash-active: color-mix(in oklab, var(--uir-info) 30%, var(--uir-background));
+  --uir-info-on-wash: color-mix(in oklab, var(--uir-info) 50%, var(--uir-text));
+
+  --uir-neutral-hover: color-mix(in oklab, var(--uir-neutral) 86%, var(--uir-text));
+  --uir-neutral-active: color-mix(in oklab, var(--uir-neutral) 74%, var(--uir-text));
+  --uir-neutral-text: color-mix(in oklab, var(--uir-neutral) 80%, var(--uir-text));
+  --uir-neutral-border: var(--uir-neutral);
+  --uir-neutral-soft: color-mix(in oklab, var(--uir-neutral) 12%, var(--uir-background));
+  --uir-neutral-on-soft: color-mix(in oklab, var(--uir-neutral) 55%, var(--uir-text));
+  --uir-neutral-wash: color-mix(in oklab, var(--uir-neutral) 20%, var(--uir-background));
+  --uir-neutral-wash-active: color-mix(in oklab, var(--uir-neutral) 30%, var(--uir-background));
+  --uir-neutral-on-wash: color-mix(in oklab, var(--uir-neutral) 50%, var(--uir-text));
+}

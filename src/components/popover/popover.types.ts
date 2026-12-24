@@ -85,7 +85,24 @@ export interface PopoverOwnProps {
    * the viewport rather than at 0,0 — an unpositioned popover in the corner is a far worse
    * failure than a centred one.
    */
-  anchor: FocusTarget | PopoverVirtualAnchor | null;
+  anchor?: FocusTarget | PopoverVirtualAnchor | null | undefined;
+
+  /**
+   * Open at a point instead of beside the anchor: viewport coordinates, as a pointer event's `clientX`
+   * and `clientY`. For a panel at the spot that was pressed. The point is then its top corner at the
+   * start, unless `align` and `offset` say otherwise. As on `Menu`.
+   *
+   * @default null
+   */
+  anchorPosition?:
+    | {
+        /** Distance from the left of the viewport, in pixels. */
+        x: number;
+        /** Distance from the top of the viewport, in pixels. */
+        y: number;
+      }
+    | null
+    | undefined;
 
   /**
    * Which side of the anchor to sit on.
@@ -138,6 +155,23 @@ export interface PopoverOwnProps {
    * @default false
    */
   modal?: boolean | undefined;
+
+  /**
+   * What covers the page behind it. `dim` darkens it, and `clear` leaves it as it looks. Either one takes
+   * the press that closes the popover, so that nothing under the pointer is pressed with it. Without one
+   * the rest of the page stays in use.
+   *
+   * @default "dim" with `modal`, and none without
+   */
+  backdrop?: "dim" | "clear" | undefined;
+
+  /**
+   * `none` leaves the inside to you: no space around the content, and as tall as the window allows. For
+   * a list, a table or a panel with its own scrolling part.
+   *
+   * @default "md"
+   */
+  padding?: "md" | "none" | undefined;
 
   /**
    * Closes when the user clicks or presses outside, or scrolls the page.

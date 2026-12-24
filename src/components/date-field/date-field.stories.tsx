@@ -1,5 +1,7 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
+import { Button } from "uireload/components/button";
 import { DateField } from "uireload/components/date-field";
 
 const meta = {
@@ -69,5 +71,25 @@ export const PriceUnderEachDay: Story = {
     shouldDisableDate: (date) => new Date(date).getUTCDay() === 0,
     renderDay: (date) =>
       new Date(date).getUTCDay() === 0 ? null : `€${49 + ((Number(date.slice(8)) * 7) % 40)}`,
+  },
+};
+
+/** `onInvalidChange` tells the form that what is typed is not a date, so it can wait with saving. Try "31/02/2026". */
+export const HoldBackSaving: Story = {
+  render: function Render(args) {
+    const [invalid, setInvalid] = useState(false);
+    return (
+      <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
+        <DateField
+          {...args}
+          label="Statement date"
+          defaultValue="2026-03-15"
+          onInvalidChange={setInvalid}
+        />
+        <Button variant="solid" disabled={invalid}>
+          Save
+        </Button>
+      </div>
+    );
   },
 };

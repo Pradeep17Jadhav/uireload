@@ -129,6 +129,10 @@
     z-index: var(--uir-z-index-overlay);
   }
 
+  .uir-popover__backdrop[data-backdrop="clear"] {
+    background-color: transparent;
+  }
+
   /* ---- Arrow --------------------------------------------------------- */
 
   /*
@@ -224,6 +228,12 @@
      */
     max-block-size: min(60vh, var(--uir-size-lg));
     overflow-y: auto;
+  }
+
+  .uir-popover[data-padding="none"] .uir-popover__content {
+    border-radius: inherit;
+    max-block-size: calc(100vh - var(--uir-space-16));
+    padding: 0;
   }
 
   .uir-popover__footer {

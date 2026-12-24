@@ -13,11 +13,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   composeRefs,
   cx,
+  holdPointer,
   isRenderable,
   Portal,
   useControllableState,
   useDismiss,
   useFocusTrap,
+  useInnerLayerPress,
   useSafeId,
   useScrollLock,
   useDefaultProps,
@@ -77,6 +79,7 @@ export function Drawer(inProps: DrawerProps) {
     modal = false,
     size,
     floating = false,
+    padding = "md",
     backdrop = "dim",
     title,
     handle,
@@ -194,6 +197,7 @@ export function Drawer(inProps: DrawerProps) {
    * Beside a non-modal drawer the rest of the page is in use, so Escape is the drawer's only while focus is
    * in it. A modal one is the only thing in use, wherever focus happens to be.
    */
+  const pressedInner = useInnerLayerPress(panelRef, modal && open);
   useDismiss({
     active: open,
     onDismiss: () => requestClose("escape"),
@@ -204,7 +208,7 @@ export function Drawer(inProps: DrawerProps) {
   });
 
   const onBackdropClick = (): void => {
-    if (!dismissOnBackdropClick) return;
+    if (!dismissOnBackdropClick || pressedInner()) return;
     requestClose("dismiss");
   };
 
@@ -226,7 +230,7 @@ export function Drawer(inProps: DrawerProps) {
 
   const onHandlePointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
     if (disabled) return;
-    event.currentTarget.setPointerCapture?.(event.pointerId);
+    holdPointer(event.currentTarget, event.pointerId);
     drag.current = { start: event.clientY, at: event.clientY, time: event.timeStamp };
   };
 
@@ -314,6 +318,7 @@ export function Drawer(inProps: DrawerProps) {
             }}
             data-placement={placement}
             data-floating={floating ? "" : undefined}
+            data-padding={padding === "none" ? "none" : undefined}
             data-transition={transition}
             data-closing={closing ? "" : undefined}
             aria-hidden={closing ? true : rest["aria-hidden"]}

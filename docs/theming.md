@@ -237,6 +237,45 @@ import "uireload/styles.css";
 import "uireload/baseline.css";
 ```
 
+## Fields that the browser fills in
+
+A field that the browser filled in, such as a saved user name, has one colour over its whole box. It is mixed from
+`--uir-primary` and `--uir-surface-raised`. Set `--uir-autofill` for another one, on any element around the field. It has to
+be opaque, because it covers the browser's own colour.
+
+```css
+:root {
+  --uir-autofill: #e8f0fe;
+}
+```
+
+## Tones from one colour, in CSS
+
+Every tone has eleven variables. `createTheme` works them out from one colour, and so does an optional
+stylesheet, for an app that keeps its colours in CSS:
+
+```ts
+import "uireload/styles.css";
+import "uireload/tones.css";
+import "./theme.css";
+```
+
+```css
+/* theme.css */
+:root {
+  --uir-primary: var(--brand);
+  --uir-primary-contrast: white;
+}
+```
+
+Set the tone and the text on it. The other nine are mixed from the tone and from the page's
+`--uir-background` and `--uir-text`, so they follow a dark scheme without a second list. The file does this for
+all seven tones, also for those you leave as they are, whose pale fills then differ a little from the default ones.
+A variable that you set after it still wins.
+
+CSS works a mixed colour out on the element that declares it. When your colours are set on another element than
+`:root` or one with `data-uir-scheme`, such as a class on `<body>`, add `data-uir-tones` to that element.
+
 ## Where the scheme attribute goes
 
 **Put it on `<html>`** to choose the scheme of the page.
@@ -330,8 +369,28 @@ Declared explicitly so consumers can participate in the cascade:
 @layer uireload.tokens, uireload.base, uireload.utilities, uireload.components;
 ```
 
-Add your own layer after `uireload.components` and your rules win without
-specificity games or `!important`.
+Your own rules win without specificity games or `!important` when they are in no layer, or in a layer that comes
+later.
+
+**A reset in no layer wins too**, and that is rarely meant. `* { margin: 0; padding: 0 }` or
+`button { background: none }` outside a layer beats every component, whatever its specificity, and leaves buttons
+without padding. Put resets and other rules for bare elements in a layer that comes first, and name the order
+before anything else is loaded:
+
+```css
+/* The first stylesheet of the app. */
+@layer reset, uireload.tokens, uireload.base, uireload.utilities, uireload.components, app;
+
+@layer reset {
+  * {
+    margin: 0;
+    padding: 0;
+  }
+}
+```
+
+With Tailwind, name its layers in the same line: `@layer theme, base, uireload, components, utilities;`.
+The variables on `:root` are in no layer, so to change one, set it after `uireload/styles.css`.
 
 ## Best practices
 

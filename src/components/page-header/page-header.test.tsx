@@ -8,7 +8,15 @@ describe("PageHeader", () => {
   it("is only a title when that is all it gets", () => {
     const { container } = render(<PageHeader title="Orders" />);
     expect(screen.getByRole("heading", { level: 1, name: "Orders" })).toBeInTheDocument();
-    for (const part of ["breadcrumbs", "back", "media", "status", "description", "meta"]) {
+    for (const part of [
+      "breadcrumbs",
+      "eyebrow",
+      "back",
+      "media",
+      "status",
+      "description",
+      "meta",
+    ]) {
       expect(container.querySelector(`.uir-page-header__${part}`), part).toBeNull();
     }
   });
@@ -18,6 +26,7 @@ describe("PageHeader", () => {
       <PageHeader
         title="Order 1042"
         titleAs="h2"
+        eyebrow="Shop"
         breadcrumbs={[
           { id: "orders", label: "Orders", href: "#orders" },
           { id: "1042", label: "Order 1042" },
@@ -33,7 +42,15 @@ describe("PageHeader", () => {
     );
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Order 1042");
     expect(screen.getByRole("link", { name: "Orders" })).toBeInTheDocument();
-    for (const text of ["Logo", "Paid", "Placed on 15 March", "Updated today", "Refund", "Tabs"]) {
+    for (const text of [
+      "Shop",
+      "Logo",
+      "Paid",
+      "Placed on 15 March",
+      "Updated today",
+      "Refund",
+      "Tabs",
+    ]) {
       expect(screen.getByText(text)).toBeInTheDocument();
     }
   });

@@ -213,8 +213,8 @@ removing it on keyboard focus is an accessibility failure. The base layer in
 
 Setting `pointer-events: none` on disabled buttons is common, and its consequence is recorded in
 that library's own documentation: a disabled button cannot show a tooltip, and the fix requires
-overriding the CSS from outside. Enterprise systems instead leave `pointer-events` intact and use
-`cursor: default`. This library does the same, because a tooltip explaining _why_ a control is
+overriding the CSS from outside. Enterprise systems instead leave `pointer-events` intact and change
+only the cursor. This library does the same, because a tooltip explaining _why_ a control is
 disabled is a real and common requirement, and breaking it to obtain a cursor change is a bad
 trade.
 
@@ -237,6 +237,31 @@ first paint, and every consumer would have to override it. Recorded as a gap rat
 than a silent omission.
 
 ---
+
+### 5.5 Cursors
+
+The cursor says what a press would do, so it follows the part under the pointer and not the component.
+
+| Cursor                     | On                                                                                                  |
+| -------------------------- | --------------------------------------------------------------------------------------------------- |
+| `pointer`                  | anything a press acts on: buttons, links, options, tabs, days, switches, the whole rail of a slider |
+| `text`                     | a field to type in, with its box around it                                                          |
+| `grab`, then `grabbing`    | a handle that moves something, and what is being moved                                              |
+| `col-resize`, `row-resize` | the edge between two columns or panels                                                              |
+| `crosshair`                | a surface where the exact spot matters, as in the colour area                                       |
+| `zoom-in`                  | an image that opens larger                                                                          |
+| `progress`                 | a control that is busy                                                                              |
+| `not-allowed`              | anything disabled, with every input and button inside it                                            |
+| `default`                  | what is only shown: a read-only value, the page you are on                                          |
+
+Three things go wrong often:
+
+- **A native `<button>`, `<input>` or `<textarea>` does not take the cursor of its parent.** The browser gives it one of
+  its own, so `not-allowed` on the box around a field has to name the input and the buttons as well.
+- **A part with `pointer-events: none` never shows a cursor.** The cursor comes from what is under it. A slider's thumb
+  is only drawn, so the rail has the cursor.
+- **A drag leaves its handle.** `holdPointer` in `src/internal` ties the pointer to the handle, so the cursor stays until
+  it is let go.
 
 ## 6. Shape, typography, truncation
 

@@ -245,3 +245,41 @@ describe("Combobox: marks", () => {
     expect(screen.getByRole("option")).toHaveTextContent("Zürich");
   });
 });
+
+describe("Combobox: results from a server", () => {
+  it("shows the options as they come with filterOptions={false}", async () => {
+    render(<Combobox label="Fruit" options={FRUIT} filterOptions={false} />);
+    await userEvent.type(input(), "zzz");
+    expect(screen.getAllByRole("option")).toHaveLength(FRUIT.length);
+  });
+
+  it("does not open an empty list that has nothing to say", async () => {
+    render(<Combobox label="Fruit" options={FRUIT} noOptionsText={null} />);
+    await userEvent.type(input(), "zzz");
+    expect(input()).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    await userEvent.clear(input());
+    expect(input()).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("reserves the helper row, so a message does not push the form down", () => {
+    const { container, rerender } = render(
+      <Combobox label="Pick" options={FRUIT} reserveHelperSpace />
+    );
+    const helper = () => container.querySelector(".uir-combobox__helper");
+    expect(helper()).toHaveAttribute("data-reserved", "");
+    expect(helper()).toHaveAttribute("aria-hidden", "true");
+    rerender(<Combobox label="Pick" options={FRUIT} reserveHelperSpace helperText="Pick one" />);
+    expect(helper()).toHaveTextContent("Pick one");
+    expect(helper()).not.toHaveAttribute("data-reserved");
+    expect(helper()).not.toHaveAttribute("aria-hidden");
+  });
+
+  it("does not draw its options while it is closed", async () => {
+    const renderOption = vi.fn((option: (typeof FRUIT)[number]) => option.label);
+    render(<Combobox label="Fruit" options={FRUIT} renderOption={renderOption} />);
+    expect(renderOption).not.toHaveBeenCalled();
+    await userEvent.click(input());
+    expect(renderOption).toHaveBeenCalled();
+  });
+});

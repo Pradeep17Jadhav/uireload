@@ -8,6 +8,7 @@
 import { outlinedIcon } from "./_create-icon";
 
 export default outlinedIcon("HorizontalLine", [
-  ["l", "M3 12L21 12"],
-  ["f", "M10.1 12a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z"],
+  ["l", "M3 12L9.8 12"],
+  ["l", "M14.2 12L21 12"],
+  ["l", "M9.8 12a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z"],
 ]);

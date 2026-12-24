@@ -65,6 +65,12 @@ The high contrast scheme.
 
 <Canvas of={CalendarHeatmapStories.HighContrast} />
 
+### Month totals
+
+`showMonthTotals` sets the months apart and writes under each name what its days add up to. `splitMonths` alone only sets them apart.
+
+<Canvas of={CalendarHeatmapStories.MonthTotals} />
+
 ## Props
 
 <ArgTypes of={CalendarHeatmapStories} />
@@ -86,6 +92,7 @@ These classes are stable:
 - `.uir-calendar-heatmap__body`
 - `.uir-calendar-heatmap__months`
 - `.uir-calendar-heatmap__month`
+- `.uir-calendar-heatmap__month-total`
 - `.uir-calendar-heatmap__weekdays`
 - `.uir-calendar-heatmap__weekday`
 - `.uir-calendar-heatmap__frame`
@@ -95,7 +102,7 @@ These classes are stable:
 - `.uir-calendar-heatmap__legend`
 - `.uir-calendar-heatmap__swatch`
 
-`classNames` has a key for each of these parts: `root`, `scroller`, `plot`, `month`, `weekday`, `day`, `tooltip`, `legend`.
+`classNames` has a key for each of these parts: `root`, `scroller`, `plot`, `month`, `month-total`, `weekday`, `day`, `tooltip`, `legend`.
 
 State is exposed as `data-above`, `data-active`, `data-clickable`, `data-day`, `data-level`, `data-levels`, `data-months`, `data-side`, `data-size`, `data-tone`, `data-weekdays`.
 

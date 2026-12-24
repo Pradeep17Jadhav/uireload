@@ -32,6 +32,7 @@ A secondary component, built on `Breadcrumbs`, `IconButton` and `Text`.
 | Prop            | Type                        | Default | Notes                                                                             |
 | --------------- | --------------------------- | ------- | --------------------------------------------------------------------------------- |
 | `title`         | `ReactNode`                 | —       | The title of the page.                                                            |
+| `eyebrow`       | `ReactNode`                 | —       | Small text above the title, such as the section it belongs to.                    |
 | `breadcrumbs`   | `readonly BreadcrumbItem[]` | —       | The path to the page, as in `Breadcrumbs`.                                        |
 | `back`          | `PageHeaderBack`            | —       | An arrow before the title that leads back.                                        |
 | `media`         | `ReactNode`                 | —       | An avatar, a logo or an icon before the title.                                    |
@@ -64,6 +65,7 @@ Provenance is in `docs/references.md`.
 .uir-page-header__back
 .uir-page-header__media
 .uir-page-header__copy
+.uir-page-header__eyebrow
 .uir-page-header__heading
 .uir-page-header__title
 .uir-page-header__status

@@ -1335,7 +1335,8 @@ Built on `Textbox`. Keeping a text that is too long is our own choice.
 | Roles and keys | WAI-ARIA APG, combobox with a listbox popup |
 | The dialog     | As `Dialog`                                 |
 
-How results are ranked, the lists inside lists and `recent` are our own.
+How results are ranked, the lists inside lists and `recent` are our own. So are the `actions` of a row: options beside their
+item, because ARIA takes everything inside an option for text.
 
 ### Sparkline - `src/components/sparkline/`
 

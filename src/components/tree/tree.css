@@ -190,6 +190,10 @@
 
   /* ---- Moving items ---------------------------------------------------- */
 
+  .uir-tree__item[data-dragging] {
+    cursor: grabbing;
+  }
+
   .uir-tree__item[data-dragging] > .uir-tree__row {
     opacity: var(--uir-opacity-50);
   }

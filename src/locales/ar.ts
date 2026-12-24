@@ -298,6 +298,7 @@ export const ar: Messages = {
   "commandPalette.move": "للتنقل",
   "commandPalette.choose": "للاختيار",
   "commandPalette.goBack": "للرجوع",
+  "commandPalette.actions": "لخيارات أخرى في الصف",
   "sparkline.empty": "لا توجد قيم",
   "sparkline.summary": "من {first} إلى {last}، الأدنى {lowest}، الأعلى {highest}",
   "errorBoundary.description": "تعذر عرض هذا الجزء. بقية الصفحة ما زالت تعمل.",

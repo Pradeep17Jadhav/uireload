@@ -98,7 +98,8 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  .uir-date-range-field[data-disabled] .uir-date-range-field__control {
+  .uir-date-range-field[data-disabled] .uir-date-range-field__control,
+  .uir-date-range-field[data-disabled] .uir-date-range-field__control :is(input, textarea, button) {
     cursor: not-allowed;
   }
 

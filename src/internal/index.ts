@@ -23,6 +23,7 @@ export {
   Portal,
   useScrollLock,
   useDismiss,
+  useInnerLayerPress,
   useAnchorInView,
   useRepositionOnChange,
 } from "./overlay";
@@ -38,6 +39,7 @@ export {
   useRovingFocus,
   type FocusTrapOptions,
   type RovingFocusOptions,
+  FOCUSABLE_SELECTOR,
 } from "./focus";
 export {
   fractionFromPointer,
@@ -57,6 +59,9 @@ export { useAutoLoad } from "./use-auto-load";
 export { accepts, formatSize, sameFile } from "./files";
 export { useNodeRef } from "./use-node-ref";
 export { cssLength } from "./css-length";
+export { dataAttributes } from "./data-attributes";
+export { holdPointer } from "./hold-pointer";
+export { useInvalidText } from "./use-invalid-text";
 export { idPart } from "./id-part";
 export { getFieldContext, useFieldContext, useSafeId, type FieldContextValue } from "./field";
 export {

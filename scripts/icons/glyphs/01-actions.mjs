@@ -59,6 +59,25 @@ export default [
   g("ArrowUp", [L(line(12, 20, 12, 4)), L(head(12, 4, -90, 7))], ["ArrowUpward", "North"]),
   g("ArrowDown", [L(line(12, 4, 12, 20)), L(head(12, 20, 90, 7))], ["ArrowDownward", "South"]),
   g(
+    "ArrowLeftRight",
+    [
+      L(line(3, 12, 21, 12)),
+      L(line(7.2, 7.8, 3, 12, 7.2, 16.2)),
+      L(line(16.8, 7.8, 21, 12, 16.8, 16.2)),
+    ],
+    ["SettingsEthernet", "WidthFull"]
+  ),
+  g(
+    "BlockArrowUp",
+    [S(poly(12, 3.5, 19.5, 11.5, 15, 11.5, 15, 20.5, 9, 20.5, 9, 11.5, 4.5, 11.5))],
+    []
+  ),
+  g(
+    "BlockArrowDown",
+    [S(poly(12, 20.5, 19.5, 12.5, 15, 12.5, 15, 3.5, 9, 3.5, 9, 12.5, 4.5, 12.5))],
+    []
+  ),
+  g(
     "ArrowUpRight",
     [L(line(6, 18, 18, 6)), L(line(8, 6, 18, 6, 18, 16))],
     ["ArrowOutward", "NorthEast", "CallMade"]
@@ -242,6 +261,11 @@ export default [
     ],
     ["MenuOpen"]
   ),
+  g("MenuAlignEnd", [
+    L(line(4, 6.5, 20, 6.5)),
+    L(line(4, 12, 20, 12)),
+    L(line(11, 17.5, 20, 17.5)),
+  ]),
   g("MoreHoriz", [F(dot(5.5, 12, 1.7)), F(dot(12, 12, 1.7)), F(dot(18.5, 12, 1.7))], ["MoreHoriz"]),
   g("MoreVert", [F(dot(12, 5.5, 1.7)), F(dot(12, 12, 1.7)), F(dot(12, 18.5, 1.7))], ["MoreVert"]),
   g(

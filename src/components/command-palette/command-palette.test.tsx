@@ -165,6 +165,77 @@ describe("CommandPalette", () => {
   });
 });
 
+describe("CommandPalette: actions of a row", () => {
+  const setup = () => {
+    const calls = { open: vi.fn(), hour: vi.fn(), onSelect: vi.fn() };
+    render(
+      <CommandPalette
+        display="inline"
+        onSelect={calls.onSelect}
+        items={[
+          {
+            id: "eur",
+            label: "EURUSD",
+            onSelect: calls.open,
+            actions: [
+              { id: "15m", label: "15m", current: true },
+              { id: "1h", label: "1h", onSelect: calls.hour },
+            ],
+          },
+          { id: "gbp", label: "GBPUSD" },
+        ]}
+      />
+    );
+    return calls;
+  };
+  const activeName = (): string | null | undefined => {
+    const id = field().getAttribute("aria-activedescendant") ?? "";
+    const element = document.getElementById(id);
+    return element?.getAttribute("aria-label") ?? element?.textContent;
+  };
+
+  it("goes along the row with the arrow keys, and back to the item", async () => {
+    setup();
+    await userEvent.click(field());
+    await userEvent.keyboard("{ArrowRight}");
+    expect(activeName()).toBe("EURUSD, 15m");
+    await userEvent.keyboard("{ArrowRight}{ArrowRight}");
+    expect(activeName()).toBe("EURUSD, 1h");
+    await userEvent.keyboard("{ArrowLeft}{ArrowLeft}");
+    expect(activeName()).toBe("EURUSD");
+    await userEvent.keyboard("{ArrowRight}{ArrowDown}");
+    expect(activeName()).toBe("GBPUSD");
+  });
+
+  it("chooses an action with Enter or a press, and not the item", async () => {
+    const { open, hour, onSelect } = setup();
+    await userEvent.type(field(), "eur{ArrowRight}{ArrowRight}{Enter}");
+    expect(hour).toHaveBeenCalledOnce();
+    expect(onSelect.mock.calls[0]?.[0]).toMatchObject({ id: "eur" });
+    expect(onSelect.mock.calls[0]?.[2]).toMatchObject({ id: "1h" });
+    await userEvent.click(screen.getByRole("option", { name: "EURUSD, 1h" }));
+    expect(hour).toHaveBeenCalledTimes(2);
+    expect(open).not.toHaveBeenCalled();
+  });
+
+  it("leaves the arrow keys to the text until its end", async () => {
+    setup();
+    await userEvent.type(field(), "eur{ArrowLeft}{ArrowRight}");
+    expect(activeName()).toBe("EURUSD");
+    await userEvent.keyboard("{ArrowRight}");
+    expect(activeName()).toBe("EURUSD, 15m");
+  });
+
+  it("marks the one in use, and holds no button inside an option", () => {
+    setup();
+    expect(screen.getByRole("option", { name: "EURUSD, 15m" })).toHaveAttribute(
+      "aria-current",
+      "true"
+    );
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
+  });
+});
+
 describe("CommandPalette: keys of the page", () => {
   const press = (key: string): KeyboardEvent => {
     const event = new KeyboardEvent("keydown", {

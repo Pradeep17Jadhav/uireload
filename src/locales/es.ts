@@ -291,6 +291,7 @@ export const es: Messages = {
   "commandPalette.move": "para moverse",
   "commandPalette.choose": "para elegir",
   "commandPalette.goBack": "para volver",
+  "commandPalette.actions": "para más opciones de la fila",
   "sparkline.empty": "Sin valores",
   "sparkline.summary": "de {first} a {last}, mínimo {lowest}, máximo {highest}",
   "errorBoundary.description":

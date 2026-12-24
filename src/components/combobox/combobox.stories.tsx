@@ -126,3 +126,6 @@ export const Groups: Story = {
 
 /** `highlightMatches` marks what was typed in each option. Type "an". */
 export const HighlightMatches: Story = { args: { highlightMatches: true } };
+
+/** The label rests in the box until there is a value, beside fields that do the same. */
+export const FloatingLabel: Story = { args: { floatingLabel: true } };

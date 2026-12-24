@@ -173,3 +173,15 @@ describe("TimeField: taken times", () => {
     expect(screen.getByText("This time is not available")).toBeInTheDocument();
   });
 });
+
+describe("TimeField: onInvalidChange", () => {
+  it("tells of bad text, and of the end of it", async () => {
+    const onInvalidChange = vi.fn();
+    render(<TimeField label="Time" onInvalidChange={onInvalidChange} />);
+    await userEvent.type(screen.getByRole("textbox"), "99");
+    await userEvent.tab();
+    expect(onInvalidChange).toHaveBeenLastCalledWith(true, "99");
+    await userEvent.clear(screen.getByRole("textbox"));
+    expect(onInvalidChange).toHaveBeenLastCalledWith(false, "");
+  });
+});

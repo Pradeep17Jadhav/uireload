@@ -40,6 +40,7 @@ import {
   composeRefs,
   computeOverlayPosition,
   cx,
+  dataAttributes,
   glyph,
   idPart,
   Portal,
@@ -156,6 +157,8 @@ const MenuLevel = forwardRef<
     onAction,
     initialFocus = "first",
     placement = "bottom",
+    align = "center",
+    backdrop,
     offset = 4,
     closeOnEscape = true,
     closeOnOutsidePress = true,
@@ -175,6 +178,7 @@ const MenuLevel = forwardRef<
 
   const isSubmenu = submenu !== undefined;
   const surfaceRef = useRef<HTMLDivElement | null>(null);
+  const backdropRef = useRef<HTMLDivElement | null>(null);
   const anchorRef = useRef<Element | null>(null);
   const [position, setPosition] = useState<PositionedOverlay | null>(null);
   const [direction, setDirection] = useState<"ltr" | "rtl" | undefined>(undefined);
@@ -234,7 +238,7 @@ const MenuLevel = forwardRef<
        * inline edge to the anchor's - is what `placement` already decides, since `start` and `end` are logical
        * sides rather than alignments. `stretch` is for a fill-width surface, which a menu of commands never is.
        */
-      align: anchorPosition === null && !isSubmenu ? "center" : "start",
+      align: anchorPosition === null && !isSubmenu ? align : "start",
       direction: readDirection(element ?? surface),
     });
 
@@ -267,7 +271,7 @@ const MenuLevel = forwardRef<
         ? current
         : next
     );
-  }, [anchorPosition, isSubmenu, offset, placement]);
+  }, [align, anchorPosition, isSubmenu, offset, placement]);
 
   /*
    * Whether the surface node exists yet.
@@ -386,6 +390,7 @@ const MenuLevel = forwardRef<
     },
     containerRef: surfaceRef,
     ignoreRef: anchorRef,
+    backdropRef,
     escape: closeOnEscape,
     outsidePress: closeOnOutsidePress,
   });
@@ -653,6 +658,8 @@ const MenuLevel = forwardRef<
         key={entry.id}
         {...(Row === ("a" as string) ? { href: entry.href } : {})}
         data-tone={entry.tone}
+        {...dataAttributes(entry)}
+        aria-label={entry["aria-label"]}
         {...getItemProps(current)}
         className={cx("uir-menu__item", classNames?.["item"])}
         /*
@@ -786,6 +793,19 @@ const MenuLevel = forwardRef<
 
   return (
     <Portal>
+      {backdrop === "clear" ? (
+        <div
+          ref={backdropRef}
+          className={cx("uir-menu__backdrop", classNames?.["backdrop"])}
+          aria-hidden="true"
+          // The press goes no further, and focus stays until the menu has handed it back.
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={(event) => {
+            event.stopPropagation();
+            if (closeOnOutsidePress) close();
+          }}
+        />
+      ) : null}
       <div
         {...rest}
         ref={surfaceRefCallback}

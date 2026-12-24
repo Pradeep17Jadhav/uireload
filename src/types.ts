@@ -68,3 +68,12 @@ export type PartClassNames<Part extends string> = Partial<Record<Part, string>>;
 export type PartSlotProps<Part extends string> = Partial<
   Record<Part, HTMLAttributes<HTMLElement> & Record<`data-${string}`, string | undefined>>
 >;
+
+/**
+ * `Omit` for props that are a union, such as `SelectProps`, for a component of yours around ours.
+ *
+ * `Omit` alone keeps only what all members share. This one leaves the props out of each member.
+ */
+export type OmitProps<Props, Names extends PropertyKey> = Props extends unknown
+  ? Omit<Props, Names>
+  : never;

@@ -115,6 +115,7 @@ describe("package manifest", () => {
     expect(pkg.exports["./styles.css"]).toBe("./dist/index.css");
     expect(pkg.exports["./baseline.css"]).toBe("./dist/baseline.css");
     expect(pkg.exports["./tokens.css"]).toBe("./dist/theme/tokens.css");
+    expect(pkg.exports["./tones.css"]).toBe("./dist/tones.css");
   });
 
   it("allows package.json access for tooling", () => {

@@ -128,7 +128,8 @@
     outline-offset: var(--uir-focus-ring-offset);
   }
 
-  .uir-mention-field[data-disabled] .uir-mention-field__control {
+  .uir-mention-field[data-disabled] .uir-mention-field__control,
+  .uir-mention-field[data-disabled] .uir-mention-field__control :is(input, textarea, button) {
     cursor: not-allowed;
   }
 

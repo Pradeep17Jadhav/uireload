@@ -63,6 +63,8 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
       negativeTone = "danger",
       weekStartsOn: weekStartProp,
       showMonths = true,
+      showMonthTotals = false,
+      splitMonths = showMonthTotals,
       showWeekdays = true,
       showLegend = true,
       size = "md",
@@ -90,7 +92,17 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
     const count = Math.max(0, Math.round((to.getTime() - from.getTime()) / DAY) + 1);
     /** Empty places before the first day, so that it stands in the row of its weekday. */
     const lead = (from.getUTCDay() - weekStart + 7) % 7;
-    const weeks = Math.ceil((lead + count) / 7);
+    /** The column of each day. Split, a month begins in a column of its own, after an empty one. */
+    const weekOf: number[] = [];
+    /** The first day of each month in the plot, and of the plot itself. */
+    const monthStarts: number[] = [];
+    for (let index = 0, shift = 0; index < count; index += 1) {
+      const isStart = index === 0 || addDays(from, index).getUTCDate() === 1;
+      if (isStart) monthStarts.push(index);
+      if (isStart && index > 0 && splitMonths) shift += (lead + index) % 7 === 0 ? 1 : 2;
+      weekOf.push(Math.floor((lead + index) / 7) + shift);
+    }
+    const weeks = (weekOf.at(-1) ?? -1) + 1;
 
     const largest = useMemo(
       () => maxProp ?? days.reduce((most, { value }) => Math.max(most, Math.abs(value)), 0),
@@ -118,20 +130,26 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
 
     const months = monthNames(locale, "short");
     /* Each month over the week its first day is in, if the next one leaves it room. */
-    const starts = Array.from({ length: weeks }, (_, week) => {
-      const first = Math.max(0, week * 7 - lead);
-      const last = Math.min(count - 1, week * 7 - lead + 6);
-      for (let index = first; index <= last; index += 1) {
-        const date = addDays(from, index);
-        if (date.getUTCDate() === 1 || index === 0) return { week, month: date.getUTCMonth() };
-      }
-      return null;
-    }).filter((start) => start !== null);
-    const headings = starts.filter(
-      (start, index) => (starts[index + 1]?.week ?? weeks) - start.week >= ROOM_FOR_MONTH
-    );
+    const headings = monthStarts
+      .map((index) => ({
+        week: weekOf[index] ?? 0,
+        month: addDays(from, index).getUTCMonth(),
+        key: dateAt(index).slice(0, 7),
+      }))
+      .filter((start, index, all) => start.week !== all[index - 1]?.week)
+      .filter(
+        (start, index, all) =>
+          splitMonths || (all[index + 1]?.week ?? weeks) - start.week >= ROOM_FOR_MONTH
+      );
 
     const known = days.filter(({ date }) => date >= toISO(from) && date <= toISO(to));
+    const totals = new Map<string, number>();
+    if (showMonthTotals) {
+      for (const { date, value } of known) {
+        const month = date.slice(0, 7);
+        totals.set(month, (totals.get(month) ?? 0) + value);
+      }
+    }
     const summary = t("calendarHeatmap.summary", {
       count: known.length,
       from: format.format(from),
@@ -165,7 +183,7 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
       return day === null ? null : Number(day.dataset["day"]);
     };
 
-    const spotWeek = at === null ? 0 : Math.floor((at + lead) / 7);
+    const spotWeek = at === null ? 0 : (weekOf[at] ?? 0);
     const steps = Array.from({ length: levels }, (_, index) => index + 1);
     const tones = scale === "diverging" ? [...steps].reverse() : [];
 
@@ -184,16 +202,40 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
             data-weekdays={showWeekdays ? "" : undefined}
           >
             {showMonths ? (
-              <div className="uir-calendar-heatmap__months" aria-hidden="true">
-                {headings.map(({ week, month }) => (
-                  <span
-                    key={week}
-                    className={cx("uir-calendar-heatmap__month", classNames?.month)}
-                    style={{ gridColumnStart: week + 1 }}
-                  >
-                    {months[month]}
-                  </span>
-                ))}
+              /* The totals are nowhere else, so with them the row is read out. */
+              <div
+                className="uir-calendar-heatmap__months"
+                aria-hidden={showMonthTotals ? undefined : true}
+              >
+                {headings.map(({ week, month, key }) => {
+                  const total = totals.get(key);
+                  return (
+                    <span
+                      key={key}
+                      className={cx("uir-calendar-heatmap__month", classNames?.month)}
+                      style={{ gridColumnStart: week + 1 }}
+                    >
+                      {months[month]}
+                      {showMonthTotals ? (
+                        <span
+                          className={cx(
+                            "uir-calendar-heatmap__month-total",
+                            classNames?.["month-total"]
+                          )}
+                          data-tone={
+                            scale !== "diverging" || !total
+                              ? undefined
+                              : total < 0
+                                ? negativeTone
+                                : tone
+                          }
+                        >
+                          {total === undefined ? "–" : write(total)}
+                        </span>
+                      ) : null}
+                    </span>
+                  );
+                })}
               </div>
             ) : null}
             {showWeekdays ? (
@@ -246,7 +288,16 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
                           : tone
                       }
                       data-active={index === at ? "" : undefined}
-                      style={index === 0 ? { gridRowStart: lead + 1 } : undefined}
+                      style={
+                        splitMonths
+                          ? {
+                              gridColumnStart: (weekOf[index] ?? 0) + 1,
+                              gridRowStart: ((lead + index) % 7) + 1,
+                            }
+                          : index === 0
+                            ? { gridRowStart: lead + 1 }
+                            : undefined
+                      }
                     />
                   );
                 })}

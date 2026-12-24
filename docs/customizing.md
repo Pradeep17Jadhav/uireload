@@ -33,7 +33,30 @@ Three hooks, from the lightest touch to the most specific:
    ```
 
 Library rules live in `@layer uireload.components`, so an unlayered rule of yours always
-wins, whatever its specificity.
+wins, whatever its specificity. A reset of yours wins too, so put it in a layer that comes first:
+[layer order](theming.md#layer-order).
+
+## A component of yours around ours
+
+Take the props from the component, and leave out the ones you decide. `OmitProps` does that for a union such as
+`SelectProps` too, where `Omit` would lose the difference between one value and several:
+
+```tsx
+import { Button, Select, type ButtonProps, type OmitProps, type SelectProps } from "uireload";
+
+export const CompactSelect = (props: OmitProps<SelectProps, "size">) => (
+  <Select {...props} size="sm" />
+);
+
+/* Without `as`, no type parameter is needed. A link is `href`, and a router's link is `as` at the call. */
+export const MainAction = (props: ButtonProps) => <Button {...props} variant="solid" />;
+```
+
+## Next.js
+
+`uireload/components/<name>` and the icons can be imported straight into a server component. The main entry,
+`uireload`, cannot be marked as client code, because a server calls its plain functions, such as `createTheme`.
+Import components from it in a file that starts with `"use client"`.
 
 ## Defaults, hooks and polymorphism
 

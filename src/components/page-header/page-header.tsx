@@ -39,6 +39,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
   function PageHeader(inProps, ref) {
     const {
       title,
+      eyebrow,
       breadcrumbs,
       back,
       media,
@@ -97,6 +98,17 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
             <div className={cx("uir-page-header__media", classNames?.media)}>{media}</div>
           ) : null}
           <div className={cx("uir-page-header__copy", classNames?.copy)}>
+            {isRenderable(eyebrow) ? (
+              <Text
+                as="div"
+                overline
+                size="xs"
+                tone="muted"
+                className={cx("uir-page-header__eyebrow", classNames?.eyebrow)}
+              >
+                {eyebrow}
+              </Text>
+            ) : null}
             <div className={cx("uir-page-header__heading", classNames?.heading)}>
               <Text
                 as={titleAs}

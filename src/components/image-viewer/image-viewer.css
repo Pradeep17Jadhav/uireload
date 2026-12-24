@@ -222,7 +222,7 @@
   }
 
   :is(.uir-image-viewer__button, .uir-image-viewer__arrow)[aria-disabled] {
-    cursor: default;
+    cursor: not-allowed;
     opacity: var(--uir-disabled-opacity);
   }
 

@@ -11,11 +11,12 @@
  * and marks.
  */
 
-import { useCallback, useEffect, useId, useMemo, useRef } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, type ReactElement } from "react";
 import {
   composeHandlers,
   composeRefs,
   cx,
+  holdPointer,
   fractionFromPointer,
   nearestThumbIndex,
   readDirection,
@@ -31,7 +32,7 @@ import {
  * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
  */
 
-import type { SliderProps } from "./slider.types";
+import type { SliderProps, SliderValue } from "./slider.types";
 
 /** Where a thumb currently sits, as a fraction of the track. */
 interface Fraction {
@@ -111,6 +112,9 @@ function fraction(value: number, min: number, max: number): number {
   return span === 0 ? 0 : (value - min) / span;
 }
 
+const asList = (value: SliderValue): readonly number[] =>
+  typeof value === "number" ? [value] : value;
+
 /**
  * Choose a number in a range by dragging or with the keyboard. Two values make it a range.
  *
@@ -135,16 +139,23 @@ function fraction(value: number, min: number, max: number): number {
  * />;
  * ```
  */
-export function Slider(inProps: SliderProps) {
+export function Slider(
+  props: SliderProps<number> & ({ value: number } | { defaultValue: number })
+): ReactElement;
+export function Slider(props: SliderProps): ReactElement;
+export function Slider(inProps: SliderProps<number> | SliderProps): ReactElement {
   const field = useFieldContext();
-  const props = useDefaultProps("Slider", inProps);
+  const props = useDefaultProps<SliderProps<SliderValue>>(
+    "Slider",
+    inProps as unknown as SliderProps<SliderValue>
+  );
   const {
     id,
     label,
     value: valueProp,
     defaultValue,
-    onValueChange,
-    onValueCommit,
+    onValueChange: onValueChangeProp,
+    onValueCommit: onValueCommitProp,
     min = 0,
     max = 100,
     step = 1,
@@ -160,6 +171,7 @@ export function Slider(inProps: SliderProps) {
     size = "md",
     snapToStep = true,
     hideValueText = false,
+    hideLabel = false,
     name,
     helperText,
     classNames,
@@ -187,9 +199,17 @@ export function Slider(inProps: SliderProps) {
   /** The grid values land on. `snapToStep={false}` has none, and keeps `step` for the keyboard. */
   const grid = snapToStep ? effectiveStep : null;
 
+  /** A slider that was given a number answers with one. Inside it is always a list. */
+  const single = typeof (valueProp ?? defaultValue) === "number";
+  const answer = (callback: ((value: never) => void) | undefined) =>
+    callback && ((next: number[]) => callback((single ? next[0] : next) as never));
+  const onValueChange = answer(onValueChangeProp);
+  const onValueCommit = useRef(answer(onValueCommitProp));
+  onValueCommit.current = answer(onValueCommitProp);
+
   const [raw, setRaw, resetRaw] = useControllableState<number[]>({
-    value: valueProp === undefined ? undefined : normalize(valueProp, min, max, grid),
-    defaultValue: normalize(defaultValue ?? [min], min, max, grid),
+    value: valueProp === undefined ? undefined : normalize(asList(valueProp), min, max, grid),
+    defaultValue: normalize(asList(defaultValue ?? min), min, max, grid),
     onChange: onValueChange,
   });
 
@@ -296,9 +316,9 @@ export function Slider(inProps: SliderProps) {
         live.current = next;
         setRaw(next);
       }
-      if (phase === "commit") onValueCommit?.(next);
+      if (phase === "commit") onValueCommit.current?.(next);
     },
-    [onValueCommit, setRaw]
+    [setRaw]
   );
 
   /**
@@ -517,15 +537,10 @@ export function Slider(inProps: SliderProps) {
      * Capture on the rail, so a drag that leaves the rail still reports. Without it a pointer that
      * outruns the control stops moving the thumb and the value sticks where the pointer left the box.
      *
-     * Wrapped because it can throw, and a throw here would take the rest of the handler with it — no
-     * focus, no value, no gesture. Capture is an enhancement to the drag, not a precondition for it, so
-     * failing to capture must still leave a working press.
+     * Capture is an enhancement to the drag, not a precondition for it: without it the gesture still
+     * works while the pointer stays over the rail.
      */
-    try {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    } catch {
-      /* No capture available; the gesture still works while the pointer stays over the rail. */
-    }
+    holdPointer(event.currentTarget, event.pointerId);
 
     /*
      * Focus the thumb this gesture owns, so the focus ring is on it and the arrow keys continue to work
@@ -607,14 +622,24 @@ export function Slider(inProps: SliderProps) {
       data-value-label={valueLabelDisplay}
       onKeyDown={handleKeyDown}
     >
-      <div className={cx("uir-slider__header", classNames?.["header"])}>
+      <div
+        className={cx(
+          "uir-slider__header",
+          hideLabel && hideValueText && "uir-visually-hidden",
+          classNames?.["header"]
+        )}
+      >
         {/*
           A real `<label for>` pointing at the first thumb, plus the current value beside it.
           Not an `aria-label` on the root: the root is not the slider, each thumb is, and a label
           associated with the first input is what a browser and a screen reader both understand.
         */}
         <label
-          className={cx("uir-slider__label", classNames?.["label"])}
+          className={cx(
+            "uir-slider__label",
+            hideLabel && "uir-visually-hidden",
+            classNames?.["label"]
+          )}
           id={labelId}
           htmlFor={firstId}
         >

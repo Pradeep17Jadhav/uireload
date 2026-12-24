@@ -34,6 +34,11 @@
     overflow-wrap: break-word;
   }
 
+  /* An `<a>` with an address has this from the browser. A link drawn on a `<button>` does not. */
+  button.uir-link {
+    cursor: pointer;
+  }
+
   .uir-link[data-size="sm"] {
     --uir-link-font-size: var(--uir-control-font-size-sm);
   }

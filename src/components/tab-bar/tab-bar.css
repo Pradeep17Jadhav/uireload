@@ -524,6 +524,7 @@
   /* ---- Moving tabs ---------------------------------------------------- */
 
   .uir-tab-bar__tab[data-dragging] {
+    cursor: grabbing;
     opacity: var(--uir-opacity-50);
   }
 

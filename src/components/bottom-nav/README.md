@@ -27,7 +27,7 @@ A bar at the bottom of the screen with the three to five main places of an app.
 
 | Prop             | Type                               | Default     | Notes                                                                                                                                       |
 | ---------------- | ---------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`          | `readonly BottomNavItem[]`         | —           | Three to five destinations.                                                                                                                 |
+| `items`          | `readonly BottomNavItem[]`         | —           | Three to five destinations. One with `onSelect` is an action, such as "More", and never the current one.                                    |
 | `current`        | `string`                           | —           | `id` of the destination people are on, when you control it.                                                                                 |
 | `defaultCurrent` | `string`                           | —           | `id` it starts on.                                                                                                                          |
 | `onNavigate`     | `((id: string) => void)`           | —           | Called with the `id` of the destination that is pressed.                                                                                    |

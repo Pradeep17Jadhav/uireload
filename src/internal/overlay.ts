@@ -6,9 +6,9 @@
  * page any more". They live here so the three components cannot each solve them differently.
  */
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { isInLayerAbove, ownsEscape, pushLayer, type Layer } from "./layers";
+import { isInLayerAbove, layersAboveNode, ownsEscape, pushLayer, type Layer } from "./layers";
 import { isBrowser } from "./use-media-query";
 
 /* ------------------------------------------------------------------ *
@@ -194,6 +194,7 @@ export function useDismiss({
   onDismiss,
   containerRef,
   ignoreRef,
+  backdropRef,
   escape = true,
   outsidePress = true,
   modal = false,
@@ -209,6 +210,11 @@ export function useDismiss({
    * element, which is a positioning target but not an `HTMLElement`.
    */
   ignoreRef?: RefObject<Element | null> | undefined;
+  /**
+   * The surface's own backdrop, which closes it on the click instead of here. Gone on the way down, it
+   * would let the rest of the press through to the page.
+   */
+  backdropRef?: RefObject<Element | null> | undefined;
   /** `"inside"` answers Escape only while focus is in the surface, for one that leaves the page usable. */
   escape?: boolean | "inside";
   outsidePress?: boolean;
@@ -236,6 +242,7 @@ export function useDismiss({
     escape: () => false,
   }));
   layer.modal = modal;
+  layer.outsidePress = outsidePress;
   layer.escape = (target) =>
     escape === "inside"
       ? target instanceof Node && layer.node()?.contains(target) === true
@@ -264,6 +271,7 @@ export function useDismiss({
        * reads as the surface being stuck open.
        */
       if (ignoreRef?.current?.contains(target)) return;
+      if (backdropRef?.current === target) return;
       if (container.current?.contains(target)) return;
       if (isInLayerAbove(layer, target)) return;
 
@@ -288,12 +296,46 @@ export function useDismiss({
       if (outsidePress) doc.removeEventListener("pointerdown", onPointerDown, true);
       view.removeEventListener("keydown", onKeyDown);
     };
-  }, [active, container, ignoreRef, layer, outsidePress]);
+  }, [active, backdropRef, container, ignoreRef, layer, outsidePress]);
 }
 
 /* ------------------------------------------------------------------ *
  * Anchor visibility
  * ------------------------------------------------------------------ */
+
+/**
+ * Whether the press going on now started with something open on top of a surface, such as a dropdown in
+ * a dialog. That press closes the dropdown, and closing the dialog with it would lose what was typed.
+ *
+ * Read on the window, before any layer hears of the press: by the time the click arrives the dropdown
+ * is gone and there is nothing left to see.
+ */
+export function useInnerLayerPress(
+  containerRef: RefObject<Element | null>,
+  active: boolean
+): () => boolean {
+  const pressed = useRef(false);
+
+  useEffect(() => {
+    if (!active || !isBrowser()) return;
+    const view = containerRef.current?.ownerDocument.defaultView ?? window;
+    const onPointerDown = (): void => {
+      const container = containerRef.current;
+      pressed.current =
+        container !== null &&
+        layersAboveNode(container).some((layer) => !layer.modal && layer.outsidePress === true);
+    };
+    view.addEventListener("pointerdown", onPointerDown, true);
+    return () => view.removeEventListener("pointerdown", onPointerDown, true);
+  }, [active, containerRef]);
+
+  /* Asked once for each press. A click without one, from a script, closes as before. */
+  return useCallback(() => {
+    const inner = pressed.current;
+    pressed.current = false;
+    return inner;
+  }, []);
+}
 
 /**
  * Report when the anchor has left the viewport entirely.

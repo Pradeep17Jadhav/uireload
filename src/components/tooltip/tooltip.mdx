@@ -15,7 +15,7 @@ A short explanation shown on hover or focus. Use it to supplement a control's vi
 
 `label` is the tooltip content and `children` is the trigger. Without a renderable `label`, only the trigger wrapper renders and no surface is created. The trigger is wrapped in a `<span>` with `tabIndex={0}`, so non-focusable content such as a phrase of text can still show the tooltip on keyboard focus.
 
-Because that wrapper is focusable, a tooltip on a control that is already focusable adds a second tab stop for the same information. If the control already has an accessible name, prefer describing the control directly instead of wrapping it.
+Around a control that can take focus, such as a button, the tooltip belongs to the control: the name or the description is on it, and the wrapper has neither a tab stop nor a box of its own. Around anything else, a disabled button included, the wrapper takes the focus.
 
 ### Timing
 
@@ -108,7 +108,7 @@ Without a `label` there is nothing to show, so no tooltip appears.
 
 ## Keyboard
 
-- `Tab` — reaches the trigger. The wrapper is `tabIndex={0}`.
+- `Tab` — reaches the trigger. That is the control, or the wrapper around anything else.
 - `Escape` — dismisses immediately, skipping the grace period.
 - `Space` — the platform's behaviour, which may activate a control inside the trigger.
 
@@ -117,7 +117,7 @@ Without a `label` there is nothing to show, so no tooltip appears.
 `className` and `style` merge onto the trigger wrapper. The surface is portalled and positioned by coordinates, so stylesheets only describe its appearance.
 
 ```css
-.uir-tooltip-trigger  /* the focusable wrapper; data-open */
+.uir-tooltip-trigger  /* the wrapper; focusable around anything but a control; data-open, data-bare */
 .uir-tooltip          /* the portalled surface; data-placement (after flipping), data-arrow */
 ```
 
@@ -135,6 +135,6 @@ More state: `data-variant`, `data-tone`.
 
 - The trigger is focusable, so the tooltip is reachable without a pointer.
 - `Escape` dismisses it, so it is dismissable without a pointer.
-- The surface has `role="tooltip"` and is referenced by `aria-describedby` only while shown, or named with `aria-label` when `describe="label"` and the tooltip is the name.
+- The surface has `role="tooltip"` and is referenced by `aria-describedby`, on the control or on the wrapper, only while shown, or named with `aria-label` when `describe="label"` and the tooltip is the name.
 - The surface has no tab stop and takes no focus: a tooltip is supplementary, not dismissable content.
 - Forced-colors mode restates the fill as `Canvas` with a `CanvasText` border and `forced-color-adjust: none`, so the text stays readable under a system palette.

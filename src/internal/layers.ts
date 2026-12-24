@@ -15,6 +15,8 @@ export interface Layer {
   node: () => Element | null;
   /** Whether the surface blocks everything below it. */
   modal: boolean;
+  /** Whether a press outside it closes it. Optional, since another copy of the library may add the layer. */
+  outsidePress?: boolean;
   /** Whether an Escape pressed at `target` closes it. */
   escape: (target: EventTarget | null) => boolean;
 }

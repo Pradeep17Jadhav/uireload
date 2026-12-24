@@ -88,6 +88,11 @@ export interface MenuItem {
 
   /** Called when this item is activated, before `onAction`. Not called for a row that opens a menu. */
   onSelect?: (() => void) | undefined;
+
+  /** Its name, when the label is not a text that says it. */
+  "aria-label"?: string | undefined;
+  /** Any `data-` attribute, for a test or for analytics. */
+  [data: `data-${string}`]: string | number | boolean | undefined;
 }
 
 /** A divider between groups of items. */
@@ -119,6 +124,7 @@ export type MenuInitialFocus = "first" | "last";
 /** Inner parts of a menu, for `classNames`: each takes a class next to the stable `uir-menu__<part>` one. */
 export type MenuPart =
   | "root"
+  | "backdrop"
   | "check"
   | "chevron"
   | "description"
@@ -192,6 +198,16 @@ export interface MenuOwnProps {
 
   /** Where the surface sits relative to the anchor. @default "bottom" */
   placement?: MenuPlacement | undefined;
+
+  /** Which edge of the anchor it lines up with, above or below it. @default "center" */
+  align?: "start" | "center" | "end" | undefined;
+
+  /**
+   * `clear` puts an unseen layer over the page while the menu is open. It takes the press that closes the
+   * menu, so that nothing under the pointer is pressed with it. For a menu in a row or a card that has a
+   * press of its own.
+   */
+  backdrop?: "clear" | undefined;
 
   /** Gap between the anchor and the surface, in pixels. @default 4 */
   offset?: number | undefined;

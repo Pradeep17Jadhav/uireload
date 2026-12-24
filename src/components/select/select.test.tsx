@@ -1056,3 +1056,61 @@ describe("Select: clearing and choosing all", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Loading");
   });
 });
+
+describe("Select: focus and the floating label", () => {
+  it("does not report a blur when the focus goes into its own list", async () => {
+    const onBlur = vi.fn();
+    render(
+      <>
+        <Select label="Letter" options={OPTIONS} onBlur={onBlur} />
+        <button type="button">next</button>
+      </>
+    );
+    await userEvent.click(screen.getByRole("button", { name: /Letter/ }));
+    expect(onBlur).not.toHaveBeenCalled();
+    await userEvent.keyboard("{Escape}");
+    await userEvent.tab();
+    expect(onBlur).toHaveBeenCalledOnce();
+  });
+
+  it("raises the label with a value, and lets it rest without one", () => {
+    const { container, rerender } = render(
+      <Select floatingLabel label="Letter" options={OPTIONS} value="" />
+    );
+    const root = container.querySelector(".uir-select");
+    expect(root).toHaveAttribute("data-floating-label");
+    expect(root).not.toHaveAttribute("data-raised");
+    const first = OPTIONS[0] as { value: string };
+    rerender(<Select floatingLabel label="Letter" options={OPTIONS} value={first.value} />);
+    expect(root).toHaveAttribute("data-raised");
+  });
+
+  it("reserves the helper row, so a message does not push the form down", () => {
+    const { container, rerender } = render(
+      <Select label="Pick" options={OPTIONS} reserveHelperSpace />
+    );
+    const helper = () => container.querySelector(".uir-select__helper");
+    expect(helper()).toHaveAttribute("data-reserved", "");
+    expect(helper()).toHaveAttribute("aria-hidden", "true");
+    rerender(<Select label="Pick" options={OPTIONS} reserveHelperSpace helperText="Pick one" />);
+    expect(helper()).toHaveTextContent("Pick one");
+    expect(helper()).not.toHaveAttribute("data-reserved");
+    expect(helper()).not.toHaveAttribute("aria-hidden");
+  });
+
+  it("does not draw its options while it is closed", async () => {
+    let reads = 0;
+    const option = {
+      value: "a",
+      label: "A",
+      get icon() {
+        reads += 1;
+        return null;
+      },
+    };
+    render(<Select label="Letter" options={[option]} />);
+    expect(reads).toBe(0);
+    await userEvent.click(screen.getByRole("button"));
+    expect(reads).toBeGreaterThan(0);
+  });
+});

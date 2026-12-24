@@ -18,6 +18,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
   type Ref,
+  type CSSProperties,
 } from "react";
 import type { Tone } from "../foundations";
 import type { Translate } from "./translate";
@@ -54,6 +55,18 @@ export interface CalendarMarkDate {
   end?: string | undefined;
   /** What this day is, such as "Diwali". Read out with the day, and shown under the pointer. */
   note?: string | undefined;
+  /**
+   * How strong the colour of a day with `look="fill"` is, from 0 to 1, as for how much was earned on it. Without
+   * it, the day has the pale fill of its tone.
+   */
+  strength?: number | undefined;
+}
+
+/** A mark as it is on one day. */
+interface DayMark {
+  mark: CalendarMark;
+  note?: string | undefined;
+  strength?: number | undefined;
 }
 
 /** Days that mean something: holidays, deadlines, days that are full. */
@@ -128,35 +141,35 @@ export interface CalendarPanelProps extends Omit<
 /** The marks on each day, as `YYYY-MM-DD`. Looked up for every day on show, so it is worked out once. */
 function useMarks(marks: readonly CalendarMark[]) {
   const byDate = useMemo(() => {
-    const found = new Map<string, { mark: CalendarMark; note: string | undefined }[]>();
-    const add = (iso: string, mark: CalendarMark, note: string | undefined): void => {
+    const found = new Map<string, DayMark[]>();
+    const add = (iso: string, day: DayMark): void => {
       const there = found.get(iso);
-      if (there === undefined) found.set(iso, [{ mark, note }]);
-      else there.push({ mark, note });
+      if (there === undefined) found.set(iso, [day]);
+      else there.push(day);
     };
     for (const mark of marks) {
       if (typeof mark.dates === "function") continue;
       for (const entry of mark.dates) {
-        const { date, end, note } = typeof entry === "string" ? { date: entry } : entry;
+        const { date, end, note, strength } = typeof entry === "string" ? { date: entry } : entry;
         const last = fromISO(end);
         let day = fromISO(date);
         if (day === null) continue;
-        add(toISO(day), mark, note);
+        add(toISO(day), { mark, note, strength });
         /* Ten years at most: a wrong year must not hold the page up. */
         for (let days = 0; last !== null && days < 3660; days += 1) {
           day = addDays(day, 1);
           if (day.getTime() > last.getTime()) break;
-          add(toISO(day), mark, note);
+          add(toISO(day), { mark, note, strength });
         }
       }
     }
     return found;
   }, [marks]);
-  return (date: Date): { mark: CalendarMark; note: string | undefined }[] => {
+  return (date: Date): DayMark[] => {
     if (marks.length === 0) return [];
     const iso = toISO(date);
     const fits = marks.flatMap((mark) =>
-      typeof mark.dates === "function" && mark.dates(iso) ? [{ mark, note: undefined }] : []
+      typeof mark.dates === "function" && mark.dates(iso) ? [{ mark }] : []
     );
     return [...(byDate.get(iso) ?? []), ...fits];
   };
@@ -172,6 +185,13 @@ function weekNumber(first: Date, weekStartsOn: number): number {
   const lead = (january.getUTCDay() - weekStartsOn + 7) % 7;
   const start = addDays(january, lead <= 3 ? -lead : 7 - lead);
   return Math.round((first.getTime() - start.getTime()) / 604_800_000) + 1;
+}
+
+/** The strength of a coloured day as a share of its tone, for the stylesheet. */
+function strengthOf(day: DayMark | undefined): CSSProperties | undefined {
+  if (day?.strength === undefined || day.mark.look !== "fill") return undefined;
+  const strength = Math.min(1, Math.max(0, day.strength));
+  return { ["--uir-calendar-day-strength" as string]: `${Math.round(10 + strength * 45)}%` };
 }
 
 const NO_MARKS: readonly CalendarMark[] = [];
@@ -546,7 +566,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
               const marked = marksOn(date);
               const painted = marked.find(
                 ({ mark }) => mark.look === "fill" || mark.look === "ring"
-              )?.mark;
+              );
               const dots = marked.filter(({ mark }) => (mark.look ?? "dot") === "dot");
               const meaning = marked.map(({ mark, note }) => note ?? mark.label);
               const content = renderDay?.(toISO(date));
@@ -575,8 +595,9 @@ export function CalendarPanel(props: CalendarPanelProps) {
                     data-today={sameDay(date, todayDate) ? "" : undefined}
                     data-outside={outside ? "" : undefined}
                     data-disabled={disabled ? "" : undefined}
-                    data-mark={painted?.look}
-                    data-tone={painted === undefined ? undefined : (painted.tone ?? "primary")}
+                    data-mark={painted?.mark.look}
+                    data-tone={painted === undefined ? undefined : (painted.mark.tone ?? "primary")}
+                    style={strengthOf(painted)}
                     onClick={() => pickDay(date)}
                     onKeyDown={(event) => onDayKey(event, date)}
                     onPointerEnter={onDayHover === undefined ? undefined : () => onDayHover(date)}

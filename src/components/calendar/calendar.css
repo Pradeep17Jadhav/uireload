@@ -173,6 +173,16 @@
     color: var(--uir-tone-on-soft);
   }
 
+  /* Up to a little over half of the tone, on which the text of the page can still be read. */
+  .uir-calendar__day[data-mark="fill"][style*="--uir-calendar-day-strength"] {
+    background-color: color-mix(
+      in oklab,
+      var(--uir-tone) var(--uir-calendar-day-strength),
+      var(--uir-surface-raised)
+    );
+    color: var(--uir-text);
+  }
+
   .uir-calendar__day[data-mark="ring"] {
     box-shadow: inset 0 0 0 var(--uir-border-width-medium) var(--uir-tone-border);
   }

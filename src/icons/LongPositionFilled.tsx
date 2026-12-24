@@ -8,6 +8,8 @@
 import { filledIcon } from "./_create-icon";
 
 export default filledIcon("LongPositionFilled", [
-  ["s", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"],
-  ["k", "M8 14L12 9L16 14"],
+  ["s", "M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2Z"],
+  ["k", "M4 15L20 15"],
+  ["k", "M12 11.8L12 6.4"],
+  ["k", "M9.4 9L12 6.4L14.6 9"],
 ]);

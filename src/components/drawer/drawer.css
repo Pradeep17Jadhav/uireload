@@ -243,6 +243,10 @@
     padding: var(--uir-drawer-pad);
   }
 
+  .uir-drawer[data-padding="none"] .uir-drawer__body {
+    padding: 0;
+  }
+
   .uir-drawer__footer {
     border-block-start: var(--uir-control-border-width) solid var(--uir-border);
     flex-shrink: 0;

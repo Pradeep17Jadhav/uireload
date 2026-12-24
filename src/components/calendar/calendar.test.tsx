@@ -282,3 +282,29 @@ describe("Calendar: a stay", () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 });
+
+describe("Calendar: strength of a mark", () => {
+  it("gives a filled day the share of its tone, within limits", () => {
+    render(
+      <Calendar
+        defaultValue="2026-03-20"
+        marks={[
+          {
+            label: "Profit",
+            look: "fill",
+            dates: [
+              { date: "2026-03-02", strength: 0 },
+              { date: "2026-03-03", strength: 4 },
+              "2026-03-04",
+            ],
+          },
+        ]}
+      />
+    );
+    const strength = (day: string): string =>
+      screen
+        .getByRole("button", { name: new RegExp(`\\b${day}\\b.*Profit`) })
+        .style.getPropertyValue("--uir-calendar-day-strength");
+    expect([strength("2"), strength("3"), strength("4")]).toEqual(["10%", "55%", ""]);
+  });
+});

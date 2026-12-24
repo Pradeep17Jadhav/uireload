@@ -82,6 +82,11 @@
     grid-template-columns: 1fr auto;
   }
 
+  /* Without a label in view, the value stays at the end of its row. */
+  .uir-slider__header:has(> .uir-visually-hidden) .uir-slider__readout {
+    grid-column: 2;
+  }
+
   .uir-slider__label {
     color: var(--uir-text);
     font-size: var(--uir-control-font-size-sm);
@@ -120,6 +125,12 @@
    */
   .uir-slider__rail {
     block-size: var(--uir-slider-thumb-size);
+    /*
+     * On the rail, because the rail is what the pointer is over: the drawn thumbs and the inputs let
+     * it through, so a cursor on either of them would never show. The rail also holds the pointer
+     * during a drag, which keeps the cursor when the hand leaves the slider.
+     */
+    cursor: pointer;
     display: block;
     inline-size: 100%;
     position: relative;
@@ -641,6 +652,10 @@
    */
   .uir-slider[data-disabled] {
     opacity: var(--uir-disabled-opacity);
+  }
+
+  .uir-slider[data-disabled],
+  .uir-slider[data-disabled] .uir-slider__rail {
     cursor: not-allowed;
   }
 

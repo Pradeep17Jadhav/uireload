@@ -86,6 +86,24 @@ export const ListsInLists: Story = {
 /** `recent` puts the last choices first, for as long as nothing is searched for. */
 export const Recent: Story = { args: { display: "inline", recent: ["new", "dark"] } };
 
+/** `actions` puts more to do with an item at the end of its row: a press, or the right arrow key and Enter. */
+export const RowActions: Story = {
+  args: {
+    display: "inline",
+    label: "Reports",
+    items: ["Sales", "Visitors", "Returns"].map((label, index) => ({
+      id: label,
+      label,
+      description: "Opens as it was left",
+      actions: ["Day", "Week", "Month"].map((view, at) => ({
+        id: view,
+        label: view,
+        current: index === 0 && at === 1,
+      })),
+    })),
+  },
+};
+
 /** `renderPreview` shows more about the highlighted item, where there is room for it. */
 export const Preview: Story = {
   args: {

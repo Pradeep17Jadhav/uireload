@@ -291,6 +291,7 @@ export const hi: Messages = {
   "commandPalette.move": "चलने के लिए",
   "commandPalette.choose": "चुनने के लिए",
   "commandPalette.goBack": "वापस जाने के लिए",
+  "commandPalette.actions": "पंक्ति के और विकल्पों के लिए",
   "sparkline.empty": "कोई मान नहीं",
   "sparkline.summary": "{first} से {last} तक, न्यूनतम {lowest}, अधिकतम {highest}",
   "errorBoundary.description": "यह हिस्सा नहीं दिखाया जा सका। बाकी पेज काम कर रहा है।",

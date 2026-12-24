@@ -25,7 +25,7 @@ A secondary component, built on `Tile`, `Text`, `TrendValue` and `Skeleton`.
 />
 ```
 
-- `items` is the figures in reading order. Each has a `value` and a `label`, and can have a `description`, a decorative `icon` and an `id`.
+- `items` is the figures in reading order. Each has a `value` and a `label`, and can have a `description`, a decorative `icon`, a `hint` that explains the label in a tooltip, and an `id`.
 - `layout` is `joined` (the default), one frame with a hairline between cells, or `plain`, with no frame, for a strip inside another surface.
 - `columns` defaults to the number of items, up to 4. The strip measures its own width, so it also falls back to two columns in a narrow sidebar on a wide screen. An odd last figure then takes a whole row.
 - `tone` colours the figures. The default, `neutral`, is the text colour.
@@ -77,6 +77,12 @@ Placeholders until the figures are there.
 
 <Canvas of={StatGroupStories.Loading} />
 
+### Cards
+
+`layout="cards"` makes a card of each figure, in up to six columns. A `hint` explains a figure in a tooltip on its label.
+
+<Canvas of={StatGroupStories.Cards} />
+
 ## Props
 
 <ArgTypes of={StatGroupStories} />
@@ -90,6 +96,7 @@ Every part has a stable class and a matching `classNames` key:
 - `item` — `.uir-stat-group__item`
 - `value` — `.uir-stat-group__value`
 - `label` — `.uir-stat-group__label`
+- `hint` — `.uir-stat-group__hint` — the label, when it has a tooltip
 - `description` — `.uir-stat-group__description`
 - `icon` — `.uir-stat-group__icon`
 - `trend` — `.uir-stat-group__trend`

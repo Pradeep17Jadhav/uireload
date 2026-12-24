@@ -23,6 +23,7 @@ import {
   idPart,
   isRenderable,
   markText,
+  readDirection,
   useControllableState,
   useDefaultProps,
   useSafeId,
@@ -31,7 +32,7 @@ import {
 import { Dialog, DialogContent } from "../dialog";
 import { Spinner } from "../spinner";
 import { flatten, rank, type Found } from "./search";
-import type { CommandItem, CommandPaletteProps } from "./command-palette.types";
+import type { CommandAction, CommandItem, CommandPaletteProps } from "./command-palette.types";
 
 /** The keys of a shortcut as this computer writes them. `null` until that is known. */
 function useKeys(shortcut: string | undefined): string[] | null {
@@ -167,10 +168,18 @@ function Body({
   const rows = sections.flatMap((section) => section.found);
   const enabled = rows.filter((row) => row.item.disabled !== true);
 
-  const [wanted, setWanted] = useState<string | null>(null);
+  const [wanted, setWantedItem] = useState<string | null>(null);
+  const [wantedAction, setWantedAction] = useState<string | null>(null);
+  const setWanted = (item: string | null, action: string | null = null): void => {
+    setWantedItem(item);
+    setWantedAction(action);
+  };
   const active = enabled.find((row) => row.item.id === wanted) ?? enabled[0];
   const activeId = active?.item.id;
-  const optionId = (item: CommandItem): string => `${id}-option-${idPart(item.id)}`;
+  const activeAction = active?.item.actions?.find((action) => action.id === wantedAction);
+  const hasActions = enabled.some((row) => (row.item.actions?.length ?? 0) > 0);
+  const optionId = (item: CommandItem, action?: CommandAction): string =>
+    `${id}-option-${idPart(item.id)}${action === undefined ? "" : `-action-${idPart(action.id)}`}`;
 
   /* Only for the keyboard: under the pointer the option is in view already. */
   const byKey = useRef(false);
@@ -178,7 +187,7 @@ function Body({
     if (!byKey.current) return;
     byKey.current = false;
     listRef.current?.querySelector("[data-active]")?.scrollIntoView?.({ block: "nearest" });
-  }, [activeId]);
+  }, [activeId, activeAction?.id]);
   useEffect(() => {
     if (listRef.current !== null) listRef.current.scrollTop = 0;
   }, [searched, path]);
@@ -227,6 +236,29 @@ function Body({
     onDone();
   };
 
+  const chooseAction = (
+    item: CommandItem,
+    action: CommandAction,
+    event: MouseEvent<HTMLElement>
+  ): void => {
+    action.onSelect?.();
+    onSelect?.(item, event, action);
+    if (item.keepOpen !== true) onDone();
+  };
+
+  /** Goes along a row, from the item to its actions. `false` leaves the key to the text. */
+  const moveAlong = (step: 1 | -1, input: HTMLInputElement): boolean => {
+    const actions = active?.item.actions ?? [];
+    if (active === undefined || actions.length === 0) return false;
+    const at = activeAction === undefined ? -1 : actions.indexOf(activeAction);
+    const atEnd = input.selectionStart === query.length && input.selectionEnd === query.length;
+    if (at === -1 && (step === -1 || !atEnd)) return false;
+    byKey.current = true;
+    const next = actions[Math.min(at + step, actions.length - 1)];
+    setWanted(active.item.id, next?.id ?? null);
+    return true;
+  };
+
   const move = (to: number): void => {
     if (enabled.length === 0) return;
     byKey.current = true;
@@ -242,7 +274,13 @@ function Body({
     else if (event.key === "PageUp") move(Math.max(at - 8, 0));
     else if (event.key === "Home" && event.ctrlKey) move(0);
     else if (event.key === "End" && event.ctrlKey) move(enabled.length - 1);
-    else if (event.key === "Enter") {
+    else if (
+      (event.key === "ArrowRight" || event.key === "ArrowLeft") &&
+      !(event.shiftKey || event.ctrlKey || event.metaKey || event.altKey)
+    ) {
+      const forward = readDirection(event.currentTarget) === "rtl" ? "ArrowLeft" : "ArrowRight";
+      if (!moveAlong(event.key === forward ? 1 : -1, event.currentTarget)) return;
+    } else if (event.key === "Enter") {
       /* A real click, so that a link goes where links go, with the keys that open a new tab. */
       listRef.current?.querySelector("[data-active]")?.dispatchEvent(
         new window.MouseEvent("click", {
@@ -261,9 +299,9 @@ function Body({
   const page = pages.at(-1);
   const renderOption = (found: Found): ReactNode => {
     const { item } = found;
-    const isActive = item.id === activeId;
+    const isActive = item.id === activeId && activeAction === undefined;
     const Element = item.href === undefined ? "div" : "a";
-    return (
+    const option = (
       <Element
         key={item.id}
         id={optionId(item)}
@@ -323,6 +361,42 @@ function Body({
         )}
       </Element>
     );
+    if (item.actions === undefined || item.actions.length === 0) return option;
+    /* An option cannot hold a button, so each action is an option too, next to its item. */
+    return (
+      <div key={item.id} role="none" className="uir-command-palette__row">
+        {option}
+        <div role="none" className="uir-command-palette__actions">
+          {item.actions.map((action) => {
+            const isActiveAction = item.id === activeId && action === activeAction;
+            return (
+              <div
+                key={action.id}
+                id={optionId(item, action)}
+                role="option"
+                aria-label={`${item.label}, ${action.label}`}
+                aria-selected={isActiveAction}
+                aria-current={action.current === true || undefined}
+                aria-disabled={item.disabled === true || undefined}
+                className={cx("uir-command-palette__action", classNames?.action)}
+                data-active={isActiveAction ? "" : undefined}
+                data-current={action.current === true ? "" : undefined}
+                data-disabled={item.disabled === true ? "" : undefined}
+                onPointerDown={(event) => event.preventDefault()}
+                onPointerMove={() => {
+                  if (item.disabled !== true && !isActiveAction) setWanted(item.id, action.id);
+                }}
+                onClick={(event) => {
+                  if (item.disabled !== true) chooseAction(item, action, event);
+                }}
+              >
+                {isRenderable(action.icon) ? action.icon : action.label}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
   };
 
   const preview = active === undefined ? undefined : renderPreview?.(active.item);
@@ -353,7 +427,9 @@ function Body({
           aria-autocomplete="list"
           aria-expanded="true"
           aria-controls={`${id}-list`}
-          aria-activedescendant={active === undefined ? undefined : optionId(active.item)}
+          aria-activedescendant={
+            active === undefined ? undefined : optionId(active.item, activeAction)
+          }
           autoComplete="off"
           autoCorrect="off"
           spellCheck={false}
@@ -428,6 +504,13 @@ function Body({
                 <kbd className="uir-command-palette__key">↵</kbd>
                 {t("commandPalette.choose")}
               </span>
+              {hasActions ? (
+                <span>
+                  <kbd className="uir-command-palette__key">←</kbd>
+                  <kbd className="uir-command-palette__key">→</kbd>
+                  {t("commandPalette.actions")}
+                </span>
+              ) : null}
               {path.length > 0 ? (
                 <span>
                   <kbd className="uir-command-palette__key">⌫</kbd>

@@ -165,6 +165,7 @@ export function Select(inProps: SelectProps) {
     loading = false,
     showSelectAll = false,
     helperText,
+    reserveHelperSpace = false,
     status: statusProp,
     size = "md",
     variant = "outline",
@@ -173,6 +174,7 @@ export function Select(inProps: SelectProps) {
     disabled = field?.disabled ?? false,
     required = field?.required ?? false,
     fullWidth = false,
+    floatingLabel = false,
     closeOnOutsidePress = true,
     closeOnSelect = !multiple,
     typeahead = true,
@@ -185,6 +187,8 @@ export function Select(inProps: SelectProps) {
     style,
     ref,
     onKeyDown,
+    onFocus,
+    onBlur,
     ...rest
   } = props;
   const t = useTranslator(messages);
@@ -199,6 +203,10 @@ export function Select(inProps: SelectProps) {
   const id = idProp ?? field?.id ?? generatedId;
 
   const flat = useMemo(() => flatten(options), [options]);
+  const indexByValue = useMemo(
+    () => new Map(flat.map((entry, index) => [entry.option.value, index])),
+    [flat]
+  );
 
   /*
    * One selection model for both modes: an array of values. Single selection is the array of
@@ -445,7 +453,7 @@ export function Select(inProps: SelectProps) {
     const option = listboxNode?.querySelectorAll<HTMLElement>(OPTION_SELECTOR)[activeIndex];
     option?.focus({ preventScroll: true });
     // Scrolls within the listbox's own scrollport, so the page does not move.
-    option?.scrollIntoView({ block: "nearest" });
+    option?.scrollIntoView?.({ block: "nearest" });
   }, [activeIndex, listboxNode, open]);
 
   /**
@@ -740,6 +748,25 @@ export function Select(inProps: SelectProps) {
     displayText = (flat[selectedIndex] as FlatOption).option.label;
   }
 
+  const inPopup = (node: EventTarget | null): boolean =>
+    node instanceof Element && node.closest(".uir-select__popover")?.id === `${id}-listbox`;
+
+  const labelElement = hasLabel ? (
+    <label
+      {...partProps("label", "uir-select__label", classNames, slotProps)}
+      id={labelId}
+      htmlFor={id}
+    >
+      {label}
+      {required ? (
+        <>
+          <span aria-hidden="true"> *</span>
+          <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
+        </>
+      ) : null}
+    </label>
+  ) : null;
+
   const maxHeight =
     menuMaxHeight === undefined
       ? undefined
@@ -759,26 +786,15 @@ export function Select(inProps: SelectProps) {
       data-disabled={disabled ? "" : undefined}
       data-required={required ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
+      data-floating-label={floatingLabel && hasLabel ? "" : undefined}
+      data-raised={floatingLabel && (open || !isEmpty) ? "" : undefined}
+      data-has-start-adornment={isRenderable(startAdornment) ? "" : undefined}
       data-empty={isEmpty ? "" : undefined}
       data-multiple={multiple ? "" : undefined}
       data-clearable={canClear ? "" : undefined}
       data-loading={loading ? "" : undefined}
     >
-      {hasLabel ? (
-        <label
-          {...partProps("label", "uir-select__label", classNames, slotProps)}
-          id={labelId}
-          htmlFor={id}
-        >
-          {label}
-          {required ? (
-            <>
-              <span aria-hidden="true"> *</span>
-              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-            </>
-          ) : null}
-        </label>
-      ) : null}
+      {floatingLabel ? null : labelElement}
 
       {/*
         A hidden input cannot be `required`, and neither can a button. This one can: it is empty while
@@ -819,6 +835,7 @@ export function Select(inProps: SelectProps) {
         text input this component does not have.
       */}
       <span className="uir-select__field">
+        {floatingLabel ? labelElement : null}
         <button
           {...rest}
           {...partProps("trigger", "uir-select__trigger", classNames, slotProps)}
@@ -840,6 +857,13 @@ export function Select(inProps: SelectProps) {
             rest.onClick as ((event: React.MouseEvent<HTMLButtonElement>) => void) | undefined
           )}
           onKeyDown={composeHandlers(onTriggerKeyDown, onKeyDown)}
+          // The list is part of the field, so moving into it and back is neither a blur nor a focus.
+          onFocus={(event) => {
+            if (!inPopup(event.relatedTarget)) onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            if (!inPopup(event.relatedTarget)) onBlur?.(event);
+          }}
         >
           {isRenderable(startAdornment) ? (
             <span className="uir-select__adornment uir-select__adornment--start" aria-hidden="true">
@@ -904,6 +928,12 @@ export function Select(inProps: SelectProps) {
         <div {...partProps("helper", "uir-select__helper", classNames, slotProps)} id={helperId}>
           {helper}
         </div>
+      ) : reserveHelperSpace ? (
+        <div
+          {...partProps("helper", "uir-select__helper", classNames, slotProps)}
+          data-reserved=""
+          aria-hidden="true"
+        />
       ) : null}
 
       {/*
@@ -984,7 +1014,8 @@ export function Select(inProps: SelectProps) {
             select(numberOf(option, flat));
           }}
         >
-          {options.map((item, itemIndex) => {
+          {/* Not while closed: a form draws again on every key, and a list of countries is long. */}
+          {(open ? options : []).map((item, itemIndex) => {
             if (isOptionGroup(item)) {
               const groupId = `${id}-group-${itemIndex}`;
               const groupName = announce(item.label, item.textValue);
@@ -1019,7 +1050,7 @@ export function Select(inProps: SelectProps) {
 
   /** One option. Declared inside the component so it closes over `flat` and `activeIndex`. */
   function renderOption(option: SelectOption) {
-    const index = flat.findIndex((entry) => entry.option.value === option.value);
+    const index = indexByValue.get(option.value);
     const isSelected = selectedValues.includes(option.value);
     const isActive = index === activeIndex;
 

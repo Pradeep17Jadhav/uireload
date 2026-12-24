@@ -498,3 +498,30 @@ export const AtPointer: Story = {
     );
   },
 };
+
+/** `align` lines the menu up with one edge of the button. With `backdrop="clear"` the press that closes it does nothing else. */
+export const AlignedWithABackdrop: Story = {
+  render: function Render() {
+    const anchor = useRef<HTMLButtonElement>(null);
+    const [open, setOpen] = useState(false);
+    return (
+      <div style={{ display: "flex", justifyContent: "flex-end", padding: "2rem" }}>
+        <Button ref={anchor} variant="outline" onClick={() => setOpen(true)}>
+          More
+        </Button>
+        <Menu
+          anchor={anchor}
+          open={open}
+          onOpenChange={setOpen}
+          align="end"
+          backdrop="clear"
+          label="More"
+          items={[
+            { id: "copy", label: "Copy the whole row", "aria-label": "Copy row 12" },
+            { id: "delete", label: "Delete", "data-testid": "delete" },
+          ]}
+        />
+      </div>
+    );
+  },
+};

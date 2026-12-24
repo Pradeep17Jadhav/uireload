@@ -77,6 +77,12 @@ export interface DateFieldOwnProps {
   label?: ReactNode | undefined;
   /** Help or error text under the control, announced with it. */
   helperText?: ReactNode | undefined;
+  /**
+   * Called when what is typed stops being a date that can be chosen, once the field is left or
+   * Enter is pressed, and again when that is over. `onValueChange` says nothing then, and the value stays
+   * what it was, so a form that saves it should wait. `text` is what stands in the field.
+   */
+  onInvalidChange?: ((invalid: boolean, text: string) => void) | undefined;
   /** Message for text that is not a date. Defaults to the localised "Enter a date as …". */
   invalidDateText?: ReactNode | undefined;
   /** The value failed validation: danger colors and `aria-invalid`. Put the reason in `helperText`. @default false */

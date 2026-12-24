@@ -55,24 +55,29 @@ type Story = StoryObj<typeof meta>;
  */
 const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
+    title: "Brands",
+    match:
+      /^(Android|Binance|Facebook|Figma|Google|Mastercard|Microsoft|Mistral|Netflix|Npm|Slack|Spotify|TradingView|XLogo|YouTube|GitHub|LinkedIn|Instagram|LeetCode|Telegram|Chrome|Currency(Bitcoin|Ethereum|Solana|Xrp|Bnb|Dogecoin|Cardano|Tron|Avalanche|Chainlink))$/,
+  },
+  {
     title: "Trading and charts",
     match:
-      /Chart|Analytics|Insights|AutoGraph|QueryStats|Trend|Fib|ParallelChannel|Position|^Ray$|Polyline|Line$|Crosshair|Watchlist|^Target$|Magnet|ShapeRectangle|^Indicator$|^Gauge$/,
+      /Chart|Analytics|Insights|AutoGraph|QueryStats|Trend|Fib|ParallelChannel|Position|^Ray$|Polyline|^(?!Edit).*Line$|Crosshair|Watchlist|^Target(Arrow)?$|^ChartFrame$|Magnet|ShapeRectangle|^Indicator$|^Gauge$/,
   },
   {
     title: "Finance and commerce",
     match:
-      /Money|Bank|Banknotes|Cash|Coin|Currency|CreditCard|Contactless|Wallet|PiggyBank|Percent|PriceChange|Receipt|Cart|ShoppingBag|Storefront|^Tag$|Gift|Ticket|Calculator|Diamond|Business|^Work|Handshake|Gavel|Subscriptions|Delivery|Truck|^Scales$|HandCoin/,
+      /Money|Bank|Banknotes|Cash|Coin|Currency|CreditCard|Contactless|Wallet|PiggyBank|Percent|PriceChange|Receipt|Cart|ShoppingBag|Storefront|^Tag$|Gift|Ticket|Calculator|Diamond|Business|^Work|Handshake|Gavel|Subscriptions|Delivery|Truck|^Scales$|HandCoin|^Ingots$|^OilBarrel$/,
   },
   {
     title: "Arrows and navigation",
     match:
-      /^Arrow|^Chevron|Page$|^Menu|^More(Horiz|Vert)$|^Home$|^Apps$|^Grid|Explore|^Return$|^Forward$|^Reply|Swap|CompareArrows|ExternalLink|Fullscreen|Full$|Log(in|out)|^Redo$|^Undo$|Refresh|^Sync$|^Repeat$|^Replay$|^Sort|DragHandle|Cursor|Pointer|^Sidebar/,
+      /^(Block)?Arrow|^Chevron|Page$|^Menu|^More(Horiz|Vert)$|^Home$|^Apps$|^Grid|Explore|^Return$|^Forward$|^Reply|Swap|CompareArrows|ExternalLink|Fullscreen|Full$|Log(in|out)|^Redo$|^Undo$|Refresh|^Sync$|^Repeat$|^Replay$|^Sort|DragHandle|Cursor|Pointer|^Sidebar/,
   },
   {
     title: "Actions and editing",
     match:
-      /^Add|^Remove|^Close$|^Check$|CheckDouble|Delete|^Edit|^Copy$|^Cut$|^Paste$|^Save$|Search|^Filter|^Tune$|Settings|Download|Upload|Share|Print|^Link|Attachment|Zoom|Crop|Eraser|Brush|^Pen$|^Format|^Text|Spellcheck|^Select$|Archive|Bookmark|PushPin|Visibility|^Lock|^Key$|Password|Fingerprint|^Block$|^Cancel$|Merge|Split|Build|Construction|Ruler|Palette|^Blur$|Contrast|CenterFocus/,
+      /^Add|^Remove|^Close$|^Check$|CheckDouble|Delete|^Edit|^Copy$|^Cut$|^Paste$|^Save$|Search|^Filter|^Tune$|Settings|Download|Upload|Share|Print|^Link(Off)?$|Attachment|Zoom|Crop|Eraser|Brush|^Pen$|^Format|^Text|Spellcheck|^Select$|Archive|Bookmark|PushPin|Visibility|^Lock|^Key$|Password|Fingerprint|^Block$|^Cancel$|Merge|Split|Build|Construction|Ruler|Palette|^Blur$|Contrast|CenterFocus/,
   },
   {
     title: "Status and feedback",
@@ -82,7 +87,7 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Files and data",
     match:
-      /File|Folder|Article|^Book|Journal|^Note$|Drafts|Inbox|Database|^Data|^Dns$|^Table$|Schema|^Code|Terminal|Webhook|Functions|Cloud|SdCard|^Usb$|^Image$|Layers|^View|^Row|^Column|ListTree|^Diff$|^Stamp$|Newspaper|Checklist|FactCheck|Dashboard|^Lan$|Copyright|QrCode|Barcode/,
+      /File|Folder|Article|^Book|Journal|^Note$|Drafts|Inbox|Database|^Data|^Dns$|^Table$|Schema|^Code|Terminal|Webhook|Functions|Cloud|SdCard|^Usb$|^Image$|Layers|^View|^Row|^Column|ListTree|^Diff$|^Stamp$|Newspaper|Checklist|FactCheck|Dashboard|^Layout$|^Lan$|Copyright|QrCode|Barcode/,
   },
   {
     title: "Communication and people",
@@ -92,7 +97,7 @@ const CATEGORIES: ReadonlyArray<{ title: string; match: RegExp }> = [
   {
     title: "Media and devices",
     match:
-      /^Play(Circle)?$|^Pause$|^Stop$|^Skip|^Step|^Fast|Music|Album|Movie|^Video$|Camera|^Mic|^Mute$|Volume|Headphones|^Tv$|^Cast$|ScreenShare|Computer|Laptop|Smartphone|Devices|Keyboard|Mouse|Battery|Bluetooth|Wifi|^Power$|Bolt|Vibration|Robot|AISparkle|^Chrome$|^UIReloadLogo$/,
+      /^Play(Circle)?$|^Pause$|^Stop$|^Skip|^Step|^Fast|Music|Album|Movie|^Video$|Camera|^Mic|^Mute$|Volume|Headphones|^Tv$|^Cast$|ScreenShare|Computer|Laptop|Smartphone|Devices|Keyboard|Mouse|Battery|Bluetooth|Wifi|^Power$|Bolt|Vibration|Robot|Sparkle$|^UIReloadLogo$/,
   },
 ];
 
@@ -250,6 +255,7 @@ const shelf = (title: string): Story => ({
   ),
 });
 
+export const Brands = shelf("Brands");
 export const TradingAndCharts = shelf("Trading and charts");
 export const FinanceAndCommerce = shelf("Finance and commerce");
 export const ArrowsAndNavigation = shelf("Arrows and navigation");

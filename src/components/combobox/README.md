@@ -41,19 +41,21 @@ is composed from `Popover`, non-modal and without autofocus. Provenance is recor
 | `getOptionKey`                                                       | `(option) => string`               | `option.value`     | Used for React keys and equality.                                                                                |
 | `getOptionDisabled`                                                  | `(option) => boolean`              | `option.disabled`  |                                                                                                                  |
 | `isOptionEqualToValue`                                               | `(option, value) => boolean`       | key equality       |                                                                                                                  |
-| `filterOptions`                                                      | `(options, text) => T[]`           | contains           | Case- and accent-insensitive; matches `description` too.                                                         |
+| `filterOptions`                                                      | `(options, text) => T[]`, `false`  | contains           | Case- and accent-insensitive; matches `description` too. `false` shows the options as they come.                 |
 | `renderOption`                                                       | `(option, state) => ReactNode`     | label              | state: `selected`, `active`, `disabled`, `inputValue`.                                                           |
 | `highlightMatches`                                                   | `boolean`                          | `false`            | Marks the letters that were typed in each option.                                                                |
 | `allowCustomValue`                                                   | `boolean`                          | `false`            | Keep typed text on blur.                                                                                         |
 | `loading`                                                            | `boolean`                          | `false`            | Shows `loadingText`.                                                                                             |
-| `noOptionsText` / `loadingText`                                      | `ReactNode`                        | localised          |                                                                                                                  |
+| `noOptionsText` / `loadingText`                                      | `ReactNode`                        | localised          | An empty list does not open with `noOptionsText={null}`.                                                         |
 | `clearable`                                                          | `boolean`                          | `true`             | Clear button; `Escape` on a closed list clears.                                                                  |
 | `openOnFocus`                                                        | `boolean`                          | `false`            |                                                                                                                  |
 | `autoHighlight`                                                      | `boolean`                          | `true`             | Typing highlights the first match, so `Enter` picks it.                                                          |
 | `label`, `helperText`, `invalid`, `required`, `disabled`, `readOnly` |                                    |                    | Read from an enclosing `FormField` when unset.                                                                   |
+| `reserveHelperSpace`                                                 | `boolean`                          | `false`            | Keeps the helper row's height with no `helperText`.                                                              |
 | `status`                                                             | `"warning" \| "success" \| "info"` | —                  | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
 | `size`                                                               | `"sm" \| "md" \| "lg"`             | `"md"`             |                                                                                                                  |
 | `fullWidth`                                                          | `boolean`                          | `false`            |                                                                                                                  |
+| `floatingLabel`                                                      | `boolean`                          | `false`            | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                              |
 | `startAdornment`                                                     | `ReactNode`                        | —                  | Decorative, `aria-hidden`.                                                                                       |
 | `menuMaxHeight`                                                      | `number \| string`                 | `min(60vh, 18rem)` |                                                                                                                  |
 | `popupClassName`                                                     | `string`                           | —                  |                                                                                                                  |
@@ -79,12 +81,13 @@ submits the chosen option's key (from `getOptionKey`), or with `allowCustomValue
 
 ```
 .uir-combobox                     data-size, data-open, data-invalid, data-status, data-disabled,
-                                  data-full-width, data-loading
+                                  data-full-width, data-loading, data-floating-label, data-raised (the
+                                  label is on the edge), data-has-start-adornment
 .uir-combobox__label
 .uir-combobox__control            the box; focus ring via :focus-within
 .uir-combobox__input              role="combobox"
 .uir-combobox__clear / __toggle   buttons, out of the tab order
-.uir-combobox__helper
+.uir-combobox__helper             data-reserved: an empty row that keeps its height
 .uir-combobox__popover            the Popover surface
 .uir-combobox__listbox            role="listbox"
 .uir-combobox__option             role="option"; data-active, data-selected, data-disabled

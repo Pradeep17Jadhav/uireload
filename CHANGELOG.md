@@ -7,6 +7,78 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **Icons for apps with markets, charts and money, which makes 786 modules with the logos below:**
+  - `GitHub`, `LinkedIn` and `Instagram`, filled and outlined, and `LeetCode`: links to a profile. They are drawn in
+    the style of the set, and are not the official logos.
+  - `Sparkle`, filled and outlined: one star with four points, for a highlight. `AISparkle` stays the one for AI.
+  - `Layout`, filled and outlined: a page with a header and a sidebar.
+  - `MenuAlignEnd`: a menu button whose last line is shorter and lines up at the end.
+  - Coins, in the style of the set and not the official logos: `CurrencyEthereum`, `CurrencySolana`, `CurrencyXrp`,
+    `CurrencyBnb`, `CurrencyDogecoin`, `CurrencyCardano`, `CurrencyTron`, `CurrencyAvalanche` and `CurrencyChainlink`.
+  - Commodities: `Ingots`, `OilBarrel`, `Flame`, `Corn` and `Wheat`.
+  - Charts and layout: `ChartFrame`, `TargetArrow`, `Columns`, `EditLine`, `ArrowLeftRight`, `BlockArrowUp` and
+    `BlockArrowDown`.
+  - `Telegram`, filled and outlined.
+- **Logos:** `Android`, `Binance`, `Facebook`, `Figma`, `Google`, `Mastercard`, `Microsoft`, `Mistral`, `Netflix`, `Npm`, `Slack`, `Spotify`, `TradingView`, `XLogo`, `YouTube`, in one
+  color. `Microsoft` serves for Windows too. The logos belong to their owners; see the
+  [notice](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/brand-logos.md), which also lists those that are missing.
+- The type `Shape` can be imported from `uireload`, beside `Tone`, `Variant` and `Size`. The README has a short section on
+  using these types and lists.
+
+- **Lists over the page:** `Menu` has `align`, and `Menu` and `Popover` have a `backdrop` that takes the press which
+  closes them, so it does not reach what is below. `Popover` opens at a point with `anchorPosition`. Items of a `Menu`
+  take `aria-label` and `data-*`.
+- `padding="none"` on `Dialog`, `Drawer` and `Popover`, for a list or a table that goes up to the edge.
+- `onInvalidChange` on `DateField`, `TimeField` and `DateTimeField` tells a form that the typed text cannot be used.
+- `floatingLabel` on `Select` and `Combobox`: the label rests in the box, as in an outlined `Textbox`.
+- `reserveHelperSpace` on `Select` and `Combobox`, as `Textbox` has: a message does not push the form down.
+- `Combobox` with `filterOptions={false}` shows the options as they come, and with `noOptionsText={null}` an empty list
+  does not open.
+- `Slider` takes a plain number, and then answers with one. `hideLabel` leaves its label to screen readers.
+- `PageHeader` has an `eyebrow`. The tabs of `TabBar` and the rows of `DataTable` take `data-*` attributes.
+- **`uireload/tones.css`**, an optional stylesheet that works out the other colours of a tone from `--uir-<tone>`.
+- `CalendarHeatmap` sets months apart with `splitMonths`, and adds each one up with `showMonthTotals`.
+- A date in the `marks` of `Calendar` can have a `strength`, for a paler or stronger colour.
+- `StatGroup` with `layout="cards"`, up to six `columns`, and a `hint` for a figure.
+- An item of `BottomNav` with `onSelect` is an action, such as "More" that opens a `Drawer`.
+- An item of `CommandPalette` has `actions` at the end of its row, for the keyboard too: the right arrow key and Enter.
+- The type `OmitProps`, for a component of yours around one of ours.
+- **Next.js:** `uireload/components/<name>` can be imported straight into a server component.
+
+### Changed
+
+- **`Tooltip` around a button, a link or another control belongs to that control.** The description or the name is on
+  the control, the extra tab stop is gone, and the wrapper has no box of its own, so it does not disturb a flex row. With a
+  `className`, a `style` or a `ref` the wrapper keeps its box. Around text or a disabled control nothing changes.
+- The pointer is a hand over the rail of a `Slider`, a closed hand while something is dragged, and the sign for "not
+  allowed" over a disabled field, wherever the pointer is on it.
+
+- **Chart drawing tools are redrawn.** `TrendLine`, `Ray`, `ExtendedLine`, `HorizontalLine`, `VerticalLine`, `CrossLine`,
+  `ParallelChannel`, `ShapeRectangle`, `Polyline` and `FibRetracement` have an open ring at each point that can be
+  dragged, and `Ray` and `ExtendedLine` have arrows where they go on. `LongPosition` and `ShortPosition` show the two
+  zones around the entry. The names are the same.
+- `Spa` is a lotus, `SportsSoccer` keeps its pattern when it is filled, and `Egg` has a highlight.
+- **Four familiar names in the lookup table lead to a closer icon:** `Description` to `FileText`, `MenuBook` and
+  `AutoStories` to `BookOpen`, `Theaters` to `Movie`, and `Telegram` to `Telegram`. Your imports do not change.
+
+### Fixed
+
+- A press outside a list that is open in a `Dialog` or a `Drawer` closes the list only, and not the dialog too.
+- `Dialog` with `initialFocus="container"` leaves the focus on a field in it that has `autoFocus`.
+- `Select` calls `onBlur` when the focus leaves the field and its list, and not when the list opens.
+- `Select` opens where the browser has no `scrollIntoView`, as in some test environments.
+- `Select`, `Combobox` and `MultiCombobox` do not draw their options while they are closed. A form with a long list, such as the countries,
+  answers faster to every key.
+- `Tile` keeps the `aria-busy` it is given.
+- **A field that the browser fills in**, such as a saved user name or password, has one colour over the whole box, with its
+  corners, icons and buttons. Before, a smaller rectangle was painted inside. A floating label moves up for it too, also right
+  after a reload, when Chrome does not give the page the value yet. The
+  colour is `--uir-autofill`.
+- `Textbox` as `outlined`, `filled` or `regular` shows its placeholder when it has no label. Before, it was hidden until
+  the field had focus.
+
 ## [0.8.2] - 2026-12-24
 
 0.8.2 gives the components you already use more to choose from. Everything new is optional, and nothing changes until you

@@ -18,11 +18,16 @@
     display: none;
   }
 
-  .uir-stat-group.uir-tile[data-layout="plain"] {
+  .uir-stat-group.uir-tile:is([data-layout="plain"], [data-layout="cards"]) {
     background-color: transparent;
     border-width: 0;
     border-radius: 0;
     overflow: visible;
+  }
+
+  /* The cards stand on the page, and have the shadow themselves. */
+  .uir-stat-group.uir-tile[data-layout="cards"] {
+    box-shadow: none;
   }
 
   .uir-stat-group.uir-tile[data-size="sm"] {
@@ -49,6 +54,14 @@
     --_columns: 4;
   }
 
+  .uir-stat-group[data-columns="5"] {
+    --_columns: 5;
+  }
+
+  .uir-stat-group[data-columns="6"] {
+    --_columns: 6;
+  }
+
   .uir-stat-group__list {
     box-sizing: border-box;
     display: grid;
@@ -57,8 +70,8 @@
     margin: 0;
   }
 
-  .uir-stat-group[data-layout="plain"] .uir-stat-group__list {
-    gap: var(--uir-space-16);
+  .uir-stat-group:is([data-layout="plain"], [data-layout="cards"]) .uir-stat-group__list {
+    gap: var(--uir-stat-group-gap, var(--uir-space-16));
   }
 
   .uir-stat-group__item {
@@ -79,6 +92,27 @@
   .uir-stat-group[data-layout="plain"] .uir-stat-group__item {
     outline-style: none;
     padding: 0;
+  }
+
+  .uir-stat-group[data-layout="cards"] .uir-stat-group__item {
+    background-color: var(--uir-surface-raised);
+    border: var(--uir-border-width) solid var(--uir-stat-group-divider, var(--uir-border));
+    border-radius: var(--uir-radius-lg);
+    outline-style: none;
+  }
+
+  .uir-stat-group[data-layout="cards"][data-elevation="raised"] .uir-stat-group__item {
+    box-shadow: var(--uir-shadow-sm);
+  }
+
+  .uir-stat-group[data-layout="cards"][data-elevation="floating"] .uir-stat-group__item {
+    box-shadow: var(--uir-shadow-lg);
+  }
+
+  .uir-stat-group__hint {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--uir-border-strong);
+    text-underline-offset: var(--uir-underline-offset);
   }
 
   .uir-stat-group[data-align="center"] .uir-stat-group__item {
@@ -142,6 +176,12 @@
     font-size: var(--uir-font-size-xs);
     line-height: var(--uir-line-height-snug);
     text-align: inherit;
+  }
+
+  @container (max-width: 899px) {
+    .uir-stat-group:is([data-columns="5"], [data-columns="6"]) .uir-stat-group__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   /* Narrow: two columns, and an odd last cell takes the row it would leave half empty. */

@@ -17,6 +17,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
+  FOCUSABLE_SELECTOR,
   composeHandlers,
   composeRefs,
   computeOverlayPosition,
@@ -59,6 +60,32 @@ function toOverlay(placement: TooltipPlacement): OverlayPlacement {
   }
 }
 
+const CONTROL_SELECTOR = `${FOCUSABLE_SELECTOR},[tabindex]:not([aria-hidden="true"])`;
+
+/**
+ * The control that is the whole content of the trigger, or `null`.
+ *
+ * Read from the page and not from the React child, which may be a component of any kind. A disabled
+ * button is not one: it cannot have focus, and why it is off is often what the tooltip says.
+ */
+function controlIn(trigger: HTMLElement | null): HTMLElement | null {
+  if (trigger?.childNodes.length !== 1) return null;
+  const child = trigger.firstElementChild;
+  return child instanceof HTMLElement && child.matches(CONTROL_SELECTOR) ? child : null;
+}
+
+/** Adds an id to `aria-describedby`, next to what is there, and returns how to take it out again. */
+function addDescription(element: HTMLElement, id: string): () => void {
+  const ids = (): string[] =>
+    (element.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+  if (!ids().includes(id)) element.setAttribute("aria-describedby", [...ids(), id].join(" "));
+  return () => {
+    const rest = ids().filter((other) => other !== id);
+    if (rest.length === 0) element.removeAttribute("aria-describedby");
+    else element.setAttribute("aria-describedby", rest.join(" "));
+  };
+}
+
 /**
  * A few words that appear when the user hovers over or focuses something.
  *
@@ -67,8 +94,9 @@ function toOverlay(placement: TooltipPlacement): OverlayPlacement {
  * **Use instead:** `Popover` for links, buttons or longer content. Never put information there
  * that the user must have.
  *
- * **Note:** `children` is the thing being described and `label` is the tooltip's text. The
- * trigger is wrapped in a focusable `<span>`, so it suits plain text better than a control.
+ * **Note:** `children` is the thing being described and `label` is the tooltip's text. Around a
+ * control, such as a button, the tooltip belongs to the control itself. Around anything else, the
+ * `<span>` that holds it can be focused, so that the keyboard gets there too.
  *
  * @example
  * ```tsx
@@ -118,6 +146,9 @@ export function Tooltip(inProps: TooltipProps) {
 
   const baseId = useId();
   const triggerRef = useRef<HTMLSpanElement>(null);
+  /** What the surface is placed against: the control, or the trigger around anything else. */
+  const anchorRef = useRef<HTMLElement | null>(null);
+  const [control, setControl] = useState<HTMLElement | null>(null);
   const surfaceRef = useRef<HTMLDivElement>(null);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -197,6 +228,34 @@ export function Tooltip(inProps: TooltipProps) {
   /** Whether the pointer is on the tooltip itself, which keeps it open when the trigger loses focus. */
   const onSurface = useRef(false);
 
+  /* ---- The control --------------------------------------------------- */
+
+  /*
+   * After every render, because the child can be another one, or be switched off, on any of them. The
+   * trigger starts as it is around plain text, on the server too, and gives way before the first paint.
+   */
+  useIsomorphicLayoutEffect(() => {
+    const next = controlIn(triggerRef.current);
+    anchorRef.current = next ?? triggerRef.current;
+    if (next !== control) setControl(next);
+  });
+
+  const hasLabel = isRenderable(label);
+  const tooltipId = `${baseId}-tooltip`;
+  const name = describe === "label" && typeof label === "string" ? label : undefined;
+
+  /* On the element, since the props of the child are not ours to change. What it has already stays. */
+  useEffect(() => {
+    if (control === null || !open || !hasLabel || describe !== "tooltip") return;
+    return addDescription(control, tooltipId);
+  }, [control, describe, hasLabel, open, tooltipId]);
+
+  useEffect(() => {
+    if (control === null || name === undefined || control.hasAttribute("aria-label")) return;
+    control.setAttribute("aria-label", name);
+    return () => control.removeAttribute("aria-label");
+  }, [control, name]);
+
   /* ---- Position ------------------------------------------------------ */
 
   /**
@@ -213,7 +272,7 @@ export function Tooltip(inProps: TooltipProps) {
    * rendered as a static block at the end of `<body>`: correct role, correct content, wrong place.
    */
   const measure = useCallback((): void => {
-    const trigger = triggerRef.current;
+    const trigger = anchorRef.current ?? triggerRef.current;
     const surface = surfaceRef.current;
     if (trigger === null || surface === null) return;
 
@@ -292,10 +351,7 @@ export function Tooltip(inProps: TooltipProps) {
    * A tooltip is positioned once on open and then belongs to the viewport, so a scroll moves it away
    * from the thing it describes, and a longer label would run past the edge it was measured against.
    */
-  useRepositionOnChange([triggerRef, surfaceRef], open, measure);
-
-  const hasLabel = isRenderable(label);
-  const tooltipId = `${baseId}-tooltip`;
+  useRepositionOnChange([anchorRef, surfaceRef], open, measure);
 
   return (
     <>
@@ -316,7 +372,17 @@ export function Tooltip(inProps: TooltipProps) {
         ref={composeRefs<HTMLSpanElement>(triggerRef, ref)}
         className={cx("uir-tooltip-trigger", className)}
         style={style}
-        tabIndex={0}
+        // A control has a tab stop of its own, and a second one on the span around it would be empty.
+        tabIndex={control === null ? 0 : undefined}
+        /*
+         * Without a box of its own, the span leaves the control where it would be without a tooltip: in
+         * a flex row, in a grid, at full width. It keeps its box for a caller who styles or measures it.
+         */
+        data-bare={
+          control !== null && className === undefined && style === undefined && ref == null
+            ? ""
+            : undefined
+        }
         /*
          * `aria-describedby` while `aria-label` when the tooltip *is* the name.
          *
@@ -328,8 +394,10 @@ export function Tooltip(inProps: TooltipProps) {
          * `describedby` is only set when open: a description that points at an absent element is an
          * invalid reference, and every reader handles a stale one by saying nothing at all.
          */
-        aria-describedby={describe === "tooltip" && open ? tooltipId : undefined}
-        aria-label={describe === "label" && typeof label === "string" ? label : undefined}
+        aria-describedby={
+          control === null && describe === "tooltip" && open ? tooltipId : undefined
+        }
+        aria-label={control === null ? name : undefined}
         data-open={open ? "" : undefined}
         /*
          * Touch is told apart by `pointerType`. A tap fires enter, down, up and leave in one burst,

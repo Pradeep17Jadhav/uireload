@@ -16,7 +16,7 @@
  *
  * ## Output
  *
- * `dist/baseline.css`, from `src/baseline.css`, and one self-contained `dist/index.css`:
+ * `dist/baseline.css` and `dist/tones.css`, each from one file, and one self-contained `dist/index.css`:
  *
  *   1. `@layer` order declaration. Must come first, or later layers win over it.
  *   2. `src/theme/tokens.css`
@@ -129,12 +129,13 @@ function main() {
   mkdirSync(DIST, { recursive: true });
   writeFileSync(join(DIST, "index.css"), output, "utf8");
 
-  /* The optional page baseline is one file with no imports, so there is nothing to assemble. */
-  writeFileSync(
-    join(DIST, "baseline.css"),
-    compact(readFileSync(join(SRC, "baseline.css"), "utf8")),
-    "utf8"
-  );
+  /* The optional stylesheets are one file each with no imports, so there is nothing to assemble. */
+  for (const [name, source] of [
+    ["baseline.css", join(SRC, "baseline.css")],
+    ["tones.css", join(SRC, "theme", "tones.css")],
+  ]) {
+    writeFileSync(join(DIST, name), compact(readFileSync(source, "utf8")), "utf8");
+  }
 
   const kib = (Buffer.byteLength(output) / 1024).toFixed(2);
   console.log(

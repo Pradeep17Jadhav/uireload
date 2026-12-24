@@ -13,24 +13,26 @@ recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                  | Type                            | Default    | Notes                                                                                                 |
-| --------------------- | ------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
-| `items`               | `readonly MenuEntry[]`          | —          | Required.                                                                                             |
-| `anchor`              | `Element \| RefObject<Element>` | —          | Required (may be `null` with `anchorPosition`). Also the focus-return target.                         |
-| `anchorPosition`      | `{ x: number; y: number }`      | —          | Open at a viewport point, for context menus.                                                          |
-| `open`                | `boolean`                       | —          | `undefined` means uncontrolled.                                                                       |
-| `defaultOpen`         | `boolean`                       | `false`    |                                                                                                       |
-| `onOpenChange`        | `(open: boolean) => void`       | —          |                                                                                                       |
-| `onAction`            | `(id: string) => void`          | —          |                                                                                                       |
-| `label`               | `string`                        | `"Menu"`   | The menu's accessible name.                                                                           |
-| `initialFocus`        | `"first" \| "last"`             | `"first"`  | Which row is focused on open.                                                                         |
-| `placement`           | `MenuPlacement`                 | `"bottom"` | Logical sides.                                                                                        |
-| `offset`              | `number`                        | `4`        | Pixels from the anchor.                                                                               |
-| `closeOnEscape`       | `boolean`                       | `true`     |                                                                                                       |
-| `closeOnOutsidePress` | `boolean`                       | `true`     |                                                                                                       |
-| `className`           | `string`                        | —          |                                                                                                       |
-| `ref`                 | `Ref<HTMLDivElement>`           | —          |                                                                                                       |
-| `messages`            | `Messages`                      | —          | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop                  | Type                            | Default    | Notes                                                                                                   |
+| --------------------- | ------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| `items`               | `readonly MenuEntry[]`          | —          | Required.                                                                                               |
+| `anchor`              | `Element \| RefObject<Element>` | —          | Required (may be `null` with `anchorPosition`). Also the focus-return target.                           |
+| `anchorPosition`      | `{ x: number; y: number }`      | —          | Open at a viewport point, for context menus.                                                            |
+| `open`                | `boolean`                       | —          | `undefined` means uncontrolled.                                                                         |
+| `defaultOpen`         | `boolean`                       | `false`    |                                                                                                         |
+| `onOpenChange`        | `(open: boolean) => void`       | —          |                                                                                                         |
+| `onAction`            | `(id: string) => void`          | —          |                                                                                                         |
+| `label`               | `string`                        | `"Menu"`   | The menu's accessible name.                                                                             |
+| `initialFocus`        | `"first" \| "last"`             | `"first"`  | Which row is focused on open.                                                                           |
+| `placement`           | `MenuPlacement`                 | `"bottom"` | Logical sides.                                                                                          |
+| `align`               | `"start" \| "center" \| "end"`  | `"center"` | Which edge of the anchor the menu lines up with.                                                        |
+| `backdrop`            | `"clear"`                       | —          | A layer that is not seen and takes the press which closes the menu, so it does not reach what is below. |
+| `offset`              | `number`                        | `4`        | Pixels from the anchor.                                                                                 |
+| `closeOnEscape`       | `boolean`                       | `true`     |                                                                                                         |
+| `closeOnOutsidePress` | `boolean`                       | `true`     |                                                                                                         |
+| `className`           | `string`                        | —          |                                                                                                         |
+| `ref`                 | `Ref<HTMLDivElement>`           | —          |                                                                                                         |
+| `messages`            | `Messages`                      | —          | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.   |
 
 `MenuItem` is `{ id, label, role?, checked?, disabled?, icon?, description?, closeOnSelect?, items?, onSelect? }`.
 A separator is `{ type: "separator" }`.
@@ -210,6 +212,7 @@ of it, so the library's own rules still apply and yours win by coming later or b
 | `classNames` key | Stable class             |
 | ---------------- | ------------------------ |
 | `root`           | `.uir-menu`              |
+| `backdrop`       | `.uir-menu__backdrop`    |
 | `check`          | `.uir-menu__check`       |
 | `chevron`        | `.uir-menu__chevron`     |
 | `description`    | `.uir-menu__description` |

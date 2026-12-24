@@ -75,3 +75,8 @@ export const HighContrast: Story = {
   args: { days: RESULTS, scale: "diverging" },
   globals: { scheme: "high-contrast" },
 };
+
+/** `showMonthTotals` sets the months apart and writes under each name what its days add up to. `splitMonths` alone only sets them apart. */
+export const MonthTotals: Story = {
+  args: { label: "Profit", scale: "diverging", days: RESULTS, showMonthTotals: true },
+};

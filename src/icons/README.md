@@ -31,11 +31,20 @@ halves.
 ## Browsing the set
 
 The **Icons** page in Storybook lists every icon, with search. Click one to copy its import line. Each
-category also has its own story, which opens faster than the whole set: Trading and charts, Finance
+category also has its own story, which opens faster than the whole set: Brands, Trading and charts, Finance
 and commerce, Arrows and navigation, Actions and editing, Status and feedback, Files and data,
 Communication and people, Media and devices, and Places and life. The Sizes, AccessibleNames, Large
 and Schemes stories show the size ladder, labelling, a large preview and every colour scheme.
 Categories are a browsing aid only; every icon is imported the same way, from `uireload/icons/<Name>`.
+
+## Logos of other companies
+
+`Android`, `Binance`, `Facebook`, `Figma`, `Google`, `Mastercard`, `Microsoft`, `Mistral`, `Netflix`, `Npm`, `Slack`, `Spotify`, `TradingView`, `XLogo`, `YouTube` are the logos of those companies, in one solid form and in `currentColor`. `GitHub`, `LinkedIn`,
+`Instagram`, `LeetCode`, `Telegram`, `Chrome` and the coins are drawn in the style of the set, and are not the
+official logos.
+
+The names and logos belong to their owners. UIReload is not connected with these companies, and they do not endorse it. The MIT license covers our code and gives no right to a trademark, so follow the brand guidelines of the owner when you show a logo. If you own one and want it changed or removed, [open an issue](https://github.com/Pradeep17Jadhav/uireload/issues). Which logos are here, how they were made and which are missing:
+[`docs/brand-logos.md`](../../docs/brand-logos.md).
 
 ## One drawing, two forms
 
@@ -208,6 +217,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `AddCircleOutline` | `AddCircleFilled` / `AddCircleOutlined` |
 | `AddShoppingCart` | `CartAddFilled` / `CartAddOutlined` |
 | `Adjust` | `Target` |
+| `AdsClick` | `TargetArrow` |
 | `Agriculture` | `TruckFilled` / `TruckOutlined` |
 | `AirlineSeatReclineNormal` | `SeatFilled` / `SeatOutlined` |
 | `AirplanemodeActive` | `FlightFilled` / `FlightOutlined` |
@@ -242,7 +252,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `AutoFixOff` | `EraserFilled` / `EraserOutlined` |
 | `AutoGraph` | `AutoGraph` |
 | `Autorenew` | `Sync` |
-| `AutoStories` | `BookFilled` / `BookOutlined` |
+| `AutoStories` | `BookOpenFilled` / `BookOpenOutlined` |
 | `AvTimer` | `TimerFilled` / `TimerOutlined` |
 | `Backup` | `CloudUploadFilled` / `CloudUploadOutlined` |
 | `Badge` | `IdCardFilled` / `IdCardOutlined` |
@@ -266,6 +276,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Bookmark` | `BookmarkFilled` / `BookmarkOutlined` |
 | `BookmarkAdd` | `BookmarkAddFilled` / `BookmarkAddOutlined` |
 | `BookmarkBorder` | `BookmarkFilled` / `BookmarkOutlined` |
+| `BorderColor` | `EditLineFilled` / `EditLineOutlined` |
 | `BreakfastDining` | `BreadFilled` / `BreadOutlined` |
 | `Brightness7` | `SunFilled` / `SunOutlined` |
 | `BrightnessMedium` | `Contrast` |
@@ -378,7 +389,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `DensityLarge` | `RowHeight` |
 | `DensityMedium` | `RowHeight` |
 | `DensitySmall` | `RowHeight` |
-| `Description` | `FileFilled` / `FileOutlined` |
+| `Description` | `FileTextFilled` / `FileTextOutlined` |
 | `DesktopWindows` | `ComputerFilled` / `ComputerOutlined` |
 | `DeviceHub` | `LanFilled` / `LanOutlined` |
 | `Devices` | `DevicesFilled` / `DevicesOutlined` |
@@ -459,6 +470,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `FirstPage` | `FirstPage` |
 | `FitnessCenter` | `DumbbellFilled` / `DumbbellOutlined` |
 | `Flag` | `FlagFilled` / `FlagOutlined` |
+| `Flare` | `SparkleFilled` / `SparkleOutlined` |
 | `FlashOn` | `BoltFilled` / `BoltOutlined` |
 | `Flight` | `FlightFilled` / `FlightOutlined` |
 | `Folder` | `FolderFilled` / `FolderOutlined` |
@@ -484,11 +496,13 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Gavel` | `GavelFilled` / `GavelOutlined` |
 | `Gesture` | `PenFilled` / `PenOutlined` |
 | `GetApp` | `Download` |
+| `GitHub` | `GitHubFilled` / `GitHubOutlined` |
 | `GppGood` | `VerifiedUserFilled` / `VerifiedUserOutlined` |
 | `GppMaybe` | `ReportFilled` / `ReportOutlined` |
 | `GpsFixed` | `Target` |
 | `GpsNotFixed` | `Crosshair` |
 | `Grade` | `StarFilled` / `StarOutlined` |
+| `Grass` | `WheatFilled` / `WheatOutlined` |
 | `Grid3x3` | `Grid` |
 | `Grid4x4` | `HeatmapChartFilled` / `HeatmapChartOutlined` |
 | `GridOn` | `Grid` |
@@ -532,6 +546,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `InsertLink` | `Link` |
 | `InsertPhoto` | `ImageFilled` / `ImageOutlined` |
 | `Insights` | `InsightsFilled` / `InsightsOutlined` |
+| `Instagram` | `InstagramFilled` / `InstagramOutlined` |
 | `Inventory` | `FactCheckFilled` / `FactCheckOutlined` |
 | `Inventory2` | `ArchiveFilled` / `ArchiveOutlined` |
 | `InvertColors` | `WaterDropFilled` / `WaterDropOutlined` |
@@ -556,11 +571,13 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Launch` | `ExternalLink` |
 | `Layers` | `LayersFilled` / `LayersOutlined` |
 | `Leaderboard` | `BarChartFilled` / `BarChartOutlined` |
+| `LeetCode` | `LeetCode` |
 | `Lens` | `CircleFilled` / `CircleOutlined` |
 | `LibraryAdd` | `AddBoxFilled` / `AddBoxOutlined` |
 | `LibraryMusic` | `MusicFilled` / `MusicOutlined` |
 | `LightMode` | `SunFilled` / `SunOutlined` |
 | `Link` | `Link` |
+| `LinkedIn` | `LinkedInFilled` / `LinkedInOutlined` |
 | `LinkOff` | `LinkOff` |
 | `Liquor` | `CocktailFilled` / `CocktailOutlined` |
 | `List` | `ViewListFilled` / `ViewListOutlined` |
@@ -572,6 +589,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `LocalConvenienceStore` | `StorefrontFilled` / `StorefrontOutlined` |
 | `LocalDining` | `RestaurantFilled` / `RestaurantOutlined` |
 | `LocalDrink` | `DrinkFilled` / `DrinkOutlined` |
+| `LocalFireDepartment` | `FlameFilled` / `FlameOutlined` |
 | `LocalFlorist` | `FlowerFilled` / `FlowerOutlined` |
 | `LocalGasStation` | `FuelFilled` / `FuelOutlined` |
 | `LocalGroceryStore` | `CartFilled` / `CartOutlined` |
@@ -604,7 +622,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `MedicalServices` | `MedicalKitFilled` / `MedicalKitOutlined` |
 | `Medication` | `PillFilled` / `PillOutlined` |
 | `Menu` | `Menu` |
-| `MenuBook` | `BookFilled` / `BookOutlined` |
+| `MenuBook` | `BookOpenFilled` / `BookOpenOutlined` |
 | `MenuOpen` | `MenuOpen` |
 | `MergeType` | `Merge` |
 | `Message` | `ChatFilled` / `ChatOutlined` |
@@ -646,6 +664,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `NotificationsNone` | `NotificationsFilled` / `NotificationsOutlined` |
 | `NotificationsOff` | `NotificationsOffFilled` / `NotificationsOffOutlined` |
 | `OfflineBolt` | `OfflineBoltFilled` / `OfflineBoltOutlined` |
+| `OilBarrel` | `OilBarrelFilled` / `OilBarrelOutlined` |
 | `Opacity` | `WaterDropFilled` / `WaterDropOutlined` |
 | `OpenInFull` | `OpenFull` |
 | `OpenInNew` | `ExternalLink` |
@@ -692,6 +711,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `PresentToAll` | `ScreenShareFilled` / `ScreenShareOutlined` |
 | `PriceChange` | `PriceChangeFilled` / `PriceChangeOutlined` |
 | `Print` | `PrintFilled` / `PrintOutlined` |
+| `PropaneTank` | `OilBarrelFilled` / `OilBarrelOutlined` |
 | `Public` | `Language` |
 | `Publish` | `Upload` |
 | `PushPin` | `PushPinFilled` / `PushPinOutlined` |
@@ -748,6 +768,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Send` | `SendFilled` / `SendOutlined` |
 | `SentimentSatisfied` | `EmojiFilled` / `EmojiOutlined` |
 | `Settings` | `SettingsFilled` / `SettingsOutlined` |
+| `SettingsEthernet` | `ArrowLeftRight` |
 | `SettingsSuggest` | `SettingsFilled` / `SettingsOutlined` |
 | `Share` | `ShareFilled` / `ShareOutlined` |
 | `Shield` | `ShieldFilled` / `ShieldOutlined` |
@@ -803,7 +824,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `TableRows` | `TableFilled` / `TableOutlined` |
 | `TableView` | `TableFilled` / `TableOutlined` |
 | `TaskAlt` | `CheckCircleFilled` / `CheckCircleOutlined` |
-| `Telegram` | `SendFilled` / `SendOutlined` |
+| `Telegram` | `TelegramFilled` / `TelegramOutlined` |
 | `TempleBuddhist` | `TempleFilled` / `TempleOutlined` |
 | `TempleHindu` | `TempleFilled` / `TempleOutlined` |
 | `Terminal` | `TerminalFilled` / `TerminalOutlined` |
@@ -811,7 +832,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `TextFormat` | `TextFormat` |
 | `TextSnippet` | `FileTextFilled` / `FileTextOutlined` |
 | `TheaterComedy` | `TheaterMasksFilled` / `TheaterMasksOutlined` |
-| `Theaters` | `TheaterMasksFilled` / `TheaterMasksOutlined` |
+| `Theaters` | `MovieFilled` / `MovieOutlined` |
 | `ThumbDown` | `ThumbDownFilled` / `ThumbDownOutlined` |
 | `ThumbDownAlt` | `ThumbDownFilled` / `ThumbDownOutlined` |
 | `ThumbUp` | `ThumbUpFilled` / `ThumbUpOutlined` |
@@ -834,6 +855,7 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `TrendingUp` | `TrendingUp` |
 | `Tune` | `TuneFilled` / `TuneOutlined` |
 | `Tv` | `TvFilled` / `TvOutlined` |
+| `Twitter` | `XLogo` |
 | `TwoWheeler` | `MotorcycleFilled` / `MotorcycleOutlined` |
 | `UIReload` | `UIReloadLogoFilled` / `UIReloadLogoOutlined` |
 | `Undo` | `Undo` |
@@ -845,12 +867,14 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `Vaccines` | `PillFilled` / `PillOutlined` |
 | `Verified` | `VerifiedFilled` / `VerifiedOutlined` |
 | `VerifiedUser` | `VerifiedUserFilled` / `VerifiedUserOutlined` |
+| `VerticalSplit` | `ColumnsFilled` / `ColumnsOutlined` |
 | `Vibration` | `VibrationFilled` / `VibrationOutlined` |
 | `VideoCall` | `VideoFilled` / `VideoOutlined` |
 | `Videocam` | `VideoFilled` / `VideoOutlined` |
 | `VideoLibrary` | `SubscriptionsFilled` / `SubscriptionsOutlined` |
 | `ViewColumn` | `ViewColumnFilled` / `ViewColumnOutlined` |
 | `ViewList` | `ViewListFilled` / `ViewListOutlined` |
+| `ViewQuilt` | `LayoutFilled` / `LayoutOutlined` |
 | `ViewSidebar` | `SidebarOpenFilled` / `SidebarOpenOutlined` |
 | `ViewWeek` | `ViewColumnFilled` / `ViewColumnOutlined` |
 | `Villa` | `CottageFilled` / `CottageOutlined` |
@@ -869,12 +893,16 @@ import WalletOutlined from "uireload/icons/WalletOutlined";
 | `WaterDrop` | `WaterDropFilled` / `WaterDropOutlined` |
 | `WaterfallChart` | `WaterfallChartFilled` / `WaterfallChartOutlined` |
 | `WbSunny` | `SunFilled` / `SunOutlined` |
+| `Web` | `LayoutFilled` / `LayoutOutlined` |
 | `Webhook` | `WebhookFilled` / `WebhookOutlined` |
 | `Weekend` | `ChairFilled` / `ChairOutlined` |
 | `West` | `ArrowLeft` |
+| `Whatshot` | `FlameFilled` / `FlameOutlined` |
+| `WidthFull` | `ArrowLeftRight` |
 | `Wifi` | `Wifi` |
 | `WifiOff` | `WifiOff` |
 | `Window` | `GridViewFilled` / `GridViewOutlined` |
+| `Windows` | `Microsoft` |
 | `WineBar` | `CocktailFilled` / `CocktailOutlined` |
 | `Work` | `WorkFilled` / `WorkOutlined` |
 | `WorkHistory` | `WorkHistoryFilled` / `WorkHistoryOutlined` |

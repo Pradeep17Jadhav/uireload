@@ -1,12 +1,15 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { BottomNav } from "uireload/components/bottom-nav";
+import { Drawer } from "uireload/components/drawer";
 import HomeFilled from "uireload/icons/HomeFilled";
 import HomeOutlined from "uireload/icons/HomeOutlined";
 import InboxFilled from "uireload/icons/InboxFilled";
 import InboxOutlined from "uireload/icons/InboxOutlined";
 import PersonFilled from "uireload/icons/PersonFilled";
 import PersonOutlined from "uireload/icons/PersonOutlined";
+import Menu from "uireload/icons/Menu";
 import SearchIcon from "uireload/icons/Search";
 
 const meta = {
@@ -82,4 +85,31 @@ export const Inline: Story = {
 /** Right to left in the high contrast scheme. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
+};
+
+/** An item with `onSelect` does something and leads nowhere, such as "More" that opens a `Drawer` with the other places. */
+export const MoreAction: Story = {
+  render: function Render(args) {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <BottomNav
+          {...args}
+          items={[
+            ...args.items.slice(0, 3),
+            {
+              id: "more",
+              label: "More",
+              icon: <Menu />,
+              expanded: open,
+              onSelect: () => setOpen(true),
+            },
+          ]}
+        />
+        <Drawer modal open={open} onClose={() => setOpen(false)} placement="block-end" title="More">
+          Settings, help and the rest
+        </Drawer>
+      </>
+    );
+  },
 };

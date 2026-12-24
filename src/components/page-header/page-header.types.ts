@@ -12,6 +12,7 @@ export type PageHeaderPart =
   | "back"
   | "media"
   | "copy"
+  | "eyebrow"
   | "heading"
   | "title"
   | "status"
@@ -33,6 +34,8 @@ export interface PageHeaderBack {
 export interface PageHeaderOwnProps {
   /** The title of the page. */
   title: ReactNode;
+  /** Small text above the title, such as the section it belongs to. */
+  eyebrow?: ReactNode | undefined;
   /** The path to the page, as in `Breadcrumbs`. */
   breadcrumbs?: readonly BreadcrumbItem[] | undefined;
   /** An arrow before the title that leads back. */

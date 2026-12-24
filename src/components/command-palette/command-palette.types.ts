@@ -3,6 +3,20 @@ import type { Size } from "../../foundations";
 import type { Messages } from "../../i18n";
 import type { PartClassNames } from "../../types";
 
+/** One more thing to do with an item, at the end of its row. */
+export interface CommandAction {
+  /** Stable identity, and unique in its item. */
+  id: string;
+  /** What it does, short: "Copy link". Read out after the label of the item. */
+  label: string;
+  /** Drawn in place of the label. */
+  icon?: ReactNode;
+  /** Marks it as the one in use, such as the open view. */
+  current?: boolean | undefined;
+  /** Called when it is chosen, and `onSelect` of the item is not. */
+  onSelect?: (() => void) | undefined;
+}
+
 /** Something to do, or somewhere to go. */
 export interface CommandItem {
   /** Stable identity, and unique among all items, also those inside others. */
@@ -29,6 +43,8 @@ export interface CommandItem {
   destructive?: boolean | undefined;
   /** Opens a list of its own in place of this one: "Change theme" and then the themes. */
   items?: readonly CommandItem[] | undefined;
+  /** More to do with it, at the end of the row: a press, or the right arrow key and Enter. */
+  actions?: readonly CommandAction[] | undefined;
   /** Stays open after it. */
   keepOpen?: boolean | undefined;
   /** Called when it is chosen. */
@@ -50,6 +66,7 @@ export type CommandPalettePart =
   | "label"
   | "description"
   | "shortcut"
+  | "action"
   | "preview"
   | "empty"
   | "footer";
@@ -75,9 +92,11 @@ export interface CommandPaletteOwnProps {
   bindShortcuts?: boolean | undefined;
   /**
    * Called with any item that is chosen, after its own `onSelect`. For a link, `event.preventDefault()`
-   * lets your router take over.
+   * lets your router take over. `action` is there when one of its `actions` was chosen.
    */
-  onSelect?: ((item: CommandItem, event: MouseEvent<HTMLElement>) => void) | undefined;
+  onSelect?:
+    | ((item: CommandItem, event: MouseEvent<HTMLElement>, action?: CommandAction) => void)
+    | undefined;
 
   /** What is searched for, when controlled. */
   query?: string | undefined;

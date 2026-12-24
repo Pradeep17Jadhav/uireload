@@ -57,6 +57,17 @@
     white-space: nowrap;
   }
 
+  .uir-calendar-heatmap__month-total {
+    color: var(--uir-text);
+    display: block;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+  }
+
+  .uir-calendar-heatmap__month-total[data-tone] {
+    color: var(--uir-tone-text);
+  }
+
   .uir-calendar-heatmap__weekdays {
     display: grid;
     gap: var(--_gap);

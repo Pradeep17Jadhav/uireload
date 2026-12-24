@@ -157,7 +157,10 @@ Silently shipping unstyled components is not an acceptable failure mode, so
 4. Every `src/components/<name>/*.css`, in sorted order.
 
 Comments and extra whitespace are removed, and nothing else is rewritten. `dist/theme/tokens.css` keeps its
-comments, because that is the file to read.
+comments, because that is the file to read. `baseline.css` and `tones.css` are optional files of their own.
+
+`scripts/mark-client.mjs` puts `"use client"` on the component entry points. An entry with a plain function of its
+own, such as `toCsv` beside `DataTable`, stays unmarked and passes its components on from a marked `client.js`.
 
 No `@import` survives into the output, so the published file is self-contained with no
 runtime resolution step.

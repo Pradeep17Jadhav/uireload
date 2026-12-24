@@ -24,6 +24,7 @@ import {
   useFieldContext,
   useSafeId,
   useFormReset,
+  useInvalidText,
   useTranslator,
   useLocale,
   withStatus,
@@ -84,6 +85,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       helperText,
       status: statusProp,
       invalidDateText,
+      onInvalidChange,
       invalid: invalidProp = field?.invalid ?? false,
       required = field?.required ?? false,
       disabled = field?.disabled ?? false,
@@ -132,7 +134,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     );
 
     const [text, setText] = useState(() => display(value));
-    const [badText, setBadText] = useState(false);
+    const [badText, setBadText] = useInvalidText(onInvalidChange);
     const [open, setOpen] = useState(false);
     const editing = useRef(false);
 
@@ -140,8 +142,8 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     useEffect(() => {
       if (editing.current) return;
       setText(display(value));
-      setBadText(false);
-    }, [display, value]);
+      setBadText(false, display(value));
+    }, [display, setBadText, value]);
 
     const disabledDay = useCallback(
       (date: Date) => shouldDisableDate?.(toISO(date)) ?? false,
@@ -160,7 +162,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     /* The text is put back too: it may be a wrong date, with the value never having changed. */
     useFormReset(inputRef, () => {
       editing.current = false;
-      setBadText(false);
+      setBadText(false, "");
       setText(display(valueProp === undefined ? (defaultValue ?? null) : value));
       resetValue();
     });
@@ -171,24 +173,24 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       if (!editing.current) return;
       editing.current = false;
       if (text.trim() === "") {
-        setBadText(false);
+        setBadText(false, "");
         if (value !== null) setValue(null);
         return;
       }
       const date = parseDate(text, pattern, locale);
       if (acceptable(date)) {
-        setBadText(false);
+        setBadText(false, text);
         const next = toValue(date);
         if (next !== value) setValue(next);
         setText(formatDate(date, pattern, locale));
       } else {
-        setBadText(true);
+        setBadText(true, text);
       }
     };
 
     const pick = (date: Date) => {
       editing.current = false;
-      setBadText(false);
+      setBadText(false, formatDate(date, pattern, locale));
       setValue(toValue(date));
       setText(formatDate(date, pattern, locale));
       if (closeOnSelect) {
@@ -277,7 +279,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
               editing.current = true;
               const next = event.target.value;
               setText(next);
-              setBadText(false);
+              setBadText(false, next);
               const date = parseDate(next, pattern, locale, { fullYear: true });
               if (acceptable(date)) {
                 const iso = toValue(date);
@@ -299,7 +301,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
               aria-label={t("combobox.clear")}
               onClick={() => {
                 editing.current = false;
-                setBadText(false);
+                setBadText(false, "");
                 setText("");
                 setValue(null);
                 inputRef.current?.focus({ preventScroll: true });

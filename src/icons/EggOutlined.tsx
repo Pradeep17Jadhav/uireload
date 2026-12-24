@@ -9,4 +9,5 @@ import { outlinedIcon } from "./_create-icon";
 
 export default outlinedIcon("EggOutlined", [
   ["s", "M12 3c3.5 0 6.5 5.3 6.5 10a6.5 6.5 0 0 1-13 0C5.5 8.3 8.5 3 12 3Z"],
+  ["k", "M9 13.4a3.2 3.2 0 0 0 2.6 3"],
 ]);

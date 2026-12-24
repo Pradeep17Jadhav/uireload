@@ -18,7 +18,7 @@ The package also exports the `SliderProps` and `SliderOwnProps` types.
 Every thumb is rendered as a real `<input type="range">`, visually hidden behind a drawn rail and thumb, so pointer maths, step snapping, arrow keys, form participation and the announced value are the platform's.
 
 - `label` is required. It renders as a real `<label for>` pointing at the first thumb, giving the slider the name its announced value cannot supply.
-- `value` is always an array of numbers, even for one thumb, and is always ordered low to high. Use `defaultValue` (default `[min]`) for an uncontrolled slider; it is read at mount only.
+- `value` is a number for one thumb, or a list with one number per thumb, from low to high. The callbacks give back the same kind. Use `defaultValue` (default `[min]`) for an uncontrolled slider; it is read at mount only.
 - The thumb count is derived from the array length, never passed separately. `defaultValue={[50, 50]}` renders two thumbs rather than collapsing to one, so a range the user closes can be dragged apart again. A controlled slider re-derives its thumb count each render; an uncontrolled one does not change shape when `defaultValue` changes.
 
 ### Values and events
@@ -111,6 +111,12 @@ A disabled slider still shows its value. Say in `helperText` why it cannot be ch
 `minDistance` keeps the two ends apart: here at least two hours.
 
 <Canvas of={SliderStories.MinDistance} />
+
+### One number
+
+With a plain number the callbacks give a number too. `hideLabel` leaves the label to screen readers.
+
+<Canvas of={SliderStories.OneNumber} />
 
 ## Props
 

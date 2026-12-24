@@ -19,6 +19,10 @@
   .uir-dialog__header,
   .uir-dialog__title,
   .uir-dialog__content,
+  .uir-dialog[data-padding="none"] > .uir-dialog__content.uir-dialog__content {
+    padding: 0;
+  }
+
   .uir-dialog__footer {
     box-sizing: border-box;
   }

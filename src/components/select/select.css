@@ -119,6 +119,10 @@
     line-height: var(--uir-line-height);
   }
 
+  .uir-select__helper[data-reserved] {
+    min-block-size: calc(var(--uir-control-font-size-xs) * var(--uir-line-height));
+  }
+
   .uir-select[data-invalid] .uir-select__helper {
     font-weight: var(--uir-font-weight-medium);
   }
@@ -596,5 +600,72 @@
       background-color: CanvasText;
       border-color: CanvasText;
     }
+  }
+
+  /* ---- Floating label ---------------------------------------------------- */
+
+  /* As the outlined Textbox: the label rests in the box, and goes up into the edge once there is a value. */
+  .uir-select[data-floating-label] {
+    --_label-inline: var(--uir-control-pad-inline-md);
+
+    padding-block-start: calc(var(--uir-control-font-size-xs) * var(--uir-line-height-tight) / 2);
+  }
+
+  .uir-select[data-floating-label][data-size="sm"] {
+    --_label-inline: var(--uir-control-pad-inline-sm);
+  }
+
+  .uir-select[data-floating-label][data-size="lg"] {
+    --_label-inline: var(--uir-control-pad-inline-lg);
+  }
+
+  .uir-select[data-floating-label][data-has-start-adornment]:not([data-raised]) {
+    --_label-inline: calc(
+      var(--uir-control-pad-inline-md) + var(--uir-icon-size-md) + var(--uir-control-gap)
+    );
+  }
+
+  .uir-select[data-floating-label] .uir-select__label {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-control-font-size-md);
+    font-weight: var(--uir-font-weight-regular);
+    inset-block-start: 50%;
+    inset-inline-start: var(--_label-inline);
+    max-inline-size: calc(100% - var(--_label-inline) - var(--uir-space-32));
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    text-overflow: ellipsis;
+    transition:
+      font-size var(--uir-duration) var(--uir-easing),
+      inset-block-start var(--uir-duration) var(--uir-easing);
+    translate: 0 -50%;
+    white-space: nowrap;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  .uir-select[data-floating-label][data-raised] .uir-select__label,
+  .uir-select[data-floating-label] .uir-select__field:focus-within .uir-select__label {
+    background-color: var(--uir-select-notch-bg, var(--uir-surface-raised));
+    font-size: var(--uir-control-font-size-xs);
+    font-weight: var(--uir-font-weight-medium);
+    inset-block-start: 0;
+    inset-inline-start: calc(var(--_label-inline) - var(--uir-space-5));
+    padding-inline: var(--uir-space-5);
+  }
+
+  .uir-select[data-floating-label][data-invalid] .uir-select__label {
+    color: var(--uir-danger-text);
+  }
+
+  /* A resting label stands where the placeholder would, so only one of them is drawn. */
+  .uir-select[data-floating-label][data-empty]:not([data-raised])
+    .uir-select__field:not(:focus-within)
+    .uir-select__value {
+    visibility: hidden;
+  }
+
+  .uir-select[data-floating-label] .uir-select__field {
+    position: relative;
   }
 }

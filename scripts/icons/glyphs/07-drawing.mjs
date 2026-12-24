@@ -1,25 +1,71 @@
 /** Chart drawing tools and trading. */
 import { F, K, L, S, circle, dot, ellipse, g, line, poly, polygon, rect } from "../lib.mjs";
 
-const handle = (x, y) => F(dot(x, y, 1.9));
+/** The open ring a chart draws at each anchor point. Lines stop at its edge. */
+const handle = (x, y) => L(circle(x, y, 2.2));
 
 export default [
-  g("TrendLine", [L(line(5, 18, 18, 5)), handle(5, 18), handle(18, 5)], []),
-  g("Ray", [L(line(4.5, 18.5, 21, 4)), handle(4.5, 18.5), handle(11.2, 12.6)], []),
-  g("ExtendedLine", [L(line(2.5, 19.5, 21.5, 4.5)), handle(8, 15.2), handle(16, 8.8)], []),
-  g("HorizontalLine", [L(line(3, 12, 21, 12)), handle(12, 12)], []),
-  g("VerticalLine", [L(line(12, 3, 12, 21)), handle(12, 12)], []),
-  g("CrossLine", [L(line(3, 12, 21, 12)), L(line(12, 3, 12, 21)), handle(12, 12)], []),
+  g("TrendLine", [L(line(6.6, 17.4, 17.4, 6.6)), handle(5, 19), handle(19, 5)], []),
   g(
-    "ParallelChannel",
+    "Ray",
     [
-      L(line(3, 11, 15, 4)),
-      L(line(9, 20, 21, 13)),
-      L("M6 15.5l1.5-.9M10 13.2l1.5-.9M14 10.9l1.5-.9M18 8.6l.5-.3"),
+      L(line(6.1, 17.9, 9.4, 14.6)),
+      L(line(12.6, 11.4, 20.5, 3.5)),
+      L(line(15.5, 3.5, 20.5, 3.5, 20.5, 8.5)),
+      handle(4.5, 19.5),
+      handle(11, 13),
     ],
     []
   ),
-  g("ShapeRectangle", [L(rect(5, 6, 14, 12, 0.5)), handle(5, 6), handle(19, 18)], ["CropDin"]),
+  g(
+    "ExtendedLine",
+    [
+      L(line(3, 21, 6.7, 17.3)),
+      L(line(9.9, 14.1, 14.1, 9.9)),
+      L(line(17.3, 6.7, 21, 3)),
+      L(line(3, 16.8, 3, 21, 7.2, 21)),
+      L(line(16.8, 3, 21, 3, 21, 7.2)),
+      handle(8.3, 15.7),
+      handle(15.7, 8.3),
+    ],
+    []
+  ),
+  g("HorizontalLine", [L(line(3, 12, 9.8, 12)), L(line(14.2, 12, 21, 12)), handle(12, 12)], []),
+  g("VerticalLine", [L(line(12, 3, 12, 9.8)), L(line(12, 14.2, 12, 21)), handle(12, 12)], []),
+  g(
+    "CrossLine",
+    [
+      L(line(3, 12, 9.8, 12)),
+      L(line(14.2, 12, 21, 12)),
+      L(line(12, 3, 12, 9.8)),
+      L(line(12, 14.2, 12, 21)),
+      handle(12, 12),
+    ],
+    []
+  ),
+  g(
+    "ParallelChannel",
+    [
+      L(line(6.9, 9.8, 14.6, 5.2)),
+      L(line(8, 20.2, 13.1, 17.1)),
+      L(line(16.9, 14.9, 21, 12.4)),
+      L("M6.5 15.6l1.7-1M11.2 12.8l1.7-1M15.9 10l1.7-1"),
+      handle(5, 11),
+      handle(16.5, 4.1),
+      handle(15, 16),
+    ],
+    []
+  ),
+  g(
+    "ShapeRectangle",
+    [
+      L(line(7.2, 6, 19, 6, 19, 15.8)),
+      L(line(16.8, 18, 5, 18, 5, 8.2)),
+      handle(5, 6),
+      handle(19, 18),
+    ],
+    ["CropDin"]
+  ),
   /* Plain shapes for a shape picker, without the drag handles of the drawing tools above. */
   g("DiagonalLine", [L(line(4.5, 19.5, 19.5, 4.5))], []),
   g("RoundedRectangle", [S(rect(3, 5.5, 18, 13, 4))], []),
@@ -42,7 +88,15 @@ export default [
   g("Cylinder", [S("M5 6a7 2.8 0 0 1 14 0v12a7 2.8 0 0 1-14 0Z"), K("M5 6a7 2.8 0 0 0 14 0")], []),
   g(
     "Polyline",
-    [L(line(4, 16, 8, 11, 12, 14, 16, 7, 20, 11)), handle(4, 16), handle(12, 14), handle(20, 11)],
+    [
+      L(line(5.6, 15.2, 7.4, 11.4)),
+      L(line(10.1, 10.8, 12.9, 13.4)),
+      L(line(15.8, 13.1, 18.4, 8.8)),
+      handle(4.7, 17.2),
+      handle(8.4, 9.4),
+      handle(14.6, 14.9),
+      handle(19.5, 6.9),
+    ],
     ["Polyline"]
   ),
   g(
@@ -58,17 +112,46 @@ export default [
   g(
     "FibRetracement",
     [
-      L(line(4, 6, 16, 6)),
-      L(line(8, 12, 20, 12)),
-      L(line(4, 18, 16, 18)),
-      handle(19, 6),
-      handle(5, 12),
-      handle(19, 18),
+      L(line(3, 4.5, 16.3, 4.5)),
+      L(line(3, 9.5, 21, 9.5)),
+      L(line(3, 14.5, 21, 14.5)),
+      L(line(7.7, 19.5, 21, 19.5)),
+      handle(18.5, 4.5),
+      handle(5.5, 19.5),
     ],
     []
   ),
-  g("LongPosition", [S(circle(12, 12, 9)), K(line(8, 14, 12, 9, 16, 14))], []),
-  g("ShortPosition", [S(circle(12, 12, 9)), K(line(8, 10, 12, 15, 16, 10))], []),
+  /* A profit zone and a loss zone around the entry, with the arrow in the profit zone. */
+  g(
+    "LongPosition",
+    [
+      S(rect(4, 3, 16, 18, 2)),
+      K(line(4, 15, 20, 15)),
+      K(line(12, 11.8, 12, 6.4)),
+      K(line(9.4, 9, 12, 6.4, 14.6, 9)),
+    ],
+    []
+  ),
+  g(
+    "ShortPosition",
+    [
+      S(rect(4, 3, 16, 18, 2)),
+      K(line(4, 9, 20, 9)),
+      K(line(12, 12.2, 12, 17.6)),
+      K(line(9.4, 15, 12, 17.6, 14.6, 15)),
+    ],
+    []
+  ),
+  g(
+    "ChartFrame",
+    [S(rect(3, 4, 18, 16, 2.2)), K(line(6.5, 14.5, 10, 10.5, 13, 13, 17.5, 8.5))],
+    []
+  ),
+  g(
+    "EditLine",
+    [S(poly(6, 16.5, 6.8, 12.9, 15.6, 4.1, 18.4, 6.9, 9.6, 15.7)), L(line(3.5, 20.5, 20.5, 20.5))],
+    ["BorderColor"]
+  ),
   g(
     "Ruler",
     [

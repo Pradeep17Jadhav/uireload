@@ -92,7 +92,8 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  .uir-time-field[data-disabled] .uir-time-field__control {
+  .uir-time-field[data-disabled] .uir-time-field__control,
+  .uir-time-field[data-disabled] .uir-time-field__control :is(input, textarea, button) {
     cursor: not-allowed;
   }
 
@@ -137,6 +138,10 @@
     inline-size: var(--uir-space-28);
     justify-content: center;
     padding: 0;
+  }
+
+  .uir-time-field__button:disabled {
+    cursor: not-allowed;
   }
 
   .uir-time-field__button svg {

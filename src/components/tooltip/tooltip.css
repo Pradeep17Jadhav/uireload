@@ -21,6 +21,10 @@
     position: relative;
   }
 
+  .uir-tooltip-trigger[data-bare] {
+    display: contents;
+  }
+
   .uir-tooltip {
     --uir-tooltip-radius: var(--uir-radius-sm);
 

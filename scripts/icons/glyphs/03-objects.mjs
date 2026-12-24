@@ -6,11 +6,11 @@ const fold = "M13.5 3v3.8a1.2 1.2 0 0 0 1.2 1.2h4";
 const folder = "M3 7a2 2 0 0 1 2-2h4.2l2 2.2H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z";
 
 export default [
-  g("File", [S(page), K(fold)], ["InsertDriveFile", "Description"]),
+  g("File", [S(page), K(fold)], ["InsertDriveFile"]),
   g(
     "FileText",
     [S(page), K(fold), K(line(7.5, 12, 15, 12)), K(line(7.5, 15.5, 13, 15.5))],
-    ["TextSnippet"]
+    ["TextSnippet", "Description"]
   ),
   g(
     "FileUpload",
@@ -94,7 +94,7 @@ export default [
       L("M5 19.5a2 2 0 0 0 2 2h12v-4"),
       K(line(9, 7, 15, 7)),
     ],
-    ["Book", "MenuBook", "AutoStories", "LocalLibrary"]
+    ["Book", "LocalLibrary"]
   ),
   g(
     "BookOpen",
@@ -103,7 +103,7 @@ export default [
       S("M12 6.5c2-1.5 5-2 9-2v14c-4 0-7 .5-9 2"),
       G(line(12, 6.5, 12, 20.5)),
     ],
-    ["ImportContacts", "ChromeReaderMode"]
+    ["ImportContacts", "ChromeReaderMode", "MenuBook", "AutoStories"]
   ),
   g(
     "Image",
@@ -140,7 +140,7 @@ export default [
       K(line(16.5, 9.5, 21, 9.5)),
       K(line(16.5, 14.5, 21, 14.5)),
     ],
-    ["Movie", "LocalMovies"]
+    ["Movie", "LocalMovies", "Theaters"]
   ),
   g(
     "Music",
@@ -229,6 +229,52 @@ export default [
       K(line(8.54, 14, 4.5, 7.02)),
     ],
     ["Chrome", "BrowserChrome"]
+  ),
+  // A cat looking out of the disc: its body runs off the lower edge, and its tail curls to the left.
+  g(
+    "GitHub",
+    [
+      S(circle(12, 12, 9)),
+      KF(
+        "M7.6 6.7c1.1 0 2.1.5 2.9 1.1a9 9 0 0 1 3 0c.8-.6 1.8-1.1 2.9-1.1.4 1 .4 2 .1 2.9.6.7.9 1.5.9 2.4 0 2.6-1.6 3.9-3.8 4.2.4.5.6 1.1.6 1.9v2.3h-4.4v-2.3c0-.8.2-1.4.6-1.9-2.2-.3-3.8-1.6-3.8-4.2 0-.9.3-1.7.9-2.4-.3-.9-.3-1.9.1-2.9Z"
+      ),
+      K("M7.2 16c1.1.1 1.2 1.9 2.8 1.9"),
+    ],
+    ["GitHub"]
+  ),
+  g(
+    "LinkedIn",
+    [
+      S(rect(3, 3, 18, 18, 2.6)),
+      KF(dot(7.6, 7.8, 1.2)),
+      K(line(7.6, 11.2, 7.6, 16.6)),
+      K(line(11.4, 11.2, 11.4, 16.6)),
+      K("M11.4 13.8a2.6 2.6 0 0 1 5.2 0v2.8"),
+    ],
+    ["LinkedIn"]
+  ),
+  g(
+    "Instagram",
+    [S(rect(3, 3, 18, 18, 5)), K(circle(12, 12, 4)), KF(dot(16.9, 7.1))],
+    ["Instagram"]
+  ),
+  g(
+    "Telegram",
+    [
+      S(circle(12, 12, 9)),
+      KF(poly(6.2, 11.9, 17.2, 7.4, 15.3, 16.8, 11.7, 14.2, 10, 16, 9.6, 13.2)),
+    ],
+    ["Telegram"]
+  ),
+  // Lines only: an open bracket around a bar, so there is nothing to fill.
+  g(
+    "LeetCode",
+    [
+      L("M13.6 3 5.6 11.2a3 3 0 0 0 0 4.2l3.9 4a3.6 3.6 0 0 0 5.1 0l2.2-2.2"),
+      L("M9.2 7.5h2.8a3.6 3.6 0 0 1 2.6 1.1l2.2 2.2"),
+      L(line(11, 14, 20, 14)),
+    ],
+    ["LeetCode"]
   ),
   g("Laptop", [S(rect(4.5, 5, 15, 10.5, 1.8)), L(line(2, 19, 22, 19))], ["Laptop", "LaptopMac"]),
   g(
@@ -372,6 +418,12 @@ export default [
       S(rect(13.5, 11.5, 7, 9, 1.6)),
     ],
     ["Dashboard", "SpaceDashboard", "DashboardCustomize"]
+  ),
+  // The skeleton of a page: a header over a sidebar and the content.
+  g(
+    "Layout",
+    [S(rect(3, 4, 18, 16, 2.2)), K(line(3, 9.3, 21, 9.3)), K(line(9.3, 9.3, 9.3, 20))],
+    ["Web", "ViewQuilt"]
   ),
   g(
     "Apps",

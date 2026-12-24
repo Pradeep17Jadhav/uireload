@@ -52,3 +52,23 @@ describe("BottomNav", () => {
     expect(screen.getByRole("link")).toHaveAttribute("data-router");
   });
 });
+
+describe("BottomNav: an action", () => {
+  it("does what it is for, and is never the current one", async () => {
+    const onSelect = vi.fn();
+    const onNavigate = vi.fn();
+    render(
+      <BottomNav
+        items={[...items, { id: "more", label: "More", icon: null, expanded: false, onSelect }]}
+        current="more"
+        onNavigate={onNavigate}
+      />
+    );
+    const more = screen.getByRole("button", { name: "More" });
+    expect(more).not.toHaveAttribute("aria-current");
+    expect(more).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(more);
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+});

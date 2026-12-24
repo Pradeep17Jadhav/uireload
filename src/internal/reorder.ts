@@ -18,6 +18,7 @@ import {
 } from "react";
 import { announce } from "../announce";
 import type { Translate } from "./translate";
+import { holdPointer } from "./hold-pointer";
 import { useIsomorphicLayoutEffect } from "./use-media-query";
 import { readDirection } from "./use-direction";
 
@@ -100,6 +101,7 @@ export function useDrag<T>(options: DragOptions<T>): (event: ReactPointerEvent) 
         if (Math.hypot(event.clientX - origin.x, event.clientY - origin.y) < THRESHOLD) return;
         dragging = true;
         element.dataset["dragging"] = "";
+        holdPointer(element, event.pointerId);
         /* Text that was selected on the way here would otherwise be dragged by the browser. */
         doc.getSelection()?.removeAllRanges();
         frame = view.requestAnimationFrame(scroll);

@@ -63,18 +63,25 @@ one is to move the pointer — which a keyboard user cannot do.
 
 The pointer can also move onto the tooltip without closing it, so long text can be read at high zoom.
 
-## The trigger wrapper is focusable, and that is a cost
+## Around a control, and around anything else
+
+A tooltip must be reachable by keyboard. Around a control that can take focus itself, such as a button or
+a link, the tooltip belongs to that control:
+
+- `aria-describedby`, or the name with `describe="label"`, is on the control. A description or an
+  `aria-label` that it has already stays.
+- The `<span>` around it has no tab stop, and no box of its own (`display: contents`), so the control sits in
+  a flex row or a grid as it would without a tooltip. With a `className`, a `style` or a `ref` the span keeps
+  its box.
+
+Around anything else, such as text or an icon, the span takes the focus:
 
 ```html
 <span class="uir-tooltip-trigger" tabindex="0">…</span>
 ```
 
-A tooltip must be reachable by keyboard, and a `<span>` around a non-focusable element is the only way
-to make one focusable without changing what that element is.
-
-The cost is real and is stated here: **a tooltip on a control that is already focusable adds a second
-tab stop for the same information.** If your control already has an accessible name, the tooltip is
-supplementary — describe the control, do not wrap it.
+A disabled button counts as anything else. It cannot have focus, and why it is off is often what the tooltip
+says.
 
 ## `describe` chooses between two attributes that are not interchangeable
 
@@ -111,26 +118,26 @@ moment it appears — so announcing a dialog that is not there is worse than ann
 
 ## Reconciled design
 
-| Decision           | Choice                       | Why                                                                 |
-| ------------------ | ---------------------------- | ------------------------------------------------------------------- |
-| `delay`            | `400`, hover only            | A tooltip with no delay fires on every pass across a toolbar.       |
-| `hideDelay`        | `200`                        | Moving onto the tooltip to read it must not dismiss it.             |
-| Focus              | immediate                    | No accidental-pass-over equivalent exists with a keyboard.          |
-| `Escape`           | dismisses                    | Otherwise the only dismissal is moving the pointer.                 |
-| Trigger            | a focusable `<span>`         | The only way to make a non-focusable element reachable.             |
-| Portalled          | yes, `position: fixed`       | Not clipped by an ancestor's `overflow`.                            |
-| Always rendered    | `hidden`, not unmounted      | A description that appears with its element is never observed.      |
-| `describe`         | a prop                       | `aria-describedby` cannot replace a missing name.                   |
-| Placements         | logical, four values         | `left` / `right` are `inline-start` / `inline-end` plus `vertical`. |
-| Flip and clamp     | the shared overlay algorithm | Same behaviour as every other overlay in the library.               |
-| Reposition         | on scroll and resize         | A tooltip belongs to the viewport, so scrolling strands it.         |
-| No arrow enter     | `pointer-events: none`       | A tooltip the pointer cannot enter dismisses as you read it.        |
-| No enter animation | —                            | A fade-in tooltip is missed by the time it appears.                 |
+| Decision           | Choice                               | Why                                                                 |
+| ------------------ | ------------------------------------ | ------------------------------------------------------------------- |
+| `delay`            | `400`, hover only                    | A tooltip with no delay fires on every pass across a toolbar.       |
+| `hideDelay`        | `200`                                | Moving onto the tooltip to read it must not dismiss it.             |
+| Focus              | immediate                            | No accidental-pass-over equivalent exists with a keyboard.          |
+| `Escape`           | dismisses                            | Otherwise the only dismissal is moving the pointer.                 |
+| Trigger            | the control, or a focusable `<span>` | One tab stop either way, and the words are on what they are about.  |
+| Portalled          | yes, `position: fixed`               | Not clipped by an ancestor's `overflow`.                            |
+| Always rendered    | `hidden`, not unmounted              | A description that appears with its element is never observed.      |
+| `describe`         | a prop                               | `aria-describedby` cannot replace a missing name.                   |
+| Placements         | logical, four values                 | `left` / `right` are `inline-start` / `inline-end` plus `vertical`. |
+| Flip and clamp     | the shared overlay algorithm         | Same behaviour as every other overlay in the library.               |
+| Reposition         | on scroll and resize                 | A tooltip belongs to the viewport, so scrolling strands it.         |
+| No arrow enter     | `pointer-events: none`               | A tooltip the pointer cannot enter dismisses as you read it.        |
+| No enter animation | —                                    | A fade-in tooltip is missed by the time it appears.                 |
 
 ## CSS contract
 
 ```
-.uir-tooltip-trigger  the focusable wrapper; data-open
+.uir-tooltip-trigger  the wrapper; focusable around anything but a control; data-open, data-bare
 .uir-tooltip          the portalled surface; data-placement (after flipping), data-arrow, data-variant, data-tone
 ```
 

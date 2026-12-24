@@ -17,6 +17,7 @@ import {
 import {
   composeRefs,
   cx,
+  holdPointer,
   readDirection,
   useTranslator,
   useControllableState,
@@ -113,6 +114,7 @@ export const Splitter = forwardRef<HTMLDivElement, SplitterProps>(function Split
     /* No text selection. Focus is set by hand, since it goes with the default action. */
     event.preventDefault();
     event.currentTarget.focus({ preventScroll: true });
+    holdPointer(event.currentTarget, event.pointerId);
     stopDrag.current?.();
     const view = event.currentTarget.ownerDocument.defaultView;
     if (view === null) return;

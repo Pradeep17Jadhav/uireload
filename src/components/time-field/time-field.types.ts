@@ -35,6 +35,12 @@ export interface TimeFieldOwnProps {
   label?: ReactNode | undefined;
   /** Help under the field. */
   helperText?: ReactNode | undefined;
+  /**
+   * Called when what is typed stops being a time that can be chosen, once the field is left or
+   * Enter is pressed, and again when that is over. `onValueChange` says nothing then, and the value stays
+   * what it was, so a form that saves it should wait. `text` is what stands in the field.
+   */
+  onInvalidChange?: ((invalid: boolean, text: string) => void) | undefined;
   /** Shown when the text is not a time, or not an allowed one. */
   invalidTimeText?: ReactNode | undefined;
   /** Marks the field as wrong. @default false */

@@ -308,7 +308,9 @@ export function useFocusTrap({
     const wanted = initialFocusRef.current;
     if (wanted !== false) {
       const requested = typeof wanted === "function" ? wanted() : wanted?.current;
-      if (requested) focusElement(requested);
+      /* A field that took the focus as it appeared keeps it: the container would only take it away. */
+      const settled = requested === container && container.contains(doc.activeElement);
+      if (requested && !settled) focusElement(requested);
 
       // Nothing was asked for, or it could not take focus: a disabled button, say. Focus left on the page
       // behind would put the user outside the surface they were just moved to.

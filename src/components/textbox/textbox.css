@@ -10,7 +10,8 @@
  *
  * The floating variants hide the placeholder while the label rests where the placeholder
  * would be drawn, so the two can never print over each other: the placeholder appears only
- * once the label has floated (on focus) and the field is still empty.
+ * once the label has floated (on focus) and the field is still empty. A field without a label
+ * always shows it.
  *
  * Focus: a mouse click gives a tone border and a soft halo (`:focus-within`); keyboard focus
  * gives the library's offset ring (`:focus-visible`), never both.
@@ -263,10 +264,11 @@
     transition: color var(--uir-duration) var(--uir-easing);
   }
 
-  /* The one rule that keeps label and placeholder from printing over each other. */
+  /* The one rule that keeps label and placeholder from printing over each other. Without a label
+     there is nothing to print over, so the placeholder stays. */
   .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"]):not(
       [data-populated]
-    )
+    ):has(.uir-textbox__label)
     .uir-textbox__control:not(:focus-within)
     .uir-textbox__input::placeholder {
     color: transparent;
@@ -354,7 +356,11 @@
     inset-block-start: calc(var(--uir-control-pad-block-md) + var(--_label-space));
   }
 
-  /* Floated: on focus (pointer or keyboard) or once the field has a value. */
+  /* Floated: on focus (pointer or keyboard), once the field has a value, or when the browser filled it in. A page
+     does not get that value before the user does something. */
+  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
+    .uir-textbox__control:has(:is(:autofill, :-webkit-autofill))
+    .uir-textbox__label,
   .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
     .uir-textbox__control:focus-within
     .uir-textbox__label,
@@ -390,6 +396,9 @@
   }
 
   /* Outlined floats onto the border; the label's own background cuts the notch. */
+  .uir-textbox[data-variant="outlined"]
+    .uir-textbox__control:has(:is(:autofill, :-webkit-autofill))
+    .uir-textbox__label,
   .uir-textbox[data-variant="outlined"] .uir-textbox__control:focus-within .uir-textbox__label,
   .uir-textbox[data-variant="outlined"][data-populated] .uir-textbox__label {
     background-color: var(--uir-textbox-notch-bg, var(--uir-textbox-bg, var(--uir-background)));
@@ -399,7 +408,19 @@
     translate: 0 -50%;
   }
 
+  /* The lower half of the notch lies on the box, which has another colour then. */
+  @media (forced-colors: none) {
+    .uir-textbox[data-variant="outlined"]
+      .uir-textbox__control:has(:is(:autofill, :-webkit-autofill))
+      .uir-textbox__label {
+      background-image: linear-gradient(transparent 50%, var(--_autofill) 50%);
+    }
+  }
+
   /* Filled and regular float to the top of the box. */
+  .uir-textbox:is([data-variant="filled"], [data-variant="regular"])
+    .uir-textbox__control:has(:is(:autofill, :-webkit-autofill))
+    .uir-textbox__label,
   .uir-textbox:is([data-variant="filled"], [data-variant="regular"])
     .uir-textbox__control:focus-within
     .uir-textbox__label,

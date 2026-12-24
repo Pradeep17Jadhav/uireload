@@ -278,6 +278,10 @@
 
   /* ---- States -------------------------------------------------------- */
 
+  .uir-chip[data-intent="button"] {
+    cursor: pointer;
+  }
+
   /*
    * Hover is gated on a fine pointer, for the reason every other component in this library states: a
    * hover state that persists after a tap is a known mobile annoyance.

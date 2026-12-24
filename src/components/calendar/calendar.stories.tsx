@@ -129,3 +129,31 @@ export const WeekNumbersAndToday: Story = {
     </div>
   ),
 };
+
+/** `strength` makes the colour of a day paler or stronger, as for how much was earned on it. */
+export const Strengths: Story = {
+  args: {
+    defaultValue: "2026-03-20",
+    marks: [
+      {
+        label: "Profit",
+        tone: "success",
+        look: "fill",
+        dates: [
+          { date: "2026-03-02", strength: 0.2, note: "120" },
+          { date: "2026-03-03", strength: 0.6, note: "410" },
+          { date: "2026-03-05", strength: 1, note: "780" },
+        ],
+      },
+      {
+        label: "Loss",
+        tone: "danger",
+        look: "fill",
+        dates: [
+          { date: "2026-03-04", strength: 0.4, note: "-260" },
+          { date: "2026-03-09", strength: 0.9, note: "-700" },
+        ],
+      },
+    ],
+  },
+};

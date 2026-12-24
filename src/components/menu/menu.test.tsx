@@ -788,3 +788,27 @@ describe("Menu: headings, shortcuts and links", () => {
     anchor.remove();
   });
 });
+
+describe("Menu: backdrop and attributes of an item", () => {
+  it("closes on its backdrop, and puts nothing under a menu without one", async () => {
+    const onOpenChange = vi.fn();
+    const props = { anchor: document.body, items: ITEMS, open: true, onOpenChange };
+    const { rerender } = render(<Menu {...props} />);
+    expect(document.querySelector(".uir-menu__backdrop")).toBeNull();
+
+    rerender(<Menu {...props} backdrop="clear" />);
+    await userEvent.click(document.querySelector(".uir-menu__backdrop")!);
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  it("puts a name and data attributes on the item", () => {
+    render(
+      <Menu
+        anchor={document.body}
+        open
+        items={[{ id: "copy", label: "Copy", "aria-label": "Copy row 12", "data-testid": "copy" }]}
+      />
+    );
+    expect(screen.getByTestId("copy")).toHaveAttribute("aria-label", "Copy row 12");
+  });
+});

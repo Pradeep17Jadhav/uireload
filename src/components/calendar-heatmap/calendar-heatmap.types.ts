@@ -15,7 +15,7 @@ export interface CalendarHeatmapDay {
 
 /** Inner parts of a calendar heatmap, for `classNames`. */
 export type CalendarHeatmapPart =
-  "root" | "scroller" | "plot" | "month" | "weekday" | "day" | "tooltip" | "legend";
+  "root" | "scroller" | "plot" | "month" | "month-total" | "weekday" | "day" | "tooltip" | "legend";
 
 export interface CalendarHeatmapOwnProps {
   /** The days that have a value, in any order. */
@@ -45,6 +45,10 @@ export interface CalendarHeatmapOwnProps {
   weekStartsOn?: number | undefined;
   /** Writes the months over the weeks. @default true */
   showMonths?: boolean | undefined;
+  /** Leaves a gap between months, so that each one stands by itself. @default false */
+  splitMonths?: boolean | undefined;
+  /** Writes what the values of a month add up to under its name. Turns `splitMonths` on. @default false */
+  showMonthTotals?: boolean | undefined;
   /** Writes every other weekday beside the rows. @default true */
   showWeekdays?: boolean | undefined;
   /** Shows what the colours mean under it. @default true */

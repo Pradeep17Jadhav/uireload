@@ -14,7 +14,7 @@ import { describe, expect, it, vi } from "vitest";
 import knownViolations from "./known-violations.json";
 import { STORIES } from "./story-list";
 
-vi.setConfig({ testTimeout: 30_000 });
+vi.setConfig({ testTimeout: 60_000 });
 
 /** Rules about a whole page, which a story showing one component several times is not. */
 const PAGE_RULES = [

@@ -100,3 +100,20 @@ describe("StatGroup", () => {
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
   });
 });
+
+describe("StatGroup: cards and hints", () => {
+  it("explains a figure on its label, which takes the focus for it", () => {
+    render(
+      <StatGroup
+        layout="cards"
+        columns={6}
+        items={[{ value: "62%", label: "Win rate", hint: "Of all closed trades" }]}
+      />
+    );
+    expect(screen.getByText("Win rate").closest("[tabindex='0']")).not.toBeNull();
+    expect(screen.getByText("Of all closed trades")).toHaveAttribute("role", "tooltip");
+    const root = screen.getByText("Win rate").closest(".uir-stat-group");
+    expect(root).toHaveAttribute("data-layout", "cards");
+    expect(root).toHaveAttribute("data-columns", "6");
+  });
+});

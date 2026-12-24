@@ -126,3 +126,19 @@ export const Trends: Story = {
 
 /** Placeholders until the figures are there. */
 export const Loading: Story = { args: { loading: true } };
+
+/** `layout="cards"` makes a card of each figure, in up to six columns. A `hint` explains a figure in a tooltip on its label. */
+export const Cards: Story = {
+  args: {
+    layout: "cards",
+    columns: 5,
+    align: "start",
+    items: [
+      { value: "62%", label: "Win rate", hint: "Trades with a profit, of all closed trades" },
+      { value: "1.8", label: "Profit factor", hint: "All profits divided by all losses" },
+      { value: "4,120", label: "Net profit", tone: "success" },
+      { value: "-640", label: "Worst day", tone: "danger" },
+      { value: "48", label: "Trades" },
+    ],
+  },
+};

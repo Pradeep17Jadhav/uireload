@@ -234,6 +234,7 @@
   }
 
   .uir-list__item[data-dragging] {
+    cursor: grabbing;
     opacity: var(--uir-opacity-50);
   }
 

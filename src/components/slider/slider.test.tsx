@@ -787,3 +787,27 @@ describe("Slider: minDistance", () => {
     expect(onValueChange).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("Slider: one number", () => {
+  it("answers with a number when it was given one", () => {
+    const onValueChange = vi.fn<(value: number) => void>();
+    const onValueCommit = vi.fn<(value: number) => void>();
+    render(
+      <Slider
+        label="Volume"
+        defaultValue={40}
+        onValueChange={onValueChange}
+        onValueCommit={onValueCommit}
+      />
+    );
+    fireEvent.change(thumb(0), { target: { value: "41" } });
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(41);
+    expect(onValueCommit).toHaveBeenLastCalledWith(41);
+  });
+
+  it("hides the label from view and keeps the name", () => {
+    render(<Slider label="Volume" hideLabel hideValueText defaultValue={40} />);
+    expect(screen.getByRole("slider", { name: "Volume" })).toBeInTheDocument();
+    expect(screen.getByText("Volume")).toHaveClass("uir-visually-hidden");
+  });
+});

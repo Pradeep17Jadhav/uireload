@@ -37,7 +37,13 @@ export type SliderPart =
   | "track"
   | "value-label";
 
-export interface SliderOwnProps {
+/** One number for one thumb, or a list with one number per thumb. */
+export type SliderValue = number | readonly number[];
+
+/** What the callbacks get: a number for a slider that was given a number, and otherwise a list. */
+export type SliderResult<T extends SliderValue> = T extends number ? number : number[];
+
+export interface SliderOwnProps<T extends SliderValue = readonly number[]> {
   /**
    * Accessible name, required because a slider announces only its current value.
    *
@@ -46,22 +52,20 @@ export interface SliderOwnProps {
    */
   label: string;
 
+  /** Leaves the label out of view, for a slider that the page names already. It is still read out. @default false */
+  hideLabel?: boolean | undefined;
+
   /**
    * Controlled value. `undefined` means uncontrolled; see `useControllableState`.
    *
-   * Always an **array**, even for a single-thumb slider, matching how a range control is specified:
-   * a one-thumb slider is a range whose ends happen to be bound together. Using `number | number[]`
-   * would mean every consumer's callback had to narrow a union before it could read anything, and
-   * the two cases differ only in how many thumbs are drawn.
-   *
-   * The array is always ordered low-to-high and always the same length as the number of thumbs. A
-   * consumer passing them out of order or of the wrong length gets the value clamped and the test
-   * tells them, rather than a slider whose thumbs disagree with its value.
+   * A list has one number per thumb, from low to high, so `[20, 80]` is a range. A plain number is one
+   * thumb, and then the callbacks get a plain number too. Numbers out of order or out of range are put
+   * right.
    */
-  value?: readonly number[] | undefined;
+  value?: T | undefined;
 
   /** Initial value when uncontrolled. Same shape and ordering rule as `value`. */
-  defaultValue?: readonly number[] | undefined;
+  defaultValue?: T | undefined;
 
   /**
    * Called on every change, including each step of a drag and each arrow key.
@@ -69,7 +73,7 @@ export interface SliderOwnProps {
    * Named for what changed rather than after the DOM event, consistent with `Checkbox` and
    * `Switch`.
    */
-  onValueChange?: ((value: number[]) => void) | undefined;
+  onValueChange?: ((value: SliderResult<T>) => void) | undefined;
 
   /**
    * Called once the change is settled: on pointer release, and on each arrow key press.
@@ -78,7 +82,7 @@ export interface SliderOwnProps {
    * because a slider that fires only on commit cannot show a live readout, and one that fires only
    * live cannot be submitted — a form needs the committed value.
    */
-  onValueCommit?: ((value: number[]) => void) | undefined;
+  onValueCommit?: ((value: SliderResult<T>) => void) | undefined;
 
   /** Lowest value. @default 0 */
   min?: number | undefined;
@@ -207,9 +211,9 @@ export interface SliderOwnProps {
  *
  * The root is a wrapper div, and inheriting from the input would let a consumer pass `value` or
  * `checked`-shaped attributes that the component already owns. `value` is in fact omitted below,
- * because ours is an array and the native one is a scalar.
+ * because ours can be a list and the native one is a single value.
  */
-export type SliderProps = SliderOwnProps &
+export type SliderProps<T extends SliderValue = readonly number[]> = SliderOwnProps<T> &
   Omit<
     HTMLAttributes<HTMLDivElement>,
     keyof SliderOwnProps | "children" | "value" | "defaultValue"

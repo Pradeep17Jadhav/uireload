@@ -1,5 +1,5 @@
 /**
- * StatGroup: a strip of short figures, each with a label. Built on `Tile`, `Text`, `TrendValue` and `Skeleton`.
+ * StatGroup: a strip of short figures, each with a label. Built on `Tile`, `Text`, `TrendValue`, `Tooltip` and `Skeleton`.
  */
 
 import { forwardRef } from "react";
@@ -7,6 +7,7 @@ import { cx, isRenderable, useDefaultProps } from "../../internal";
 import { Skeleton } from "../skeleton";
 import { Text } from "../text";
 import { Tile } from "../tile";
+import { Tooltip } from "../tooltip";
 import { TrendValue } from "../trend-value";
 import type { StatGroupProps } from "./stat-group.types";
 
@@ -75,7 +76,13 @@ export const StatGroup = forwardRef<HTMLElement, StatGroupProps>(function StatGr
           >
             {/* The term comes first in the source, as a definition list needs; CSS shows it second. */}
             <Text as="dt" tone="muted" className={cx("uir-stat-group__label", classNames?.label)}>
-              {item.label}
+              {isRenderable(item.hint) ? (
+                <Tooltip label={item.hint}>
+                  <span className={cx("uir-stat-group__hint", classNames?.hint)}>{item.label}</span>
+                </Tooltip>
+              ) : (
+                item.label
+              )}
             </Text>
             <Text as="dd" variant="h2" className={cx("uir-stat-group__value", classNames?.value)}>
               {isRenderable(item.icon) ? (

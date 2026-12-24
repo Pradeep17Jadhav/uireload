@@ -69,8 +69,10 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   /**
    * Narrow the options for the current text. Defaults to a case- and accent-insensitive
    * "contains" match on the label. Return the list unchanged for server-side search.
+   *
+   * `false` shows the options as they come, for results that a server has filtered already.
    */
-  filterOptions?: ((options: readonly T[], inputValue: string) => readonly T[]) | undefined;
+  filterOptions?: ((options: readonly T[], inputValue: string) => readonly T[]) | false | undefined;
   /** Custom content for one option. The option element and its ARIA stay the component's. */
   renderOption?: ((option: T, state: ComboboxOptionState) => ReactNode) | undefined;
 
@@ -86,7 +88,7 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   allowCustomValue?: boolean | undefined;
   /** Shows a loading row instead of "No options" while results are fetched. @default false */
   loading?: boolean | undefined;
-  /** Text for the empty list. Defaults to the localised "No options". */
+  /** Text for the empty list. Defaults to the localised "No options". With `null` an empty list does not open. */
   noOptionsText?: ReactNode | undefined;
   /** Text for the loading row. Defaults to the localised "Loading". */
   loadingText?: ReactNode | undefined;
@@ -100,6 +102,13 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   label?: ReactNode | undefined;
   /** Help or error text under the control, announced with it. */
   helperText?: ReactNode | undefined;
+  /**
+   * Keep the helper row's height even when there is no `helperText`, so a message
+   * appearing on validation does not push the form down.
+   *
+   * @default false
+   */
+  reserveHelperSpace?: boolean | undefined;
   /** The value failed validation: danger colors and `aria-invalid`. Put the reason in `helperText`. @default false */
   invalid?: boolean | undefined;
   /**
@@ -109,6 +118,14 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   status?: FieldStatus | undefined;
   /** Control size. @default "md" */
   size?: Size | undefined;
+  /**
+   * Puts the label inside the box, where a placeholder would be, and moves it up onto the edge once there
+   * is a value or the field is in use. As `Textbox` does with `variant="outlined"`.
+   *
+   * @default false
+   */
+  floatingLabel?: boolean | undefined;
+
   /** Fills the width of the containing block. @default false */
   fullWidth?: boolean | undefined;
   /** Element before the text, such as a search icon. */

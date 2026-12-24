@@ -12,7 +12,7 @@ React.
 
 - **121 components:** 86 primary ones, such as buttons, forms, dates, dialogs and tables, and 35 secondary
   ones, ready-made blocks built from them.
-- **721 icons**, each in its own file, so your app only loads the ones you use.
+- **786 icons**, each in its own file, so your app only loads the ones you use.
 - **Light, dark and high-contrast themes**, switched with one attribute.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
@@ -303,6 +303,25 @@ For a theme switch that remembers the user's choice, use the `useColorScheme` ho
 
 For a tighter or roomier layout, set `data-uir-density="compact"` or `"comfortable"`.
 
+## Typed props
+
+Pass plain strings, such as `tone="danger"`. TypeScript rejects a wrong value, so constants or enums are not needed.
+
+```tsx
+import { TONES, type ButtonProps, type Tone } from "uireload";
+
+// A type for your own code: a wrong tone does not compile.
+const STATUS_TONE = { paid: "success", overdue: "danger" } satisfies Record<string, Tone>;
+
+// The type of one prop.
+type ButtonTone = ButtonProps["tone"];
+
+// The list, for a loop or a picker.
+TONES.map((tone) => <option key={tone}>{tone}</option>);
+```
+
+`Tone`, `Variant`, `Size` and `Shape` are the types; `TONES`, `VARIANTS`, `SIZES` and `SHAPES` are the lists.
+
 ## Documentation
 
 - [Theming](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/theming.md): every color, size and setting you can change.
@@ -332,4 +351,6 @@ Safari 16.4+).
 
 ## License
 
-MIT
+MIT. It covers the code and not trademarks: the logos among the icons, such as `YouTube` and `Slack`, belong to their
+owners. UIReload is not connected with these companies, and they do not endorse it. Follow the brand guidelines of the
+owner when you show a logo. To have one changed or removed, [open an issue](https://github.com/Pradeep17Jadhav/uireload/issues).

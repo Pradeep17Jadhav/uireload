@@ -82,6 +82,14 @@ export interface DrawerOwnProps {
    */
   modal?: boolean | undefined;
 
+  /**
+   * `none` leaves the inside to you: no space around the content. For a list, a table or a page of its
+   * own. The title, the header and the footer keep theirs.
+   *
+   * @default "md"
+   */
+  padding?: "md" | "none" | undefined;
+
   /** What is behind it with `modal`: darker, blurred, or as it was. @default "dim" */
   backdrop?: "dim" | "blur" | "clear" | undefined;
 

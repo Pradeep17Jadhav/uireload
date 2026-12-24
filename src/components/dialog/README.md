@@ -29,6 +29,7 @@ Keyboard and focus follow the WAI-ARIA APG Dialog pattern, implemented by `useFo
 | `fullScreen`           | `boolean`                                        | `false`     | Cover the viewport; no radius.                                                                        |
 | `fullScreenBelow`      | `"sm" \| "md"`                                   | —           | Fills the screen on small windows only: under 600px with `sm`, under 900px with `md`. For long forms. |
 | `placement`            | `"center" \| "top"`                              | `"center"`  | `top` keeps it near the top, so that it does not move when what is in it grows, as in a search.       |
+| `padding`              | `"md" \| "none"`                                 | `"md"`      | `none` lets a list, an image or a map go up to the edge.                                              |
 | `backdrop`             | `"dim" \| "blur" \| "clear"`                     | `"dim"`     | What is behind it: darker, blurred, or as it was.                                                     |
 | `scroll`               | `"paper" \| "body"`                              | `"paper"`   | Scroll the content, or the whole overlay.                                                             |
 | `initialFocus`         | `"auto" \| "container" \| RefObject`             | `"auto"`    | Where focus lands on open. A ref names the element.                                                   |
@@ -136,7 +137,7 @@ had it before.
 ```
 
 State attributes: `data-size`, `data-tone`, `data-urgency`, `data-max-width`, `data-full-width`,
-`data-full-screen`, `data-scroll` (only `body`), `data-closing` (while it goes away, when it is also `aria-hidden`). `DialogContent` sets `data-dividers`.
+`data-full-screen`, `data-padding` (only `none`), `data-scroll` (only `body`), `data-closing` (while it goes away, when it is also `aria-hidden`). `DialogContent` sets `data-dividers`.
 
 Component-local tokens: `--uir-dialog-width-sm` / `-md` / `-lg`, `--uir-dialog-border`,
 `--uir-dialog-ring`, `--uir-dialog-footer`.

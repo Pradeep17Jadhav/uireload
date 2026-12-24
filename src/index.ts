@@ -283,6 +283,7 @@ export {
   breakpointQuery,
   type Variant,
   type Tone,
+  type Shape,
   type FieldStatus,
   type ToneRole,
   type ControlState,
@@ -362,7 +363,7 @@ export {
 /*
  * The shapes of `classNames` and `slotProps`, for wrappers that forward them.
  */
-export type { PartClassNames, PartSlotProps } from "./types";
+export type { OmitProps, PartClassNames, PartSlotProps } from "./types";
 
 export { FormField, Label, HelperText } from "./components/form-field";
 export type {
@@ -1002,6 +1003,7 @@ export type {
 
 export { CommandPalette } from "./components/command-palette";
 export type {
+  CommandAction,
   CommandItem,
   CommandPaletteOwnProps,
   CommandPalettePart,

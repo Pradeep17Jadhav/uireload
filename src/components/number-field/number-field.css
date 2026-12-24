@@ -98,7 +98,8 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  .uir-number-field[data-disabled] .uir-number-field__control {
+  .uir-number-field[data-disabled] .uir-number-field__control,
+  .uir-number-field[data-disabled] .uir-number-field__control :is(input, textarea, button) {
     cursor: not-allowed;
   }
 

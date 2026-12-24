@@ -38,10 +38,12 @@ the selection; `Home` / `End` move to the first and last option; and typing sele
 | `variant`                         | `"ghost" \| "outline" \| "soft" \| "solid"` | `"outline"`          | Box emphasis.                                                                                                    |
 | `tone`                            | any of the seven tones                      | `"neutral"`          | Advisory intent.                                                                                                 |
 | `invalid`                         | `boolean`                                   | `false`              | Overrides `tone`; sets `aria-invalid`.                                                                           |
+| `reserveHelperSpace`              | `boolean`                                   | `false`              | Keeps the helper row's height with no `helperText`.                                                              |
 | `status`                          | `"warning" \| "success" \| "info"`          | —                    | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
 | `disabled`                        | `boolean`                                   | `false`              | Native `disabled`.                                                                                               |
 | `required`                        | `boolean`                                   | `false`              | Hidden "Required" on the label, and the browser stops a form that is sent without a choice.                      |
 | `fullWidth`                       | `boolean`                                   | `false`              |                                                                                                                  |
+| `floatingLabel`                   | `boolean`                                   | `false`              | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                              |
 | `closeOnSelect`                   | `boolean`                                   | `!multiple`          |                                                                                                                  |
 | `closeOnOutsidePress`             | `boolean`                                   | `true`               |                                                                                                                  |
 | `typeahead`                       | `boolean`                                   | `true`               | See "typing commits, browsing does not".                                                                         |
@@ -156,7 +158,8 @@ Not implemented, and recorded rather than approximated: `PageUp`/`PageDown` (UI5
 ```
 
 State attributes on the root: `data-size`, `data-status`, `data-variant`, `data-tone`, `data-invalid`,
-`data-disabled`, `data-required`, `data-full-width`, `data-empty`, `data-multiple`.
+`data-disabled`, `data-required`, `data-full-width`, `data-empty`, `data-multiple`, `data-floating-label`, `data-raised`
+(the label is on the edge) and `data-has-start-adornment`. On the helper row, `data-reserved`.
 
 Options may carry an `icon` (rendered in `.uir-select__option-icon`). With `multiple`, each option
 shows a drawn check square (`.uir-select__check`) and the listbox has `aria-multiselectable`; the

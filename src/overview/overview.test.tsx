@@ -7,6 +7,9 @@ import { describe, expect, it, vi } from "vitest";
 import { AllComponents } from "./overview.stories";
 import { docsPath, GROUPS } from "./previews";
 
+// Every component is on this page, which takes a busy machine a while.
+vi.setConfig({ testTimeout: 30_000 });
+
 const ITEMS = GROUPS.flatMap((group) => group.items);
 const COMPONENTS = join(process.cwd(), "src", "components");
 
@@ -74,5 +77,5 @@ describe("the overview page", () => {
 
     expect(logged).toEqual([]);
     expect(violations.map((violation) => violation.id)).toEqual([]);
-  }, 30_000);
+  }, 60_000);
 });

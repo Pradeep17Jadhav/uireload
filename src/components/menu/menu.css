@@ -23,6 +23,12 @@
     box-sizing: border-box;
   }
 
+  .uir-menu__backdrop {
+    inset: 0;
+    position: fixed;
+    z-index: var(--uir-z-index-overlay);
+  }
+
   .uir-menu {
     --uir-menu-min-width: var(--uir-size-xs);
     --uir-menu-surface: var(--uir-surface-raised);
@@ -112,7 +118,7 @@
 
   .uir-menu__item[data-disabled] {
     color: var(--uir-text-disabled);
-    cursor: default;
+    cursor: not-allowed;
   }
 
   .uir-menu__icon {

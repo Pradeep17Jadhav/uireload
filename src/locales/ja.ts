@@ -289,6 +289,7 @@ export const ja: Messages = {
   "commandPalette.move": "移動",
   "commandPalette.choose": "選択",
   "commandPalette.goBack": "戻る",
+  "commandPalette.actions": "行のほかの操作",
   "sparkline.empty": "値がありません",
   "sparkline.summary": "{first}から{last}まで、最小{lowest}、最大{highest}",
   "errorBoundary.description":

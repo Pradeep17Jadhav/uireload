@@ -59,7 +59,7 @@ dist/docs/             generated docs for AI coding agents; never edited by hand
 
 **Declarations are made from one-line files.** The declaration step of tsup loads the project again for every
 folder that an entry is in, which ran past 8 GB with 95 components. `tsup.config.ts` puts its entries in one
-folder, and `scripts/icon-types.mjs` writes the types of the 721 icons from the one that was made. The whole
+folder, and `scripts/icon-types.mjs` writes the types of the 786 icons from the one that was made. The whole
 build takes about half a minute.
 
 ## Adding a component

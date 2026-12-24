@@ -193,10 +193,11 @@ describe("Tooltip: describing the trigger", () => {
 
     /*
      * A described-by supplements a name, so an icon button with no name and a tooltip still has no
-     * name. `aria-label` supplies one.
+     * name. `aria-label` supplies one, on the button and not on the span around it.
      */
-    expect(trigger()).toHaveAttribute("aria-label", "Delete project");
-    expect(trigger()).not.toHaveAttribute("aria-describedby");
+    const button = screen.getByRole("button", { name: "Delete project" });
+    expect(button).not.toHaveAttribute("aria-describedby");
+    expect(trigger()).not.toHaveAttribute("aria-label");
   });
 
   it("omits aria-label for a non-string label, since String(node) is [object Object]", () => {
@@ -521,5 +522,73 @@ describe("Tooltip: hover and handlers", () => {
     fireEvent.pointerLeave(surface()!, { pointerType: "mouse" });
     act(() => void vi.advanceTimersByTime(1000));
     expect(surface()).toHaveAttribute("hidden");
+  });
+});
+
+describe("Tooltip: around a control", () => {
+  const button = (): HTMLElement => screen.getByRole("button");
+
+  it("describes the control, and has one tab stop", () => {
+    render(
+      <Tooltip label="Deletes everything" open>
+        <button type="button" aria-describedby="hint">
+          Delete
+        </button>
+      </Tooltip>
+    );
+    expect(trigger()).not.toHaveAttribute("tabindex");
+    expect(trigger()).not.toHaveAttribute("aria-describedby");
+    expect(trigger()).toHaveAttribute("data-bare");
+    expect(button()).toHaveAttribute("aria-describedby", `hint ${surface()?.id}`);
+  });
+
+  it("takes only its own description out again", () => {
+    const tooltip = (open: boolean) => (
+      <Tooltip label="Deletes everything" open={open}>
+        <button type="button" aria-describedby="hint">
+          Delete
+        </button>
+      </Tooltip>
+    );
+    const { rerender } = render(tooltip(true));
+    rerender(tooltip(false));
+    expect(button()).toHaveAttribute("aria-describedby", "hint");
+  });
+
+  it("names the control, unless it has a name of its own", () => {
+    const { rerender } = render(
+      <Tooltip label="Delete project" describe="label">
+        <button type="button" />
+      </Tooltip>
+    );
+    expect(button()).toHaveAttribute("aria-label", "Delete project");
+    expect(trigger()).not.toHaveAttribute("aria-label");
+
+    rerender(
+      <Tooltip label="Delete project" describe="label">
+        <button key="named" type="button" aria-label="Delete" />
+      </Tooltip>
+    );
+    expect(button()).toHaveAttribute("aria-label", "Delete");
+  });
+
+  it("can be reached around a disabled control", () => {
+    render(
+      <Tooltip label="Nothing to save">
+        <button type="button" disabled>
+          Save
+        </button>
+      </Tooltip>
+    );
+    expect(trigger()).toHaveAttribute("tabindex", "0");
+  });
+
+  it("keeps its box for a caller who styles it", () => {
+    render(
+      <Tooltip label="Explain" className="mine">
+        <button type="button">Why</button>
+      </Tooltip>
+    );
+    expect(trigger()).not.toHaveAttribute("data-bare");
   });
 });

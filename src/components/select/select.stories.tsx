@@ -472,3 +472,30 @@ export const SelectAll: Story = {
     />
   ),
 };
+
+/** The label rests in the box until there is a value, beside fields that do the same. */
+export const FloatingLabel: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem", inlineSize: "min(18rem, 80vw)" }}>
+      <Select
+        fullWidth
+        floatingLabel
+        label="Assignee"
+        options={[
+          { value: "asha", label: "Asha Rao" },
+          { value: "victor", label: "Victor Silva" },
+        ]}
+      />
+      <Select
+        fullWidth
+        floatingLabel
+        label="Reviewer"
+        defaultValue="victor"
+        options={[
+          { value: "asha", label: "Asha Rao" },
+          { value: "victor", label: "Victor Silva" },
+        ]}
+      />
+    </div>
+  ),
+};

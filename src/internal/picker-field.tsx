@@ -28,6 +28,7 @@ import { partProps } from "./slots";
 import type { Translate } from "./translate";
 import { useControllableState } from "./use-controllable-state";
 import { useFormReset } from "./use-form-reset";
+import { useInvalidText } from "./use-invalid-text";
 
 export type PickerFieldPart =
   "root" | "label" | "control" | "input" | "button" | "helper" | "popup" | "time";
@@ -51,6 +52,7 @@ export interface PickerFieldProps extends Omit<
   value: string | null | undefined;
   defaultValue: string | null;
   onChange: ((value: string | null) => void) | undefined;
+  onInvalidChange?: ((invalid: boolean, text: string) => void) | undefined;
   /** The value as text. */
   display: (value: string | null) => string;
   /** Typed text to an allowed value. `whole` holds back text that is not finished yet. */
@@ -84,6 +86,7 @@ export function PickerField({
   value: valueProp,
   defaultValue,
   onChange,
+  onInvalidChange,
   display,
   parse,
   problem,
@@ -125,7 +128,7 @@ export function PickerField({
   });
   /** What is being typed, or `null` when the field shows its value. */
   const [draft, setDraft] = useState<string | null>(null);
-  const [badText, setBadText] = useState(false);
+  const [badText, setBadText] = useInvalidText(onInvalidChange);
   const [open, setOpen] = useState(false);
   const controlRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLInputElement>(null);
@@ -137,16 +140,18 @@ export function PickerField({
   };
   /* A value that came from outside replaces what is being typed. One that this field reported does not. */
   const reported = useRef(value);
+  const latestDisplay = useRef(display);
+  latestDisplay.current = display;
   useEffect(() => {
     if (value === reported.current) return;
     reported.current = value;
     setDraft(null);
-    setBadText(false);
-  }, [value]);
+    setBadText(false, latestDisplay.current(value));
+  }, [setBadText, value]);
 
   useFormReset(fieldRef, () => {
     setDraft(null);
-    setBadText(false);
+    setBadText(false, "");
     resetValue();
   });
 
@@ -159,7 +164,7 @@ export function PickerField({
     }
     const next = parse(draft, false);
     if (next === null) {
-      setBadText(true);
+      setBadText(true, draft);
       return;
     }
     report(next);
@@ -168,7 +173,7 @@ export function PickerField({
 
   const type = (text: string): void => {
     setDraft(text);
-    setBadText(false);
+    setBadText(false, text);
     const next = text.trim() === "" ? null : parse(text, true);
     if (next !== null || text.trim() === "") report(next);
   };
@@ -176,7 +181,7 @@ export function PickerField({
   const pick = (next: string): void => {
     report(next);
     setDraft(null);
-    setBadText(false);
+    setBadText(false, display(next));
   };
 
   const close = (): void => {

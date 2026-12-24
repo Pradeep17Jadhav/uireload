@@ -414,3 +414,36 @@ export const HighContrastRtl: Story = {
     );
   },
 };
+
+/** With `backdrop="clear"` the press that closes the popover does nothing else. `padding="none"` lets its content go up to the edge. */
+export const ClearBackdropWithoutPadding: Story = {
+  render: function Render(args) {
+    const trigger = useRef<HTMLButtonElement>(null);
+    const [open, setOpen] = useState(false);
+    const [presses, setPresses] = useState(0);
+
+    return (
+      <div style={{ display: "flex", gap: "1rem", minBlockSize: "12rem", padding: "2rem" }}>
+        <Button ref={trigger} variant="outline" onClick={() => setOpen(true)}>
+          Colours
+        </Button>
+        <Button variant="ghost" onClick={() => setPresses((count) => count + 1)}>
+          Pressed {presses} times
+        </Button>
+        <Popover
+          {...args}
+          open={open}
+          onOpenChange={setOpen}
+          anchor={trigger}
+          label="Colours"
+          backdrop="clear"
+          padding="none"
+        >
+          <div
+            style={{ background: "var(--uir-primary)", blockSize: "6rem", inlineSize: "12rem" }}
+          />
+        </Popover>
+      </div>
+    );
+  },
+};

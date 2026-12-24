@@ -35,6 +35,7 @@ A search over the page for things to do and places to go, opened with Ctrl or Co
 - Show a button for it too, with `open` and `onOpenChange`, because nobody guesses a key.
 - An item with `href` is a link. In `onSelect` of the palette, `event.preventDefault()` lets your router take over.
 - An item with `items` opens a list of its own. Search finds what is inside it as well, unless `searchInside` is `false`.
+- An item with `actions` has more to do at the end of its row, such as opening it in another view. `onSelect` of the palette gets the action as its third argument.
 - `shortcut` shows a key at the end of a row. `bindShortcuts` makes it work on the page, for items with an `onSelect` or `href` of their own.
 - For results from a server, set `filter={false}`, fetch on `onQueryChange`, and pass `loading` meanwhile.
 - `recent` takes ids to show first. Save the ones from `onSelect`, for example with `useStoredState`.
@@ -66,13 +67,19 @@ An item with `items` opens a list of its own. Backspace in the empty field goes 
 
 <Canvas of={CommandPaletteStories.Recent} />
 
+### Row actions
+
+`actions` puts more to do with an item at the end of its row: a press, or the right arrow key and Enter.
+
+<Canvas of={CommandPaletteStories.RowActions} />
+
 ### Preview
 
 `renderPreview` shows more about the highlighted item, where there is room for it.
 
 <Canvas of={CommandPaletteStories.Preview} />
 
-### From aserver
+### From a server
 
 Results from a server: `filter={false}` shows them as they come, and `loading` says they are on their way.
 
@@ -101,6 +108,7 @@ The high contrast scheme.
 - `Ctrl` or `Command` with `K` opens and closes it.
 - The arrow keys move, and go round at the ends. `Page Up` and `Page Down` move by eight, and `Ctrl` with `Home` or `End` to the ends.
 - `Enter` chooses. With `Ctrl` or `Command` a link opens in a new tab.
+- With the cursor at the end of the text, the right arrow key goes to the `actions` of the row, and the left one goes back.
 - `Backspace` in the empty field leaves a list inside another.
 - `Escape` closes it, and the focus goes back.
 
@@ -118,6 +126,9 @@ These classes are stable:
 - `.uir-command-palette__end`
 - `.uir-command-palette__shortcut`
 - `.uir-command-palette__more`
+- `.uir-command-palette__row`
+- `.uir-command-palette__actions`
+- `.uir-command-palette__action`
 - `.uir-command-palette__header`
 - `.uir-command-palette__search`
 - `.uir-command-palette__page`
@@ -133,14 +144,15 @@ These classes are stable:
 - `.uir-command-palette__surface`
 - `.uir-command-palette`
 
-`classNames` has a key for each of these parts: `root`, `header`, `input`, `page`, `body`, `listbox`, `group`, `heading`, `option`, `icon`, `label`, `description`, `shortcut`, `preview`, `empty`, `footer`.
+`classNames` has a key for each of these parts: `root`, `header`, `input`, `page`, `body`, `listbox`, `group`, `heading`, `option`, `icon`, `label`, `description`, `shortcut`, `action`, `preview`, `empty`, `footer`.
 
-State is exposed as `data-active`, `data-depth`, `data-destructive`, `data-disabled`, `data-display`, `data-preview`, `data-size`.
+State is exposed as `data-active`, `data-current`, `data-depth`, `data-destructive`, `data-disabled`, `data-display`, `data-preview`, `data-size`.
 
 Set these on the component or any ancestor: `--uir-command-palette-active`, `--uir-command-palette-active-text`, `--uir-command-palette-list-height`, `--uir-command-palette-radius`, `--uir-command-palette-shadow`, `--uir-command-palette-top`, `--uir-command-palette-width`.
 
 ## Accessibility
 
 - The field is a `combobox` over a `listbox`. The focus stays in the field, and `aria-activedescendant` says which item is highlighted.
+- Each of the `actions` is an option of its own, named after its item too: "Sales, Week". There are no buttons inside an option, where a screen reader would not find them.
 - How many results there are is read out after a pause in typing.
 - Shortcuts are in `aria-keyshortcuts`, and a disabled item says that it is.

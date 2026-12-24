@@ -289,6 +289,7 @@ export const de: Messages = {
   "commandPalette.move": "zum Bewegen",
   "commandPalette.choose": "zum Auswählen",
   "commandPalette.goBack": "zurück",
+  "commandPalette.actions": "für mehr in einer Zeile",
   "sparkline.empty": "Keine Werte",
   "sparkline.summary": "von {first} bis {last}, niedrigster Wert {lowest}, höchster Wert {highest}",
   "errorBoundary.description":

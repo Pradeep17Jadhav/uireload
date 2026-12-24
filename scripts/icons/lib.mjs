@@ -7,7 +7,7 @@
  * `src/icons/_create-icon.tsx`).
  */
 
-const n = (v) => {
+export const n = (v) => {
   const r = Math.round(v * 100) / 100;
   return Object.is(r, -0) ? "0" : String(r);
 };

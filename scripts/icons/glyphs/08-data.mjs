@@ -99,6 +99,7 @@ export default [
     ["ViewSidebar"]
   ),
   g("SidebarClose", [S(panel), K(line(9, 4, 9, 20)), K(line(16.5, 9, 13.5, 12, 16.5, 15))]),
+  g("Columns", [S(rect(3, 4, 7.6, 16, 1.6)), S(rect(13.4, 4, 7.6, 16, 1.6))], ["VerticalSplit"]),
   g(
     "PlayCircle",
     [S(circle(12, 12, 9)), KF(poly(10, 8.4, 15.8, 12, 10, 15.6))],
@@ -237,6 +238,6 @@ export default [
       F(dot(17.5, 13, 0.9)),
       L("M14.5 17.3a2.3 2.3 0 0 1 3.6-.4"),
     ],
-    ["TheaterComedy", "Theaters"]
+    ["TheaterComedy"]
   ),
 ];

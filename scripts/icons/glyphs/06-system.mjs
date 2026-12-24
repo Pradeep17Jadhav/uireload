@@ -273,6 +273,11 @@ export default [
     ["AutoAwesome", "AutoFixHigh"]
   ),
   g(
+    "Sparkle",
+    [S("M12 3c.9 5.6 3.4 8.1 9 9-5.6.9-8.1 3.4-9 9-.9-5.6-3.4-8.1-9-9 5.6-.9 8.1-3.4 9-9Z")],
+    ["Flare"]
+  ),
+  g(
     "Bug",
     [
       S("M7 10.5a5 5 0 0 1 10 0V15a5 5 0 0 1-10 0Z"),
@@ -309,6 +314,16 @@ export default [
     "Target",
     [L(circle(12, 12, 9)), L(circle(12, 12, 5)), F(dot(12, 12, 1.6))],
     ["TrackChanges", "GpsFixed", "Adjust"]
+  ),
+  g(
+    "TargetArrow",
+    [
+      L("M20.6 10.4A8.8 8.8 0 1 1 13.6 3.4"),
+      L("M16.2 12.6A4.3 4.3 0 1 1 11.4 7.8"),
+      L(line(12, 12, 20.5, 3.5)),
+      L(line(16.8, 3.5, 20.5, 3.5, 20.5, 7.2)),
+    ],
+    ["AdsClick"]
   ),
   g(
     "CenterFocus",

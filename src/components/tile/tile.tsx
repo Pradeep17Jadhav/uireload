@@ -189,7 +189,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
         className={cx("uir-tile", classNames?.root, className)}
         style={rootStyle}
         {...data}
-        aria-busy={loading || undefined}
+        aria-busy={loading ? true : rest["aria-busy"]}
         onClick={onClick}
       >
         {body}
@@ -215,7 +215,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
         className={cx("uir-tile", classNames?.root, className)}
         style={rootStyle}
         {...data}
-        aria-busy={loading || undefined}
+        aria-busy={loading ? true : rest["aria-busy"]}
         aria-pressed={selected}
         disabled={loading}
         onClick={onClick}
@@ -240,7 +240,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
       className={cx("uir-tile", classNames?.root, className)}
       style={rootStyle}
       {...data}
-      aria-busy={loading || undefined}
+      aria-busy={loading ? true : rest["aria-busy"]}
       onClick={onClick}
     >
       {body}

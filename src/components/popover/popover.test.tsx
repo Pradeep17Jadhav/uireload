@@ -493,3 +493,33 @@ describe("Popover: node and direction", () => {
     expect(screen.getByRole("button", { name: "Open" })).toHaveFocus();
   });
 });
+
+describe("Popover: backdrop, padding and position", () => {
+  it("takes the press that closes it, so that nothing below gets it", async () => {
+    const onOpenChange = vi.fn();
+    render(<Harness backdrop="clear" onOpenChange={onOpenChange} />);
+    const backdrop = document.querySelector(".uir-popover__backdrop");
+    expect(backdrop).toHaveAttribute("data-backdrop", "clear");
+    await userEvent.click(backdrop!);
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
+  it("has no backdrop unless it is modal or asked for one", () => {
+    render(<Harness />);
+    expect(document.querySelector(".uir-popover__backdrop")).toBeNull();
+  });
+
+  it("opens at a point without an anchor", () => {
+    render(
+      <Popover open anchorPosition={{ x: 40, y: 60 }} label="Here">
+        Text
+      </Popover>
+    );
+    expect(screen.getByRole("dialog", { name: "Here" })).toBeInTheDocument();
+  });
+
+  it("marks a surface without padding", () => {
+    render(<Harness padding="none" />);
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-padding", "none");
+  });
+});

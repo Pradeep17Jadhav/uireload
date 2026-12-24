@@ -23,6 +23,30 @@ Each icon is its own file, so your app loads only the ones it uses. In Next.js, 
 
 Most icons come in two styles, and the style is part of the name: `HomeFilled` and `HomeOutlined`. Icons made only of lines, such as `Add` and `ChevronDown`, come in one style and have no ending.
 
+## Brand icons
+
+Logos in one color, which take the color of the text: `Android`, `Binance`, `Facebook`, `Figma`, `Google`, `Mastercard`, `Microsoft`, `Mistral`, `Netflix`, `Npm`, `Slack`, `Spotify`, `TradingView`, `XLogo` and `YouTube`. `XLogo` is X, formerly Twitter, and `Microsoft` serves for Windows too, which has the same four squares.
+
+`GitHub`, `LinkedIn`, `Instagram`, `LeetCode`, `Telegram` and `Chrome`, and the coins such as `CurrencyBitcoin` and `CurrencyEthereum`, are drawn in the style of the set, and are not the official logos.
+
+For a logo that is not here, or in its own colors, use the file of the brand with `createIcon`.
+
+<Story of={IconsStories.Brands} />
+
+The names and logos belong to their owners. UIReload is not connected with these companies, and they do not endorse it. The MIT license covers our code and gives no right to a trademark, so follow the brand guidelines of the owner when you show a logo. If you own one and want it changed or removed, [open an issue](https://github.com/Pradeep17Jadhav/uireload/issues).
+
+A link that shows only a brand icon needs a name:
+
+```tsx
+<IconButton href="https://github.com/your-name" aria-label="GitHub">
+  <GitHubFilled />
+</IconButton>
+```
+
+## Trading and markets
+
+The drawing tools of a chart (`TrendLine`, `Ray`, `ParallelChannel`, `FibRetracement`, `LongPosition` and the rest) show an open ring at each point that can be dragged. For a list of markets there are coins (`CurrencyEthereum`, `CurrencySolana`), currencies (`CurrencyRupee`, `CurrencyEuro`) and commodities (`Ingots`, `OilBarrel`, `Flame`, `Corn`, `Wheat`). Icons have one color, so flags are not part of the set.
+
 ## Size and color
 
 An icon is as tall as the text around it and takes its color. To change the size, set `size` to `"sm"`, `"md"`, `"lg"` or any CSS length.

@@ -763,8 +763,9 @@ function MultiComboboxInner<T>(
             ...(menuMaxHeight === undefined ? {} : { maxBlockSize: cssLength(menuMaxHeight) }),
           }}
         >
-          {rows[0]?.kind === "all" ? row(rows[0], "all") : null}
-          {groups.map(([group, members]) => {
+          {/* Not while closed: a form draws again on every key, and a list can be long. */}
+          {open && rows[0]?.kind === "all" ? row(rows[0], "all") : null}
+          {(open ? groups : []).map(([group, members]) => {
             const listed = members.map((option) =>
               row({ kind: "option", option }, `option-${keyOf(option)}`)
             );
@@ -783,7 +784,7 @@ function MultiComboboxInner<T>(
               </div>
             );
           })}
-          {creatable ? row({ kind: "create", text: typed }, "create") : null}
+          {open && creatable ? row({ kind: "create", text: typed }, "create") : null}
         </div>
         {listStatus === null ? null : (
           <div className="uir-multi-combobox__status" role="status">

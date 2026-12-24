@@ -509,6 +509,7 @@
 
   .uir-data-table__row[data-dragging],
   .uir-data-table__cell[data-dragging] {
+    cursor: grabbing;
     opacity: var(--uir-opacity-50);
   }
 

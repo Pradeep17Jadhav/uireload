@@ -62,6 +62,7 @@ export function buildExports(names, icons = [], locales = []) {
     "./styles.css": "./dist/index.css",
     "./baseline.css": "./dist/baseline.css",
     "./tokens.css": "./dist/theme/tokens.css",
+    "./tones.css": "./dist/tones.css",
     "./package.json": "./package.json",
     ...Object.fromEntries(
       names.map((name) => [
@@ -121,6 +122,7 @@ export function buildTypesVersions(names, icons = [], locales = []) {
   map["baseline.css"] = ["./dist/baseline.css"];
   map["styles.css"] = ["./dist/index.css"];
   map["tokens.css"] = ["./dist/theme/tokens.css"];
+  map["tones.css"] = ["./dist/tones.css"];
 
   return { "*": map };
 }

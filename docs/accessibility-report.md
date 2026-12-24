@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 951 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 962 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -38,14 +38,14 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [AvatarGroup](#avatar-group)                | 5        | –        | –     | –                  | –             |
 | [Badge](#badge)                             | 7        | –        | –     | –                  | Yes           |
 | [BarList](#bar-list)                        | 7        | –        | –     | –                  | Yes           |
-| [BottomNav](#bottom-nav)                    | 4        | –        | –     | –                  | Yes           |
+| [BottomNav](#bottom-nav)                    | 5        | –        | –     | –                  | Yes           |
 | [Box](#box)                                 | 1        | –        | –     | –                  | –             |
 | [Breadcrumbs](#breadcrumbs)                 | 6        | –        | 1     | –                  | Yes           |
 | [BreakdownBar](#breakdown-bar)              | 4        | –        | –     | –                  | Yes           |
 | [Button](#button)                           | 11       | 4        | 1     | Yes                | –             |
 | [ButtonGroup](#button-group)                | 8        | –        | –     | –                  | –             |
-| [Calendar](#calendar)                       | 10       | 2        | 3     | –                  | Yes           |
-| [CalendarHeatmap](#calendar-heatmap)        | 6        | 3        | –     | –                  | Yes           |
+| [Calendar](#calendar)                       | 11       | 2        | 3     | –                  | Yes           |
+| [CalendarHeatmap](#calendar-heatmap)        | 7        | 3        | –     | –                  | Yes           |
 | [CallToAction](#call-to-action)             | 5        | –        | –     | –                  | Yes           |
 | [Callout](#callout)                         | 5        | –        | –     | –                  | Yes           |
 | [Carousel](#carousel)                       | 5        | 4        | 1     | Yes                | Yes           |
@@ -58,18 +58,18 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Chip](#chip)                               | 16       | 6        | 4     | Yes                | Yes           |
 | [Collapse](#collapse)                       | 2        | –        | –     | –                  | –             |
 | [ColorPicker](#color-picker)                | 6        | 5        | 1     | –                  | Yes           |
-| [Combobox](#combobox)                       | 4        | 6        | –     | –                  | Yes           |
-| [CommandPalette](#command-palette)          | 9        | 5        | 1     | –                  | Yes           |
+| [Combobox](#combobox)                       | 5        | 6        | –     | –                  | Yes           |
+| [CommandPalette](#command-palette)          | 10       | 7        | 1     | –                  | Yes           |
 | [ConfirmDialog](#confirm-dialog)            | 6        | 3        | 1     | –                  | –             |
 | [ConfirmPopover](#confirm-popover)          | 6        | 6        | 4     | –                  | –             |
 | [Container](#container)                     | 2        | –        | –     | –                  | –             |
 | [CopyButton](#copy-button)                  | 6        | 4        | –     | –                  | –             |
 | [Countdown](#countdown)                     | 9        | –        | –     | –                  | Yes           |
 | [DataTable](#data-table)                    | 20       | 17       | 8     | Yes                | Yes           |
-| [DateField](#date-field)                    | 7        | 10       | 3     | –                  | –             |
+| [DateField](#date-field)                    | 8        | 11       | 3     | –                  | –             |
 | [DateRangeField](#date-range-field)         | 8        | 5        | –     | –                  | Yes           |
 | [DateTimeField](#date-time-field)           | 5        | 2        | 1     | –                  | Yes           |
-| [Dialog](#dialog)                           | 12       | 10       | 6     | Yes                | Yes           |
+| [Dialog](#dialog)                           | 12       | 10       | 7     | Yes                | Yes           |
 | [Divider](#divider)                         | 11       | –        | –     | Yes                | Yes           |
 | [Drawer](#drawer)                           | 11       | 5        | 2     | Yes                | Yes           |
 | [EditableText](#editable-text)              | 8        | 3        | 3     | –                  | Yes           |
@@ -91,7 +91,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [LoadingOverlay](#loading-overlay)          | 7        | 1        | 2     | –                  | Yes           |
 | [MediaFeature](#media-feature)              | 3        | –        | –     | –                  | –             |
 | [MentionField](#mention-field)              | 6        | 3        | 1     | –                  | Yes           |
-| [Menu](#menu)                               | 14       | 22       | 18    | Yes                | Yes           |
+| [Menu](#menu)                               | 15       | 22       | 18    | Yes                | Yes           |
 | [Meter](#meter)                             | 8        | –        | –     | –                  | Yes           |
 | [MetricPanel](#metric-panel)                | 6        | –        | –     | –                  | Yes           |
 | [MonthPicker](#month-picker)                | 2        | –        | –     | –                  | –             |
@@ -105,7 +105,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Pagination](#pagination)                   | 18       | –        | –     | Yes                | Yes           |
 | [PasswordField](#password-field)            | 7        | 2        | –     | –                  | Yes           |
 | [PeriodNavigator](#period-navigator)        | 7        | 3        | –     | –                  | –             |
-| [Popover](#popover)                         | 10       | 8        | 5     | Yes                | Yes           |
+| [Popover](#popover)                         | 11       | 8        | 5     | Yes                | Yes           |
 | [PresetSlider](#preset-slider)              | 4        | 1        | –     | –                  | –             |
 | [PricingCard](#pricing-card)                | 4        | –        | –     | –                  | Yes           |
 | [ProgressRing](#progress-ring)              | 6        | –        | –     | –                  | Yes           |
@@ -115,18 +115,18 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [RecordCard](#record-card)                  | 7        | –        | –     | –                  | Yes           |
 | [SearchField](#search-field)                | 6        | 3        | 2     | –                  | Yes           |
 | [SectionHeader](#section-header)            | 5        | –        | –     | –                  | –             |
-| [Select](#select)                           | 17       | 27       | 18    | Yes                | Yes           |
+| [Select](#select)                           | 18       | 28       | 18    | Yes                | Yes           |
 | [SettingRow](#setting-row)                  | 5        | –        | –     | –                  | –             |
 | [SideNav](#side-nav)                        | 6        | 1        | –     | –                  | Yes           |
 | [Skeleton](#skeleton)                       | 12       | –        | –     | Yes                | Yes           |
-| [Slider](#slider)                           | 18       | 18       | 3     | Yes                | Yes           |
+| [Slider](#slider)                           | 19       | 18       | 3     | Yes                | Yes           |
 | [Snackbar](#snackbar)                       | 10       | 3        | –     | Yes                | Yes           |
 | [Sparkline](#sparkline)                     | 9        | 1        | –     | –                  | Yes           |
 | [Spinner](#spinner)                         | 10       | –        | –     | Yes                | Yes           |
 | [SplitButton](#split-button)                | 6        | 1        | 2     | –                  | –             |
 | [Splitter](#splitter)                       | 4        | 6        | –     | Yes                | Yes           |
 | [Stack](#stack)                             | 3        | –        | –     | –                  | –             |
-| [StatGroup](#stat-group)                    | 8        | –        | –     | –                  | Yes           |
+| [StatGroup](#stat-group)                    | 9        | –        | –     | –                  | Yes           |
 | [StepCards](#step-cards)                    | 5        | –        | –     | –                  | Yes           |
 | [Stepper](#stepper)                         | 16       | 1        | 1     | Yes                | Yes           |
 | [Switch](#switch)                           | 16       | 5        | 4     | Yes                | Yes           |
@@ -137,7 +137,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Textbox](#textbox)                         | 27       | 4        | 4     | Yes                | Yes           |
 | [ThemeSwitch](#theme-switch)                | 4        | –        | –     | –                  | –             |
 | [Tile](#tile)                               | 14       | 2        | 1     | Yes                | Yes           |
-| [TimeField](#time-field)                    | 7        | 5        | 1     | Yes                | Yes           |
+| [TimeField](#time-field)                    | 7        | 6        | 1     | Yes                | Yes           |
 | [Timeline](#timeline)                       | 7        | –        | –     | –                  | Yes           |
 | [Toaster](#toaster)                         | 6        | 1        | 1     | –                  | Yes           |
 | [ToggleButton](#toggle-button)              | 5        | 1        | –     | Yes                | Yes           |
@@ -456,6 +456,8 @@ Tested with keys:
 - opens and closes with its key, and gives the cursor to the field
 - moves with the arrows, past the ends and over what is disabled
 - makes the keys of the items work on the page when asked to
+- goes along the row with the arrow keys, and back to the item
+- leaves the arrow keys to the text until its end
 - leaves a shortcut to the browser when its item has nothing to do
 - opens with the key of hotkey, and with none for null
 
@@ -559,6 +561,7 @@ Tested with keys:
 - accepts a month whose first day is before the minimum
 - moves in the calendar from the day that has focus
 - does not commit on the Enter that accepts composed text
+- tells of bad text once, and of the end of it
 
 <a id="date-range-field"></a>
 
@@ -1110,6 +1113,7 @@ Tested with keys:
 - steps over a disabled option
 - empties the field with the button and with Backspace
 - chooses all that can be chosen, with the button and the keyboard
+- does not report a blur when the focus goes into its own list
 
 <a id="setting-row"></a>
 
@@ -1367,6 +1371,7 @@ Tested with keys:
 - works with the keyboard alone, and mirrors the columns in right-to-left
 - does not open or change while it is read-only or disabled
 - turns off taken times in the picker and refuses them when typed
+- tells of bad text, and of the end of it
 
 <a id="timeline"></a>
 
@@ -1432,10 +1437,6 @@ Tested with keys:
 ### Tooltip
 
 Roles, keys and known gaps are in its [README](../src/components/tooltip/README.md).
-
-Known problems:
-
-- `aria-prohibited-attr` in the example `AsLabel`. `describe="label"` names the wrapper and not the control in it. It is in the roadmap.
 
 Tested with keys:
 

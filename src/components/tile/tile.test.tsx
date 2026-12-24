@@ -397,3 +397,10 @@ describe("Tile: media and selected", () => {
     );
   });
 });
+
+describe("Tile: aria-busy", () => {
+  it("keeps the one it is given while it is not loading", () => {
+    const { container } = render(<Tile aria-busy>Orders</Tile>);
+    expect(container.querySelector(".uir-tile")).toHaveAttribute("aria-busy", "true");
+  });
+});

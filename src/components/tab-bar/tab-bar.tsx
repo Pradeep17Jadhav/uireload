@@ -14,6 +14,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import {
   composeHandlers,
   composeRefs,
+  dataAttributes,
   cx,
   idPart,
   useControllableState,
@@ -383,6 +384,7 @@ export function TabBar(inProps: TabBarProps) {
           return (
             <button
               key={item.value}
+              {...dataAttributes(item)}
               /*
                * `data-uir-value` rather than a generated per-tab id for the strip's own selector: a
                * value can contain characters that are awkward in an id and in an attribute selector.

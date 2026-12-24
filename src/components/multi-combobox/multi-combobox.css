@@ -98,7 +98,8 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  .uir-multi-combobox[data-disabled] .uir-multi-combobox__control {
+  .uir-multi-combobox[data-disabled] .uir-multi-combobox__control,
+  .uir-multi-combobox[data-disabled] .uir-multi-combobox__control :is(input, textarea, button) {
     cursor: not-allowed;
   }
 

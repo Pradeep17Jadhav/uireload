@@ -54,6 +54,14 @@ No new component, but more options in about 45 of them: bookings by the night in
 buttons, badges and chips, cards and chips in `RadioGroup`, tabs that close, and more. An option was added only when a
 common screen needs it, and none of them changes a default. The examples page of the documentation puts them together.
 
+## Done: 0.9.0, what the migrations asked for
+
+No new component. It closes the gaps that the two applications worked around on 0.8.2: the tooltip on a control itself,
+`onInvalidChange`, backdrops and alignment for `Menu` and `Popover`, `floatingLabel`, actions in a row of `CommandPalette`,
+one colour for a field that the browser fills in, months apart in `CalendarHeatmap`, cards in `StatGroup`,
+`uireload/tones.css` and `"use client"` on the component entry points. It also has 65 more icon modules, with the first
+logos. The list is in the [changelog](../CHANGELOG.md).
+
 ## Done: 0.7.2, a smaller package
 
 0.7.2 cuts the download from 2.1 MB to 0.9 MB by publishing without source maps and internal comments. `npm run size`
@@ -88,18 +96,18 @@ for AI coding agents, are in the same release.
 
 Found while building the secondary components and the agent docs, and not fixed yet.
 
-| Gap                                                                                                                                          | What to do                                                                                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Select`, `Combobox`, `DateField`, `MonthPicker` and `Calendar` have two names for one callback: `onValueChange`, and `onChange` from before | Remove `onChange` in the next major release. `npx uireload codemod value-callbacks` already renames it.                                                                                                     |
-| The six language packs were not reviewed by native speakers                                                                                  | Have each read by someone who speaks it, and note it in `i18n.md`.                                                                                                                                          |
-| Reordering has no way to drag with a finger in `TabBar` and `Tree`, where that scrolls                                                       | Add an optional handle, as in `List` and `DataTable`.                                                                                                                                                       |
-| Components cannot be imported straight into a Next.js server component, because the build does not mark them as client code                  | Add `"use client"` to the component entry points, not to the barrel or `color-scheme-script`, whose plain functions a server calls. Until then, import them from a file that has it.                        |
-| `Tooltip` with `describe="label"` names its own wrapper and not the control in it, and a button in a `Tooltip` has two tab stops             | Put the name, the description and the handlers on the child when it can take focus. It changes where `ref` and `aria-*` land, so it is a breaking change. Until then, give the button its own `aria-label`. |
-| No measurement of how well an agent uses the library                                                                                         | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                                                                     |
+| Gap                                                                                                                                          | What to do                                                                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Select`, `Combobox`, `DateField`, `MonthPicker` and `Calendar` have two names for one callback: `onValueChange`, and `onChange` from before | Remove `onChange` in the next major release. `npx uireload codemod value-callbacks` already renames it.                                                    |
+| The six language packs were not reviewed by native speakers                                                                                  | Have each read by someone who speaks it, and note it in `i18n.md`.                                                                                         |
+| Reordering has no way to drag with a finger in `TabBar` and `Tree`, where that scrolls                                                       | Add an optional handle, as in `List` and `DataTable`.                                                                                                      |
+| Most AI, social and payment logos are missing from the icons: Claude, OpenAI, Gemini, WhatsApp, Discord, Visa and others                     | They cannot be drawn exactly by hand. They need a source with the exact shapes, such as Simple Icons. The list is in [`brand-logos.md`](./brand-logos.md). |
+| `DateRangeField` does not tell a form that the typed text is not a date                                                                      | Give it `onInvalidChange`, as `DateField` has.                                                                                                             |
+| No measurement of how well an agent uses the library                                                                                         | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                    |
 
 ## Secondary components
 
-There are 31 of them. What was built and what was turned down, with the reasons, is in
+There are 35 of them. What was built and what was turned down, with the reasons, is in
 [`secondary-components.md`](./secondary-components.md). The full order, primary components included, is in
 [`new-components.md`](./new-components.md).
 

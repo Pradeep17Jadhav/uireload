@@ -103,6 +103,12 @@ Escape and clicks outside are turned off here, so one of the buttons has to be p
 
 <Canvas of={PopoverStories.RequiresAnExplicitDecision} />
 
+### Clear backdrop without padding
+
+With `backdrop="clear"` the press that closes the popover does nothing else. `padding="none"` lets its content go up to the edge.
+
+<Canvas of={PopoverStories.ClearBackdropWithoutPadding} />
+
 ## Props
 
 <ArgTypes of={PopoverStories} />
@@ -120,7 +126,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 
 - `root` — `.uir-popover` — the surface; carries `data-placement`, `data-modal`, `data-shifted`, `data-unpositioned`, `data-tone` and `data-align`.
 - `arrow` — `.uir-popover__arrow` — the decorative arrow, `aria-hidden`.
-- `backdrop` — `.uir-popover__backdrop` — the modal backdrop; blocks pointer events.
+- `backdrop` — `.uir-popover__backdrop` — the layer over the page with `modal` or `backdrop`; blocks pointer events.
 - `content` — `.uir-popover__content` — the scrollable content region.
 - `footer` — `.uir-popover__footer` — the footer region.
 - `header` — `.uir-popover__header` — the header region.
@@ -130,7 +136,7 @@ State is exposed as `data-placement` (the resolved placement, so a flip is visib
 
 ```
 .uir-popover                  the surface; role="dialog"
-.uir-popover__backdrop        only when modal; blocks pointer events
+.uir-popover__backdrop        with modal or backdrop; blocks pointer events
 .uir-popover__arrow           aria-hidden; inline-positioned by measurement
 .uir-popover__header          the header region
 .uir-popover__title           the heading, and the aria-labelledby target

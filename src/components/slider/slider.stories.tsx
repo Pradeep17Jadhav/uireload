@@ -400,3 +400,15 @@ export const HighContrastRtl: Story = {
     </div>
   ),
 };
+
+/** With a plain number the callbacks give a number too. `hideLabel` leaves the label to screen readers. */
+export const OneNumber: Story = {
+  render: function Render() {
+    const [volume, setVolume] = useState(40);
+    return (
+      <div style={{ inlineSize: "min(20rem, 80vw)" }}>
+        <Slider label="Volume" hideLabel value={volume} onValueChange={setVolume} />
+      </div>
+    );
+  },
+};

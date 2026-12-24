@@ -16,7 +16,7 @@ A secondary component: built on `Tile`, `Text`, `TrendValue` and `Skeleton`.
 
 ## Usage
 
-- `items` is the figures in reading order. Each has a `value` and a `label`, and can have a `description`, a decorative `icon` and an `id`.
+- `items` is the figures in reading order. Each has a `value` and a `label`, and can have a `description`, a decorative `icon`, a `hint` that explains the label in a tooltip, and an `id`.
 - `layout` is `joined` (the default), one frame with a hairline between cells, or `plain`, with no frame, for a strip inside another surface.
 - `columns` defaults to the number of items, up to 4. The strip measures its own width, so it also falls back to two columns in a narrow sidebar on a wide screen. An odd last figure then takes a whole row.
 - `tone` colours the figures. The default, `neutral`, is the text colour.
@@ -26,17 +26,17 @@ A secondary component: built on `Tile`, `Text`, `TrendValue` and `Skeleton`.
 
 ## Props
 
-| Prop        | Type                               | Default                      | Notes                                                                       |
-| ----------- | ---------------------------------- | ---------------------------- | --------------------------------------------------------------------------- |
-| `items`     | `readonly StatGroupItem[]`         | required                     | The figures, in reading order.                                              |
-| `layout`    | `"joined" \| "plain"`              | `"joined"`                   | `joined` puts the figures in one framed strip with a hairline between them. |
-| `columns`   | `1 \| 2 \| 3 \| 4`                 | the number of items, up to 4 | How many columns when there is room.                                        |
-| `align`     | `"start" \| "center"`              | `"center"`                   | Where the text sits in each cell.                                           |
-| `size`      | `Size`                             | `"md"`                       | Size of the figures and the space around them.                              |
-| `loading`   | `boolean`                          | `false`                      | Shows placeholders in place of the figures.                                 |
-| `locale`    | `string`                           | —                            | Locale for writing `trend`. The browser's by default.                       |
-| `tone`      | `Tone`                             | `"neutral"`                  | Colour of the figures.                                                      |
-| `elevation` | `"flat" \| "raised" \| "floating"` | `"flat"`                     | How far the card seems to be above the page.                                |
+| Prop        | Type                               | Default                      | Notes                                                                                                     |
+| ----------- | ---------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `items`     | `readonly StatGroupItem[]`         | required                     | The figures, in reading order.                                                                            |
+| `layout`    | `"joined" \| "plain" \| "cards"`   | `"joined"`                   | `joined` puts the figures in one framed strip with a hairline between them. `cards` makes a card of each. |
+| `columns`   | `1` to `6`                         | the number of items, up to 4 | How many columns when there is room.                                                                      |
+| `align`     | `"start" \| "center"`              | `"center"`                   | Where the text sits in each cell.                                                                         |
+| `size`      | `Size`                             | `"md"`                       | Size of the figures and the space around them.                                                            |
+| `loading`   | `boolean`                          | `false`                      | Shows placeholders in place of the figures.                                                               |
+| `locale`    | `string`                           | —                            | Locale for writing `trend`. The browser's by default.                                                     |
+| `tone`      | `Tone`                             | `"neutral"`                  | Colour of the figures.                                                                                    |
+| `elevation` | `"flat" \| "raised" \| "floating"` | `"flat"`                     | How far the card seems to be above the page.                                                              |
 
 A figure is `{ value, label, id?, description?, icon?, trend?, lowerIsBetter?, chart?, tone? }`.
 
@@ -54,6 +54,7 @@ Provenance is in `docs/references.md`.
 .uir-stat-group__item          data-tone
 .uir-stat-group__value
 .uir-stat-group__label
+.uir-stat-group__hint
 .uir-stat-group__description
 .uir-stat-group__icon
 .uir-stat-group__trend

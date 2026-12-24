@@ -609,3 +609,10 @@ describe("TabBar: closing", () => {
     expect(screen.getByRole("tab", { name: "b" })).toHaveAttribute("aria-selected", "true");
   });
 });
+
+describe("TabBar: attributes of a tab", () => {
+  it("puts data attributes on the tab", () => {
+    render(<TabBar label="View" items={[{ value: "a", label: "A", "data-testid": "tab-a" }]} />);
+    expect(screen.getByTestId("tab-a")).toHaveAttribute("role", "tab");
+  });
+});

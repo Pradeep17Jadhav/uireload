@@ -221,3 +221,15 @@ describe("focus stays keyboard-only", () => {
     expect(css).not.toMatch(/\.uir-textbox__input:focus\s*[,{]/);
   });
 });
+
+describe("the placeholder of a floating variant", () => {
+  it("is hidden only while there is a label it could print over", () => {
+    const hidden =
+      /([^{}]*)\{\s*color:\s*transparent;?\s*\}/.exec(
+        css.slice(css.indexOf(".uir-textbox__input::placeholder"))
+      )?.[1] ?? "";
+
+    expect(hidden).toContain("::placeholder");
+    expect(hidden).toContain(":has(.uir-textbox__label)");
+  });
+});

@@ -10,6 +10,8 @@ export interface StatGroupItem {
   value: ReactNode;
   /** What the figure measures. */
   label: ReactNode;
+  /** What the figure means, or how it is worked out. In a tooltip on the label, which gets a dotted line. */
+  hint?: ReactNode | undefined;
   /** A line of detail under the label. */
   description?: ReactNode | undefined;
   /** A decorative icon before the figure. Hidden from assistive technology. */
@@ -26,24 +28,35 @@ export interface StatGroupItem {
 
 /** Inner parts of a stat group, for `classNames`. */
 export type StatGroupPart =
-  "root" | "list" | "item" | "value" | "label" | "description" | "icon" | "trend" | "chart";
+  | "root"
+  | "list"
+  | "item"
+  | "value"
+  | "label"
+  | "description"
+  | "hint"
+  | "icon"
+  | "trend"
+  | "chart";
 
 export interface StatGroupOwnProps {
   /** The figures, in reading order. */
   items: readonly StatGroupItem[];
   /**
    * `joined` puts the figures in one framed strip with a hairline between them. `plain` drops the
-   * frame and the lines, for a strip that sits inside another surface.
+   * frame and the lines, for a strip that sits inside another surface. `cards` makes a card of each
+   * figure, with space between them.
    *
    * @default "joined"
    */
-  layout?: "joined" | "plain" | undefined;
+  layout?: "joined" | "plain" | "cards" | undefined;
   /**
-   * How many columns when there is room. A narrow group falls back to two.
+   * How many columns when there is room. A narrow group falls back to two, and five or six to
+   * three on the way.
    *
    * @default the number of items, up to 4
    */
-  columns?: 1 | 2 | 3 | 4 | undefined;
+  columns?: 1 | 2 | 3 | 4 | 5 | 6 | undefined;
   /** Where the text sits in each cell. @default "center" */
   align?: "start" | "center" | undefined;
   /** Size of the figures and the space around them. @default "md" */

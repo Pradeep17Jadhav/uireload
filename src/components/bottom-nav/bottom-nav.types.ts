@@ -19,6 +19,13 @@ export interface BottomNavItem {
   badge?: ReactNode | true | undefined;
   /** What the badge says, for a screen reader: "3 unread". */
   badgeLabel?: string | undefined;
+  /**
+   * Makes it an action and not a place: "More" that opens a `Drawer`, or "Add". It is never the current one, and
+   * `onNavigate` is not called for it.
+   */
+  onSelect?: (() => void) | undefined;
+  /** Whether what an action opens is open, for a screen reader. */
+  expanded?: boolean | undefined;
   /** Greys it out. */
   disabled?: boolean | undefined;
 }
@@ -27,7 +34,7 @@ export interface BottomNavItem {
 export type BottomNavPart = "root" | "list" | "item" | "link" | "icon" | "badge" | "label";
 
 export interface BottomNavOwnProps {
-  /** Three to five destinations. */
+  /** Three to five destinations. One of them can be an action. */
   items: readonly BottomNavItem[];
   /** `id` of the destination people are on, when you control it. */
   current?: string | undefined;

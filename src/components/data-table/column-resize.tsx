@@ -8,7 +8,7 @@ import {
   type PointerEvent,
   type ReactElement,
 } from "react";
-import { readDirection, type Translate } from "../../internal";
+import { holdPointer, readDirection, type Translate } from "../../internal";
 
 /** Narrowest a column gets when it does not say so itself, in pixels. */
 const NARROWEST = 64;
@@ -81,6 +81,7 @@ export function ResizeHandle({
     event.preventDefault();
     const handle = event.currentTarget;
     handle.focus({ preventScroll: true });
+    holdPointer(handle, event.pointerId);
     const from = event.clientX;
     const turn = readDirection(cell) === "rtl" ? -1 : 1;
     const table = cell.closest("table");

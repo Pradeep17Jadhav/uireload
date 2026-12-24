@@ -249,6 +249,7 @@ describe("CSS data attributes", () => {
    * that a token must exist in source.
    */
   const RUNTIME_PROPS = new Set([
+    "--uir-calendar-day-strength",
     "--uir-carousel-per-view",
     "--uir-checkbox-group-columns",
     "--uir-expandable-text-lines",

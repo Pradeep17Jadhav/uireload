@@ -112,6 +112,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     autoHighlight = true,
     label,
     helperText,
+    reserveHelperSpace = false,
     status: statusProp,
     invalid = field?.invalid ?? false,
     required = field?.required ?? false,
@@ -119,6 +120,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     readOnly = false,
     size = "md",
     fullWidth = false,
+    floatingLabel = false,
     startAdornment,
     menuMaxHeight,
     popupClassName,
@@ -196,6 +198,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
 
   const matches = useMemo<readonly T[]>(() => {
     const text = filtering ? inputValue : "";
+    if (filterOptions === false) return options;
     if (filterOptions) return filterOptions(options, text);
     if (text.trim() === "") return options;
     const needle = fold(text.trim());
@@ -386,7 +389,29 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
 
   const emptyText = loading
     ? (loadingText ?? t("common.loading"))
-    : (noOptionsText ?? t("combobox.noOptions"));
+    : noOptionsText === undefined
+      ? t("combobox.noOptions")
+      : noOptionsText;
+  /** Open is what the user asked for. An empty list with nothing to say stays out of sight meanwhile. */
+  const shown = open && (filtered.length > 0 || isRenderable(emptyText));
+
+  const labelElement = isRenderable(label) ? (
+    <label
+      {...partProps("label", "uir-combobox__label", classNames, slotProps)}
+      id={`${id}-label`}
+      htmlFor={id}
+    >
+      {label}
+      {required ? (
+        <>
+          <span aria-hidden="true" className="uir-combobox__required">
+            {" *"}
+          </span>
+          <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
+        </>
+      ) : null}
+    </label>
+  ) : null;
 
   let place = -1;
   const drawOption = (option: T) => {
@@ -444,30 +469,17 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
       {...partProps("root", "uir-combobox", classNames, slotProps, className)}
       style={{ ...slotProps?.root?.style, ...style }}
       data-size={size}
-      data-open={open ? "" : undefined}
+      data-open={shown ? "" : undefined}
       data-invalid={invalid ? "" : undefined}
       data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
+      data-floating-label={floatingLabel && isRenderable(label) ? "" : undefined}
+      data-raised={floatingLabel && (open || inputValue !== "") ? "" : undefined}
+      data-has-start-adornment={isRenderable(startAdornment) ? "" : undefined}
       data-loading={loading ? "" : undefined}
     >
-      {isRenderable(label) ? (
-        <label
-          {...partProps("label", "uir-combobox__label", classNames, slotProps)}
-          id={`${id}-label`}
-          htmlFor={id}
-        >
-          {label}
-          {required ? (
-            <>
-              <span aria-hidden="true" className="uir-combobox__required">
-                {" *"}
-              </span>
-              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-            </>
-          ) : null}
-        </label>
-      ) : null}
+      {floatingLabel ? null : labelElement}
 
       <div
         {...partProps("control", "uir-combobox__control", classNames, slotProps)}
@@ -480,6 +492,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
           }
         }}
       >
+        {floatingLabel ? labelElement : null}
         {isRenderable(startAdornment) ? (
           <span className="uir-combobox__adornment" aria-hidden="true">
             {startAdornment}
@@ -496,8 +509,8 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
           role="combobox"
           autoComplete="off"
           aria-autocomplete="list"
-          aria-expanded={open}
-          aria-controls={open ? listboxId : undefined}
+          aria-expanded={shown}
+          aria-controls={shown ? listboxId : undefined}
           aria-activedescendant={activeId}
           aria-describedby={rest["aria-describedby"] ?? helperId}
           aria-invalid={invalid ? true : rest["aria-invalid"]}
@@ -590,10 +603,16 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
         <div {...partProps("helper", "uir-combobox__helper", classNames, slotProps)} id={helperId}>
           {helper}
         </div>
+      ) : reserveHelperSpace ? (
+        <div
+          {...partProps("helper", "uir-combobox__helper", classNames, slotProps)}
+          data-reserved=""
+          aria-hidden="true"
+        />
       ) : null}
 
       <Popover
-        open={open}
+        open={shown}
         onOpenChange={(next) => {
           if (!next) settle();
         }}
@@ -625,7 +644,8 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
                 }
           }
         >
-          {groups.map(([group, members]) =>
+          {/* Not while closed: a form draws again on every key, and a list can be long. */}
+          {(shown ? groups : []).map(([group, members]) =>
             group === undefined ? (
               members.map(drawOption)
             ) : (

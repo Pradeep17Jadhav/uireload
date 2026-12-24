@@ -9,31 +9,32 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                | Type                         | Default        | Notes                                                                            |
-| ------------------- | ---------------------------- | -------------- | -------------------------------------------------------------------------------- |
-| `label`             | `string`                     | —              | **Required.** See below.                                                         |
-| `value`             | `readonly number[]`          | —              | Always an array. Controlled.                                                     |
-| `defaultValue`      | `readonly number[]`          | `[min]`        | Uncontrolled, read at mount only.                                                |
-| `onValueChange`     | `(value: number[]) => void`  | —              | Every change, including each step of a drag.                                     |
-| `onValueCommit`     | `(value: number[]) => void`  | —              | Once settled.                                                                    |
-| `min` / `max`       | `number`                     | `0` / `100`    |                                                                                  |
-| `step`              | `number \| null`             | `1`            | `null` is continuous.                                                            |
-| `minDistance`       | `number`                     | `0`            | Least distance between two thumbs, such as one hour between opening and closing. |
-| `marks`             | `readonly SliderMark[]`      | —              |                                                                                  |
-| `showLabels`        | `boolean`                    | `true`         | Marks without their labels.                                                      |
-| `getAriaValueText`  | `(value, index) => string`   | —              | Announced and displayed value text.                                              |
-| `valueLabelDisplay` | `"auto" \| "on" \| "off"`    | `"off"`        | The bubble. Off by default — see below.                                          |
-| `orientation`       | `"horizontal" \| "vertical"` | `"horizontal"` |                                                                                  |
-| `track`             | `"normal" \| "inverted"`     | `"normal"`     | Bipolar fill.                                                                    |
-| `disabled`          | `boolean`                    | `false`        |                                                                                  |
-| `tone`              | `Tone`                       | `"primary"`    |                                                                                  |
-| `size`              | `"sm" \| "md" \| "lg"`       | `"md"`         |                                                                                  |
-| `snapToStep`        | `boolean`                    | `true`         |                                                                                  |
-| `hideValueText`     | `boolean`                    | `false`        | Hide the readout beside the label.                                               |
-| `name`              | `string`                     | —              | Form submission.                                                                 |
-| `helperText`        | `ReactNode`                  | —              | Announced via `aria-describedby`.                                                |
-| `className`         | `string`                     | —              |                                                                                  |
-| `ref`               | `Ref<HTMLInputElement>`      | —              | The first thumb.                                                                 |
+| Prop                | Type                          | Default        | Notes                                                                                                    |
+| ------------------- | ----------------------------- | -------------- | -------------------------------------------------------------------------------------------------------- |
+| `label`             | `string`                      | —              | **Required.** See below.                                                                                 |
+| `value`             | `number \| readonly number[]` | —              | Controlled. A number is one thumb, and the callbacks then get a number. A list has one number per thumb. |
+| `defaultValue`      | `readonly number[]`           | `[min]`        | Uncontrolled, read at mount only.                                                                        |
+| `onValueChange`     | `(value: number[]) => void`   | —              | Every change, including each step of a drag.                                                             |
+| `onValueCommit`     | `(value: number[]) => void`   | —              | Once settled.                                                                                            |
+| `min` / `max`       | `number`                      | `0` / `100`    |                                                                                                          |
+| `step`              | `number \| null`              | `1`            | `null` is continuous.                                                                                    |
+| `minDistance`       | `number`                      | `0`            | Least distance between two thumbs, such as one hour between opening and closing.                         |
+| `marks`             | `readonly SliderMark[]`       | —              |                                                                                                          |
+| `showLabels`        | `boolean`                     | `true`         | Marks without their labels.                                                                              |
+| `getAriaValueText`  | `(value, index) => string`    | —              | Announced and displayed value text.                                                                      |
+| `valueLabelDisplay` | `"auto" \| "on" \| "off"`     | `"off"`        | The bubble. Off by default — see below.                                                                  |
+| `orientation`       | `"horizontal" \| "vertical"`  | `"horizontal"` |                                                                                                          |
+| `track`             | `"normal" \| "inverted"`      | `"normal"`     | Bipolar fill.                                                                                            |
+| `disabled`          | `boolean`                     | `false`        |                                                                                                          |
+| `tone`              | `Tone`                        | `"primary"`    |                                                                                                          |
+| `size`              | `"sm" \| "md" \| "lg"`        | `"md"`         |                                                                                                          |
+| `snapToStep`        | `boolean`                     | `true`         |                                                                                                          |
+| `hideValueText`     | `boolean`                     | `false`        | Hide the readout beside the label.                                                                       |
+| `hideLabel`         | `boolean`                     | `false`        | Leave the label out of view. It is still read out.                                                       |
+| `name`              | `string`                      | —              | Form submission.                                                                                         |
+| `helperText`        | `ReactNode`                   | —              | Announced via `aria-describedby`.                                                                        |
+| `className`         | `string`                      | —              |                                                                                                          |
+| `ref`               | `Ref<HTMLInputElement>`       | —              | The first thumb.                                                                                         |
 
 ### `SliderMark`
 
@@ -61,11 +62,10 @@ two-thumb interaction that keeps the thumbs ordered, marks, and the coarse and r
 One proxy element with `aria-valuenow` swapped by hand would have been shorter to write and would have
 had to reimplement all four of the above.
 
-## `value` is always an array
+## A number or an array
 
-Even for one thumb. A one-thumb slider is a range whose ends happen to be bound together, which is how
-the platform treats it, and `number | number[]` would mean every consumer's callback had to narrow a
-union before it could read anything.
+One thumb can take a plain number, and its callbacks then give a number too. An array gives arrays. The two forms are
+separate overloads, so no callback has to narrow `number | number[]`. Inside, the value is always an array.
 
 The array is always sorted low-to-high and always the same length as the thumb count — see below.
 
@@ -147,7 +147,7 @@ the same reason: every value clamps to the same number and the thumb cannot move
 | Decision        | Choice                               | Why                                                                                            |
 | --------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------- |
 | Controls        | one `<input type="range">` per thumb | The pointer maths, the keyboard, the form value and the announced value are all the browser's. |
-| `value`         | always an array                      | One shape for one and two thumbs; no union at every callback.                                  |
+| `value`         | a number or a list                   | A number for one thumb, a list for a range. What goes in is what the callbacks give.           |
 | Thumb count     | derived from the value               | One source of truth.                                                                           |
 | Ordering        | sorted, clamped to the neighbour     | A range whose minimum is above its maximum is a control that lies.                             |
 | Collapsed range | both thumbs kept                     | The user can drag them apart again.                                                            |

@@ -222,6 +222,11 @@
     outline: none;
   }
 
+  .uir-color-picker__area[aria-disabled],
+  .uir-color-picker__bar:disabled {
+    cursor: not-allowed;
+  }
+
   .uir-color-picker__bar::-webkit-slider-runnable-track {
     background: var(--_track);
     block-size: var(--uir-space-12);

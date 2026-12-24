@@ -65,6 +65,7 @@ describe("buildExports", () => {
       "./styles.css",
       "./baseline.css",
       "./tokens.css",
+      "./tones.css",
       "./package.json",
     ]);
   });

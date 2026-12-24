@@ -22,6 +22,7 @@ import {
   useControllableState,
   useDismiss,
   useFocusTrap,
+  useInnerLayerPress,
   useIsomorphicLayoutEffect,
   useRepositionOnChange,
   useScrollLock,
@@ -39,7 +40,7 @@ import {
  */
 
 import type { FocusTarget } from "../../types";
-import type { PopoverProps, PopoverVirtualAnchor } from "./popover.types";
+import type { PopoverCloseReason, PopoverProps, PopoverVirtualAnchor } from "./popover.types";
 
 /** Everything `anchor` accepts: a ref, a node, a thunk, a bare rect, or nothing. */
 type PopoverAnchor = FocusTarget | PopoverVirtualAnchor | null;
@@ -80,6 +81,12 @@ function resolveAnchor(anchor: PopoverAnchor): Element | PopoverVirtualAnchor | 
   }
 
   return anchor ?? null;
+}
+
+/** A virtual anchor at one point, for `anchorPosition`. */
+function pointAnchor(x: number, y: number): PopoverVirtualAnchor {
+  const rect = { x, y, top: y, bottom: y, left: x, right: x, width: 0, height: 0 };
+  return { getBoundingClientRect: () => ({ ...rect, toJSON: () => rect }) };
 }
 
 /**
@@ -171,12 +178,15 @@ export function Popover(inProps: PopoverProps) {
     open: openProp,
     defaultOpen = false,
     onOpenChange,
-    anchor,
+    anchor = null,
+    anchorPosition = null,
     placement = "bottom",
-    align = "center",
-    offset = 8,
+    align = anchorPosition === null ? "center" : "start",
+    offset = anchorPosition === null ? 8 : 0,
     viewportPadding = 8,
     modal = false,
+    backdrop = modal ? "dim" : undefined,
+    padding = "md",
     closeOnOutsidePress = true,
     closeOnEscape = true,
     closeOnAnchorOutOfView = true,
@@ -207,6 +217,15 @@ export function Popover(inProps: PopoverProps) {
   });
 
   const surfaceRef = useRef<HTMLDivElement | null>(null);
+  const backdropRef = useRef<HTMLDivElement | null>(null);
+
+  /* A point is an anchor without a size. Its numbers are the key, since the object is often a new one. */
+  const pointX = anchorPosition?.x;
+  const pointY = anchorPosition?.y;
+  const source = useMemo<PopoverAnchor>(
+    () => (pointX === undefined || pointY === undefined ? anchor : pointAnchor(pointX, pointY)),
+    [anchor, pointX, pointY]
+  );
 
   /*
    * The resolved anchor, in two forms.
@@ -328,7 +347,7 @@ export function Popover(inProps: PopoverProps) {
     // nothing to measure before it does.
     if (!open || surfaceNode === null) return;
 
-    const node = resolveAnchor(anchor);
+    const node = resolveAnchor(source);
     anchorRef.current = isPositionSource(node) ? node : null;
     // Synced here rather than read through a getter, because this value is handed to
     // `useAnchorInView` and `useDismiss`, whose effects run after a layout effect and so must
@@ -336,7 +355,7 @@ export function Popover(inProps: PopoverProps) {
     anchorElementRef.current = asElement(anchorRef.current);
 
     measure();
-  }, [anchor, measure, open, surfaceNode]);
+  }, [source, measure, open, surfaceNode]);
 
   /* ---- Repositioning ------------------------------------------------- */
 
@@ -365,21 +384,31 @@ export function Popover(inProps: PopoverProps) {
     restoreFocus,
   });
 
+  const dismiss = (reason: PopoverCloseReason): void => {
+    /*
+     * Focus that is inside a non-modal surface would fall to the page when the surface goes. Escape
+     * takes it back to the anchor. An outside press moves focus by itself, to whatever was pressed.
+     */
+    const active = surfaceRef.current?.ownerDocument.activeElement ?? null;
+    if (
+      (reason === "escape" || backdrop !== undefined) &&
+      !modal &&
+      restoreFocus &&
+      surfaceRef.current?.contains(active)
+    ) {
+      (anchorElementRef.current as HTMLElement | null)?.focus?.({ preventScroll: true });
+    }
+    setOpen(false);
+    onClose?.(reason);
+  };
+
+  const pressedInner = useInnerLayerPress(surfaceRef, open && backdrop !== undefined);
+
   useDismiss({
     active: open,
-    onDismiss: (reason) => {
-      /*
-       * Focus that is inside a non-modal surface would fall to the page when the surface goes. Escape
-       * takes it back to the anchor. An outside press moves focus by itself, to whatever was pressed.
-       */
-      const active = surfaceRef.current?.ownerDocument.activeElement ?? null;
-      if (reason === "escape" && !modal && restoreFocus && surfaceRef.current?.contains(active)) {
-        (anchorElementRef.current as HTMLElement | null)?.focus?.({ preventScroll: true });
-      }
-      setOpen(false);
-      onClose?.(reason);
-    },
+    onDismiss: dismiss,
     containerRef: surfaceRef,
+    backdropRef,
     modal,
     // A press on the anchor must not count as an outside press, or clicking a trigger while
     // its popover is open closes it and the click immediately reopens it.
@@ -432,15 +461,24 @@ export function Popover(inProps: PopoverProps) {
    */
   if (!open) return null;
 
-  const resolved = resolveAnchor(anchor);
+  const resolved = resolveAnchor(source);
   const hasAnchor = isPositionSource(resolved);
 
   return (
     <Portal>
-      {modal ? (
+      {backdrop !== undefined ? (
         <div
+          ref={backdropRef}
           className={cx("uir-popover__backdrop", classNames?.["backdrop"])}
           data-uir-popover-backdrop=""
+          data-backdrop={backdrop === "dim" ? undefined : backdrop}
+          aria-hidden="true"
+          // The press goes no further, and focus stays until the popover has handed it back.
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={(event) => {
+            event.stopPropagation();
+            if (closeOnOutsidePress && !pressedInner()) dismiss("outside-press");
+          }}
         />
       ) : null}
 
@@ -468,6 +506,7 @@ export function Popover(inProps: PopoverProps) {
         data-shifted={position.shifted ? "" : undefined}
         data-tone={tone}
         data-align={align}
+        data-padding={padding === "none" ? "none" : undefined}
         // `data-unpositioned` is what lets a consumer tell "not measured yet" from "measured
         // and centred", which look identical otherwise.
         data-unpositioned={hasAnchor ? undefined : ""}

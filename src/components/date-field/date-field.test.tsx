@@ -240,3 +240,18 @@ describe("DateField: quick choices", () => {
     expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
   });
 });
+
+describe("DateField: onInvalidChange", () => {
+  it("tells of bad text once, and of the end of it", async () => {
+    const onInvalidChange = vi.fn();
+    render(<DateField label="Date" onInvalidChange={onInvalidChange} />);
+    await userEvent.type(field(), "31/02/2026");
+    expect(onInvalidChange).not.toHaveBeenCalled();
+    await userEvent.tab();
+    expect(onInvalidChange).toHaveBeenCalledExactlyOnceWith(true, "31/02/2026");
+
+    await userEvent.clear(field());
+    expect(onInvalidChange).toHaveBeenCalledTimes(2);
+    expect(onInvalidChange).toHaveBeenLastCalledWith(false, "");
+  });
+});

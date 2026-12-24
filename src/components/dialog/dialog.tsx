@@ -30,6 +30,7 @@ import {
   useControllableState,
   useDismiss,
   useFocusTrap,
+  useInnerLayerPress,
   useIsomorphicLayoutEffect,
   useScrollLock,
   useSafeId,
@@ -140,6 +141,7 @@ export function Dialog(inProps: DialogProps) {
     placement = "center",
     backdrop = "dim",
     scroll = "paper",
+    padding = "md",
     initialFocus = "auto",
     restoreFocus = true,
     closeOnEscape = true,
@@ -227,6 +229,8 @@ export function Dialog(inProps: DialogProps) {
     modal: true,
   });
 
+  const pressedInner = useInnerLayerPress(trapContainerRef, open);
+
   useFocusTrap({
     active: open,
     containerRef: trapContainerRef,
@@ -308,6 +312,10 @@ export function Dialog(inProps: DialogProps) {
     onClose?.(reason);
   };
 
+  const pressBackdrop = (): void => {
+    if (closeOnBackdropPress && !pressedInner()) close("backdrop-press");
+  };
+
   return (
     <Portal>
       {/*
@@ -322,17 +330,13 @@ export function Dialog(inProps: DialogProps) {
         aria-hidden="true"
         data-backdrop={backdrop === "dim" ? undefined : backdrop}
         data-closing={closing ? "" : undefined}
-        onClick={() => {
-          if (closeOnBackdropPress) close("backdrop-press");
-        }}
+        onClick={pressBackdrop}
       />
 
       <Scroller
         classNames={classNames}
         body={scroll === "body" && !fullScreen}
-        onBackdropPress={() => {
-          if (closeOnBackdropPress) close("backdrop-press");
-        }}
+        onBackdropPress={pressBackdrop}
       >
         <div
           {...rest}
@@ -366,6 +370,7 @@ export function Dialog(inProps: DialogProps) {
           data-full-screen-below={fullScreen ? undefined : fullScreenBelow}
           data-placement={placement === "center" ? undefined : placement}
           data-scroll={scroll === "body" ? "body" : undefined}
+          data-padding={padding === "none" ? "none" : undefined}
           data-tone={tone}
           data-urgency={urgency}
           /* On its way out, and only for the eyes: the page behind it is in use again. */

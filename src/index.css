@@ -66,6 +66,49 @@
   }
 
   /*
+   * Autofill.
+   *
+   * The browser paints the `input` it filled in, and in most fields that is only a part of the box. So the box takes the
+   * colour, with its corners and what stands beside the input, and the input the same one. Browsers do not
+   * let a page change the background they give the input, so a shadow inside covers it. The colour has to be opaque for
+   * that. In forced colours the browser's own colours stay.
+   */
+  @media (forced-colors: none) {
+    [class*="uir-"]:is(input, select, textarea):is(:autofill, :-webkit-autofill) {
+      -webkit-text-fill-color: var(--uir-text);
+      box-shadow: inset 0 0 0 100vmax
+        var(--uir-autofill, color-mix(in srgb, var(--uir-primary) 14%, var(--uir-surface-raised)));
+      caret-color: var(--uir-text);
+    }
+
+    /* After a reload Chrome shows the value in its own small font until the first click or key. Only the first line of it
+       can be styled. */
+    [class*="uir-"]:is(input, select, textarea):is(:autofill, :-webkit-autofill)::first-line {
+      font-family: var(--uir-font-family);
+      font-size: var(--_font, var(--uir-control-font-size-md));
+    }
+
+    :is(
+      .uir-textbox__control,
+      .uir-combobox__control,
+      .uir-multi-combobox__control,
+      .uir-number-field__control,
+      .uir-date-field__control,
+      .uir-date-range-field__control,
+      .uir-date-time-field__control,
+      .uir-time-field__control,
+      .uir-mention-field__control
+    ):has(:is(:autofill, :-webkit-autofill)) {
+      --_autofill: var(
+        --uir-autofill,
+        color-mix(in srgb, var(--uir-primary) 14%, var(--uir-surface-raised))
+      );
+
+      background-image: linear-gradient(var(--_autofill), var(--_autofill));
+    }
+  }
+
+  /*
    * Tone resolution.
    *
    * Every component that takes a `tone` renders it as `data-tone`, and every one of them

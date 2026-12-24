@@ -158,6 +158,14 @@ export interface SelectOwnProps {
    */
   helperText?: ReactNode | undefined;
 
+  /**
+   * Keep the helper row's height even when there is no `helperText`, so a message
+   * appearing on validation does not push the form down.
+   *
+   * @default false
+   */
+  reserveHelperSpace?: boolean | undefined;
+
   /** Size. @default "md" */
   size?: Size | undefined;
 
@@ -202,6 +210,14 @@ export interface SelectOwnProps {
    * @default false
    */
   required?: boolean | undefined;
+
+  /**
+   * Puts the label inside the box, where a placeholder would be, and moves it up onto the edge once there
+   * is a value or the field is in use. As `Textbox` does with `variant="outlined"`.
+   *
+   * @default false
+   */
+  floatingLabel?: boolean | undefined;
 
   /** Fills the width of the containing block. @default false */
   fullWidth?: boolean | undefined;

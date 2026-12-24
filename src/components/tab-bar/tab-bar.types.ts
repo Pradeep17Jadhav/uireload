@@ -12,6 +12,8 @@ import type { Messages } from "../../i18n";
 
 /** One tab. */
 export interface TabItem {
+  /** `data-*` attributes for the tab, such as a test id. */
+  [data: `data-${string}`]: string | undefined;
   /**
    * The value reported by `onValueChange`. Required and stable, and it must be unique within the bar.
    */

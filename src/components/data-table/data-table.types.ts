@@ -397,7 +397,12 @@ export interface DataTableOwnProps<Row = unknown> {
   virtualized?: boolean | undefined;
 
   /** Extra props for a row, such as a `className` or a `data-*` attribute. */
-  getRowProps?: ((row: Row, index: number) => HTMLAttributes<HTMLTableRowElement>) | undefined;
+  getRowProps?:
+    | ((
+        row: Row,
+        index: number
+      ) => HTMLAttributes<HTMLTableRowElement> & Record<`data-${string}`, string | undefined>)
+    | undefined;
 
   /**
    * What happens when the table is narrow. `hide` leaves out the columns with `hideBelow`, `below` shows

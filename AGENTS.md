@@ -355,6 +355,12 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
    2-unit margin, at the set's one stroke weight (1.75). Wrap each piece in its role (`S` solid body,
    `L` line, `K`/`KF` knockouts, `O`, `F`, `G`; see `GlyphRole` in `src/icons/_create-icon.tsx`).
    Original path data only: never copy another icon set's paths.
+   **Logos of other companies** are the one exception to the style of the set, and not to this rule. They go in
+   `09-brands.mjs`, as one solid `F` form in one colour, with no `Filled`/`Outlined` pair and no redrawing in
+   the set's stroke. Draw the real shape yourself from plain geometry, compare it with the published logo, and
+   leave out any that you cannot match: never ship an approximate logo, and never take a file or path data from an
+   icon set or from the company. Add `Logo` to a name that means something else (`XLogo`, `AppleLogo`). Record the
+   logo, or why it is missing, in `docs/brand-logos.md`, and add it to "Brands" in `icons.stories.tsx`.
 3. **Name it by the set's rules, even when the request gives a name.** A requested name is a
    description, not the final name. If it breaks a rule below, use the conforming name and report the
    old and new names side by side.

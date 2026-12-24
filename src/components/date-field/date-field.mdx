@@ -84,6 +84,12 @@ Quick choices under the calendar, week numbers, and a button that empties the fi
 
 <Canvas of={DateFieldStories.PriceUnderEachDay} />
 
+### Hold back saving
+
+`onInvalidChange` tells the form that what is typed is not a date, so it can wait with saving. Try "31/02/2026".
+
+<Canvas of={DateFieldStories.HoldBackSaving} />
+
 ## Props
 
 <ArgTypes of={DateFieldStories} />

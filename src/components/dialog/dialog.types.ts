@@ -153,6 +153,14 @@ export interface DialogOwnProps {
   /** `top` keeps it near the top, so that it does not move when what is in it grows, as in a search. @default "center" */
   placement?: "center" | "top" | undefined;
 
+  /**
+   * `none` leaves the inside to you: no space around the content. For a list, a table or a page of its
+   * own. The title, the header and the footer keep theirs.
+   *
+   * @default "md"
+   */
+  padding?: "md" | "none" | undefined;
+
   /** What is behind it: darker, blurred, or as it was. @default "dim" */
   backdrop?: "dim" | "blur" | "clear" | undefined;
 

@@ -83,9 +83,11 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(function Bottom
       {/* Safari drops the list role from a list with no markers, so it is stated. */}
       <ul role="list" className={cx("uir-bottom-nav__list", classNames?.list)}>
         {items.map((item) => {
-          const here = item.id === current;
+          const isAction = item.onSelect !== undefined;
+          const here = !isAction && item.id === current;
           const marked = item.badge === true || isRenderable(item.badge);
-          const Element = item.href === undefined || item.disabled ? "button" : LinkComponent;
+          const Element =
+            item.href === undefined || isAction || item.disabled ? "button" : LinkComponent;
           const target =
             Element === "button"
               ? { type: "button" as const, disabled: item.disabled }
@@ -96,7 +98,13 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(function Bottom
                 {...target}
                 className={cx("uir-bottom-nav__link", classNames?.link)}
                 aria-current={here ? "page" : undefined}
+                aria-expanded={isAction ? item.expanded : undefined}
+                aria-haspopup={isAction && item.expanded !== undefined ? "dialog" : undefined}
                 onClick={() => {
+                  if (item.onSelect !== undefined) {
+                    item.onSelect();
+                    return;
+                  }
                   if (!here) setCurrent(item.id);
                   onNavigate?.(item.id);
                 }}

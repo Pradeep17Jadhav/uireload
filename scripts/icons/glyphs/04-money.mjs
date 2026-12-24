@@ -1,5 +1,21 @@
 /** Money, commerce and finance. */
-import { G, K, KF, L, S, circle, dot, ellipse, g, line, poly, rect } from "../lib.mjs";
+import {
+  F,
+  G,
+  K,
+  KF,
+  L,
+  S,
+  at,
+  circle,
+  dot,
+  ellipse,
+  g,
+  line,
+  poly,
+  polygon,
+  rect,
+} from "../lib.mjs";
 
 const card = rect(2.5, 5, 19, 14, 2.2);
 
@@ -130,6 +146,87 @@ export default [
       L(line(5, 18, 7, 18)),
     ],
     ["CurrencyBitcoin"]
+  ),
+  /* Coins, drawn in the style of the set. They are not the official logos. */
+  g(
+    "CurrencyEthereum",
+    [S(poly(12, 2.5, 18, 12, 12, 15.4, 6, 12)), S(poly(12, 21.5, 17.4, 15.4, 12, 18.4, 6.6, 15.4))],
+    []
+  ),
+  g(
+    "CurrencySolana",
+    [
+      S(poly(7, 4.5, 20, 4.5, 17, 7.6, 4, 7.6)),
+      S(poly(4, 10.4, 17, 10.4, 20, 13.6, 7, 13.6)),
+      S(poly(7, 16.4, 20, 16.4, 17, 19.5, 4, 19.5)),
+    ],
+    []
+  ),
+  g(
+    "CurrencyXrp",
+    [
+      L("M4 4.5l4.7 4.7a4.7 4.7 0 0 0 6.6 0L20 4.5"),
+      L("M4 19.5l4.7-4.7a4.7 4.7 0 0 1 6.6 0L20 19.5"),
+    ],
+    []
+  ),
+  g(
+    "CurrencyBnb",
+    [
+      S(poly(12, 9.4, 14.6, 12, 12, 14.6, 9.4, 12)),
+      L(line(7.4, 8.6, 12, 4, 16.6, 8.6)),
+      L(line(7.4, 15.4, 12, 20, 16.6, 15.4)),
+      F(poly(4.2, 10.2, 6, 12, 4.2, 13.8, 2.4, 12)),
+      F(poly(19.8, 10.2, 21.6, 12, 19.8, 13.8, 18, 12)),
+    ],
+    []
+  ),
+  g("CurrencyDogecoin", [L("M8 4h4a8 8 0 0 1 0 16H8Z"), L(line(5, 12, 13, 12))], []),
+  g(
+    "CurrencyCardano",
+    [
+      F(dot(12, 12, 2.2)),
+      ...[0, 60, 120, 180, 240, 300].flatMap((a) => [
+        F(dot(...at(12, 12, 5.4, a), 1.4)),
+        F(dot(...at(12, 12, 8.8, a + 30), 1.1)),
+      ]),
+    ],
+    []
+  ),
+  g(
+    "CurrencyTron",
+    [
+      L(poly(3.5, 4, 20.5, 7.8, 11.5, 20.5)),
+      L(line(3.5, 4, 14.3, 11.4, 20.5, 7.8)),
+      L(line(14.3, 11.4, 11.5, 20.5)),
+    ],
+    []
+  ),
+  g(
+    "CurrencyAvalanche",
+    [S(poly(10.6, 4, 13.6, 9.3, 8, 19.5, 2.6, 19.5)), S(poly(17, 12.8, 21.4, 19.5, 12.8, 19.5))],
+    []
+  ),
+  g("CurrencyChainlink", [S(polygon(6, 12, 12, 9)), KF(polygon(6, 12, 12, 4.6))], []),
+  /* Commodities. */
+  g(
+    "Ingots",
+    [
+      S(poly(9, 5, 15, 5, 17, 11, 7, 11)),
+      S(poly(4.5, 14, 9.2, 14, 11, 20, 2.7, 20)),
+      S(poly(14.8, 14, 19.5, 14, 21.3, 20, 13, 20)),
+    ],
+    []
+  ),
+  g(
+    "OilBarrel",
+    [
+      S(
+        "M5.5 3h13v1.8a1.5 1.5 0 0 1-1 1.4v11.6a1.5 1.5 0 0 1 1 1.4V21h-13v-1.8a1.5 1.5 0 0 1 1-1.4V6.2a1.5 1.5 0 0 1-1-1.4Z"
+      ),
+      K("M12 8.3c1.5 1.7 2.5 3 2.5 4.5a2.5 2.5 0 0 1-5 0c0-1.5 1-2.8 2.5-4.5Z"),
+    ],
+    ["OilBarrel", "PropaneTank"]
   ),
   g(
     "Percent",

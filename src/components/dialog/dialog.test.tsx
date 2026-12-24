@@ -574,3 +574,19 @@ describe("Dialog: parts, widths and scrolling", () => {
     expect(onClose).toHaveBeenCalledWith("backdrop-press");
   });
 });
+
+describe("Dialog: a field in it", () => {
+  it("leaves the focus on a field with autoFocus when the target is the dialog itself", async () => {
+    render(
+      <Dialog open label="Rename" initialFocus="container">
+        <input aria-label="Name" autoFocus />
+      </Dialog>
+    );
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Name" })).toHaveFocus());
+  });
+
+  it("marks a dialog without padding", () => {
+    render(<Harness padding="none" />);
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-padding", "none");
+  });
+});

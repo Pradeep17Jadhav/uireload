@@ -456,7 +456,12 @@ const CASES: Record<string, Case> = {
           description: "One",
           shortcut: "mod+a",
         },
-        { id: "b", label: "Beta", items: [{ id: "c", label: "Gamma" }] },
+        {
+          id: "b",
+          label: "Beta",
+          items: [{ id: "c", label: "Gamma" }],
+          actions: [{ id: "copy", label: "Copy" }],
+        },
       ],
     },
     props: {
@@ -568,11 +573,14 @@ const CASES: Record<string, Case> = {
       showMonths: [false],
       showWeekdays: [false],
       showLegend: [false],
+      splitMonths: [true],
+      showMonthTotals: [true],
       size: SIZES,
       formatValue: { try: [() => "Many"], with: { scale: "diverging" } },
       onDayClick: [() => undefined],
       locale: ["de"],
     },
+    scenes: [{ showMonthTotals: true }],
     later: ["tooltip"],
   },
   BarList: {
