@@ -538,6 +538,22 @@ to run it, with a script that opens every story at phone width, is in "The brows
    touch.
 6. Tab through it, and use it with the keyboard alone.
 
+### 5.8 Adding or changing a chart
+
+The charts follow 5.1 and 5.2. On top of that:
+
+1. **Build on what they share** in `src/internal`: `chart-frame.tsx` (legend, axes, tooltip, keyboard),
+   `chart-scale.ts` (scales, dates, labels that fit) and `chart-types.ts` (the props that have the same name everywhere). The
+   shared styles are on `.uir-chart`, in `line-chart.css`.
+2. **No chart library**, and no canvas. Zooming, panning and live streams stay out: see "The charts" in `docs/new-components.md`.
+3. **Colours come from `--uir-chart-1` to `--uir-chart-8`**, in that order, and stay with their series when another
+   is hidden. `tone` is only for values that are good or bad.
+4. **Place marks in percentages**, so that a server draws the same chart. Measure only to choose how many labels fit.
+5. **The arrow keys reach every value** that the pointer does, and the tooltip's words are read out.
+6. **Pass `timeZone` where a story or a test draws dates.** Without it, the result depends on the computer.
+7. **Add it to the "Charts" group** in `.storybook/groups.ts`, with the title `Charts/<Name>`, and to the order in
+   `.storybook/preview.tsx`.
+
 ## 6. Definition of done
 
 The standard list from `CONTRIBUTING.md`, all enforced in CI:

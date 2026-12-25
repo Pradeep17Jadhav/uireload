@@ -3,6 +3,8 @@
 The day-to-day workflow (scripts, Storybook, the icon generator, test suites and the release
 checklist) is in [`DEVELOPMENT.md`](./DEVELOPMENT.md). This file is the rules.
 
+Questions that do not fit an issue go to [uireload@pradeepjadhav.com](mailto:uireload@pradeepjadhav.com).
+
 ## Setup
 
 ```bash

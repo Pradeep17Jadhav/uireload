@@ -7,7 +7,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-Every component was tried on phones and tablets, upright and on their side.
+## [0.10.0] - 2026-12-25
+
+0.10.0 brings charts, and makes every component work with a finger as well as with a mouse. The library now has 128
+components. Each one was tried in the sizes of phones and tablets, upright and on their side.
 
 ### Added
 
@@ -15,6 +18,7 @@ Every component was tried on phones and tablets, upright and on their side.
   axis), `BarChart` (side by side, stacked, horizontal, histogram, profit and loss, a line over the bars), `PieChart`
   (ring or circle), `ScatterChart`, `HeatmapChart`, `RadarChart` and `GaugeChart`. They follow the theme, have a tooltip
   for the pointer and the arrow keys, and are read out. Legends hide and show their series.
+- The documentation has a "Charts" group in its sidebar, with the seven new ones, `Sparkline` and `CalendarHeatmap`.
 - Tokens for the colours of charts, `--uir-chart-1` to `--uir-chart-8`, and `chartColors` in `createTheme`.
 - `Pagination` has `responsive`, on by default: where the buttons do not fit on one line, it leaves out the first and
   last arrows, then the pages beside the current one, and at last the numbers.
@@ -35,6 +39,8 @@ Every component was tried on phones and tablets, upright and on their side.
 - Hints for keys are hidden on a touch screen in `SearchField`, `Menu` and `CommandPalette`.
 - `DataTable` lets pinned columns scroll with the others where they would take more than 60% of the width.
 - `uireload/baseline.css` keeps a phone from making the text larger when it is turned on its side.
+- The stylesheet for every component is about 82 kB compressed. It was 78 kB.
+- Questions about the library can go to uireload@pradeepjadhav.com. Problems still go to GitHub.
 
 ### Fixed
 

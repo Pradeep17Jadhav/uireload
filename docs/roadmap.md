@@ -54,6 +54,15 @@ No new component, but more options in about 45 of them: bookings by the night in
 buttons, badges and chips, cards and chips in `RadioGroup`, tabs that close, and more. An option was added only when a
 common screen needs it, and none of them changes a default. The examples page of the documentation puts them together.
 
+## Done: 0.10.0, charts, and every component on a phone
+
+0.10.0 brings the library to 128 components, 93 primary and 35 secondary. `LineChart`, `BarChart`, `PieChart`,
+`ScatterChart`, `HeatmapChart`, `RadarChart` and `GaugeChart` are drawn as SVG, without a chart library. Why they are here,
+and what stays out, is in [`new-components.md`](./new-components.md#the-charts).
+
+Controls are larger where the main pointer is a finger, `Pagination` and `Stepper` fit themselves to a narrow screen, and
+lists stay clear of the keyboard of a phone. The list is in the [changelog](../CHANGELOG.md).
+
 ## Done: 0.9.0, what the migrations asked for
 
 No new component. It closes the gaps that the two applications worked around on 0.8.2: the tooltip on a control itself,

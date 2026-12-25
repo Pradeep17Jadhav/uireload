@@ -10,15 +10,17 @@ React.
 
 ## Features
 
-- **121 components:** 86 primary ones, such as buttons, forms, dates, dialogs and tables, and 35 secondary
-  ones, ready-made blocks built from them.
+- **128 components:** 93 building blocks, such as buttons, forms, dates, dialogs, tables and charts, and 35
+  ready-made blocks built from them.
+- **Charts without a chart library:** lines, areas, bars, pies, scatter plots, heatmaps, radars and gauges, in your
+  theme's colors, with tooltips for the pointer and the arrow keys.
 - **786 icons**, each in its own file, so your app only loads the ones you use.
 - **Light, dark and high-contrast themes**, switched with one attribute.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
 - **Phones, tablets and desktops:** every component works from 320px up, with larger controls where you use a finger.
 - **Right-to-left and translations** work out of the box.
-- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 78 kB compressed.
+- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 82 kB compressed.
 - **Works with server rendering**, including Next.js.
 
 ## Install
@@ -175,6 +177,19 @@ Native `Date` and `Intl`, no date library.
 ### Charts
 
 SVG, without a chart library. They follow the theme, work with the keyboard and are read out.
+
+```tsx
+import { LineChart } from "uireload/components/line-chart";
+
+<LineChart
+  label="Visitors"
+  labels={["Mon", "Tue", "Wed", "Thu", "Fri"]}
+  series={[
+    { label: "This week", values: [320, 410, 380, 460, 520] },
+    { label: "Last week", values: [300, 340, 360, 350, 400], dashed: true },
+  ]}
+/>;
+```
 
 | Component         | What it is                                                          |
 | ----------------- | ------------------------------------------------------------------- |
@@ -363,6 +378,11 @@ The same descriptions and examples show up when you hover over a component in yo
 
 Current versions of Chrome, Edge, Firefox and Safari (Chrome and Edge 111+, Firefox 121+,
 Safari 16.4+).
+
+## Contact
+
+Write to [uireload@pradeepjadhav.com](mailto:uireload@pradeepjadhav.com) with a question. For a bug or an idea,
+[open an issue](https://github.com/Pradeep17Jadhav/uireload/issues).
 
 ## License
 

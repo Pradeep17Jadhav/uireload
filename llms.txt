@@ -114,6 +114,17 @@ import Add from "uireload/icons/Add";
 - `List` (+ `ListItem`, `ListItemButton`, `ListItemIcon`, `ListItemText`, `ListSubheader`): plain/interactive/selectable lists.
 - `Tree`: nested `items` to expand and select, one or several; loads on demand.
 
+### Charts (SVG, no chart library; each needs a `label`, its accessible name)
+- `LineChart`: `labels` + `series` as lines or areas; dates, `stacked`, `references` for targets, `rightAxis`.
+- `BarChart`: `labels` + `series` side by side, `stacked` or `orientation="horizontal"`; `negativeTone` for losses; a series can be a line.
+- `PieChart`: `items` as a ring or a circle, with `center` text.
+- `ScatterChart`: `series` of `points` with `x` and `y`; `xTitle` and `yTitle` are required.
+- `HeatmapChart`: `rows`, `columns` and `values`, such as weekday by hour.
+- `RadarChart`: a few scores on three to eight `labels`.
+- `GaugeChart`: one `value` on a dial, with `zones` and a `target`.
+- `Sparkline`: a tiny line, area or bars beside a number.
+- `CalendarHeatmap`: a square for each day.
+
 ### Layout
 - `Grid`: responsive 12-column grid (`container`/item props as typed).
 - `Stack`: 1D flex layout with gap/dividers.
@@ -185,6 +196,8 @@ import Add from "uireload/icons/Add";
 - Use `Toaster` for messages sent from code, `Snackbar` for one you place and control, `Alert` for one that stays.
 - Use `ConfirmDialog` for a yes/no question; `Dialog` for modal blocking tasks; `Drawer` for edge panel; `Popover` for anchored non-modal surface.
 - Do not add `sx`/theme-provider patterns; use `className`, `style`, `classNames`, `slotProps`, and `--uir-*` tokens.
+- Use `LineChart` for change over time, `BarChart` to compare amounts, `PieChart` for the parts of one whole with few slices. Use `Meter` or `ProgressRing` in a card where a `GaugeChart` is too large.
+- Pass `timeZone` to a chart with dates that is rendered on a server.
 - For icon-only controls, provide an accessible name.
 
 ## Where to look for full details

@@ -1,7 +1,7 @@
 {
   "name": "uireload",
-  "version": "0.9.0",
-  "description": "Accessible, themeable React components and icons with no runtime dependencies: 121 components, 786 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
+  "version": "0.10.0",
+  "description": "Accessible, themeable React components and icons with no runtime dependencies: 128 components with charts, 786 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",
     "react-components",
@@ -15,6 +15,7 @@
     "theming",
     "css-variables",
     "icons",
+    "charts",
     "rtl",
     "i18n",
     "ssr",
@@ -1927,7 +1928,8 @@
     "url": "git+https://github.com/Pradeep17Jadhav/uireload.git"
   },
   "bugs": {
-    "url": "https://github.com/Pradeep17Jadhav/uireload/issues"
+    "url": "https://github.com/Pradeep17Jadhav/uireload/issues",
+    "email": "uireload@pradeepjadhav.com"
   },
   "homepage": "https://github.com/Pradeep17Jadhav/uireload#readme",
   "overrides": {

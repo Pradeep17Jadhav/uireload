@@ -92,6 +92,21 @@ changing a component, 5.3 for icons, 5.5 for a secondary component). In short:
 7. Write a story for every state that matters, including dark and high contrast, and check them in
    Storybook with the scheme, direction and theme toolbars.
 
+## Charts
+
+The charts are in `src/components/*-chart`, and share what is in `src/internal`:
+
+| File                                      | What it has                                                                                              |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `chart-types.ts`                          | The props and types that the charts share.                                                               |
+| `chart-frame.tsx`                         | The legend, the axes, the tooltip, the colours, and the way through the values by pointer and keyboard.  |
+| `chart-cartesian.tsx`                     | The drawing of `LineChart` and `BarChart`.                                                               |
+| `chart-scale.ts`, `line-path.ts`          | The numbers behind them: round steps, labels that fit, fewer points for long lines, and paths. No React. |
+| `../components/line-chart/line-chart.css` | The styles that all charts share, on `.uir-chart`. The other stylesheets have only what is their own.    |
+
+Their colours are the tokens `--uir-chart-1` to `--uir-chart-8`. Rules for a new or changed chart are in
+[`AGENTS.md`](./AGENTS.md) section 5.8.
+
 ## Icons
 
 Icons are generated. Never edit `src/icons/*.tsx` by hand.

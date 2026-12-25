@@ -67,8 +67,9 @@
     gap: var(--uir-space-2) var(--uir-space-4);
     list-style: none;
     margin: 0;
-    /* The names line up with the edge of the chart, and their press area goes past it. */
-    margin-inline: calc(-1 * var(--uir-space-8));
+    /* The names line up with the edge of the chart, and their press area goes past it. Not at the end, where it
+       would make a scrolling place around the chart scroll sideways. */
+    margin-inline-start: calc(-1 * var(--uir-space-8));
     padding: 0;
   }
 
@@ -127,6 +128,8 @@
     display: grid;
     /* Half a label above the highest value. */
     padding-block-start: var(--uir-space-8);
+    /* Room for the last dot and the last label, which go a little past the drawing. */
+    padding-inline-end: var(--uir-space-8);
     position: relative;
     grid-template:
       "left-title left plot right right-title" minmax(0, 1fr)
