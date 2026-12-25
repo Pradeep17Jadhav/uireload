@@ -236,9 +236,8 @@ marks and the bubbles all read the same property, so they cannot disagree about 
 - **Vertical pointer interaction.** `orientation="vertical"` renders and is keyboard-operable, but the
   drawn geometry is inverted (`inset-block-end`) rather than re-derived, so the fill and the pointer hit
   area are worth browser-checking before this is relied on.
-- **Touch.** `input[type=range]` handles touch natively, and the drawn thumb is sized from a token
-  rather than from the platform's own thumb, so the visual and the hit area can differ slightly on a
-  touch device.
+- **Touch.** `input[type=range]` handles touch natively. The area that takes the finger is larger than the drawn thumb
+  on a touch screen, so the two differ there on purpose.
 - **`aria-valuemin` / `aria-valuemax` overrides** for a non-contiguous scale. Not applicable to a
   linear slider, and recorded so its absence is understood rather than assumed.
 

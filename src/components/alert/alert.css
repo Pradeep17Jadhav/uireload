@@ -150,14 +150,14 @@
     align-items: center;
     appearance: none;
     background-color: transparent;
-    block-size: var(--uir-space-28);
+    block-size: max(var(--uir-space-28), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-sm);
     color: inherit;
     cursor: pointer;
     display: inline-flex;
     flex-shrink: 0;
-    inline-size: var(--uir-space-28);
+    inline-size: max(var(--uir-space-28), var(--uir-touch-part));
     justify-content: center;
     margin-block: calc(var(--uir-space-xs) * -1);
     margin-inline-end: calc(var(--uir-space-sm) * -1);

@@ -48,7 +48,7 @@
     flex-direction: column;
     inline-size: var(--uir-tour-width, var(--uir-size-md));
     inset: 0 auto auto 0;
-    max-block-size: calc(100vh - var(--uir-space-24));
+    max-block-size: calc(100dvh - var(--uir-space-24));
     max-inline-size: calc(100vw - var(--uir-space-24));
     outline: none;
     pointer-events: auto;

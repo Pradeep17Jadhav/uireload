@@ -104,6 +104,8 @@ Found while building the secondary components and the agent docs, and not fixed 
 | Most AI, social and payment logos are missing from the icons: Claude, OpenAI, Gemini, WhatsApp, Discord, Visa and others                     | They cannot be drawn exactly by hand. They need a source with the exact shapes, such as Simple Icons. The list is in [`brand-logos.md`](./brand-logos.md). |
 | `DateRangeField` does not tell a form that the typed text is not a date                                                                      | Give it `onInvalidChange`, as `DateField` has.                                                                                                             |
 | No measurement of how well an agent uses the library                                                                                         | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                    |
+| Phones and tablets were tried in the device mode of Chrome only                                                                              | Try the fields, the lists above the keyboard, the drawers and the messages on a real iPhone and a real Android phone.                                      |
+| A price under each day of a `Calendar` is cut off below 340px, where a day is 30px wide                                                      | Leave the price out there, or shorten it.                                                                                                                  |
 
 ## Secondary components
 

@@ -37,7 +37,7 @@ describe("the height tokens themselves", () => {
   it("keeps every control height at or above 24px", () => {
     const declared = [...TOKENS_CSS.matchAll(/--uir-control-height-(sm|md|lg):\s*([\d.]+)rem/g)];
 
-    expect(declared.length, "no control heights found in tokens.css").toBe(3);
+    expect(declared.length, "no control heights found in tokens.css").toBe(6);
 
     for (const [, tier, value] of declared) {
       const px = Number(value) * 16;
@@ -49,6 +49,7 @@ describe("the height tokens themselves", () => {
   });
 
   it("keeps `sm` at the 28px the docs promise, comfortably above the 24px floor", () => {
+    // The first three are for a mouse, and the other three for a finger.
     // Pinned rather than merely "at least", because foundations.md quotes `1.5rem` verbatim and a
     // silent change to either would make the documentation wrong.
     expect(TOKENS_CSS).toMatch(/--uir-control-height-sm:\s*1\.75rem;/);

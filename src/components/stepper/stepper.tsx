@@ -15,8 +15,15 @@
  * silently loses the only thing the component communicates.
  */
 
-import { forwardRef, useId } from "react";
-import { composeHandlers, cx, useDefaultProps, useTranslator } from "../../internal";
+import { forwardRef, useId, useMemo, useRef } from "react";
+import {
+  composeHandlers,
+  composeRefs,
+  cx,
+  useDefaultProps,
+  useTooNarrow,
+  useTranslator,
+} from "../../internal";
 import { formatMessage } from "../../i18n";
 
 /*
@@ -26,6 +33,9 @@ import { formatMessage } from "../../i18n";
  */
 
 import type { StepperProps, StepperStep } from "./stepper.types";
+
+/** The narrowest column, in pixels, in which a step of a horizontal strip still reads well. */
+const STEP_WIDTH = { label: 80, text: 128, beside: 144 } as const;
 
 /**
  * Shows the steps of a task and where the user is.
@@ -62,7 +72,8 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     active = 0,
     onStepChange,
     navigation = "linear",
-    orientation = "horizontal",
+    orientation: orientationProp = "horizontal",
+    responsive = true,
     variant = "numbered",
     size = "md",
     labelPlacement: labelPlacementProp,
@@ -79,6 +90,23 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     ...rest
   } = props;
   const t = useTranslator(messages);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const setRoot = useMemo(() => composeRefs(rootRef, ref), [ref]);
+
+  /* Text under a word or two of label needs wider columns, and a label beside its marker the widest. */
+  const stepWidth =
+    labelPlacementProp === "inline-end"
+      ? STEP_WIDTH.beside
+      : steps.some((item) => item.description !== undefined || item.errorText !== undefined)
+        ? STEP_WIDTH.text
+        : STEP_WIDTH.label;
+  const stacked = useTooNarrow(
+    rootRef,
+    steps.length * stepWidth,
+    responsive && orientationProp === "horizontal" && variant !== "bar"
+  );
+  const orientation = stacked ? "vertical" : orientationProp;
 
   const optionalWord = t("common.optional");
   const noun = stepLabel ?? t("common.step");
@@ -98,7 +126,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
    * orientation is worse than one that resolves to the right thing.
    */
   const labelPlacement =
-    labelPlacementProp ??
+    (stacked ? undefined : labelPlacementProp) ??
     (orientation === "vertical"
       ? "inline-end"
       : variant === "numbered"
@@ -292,7 +320,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
   return (
     <div
       {...rest}
-      ref={ref}
+      ref={setRoot}
       className={cx("uir-stepper", classNames?.root, className)}
       style={style}
       /* A plain `div` cannot carry a name, so one that has a name is a group. */

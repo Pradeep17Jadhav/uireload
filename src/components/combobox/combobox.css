@@ -118,7 +118,7 @@
     color: var(--uir-text);
     flex: 1 1 auto;
     font: inherit;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     inline-size: 100%;
     margin: 0;
     min-inline-size: 0;
@@ -127,7 +127,7 @@
   }
 
   .uir-combobox[data-size="sm"] .uir-combobox__input {
-    font-size: var(--uir-control-font-size-sm);
+    font-size: max(var(--uir-control-font-size-sm), var(--uir-field-font-size-min));
   }
 
   .uir-combobox[data-size="lg"] .uir-combobox__input {
@@ -137,6 +137,10 @@
   .uir-combobox__input::placeholder {
     color: var(--uir-text-muted);
     opacity: 1;
+  }
+
+  .uir-combobox__input:placeholder-shown {
+    text-overflow: ellipsis;
   }
 
   .uir-combobox__adornment {
@@ -150,14 +154,14 @@
   .uir-combobox__toggle {
     align-items: center;
     background: transparent;
-    block-size: var(--uir-space-28);
+    block-size: max(var(--uir-space-28), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-pill);
     color: var(--uir-text-muted);
     cursor: pointer;
     display: inline-flex;
     flex-shrink: 0;
-    inline-size: var(--uir-space-28);
+    inline-size: max(var(--uir-space-28), var(--uir-touch-part));
     justify-content: center;
     padding: 0;
   }
@@ -224,7 +228,10 @@
     gap: var(--uir-space-1);
     list-style: none;
     margin: 0;
-    max-block-size: var(--uir-combobox-menu-max-height, min(60vh, var(--uir-size-sm)));
+    max-block-size: var(
+      --uir-combobox-menu-max-height,
+      min(60dvh, var(--uir-size-sm), var(--uir-popover-room, 100dvh))
+    );
     overflow-y: auto;
     padding: var(--uir-space-4);
     scroll-padding-block: var(--uir-space-4);
@@ -264,10 +271,10 @@
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     gap: var(--uir-space-1);
     line-height: var(--uir-line-height);
-    min-block-size: var(--uir-space-32);
+    min-block-size: max(var(--uir-space-32), var(--uir-touch-row));
     padding-block: var(--uir-space-6);
     padding-inline: var(--uir-space-10);
     position: relative;
@@ -388,7 +395,7 @@
 
   .uir-combobox[data-floating-label] .uir-combobox__label {
     color: var(--uir-text-muted);
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     font-weight: var(--uir-font-weight-regular);
     inset-block-start: 50%;
     inset-inline-start: var(--_label-inline);

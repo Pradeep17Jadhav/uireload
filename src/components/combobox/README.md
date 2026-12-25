@@ -106,6 +106,12 @@ Tokens (read, never declared): `--uir-combobox-border`, `--uir-combobox-border-h
 `--uir-combobox-ring`, `--uir-combobox-fill`, `--uir-combobox-radius`,
 `--uir-combobox-menu-max-height`, `--uir-combobox-active`.
 
+## On phones and tablets
+
+- The field, its small buttons and the rows of the list are larger on a touch screen, and its text is at least 16px.
+- The list opens at the side with more room and is never higher than that, so it does not cover the field or go under
+  the keyboard.
+
 ## Accessibility
 
 - A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.

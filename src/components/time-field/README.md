@@ -75,6 +75,10 @@ Variables (read, never declared): `--uir-time-field-border`, `--uir-time-field-b
 - In the picker, `ArrowUp` and `ArrowDown` choose, `ArrowLeft` and `ArrowRight` change column, and `Home` and `End` go to the ends.
 - `Enter` in the picker keeps the time and goes back to the field. `Escape` closes it.
 
+## On phones and tablets
+
+- The field and its small buttons are larger on a touch screen, and its text is at least 16px.
+
 ## Accessibility
 
 - A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.

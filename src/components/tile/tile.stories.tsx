@@ -100,7 +100,7 @@ export const Interactive: Story = {
       style={{
         display: "grid",
         gap: "var(--uir-space)",
-        gridTemplateColumns: "1fr 1fr",
+        gridTemplateColumns: "repeat(auto-fit, minmax(11rem, 1fr))",
         padding: "2rem",
       }}
     >
@@ -133,7 +133,7 @@ export const Link: Story = {
       style={{
         display: "grid",
         gap: "var(--uir-space)",
-        gridTemplateColumns: "1fr 1fr",
+        gridTemplateColumns: "repeat(auto-fit, minmax(11rem, 1fr))",
         padding: "2rem",
       }}
     >
@@ -212,7 +212,7 @@ export const WithHeaderAndFooter: Story = {
       style={{
         display: "grid",
         gap: "var(--uir-space)",
-        gridTemplateColumns: "1fr 1fr",
+        gridTemplateColumns: "repeat(auto-fit, minmax(11rem, 1fr))",
         padding: "2rem",
       }}
     >
@@ -253,7 +253,7 @@ export const Loading: Story = {
       style={{
         display: "grid",
         gap: "var(--uir-space)",
-        gridTemplateColumns: "1fr 1fr",
+        gridTemplateColumns: "repeat(auto-fit, minmax(11rem, 1fr))",
         padding: "2rem",
       }}
     >
@@ -326,7 +326,13 @@ export const Selected: Story = {
   render: function Selected() {
     const [plan, setPlan] = useState("team");
     return (
-      <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "repeat(3, 1fr)" }}>
+      <div
+        style={{
+          display: "grid",
+          gap: "1rem",
+          gridTemplateColumns: "repeat(auto-fit, minmax(8rem, 1fr))",
+        }}
+      >
         {["Solo", "Team", "Company"].map((name) => (
           <Tile
             key={name}
@@ -350,7 +356,7 @@ export const HighContrastRtl: Story = {
       style={{
         display: "grid",
         gap: "var(--uir-space)",
-        gridTemplateColumns: "1fr 1fr",
+        gridTemplateColumns: "repeat(auto-fit, minmax(11rem, 1fr))",
         padding: "2rem",
       }}
     >
@@ -371,7 +377,7 @@ export const FullHeight: Story = {
       style={{
         display: "grid",
         gap: "1rem",
-        gridTemplateColumns: "repeat(3, 1fr)",
+        gridTemplateColumns: "repeat(auto-fit, minmax(8rem, 1fr))",
         padding: "2rem",
       }}
     >

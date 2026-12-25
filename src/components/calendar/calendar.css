@@ -6,7 +6,7 @@
  */
 @layer uireload.components {
   .uir-calendar {
-    --_cell: var(--uir-space-36);
+    --_cell: max(var(--uir-space-36), calc(var(--uir-touch-part) + var(--uir-space-8)));
 
     box-sizing: border-box;
     color: var(--uir-text);
@@ -15,6 +15,7 @@
     font-family: var(--uir-font-family);
     gap: calc(var(--uir-space) * 0.5);
     inline-size: calc(var(--uir-calendar-cell-size, var(--_cell)) * 7 + var(--uir-space) * 1.5);
+    max-inline-size: 100%;
     padding: calc(var(--uir-space) * 0.75);
   }
 
@@ -75,11 +76,11 @@
 
   .uir-calendar__nav-button {
     align-items: center;
-    block-size: var(--uir-space-32);
+    block-size: max(var(--uir-space-32), var(--uir-touch-row));
     border-radius: var(--uir-radius-md);
     color: var(--uir-text-muted);
     display: inline-flex;
-    inline-size: var(--uir-space-32);
+    inline-size: max(var(--uir-space-32), var(--uir-touch-part));
     justify-content: center;
   }
 
@@ -101,6 +102,16 @@
     border-collapse: collapse;
     border-spacing: 0;
     table-layout: fixed;
+  }
+
+  /* The days share the width there is, so a calendar in a narrow place gets smaller days, not a cut one. */
+  .uir-calendar:not([data-months]) .uir-calendar__grid,
+  .uir-calendar:not([data-months]) .uir-calendar__day {
+    inline-size: 100%;
+  }
+
+  .uir-calendar:not([data-months]) .uir-calendar__weekday {
+    inline-size: auto;
   }
 
   .uir-calendar__weekday {
@@ -269,6 +280,36 @@
     gap: var(--uir-space-12) var(--uir-space-24);
   }
 
+  /* On a phone the months are under one another, and as wide as one month is. */
+  @media (width < 600px) {
+    .uir-calendar[data-months] {
+      inline-size: calc(var(--uir-calendar-cell-size, var(--_cell)) * 7 + var(--uir-space) * 1.5);
+    }
+
+    .uir-calendar[data-months] .uir-calendar__title {
+      text-align: start;
+      white-space: normal;
+    }
+
+    .uir-calendar[data-months] .uir-calendar__nav {
+      flex: none;
+    }
+
+    .uir-calendar[data-months] .uir-calendar__months {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .uir-calendar[data-months] .uir-calendar__grid,
+    .uir-calendar[data-months] .uir-calendar__day {
+      inline-size: 100%;
+    }
+
+    .uir-calendar[data-months] .uir-calendar__weekday {
+      inline-size: auto;
+    }
+  }
+
   .uir-calendar__caption {
     font-size: var(--uir-control-font-size-sm);
     font-weight: var(--uir-font-weight-medium);
@@ -325,7 +366,7 @@
   }
 
   .uir-calendar[data-size="sm"] {
-    --_cell: var(--uir-space-32);
+    --_cell: max(var(--uir-space-32), calc(var(--uir-touch-part) + var(--uir-space-4)));
   }
 
   .uir-calendar[data-size="sm"] .uir-calendar__title {
@@ -367,7 +408,7 @@
     font: inherit;
     font-size: var(--uir-control-font-size-sm);
     font-weight: var(--uir-font-weight-medium);
-    min-block-size: var(--uir-space-28);
+    min-block-size: max(var(--uir-space-28), var(--uir-touch-part));
     padding-inline: var(--uir-space-8);
   }
 

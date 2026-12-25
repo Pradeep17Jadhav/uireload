@@ -151,6 +151,7 @@ type-checked, linted and tested in CI, so it cannot rot.
 | Tones         | `tone` takes the seven `TONES` and `variant` the four `VARIANTS` from `src/foundations.ts`; never a local list.                                                                                                                                                        |
 | `as`          | Components that can be links or layout wrappers take `as` (Box, Button, Container, Grid, IconButton, Link, List, Stack, Table, Text, Tile).                                                                                                                            |
 | Direction     | Logical properties only (`margin-inline-start`, `inset-inline-end`). Enforced by `npm run lint:css`.                                                                                                                                                                   |
+| Screens       | Works from 320px up, with a finger and with a mouse. Sizes for touch come from `--uir-touch-row`, `--uir-touch-part` and `--uir-field-font-size-min`. See "Phones, tablets and touch" in `AGENTS.md` section 5.6.                                                      |
 | Refs          | Forwarded to the root element for single-element components. Document the element type.                                                                                                                                                                                |
 | Styling props | `className` and `style` on the root. No `sx`.                                                                                                                                                                                                                          |
 | Controlled    | Any open/closed or checked state accepts `value` + `defaultValue` + `onValueChange` via `useControllableState`.                                                                                                                                                        |
@@ -178,7 +179,9 @@ type-checked, linted and tested in CI, so it cannot rot.
 7. `axe` reports zero violations in the Storybook a11y addon.
 8. The component's stylesheet is wrapped in `@layer uireload.components` and contains
    no physical direction properties.
-9. The comments follow "Comments for people and agents", and the example renders with no warnings.
-10. Nothing is copied from another library, an application or a screenshot.
-11. It has been checked against "Mistakes made before" (section 5.6 of [`AGENTS.md`](../../AGENTS.md)), and its
+9. It was looked at in a browser at 320, 360, 768 and 1280px, with touch and with a mouse, and what changes on a phone
+   is in `README.md` under "On phones and tablets".
+10. The comments follow "Comments for people and agents", and the example renders with no warnings.
+11. Nothing is copied from another library, an application or a screenshot.
+12. It has been checked against "Mistakes made before" (section 5.6 of [`AGENTS.md`](../../AGENTS.md)), and its
     stories have been looked at in a browser, at phone width too.

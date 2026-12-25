@@ -166,10 +166,10 @@ export const CustomLabel: Story = {
 /** Every variant in every size of placeholder, for spotting rhythm problems at a glance. */
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
+    <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem 0" }}>
       {[32, 48, 64, 96].map((size) => (
         <div key={size} style={{ display: "flex", alignItems: "center", gap: "var(--uir-space)" }}>
-          <code style={{ inlineSize: "4rem" }}>{`${size}px`}</code>
+          <code style={{ inlineSize: "3rem" }}>{`${size}px`}</code>
           <Skeleton {...args} variant="circular" width={size} height={size} />
           <Skeleton {...args} variant="rounded" width={size} height={size} />
         </div>

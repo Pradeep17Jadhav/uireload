@@ -47,7 +47,7 @@
     color: var(--uir-text);
     cursor: text;
     display: flex;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     gap: var(--uir-space-6);
     min-block-size: var(--uir-control-height-md);
     padding-inline: var(--uir-control-pad-inline-md) var(--uir-space-4);
@@ -57,7 +57,7 @@
   }
 
   .uir-multi-combobox[data-size="sm"] .uir-multi-combobox__control {
-    font-size: var(--uir-control-font-size-sm);
+    font-size: max(var(--uir-control-font-size-sm), var(--uir-field-font-size-min));
     min-block-size: var(--uir-control-height-sm);
     padding-inline: var(--uir-control-pad-inline-sm) var(--uir-space-2);
   }
@@ -111,8 +111,8 @@
     flex: 1 1 var(--uir-multi-combobox-input-min, var(--uir-space-64));
     font: inherit;
     margin: 0;
-    min-block-size: var(--uir-space-24);
-    min-inline-size: var(--uir-space-24);
+    min-block-size: max(var(--uir-space-24), var(--uir-touch-part));
+    min-inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     outline: none;
     padding: 0;
   }
@@ -120,6 +120,10 @@
   .uir-multi-combobox__input::placeholder {
     color: var(--uir-text-muted);
     opacity: 1;
+  }
+
+  .uir-multi-combobox__input:placeholder-shown {
+    text-overflow: ellipsis;
   }
 
   .uir-multi-combobox__helper {
@@ -170,7 +174,7 @@
     font-size: var(--uir-control-font-size-sm);
     line-height: var(--uir-line-height-snug);
     max-inline-size: 100%;
-    min-block-size: var(--uir-space-24);
+    min-block-size: max(var(--uir-space-24), var(--uir-touch-part));
     min-inline-size: 0;
     padding-inline: var(--uir-space-8);
   }
@@ -181,7 +185,7 @@
 
   .uir-multi-combobox[data-size="lg"] .uir-multi-combobox__chip {
     font-size: var(--uir-control-font-size-md);
-    min-block-size: var(--uir-space-28);
+    min-block-size: max(var(--uir-space-28), var(--uir-touch-part));
   }
 
   .uir-multi-combobox__chip-label {
@@ -203,7 +207,7 @@
     display: inline-flex;
     flex: none;
     font-size: var(--uir-icon-size-sm);
-    inline-size: var(--uir-space-24);
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     justify-content: center;
     margin: 0;
     padding: 0;
@@ -249,7 +253,7 @@
     align-items: center;
     appearance: none;
     background: transparent;
-    block-size: var(--uir-space-28);
+    block-size: max(var(--uir-space-28), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-pill);
     color: var(--uir-text-muted);
@@ -257,7 +261,7 @@
     display: inline-flex;
     flex-shrink: 0;
     font-size: var(--uir-icon-size-md);
-    inline-size: var(--uir-space-28);
+    inline-size: max(var(--uir-space-28), var(--uir-touch-part));
     justify-content: center;
     margin: 0;
     padding: 0;
@@ -281,8 +285,8 @@
   }
 
   .uir-multi-combobox[data-size="sm"] .uir-multi-combobox__button {
-    block-size: var(--uir-space-24);
-    inline-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
   }
 
   .uir-multi-combobox__toggle > svg {
@@ -305,7 +309,10 @@
   .uir-multi-combobox__listbox {
     box-sizing: border-box;
     font-family: var(--uir-font-family);
-    max-block-size: var(--uir-multi-combobox-menu-max-height, min(60vh, var(--uir-size-sm)));
+    max-block-size: var(
+      --uir-multi-combobox-menu-max-height,
+      min(60dvh, var(--uir-size-sm), var(--uir-popover-room, 100dvh))
+    );
     overflow-y: auto;
     padding: var(--uir-space-4);
     scroll-padding-block: var(--uir-space-4);
@@ -333,10 +340,10 @@
     color: var(--uir-text);
     cursor: pointer;
     display: flex;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     gap: var(--uir-space-10);
     line-height: var(--uir-line-height);
-    min-block-size: var(--uir-space-32);
+    min-block-size: max(var(--uir-space-32), var(--uir-touch-row));
     padding-block: var(--uir-space-6);
     padding-inline: var(--uir-space-10);
   }

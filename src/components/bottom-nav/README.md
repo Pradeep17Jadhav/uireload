@@ -65,6 +65,10 @@ Variables (read, never declared): `--uir-bottom-nav-border`, `--uir-bottom-nav-c
 
 - `Tab` goes through the places, and `Enter` follows one.
 
+## On phones and tablets
+
+- Under 600px the names are under the icons, also with `inline`.
+
 ## Accessibility
 
 - The root is a `nav` with a list. The current place has `aria-current="page"`.

@@ -417,6 +417,15 @@
   --uir-control-height-lg: 2.75rem;
   --uir-control-min-width: 3rem;
 
+  /*
+   * The least size on a touch screen, nothing with a mouse. A component takes the larger of its own size
+   * and these: `row` for a row of a list or a menu, `part` for a small button inside another control, and
+   * `field-font-size-min` for the text of a field.
+   */
+  --uir-touch-row: 0px;
+  --uir-touch-part: 0px;
+  --uir-field-font-size-min: 0px;
+
   --uir-control-pad-inline-sm: 0.75rem;
   --uir-control-pad-inline-md: 0.875rem;
   --uir-control-pad-inline-lg: 1.125rem;
@@ -703,6 +712,28 @@
   --uir-shadow-md: 0 0 transparent;
   --uir-shadow-lg: 0 0 transparent;
   --uir-shadow-xl: 0 0 transparent;
+}
+
+/*
+ * Touch.
+ *
+ * A finger covers far more than the tip of a mouse pointer, so where the main pointer is a finger the
+ * controls, the rows of a list and the small buttons inside a field grow. A mouse keeps the sizes above,
+ * also in a narrow window.
+ *
+ * The text of a field is at least 16px there. Safari on an iPhone zooms into the page when a field with
+ * smaller text gets the focus, and it does not zoom out again.
+ */
+@media (pointer: coarse) {
+  :root,
+  [data-uir-scheme="light"] {
+    --uir-control-height-sm: 2.125rem;
+    --uir-control-height-md: 2.5rem;
+    --uir-control-height-lg: 3rem;
+    --uir-touch-row: 2.75rem;
+    --uir-touch-part: 2rem;
+    --uir-field-font-size-min: 16px;
+  }
 }
 
 /*

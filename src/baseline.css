@@ -14,6 +14,12 @@
 @layer uireload.tokens, uireload.base, uireload.utilities, uireload.components;
 
 @layer uireload.base {
+  /* A phone on its side makes some of the text larger by itself, which breaks the sizes of the theme. */
+  :where(html) {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   :where(body) {
     background-color: var(--uir-background);
     color: var(--uir-text);

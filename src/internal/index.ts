@@ -58,6 +58,7 @@ export { elementRef } from "./element-ref";
 export { useAutoLoad } from "./use-auto-load";
 export { accepts, formatSize, sameFile } from "./files";
 export { useNodeRef } from "./use-node-ref";
+export { innerWidth, useTooNarrow } from "./use-too-narrow";
 export { cssLength } from "./css-length";
 export { dataAttributes } from "./data-attributes";
 export { holdPointer } from "./hold-pointer";

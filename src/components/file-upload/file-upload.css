@@ -288,7 +288,7 @@
     align-items: center;
     appearance: none;
     background: transparent;
-    block-size: var(--uir-space-28);
+    block-size: max(var(--uir-space-28), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-pill);
     color: var(--uir-text-muted);
@@ -296,7 +296,7 @@
     display: inline-flex;
     flex-shrink: 0;
     font-size: var(--uir-icon-size-md);
-    inline-size: var(--uir-space-28);
+    inline-size: max(var(--uir-space-28), var(--uir-touch-part));
     justify-content: center;
     margin: 0;
     padding: 0;

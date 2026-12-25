@@ -75,7 +75,10 @@ export const Tones: Story = {
     <div style={{ display: "grid", gap: "var(--uir-control-gap)" }}>
       {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
         (tone) => (
-          <div key={tone} style={{ display: "flex", gap: "var(--uir-control-gap)" }}>
+          <div
+            key={tone}
+            style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-control-gap)" }}
+          >
             <Button {...args} variant="ghost" tone={tone}>
               {tone}
             </Button>
@@ -94,7 +97,14 @@ export const Tones: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ display: "flex", gap: "var(--uir-control-gap)", alignItems: "center" }}>
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "var(--uir-control-gap)",
+        alignItems: "center",
+      }}
+    >
       <Button {...args} size="sm">
         Small
       </Button>

@@ -79,7 +79,7 @@
     color: var(--uir-page-footer-link-color, var(--uir-text-muted));
     display: inline-block;
     /* Tall enough to tap without a gap that makes the column look loose. */
-    padding-block: var(--uir-space-4);
+    padding-block: max(var(--uir-space-4), calc(var(--uir-touch-part) / 4));
   }
 
   @media (hover: hover) and (pointer: fine) {

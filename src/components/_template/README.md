@@ -33,6 +33,10 @@ List the parts, which are the `classNames` keys, and the component variables wit
 
 One row for each key: what it does, and which keys are left to the page.
 
+## On phones and tablets
+
+What changes on a touch screen or under 600px. Leave the section out when nothing does.
+
 ## Accessibility
 
 - The role, and where the name comes from: `label`, `aria-label`, or the `FormField` around it.

@@ -224,6 +224,11 @@ export interface ThemeTokens {
   iconSizeMd: string;
   iconSizeLg: string;
 
+  /* ---- Touch, nothing with a mouse ---- */
+  touchRow: string;
+  touchPart: string;
+  fieldFontSizeMin: string;
+
   /* ---- Motion (0.4.0 scales) ---- */
   durationQuick: string;
   durationSpinFast: string;
@@ -423,6 +428,9 @@ export const TOKENS = {
   iconSizeSm: "--uir-icon-size-sm",
   iconSizeMd: "--uir-icon-size-md",
   iconSizeLg: "--uir-icon-size-lg",
+  touchRow: "--uir-touch-row",
+  touchPart: "--uir-touch-part",
+  fieldFontSizeMin: "--uir-field-font-size-min",
   durationQuick: "--uir-duration-quick",
   durationSpinFast: "--uir-duration-spin-fast",
   durationSpin: "--uir-duration-spin",

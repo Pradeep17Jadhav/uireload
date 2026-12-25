@@ -88,11 +88,11 @@
    * `left: 1rem` snackbar in an RTL page sits on the wrong side of the reading flow.
    */
   .uir-snackbar[data-placement^="top-"] {
-    inset-block-start: var(--uir-space);
+    inset-block-start: calc(var(--uir-space) + env(safe-area-inset-top, 0px));
   }
 
   .uir-snackbar[data-placement^="bottom-"] {
-    inset-block-end: var(--uir-space);
+    inset-block-end: calc(var(--uir-space) + env(safe-area-inset-bottom, 0px));
   }
 
   .uir-snackbar[data-placement$="-start"] {
@@ -107,6 +107,16 @@
     inline-size: fit-content;
     inset-inline: 0;
     margin-inline: auto;
+  }
+
+  /* On a phone a corner is no place of its own: every message is as wide as the screen allows. */
+  @media (width < 600px) {
+    .uir-snackbar[data-placement] {
+      inline-size: auto;
+      inset-inline: var(--uir-space);
+      margin-inline: 0;
+      max-inline-size: none;
+    }
   }
 
   /* ---- Tone ---------------------------------------------------------- */

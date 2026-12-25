@@ -213,6 +213,10 @@ glyph is a control users aim at in a hurry while something is overlaying their p
 The panel does not animate unless you ask for it. A drawer that slides in over the content the user is reading makes them
 wait for it. With `transition="slide"` it moves for `--uir-duration`, and not at all for people who ask for less motion.
 
+## On phones and tablets
+
+- A drawer is never wider or higher than the screen, and stays clear of the notch and the home bar.
+
 ## Accessibility
 
 - `role="dialog"`, `aria-modal` only when modal, named by `title` through `aria-labelledby` or by the

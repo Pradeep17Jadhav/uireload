@@ -105,9 +105,19 @@
     z-index: var(--uir-z-index-overlay);
   }
 
+  /* The bar of the phone, and its camera, are over the edges of the screen. */
+  .uir-drawer:is([data-vertical], [data-placement="block-end"]) {
+    padding-block-end: env(safe-area-inset-bottom, 0);
+  }
+
+  .uir-drawer:is([data-vertical], [data-placement="block-start"]) {
+    padding-block-start: env(safe-area-inset-top, 0);
+  }
+
   .uir-drawer[data-vertical] {
     block-size: 100%;
     inline-size: var(--uir-drawer-size, var(--uir-size-md));
+    max-inline-size: 100%;
   }
 
   .uir-drawer[data-placement="inline-start"] {
@@ -130,7 +140,7 @@
    */
   .uir-drawer:not([data-vertical]) {
     inline-size: 100%;
-    max-block-size: 80vh;
+    max-block-size: 80dvh;
   }
 
   .uir-drawer[data-placement="block-start"] {
@@ -152,7 +162,7 @@
    * of the full viewport so the page behind stays visible, and draggable by the handle.
    */
   .uir-drawer[data-handle] {
-    max-block-size: var(--uir-drawer-sheet-max-height, 90vh);
+    max-block-size: var(--uir-drawer-sheet-max-height, 90dvh);
   }
 
   .uir-drawer[data-handle][data-placement="block-end"] {

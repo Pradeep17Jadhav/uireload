@@ -111,6 +111,11 @@ Variables (read, never declared): `--uir-command-palette-active`, `--uir-command
 - `Backspace` in the empty field leaves a list inside another.
 - `Escape` closes it, and the focus goes back.
 
+## On phones and tablets
+
+- Under 600px it is at the top of the screen, so that the keyboard does not cover it.
+- Key hints are hidden on a touch screen, and the rows are larger.
+
 ## Accessibility
 
 - The field is a `combobox` over a `listbox`. The focus stays in the field, and `aria-activedescendant` says which item is highlighted.

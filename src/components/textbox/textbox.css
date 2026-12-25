@@ -44,7 +44,7 @@
     /* Private geometry, set per size. */
     --_h: var(--uir-control-height-md);
     --_pad-inline: var(--uir-control-pad-inline-md);
-    --_font: var(--uir-control-font-size-md);
+    --_font: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     --_icon: var(--uir-icon-size-md);
     --_label-space: calc(var(--uir-control-font-size-xs) * 1.35 + var(--uir-space-2));
 
@@ -59,7 +59,7 @@
   .uir-textbox[data-size="sm"] {
     --_h: var(--uir-control-height-sm);
     --_pad-inline: var(--uir-control-pad-inline-sm);
-    --_font: var(--uir-control-font-size-sm);
+    --_font: max(var(--uir-control-font-size-sm), var(--uir-field-font-size-min));
     --_icon: var(--uir-icon-size-sm);
   }
 
@@ -264,6 +264,10 @@
     transition: color var(--uir-duration) var(--uir-easing);
   }
 
+  .uir-textbox__input:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+
   /* The one rule that keeps label and placeholder from printing over each other. Without a label
      there is nothing to print over, so the placeholder stays. */
   .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"]):not(
@@ -434,13 +438,13 @@
     align-items: center;
     appearance: none;
     background: transparent;
-    block-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-pill);
     color: var(--uir-text-muted);
     cursor: pointer;
     display: inline-flex;
-    inline-size: var(--uir-space-24);
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     justify-content: center;
     padding: 0;
   }

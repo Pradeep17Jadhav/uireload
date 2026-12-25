@@ -103,6 +103,10 @@ Navigation wraps. Selection follows focus, as APG requires.
 - **Keyboard navigation over the seam** is roving only; there is no wrap-around
   preference beyond `loop`, which is fixed on.
 
+## On phones and tablets
+
+- Under 600px, options that do not fit on one line wrap and fill their rows.
+
 ## CSS contract
 
 ```

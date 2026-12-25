@@ -155,6 +155,11 @@ The toast follows the active colour scheme's raised surface: light in light mode
 
 Placement uses `[data-placement^="top-"]` and `[data-placement$="-start"]` attribute selectors, so every placement is one declaration and the set mirrors in right-to-left layouts. Hover styling is applied to the close control only; hovering the message does not change the surface.
 
+## On phones and tablets
+
+- Under 600px a message takes the whole width, whatever its `placement`. Top and bottom still count.
+- It stays clear of the notch and the home bar.
+
 ## Accessibility
 
 - The live region exists from the first render and uses `aria-atomic`, so the whole message is read rather than a diff. It is hidden with `visibility: hidden` rather than unmounted.

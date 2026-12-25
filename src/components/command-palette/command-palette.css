@@ -38,9 +38,9 @@
   }
 
   .uir-command-palette.uir-dialog {
-    inset-block-start: var(--uir-command-palette-top, 12vh);
+    inset-block-start: var(--uir-command-palette-top, 12dvh);
     margin-block-start: 0;
-    max-block-size: 76vh;
+    max-block-size: 76dvh;
     max-inline-size: var(--uir-command-palette-width, var(--uir-size-3xl));
   }
 
@@ -53,6 +53,17 @@
     font-size: inherit;
     overflow: hidden;
     padding: 0;
+  }
+
+  /* On a phone the keyboard covers the lower half, so the palette starts at the top of the screen. */
+  @media (width < 600px) {
+    .uir-command-palette.uir-dialog:not([data-full-screen]) {
+      border-radius: var(--uir-dialog-radius, var(--uir-radius-xl));
+      inline-size: calc(100% - var(--uir-space-16));
+      inset-block-start: calc(var(--uir-space-8) + env(safe-area-inset-top, 0px));
+      max-block-size: calc(100dvh - var(--uir-space-16));
+      padding-block-end: 0;
+    }
   }
 
   /* ---- Field ------------------------------------------------------------ */
@@ -81,7 +92,7 @@
     color: inherit;
     flex: 1 1 auto;
     font: inherit;
-    font-size: var(--uir-font-size-md);
+    font-size: max(var(--uir-font-size-md), var(--uir-field-font-size-min));
     min-inline-size: 0;
     /* The dialog holds nothing else to focus, and the cursor is in it from the start. */
     outline: none;
@@ -91,6 +102,10 @@
   .uir-command-palette__input::placeholder {
     color: var(--uir-text-muted);
     opacity: 1;
+  }
+
+  .uir-command-palette__input:placeholder-shown {
+    text-overflow: ellipsis;
   }
 
   .uir-command-palette__page {
@@ -107,7 +122,7 @@
     font-weight: var(--uir-font-weight-medium);
     gap: var(--uir-space-6);
     max-inline-size: 50%;
-    min-block-size: var(--uir-space-28);
+    min-block-size: max(var(--uir-space-28), var(--uir-touch-part));
     padding: 0 var(--uir-space-10) 0 var(--uir-space-8);
   }
 
@@ -175,7 +190,7 @@
     cursor: pointer;
     display: flex;
     gap: var(--uir-space-10);
-    min-block-size: var(--uir-space-36);
+    min-block-size: max(var(--uir-space-36), var(--uir-touch-row));
     padding: var(--_row) var(--uir-space-10);
     text-decoration: none;
     user-select: none;
@@ -233,8 +248,8 @@
     font-size: var(--uir-font-size-xs);
     font-weight: var(--uir-font-weight-medium);
     justify-content: center;
-    min-block-size: var(--uir-space-28);
-    min-inline-size: var(--uir-space-28);
+    min-block-size: max(var(--uir-space-28), var(--uir-touch-part));
+    min-inline-size: max(var(--uir-space-28), var(--uir-touch-part));
     padding-inline: var(--uir-space-6);
     user-select: none;
   }
@@ -380,6 +395,14 @@
     align-items: center;
     display: inline-flex;
     gap: var(--uir-space-4);
+  }
+
+  /* A finger has no keys to press. */
+  @media (hover: none) and (pointer: coarse) {
+    .uir-command-palette__shortcut,
+    .uir-command-palette__footer {
+      display: none;
+    }
   }
 
   @keyframes uir-command-palette-list {

@@ -143,7 +143,13 @@ export const Sizes: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div
-      style={{ display: "flex", alignItems: "center", gap: "var(--uir-space)", padding: "2rem" }}
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--uir-space)",
+        padding: "2rem",
+      }}
     >
       {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
         (tone) => (

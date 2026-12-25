@@ -115,6 +115,13 @@ Variables (read, never declared): `--uir-cascade-select-active`, `--uir-cascade-
 - `Enter` or `Space` opens a step, and chooses at the end.
 - `Escape` closes it. `Tab` goes on from the field.
 
+## On phones and tablets
+
+- The field, its small buttons and the rows of the list are larger on a touch screen, and its text is at least 16px.
+- Under 600px two columns show at a time, and the others scroll sideways.
+- The list opens at the side with more room and is never higher than that, so it does not cover the field or go under
+  the keyboard.
+
 ## Accessibility
 
 - The field is a button that says its label and the way that is chosen.

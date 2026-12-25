@@ -100,7 +100,7 @@
     gap: var(--uir-space-12);
     inline-size: 100%;
     margin: 0;
-    min-block-size: var(--uir-space-40);
+    min-block-size: max(var(--uir-space-40), var(--uir-touch-row));
     padding-block: var(--uir-list-item-pad-block, var(--uir-space-8));
     padding-inline: var(--uir-list-item-pad-inline, var(--uir-space-12));
     text-align: start;
@@ -109,7 +109,7 @@
   }
 
   .uir-list[data-dense] .uir-list__button {
-    min-block-size: var(--uir-space-36);
+    min-block-size: max(var(--uir-space-36), var(--uir-touch-row));
     padding-block: var(--uir-space-4);
   }
 
@@ -205,7 +205,7 @@
   .uir-list__handle {
     align-items: center;
     background: none;
-    block-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-sm);
     color: var(--uir-text-muted);
@@ -213,7 +213,7 @@
     display: inline-flex;
     flex: none;
     font-size: var(--uir-icon-size-sm);
-    inline-size: var(--uir-space-24);
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     justify-content: center;
     padding: 0;
     /* A finger here drags the item. Everywhere else it scrolls the page. */

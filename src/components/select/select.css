@@ -139,7 +139,7 @@
     cursor: pointer;
     display: flex;
     font-family: inherit;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     gap: var(--uir-control-gap);
     inline-size: 100%;
     line-height: var(--uir-line-height);
@@ -156,7 +156,7 @@
   }
 
   .uir-select[data-size="sm"] .uir-select__trigger {
-    font-size: var(--uir-control-font-size-sm);
+    font-size: max(var(--uir-control-font-size-sm), var(--uir-field-font-size-min));
     padding-inline: var(--uir-control-pad-inline-sm) var(--uir-space-8);
   }
 
@@ -329,7 +329,10 @@
     display: flex;
     flex-direction: column;
     gap: var(--uir-space-1);
-    max-block-size: var(--uir-select-menu-max-height, min(60vh, var(--uir-size-sm)));
+    max-block-size: var(
+      --uir-select-menu-max-height,
+      min(60dvh, var(--uir-size-sm), var(--uir-popover-room, 100dvh))
+    );
     overflow-y: auto;
     padding: var(--uir-space-4);
     scroll-padding-block: var(--uir-space-4);
@@ -355,10 +358,10 @@
     color: var(--uir-text);
     cursor: pointer;
     display: flex;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     gap: var(--uir-space-10);
     line-height: var(--uir-line-height);
-    min-block-size: var(--uir-space-32);
+    min-block-size: max(var(--uir-space-32), var(--uir-touch-row));
     padding-block: var(--uir-space-6);
     padding-inline: var(--uir-space-10);
     transition: background-color var(--uir-duration-fast) var(--uir-easing);
@@ -433,6 +436,23 @@
     justify-content: space-between;
   }
 
+  /* The second line goes under the label, and the tick beside both. */
+  .uir-select__option-label:has(> .uir-select__option-detail) {
+    column-gap: var(--uir-space-10);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    white-space: normal;
+  }
+
+  .uir-select__option-detail {
+    grid-column: 1;
+  }
+
+  .uir-select__option-label:has(> .uir-select__option-detail)::after {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
   .uir-select__option[data-selected]:has(.uir-select__check) .uir-select__option-label::after {
     content: none;
   }
@@ -482,13 +502,13 @@
     align-items: center;
     appearance: none;
     background: transparent;
-    block-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-pill);
     color: var(--uir-text-muted);
     cursor: pointer;
     display: inline-flex;
-    inline-size: var(--uir-space-24);
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     inset-block-start: calc(50% - var(--uir-space-12));
     inset-inline-end: var(--uir-space-32);
     justify-content: center;
@@ -627,7 +647,7 @@
 
   .uir-select[data-floating-label] .uir-select__label {
     color: var(--uir-text-muted);
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     font-weight: var(--uir-font-weight-regular);
     inset-block-start: 50%;
     inset-inline-start: var(--_label-inline);

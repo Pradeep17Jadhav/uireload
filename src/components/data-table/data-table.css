@@ -244,9 +244,9 @@
 
   .uir-data-table .uir-data-table__tree-button,
   .uir-data-table__tree-space {
-    block-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
     flex: none;
-    inline-size: var(--uir-space-24);
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     min-block-size: 0;
   }
 
@@ -301,6 +301,15 @@
     overflow-anchor: none;
   }
 
+  /* As wide as what can be seen of a table that scrolls sideways, and always in view. */
+  .uir-data-table__message {
+    box-sizing: border-box;
+    inline-size: calc(100cqi - 2 * (var(--uir-border-width) + var(--uir-space-12)));
+    inset-inline-start: var(--uir-space-12);
+    max-inline-size: 100%;
+    position: sticky;
+  }
+
   .uir-data-table__space > td {
     border: 0;
     padding: 0;
@@ -328,8 +337,8 @@
   /* ---- Filters ----------------------------------------------------------- */
 
   .uir-data-table .uir-data-table__filter-button {
-    block-size: var(--uir-space-24);
-    inline-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     margin-inline-start: var(--uir-space-4);
     min-block-size: 0;
     vertical-align: middle;
@@ -399,7 +408,7 @@
 
   .uir-data-table__resize {
     cursor: col-resize;
-    inline-size: var(--uir-space-12);
+    inline-size: max(var(--uir-space-12), calc(var(--uir-touch-part) - var(--uir-space-8)));
     inset-block: 0;
     inset-inline-end: 0;
     position: absolute;
@@ -474,7 +483,7 @@
   .uir-data-table__handle {
     align-items: center;
     background: none;
-    block-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-sm);
     color: var(--uir-text-muted);
@@ -482,7 +491,7 @@
     display: inline-flex;
     flex: none;
     font-size: var(--uir-icon-size-sm);
-    inline-size: var(--uir-space-24);
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     justify-content: center;
     padding: 0;
     /* A finger here drags the item. Everywhere else it scrolls the page. */
@@ -675,8 +684,10 @@
     .uir-data-table[data-narrow="cards"]
       .uir-table__body
       .uir-data-table__row-actions.uir-table__cell.uir-table__cell {
+      inline-size: auto;
       inset-block-start: var(--uir-space-6);
       inset-inline-end: var(--uir-space-8);
+      padding: 0;
       position: absolute;
     }
 

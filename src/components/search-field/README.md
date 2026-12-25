@@ -77,6 +77,10 @@ Variables (read, never declared): `--uir-search-field-fill`, `--uir-search-field
 - `Escape` clears the text. In an empty field it is left alone, so that it still closes a dialog.
 - The `shortcut` key moves the focus here and selects the text.
 
+## On phones and tablets
+
+- The field and its buttons are larger on a touch screen, and the key hint is hidden.
+
 ## Accessibility
 
 - It is an `input` of type `search`. Its name is `label`, or "Search" when there is none.

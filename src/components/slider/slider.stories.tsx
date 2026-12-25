@@ -276,6 +276,7 @@ export const VerticalValueLabel: Story = {
     <div
       style={{
         display: "flex",
+        flexWrap: "wrap",
         gap: "var(--uir-space-xl)",
         alignItems: "flex-start",
         padding: "2rem",
@@ -285,7 +286,7 @@ export const VerticalValueLabel: Story = {
         <Slider {...args} label="Vertical" />
         <Slider {...args} label="Vertical, at the top" defaultValue={[90]} />
       </div>
-      <div style={{ display: "grid", gap: "var(--uir-space)", minInlineSize: "18rem" }}>
+      <div style={{ display: "grid", gap: "var(--uir-space)", flex: "1 1 14rem" }}>
         <Slider {...args} label="Horizontal, for comparison" orientation="horizontal" />
       </div>
     </div>

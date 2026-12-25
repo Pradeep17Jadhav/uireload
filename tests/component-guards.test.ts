@@ -94,6 +94,21 @@ describe("mistakes made before", () => {
     ).toEqual(secondary);
   });
 
+  it("measures the screen with `dvh`, which leaves out the bars of a mobile browser", () => {
+    // `100vh` is higher than what a phone shows, so the end of a dialog was under the bar.
+    expect(breaking(({ css }) => /\dvh\b/.test(css))).toEqual([]);
+  });
+
+  it("has no `calc()` in a fallback that another `calc()` goes on from", () => {
+    // Common build tools cannot read it, and an app that builds with `CI=true` stops at the warning.
+    // Put the value in a private variable first.
+    expect(
+      breaking(({ css }) =>
+        /calc\(\s*var\(--[\w-]+,\s*calc\((?:[^()]|\([^()]*\))*\)\s*\)\s*[-+*/]/.test(css)
+      )
+    ).toEqual([]);
+  });
+
   it("has shadow tokens that can stand in a list of shadows", () => {
     // `none` in a list makes the whole declaration invalid, so the ring around a selected tab was lost.
     const tokens = readFileSync(join(process.cwd(), "src/theme/tokens.css"), "utf8");

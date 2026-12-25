@@ -171,6 +171,12 @@ More state: `data-placement`, `data-full-screen-below`.
 
 More state: `data-backdrop`.
 
+## On phones and tablets
+
+- A dialog is never higher than the part of the screen that the bars of the browser leave free. Its body scrolls and its
+  buttons stay in view. With `scroll="body"` the whole dialog scrolls instead.
+- At the bottom of the screen it stays clear of the home bar.
+
 ## Accessibility
 
 - `role="dialog"` and `aria-modal="true"` always; `role="alertdialog"` when `urgency="alert"`, so assistive technology announces it on appearance rather than on demand.

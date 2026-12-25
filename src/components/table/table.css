@@ -145,6 +145,7 @@
     font: inherit;
     gap: var(--uir-space-4);
     margin: 0;
+    min-block-size: var(--uir-touch-part);
     padding: 0;
   }
 

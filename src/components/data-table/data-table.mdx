@@ -260,6 +260,13 @@ State is exposed as `data-active`, `data-below`, `data-clickable`, `data-editabl
 
 Set these on the component or any ancestor: `--uir-data-table-detail-fill`, `--uir-data-table-editor-min-width`, `--uir-data-table-filter-width`, `--uir-data-table-gap`, `--uir-data-table-group-fill`, `--uir-data-table-search-width`, `--uir-data-table-selection-fill`, `--uir-data-table-selection-text`.
 
+## On phones and tablets
+
+- `narrowColumns="cards"` or `hideBelow` is the best choice for a table with many columns.
+- Pinned columns scroll with the others where they would take more than 60% of the width.
+- The empty, error and "no match" messages stay in view when the table scrolls sideways.
+- Sort buttons and the actions of a row are larger on a touch screen.
+
 ## Accessibility
 
 - It is a real `table`. Its name is `label`, or the title.

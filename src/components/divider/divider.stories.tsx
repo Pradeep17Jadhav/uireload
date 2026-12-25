@@ -85,7 +85,7 @@ export const Vertical: Story = {
 export const LabelledForcesHorizontal: Story = {
   args: { orientation: "vertical", label: "or" },
   render: (args) => (
-    <div style={{ padding: "2rem", inlineSize: "20rem" }}>
+    <div style={{ boxSizing: "border-box", inlineSize: "min(24rem, 100%)", padding: "2rem" }}>
       <Divider {...args} />
     </div>
   ),

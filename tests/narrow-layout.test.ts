@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -55,5 +55,28 @@ describe("layout rules that only a browser shows", () => {
     expect(
       rule("skeleton", '.uir-skeleton[data-variant="circular"] .uir-skeleton__shape')
     ).toContain("inline-size: 100%");
+  });
+
+  it("scrolls the body of a Tile with a greatest height", () => {
+    expect(rule("tile", ".uir-tile[data-bounded] .uir-tile__body")).toContain("overflow: auto");
+  });
+
+  it("takes the smallest text of a field from the token, so an iPhone does not zoom in", () => {
+    const missing = readdirSync(join(process.cwd(), "src/components"), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && entry.name !== "_template")
+      .map((entry) => entry.name)
+      .filter((name) => existsSync(join(process.cwd(), "src/components", name, `${name}.css`)))
+      .filter((name) => {
+        const sheet = css(name);
+        const text = readFileSync(
+          join(process.cwd(), "src/components", name, `${name}.tsx`),
+          "utf8"
+        );
+        const isField =
+          /<(input|textarea)\b(?![^>]*type="(hidden|checkbox|radio|range|file|color)")/.test(text);
+        return isField && !sheet.includes("--uir-field-font-size-min");
+      });
+    /* Fields in an example, figures that are larger anyway, and a range. */
+    expect(missing).toEqual(["form-field", "one-time-code-field", "slider"]);
   });
 });

@@ -20,6 +20,7 @@ from the one that does and the live region is this component's own answer to a g
 | `siblingCount`     | `"auto" \| "all" \| 1 \| 2 \| 3` | `"auto"`          |                                                                                                                         |
 | `showEdges`        | `boolean`                        | `true`            | First / previous / next / last.                                                                                         |
 | `layout`           | `"numbers" \| "compact"`         | `"numbers"`       | `compact` shows "3 of 12" between the arrows, for a phone or a narrow panel.                                            |
+| `responsive`       | `boolean`                        | `true`            | Keeps the buttons on one line where they do not all fit, by leaving out the least useful ones. `false` lets them wrap.  |
 | `variant`          | `"plain" \| "outlined"`          | `"plain"`         | `outlined` puts a line around each button.                                                                              |
 | `shape`            | `Shape`                          | `"rounded"`       | Shape of the corners.                                                                                                   |
 | `totalItems`       | `number`                         | —                 | How many items there are on all pages. With `pageSize`, writes "21 to 40 of 213" before the buttons.                    |
@@ -105,9 +106,19 @@ the window doing its job, not a bug.
 ### `siblingCount` is an explicit opt-out, not a size guess
 
 `siblingCount="all"` shows every page. The alternative — guessing at a threshold and switching
-automatically — was rejected because **the point at which a row of numbers stops fitting is a question
-about the container, and this component cannot measure it.** Guessing wrong in either direction is a
-visible bug, so the choice is the consumer's.
+automatically — was rejected because the point at which a row of numbers stops fitting is a question
+about the container, not about the number of pages.
+
+## Where the row does not fit
+
+`responsive` measures the container. While the buttons would wrap, it leaves out, in this order:
+
+1. the first and last arrows, because the first and the last page number are there anyway,
+2. the pages beside the current one, so `1 … 6 [7] 8 … 20` becomes `1 … [7] … 20`,
+3. every number, which leaves "7 of 20" between the arrows, as in `layout="compact"`.
+
+It measures again when the container changes its width. `siblingCount="all"` asks for every page, so that
+row wraps instead.
 
 ## `page` is a zero-based index; the user counts from one
 
@@ -156,7 +167,8 @@ with nothing to say — and on a list of twenty tables that is twenty rows of de
 | Index base        | zero-based prop, one-based UI | A consumer adding one everywhere is a bug in every one of them. |
 | Gap               | `aria-hidden`, not focusable  | Announcing "ellipsis" announces CSS.                            |
 | Window            | first + last always           | The ends must be one click away.                                |
-| `siblingCount`    | an opt-out                    | Fit is a question about the container, not the component.       |
+| `siblingCount`    | an opt-out                    | It asks for every page, so nothing is left out.                 |
+| `responsive`      | measures the container        | A row that wraps moves the content under it from page to page.  |
 | `page`            | clamped                       | A stale index would render a control pointing nowhere.          |
 | No-op clicks      | not reported                  | Do not report a change you did not make.                        |
 | `pageCount <= 1`  | renders nothing               | A control with nothing to say is worse than no control.         |
@@ -183,7 +195,8 @@ announced as unavailable, which is true and useful ("you are on page 1").
 ## CSS contract
 
 ```
-.uir-pagination           the <nav>; data-size, data-disabled, data-variant, data-shape
+.uir-pagination           the <nav>; data-size, data-disabled, data-variant, data-shape,
+                          data-fit ("narrow" where buttons are left out)
 .uir-pagination__control  first / previous / next / last;
                           data-direction on the inner chevron
 .uir-pagination__page     a page number; data-current

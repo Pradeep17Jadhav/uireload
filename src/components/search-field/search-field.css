@@ -37,7 +37,7 @@
     align-items: center;
     appearance: none;
     background: transparent;
-    block-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-pill);
     color: var(--uir-text-muted);
@@ -45,7 +45,7 @@
     display: inline-flex;
     flex-shrink: 0;
     font-size: var(--uir-icon-size-md);
-    inline-size: var(--uir-space-24);
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     justify-content: center;
     margin: 0;
     padding: 0;
@@ -61,6 +61,13 @@
     padding: var(--uir-space-2) var(--uir-space-6);
     user-select: none;
     white-space: nowrap;
+  }
+
+  /* A finger has no keys to press. */
+  @media (hover: none) and (pointer: coarse) {
+    .uir-search-field__shortcut {
+      display: none;
+    }
   }
 
   .uir-search-field[data-submit] .uir-search-field__control {

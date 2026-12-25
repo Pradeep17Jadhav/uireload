@@ -22,7 +22,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const column = { display: "grid", gap: "1rem", justifyItems: "start" } as const;
+const column = {
+  display: "grid",
+  gap: "1rem",
+  gridTemplateColumns: "100%",
+  justifyItems: "start",
+} as const;
 
 /** The clear button appears with the first letter. */
 export const Default: Story = {};
@@ -79,7 +84,10 @@ export const Appearance: Story = {
   render: (args) => (
     <div style={column}>
       {(["sm", "md", "lg"] as const).map((size) => (
-        <div key={size} style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+        <div
+          key={size}
+          style={{ display: "flex", flexWrap: "wrap", gap: "1rem", inlineSize: "100%" }}
+        >
           <SearchField {...args} size={size} />
           <SearchField {...args} size={size} shape="pill" variant="filled" />
         </div>

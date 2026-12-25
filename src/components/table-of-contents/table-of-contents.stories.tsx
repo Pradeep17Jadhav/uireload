@@ -47,9 +47,9 @@ export const FromContent: Story = {
         tabIndex={0}
         role="region"
         aria-label="Guide"
-        style={{ blockSize: "18rem", display: "flex", gap: "2rem", overflow: "auto" }}
+        style={{ blockSize: "18rem", display: "flex", gap: "1rem", overflow: "auto" }}
       >
-        <div ref={content} style={{ flex: 1 }}>
+        <div ref={content} style={{ flex: "1 1 9rem" }}>
           {["Plan", "Build", "Test", "Release"].map((name) => (
             <section key={name}>
               <Text as="h2" variant="h4" id={`guide-${name.toLowerCase()}`}>
@@ -66,7 +66,7 @@ export const FromContent: Story = {
             </section>
           ))}
         </div>
-        <div style={{ flex: "none", inlineSize: "10rem" }}>
+        <div style={{ flex: "none", inlineSize: "7rem" }}>
           <TableOfContents {...args} content={content} />
         </div>
       </div>

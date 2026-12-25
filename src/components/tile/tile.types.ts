@@ -117,7 +117,7 @@ export interface TileOwnProps {
   padding?: "none" | "sm" | "md" | "lg" | undefined;
 
   /**
-   * Whether the body scrolls internally rather than growing.
+   * The greatest height of the tile. A longer body scrolls, and the header and the footer stay in view.
    *
    * `maxHeight` is a prop because a scroll container with no bound is not a scroll container, and a
    * consumer who has to reach into CSS to set one has lost the ability to do it conditionally.

@@ -25,6 +25,21 @@
     --uir-tile-pad: var(--uir-space-28);
   }
 
+  @media (width < 600px) {
+    .uir-metric-panel.uir-tile {
+      --_value-size: var(--uir-font-size-2xl);
+    }
+
+    .uir-metric-panel.uir-tile[data-size="sm"] {
+      --_value-size: var(--uir-font-size-xl);
+    }
+
+    .uir-metric-panel.uir-tile[data-size="lg"] {
+      --_value-size: var(--uir-font-size-3xl);
+      --uir-tile-pad: var(--uir-space-20);
+    }
+  }
+
   .uir-metric-panel.uir-tile[data-variant="ghost"] {
     --uir-tile-pad: 0;
 
@@ -99,7 +114,9 @@
     font-weight: var(--uir-font-weight-bold);
     letter-spacing: var(--uir-heading-letter-spacing);
     line-height: var(--uir-line-height-tight);
-    overflow-wrap: anywhere;
+    /* A number breaks only when a whole line is too short for it. The trend goes under it first. */
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
   }
 
   /* The soft pair of the tone, which keeps small text readable on every panel fill. */

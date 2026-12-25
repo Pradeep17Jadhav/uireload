@@ -73,6 +73,18 @@
     gap: var(--uir-space-8);
   }
 
+  /* No room for a label beside each icon: under them again. */
+  @media (width < 600px) {
+    .uir-bottom-nav[data-inline] .uir-bottom-nav__link {
+      flex-direction: column;
+      gap: var(--uir-space-2);
+    }
+
+    .uir-bottom-nav[data-inline] .uir-bottom-nav__icon.uir-bottom-nav__icon {
+      inline-size: var(--uir-space-56);
+    }
+  }
+
   .uir-bottom-nav__link[aria-current] {
     color: var(--uir-bottom-nav-current, var(--uir-tone-text));
     font-weight: var(--uir-font-weight-semibold);

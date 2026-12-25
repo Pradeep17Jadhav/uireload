@@ -47,7 +47,7 @@
     color: var(--uir-text);
     cursor: text;
     display: flex;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     gap: var(--uir-space-6);
     min-block-size: var(--uir-control-height-md);
     padding-inline: var(--uir-control-pad-inline-md) var(--uir-space-4);
@@ -57,7 +57,7 @@
   }
 
   .uir-number-field[data-size="sm"] .uir-number-field__control {
-    font-size: var(--uir-control-font-size-sm);
+    font-size: max(var(--uir-control-font-size-sm), var(--uir-field-font-size-min));
     min-block-size: var(--uir-control-height-sm);
     padding-inline: var(--uir-control-pad-inline-sm) var(--uir-space-2);
   }

@@ -93,6 +93,12 @@ Variables (read, never declared): `--uir-mention-field-active`, `--uir-mention-f
 - `Escape` closes the list and leaves the text.
 - With `onSubmit`, `Enter` sends and `Shift` with `Enter` starts a new line.
 
+## On phones and tablets
+
+- The field, its small buttons and the rows of the list are larger on a touch screen, and its text is at least 16px.
+- The list opens at the side with more room and is never higher than that, so it does not cover the field or go under
+  the keyboard.
+
 ## Accessibility
 
 - The focus stays in the text. The active option is announced from there.

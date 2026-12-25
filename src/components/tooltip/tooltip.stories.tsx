@@ -119,10 +119,10 @@ export const Placements: Story = {
     <div
       style={{
         display: "grid",
-        gap: "5rem",
-        gridTemplateColumns: "repeat(2, auto)",
+        gap: "5rem 1rem",
+        gridTemplateColumns: "repeat(auto-fit, minmax(8rem, max-content))",
         justifyContent: "center",
-        padding: "4rem",
+        padding: "4rem 0",
       }}
     >
       {(["top", "bottom", "inline-start", "inline-end"] as const).map((placement) => (
@@ -143,7 +143,7 @@ export const Placements: Story = {
 export const ZeroDelay: Story = {
   args: { delay: 0 },
   render: (args) => (
-    <div style={{ display: "flex", gap: "var(--uir-space)", padding: "2rem" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)", padding: "2rem" }}>
       {["Bold", "Italic", "Underline", "Code"].map((label) => (
         <Tooltip key={label} {...args} label={`${label} the selection`}>
           <Button variant="outline">{label}</Button>
@@ -240,7 +240,9 @@ export const Looks: Story = {
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
   render: (args) => (
-    <div style={{ display: "flex", gap: "var(--uir-space)", padding: "3rem" }}>
+    <div
+      style={{ display: "flex", flexWrap: "wrap", gap: "3rem var(--uir-space)", padding: "3rem" }}
+    >
       {(["top", "bottom", "inline-start", "inline-end"] as const).map((placement) => (
         <Tooltip key={placement} {...args} placement={placement} label={placement} open>
           <Button variant="outline">زر</Button>

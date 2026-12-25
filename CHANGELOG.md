@@ -7,6 +7,46 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+Every component was tried on phones and tablets, upright and on their side.
+
+### Added
+
+- `Pagination` has `responsive`, on by default: where the buttons do not fit on one line, it leaves out the first and
+  last arrows, then the pages beside the current one, and at last the numbers.
+- `Stepper` has `responsive`, on by default: a horizontal strip without room for its steps puts them under one another.
+- Tokens for touch screens: `--uir-touch-row`, `--uir-touch-part` and `--uir-field-font-size-min`. The guide to theming
+  has a section on them.
+- `Popover` sets `--uir-popover-room`, the height beside its anchor without the keyboard of a phone.
+
+### Changed
+
+- **Controls are larger where the main pointer is a finger.** Buttons and fields are 34, 40 and 48px high there, rows of
+  lists and menus at least 44px, and small buttons inside a field, checkboxes, radios and slider thumbs are easier to hit.
+  Nothing changes with a mouse. A theme that sets `--uir-control-height-*` keeps its own heights.
+- Fields have text of at least 16px on a touch screen, so that an iPhone does not zoom into the page.
+- `Snackbar` and `Toaster` take the whole width of a phone. They, `Dialog` and `Drawer` stay clear of the notch and the
+  home bar.
+- `BottomNav` with `inline` puts the names under the icons on a phone, and `CascadeSelect` shows two columns at a time.
+- Hints for keys are hidden on a touch screen in `SearchField`, `Menu` and `CommandPalette`.
+- `DataTable` lets pinned columns scroll with the others where they would take more than 60% of the width.
+- `uireload/baseline.css` keeps a phone from making the text larger when it is turned on its side.
+
+### Fixed
+
+- The lists of `Select`, `Combobox`, `MultiCombobox`, `TreeSelect`, `CascadeSelect` and `MentionField` no longer cover
+  their field or go under the keyboard of a phone.
+- `Calendar`, `DateRangeField`, `Countdown`, `MetricPanel`, `PricingCard`, `PeriodNavigator`, `RecordCard`,
+  `EmptyState`, `ToggleButtonGroup` and the toolbar of `ImageViewer` were cut off or wider than a small phone, and
+  `StatGroup` broke a number away from its unit.
+- Dialogs and drawers fit into the part of the screen that the bars of a mobile browser leave free.
+- The empty, error and "no match" messages of a `DataTable` stay in view when the table is wider than the screen.
+- `Tile` with `maxHeight` scrolls its body. The content ran out of the tile.
+- A placeholder that is too long ends in "…".
+- The styles of `Sparkline` no longer give a warning in builds that use `postcss-calc`. With `CI=true`, some builds stopped
+  at it.
+- `DateField` and `DateTimeField` show the whole calendar where the screen has room for it. The quick choices and the Done
+  button could be out of sight.
+
 ## [0.9.0] - 2026-12-24
 
 ### Added

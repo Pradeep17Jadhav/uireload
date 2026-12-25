@@ -132,7 +132,7 @@ export const Variants: Story = {
         style={{
           display: "grid",
           gap: "var(--uir-space-lg)",
-          gridTemplateColumns: "repeat(4, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(10rem, 1fr))",
         }}
       >
         {VARIANTS.map((variant) => (
@@ -153,7 +153,7 @@ export const Variants: Story = {
         style={{
           display: "grid",
           gap: "var(--uir-space-lg)",
-          gridTemplateColumns: "repeat(4, 1fr)",
+          gridTemplateColumns: "repeat(auto-fit, minmax(10rem, 1fr))",
         }}
       >
         {VARIANTS.map((variant) => (
@@ -483,7 +483,7 @@ export const Sizes: Story = {
             style={{
               display: "grid",
               gap: "var(--uir-space-lg)",
-              gridTemplateColumns: "repeat(3, 1fr)",
+              gridTemplateColumns: "repeat(auto-fit, minmax(10rem, 1fr))",
             }}
           >
             {SIZES.map((size) => (

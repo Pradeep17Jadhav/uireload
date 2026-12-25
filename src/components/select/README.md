@@ -182,6 +182,12 @@ The highlight is drawn with `inset box-shadow`, not a change of padding, because
 would shift every option below it as the highlight moves and arrowing down a long list would visibly
 jitter.
 
+## On phones and tablets
+
+- The field, its small buttons and the rows of the list are larger on a touch screen, and its text is at least 16px.
+- The list opens at the side with more room and is never higher than that, so it does not cover the field or go under
+  the keyboard.
+
 ## Accessibility
 
 - A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.
@@ -223,7 +229,7 @@ jitter.
 - **The group's option count.** UI5 announces `"3 options"` per group via `_groupCountText`. Not
   reproduced: it is verbose and the count is available from the group label if a consumer needs it.
 - **Responsive placement.** UI5's `ResponsivePopover` moves the dropdown to a left/right sheet on a
-  phone. `Popover` here flips and clamps within the viewport; a bottom sheet is a different
+  phone. `Popover` here flips and stays between the field and the keyboard; a bottom sheet is a different
   component.
 - **Entry and exit animation.** Deliberately absent, as elsewhere.
 

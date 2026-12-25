@@ -283,6 +283,13 @@ Variables (read, never declared): `--uir-data-table-detail-fill`, `--uir-data-ta
 - With `cellNavigation` or `onCellEdit`, the table is one stop for `Tab`, and the arrow keys move from cell to cell. `Home` and `End` go to the ends of the row, with `Ctrl` to the ends of the table, and `Page Up` and `Page Down` move by ten. `Ctrl` or `Command` with `C` copies the cell.
 - On a cell that can be edited, `Enter`, `F2` or typing opens its field. `Enter` saves and goes down, `Tab` saves and goes on, and `Escape` leaves it as it was. In a cell with a button or a link, `Enter` goes to it and `Escape` comes back.
 
+## On phones and tablets
+
+- `narrowColumns="cards"` or `hideBelow` is the best choice for a table with many columns.
+- Pinned columns scroll with the others where they would take more than 60% of the width.
+- The empty, error and "no match" messages stay in view when the table scrolls sideways.
+- Sort buttons and the actions of a row are larger on a touch screen.
+
 ## Accessibility
 
 - It is a real `table`. Its name is `label`, or the title.

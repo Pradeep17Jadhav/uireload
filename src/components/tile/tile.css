@@ -47,6 +47,16 @@
     flex: 1 0 auto;
   }
 
+  /* A tile with a `maxHeight` scrolls its body, and keeps the header and the footer in view. */
+  .uir-tile[data-bounded] :is(.uir-tile__body, .uir-tile__column) {
+    flex: 1 1 auto;
+    min-block-size: 0;
+  }
+
+  .uir-tile[data-bounded] .uir-tile__body {
+    overflow: auto;
+  }
+
   /* ---- Padding ------------------------------------------------------- */
 
   .uir-tile[data-padding="none"] {
@@ -75,7 +85,6 @@
   }
 
   .uir-tile__body {
-    /* The root is the scroll container, so the body's own padding scrolls with its content. */
     padding: var(--uir-tile-pad);
   }
 

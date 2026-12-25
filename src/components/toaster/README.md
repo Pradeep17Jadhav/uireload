@@ -76,6 +76,11 @@ Variables (read, never declared): `--uir-toaster-border`, `--uir-toaster-fill`, 
 - `Escape` closes the toast that has the focus, and `Tab` goes through its buttons.
 - The focus returns to where it was when the last toast is left.
 
+## On phones and tablets
+
+- Under 600px messages take the whole width, whatever the `placement`. Top and bottom still count.
+- They stay clear of the notch and the home bar.
+
 ## Accessibility
 
 - The region is always on the page and is named "Notifications". New toasts are read out without moving the focus.

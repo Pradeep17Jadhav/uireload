@@ -313,7 +313,7 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
     Then look at every story in a real browser (section 5.7). jsdom lays nothing out, so no test sees
     an overlap, a clipped label or a page that scrolls sideways.
 
-11. **README** (`README.md` beside it): props table matching the types, parts and `classNames` keys,
+11. **README** (`README.md` beside it): props table matching the types, "On phones and tablets" where something changes there, parts and `classNames` keys,
     `data-*` attributes, component variables, keyboard, accessibility notes and gaps. No reference
     library names.
 12. **Finish:** `npm run sync:exports`, `npm run verify`, a CHANGELOG entry under `[Unreleased]`
@@ -341,7 +341,7 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
    Read the rows of section 5.6 that match what you touch. If the bug is of a kind not listed there, look
    for it in the other components, and add a row.
 
-5. **Update everything that describes it:** README (props, defaults, parts, variables, keyboard), the
+5. **Update everything that describes it:** README (props, defaults, parts, variables, keyboard, "On phones and tablets"), the
    component's comment and its example, prop comments and `@default`s, the `.mdx` page, stories, and a CHANGELOG entry (`Fixed`, `Changed`, or `Breaking` with a
    migration note).
 6. **Finish** with `npm run verify`.
@@ -395,7 +395,8 @@ is the token reference in `docs/theming.md`.
 
 | Dimension            | Use                                                                                                                                                                                                                        |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Control height       | `--uir-control-height-{sm,md,lg}` per `data-size`; never below 24px                                                                                                                                                        |
+| Control height       | `--uir-control-height-{sm,md,lg}` per `data-size`; never below 24px. They grow on a touch screen by themselves                                                                                                             |
+| Touch                | `--uir-touch-row` for a row of a list, `--uir-touch-part` for a small button inside a control, `--uir-field-font-size-min` for the text of a field, each inside a `max()` with your own size                               |
 | Control padding, gap | `--uir-control-pad-inline-*`, `--uir-control-pad-block-*`, `--uir-control-gap`                                                                                                                                             |
 | Other spacing        | `--uir-space-N` (fixed: `--uir-space-4` is 4px, `--uir-space-8` 8px, ...); `--uir-space` only for rhythm that should follow density                                                                                        |
 | Radius               | Controls `--uir-control-radius`; surfaces `--uir-radius-lg`; small marks `--uir-radius-xs`/`-2xs`; round `--uir-radius-pill`; never a raw `border-radius`                                                                  |
@@ -502,6 +503,23 @@ every row that applies, and write a test for it. Rows marked **(tested)** fail t
 | Give each state that is shown by colour a shape, border or `forced-colors` rule as well.                                                                                | A pressed `ToggleButton` could not be read in high contrast.                                                        |
 | Look at the high contrast scheme. Its soft colours are the page colour and its shadows are empty, so a selected or soft part needs a border there. **(tested in part)** | The selected pill of `TabBar` and `ToggleButtonGroup` was gone, because `none` in a list of shadows drops the list. |
 
+**Phones, tablets and touch**
+
+| Do                                                                                                                                                                                                                                                                                                      | Because                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Make it work from 320px up, with a finger as well as a mouse. Put it in a small, a middle and a wide place before you call it done.                                                                                                                                                                     | Components were only looked at on a desktop. At 360px, 22 stories were wider than the screen.                                      |
+| Decide by what is being asked. **Size of a target:** the pointer, through the touch tokens. **Layout inside a component:** the width of its own place, with `@container` or `useTooNarrow`. **Surfaces that belong to the screen** (`Dialog`, `Drawer`, `Snackbar`, a popup): `@media (width < 600px)`. | A tablet is wide and is touched, and a sidebar on a desktop is narrow and is not.                                                  |
+| Take the larger of your own size and a touch token: `max(…, var(--uir-touch-row))` for a row of a list, `--uir-touch-part` for a small button inside a control. Never write your own `pointer: coarse` size.                                                                                            | Rows and buttons of 24px were hard to hit with a finger. The tokens are `0px` with a mouse, so a desktop stays as dense as it was. |
+| Give the text of a field at least `--uir-field-font-size-min`. **(tested)**                                                                                                                                                                                                                             | An iPhone zooms into the page when a field with text under 16px takes the focus.                                                   |
+| Give a component whose items are in a row a way to be narrow: fewer items, a column, or scrolling inside itself. Where that changes what is shown, make it a `responsive` prop that is on by default.                                                                                                   | `Pagination` wrapped onto three lines, and the labels of a `Stepper` ran into each other.                                          |
+| Use `dvh` for a height that depends on the screen, never `vh`. **(tested)**                                                                                                                                                                                                                             | The bars of a mobile browser covered the buttons of a `Dialog`.                                                                    |
+| Add `env(safe-area-inset-*)` to whatever sits at an edge of the screen.                                                                                                                                                                                                                                 | The notch and the home bar covered the end of a `Drawer` and a message.                                                            |
+| Make a list in a `Popover` at most `--uir-popover-room` high. Let a panel with one fixed layout, such as a calendar, be as high as the screen, and not as high as other popovers.                                                                                                                       | Lists went under the keyboard of the phone, and `DateTimeField` hid its Done button.                                               |
+| Try the longest words with the narrowest place: a long title, a number with its unit, two dates, a placeholder.                                                                                                                                                                                         | `StatGroup` broke a number away from its unit, and a range of two dates was cut off.                                               |
+| Keep what is pinned or sticky under about 60% of the width, and keep a message inside a wide scroller in view.                                                                                                                                                                                          | Pinned columns filled the phone, so the others could not be read. The empty message of a `DataTable` was off the screen.           |
+| Offer nothing that needs a mouse or keys alone. Hide key hints under `(hover: none) and (pointer: coarse)`.                                                                                                                                                                                             | `Menu` and `SearchField` told people with a phone which keys to press.                                                             |
+| Make the rows of examples in a story wrap.                                                                                                                                                                                                                                                              | A story is documentation, and is read on a phone too.                                                                              |
+
 ### 5.7 The browser check
 
 Do this for every new component, and for every change to a stylesheet or to where something is placed. How
@@ -510,10 +528,15 @@ to run it, with a script that opens every story at phone width, is in "The brows
 
 1. `npm run build:css`, then check that Storybook shows your change. It can go on serving the old
    stylesheet after a reload. If it does, restart it.
-2. Every story renders, with no error page, and none scrolls sideways at 375px.
+2. Every story renders, with no error page, and none scrolls sideways at 375px or at 320px. Use a touch
+   screen in the browser's device mode, because controls are larger there, and look at a tablet and a phone
+   on its side as well.
 3. Each story looks right in light, dark and high contrast, in right-to-left, and in both densities.
-4. A component that opens something works inside a `Dialog` and at every edge of the screen.
-5. Tab through it, and use it with the keyboard alone.
+4. A component that opens something works inside a `Dialog` and at every edge of the screen. Open it on a phone too,
+   upright and on its side: nothing in it is cut off, and its last button can be reached.
+5. A change for phones leaves the desktop as it was. Compare the same stories before and after at 1280px, without
+   touch.
+6. Tab through it, and use it with the keyboard alone.
 
 ## 6. Definition of done
 
@@ -564,6 +587,10 @@ Additionally, because of the rule in section 1:
 14. **Every row of section 5.6 that applies has been checked**, with a test where one can be written, and
     the browser check in section 5.7 has been done. If you could not do it, say so.
 
+15. **It works on phones, tablets and desktops:** at 320, 360, 768 and 1280px, on a phone on its side, with touch and
+    with a mouse ("Phones, tablets and touch" in section 5.6). The device mode of a browser is not a real phone, so say
+    which one you used.
+
 ---
 
 ## 7. Rules for agents
@@ -599,6 +626,8 @@ Additionally, because of the rule in section 1:
 14. **Do not silence a shared check.** An exception in `tests/component-guards.test.ts` or in `KNOWN` in
     `tests/stories-browser.test.tsx` needs its reason beside it, and a fault needs a row in
     `docs/roadmap.md`.
+15. **Think of a phone with every change.** The library is used on desktops, tablets and phones alike. A change that
+    only looks right on a desktop is not finished.
 
 ---
 
@@ -613,6 +642,7 @@ Additionally, because of the rule in section 1:
 | State              | Visual state is a documented `data-*` attribute (`data-open`, `data-active`, `data-checked`, …), never a modifier class.                                                                                  |
 | Component tokens   | Read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared, so a consumer can set them at any scope. A declared variable must be read in the same file (`tests/source-hygiene.test.ts`). |
 | Hardcoded sizes    | None for size, padding, margin or font size; use tokens (`tests/button-foundation.test.ts`).                                                                                                              |
+| Screens            | Works from 320px up, with touch and with a mouse. A prop that adapts the layout to its room is called `responsive` and is on by default.                                                                  |
 | `as`               | Box, Button, Container, Grid, IconButton, Link, List, Stack, Table, Text and Tile render as another element or component (router links).                                                                  |
 | Ids                | A label, title or helper text is connected without the caller passing `id` (`useSafeId`). The caller's `id` wins, and nothing is generated when there is nothing to connect.                              |
 | Callbacks          | Pass the value, not an event. `onChange` with a value is an old name that stays until the next major release; a new component uses `onValueChange` for a value and `onOpenChange` for open state.         |

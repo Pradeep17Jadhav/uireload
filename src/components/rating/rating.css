@@ -40,7 +40,7 @@
 
   .uir-rating__control[role="slider"] {
     cursor: pointer;
-    min-block-size: var(--uir-space-24);
+    min-block-size: max(var(--uir-space-24), var(--uir-touch-part));
     touch-action: manipulation;
     user-select: none;
     -webkit-tap-highlight-color: transparent;

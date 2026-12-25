@@ -69,7 +69,7 @@ export const DecorativeVersusLabelled: Story = {
       style={{
         display: "grid",
         gap: "var(--uir-space-xl)",
-        gridTemplateColumns: "auto auto",
+        gridTemplateColumns: "repeat(auto-fit, minmax(8rem, max-content))",
         justifyContent: "center",
         padding: "2rem",
       }}
@@ -132,7 +132,7 @@ export const Sizes: Story = {
 /** Every thickness at every size — the combination most likely to close the gap. */
 export const Thickness: Story = {
   render: (args) => (
-    <div style={{ display: "grid", gap: "var(--uir-space-lg)", padding: "2rem" }}>
+    <div style={{ display: "grid", gap: "var(--uir-space-lg)", padding: "2rem 0" }}>
       {(["thin", "md", "thick"] as const).map((thickness) => (
         <div
           key={thickness}
@@ -152,7 +152,13 @@ export const Thickness: Story = {
 export const Tones: Story = {
   render: (args) => (
     <div
-      style={{ display: "flex", alignItems: "center", gap: "var(--uir-space-xl)", padding: "2rem" }}
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--uir-space-xl)",
+        padding: "2rem",
+      }}
     >
       {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
         (tone) => (

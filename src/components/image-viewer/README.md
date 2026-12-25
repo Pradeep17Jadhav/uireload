@@ -91,6 +91,10 @@ Variables (read, never declared): `--uir-image-viewer-gap`, `--uir-image-viewer-
 - `+` and `-` zoom, and `0` goes back to the whole picture.
 - `Escape` closes it.
 
+## On phones and tablets
+
+- The buttons of the toolbar stay on one line, also on the smallest phone.
+
 ## Accessibility
 
 - The large view is a `dialog` with the name of the set. The focus goes back to the small picture.

@@ -261,14 +261,24 @@ export const WithFormControls: Story = {
               <input
                 type="text"
                 inputMode="numeric"
-                style={{ display: "block", inlineSize: "100%", padding: "0.5rem" }}
+                style={{
+                  boxSizing: "border-box",
+                  display: "block",
+                  inlineSize: "100%",
+                  padding: "0.5rem",
+                }}
               />
             </label>
             <label>
               Expiry
               <input
                 type="text"
-                style={{ display: "block", inlineSize: "100%", padding: "0.5rem" }}
+                style={{
+                  boxSizing: "border-box",
+                  display: "block",
+                  inlineSize: "100%",
+                  padding: "0.5rem",
+                }}
               />
             </label>
             <a href="#invoice">Download the last invoice</a>

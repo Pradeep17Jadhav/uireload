@@ -111,7 +111,10 @@ For every component:
    inspectable in tests and targetable from consumer CSS.
 6. **Colour is never the only signal.** Disabled, invalid and selected states carry
    an attribute or text, not just a colour.
-7. **Respect `prefers-reduced-motion`.** Animate through `--uir-duration`, which
+7. **Targets a finger can hit.** At least 24px for everything that is pressed (WCAG 2.2, 2.5.8). On a touch screen the
+   rows of lists are at least 44px, and the small buttons inside a control 32px, through the touch tokens.
+   What works by hovering or dragging has a button or a key too.
+8. **Respect `prefers-reduced-motion`.** Animate through `--uir-duration`, which
    collapses to near-zero for users who opted out. The one exception is continuous
    motion whose rate _is_ the information — currently `Button`'s loading spinner,
    which slows rather than stopping. A stopped spinner reports "not busy", which is

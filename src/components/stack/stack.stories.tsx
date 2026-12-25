@@ -30,7 +30,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
-    <div style={{ padding: "2rem" }}>
+    <div style={{ padding: "2rem 0" }}>
       <Stack {...args}>
         <div style={item}>One</div>
         <div style={item}>Two</div>

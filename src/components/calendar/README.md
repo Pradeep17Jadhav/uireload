@@ -108,6 +108,13 @@ Tokens (read, never declared): `--uir-calendar-cell-size`, `--uir-calendar-selec
 have `data-in-range`, `data-range-start` and `data-range-end` on their cells, painted with
 `--uir-calendar-range` and `--uir-calendar-on-range`.
 
+## On phones and tablets
+
+- Days, arrows and the title are larger on a touch screen.
+- The days share the width there is, so a narrow place gets smaller days and not a cut calendar.
+- Under 600px, several months are under one another.
+- Text of more than three letters under a day, such as a long price, is cut off on screens under about 340px.
+
 ## Accessibility
 
 - Each day's name is the full localised date ("Saturday, 7 March 2026"); today has

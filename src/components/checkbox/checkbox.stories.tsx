@@ -128,7 +128,7 @@ export const Tones: Story = {
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
       {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
         (tone) => (
-          <div key={tone} style={{ display: "flex", gap: "var(--uir-space)" }}>
+          <div key={tone} style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)" }}>
             <Checkbox {...args} id={`t-${tone}-off`} label={`${tone} — off`} tone={tone} />
             <Checkbox
               {...args}

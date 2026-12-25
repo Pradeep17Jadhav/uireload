@@ -177,6 +177,12 @@ wrapper, and `DialogTitle` becomes the `aria-labelledby` target, with a generate
 dialog has none. The surface is a flex column whose content region has `min-block-size: 0`, so
 it scrolls and the title and actions stay in view.
 
+## On phones and tablets
+
+- A dialog is never higher than the part of the screen that the bars of the browser leave free. Its body scrolls and its
+  buttons stay in view. With `scroll="body"` the whole dialog scrolls instead.
+- At the bottom of the screen it stays clear of the home bar.
+
 ## Accessibility
 
 - `role="dialog"` and `aria-modal="true"` always. `role="alertdialog"` when `urgency="alert"`, which

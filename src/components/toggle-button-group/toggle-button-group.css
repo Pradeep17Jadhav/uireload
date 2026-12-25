@@ -231,6 +231,17 @@
     --_radius: var(--uir-space-3);
   }
 
+  /* Options that wrap on a phone fill their rows, so that the track has no hole at its end. */
+  @media (width < 600px) {
+    .uir-toggle-button-group[data-orientation="horizontal"]:not([data-full-width]) > * {
+      flex: 1 1 auto;
+    }
+
+    .uir-toggle-button-group[data-orientation="horizontal"] > .uir-toggle-button.uir-button {
+      padding-inline: var(--uir-space-8);
+    }
+  }
+
   .uir-toggle-button-group[data-full-width] {
     display: flex;
     inline-size: 100%;

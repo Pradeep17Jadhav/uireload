@@ -32,7 +32,15 @@
 
   .uir-slider {
     --uir-slider-track-size: var(--uir-space-6);
-    --uir-slider-thumb-size: var(--uir-space-18);
+    --uir-slider-thumb-size: max(
+      var(--uir-space-18),
+      calc(var(--uir-touch-part) - var(--uir-space-8))
+    );
+    /* How far a finger may miss the thumb. Nothing for a mouse, where the token below is zero. */
+    --_reach: max(
+      0px,
+      calc((var(--uir-touch-part) + var(--uir-space-8) - var(--uir-slider-thumb-size)) / 2)
+    );
 
     /*
      * Colours.
@@ -60,12 +68,18 @@
 
   .uir-slider[data-size="sm"] {
     --uir-slider-track-size: var(--uir-space-4);
-    --uir-slider-thumb-size: var(--uir-space-14);
+    --uir-slider-thumb-size: max(
+      var(--uir-space-14),
+      calc(var(--uir-touch-part) - var(--uir-space-12))
+    );
   }
 
   .uir-slider[data-size="lg"] {
     --uir-slider-track-size: var(--uir-space-8);
-    --uir-slider-thumb-size: var(--uir-space-22);
+    --uir-slider-thumb-size: max(
+      var(--uir-space-22),
+      calc(var(--uir-touch-part) - var(--uir-space-4))
+    );
   }
 
   /*
@@ -133,6 +147,7 @@
     cursor: pointer;
     display: block;
     inline-size: 100%;
+    margin-block: var(--_reach);
     position: relative;
   }
 
@@ -143,14 +158,14 @@
    */
   .uir-slider__rail::after {
     content: "";
-    inset-block: 0;
+    inset-block: calc(var(--_reach) * -1);
     inset-inline: calc(var(--uir-slider-thumb-size) / -2);
     position: absolute;
   }
 
   .uir-slider[data-orientation="vertical"] .uir-slider__rail::after {
     inset-block: calc(var(--uir-slider-thumb-size) / -2);
-    inset-inline: 0;
+    inset-inline: calc(var(--_reach) * -1);
   }
 
   /*

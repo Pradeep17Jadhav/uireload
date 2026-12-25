@@ -40,11 +40,20 @@
   }
 
   /*
-   * A flex row that wraps.
-   *
-   * Twenty page numbers do not fit in a narrow container, and a row that overflows is a row whose last
-   * pages are unreachable. Wrapping is the only honest answer without measuring.
+   * A flex row that wraps, for `siblingCount="all"` and `responsive={false}`: a row that overflows is a
+   * row whose last pages are unreachable. In every other case the component takes buttons away until
+   * the rest fit on one line.
    */
+
+  /* The words go on a line of their own, so that the buttons have a whole one. */
+  .uir-pagination[data-fit="narrow"] .uir-pagination__range {
+    flex-basis: 100%;
+  }
+
+  .uir-pagination[data-fit="narrow"] .uir-pagination__jump {
+    flex-basis: 100%;
+    padding-inline-start: 0;
+  }
 
   /* ---- Buttons ------------------------------------------------------- */
 
@@ -59,6 +68,7 @@
     cursor: pointer;
     display: inline-flex;
     flex-shrink: 0;
+    touch-action: manipulation;
     font-family: inherit;
     font-variant-numeric: tabular-nums;
     font-weight: var(--uir-font-weight-medium);
@@ -261,6 +271,7 @@
     box-sizing: border-box;
     color: var(--uir-text);
     font: inherit;
+    font-size: max(1em, var(--uir-field-font-size-min));
     inline-size: var(--uir-space-56);
     text-align: center;
   }

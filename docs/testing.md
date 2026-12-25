@@ -207,12 +207,14 @@ await Promise.all([1, 2, 3, 4].map(worker));
 console.log({ failed, wide });
 ```
 
-Some stories are wide on purpose, such as a row of every tone. For the others, find what is wide and fix it.
+Find what is wide and fix it. A story is documentation too, and is read on a phone, so a row of examples has to
+wrap. A frame has no touch screen. Turn on the device mode of the browser to see the larger controls.
 Do not run a build at the same time: it replaces the stylesheet Storybook is serving, and stories fail.
 
 ## What is not automated
 
 - Screen reader output (NVDA, JAWS, VoiceOver).
+- A real phone: the zoom of Safari, the safe areas, and lists above the keyboard.
 - Windows High Contrast Mode.
 - Visual regression.
 

@@ -136,7 +136,13 @@ export const Variants: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div
-      style={{ display: "flex", alignItems: "center", gap: "var(--uir-space)", padding: "2rem" }}
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--uir-space)",
+        padding: "2rem",
+      }}
     >
       {(["sm", "md", "lg"] as const).map((size) => (
         <Chip key={size} {...args} size={size} children={`Size ${size}`} />

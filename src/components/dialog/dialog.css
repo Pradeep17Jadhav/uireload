@@ -46,6 +46,7 @@
     animation: uir-dialog-in var(--uir-duration-slow) var(--uir-easing-emphasized);
     background-color: var(--uir-surface-raised);
     block-size: fit-content;
+    box-sizing: border-box;
     border: var(--uir-control-border-width) solid var(--uir-dialog-border);
     border-radius: var(--uir-dialog-radius, var(--uir-radius-xl));
     box-shadow: var(--uir-dialog-shadow, var(--uir-shadow-xl));
@@ -56,7 +57,7 @@
     inline-size: calc(100% - var(--uir-space-32));
     inset: 0;
     margin: auto;
-    max-block-size: calc(100vh - var(--uir-space-32));
+    max-block-size: calc(100dvh - var(--uir-space-32));
     max-inline-size: var(--uir-dialog-width-md);
     overflow: hidden;
     position: fixed;
@@ -328,8 +329,8 @@
   }
 
   .uir-dialog[data-placement="top"]:not([data-full-screen]) {
-    margin-block-start: min(12vh, var(--uir-size-2xs));
-    max-block-size: calc(100vh - min(12vh, var(--uir-size-2xs)) - var(--uir-space));
+    margin-block-start: min(12svh, var(--uir-size-2xs));
+    max-block-size: calc(100dvh - min(12svh, var(--uir-size-2xs)) - var(--uir-space));
   }
 
   @media (width < 600px) {
@@ -372,7 +373,8 @@
       border-end-start-radius: 0;
       inline-size: 100%;
       margin-block-end: 0;
-      max-block-size: calc(100vh - var(--uir-space-32));
+      padding-block-end: env(safe-area-inset-bottom, 0);
+      max-block-size: calc(100dvh - var(--uir-space-32));
       max-inline-size: none;
     }
   }

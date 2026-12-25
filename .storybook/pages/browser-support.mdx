@@ -11,6 +11,21 @@ import { Meta } from "@storybook/blocks";
 | Firefox | 121          |
 | Safari  | 16.4         |
 
+## Phones and tablets
+
+Every component works from a width of 320px. Where the main pointer is a finger, buttons, fields and the rows of lists
+are larger, and the text of a field is at least 16px. With a mouse the sizes stay as they are. The section on touch
+screens in the theming guide shows how to change the sizes.
+
+Give the page a viewport, or a phone shows it as a small desktop page:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+`viewport-fit=cover` lets drawers, dialogs and messages leave room for the notch and the home bar themselves.
+Your own page has to do the same, with `env(safe-area-inset-*)`.
+
 ## Server rendering
 
 Components render on a server, including in Next.js.

@@ -279,8 +279,8 @@ export const Placements: Story = {
     <div
       style={{
         display: "grid",
-        gap: "4rem",
-        gridTemplateColumns: "repeat(2, max-content)",
+        gap: "8rem 4rem",
+        gridTemplateColumns: "repeat(auto-fit, minmax(9rem, max-content))",
         justifyContent: "center",
         padding: "3rem",
       }}

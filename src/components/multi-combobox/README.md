@@ -119,6 +119,12 @@ Variables (read, never declared): `--uir-multi-combobox-active`, `--uir-multi-co
 - `ArrowLeft` at the start of the text goes to the chips. There, the arrow keys move and `Backspace` or `Delete` removes.
 - `Escape` closes the list, and `Tab` leaves the field.
 
+## On phones and tablets
+
+- The field, its small buttons and the rows of the list are larger on a touch screen, and its text is at least 16px.
+- The list opens at the side with more room and is never higher than that, so it does not cover the field or go under
+  the keyboard.
+
 ## Accessibility
 
 - A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.

@@ -115,7 +115,8 @@ describe("control tokens", () => {
     // regress every control's target size at once.
     const heights = [...tokensCss.matchAll(/--uir-control-height-(sm|md|lg):\s*([\d.]+)rem/g)];
 
-    expect(heights).toHaveLength(3);
+    /* For a mouse, and for a finger. */
+    expect(heights).toHaveLength(6);
     for (const [, size, value] of heights) {
       expect(Number.parseFloat(value as string), `height-${size}`).toBeGreaterThanOrEqual(1.5);
     }

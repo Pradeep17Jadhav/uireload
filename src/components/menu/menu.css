@@ -35,7 +35,7 @@
     --uir-menu-border: var(--uir-border);
     --uir-menu-text: var(--uir-text);
     --uir-menu-muted: var(--uir-text-muted);
-    --uir-menu-item-height: var(--uir-space-32);
+    --uir-menu-item-height: max(var(--uir-space-32), var(--uir-touch-row));
 
     animation: uir-menu-in var(--uir-duration) var(--uir-easing-emphasized);
     background-color: var(--uir-menu-surface);
@@ -48,7 +48,7 @@
     font-size: var(--uir-control-font-size-md);
     gap: var(--uir-space-1);
     line-height: var(--uir-line-height);
-    max-block-size: calc(100vh - var(--uir-space-16));
+    max-block-size: calc(100dvh - var(--uir-space-16));
     max-inline-size: calc(100vw - var(--uir-space-16));
     min-inline-size: var(--uir-menu-min-width);
     overflow-y: auto;
@@ -217,6 +217,13 @@
     grid-area: shortcut;
     padding-inline-start: var(--uir-space-16);
     white-space: nowrap;
+  }
+
+  /* A finger has no keys to press. */
+  @media (hover: none) and (pointer: coarse) {
+    .uir-menu__shortcut {
+      display: none;
+    }
   }
 
   .uir-menu__group {

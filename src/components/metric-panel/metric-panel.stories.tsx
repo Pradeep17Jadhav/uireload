@@ -47,7 +47,7 @@ export const Variants: Story = {
       style={{
         display: "grid",
         gap: "1rem",
-        gridTemplateColumns: "repeat(auto-fit, minmax(20rem, 1fr))",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 20rem), 1fr))",
       }}
     >
       {(["ghost", "outline", "soft", "solid"] as const).map((variant) => (

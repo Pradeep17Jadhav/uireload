@@ -103,6 +103,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
     "data-interactive": interactive ? "" : undefined,
     "data-link": href !== undefined ? "" : undefined,
     "data-full-height": fullHeight ? "" : undefined,
+    "data-bounded": maxHeight === undefined ? undefined : "",
     "data-loading": loading ? "" : undefined,
     "data-selected": selected === true ? "" : undefined,
     "data-media": isRenderable(media) ? mediaPosition : undefined,

@@ -131,6 +131,9 @@ tokens: `--uir-popover-arrow-size`, `--uir-popover-border`, `--uir-popover-ring`
 fallbacks, `--uir-popover-radius` and `--uir-popover-shadow`. With `align="stretch"` the component sets
 `--uir-popover-anchor-width` on the surface, so the popup is never narrower than its anchor.
 
+It also sets `--uir-popover-room`: the height beside the anchor on the side with more of it, without the
+keyboard of a phone. A list uses it as its greatest height, so that it does not cover its own field.
+
 ### Why the arrow is two borders meeting at a point
 
 It is the smallest thing that draws an arrow: no markup, no extra request, and nothing to theme

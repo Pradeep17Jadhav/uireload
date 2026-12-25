@@ -195,6 +195,14 @@
     }
   }
 
+  /* Room for a number with its unit on one line in half of a small phone. */
+  @container (max-width: 279px) {
+    .uir-stat-group .uir-stat-group__list {
+      --_pad-inline: var(--uir-space-10);
+      --_value-size: var(--uir-font-size-lg);
+    }
+  }
+
   @media (forced-colors: active) {
     .uir-stat-group__item {
       outline-color: CanvasText;

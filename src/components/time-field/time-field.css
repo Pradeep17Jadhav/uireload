@@ -103,7 +103,7 @@
     color: var(--uir-text);
     flex: 1 1 auto;
     font: inherit;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     font-variant-numeric: tabular-nums;
     inline-size: 100%;
     margin: 0;
@@ -113,7 +113,7 @@
   }
 
   .uir-time-field[data-size="sm"] .uir-time-field__input {
-    font-size: var(--uir-control-font-size-sm);
+    font-size: max(var(--uir-control-font-size-sm), var(--uir-field-font-size-min));
   }
 
   .uir-time-field[data-size="lg"] .uir-time-field__input {
@@ -128,14 +128,14 @@
   .uir-time-field__button {
     align-items: center;
     background: transparent;
-    block-size: var(--uir-space-28);
+    block-size: max(var(--uir-space-28), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-pill);
     color: var(--uir-text-muted);
     cursor: pointer;
     display: inline-flex;
     flex-shrink: 0;
-    inline-size: var(--uir-space-28);
+    inline-size: max(var(--uir-space-28), var(--uir-touch-part));
     justify-content: center;
     padding: 0;
   }
@@ -213,7 +213,7 @@
     cursor: pointer;
     flex: none;
     line-height: var(--uir-space-28);
-    min-block-size: var(--uir-space-28);
+    min-block-size: max(var(--uir-space-28), var(--uir-touch-part));
     padding-inline: var(--uir-space-10);
     text-align: center;
     user-select: none;

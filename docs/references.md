@@ -1644,6 +1644,18 @@ Neither library has them. The ARIA is that of the parts they are built from.
 | --------- | -------------------------------------------------------------------------------------------------------------- |
 | All of it | Our own. `@ui5/webcomponents-fiori/dist/MediaGallery.d.ts` was read and is something else: it browses pictures |
 
+### Small screens and touch
+
+Read when every component was checked on a phone and a tablet.
+
+| Choice                                  | Source                                                                                                             |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Rows of 44px and more on touch          | `@mui/material/MenuItem/MenuItem.js` and `Autocomplete/Autocomplete.js` - `minHeight: 48` below `sm`               |
+| `pointer: coarse` and not a width       | `@mui/material/Slider/Slider.js` - `@media (pointer: coarse)` grows the rail's padding                             |
+| 16px text in fields                     | `@mui/material/InputBase/InputBase.js` - `body1`, which is 1rem                                                    |
+| A message over the whole width          | `@mui/material/Snackbar/Snackbar.js` - `left: 8, right: 8` below `sm`                                              |
+| `Pagination` and `Stepper` `responsive` | Our own. `@mui/material/Pagination/Pagination.js` wraps, and `Stepper` leaves the change of orientation to the app |
+
 ## Versions
 
 Read from `../referenceUILibraries/package.json` and the installed `package.json` before citing a

@@ -28,6 +28,12 @@
     text-align: center;
   }
 
+  @media (width < 600px) {
+    .uir-period-navigator .uir-period-navigator__label.uir-text {
+      min-inline-size: var(--uir-period-navigator-label-width, var(--uir-size-2xs));
+    }
+  }
+
   .uir-period-navigator[data-size="sm"] .uir-period-navigator__label.uir-text {
     font-size: var(--uir-font-size-sm);
   }

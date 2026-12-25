@@ -122,6 +122,16 @@ export interface StepperOwnProps {
    */
   orientation?: "horizontal" | "vertical" | undefined;
 
+  /**
+   * Puts the steps under one another, with the label beside each marker, where a horizontal strip has
+   * no room for them, as on a phone. `false` keeps the strip horizontal at every width.
+   *
+   * The `bar` variant is short enough for every screen and stays horizontal.
+   *
+   * @default true
+   */
+  responsive?: boolean | undefined;
+
   /** `dots` is small, for a side note or a phone. `bar` is a row of lines that fill up, for a short form. @default "numbered" */
   variant?: "numbered" | "dots" | "bar" | undefined;
 

@@ -63,6 +63,17 @@ export interface PaginationOwnProps {
   /** `compact` shows "3 of 12" between the arrows, for a phone or a narrow panel. @default "numbers" */
   layout?: "numbers" | "compact" | undefined;
 
+  /**
+   * Keeps the buttons on one line where there is no room for all of them, as on a phone. The buttons for
+   * the first and the last page go first, then the pages beside the current one, and at last every
+   * number, which leaves "3 of 12" between the arrows. `false` lets the buttons wrap.
+   *
+   * Has no effect with `siblingCount="all"`.
+   *
+   * @default true
+   */
+  responsive?: boolean | undefined;
+
   /** `outlined` puts a line around each button. @default "plain" */
   variant?: "plain" | "outlined" | undefined;
 

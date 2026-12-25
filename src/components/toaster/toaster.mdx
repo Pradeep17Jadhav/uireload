@@ -100,6 +100,11 @@ State is exposed as `data-id`, `data-paused`, `data-placement`, `data-swiping`, 
 
 Set these on the component or any ancestor: `--uir-toaster-border`, `--uir-toaster-fill`, `--uir-toaster-gap`, `--uir-toaster-inset`, `--uir-toaster-radius`, `--uir-toaster-swipe`, `--uir-toaster-text`, `--uir-toaster-width`, `--uir-toaster-z-index`.
 
+## On phones and tablets
+
+- Under 600px messages take the whole width, whatever the `placement`. Top and bottom still count.
+- They stay clear of the notch and the home bar.
+
 ## Accessibility
 
 - The region is always on the page and is named "Notifications". New toasts are read out without moving the focus.

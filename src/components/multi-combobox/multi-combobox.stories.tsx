@@ -69,7 +69,9 @@ export const Tags: Story = {
 /** At most three, and a count in place of the chips that do not fit while the field is not in use. */
 export const Limits: Story = {
   render: (args) => (
-    <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
+    <div
+      style={{ display: "grid", gap: "1rem", gridTemplateColumns: "100%", justifyItems: "start" }}
+    >
       <MultiCombobox {...args} maxSelected={3} helperText="Up to three" />
       <MultiCombobox {...args} defaultValue={PEOPLE.slice(0, 4)} maxVisibleChips={1} />
     </div>
@@ -96,7 +98,9 @@ export const CustomContent: Story = {
 /** The three sizes and the states. */
 export const SizesAndStates: Story = {
   render: (args) => (
-    <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
+    <div
+      style={{ display: "grid", gap: "1rem", gridTemplateColumns: "100%", justifyItems: "start" }}
+    >
       {(["sm", "md", "lg"] as const).map((size) => (
         <MultiCombobox key={size} {...args} label={size} size={size} />
       ))}

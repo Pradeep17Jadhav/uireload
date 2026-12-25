@@ -26,7 +26,7 @@ choice — is recorded in `docs/references.md`, which is not published.
 | `footer`        | `ReactNode`                                          | —            |                                                                                           |
 | `tone`          | `Tone`                                               | `"neutral"`  | The block-start edge bar.                                                                 |
 | `padding`       | `"none" \| "sm" \| "md" \| "lg"`                     | `"md"`       |                                                                                           |
-| `maxHeight`     | `number \| string`                                   | —            | Bound for an internally-scrolling body.                                                   |
+| `maxHeight`     | `number \| string`                                   | —            | Bound for the tile. The body scrolls, and the header and footer stay in view.             |
 | `fullHeight`    | `boolean`                                            | `false`      | Fills its grid or flex cell, so a row matches.                                            |
 | `loading`       | `boolean`                                            | `false`      | Skeleton; `aria-busy`.                                                                    |
 | `as`            | `ElementType`                                        | `"div"`      | When not interactive.                                                                     |
@@ -131,7 +131,7 @@ A plain tile has no keyboard interaction. A link tile follows it.
 ```
 .uir-tile             the root; data-elevation (… | custom), data-shadow (0–5), data-radius,, data-media, data-selected
                       data-outlined (true | false), data-tone, data-padding, data-interactive,
-                      data-link, data-loading, data-full-height, data-has-header,
+                      data-link, data-loading, data-full-height, data-bounded, data-has-header,
                       data-has-footer
 .uir-tile__header     above the body
 .uir-tile__body       the body; aria-hidden while loading

@@ -4,7 +4,7 @@
  */
 @layer uireload.components {
   .uir-tree {
-    --_tree-height: var(--uir-space-32);
+    --_tree-height: max(var(--uir-space-32), var(--uir-touch-row));
     --_tree-font: var(--uir-control-font-size-md);
     --_tree-toggle: var(--uir-space-20);
 
@@ -20,12 +20,12 @@
   }
 
   .uir-tree[data-size="sm"] {
-    --_tree-height: var(--uir-space-28);
+    --_tree-height: max(var(--uir-space-28), var(--uir-touch-row));
     --_tree-font: var(--uir-control-font-size-sm);
   }
 
   .uir-tree[data-size="lg"] {
-    --_tree-height: var(--uir-space-40);
+    --_tree-height: max(var(--uir-space-40), var(--uir-touch-row));
     --_tree-font: var(--uir-control-font-size-lg);
     --_tree-toggle: var(--uir-space-24);
   }
@@ -75,7 +75,7 @@
 
   .uir-tree__toggle {
     align-items: center;
-    block-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
     color: var(--uir-text-muted);
     display: inline-flex;
     flex: none;

@@ -441,6 +441,8 @@ export function useRepositionOnChange(
 
     window.addEventListener("scroll", handle, { passive: true, capture: true });
     window.addEventListener("resize", handle);
+    // The keyboard of a phone changes what is visible, and tells only this one about it.
+    window.visualViewport?.addEventListener("resize", handle);
 
     let observer: ResizeObserver | undefined;
     if (typeof ResizeObserver !== "undefined") {
@@ -453,6 +455,7 @@ export function useRepositionOnChange(
     return () => {
       window.removeEventListener("scroll", handle, { capture: true });
       window.removeEventListener("resize", handle);
+      window.visualViewport?.removeEventListener("resize", handle);
       observer?.disconnect();
     };
     // Only `key` and `active`. `refs` and `resolvedRef.current` are fresh every render, and

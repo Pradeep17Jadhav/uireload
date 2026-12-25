@@ -146,6 +146,18 @@
     border-color: var(--uir-primary);
   }
 
+  /* Narrow: the title keeps its line, and the status goes under it. */
+  @container (width < 340px) {
+    .uir-record-card__header:has(> .uir-record-card__status) {
+      flex-wrap: wrap;
+    }
+
+    .uir-record-card__header > .uir-record-card__status {
+      flex-basis: 100%;
+      order: 1;
+    }
+  }
+
   /* Narrow: three or four facts beside one another would break their values. */
   @container (width < 280px) {
     .uir-record-card__items {

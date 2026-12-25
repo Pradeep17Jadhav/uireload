@@ -116,6 +116,12 @@ Variables (read, never declared): `--uir-date-range-field-border`, `--uir-date-r
 - In the calendar the arrow keys move by day and week, `PageUp` and `PageDown` by month, and `Enter` chooses the start and then the end.
 - `Escape` closes the calendar and throws away half a choice.
 
+## On phones and tablets
+
+- The field and its small buttons are larger on a touch screen, and its text is at least 16px.
+- The second date goes under the first where both do not fit on one line.
+- The calendar shows one month, and the ranges to choose from are above it.
+
 ## Accessibility
 
 - A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.

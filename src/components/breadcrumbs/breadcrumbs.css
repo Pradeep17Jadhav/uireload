@@ -66,7 +66,7 @@
     font: inherit;
     gap: var(--uir-space-6);
     margin: 0;
-    min-block-size: var(--uir-space-24);
+    min-block-size: max(var(--uir-space-24), var(--uir-touch-part));
     min-inline-size: 0;
     padding-block: var(--uir-space-2);
     padding-inline: var(--uir-space-4);
@@ -130,7 +130,7 @@
   .uir-breadcrumbs__more {
     flex-shrink: 0;
     justify-content: center;
-    min-inline-size: var(--uir-space-28);
+    min-inline-size: max(var(--uir-space-28), var(--uir-touch-part));
   }
 
   .uir-breadcrumbs__more > svg {
@@ -171,7 +171,7 @@
 
   .uir-breadcrumbs__menu .uir-breadcrumbs__link {
     inline-size: 100%;
-    min-block-size: var(--uir-space-32);
+    min-block-size: max(var(--uir-space-32), var(--uir-touch-row));
     padding-inline: var(--uir-space-10);
   }
 

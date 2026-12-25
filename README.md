@@ -16,8 +16,9 @@ React.
 - **Light, dark and high-contrast themes**, switched with one attribute.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
+- **Phones, tablets and desktops:** every component works from 320px up, with larger controls where you use a finger.
 - **Right-to-left and translations** work out of the box.
-- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 75 kB compressed.
+- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 78 kB compressed.
 - **Works with server rendering**, including Next.js.
 
 ## Install

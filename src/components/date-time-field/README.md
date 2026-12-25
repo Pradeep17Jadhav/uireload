@@ -81,6 +81,11 @@ Variables (read, never declared): `--uir-date-time-field-border`, `--uir-date-ti
 - `Tab` goes from the calendar to the columns of the time, which work as in `TimeField`.
 - `Escape` closes the popup.
 
+## On phones and tablets
+
+- The field and its small buttons are larger on a touch screen, and its text is at least 16px.
+- The calendar and the times are as high as they need, and scroll only when the screen is lower.
+
 ## Accessibility
 
 - A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.

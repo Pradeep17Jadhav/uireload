@@ -141,7 +141,7 @@ export const Disabled: Story = {
 /** `shape` changes the corners, and `fullWidth` fills the container with equally wide buttons. */
 export const ShapeAndWidth: Story = {
   render: () => (
-    <div style={{ display: "grid", gap: "1rem", inlineSize: "min(24rem, 80vw)" }}>
+    <div style={{ display: "grid", gap: "1rem", inlineSize: "min(24rem, 70vw)" }}>
       {(["rounded", "pill", "square"] as const).map((shape) => (
         <ToggleButtonGroup
           key={shape}

@@ -13,7 +13,7 @@ describe("baseline.css", () => {
     const selectors = [...css.matchAll(/([^{};]+)\{/g)]
       .map((match) => (match[1] ?? "").trim())
       .filter((selector) => !selector.startsWith("@"));
-    expect(selectors).toEqual([":where(body)"]);
+    expect(selectors).toEqual([":where(html)", ":where(body)"]);
   });
 
   it("declares the library's layer order, so it can be imported first", () => {

@@ -1389,13 +1389,15 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                     colSpan={columnCount}
                     className={cx("uir-data-table__empty", classNames?.empty)}
                   >
-                    {hasError
-                      ? error
-                      : isFiltered && rows.length > 0
-                        ? noMatch
-                        : (empty ?? (
-                            <EmptyState size="sm" title={t("dataTable.empty")} titleAs="p" />
-                          ))}
+                    <div className="uir-data-table__message">
+                      {hasError
+                        ? error
+                        : isFiltered && rows.length > 0
+                          ? noMatch
+                          : (empty ?? (
+                              <EmptyState size="sm" title={t("dataTable.empty")} titleAs="p" />
+                            ))}
+                    </div>
                   </TableCell>
                 </TableRow>
               )}

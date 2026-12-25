@@ -136,10 +136,10 @@
   }
 
   .uir-carousel__play {
-    block-size: var(--uir-space-28);
+    block-size: max(var(--uir-space-28), var(--uir-touch-part));
     box-shadow: none;
     font-size: var(--uir-icon-size-sm);
-    inline-size: var(--uir-space-28);
+    inline-size: max(var(--uir-space-28), var(--uir-touch-part));
   }
 
   .uir-carousel__dots {

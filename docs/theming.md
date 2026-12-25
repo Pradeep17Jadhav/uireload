@@ -230,7 +230,8 @@ Both take `{ storageKey }`; pass the same one to each.
 ## The page itself
 
 The stylesheet styles components, never `body`. If the application has no page styles of its own, add the
-baseline, which removes the body margin and gives the page the theme's background, text colour and font:
+baseline, which removes the body margin and gives the page the theme's background, text colour and font. It also keeps a phone
+from making the text larger when it is turned on its side:
 
 ```ts
 import "uireload/styles.css";
@@ -306,6 +307,39 @@ scheme's background and text:
 `data-uir-density="compact" | "comfortable"` scales the spacing scale and base font
 size. Components scale from scale steps rather than a single multiplier, so density
 changes do not distort component-internal rhythm.
+
+## Touch screens
+
+Where the main pointer is a finger (`@media (pointer: coarse)`), controls, the rows of lists and the small buttons
+inside a field grow. A mouse keeps the smaller sizes, also in a narrow window. The text of a field is at least `16px`
+on a touch screen, because Safari on an iPhone zooms into the page when a field with smaller text gets the focus.
+
+Three tokens and the control heights hold all of it, so an app can choose its own sizes. A theme that sets
+`--uir-control-height-*` on `:root` replaces the larger heights too, so set both:
+
+```css
+:root {
+  --uir-control-height-md: 2rem;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --uir-control-height-md: 2.75rem;
+    --uir-touch-row: 3rem;
+  }
+}
+```
+
+The page needs a viewport, or a phone shows it as a small desktop page. With `viewport-fit=cover`, dialogs, drawers and
+messages leave room for the notch and the home bar themselves. Your own page has to do the same with
+`env(safe-area-inset-*)`:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+`Pagination` and `Stepper` also change with the room they get, on any screen. Both have `responsive`, and
+`responsive={false}` turns it off.
 
 ## Tokens
 
@@ -668,30 +702,36 @@ the same eleven roles. Defaults shown for `primary`.
 
 ### Controls
 
-| Token                          | Purpose                              | Default                         |
-| ------------------------------ | ------------------------------------ | ------------------------------- |
-| `--uir-control-handle`         | Switch handle and slider thumb fill  | `#ffffff`                       |
-| `--uir-control-height-sm`      | Control height per size              | `1.75rem`                       |
-| `--uir-control-height-md`      | Control height per size              | `2.25rem`                       |
-| `--uir-control-height-lg`      | Control height per size              | `2.75rem`                       |
-| `--uir-control-min-width`      | Control minimum width                | `3rem`                          |
-| `--uir-control-pad-inline-sm`  | Control inline padding per size      | `0.75rem`                       |
-| `--uir-control-pad-inline-md`  | Control inline padding per size      | `0.875rem`                      |
-| `--uir-control-pad-inline-lg`  | Control inline padding per size      | `1.125rem`                      |
-| `--uir-control-pad-block-sm`   | Control block padding per size       | `0.25rem`                       |
-| `--uir-control-pad-block-md`   | Control block padding per size       | `0.375rem`                      |
-| `--uir-control-pad-block-lg`   | Control block padding per size       | `0.5rem`                        |
-| `--uir-control-radius`         | Alias kept for older themes          | `var(--uir-radius-md)`          |
-| `--uir-control-border-width`   | Hairline borders, dividers, outlines | `var(--uir-border-width)`       |
-| `--uir-control-gap`            | Icon-to-label gap                    | `0.5rem`                        |
-| `--uir-control-font-family`    | Body font                            | `var(--uir-font-family)`        |
-| `--uir-control-font-size-xs`   | Type scale step                      | `0.75rem`                       |
-| `--uir-control-font-size-sm`   | Type scale step                      | `0.8125rem`                     |
-| `--uir-control-font-size-md`   | Type scale step                      | `0.875rem`                      |
-| `--uir-control-font-size-lg`   | Type scale step                      | `1rem`                          |
-| `--uir-control-font-weight`    | Body weight                          | `var(--uir-font-weight-medium)` |
-| `--uir-control-letter-spacing` | Body tracking                        | `normal`                        |
-| `--uir-control-text-transform` | `uppercase` for all-caps labels      | `none`                          |
-| `--uir-icon-size-sm`           | Panel dimension                      | `1rem`                          |
-| `--uir-icon-size-md`           | Panel dimension                      | `1.125rem`                      |
-| `--uir-icon-size-lg`           | Panel dimension                      | `1.375rem`                      |
+| Token                          | Purpose                                                                       | Default                         |
+| ------------------------------ | ----------------------------------------------------------------------------- | ------------------------------- |
+| `--uir-control-handle`         | Switch handle and slider thumb fill                                           | `#ffffff`                       |
+| `--uir-control-height-sm`      | Control height per size                                                       | `1.75rem`                       |
+| `--uir-control-height-md`      | Control height per size                                                       | `2.25rem`                       |
+| `--uir-control-height-lg`      | Control height per size                                                       | `2.75rem`                       |
+| `--uir-control-min-width`      | Control minimum width                                                         | `3rem`                          |
+| `--uir-control-pad-inline-sm`  | Control inline padding per size                                               | `0.75rem`                       |
+| `--uir-control-pad-inline-md`  | Control inline padding per size                                               | `0.875rem`                      |
+| `--uir-control-pad-inline-lg`  | Control inline padding per size                                               | `1.125rem`                      |
+| `--uir-control-pad-block-sm`   | Control block padding per size                                                | `0.25rem`                       |
+| `--uir-control-pad-block-md`   | Control block padding per size                                                | `0.375rem`                      |
+| `--uir-control-pad-block-lg`   | Control block padding per size                                                | `0.5rem`                        |
+| `--uir-control-radius`         | Alias kept for older themes                                                   | `var(--uir-radius-md)`          |
+| `--uir-control-border-width`   | Hairline borders, dividers, outlines                                          | `var(--uir-border-width)`       |
+| `--uir-control-gap`            | Icon-to-label gap                                                             | `0.5rem`                        |
+| `--uir-control-font-family`    | Body font                                                                     | `var(--uir-font-family)`        |
+| `--uir-control-font-size-xs`   | Type scale step                                                               | `0.75rem`                       |
+| `--uir-control-font-size-sm`   | Type scale step                                                               | `0.8125rem`                     |
+| `--uir-control-font-size-md`   | Type scale step                                                               | `0.875rem`                      |
+| `--uir-control-font-size-lg`   | Type scale step                                                               | `1rem`                          |
+| `--uir-control-font-weight`    | Body weight                                                                   | `var(--uir-font-weight-medium)` |
+| `--uir-control-letter-spacing` | Body tracking                                                                 | `normal`                        |
+| `--uir-control-text-transform` | `uppercase` for all-caps labels                                               | `none`                          |
+| `--uir-icon-size-sm`           | Panel dimension                                                               | `1rem`                          |
+| `--uir-icon-size-md`           | Panel dimension                                                               | `1.125rem`                      |
+| `--uir-icon-size-lg`           | Panel dimension                                                               | `1.375rem`                      |
+| `--uir-touch-row`              | Least height of a row in a list or a menu. `2.75rem` on a touch screen        | `0px`                           |
+| `--uir-touch-part`             | Least size of a small button inside another control. `2rem` on a touch screen | `0px`                           |
+| `--uir-field-font-size-min`    | Least size of the text in a field. `16px` on a touch screen                   | `0px`                           |
+
+On a touch screen the three control heights are `2.125rem`, `2.5rem` and `3rem`. See
+[touch screens](#touch-screens).

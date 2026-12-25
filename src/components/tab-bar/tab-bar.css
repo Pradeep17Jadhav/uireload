@@ -89,6 +89,7 @@
     font-weight: var(--uir-font-weight-medium);
     gap: var(--uir-control-gap);
     line-height: var(--uir-line-height);
+    min-block-size: var(--uir-touch-row);
     padding-block: var(--uir-tab-pad-block);
     padding-inline: var(--uir-tab-pad-inline);
     position: relative;
@@ -397,12 +398,12 @@
 
   .uir-tab-bar__close {
     align-items: center;
-    block-size: var(--uir-space-20);
+    block-size: max(var(--uir-space-20), var(--uir-touch-part));
     border-radius: var(--uir-radius-sm);
     color: var(--uir-text-muted);
     display: inline-flex;
     flex: none;
-    inline-size: var(--uir-space-20);
+    inline-size: max(var(--uir-space-20), var(--uir-touch-part));
     justify-content: center;
     margin-inline: calc(var(--uir-space-2) * -1) calc(var(--uir-space-6) * -1);
   }

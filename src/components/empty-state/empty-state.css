@@ -55,6 +55,13 @@
     text-align: start;
   }
 
+  /* On a phone the copy goes under the icon, and the two start at the same edge. */
+  @media (width < 600px) {
+    .uir-empty-state[data-layout="inline"] {
+      justify-content: flex-start;
+    }
+  }
+
   .uir-empty-state[data-layout="inline"][data-align="start"] {
     justify-content: flex-start;
   }

@@ -61,7 +61,7 @@ export const WithNameAndContent: Story = {
 /** The three sizes. */
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ alignItems: "center", display: "flex", gap: "1rem" }}>
+    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
       <UserMenu {...args} size="sm" showName />
       <UserMenu {...args} size="md" showName />
       <UserMenu {...args} size="lg" showName />

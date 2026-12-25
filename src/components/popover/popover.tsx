@@ -61,6 +61,19 @@ const UNMEASURED: PositionedOverlay = {
   shifted: false,
 };
 
+/** A list is never made shorter than this, however little room there is beside its field. */
+const MIN_ROOM = 160;
+
+/** The border and padding of the surface around a list. */
+const LIST_FRAME = 10;
+
+/** The height that can be seen: the window, less the keyboard of a phone. Not while the page is zoomed. */
+function visibleViewportHeight(view: Window): number {
+  const visible = view.visualViewport;
+  if (visible === null || visible === undefined || visible.scale !== 1) return view.innerHeight;
+  return Math.min(view.innerHeight, visible.offsetTop + visible.height);
+}
+
 /**
  * Resolve the anchor at call time, never during render.
  *
@@ -315,6 +328,13 @@ export function Popover(inProps: PopoverProps) {
       surface.style.setProperty("--uir-popover-anchor-width", `${anchorRect.width}px`);
     }
 
+    const visibleHeight = visibleViewportHeight(view);
+    /* A list that is taller than the room beside its field would cover the field. */
+    const roomAbove = anchorRect.top - offset - viewportPadding;
+    const roomBelow = visibleHeight - anchorRect.bottom - offset - viewportPadding;
+    const room = Math.max(roomAbove, roomBelow, MIN_ROOM) - LIST_FRAME;
+    surface.style.setProperty("--uir-popover-room", `${Math.floor(room)}px`);
+
     setDirection(portalDirection(element, surface));
     setPosition(
       computeOverlayPosition({
@@ -322,7 +342,9 @@ export function Popover(inProps: PopoverProps) {
         surfaceWidth: surface.offsetWidth,
         surfaceHeight: surface.offsetHeight,
         viewportWidth: view.innerWidth,
-        viewportHeight: view.innerHeight,
+        /* What fits on neither side of the anchor goes under the keyboard, not over the field. */
+        viewportHeight:
+          surface.offsetHeight > Math.max(roomAbove, roomBelow) ? view.innerHeight : visibleHeight,
         placement,
         offset,
         viewportPadding,

@@ -35,7 +35,7 @@
     box-sizing: border-box;
     display: flex;
     gap: var(--uir-space-8);
-    min-block-size: var(--uir-space-28);
+    min-block-size: max(var(--uir-space-28), var(--uir-touch-part));
     padding: var(--_pad-block) var(--_pad-inline);
     transition: background-color var(--uir-duration) var(--uir-easing);
   }
@@ -62,7 +62,7 @@
     align-items: center;
     appearance: none;
     background: transparent;
-    block-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-sm);
     color: var(--uir-text-muted);
@@ -70,7 +70,7 @@
     display: inline-flex;
     flex: none;
     font-size: var(--uir-icon-size-sm);
-    inline-size: var(--uir-space-24);
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     justify-content: center;
     margin: 0;
     opacity: 1;
@@ -126,7 +126,7 @@
     display: inline-grid;
     flex: 0 1 auto;
     max-inline-size: 100%;
-    min-block-size: var(--uir-space-28);
+    min-block-size: max(var(--uir-space-28), var(--uir-touch-part));
     min-inline-size: min(100%, var(--uir-size-2xs));
   }
 
@@ -142,6 +142,7 @@
   .uir-editable-text__input {
     box-sizing: border-box;
     font: inherit;
+    font-size: max(1em, var(--uir-field-font-size-min));
     grid-area: 1 / 1;
     letter-spacing: inherit;
     min-inline-size: 0;

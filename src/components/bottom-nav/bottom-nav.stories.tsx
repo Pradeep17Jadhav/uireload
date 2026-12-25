@@ -75,7 +75,7 @@ export const Inline: Story = {
   args: { inline: true, tone: "success" },
   decorators: [
     (Story) => (
-      <div style={{ inlineSize: "min(40rem, 90vw)" }}>
+      <div style={{ inlineSize: "min(40rem, 80vw)" }}>
         <Story />
       </div>
     ),

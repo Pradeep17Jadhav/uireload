@@ -120,6 +120,23 @@
     --_box: var(--uir-size-2xs);
   }
 
+  /* Four boxes beside one another on a phone, and not three with one under them. */
+  @media (width < 600px) {
+    .uir-countdown[data-variant="boxes"][data-size="lg"] {
+      --_number: var(--uir-countdown-size, var(--uir-font-size-3xl));
+      --_box: var(--uir-space-64);
+    }
+
+    .uir-countdown[data-variant="boxes"]:not([data-size]),
+    .uir-countdown[data-variant="boxes"][data-size="md"] {
+      --_box: var(--uir-space-56);
+    }
+
+    .uir-countdown[data-variant="boxes"] .uir-countdown__unit.uir-countdown__unit {
+      padding-inline: var(--uir-space-4);
+    }
+  }
+
   .uir-countdown[data-variant="boxes"] .uir-countdown__time {
     align-items: center;
     gap: var(--uir-countdown-gap, var(--uir-space-8));

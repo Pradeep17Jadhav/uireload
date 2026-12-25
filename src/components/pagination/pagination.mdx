@@ -30,7 +30,8 @@ A row of page numbers plus a screen-reader announcement of the current position.
 
 ### Controls, labels and announcements
 
-- `showEdges` defaults to `true` and shows first, previous, next and last controls around the numbers. Set it to `false` in a narrow container where the numbers matter most.
+- `showEdges` defaults to `true` and shows first, previous, next and last controls around the numbers. Set it to `false` where the numbers matter most.
+- `responsive` (the default) keeps the row on one line where it does not fit, as on a phone. The first and last arrows go first, then the pages beside the current one, and at last the numbers, which leaves "7 of 20" between the arrows. `false` lets the row wrap.
 - `size` is `"sm"`, `"md"` or `"lg"` (default `"md"`). `disabled` disables every control.
 - Labels can be customized: `pageLabel` (default `"Page"`), `previousLabel` (`"Previous page"`), `nextLabel` (`"Next page"`), `firstLabel` (`"First page"`) and `lastLabel` (`"Last page"`).
 - `announcePosition` defaults to `true`. A visually hidden `role="status"` live region with `aria-live="polite"` reads "Page 3 of 12" and is always mounted, so assistive technology observes changes inside a region it already knows about. Set it to `false` only when the consumer already announces the position elsewhere.
@@ -134,7 +135,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `page` — `.uir-pagination__page` — a page number button; carries `data-current`.
 - `status` — `.uir-pagination__status` — the visually hidden live region.
 
-State is exposed as `data-current`, `data-direction`, `data-disabled`, `data-shape`, `data-size`, `data-variant`.
+State is exposed as `data-current`, `data-direction`, `data-disabled`, `data-fit`, `data-shape`, `data-size`, `data-variant`.
 
 ```
 .uir-pagination           the <nav>; data-size, data-disabled

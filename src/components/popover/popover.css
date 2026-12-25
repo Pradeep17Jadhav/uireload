@@ -226,13 +226,13 @@
      * viewport. `max-block-size` rather than `block-size` so a short popover still shrinks to
      * its content.
      */
-    max-block-size: min(60vh, var(--uir-size-lg));
+    max-block-size: min(60dvh, var(--uir-size-lg));
     overflow-y: auto;
   }
 
   .uir-popover[data-padding="none"] .uir-popover__content {
     border-radius: inherit;
-    max-block-size: calc(100vh - var(--uir-space-16));
+    max-block-size: calc(100dvh - var(--uir-space-16));
     padding: 0;
   }
 

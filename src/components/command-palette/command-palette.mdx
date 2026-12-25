@@ -150,6 +150,11 @@ State is exposed as `data-active`, `data-current`, `data-depth`, `data-destructi
 
 Set these on the component or any ancestor: `--uir-command-palette-active`, `--uir-command-palette-active-text`, `--uir-command-palette-list-height`, `--uir-command-palette-radius`, `--uir-command-palette-shadow`, `--uir-command-palette-top`, `--uir-command-palette-width`.
 
+## On phones and tablets
+
+- Under 600px it is at the top of the screen, so that the keyboard does not cover it.
+- Key hints are hidden on a touch screen, and the rows are larger.
+
 ## Accessibility
 
 - The field is a `combobox` over a `listbox`. The focus stays in the field, and `aria-activedescendant` says which item is highlighted.

@@ -80,6 +80,11 @@ Inside the calendar, see `Calendar`. Picking returns focus to the input.
 Tokens (read, never declared): `--uir-date-field-border`, `--uir-date-field-border-hover`,
 `--uir-date-field-ring`, `--uir-date-field-fill`, `--uir-date-field-radius`.
 
+## On phones and tablets
+
+- The field and its small buttons are larger on a touch screen, and its text is at least 16px.
+- The calendar is as high as it needs, and scrolls only when the screen is lower.
+
 ## Accessibility
 
 - A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.

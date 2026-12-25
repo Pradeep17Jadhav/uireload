@@ -9,8 +9,8 @@
  * user has pressed something and been told nothing.
  */
 
-import { forwardRef, Fragment, useMemo } from "react";
-import { cx, useDefaultProps, useLocale, useTranslator } from "../../internal";
+import { forwardRef, Fragment, useMemo, useRef } from "react";
+import { composeRefs, cx, useDefaultProps, useLocale, useTranslator } from "../../internal";
 import { formatMessage } from "../../i18n";
 
 /*
@@ -22,6 +22,7 @@ import { formatMessage } from "../../i18n";
 import type { PaginationProps } from "./pagination.types";
 
 import { GAP_END, GAP_START, paginationRange } from "./range";
+import { FIT, useFit } from "./use-fit";
 
 /**
  * Page numbers with previous and next buttons.
@@ -54,6 +55,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       siblingCount = "auto",
       showEdges = true,
       layout = "numbers",
+      responsive = true,
       variant = "plain",
       shape = "rounded",
       totalItems,
@@ -76,7 +78,15 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
     } = props;
     const locale = useLocale(undefined);
     const t = useTranslator(messages);
-    const compact = layout === "compact";
+    const rootRef = useRef<HTMLElement>(null);
+    const setRoot = useMemo(() => composeRefs(rootRef, ref), [ref]);
+    const fit = useFit(
+      rootRef,
+      responsive && siblingCount !== "all",
+      [pageCount, siblingCount, showEdges, layout, size, totalItems, showJump].join()
+    );
+    const compact = layout === "compact" || fit >= FIT.compact;
+    const showEnds = showEdges && fit < FIT.noEnds;
 
     const noun = pageLabel ?? t("common.page");
     const prevName = previousLabel ?? t("common.previousPage");
@@ -109,12 +119,11 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
      * either end would put the end of the collection two clicks away and out of sight, which is the
      * thing a page-number row exists to prevent.
      *
-     * `all` is an explicit opt-out rather than a size-based guess: the point at which a row of numbers
-     * stops fitting is a question about the container, which this component cannot measure.
+     * `all` is an explicit opt-out. Every other window gets smaller where the row does not fit.
      */
     const slots = useMemo(
-      () => paginationRange(current, last, siblingCount),
-      [current, last, siblingCount]
+      () => paginationRange(current, last, fit >= FIT.noSiblings ? 0 : siblingCount),
+      [current, last, siblingCount, fit]
     );
 
     /*
@@ -176,7 +185,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
     return (
       <nav
         {...rest}
-        ref={ref}
+        ref={setRoot}
         /*
          * `aria-label`, not `aria-labelledby` from the surrounding page.
          *
@@ -189,6 +198,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         className={cx("uir-pagination", classNames?.root, className)}
         style={style}
         data-size={size}
+        data-fit={fit === FIT.all ? undefined : "narrow"}
         data-variant={variant === "plain" ? undefined : variant}
         data-shape={shape === "rounded" ? undefined : shape}
         data-disabled={disabled ? "" : undefined}
@@ -202,7 +212,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             })}
           </span>
         ) : null}
-        {showEdges ? step(0, firstName, "control", arrow("first")) : null}
+        {showEnds ? step(0, firstName, "control", arrow("first")) : null}
         {showEdges || compact ? step(current - 1, prevName, "control", arrow("prev")) : null}
         {compact ? (
           <span
@@ -230,7 +240,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
           )
         )}
         {showEdges || compact ? step(current + 1, nextName, "control", arrow("next")) : null}
-        {showEdges ? step(last, lastName, "control", arrow("last")) : null}
+        {showEnds ? step(last, lastName, "control", arrow("last")) : null}
         {showJump ? (
           <label className={cx("uir-pagination__jump", classNames?.["jump"])}>
             <span>{t("pagination.goTo")}</span>

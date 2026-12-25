@@ -78,6 +78,10 @@ Variables (read, never declared): `--uir-countdown-border`, `--uir-countdown-fil
 
 - There is nothing to operate.
 
+## On phones and tablets
+
+- Under 600px the boxes are smaller, so that four stay beside one another.
+
 ## Accessibility
 
 - It is a `timer`, read as a sentence when someone goes to it, and not every second.

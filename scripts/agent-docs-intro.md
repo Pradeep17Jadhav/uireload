@@ -58,6 +58,11 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
 - **Shared props:** `className` and `style` go to the root element, `classNames` takes a class per part, and
   `slotProps`, where there is one, takes attributes per part. Other attributes reach the element that the
   component renders.
+- **Phones and tablets:** components adapt by themselves: controls grow on a touch screen, and `Pagination` and
+  `Stepper` fit their place (`responsive={false}` turns that off). Do not add your own larger sizes for touch. The page
+  needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`. For a `DataTable`
+  with many columns set `narrowColumns="cards"`, for a long form in a `Dialog` set `fullScreenBelow="sm"`, and put a
+  `SideNav` in an `AppShell`, which makes it a drawer.
 - **Styling:** set `--uir-*` variables in CSS. Do not hardcode colors or override internal class names.
 
 ## Components

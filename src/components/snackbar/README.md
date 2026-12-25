@@ -163,6 +163,11 @@ rules, so every placement is one declaration and the whole set mirrors in RTL wi
 Hover styling is applied to the close control **only**. Hovering the message must not change it: a
 surface that shifts under text while the pointer crosses it is text the user cannot read.
 
+## On phones and tablets
+
+- Under 600px a message takes the whole width, whatever its `placement`. Top and bottom still count.
+- It stays clear of the notch and the home bar.
+
 ## Accessibility
 
 - A live region present from the first render, `aria-atomic` so the whole message is read rather than

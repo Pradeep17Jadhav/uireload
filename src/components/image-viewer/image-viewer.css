@@ -161,6 +161,7 @@
   .uir-image-viewer__counter {
     font-size: var(--uir-control-font-size-sm);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .uir-image-viewer__actions {
@@ -224,6 +225,18 @@
   :is(.uir-image-viewer__button, .uir-image-viewer__arrow)[aria-disabled] {
     cursor: not-allowed;
     opacity: var(--uir-disabled-opacity);
+  }
+
+  /* All six on one line of the smallest phone. */
+  @media (width < 360px) {
+    .uir-image-viewer__viewer .uir-image-viewer__actions {
+      gap: 0;
+    }
+
+    .uir-image-viewer__viewer .uir-image-viewer__button {
+      block-size: var(--uir-space-36);
+      inline-size: var(--uir-space-36);
+    }
   }
 
   /* Under the bars too, so that a picture that is zoomed has the whole screen. */

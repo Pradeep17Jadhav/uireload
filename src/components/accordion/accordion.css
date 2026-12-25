@@ -104,7 +104,7 @@
   }
 
   .uir-accordion[data-size="sm"] .uir-accordion__trigger {
-    --uir-accordion-trigger-height: var(--uir-space-40);
+    --uir-accordion-trigger-height: max(var(--uir-space-40), var(--uir-touch-row));
 
     font-size: var(--uir-control-font-size-sm);
     padding-block: var(--uir-space-8);

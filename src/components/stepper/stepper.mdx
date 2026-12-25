@@ -35,6 +35,7 @@ The stepper is controlled: `active` is the zero-based index of the current step 
 ### Layout and content
 
 - `orientation` is `horizontal` (the default) or `vertical`.
+- `responsive` (the default) puts the steps of a horizontal strip under one another where they have no room, as on a phone. `false` keeps the strip horizontal. The `bar` variant always stays horizontal.
 - `labelPlacement` is `block-start` (label above its marker), `block-end` (below) or `inline-end` (beside). When omitted it resolves per orientation: `block-start` on a horizontal strip and `inline-end` on a vertical one.
 - `block-start` and `block-end` give the label its own row, so the connector can run behind the marker row. `inline-end` confines the connector to the gap between steps, keeping the line clear of the text.
 - `showContent` (default `false`) renders `children` beneath the strip in `.uir-stepper__content`, for a single-page wizard.

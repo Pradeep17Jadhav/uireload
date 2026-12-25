@@ -57,7 +57,7 @@ export const Pressed: Story = {
 
 export const Variants: Story = {
   render: (args) => (
-    <div style={{ display: "flex", gap: "var(--uir-control-gap)" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-control-gap)" }}>
       <Button_pair {...args} />
     </div>
   ),

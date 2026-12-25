@@ -15,6 +15,8 @@
  * - Visual state from `data-*` attributes, never from modifier class names.
  * - No `!important`. A consumer must always be able to win without fighting.
  * - Every class prefixed `uir-`.
+ * - A row or a small button takes `max(<its size>, var(--uir-touch-row))` or `var(--uir-touch-part)`, so that a
+ *   finger can hit it, and the text of a field takes `var(--uir-field-font-size-min)`. Heights use `dvh`, not `vh`.
  *
  * The stylesheet is assembled into `uireload/styles.css` by
  * `scripts/bundle-css.mjs`. It is never imported from JavaScript: importing CSS for

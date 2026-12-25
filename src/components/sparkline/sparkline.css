@@ -125,14 +125,18 @@
 
   /* ---- Drawing itself ---------------------------------------------------- */
 
+  .uir-sparkline[data-animate] {
+    /* A variable of its own: some build tools cannot read a `calc()` in a fallback inside another `calc()`. */
+    --_draw: var(--uir-sparkline-duration, calc(var(--uir-duration-slow) * 3));
+  }
+
   .uir-sparkline[data-animate] .uir-sparkline__svg:has(.uir-sparkline__line) {
-    animation: uir-sparkline-draw var(--uir-sparkline-duration, calc(var(--uir-duration-slow) * 3))
-      var(--uir-easing-emphasized) backwards;
+    animation: uir-sparkline-draw var(--_draw) var(--uir-easing-emphasized) backwards;
   }
 
   .uir-sparkline[data-animate] .uir-sparkline__dot:not([data-active]) {
-    animation: uir-sparkline-dot var(--uir-duration-slow) var(--uir-easing)
-      calc(var(--uir-sparkline-duration, calc(var(--uir-duration-slow) * 3)) * 0.7) backwards;
+    animation: uir-sparkline-dot var(--uir-duration-slow) var(--uir-easing) calc(var(--_draw) * 0.7)
+      backwards;
   }
 
   .uir-sparkline[data-animate] .uir-sparkline__bar {

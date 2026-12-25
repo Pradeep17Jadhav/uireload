@@ -73,14 +73,14 @@
     box-shadow: var(--uir-shadow-xs);
     box-sizing: border-box;
     color: var(--uir-text);
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     transition:
       border-color var(--uir-duration) var(--uir-easing),
       box-shadow var(--uir-duration) var(--uir-easing);
   }
 
   .uir-tree-select[data-size="sm"] .uir-tree-select__control {
-    font-size: var(--uir-control-font-size-sm);
+    font-size: max(var(--uir-control-font-size-sm), var(--uir-field-font-size-min));
   }
 
   .uir-tree-select[data-size="lg"] .uir-tree-select__control {
@@ -219,7 +219,7 @@
     align-items: center;
     appearance: none;
     background: transparent;
-    block-size: var(--uir-space-24);
+    block-size: max(var(--uir-space-24), var(--uir-touch-part));
     border: 0;
     border-radius: var(--uir-radius-sm);
     color: inherit;
@@ -227,7 +227,7 @@
     display: inline-flex;
     flex: none;
     font-size: var(--uir-icon-size-sm);
-    inline-size: var(--uir-space-24);
+    inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     justify-content: center;
     padding: 0;
     pointer-events: auto;
@@ -278,7 +278,7 @@
     color: var(--uir-text);
     flex: 1;
     font: inherit;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     min-block-size: var(--uir-control-height-md);
     min-inline-size: 0;
     outline: none;
@@ -309,7 +309,7 @@
     box-sizing: border-box;
     max-block-size: var(
       --uir-tree-select-max-height,
-      min(60vh, var(--uir-size-sm))
+      min(60dvh, var(--uir-size-sm), var(--uir-popover-room, 100dvh))
     ); /* uir-allow-literal: a share of the screen */
     overflow-y: auto;
     padding: var(--uir-space-6);
@@ -344,7 +344,7 @@
     display: inline-flex;
     font-size: var(--uir-control-font-size-sm);
     max-inline-size: 100%;
-    min-block-size: var(--uir-space-24);
+    min-block-size: max(var(--uir-space-24), var(--uir-touch-part));
     padding-inline: var(--uir-space-8);
   }
 

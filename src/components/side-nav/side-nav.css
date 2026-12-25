@@ -18,21 +18,21 @@
 
   .uir-side-nav,
   .uir-side-nav__flyout-body {
-    --_nav-height: var(--uir-control-height-md);
+    --_nav-height: max(var(--uir-control-height-md), var(--uir-touch-row));
     --_nav-font: var(--uir-control-font-size-md);
     --_nav-icon: var(--uir-icon-size-md);
   }
 
   .uir-side-nav[data-size="sm"],
   .uir-side-nav__flyout-body[data-size="sm"] {
-    --_nav-height: var(--uir-control-height-sm);
+    --_nav-height: max(var(--uir-control-height-sm), var(--uir-touch-row));
     --_nav-font: var(--uir-control-font-size-sm);
     --_nav-icon: var(--uir-icon-size-sm);
   }
 
   .uir-side-nav[data-size="lg"],
   .uir-side-nav__flyout-body[data-size="lg"] {
-    --_nav-height: var(--uir-control-height-lg);
+    --_nav-height: max(var(--uir-control-height-lg), var(--uir-touch-row));
     --_nav-font: var(--uir-control-font-size-lg);
     --_nav-icon: var(--uir-icon-size-lg);
   }
@@ -157,7 +157,7 @@
 
   .uir-side-nav__toggle {
     flex: none;
-    inline-size: var(--uir-space-28);
+    inline-size: max(var(--uir-space-28), var(--uir-touch-part));
     justify-content: center;
     padding: 0;
   }

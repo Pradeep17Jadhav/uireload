@@ -40,7 +40,14 @@
     font-weight: var(--uir-font-weight-bold);
     letter-spacing: var(--uir-heading-letter-spacing);
     line-height: var(--uir-line-height-tight);
-    overflow-wrap: anywhere;
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
+  }
+
+  @media (width < 600px) {
+    .uir-pricing-card .uir-pricing-card__price.uir-text {
+      font-size: var(--uir-pricing-card-price-size, var(--uir-font-size-3xl));
+    }
   }
 
   .uir-pricing-card :is(.uir-pricing-card__original-price, .uir-pricing-card__period).uir-text {

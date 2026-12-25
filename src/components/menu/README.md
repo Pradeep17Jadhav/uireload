@@ -181,6 +181,11 @@ built for this.
 
 The tick and the check column are CSS-drawn from two borders, so both mirror in RTL with no second rule.
 
+## On phones and tablets
+
+- Rows are at least 44px high on a touch screen, and key hints are hidden.
+- A menu that is higher than the screen scrolls.
+
 ## Accessibility
 
 - `role="menu"` with a name — `aria-label`, defaulting to the catalogue's "Menu".

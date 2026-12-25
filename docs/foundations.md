@@ -61,6 +61,10 @@ breaking change across the whole library.
 WCAG 2.2 SC 2.5.8 Target Size (Minimum). The smallest tier, `sm`, is `1.75rem` (28px), so the
 ladder clears the rule with room to spare while still fitting a dense table row.
 
+**On a touch screen** (`pointer: coarse`) the heights are `2.125rem`, `2.5rem` and `3rem`, a row of a list is
+at least `2.75rem`, and a small button inside another control is at least `2rem`. A finger needs more room
+than a mouse pointer, and a dense table on a desktop should not pay for it.
+
 **Minimum width** is `3rem` for all sizes, raised from the `2rem` / `2.25rem` found in
 comparable systems. It was raised because a fixed minimum should not
 depend on label length — otherwise a two-character button is 24px and a four-character

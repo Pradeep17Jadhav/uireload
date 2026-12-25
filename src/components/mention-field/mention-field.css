@@ -76,14 +76,14 @@
     box-shadow: var(--uir-shadow-xs);
     box-sizing: border-box;
     color: var(--uir-text);
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     transition:
       border-color var(--uir-duration) var(--uir-easing),
       box-shadow var(--uir-duration) var(--uir-easing);
   }
 
   .uir-mention-field[data-size="sm"] .uir-mention-field__control {
-    font-size: var(--uir-control-font-size-sm);
+    font-size: max(var(--uir-control-font-size-sm), var(--uir-field-font-size-min));
   }
 
   .uir-mention-field[data-size="lg"] .uir-mention-field__control {
@@ -228,7 +228,10 @@
     box-sizing: border-box;
     font-family: var(--uir-font-family);
     inline-size: max-content;
-    max-block-size: var(--uir-mention-field-menu-max-height, var(--uir-size-xs));
+    max-block-size: var(
+      --uir-mention-field-menu-max-height,
+      min(var(--uir-size-xs), var(--uir-popover-room, 100dvh))
+    );
     max-inline-size: 100%;
     min-inline-size: var(--uir-size-xs);
     overflow-y: auto;
@@ -246,10 +249,10 @@
     color: var(--uir-text);
     cursor: pointer;
     display: flex;
-    font-size: var(--uir-control-font-size-md);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
     gap: var(--uir-space-10);
     line-height: var(--uir-line-height-snug);
-    min-block-size: var(--uir-space-32);
+    min-block-size: max(var(--uir-space-32), var(--uir-touch-row));
     padding: var(--uir-space-6) var(--uir-space-10);
   }
 

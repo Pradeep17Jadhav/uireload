@@ -36,7 +36,7 @@
     font: inherit;
     font-weight: var(--uir-font-weight-medium);
     margin-block-start: var(--uir-space-4);
-    min-block-size: var(--uir-space-24);
+    min-block-size: max(var(--uir-space-24), var(--uir-touch-part));
     padding: 0;
   }
 
