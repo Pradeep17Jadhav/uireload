@@ -134,7 +134,10 @@ land a change.
 
 Stories live beside their components and import through the published specifier
 (`uireload/components/<name>`), so a broken export map shows up here. Storybook injects
-the assembled `dist/index.css`; after editing a stylesheet, run `npm run build:css` and reload.
+the assembled `dist/index.css`, and assembles it again when you save a stylesheet, so that change shows by itself too.
+
+`npm run dev` in the [website](https://github.com/Pradeep17Jadhav/uireload-ui) folder starts this same Storybook together with
+the website, and the website's `/documentation/` leads to it.
 
 The toolbar has four switches:
 

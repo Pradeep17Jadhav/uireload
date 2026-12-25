@@ -1,3 +1,4 @@
+import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { StorybookConfig } from "@storybook/react-vite";
 import { placeOf } from "./sidebar";
@@ -53,6 +54,29 @@ const groupStories = {
   },
 };
 
+const BUNDLE_CSS = fileURLToPath(new URL("../scripts/bundle-css.mjs", import.meta.url));
+
+/** Stories show the assembled `dist/index.css`, so it is assembled again when a part of it is saved. */
+const assembleStyles = {
+  name: "assemble-styles",
+  apply: "serve" as const,
+  // Vite does not watch the folder it would empty for a build, and that is `dist`.
+  config: () => ({ build: { emptyOutDir: false } }),
+  configureServer({ watcher }: { watcher: { on(event: "all", run: Listener): unknown } }) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    watcher.on("all", (_event, path) => {
+      if (!/[\\/]src[\\/].+\.css$/.test(path)) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        execFile(process.execPath, [BUNDLE_CSS], (error, _output, problem) => {
+          if (error) console.error(problem);
+        });
+      }, 100);
+    });
+  },
+};
+type Listener = (event: string, path: string) => void;
+
 const config: StorybookConfig = {
   /*
    * No negation here, and that is deliberate.
@@ -106,7 +130,7 @@ const config: StorybookConfig = {
     reactDocgen: "react-docgen-typescript",
   },
   viteFinal: async (config) => {
-    config.plugins = [...(config.plugins ?? []), groupStories];
+    config.plugins = [...(config.plugins ?? []), groupStories, assembleStyles];
     config.resolve ??= {};
 
     // Vite's `alias` is `Alias[] | Record<string, string>`. Normalise before
