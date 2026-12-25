@@ -4,7 +4,41 @@ import { Meta } from "@storybook/blocks";
 
 # Translations
 
-The words built into a component, such as the name of a clear button, can be replaced with `messages`.
+Some words are built into the components, such as the name of a clear button. They are in English until you choose a language, once, at the root of the app:
+
+```tsx
+import { UIReloadConfigProvider } from "uireload";
+import { fr } from "uireload/locales/fr";
+
+<UIReloadConfigProvider locale="fr-FR" messages={fr}>
+  <App />
+</UIReloadConfigProvider>;
+```
+
+`locale` is for dates, numbers, sorting and plural forms, and `messages` is for the words.
+
+## Language packs
+
+- Arabic: `uireload/locales/ar`. Set `dir="rtl"` on the page too, see [Right-to-left](?path=/docs/getting-started-right-to-left--docs).
+- French: `uireload/locales/fr`
+- German: `uireload/locales/de`
+- Hindi: `uireload/locales/hi`
+- Japanese: `uireload/locales/ja`
+- Spanish: `uireload/locales/es`
+
+Each pack is its own file, so an app loads only the ones it imports. No native speaker has reviewed them yet, so read through yours before you ship it.
+
+For another language, write an object of the type `LanguagePack`. TypeScript says which words are missing.
+
+## Change a few words
+
+Put your own words after those of the pack:
+
+```tsx
+<UIReloadConfigProvider locale="fr-FR" messages={{ ...fr, "common.close": "Quitter" }}>
+```
+
+Or give one component its own `messages`:
 
 ```tsx
 <SearchField label="Rechercher" messages={{ "searchField.clear": "Effacer" }} />
@@ -24,10 +58,17 @@ Names in braces are filled in by the component. Keep them in your translation.
 />
 ```
 
+## Words that depend on a number
+
+Add the plural category after `#`: `one`, `two`, `few`, `many` or `zero`. The key without one is for everything else.
+
+```ts
+const messages = {
+  "multiCombobox.count#one": "{count} choisi",
+  "multiCombobox.count": "{count} choisis",
+};
+```
+
 ## Dates and numbers
 
-`NumberField`, `DateRangeField`, `DataTable` and `FileUpload` take a `locale`. Pass it yourself, so that the server and the browser agree.
-
-## Known limits
-
-A message has one form, whatever the count. Where your language needs another, pass the text for that count in `messages`.
+They follow the `locale` of the provider, or of the component where it has one. Set it when you render on a server, so that the server and the browser agree.

@@ -3,10 +3,9 @@ import { useContext, type MouseEvent } from "react";
 import text from "../CHANGELOG.md?raw";
 import { Chip } from "uireload/components/chip";
 import { TableOfContents } from "uireload/components/table-of-contents";
+import { ownLinks } from "./links";
 import { savedScheme } from "./theme";
 import "./changelog.css";
-
-const LIBRARY = "https://github.com/Pradeep17Jadhav/uireload/blob/main/";
 
 /** In the library's changelog, but never published to npm. */
 const NOT_PUBLISHED = ["0.1.0", "0.3.0"];
@@ -33,11 +32,8 @@ const VERSIONS: Version[] = text
     const [, version, date] = /^\[(\d+\.\d+\.\d+)\] - (\S+)/.exec(part) ?? [];
     if (version === undefined || date === undefined || NOT_PUBLISHED.includes(version)) return [];
     const id = `v${version.replace(/\./g, "-")}`;
-    const body = part
-      .slice(part.indexOf("\n"))
-      // Every version has headings such as "Fixed", so their ids and the links to them name the version.
-      .replace(/\]\(#/g, `](#${id}-`)
-      .replace(/\]\(\.\//g, `](${LIBRARY}`);
+    // Every version has headings such as "Fixed", so their ids and the links to them name the version.
+    const body = ownLinks(part.slice(part.indexOf("\n")), "").replace(/\]\(#/g, `](#${id}-`);
     return [{ version, id, date, body }];
   });
 

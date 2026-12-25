@@ -152,6 +152,15 @@
   }
 
   /*
+   * Half a thumb shorter at each end, for the line and the marks alike, so that a thumb at the lowest or the
+   * highest value stays inside the slider. It stuck out, and a tab or a panel around it scrolled sideways.
+   */
+  .uir-slider:not([data-orientation="vertical"]) > :is(.uir-slider__rail, .uir-slider__marks) {
+    inline-size: auto;
+    margin-inline: calc(var(--uir-slider-thumb-size) / 2);
+  }
+
+  /*
    * The hit area overhangs the rail by half a thumb at each end, because a thumb at the minimum
    * or maximum is centred on the rail's edge and half of it lies outside the box. Without this, the
    * outer half of an end thumb could not be grabbed. A pseudo-element hit-tests as the rail itself.

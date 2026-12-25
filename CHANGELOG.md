@@ -33,6 +33,8 @@ Every component was tried on phones and tablets, upright and on their side.
 
 ### Fixed
 
+- A `Slider` keeps its thumbs inside its own box, so its line is half a thumb shorter at each end. They stuck out, and
+  a `TabBar` panel or any other scrolling place around it scrolled sideways.
 - The lists of `Select`, `Combobox`, `MultiCombobox`, `TreeSelect`, `CascadeSelect` and `MentionField` no longer cover
   their field or go under the keyboard of a phone.
 - `Calendar`, `DateRangeField`, `Countdown`, `MetricPanel`, `PricingCard`, `PeriodNavigator`, `RecordCard`,
