@@ -2,7 +2,7 @@
 
 A grid of points, each an icon, a title and a description.
 
-A secondary component: built on `List`, `Tile`, `Avatar` and `Text`.
+A ready-made block: built on `List`, `Tile`, `Avatar` and `Text`.
 
 ```tsx
 <FeatureList

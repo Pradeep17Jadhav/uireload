@@ -176,8 +176,8 @@ Every component's suite must cover:
 4. `dir="rtl"`.
 5. `axe` reporting zero violations.
 
-Storybook's a11y addon is configured with `test: "error"`, so violations fail the
-test run rather than rendering a warning badge nobody reads.
+`tests/stories-browser.test.tsx` runs `axe` on every story too, and a violation fails the test run. In Storybook, the
+check runs when you ask for it in the Accessibility panel, because it is slow on long pages.
 
 ## Verification
 

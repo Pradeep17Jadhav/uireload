@@ -47,7 +47,7 @@ const groupStories = {
       return `${place.id === undefined ? "" : `id: "${place.id}", `}title: "${place.title}"`;
     });
     // The list of pages has this one in a section, so without the same change here it would not open.
-    if (!placed && /["'`](Secondary c|C)omponents\/[^"'`/]+["'`]/.test(code)) {
+    if (!placed && /["'`](Secondary components|Components|Charts)\/[^"'`/]+["'`]/.test(code)) {
       throw new Error(`The title in ${path} is not written as title: "Components/Name".`);
     }
     return grouped;

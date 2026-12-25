@@ -1,0 +1,102 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as RadarChartStories from "./radar-chart.stories";
+
+<Meta of={RadarChartStories} />
+
+# RadarChart
+
+```tsx
+import { RadarChart } from "uireload/components/radar-chart";
+```
+
+Scores on several scales, drawn around a middle as one shape.
+
+## Usage
+
+```tsx
+<RadarChart
+  label="Review"
+  labels={["Quality", "Speed", "Price", "Service", "Range"]}
+  max={100}
+  series={[{ label: "This year", values: [82, 64, 71, 90, 55] }]}
+/>
+```
+
+- All `labels` share one scale, so bring the scores to the same one first, such as 0 to 100.
+- Three to eight labels work well. With two there is no shape.
+- One to three series. More cover each other, and `BarChart` is easier to read.
+- `shape` draws the rings as a `polygon` or a `circle`.
+- Put related labels beside each other: the shape depends on their order.
+
+## Examples
+
+### Default
+
+Each label shows its values under the pointer, and with the arrow keys.
+
+<Canvas of={RadarChartStories.Default} />
+
+### Circle
+
+`shape="circle"` draws the rings round, and one series needs no legend.
+
+<Canvas of={RadarChartStories.Circle} />
+
+### Empty
+
+Without values.
+
+<Canvas of={RadarChartStories.Empty} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={RadarChartStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={RadarChartStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `ArrowRight` goes clockwise from label to label and `ArrowLeft` back, `Home` and `End` go to the first and the last, and `Escape` hides the values.
+- Each name in the legend is a button that hides or shows its series.
+
+## Styling
+
+These classes are stable. Those that begin with `.uir-chart` are the same in all charts:
+
+- `.uir-radar-chart`
+- `.uir-radar-chart__label`
+- `.uir-radar-chart__shapes`
+- `.uir-radar-chart__shape`
+- `.uir-radar-chart__dot`
+- `.uir-chart__legend`
+- `.uir-chart__legend-item`
+- `.uir-chart__mark`
+- `.uir-chart__body`
+- `.uir-chart__plot`
+- `.uir-chart__svg`
+- `.uir-chart__grid`
+- `.uir-chart__area`
+- `.uir-chart__line`
+- `.uir-chart__tooltip`
+- `.uir-chart__tooltip-title`
+- `.uir-chart__tooltip-row`
+- `.uir-chart__tooltip-label`
+- `.uir-chart__tooltip-value`
+- `.uir-chart__tooltip-detail`
+- `.uir-chart__empty`
+
+`classNames` has a key for each of these parts: `root`, `legend`, `legend-item`, `plot`, `grid`, `label`, `area`, `line`, `dot`, `tooltip`, `empty`.
+
+State is exposed as `data-active`, `data-animate`, `data-shape`, `data-side`, `data-slot`, `data-tone`, `data-zero`.
+
+Set these on the component or any ancestor: `--uir-chart-1` to `--uir-chart-8`, `--uir-chart-area-opacity`, `--uir-chart-duration`, `--uir-chart-grid`, `--uir-chart-label-color`, `--uir-chart-line-width`, `--uir-chart-zero`, `--uir-radar-chart-dot-size`.
+
+## Accessibility
+
+- The chart is one stop for `Tab`. It is a group named after `label` with every score, and each label that the arrow keys reach is read out with its values.

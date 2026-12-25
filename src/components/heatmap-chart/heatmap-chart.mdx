@@ -1,0 +1,112 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as HeatmapChartStories from "./heatmap-chart.stories";
+
+<Meta of={HeatmapChartStories} />
+
+# HeatmapChart
+
+```tsx
+import { HeatmapChart } from "uireload/components/heatmap-chart";
+```
+
+A grid of squares coloured by their values, to find the busy and the quiet places.
+
+## Usage
+
+```tsx
+<HeatmapChart
+  label="Orders by weekday and time"
+  rows={["Mon", "Tue", "Wed"]}
+  columns={["Morning", "Noon", "Evening"]}
+  values={[
+    [12, 30, 18],
+    [9, 34, 22],
+    [14, 28, 41],
+  ]}
+/>
+```
+
+- `values` has a list for each row, with a value for each column. `null` leaves the place empty.
+- `scale="diverging"` has a second colour for the values below 0, such as losses. With `sequential` they look like 0.
+- `max` is the value with the strongest colour. Set it to the same value to compare two charts.
+- `showValues` writes the values in the squares. The colours are lighter then, so that the text can be read.
+- Where the names of the columns do not all fit, some are left out.
+- For a value per day, use `CalendarHeatmap`.
+
+## Examples
+
+### Default
+
+The stronger the colour, the larger the value. The arrow keys go from square to square.
+
+<Canvas of={HeatmapChartStories.Default} />
+
+### Profit and loss
+
+`scale="diverging"` has a second colour for values below 0. `null` leaves a place empty.
+
+<Canvas of={HeatmapChartStories.ProfitAndLoss} />
+
+### Titles and detail
+
+`rowTitle` and `columnTitle` say what the names are, and `renderDetail` adds to the tooltip.
+
+<Canvas of={HeatmapChartStories.TitlesAndDetail} />
+
+### Empty
+
+Without values.
+
+<Canvas of={HeatmapChartStories.Empty} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={HeatmapChartStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={HeatmapChartStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- The arrow keys go from square to square, `Home` and `End` to the first and the last, and `Escape` hides the value.
+
+## Styling
+
+These classes are stable. Those that begin with `.uir-chart` are the same in all charts:
+
+- `.uir-heatmap-chart`
+- `.uir-heatmap-chart__cell`
+- `.uir-heatmap-chart__value`
+- `.uir-heatmap-chart__legend`
+- `.uir-heatmap-chart__swatch`
+- `.uir-chart__body`
+- `.uir-chart__title`
+- `.uir-chart__axis`
+- `.uir-chart__tick`
+- `.uir-chart__plot`
+- `.uir-chart__svg`
+- `.uir-chart__bars`
+- `.uir-chart__mark`
+- `.uir-chart__tooltip`
+- `.uir-chart__tooltip-title`
+- `.uir-chart__tooltip-row`
+- `.uir-chart__tooltip-label`
+- `.uir-chart__tooltip-value`
+- `.uir-chart__tooltip-detail`
+- `.uir-chart__empty`
+
+`classNames` has a key for each of these parts: `root`, `title`, `axis`, `plot`, `cell`, `value`, `legend`, `tooltip`, `empty`.
+
+State is exposed as `data-active`, `data-animate`, `data-edge`, `data-level`, `data-shape`, `data-side`, `data-slot`, `data-tone`, `data-values`, `data-wrap`.
+
+Set these on the component or any ancestor: `--uir-chart-duration`, `--uir-chart-label-color`, `--uir-chart-label-width`, `--uir-chart-ring`, `--uir-heatmap-chart-empty`, `--uir-heatmap-chart-gap`, `--uir-heatmap-chart-radius`, `--uir-heatmap-chart-zero`.
+
+## Accessibility
+
+- The chart is one stop for `Tab`. It is a group named after `label` with the first and last names and the lowest and highest value, and each square that the arrow keys reach is read out.
+- Colour cannot be read exactly. The value is in the tooltip, and in the square with `showValues`.

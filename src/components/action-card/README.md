@@ -2,7 +2,7 @@
 
 A card that leads somewhere, or does one thing. The whole card is clickable.
 
-A secondary component: built on `Tile`, `Avatar`, `Text` and `Link`.
+A ready-made block: built on `Tile`, `Avatar`, `Text` and `Link`.
 
 ```tsx
 <ActionCard

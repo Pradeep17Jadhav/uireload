@@ -10,6 +10,13 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { Chat } from "uireload/components/chat";
 import { Sparkline } from "uireload/components/sparkline";
+import { LineChart } from "uireload/components/line-chart";
+import { BarChart } from "uireload/components/bar-chart";
+import { PieChart } from "uireload/components/pie-chart";
+import { ScatterChart } from "uireload/components/scatter-chart";
+import { HeatmapChart } from "uireload/components/heatmap-chart";
+import { RadarChart } from "uireload/components/radar-chart";
+import { GaugeChart } from "uireload/components/gauge-chart";
 import { ChatComposer } from "uireload/components/chat-composer";
 import { CommandPalette } from "uireload/components/command-palette";
 import { TrendValue } from "uireload/components/trend-value";
@@ -135,8 +142,10 @@ export interface OverviewItem {
   description: string;
   /** Other names people search for. */
   keywords?: string;
-  /** Its page is under "Secondary components" in the sidebar. */
+  /** Its page is under "Ready-made blocks" in the sidebar. */
   secondary?: boolean;
+  /** Its page is under "Charts" in the sidebar. */
+  chart?: boolean;
   preview: ReactNode;
   /** Width the preview is laid out at, before `zoom`. Left out, it is as wide as its content. */
   width?: string;
@@ -150,8 +159,9 @@ export interface OverviewGroup {
 }
 
 /** Where a component's page is, from the root of Storybook. */
-export function docsPath({ name, secondary }: OverviewItem): string {
-  const section = secondary === true ? "secondary-components" : "components";
+export function docsPath({ name, secondary, chart }: OverviewItem): string {
+  const section =
+    chart === true ? "charts" : secondary === true ? "secondary-components" : "components";
   return `?path=/docs/${section}-${name.toLowerCase()}--docs`;
 }
 
@@ -759,22 +769,6 @@ const DATA: OverviewGroup = {
       zoom: 0.7,
     },
     {
-      name: "CalendarHeatmap",
-      description: "A year of days, by their colour.",
-      keywords: "contribution activity chart",
-      preview: (
-        <CalendarHeatmap
-          label="Lessons"
-          days={HEAT}
-          from="2026-01-01"
-          to="2026-04-30"
-          showLegend={false}
-        />
-      ),
-      width: "20rem",
-      zoom: 0.8,
-    },
-    {
       name: "Carousel",
       description: "Slides to swipe or step through.",
       keywords: "slideshow gallery",
@@ -982,23 +976,6 @@ const DATA: OverviewGroup = {
       ),
       width: "17rem",
       zoom: 0.65,
-    },
-    {
-      name: "Sparkline",
-      description: "A tiny trend line for cards and tables.",
-      keywords: "chart graph trend mini",
-      preview: (
-        <div style={row}>
-          <Text variant="h4">31</Text>
-          <Sparkline
-            label="Orders"
-            values={[12, 18, 14, 22, 19, 27, 24, 31]}
-            type="area"
-            dots="last"
-            tone="trend"
-          />
-        </div>
-      ),
     },
     {
       name: "StatGroup",
@@ -1883,11 +1860,192 @@ const SECTIONS: OverviewGroup = {
   ],
 };
 
+/** Rent by size, for the scatter chart. */
+const FLATS = [42, 48, 55, 58, 65, 71, 74, 82, 88, 95].map((size, index) => ({
+  x: size,
+  y: size * 14 + ((index * 7) % 5) * 60,
+}));
+
+const CHARTS: OverviewGroup = {
+  title: "Charts",
+  items: [
+    {
+      name: "LineChart",
+      chart: true,
+      description: "Lines and areas that show how values change.",
+      keywords: "graph trend area time series",
+      preview: (
+        <LineChart
+          label="Visitors"
+          height={200}
+          labels={["Mon", "Tue", "Wed", "Thu", "Fri"]}
+          series={[
+            { label: "This week", values: [320, 410, 380, 460, 520] },
+            { label: "Last week", values: [300, 340, 360, 350, 400], dashed: true },
+          ]}
+        />
+      ),
+      width: "26rem",
+      zoom: 0.55,
+    },
+    {
+      name: "BarChart",
+      chart: true,
+      description: "Bars side by side, stacked or lying down.",
+      keywords: "graph column histogram stacked",
+      preview: (
+        <BarChart
+          label="Sales"
+          height={200}
+          labels={["Q1", "Q2", "Q3", "Q4"]}
+          series={[
+            { label: "Shop", values: [420, 510, 480, 640] },
+            { label: "Online", values: [310, 390, 450, 590] },
+          ]}
+        />
+      ),
+      width: "26rem",
+      zoom: 0.55,
+    },
+    {
+      name: "PieChart",
+      chart: true,
+      description: "The parts of a whole, as a ring or a circle.",
+      keywords: "graph donut doughnut share",
+      preview: (
+        <PieChart
+          label="Spending"
+          size={130}
+          items={[
+            { label: "Rent", value: 1200 },
+            { label: "Food", value: 450 },
+            { label: "Travel", value: 350 },
+          ]}
+        />
+      ),
+      width: "20rem",
+      zoom: 0.7,
+    },
+    {
+      name: "ScatterChart",
+      chart: true,
+      description: "A point for each pair of numbers.",
+      keywords: "graph bubble correlation points",
+      preview: (
+        <ScatterChart
+          label="Rent by size"
+          height={200}
+          xTitle="Size"
+          yTitle="Rent"
+          series={[{ label: "Flats", points: FLATS }]}
+        />
+      ),
+      width: "24rem",
+      zoom: 0.6,
+    },
+    {
+      name: "HeatmapChart",
+      chart: true,
+      description: "A grid of squares, stronger where there is more.",
+      keywords: "graph matrix",
+      preview: (
+        <HeatmapChart
+          label="Orders"
+          rows={["Mon", "Tue", "Wed"]}
+          columns={["Morning", "Noon", "Evening"]}
+          values={[
+            [12, 30, 18],
+            [9, 34, 22],
+            [14, 28, 41],
+          ]}
+          showValues
+          showLegend={false}
+        />
+      ),
+      width: "20rem",
+      zoom: 0.75,
+    },
+    {
+      name: "RadarChart",
+      chart: true,
+      description: "Scores around a middle, as one shape.",
+      keywords: "graph spider web",
+      preview: (
+        <RadarChart
+          label="Review"
+          height={200}
+          labels={["Quality", "Speed", "Price", "Service", "Range"]}
+          max={100}
+          series={[{ label: "This year", values: [82, 64, 71, 90, 55] }]}
+        />
+      ),
+      width: "20rem",
+      zoom: 0.7,
+    },
+    {
+      name: "GaugeChart",
+      chart: true,
+      description: "A dial with a needle and zones.",
+      keywords: "graph speedometer score",
+      preview: (
+        <GaugeChart
+          label="Score"
+          value={72}
+          size={180}
+          zones={[
+            { upTo: 40, tone: "danger" },
+            { upTo: 70, tone: "warning" },
+            { upTo: 100, tone: "success" },
+          ]}
+        />
+      ),
+      width: "12rem",
+      zoom: 0.75,
+    },
+    {
+      name: "Sparkline",
+      chart: true,
+      description: "A tiny trend line for cards and tables.",
+      keywords: "chart graph trend mini",
+      preview: (
+        <div style={row}>
+          <Text variant="h4">31</Text>
+          <Sparkline
+            label="Orders"
+            values={[12, 18, 14, 22, 19, 27, 24, 31]}
+            type="area"
+            dots="last"
+            tone="trend"
+          />
+        </div>
+      ),
+    },
+    {
+      name: "CalendarHeatmap",
+      chart: true,
+      description: "A year of days, by their colour.",
+      keywords: "contribution activity chart",
+      preview: (
+        <CalendarHeatmap
+          label="Lessons"
+          days={HEAT}
+          from="2026-01-01"
+          to="2026-04-30"
+          showLegend={false}
+        />
+      ),
+      width: "20rem",
+      zoom: 0.8,
+    },
+  ],
+};
+
 export const GROUPS: readonly OverviewGroup[] = [
   ACTIONS,
   INPUTS,
   DATES,
   DATA,
+  CHARTS,
   FEEDBACK,
   OVERLAYS,
   NAVIGATION,

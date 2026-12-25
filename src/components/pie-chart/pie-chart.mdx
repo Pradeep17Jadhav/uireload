@@ -1,0 +1,114 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as PieChartStories from "./pie-chart.stories";
+
+<Meta of={PieChartStories} />
+
+# PieChart
+
+```tsx
+import { PieChart } from "uireload/components/pie-chart";
+```
+
+Slices of a ring or a circle, that show how a whole is divided.
+
+## Usage
+
+```tsx
+<PieChart
+  label="Spending"
+  center="€2,000"
+  items={[
+    { label: "Rent", value: 1200 },
+    { label: "Food", value: 450 },
+    { label: "Travel", value: 350 },
+  ]}
+/>
+```
+
+- `type` is `donut` or `pie`, and `center` is what stands in the middle of a donut, such as the total.
+- The share of each slice is written beside its name. `formatValue` gets the amount and the share, and writes something else.
+- `legend` puts the names at the side or under the circle. With `none` they are only in the tooltip.
+- There are eight colours, and slices after the eighth are grey. Six are easy to read, so put the small ones together as "Other".
+- Zero and less take no room, but keep their place in the legend.
+- To compare parts of about the same size, use `BarChart` or `BarList`: lengths are easier to compare than angles.
+
+## Examples
+
+### Default
+
+A ring, with the total in its middle. Point at a slice, or use the arrow keys.
+
+<Canvas of={PieChartStories.Default} />
+
+### Pie
+
+`type="pie"` is a full circle.
+
+<Canvas of={PieChartStories.Pie} />
+
+### Amounts
+
+`formatValue` writes the amounts, and `legend="bottom"` puts the names under the ring.
+
+<Canvas of={PieChartStories.Amounts} />
+
+### Tones
+
+`tone` for parts with a meaning of their own.
+
+<Canvas of={PieChartStories.Tones} />
+
+### Empty
+
+Without amounts.
+
+<Canvas of={PieChartStories.Empty} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={PieChartStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={PieChartStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `ArrowLeft` and `ArrowRight` go from slice to slice, `Home` and `End` to the first and the last, and `Escape` leaves them.
+
+## Styling
+
+These classes are stable. Those that begin with `.uir-chart` are the same in all charts:
+
+- `.uir-pie-chart`
+- `.uir-pie-chart__plot`
+- `.uir-pie-chart__center`
+- `.uir-chart__svg`
+- `.uir-chart__slice`
+- `.uir-pie-chart__legend`
+- `.uir-pie-chart__item`
+- `.uir-pie-chart__label`
+- `.uir-pie-chart__value`
+- `.uir-chart__mark`
+- `.uir-chart__tooltip`
+- `.uir-chart__tooltip-title`
+- `.uir-chart__tooltip-row`
+- `.uir-chart__tooltip-label`
+- `.uir-chart__tooltip-value`
+- `.uir-chart__tooltip-detail`
+- `.uir-chart__empty`
+
+`classNames` has a key for each of these parts: `root`, `plot`, `slice`, `center`, `legend`, `item`, `label`, `value`, `tooltip`, `empty`.
+
+State is exposed as `data-active`, `data-animate`, `data-dimmed`, `data-legend`, `data-shape`, `data-side`, `data-slot`, `data-tone`, `data-whole`.
+
+Set these on the component or any ancestor: `--uir-chart-1` to `--uir-chart-8`, `--uir-chart-duration`, `--uir-chart-ring`.
+
+## Accessibility
+
+- The circle is one stop for `Tab`. It is a group named after `label` with every name and share, so the legend beside it is not read a second time.
+- The names stand beside the slices, so the colour is not the only way to tell them apart. Keep the legend when there are more than two.

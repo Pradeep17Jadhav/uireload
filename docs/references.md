@@ -1347,6 +1347,25 @@ item, because ARIA takes everything inside an option for text.
 
 The curve is a monotone cubic, written from the published method, so it never passes the values it joins.
 
+### Charts - `src/internal/chart-*.ts*`
+
+For `line-chart`, `bar-chart`, `pie-chart`, `scatter-chart`, `heatmap-chart`, `radar-chart` and `gauge-chart`.
+
+Behaviour was compared with the public documentation of two chart libraries. No code was copied from either.
+
+| Choice                               | Source                                                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Which charts                         | The 28 charts of a finance app that will use this library                                               |
+| Lines, areas and bars from one frame | Recharts, `ComposedChart`, `ReferenceLine`, `Bar.maxBarSize`; ECharts, `series.barMaxWidth`, `markLine` |
+| Legend that hides a series           | ECharts, `legend.selectedMode`                                                                          |
+| Tooltip for a whole label            | ECharts, `tooltip.trigger: "axis"`; Recharts, `Tooltip.shared`                                          |
+| Fewer points on long lines           | ECharts, `series-line.sampling: "minmax"`                                                               |
+| Rings as a polygon or a circle       | ECharts, `radar.shape`; Recharts, `PolarGrid.gridType`                                                  |
+| Dial, ticks and needle               | ECharts, `series-gauge`                                                                                 |
+| Role of the dial                     | WAI-ARIA APG, meter                                                                                     |
+
+The way through the values with the arrow keys, the summaries, the colours and the props of each series are our own.
+
 ### TrendValue - `src/components/trend-value/`
 
 | Choice         | Source                                                       |

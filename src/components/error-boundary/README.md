@@ -2,7 +2,7 @@
 
 Shows a message in place of a part of the page that crashed, with a way to try again.
 
-A secondary component, built on `EmptyState`, `Button`, `CopyButton` and `Collapse`.
+A ready-made block, built on `EmptyState`, `Button`, `CopyButton` and `Collapse`.
 
 ```tsx
 <ErrorBoundary

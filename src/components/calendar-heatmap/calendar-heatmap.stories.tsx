@@ -17,7 +17,7 @@ const RESULTS = ACTIVITY.map((day, index) => ({
 }));
 
 const meta = {
-  title: "Components/CalendarHeatmap",
+  title: "Charts/CalendarHeatmap",
   component: CalendarHeatmap,
   args: { label: "Lessons in 2026", days: ACTIVITY, from: "2026-01-01", to: "2026-12-31" },
   argTypes: {

@@ -2,7 +2,7 @@
 
 One headline figure, how it has changed, and the figures behind it.
 
-A secondary component: built on `Tile`, `Text` and `Chip`.
+A ready-made block: built on `Tile`, `Text` and `Chip`.
 
 ```tsx
 <MetricPanel

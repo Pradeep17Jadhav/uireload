@@ -2,7 +2,7 @@
 
 A label and a description, with a control at the end of the line.
 
-A secondary component, built on `FormField`.
+A ready-made block, built on `FormField`.
 
 ```tsx
 <SettingRow label="Weekly summary" description="An email every Monday morning">

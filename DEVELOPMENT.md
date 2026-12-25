@@ -47,9 +47,9 @@ dist/docs/             generated docs for AI coding agents; never edited by hand
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run verify`                                            | Format check, ESLint, CSS lint, typecheck, build, tests, size budget, `check:pkg` and `pack:check`, in that order.                              |
 | `npm run build`                                             | Cleans `dist/`, runs the CSS lint, builds ESM and CJS with tsup, removes comments nobody sees, then writes `dist/index.css` and the agent docs. |
-| `npm run build:js` / `build:css`                            | Just the JS, or just the stylesheet. Storybook only needs `build:css`.                                                                          |
+| `npm run build:js` / `build:css`                            | Just the JS, or just the stylesheet. Storybook assembles the stylesheet itself.                                                                 |
 | `npm run build:docs`                                        | Writes the agent docs to `dist/docs/` from the built types. Runs at the end of `npm run build`.                                                 |
-| `npm run storybook`                                         | Builds the CSS, then serves Storybook on port 8999.                                                                                             |
+| `npm run storybook`                                         | Builds the CSS, then serves Storybook on port 8999, and shows saved changes.                                                                    |
 | `npm test` / `test:watch` / `test:coverage`                 | Vitest once, in watch mode, or with v8 coverage.                                                                                                |
 | `npm run lint` / `lint:css` / `typecheck` / `format`        | The individual gates. `format` writes; `format:check` only checks.                                                                              |
 | `npm run sync:exports`                                      | Regenerates the `package.json` export map from `src/components` and `src/icons`. `sync:exports:check` fails if it is stale.                     |
@@ -148,7 +148,8 @@ The toolbar has four switches:
 - **Scheme:** light, dark or high contrast.
 - **Density:** comfortable (the default) or compact.
 
-The a11y addon runs with `test: "error"`, so an axe violation fails the story.
+The a11y addon checks a story when you ask for it in the Accessibility panel, because it is slow on long pages.
+`tests/stories-browser.test.tsx` runs `axe` on every story.
 
 ## Releasing
 
@@ -194,7 +195,7 @@ npm view uireload version
 
 `verify` builds the package first. `npm publish` does not: it uploads whatever is in `dist/`.
 
-Then push the tag, because the website's update workflow looks for it:
+Then push the tag. The website builds its documentation from it, and cannot be updated or deployed without it:
 
 ```bash
 git tag v<version>
@@ -202,6 +203,12 @@ git push origin v<version>
 ```
 
 This starts the Release workflow, which fails at "Publish" because the version is already on npm. Ignore that failure.
+
+### The website after a release
+
+The website's own workflow finds the new version on npm within six hours and opens a pull request. Its live documentation is
+built from the `v<version>` tag, so work that is not released never shows there. See
+[The website](./CONTRIBUTING.md#the-website).
 
 ### Checklist
 

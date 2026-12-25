@@ -13,7 +13,7 @@
  * `dist/index.css`, so what this renders is what a consumer gets.
  */
 
-import { useState } from "react";
+import { memo, useDeferredValue, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { SearchField } from "uireload/components/search-field";
@@ -108,6 +108,9 @@ function categoryOf(name: string): string {
   return CATEGORIES.find((category) => category.match.test(base))?.title ?? "Places and life";
 }
 
+/** The icons of each category, sorted out once. */
+const CATEGORY_OF = new Map(ICON_NAMES.map((name) => [name, categoryOf(name)]));
+
 const CATEGORY_TITLES = [...CATEGORIES.map((category) => category.title), "Places and life"];
 
 const importLine = (name: IconName): string => `import ${name} from "uireload/icons/${name}";`;
@@ -130,7 +133,7 @@ async function copyImport(name: IconName): Promise<void> {
 }
 
 /** One icon on a tile, large enough to read, with its module name underneath. */
-function IconTile({ name }: { name: IconName }) {
+const IconTile = memo(function IconTile({ name }: { name: IconName }) {
   const Icon = ICON_SET[name];
 
   return (
@@ -163,11 +166,19 @@ function IconTile({ name }: { name: IconName }) {
       </span>
     </Tile>
   );
-}
+});
 
 function Shelf({ title, names }: { title: string; names: readonly IconName[] }) {
   return (
-    <section>
+    // Off the screen, a shelf is neither laid out nor painted. The padding keeps its focus rings in view.
+    <section
+      style={{
+        containIntrinsicSize: `auto ${Math.ceil(names.length / 6) * 7}rem`,
+        contentVisibility: "auto",
+        margin: "-0.5rem",
+        padding: "0.5rem",
+      }}
+    >
       <h3 style={{ margin: "0 0 1rem", fontSize: "0.9375rem", fontWeight: 600 }}>
         {title}{" "}
         <span style={{ color: "var(--uir-text-muted)", fontWeight: 400 }}>({names.length})</span>
@@ -197,12 +208,16 @@ function matches(name: IconName, words: readonly string[], style: IconStyle): bo
   return words.every((word) => lower.includes(word));
 }
 
+const NO_ICONS: IconName[] = [];
+
 function IconBrowser() {
   const [query, setQuery] = useState("");
   const [style, setStyle] = useState<IconStyle>("all");
 
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const found = ICON_NAMES.filter((name) => matches(name, words, style));
+  // Drawn in small steps after the rest, so that the page opens and the search field answers at once.
+  const shown = useDeferredValue(found, NO_ICONS);
 
   return (
     <div style={{ display: "grid", gap: "2rem" }}>
@@ -234,7 +249,7 @@ function IconBrowser() {
       </p>
 
       {CATEGORY_TITLES.map((title) => {
-        const names = found.filter((name) => categoryOf(name) === title);
+        const names = shown.filter((name) => CATEGORY_OF.get(name) === title);
         return names.length === 0 ? null : <Shelf key={title} title={title} names={names} />;
       })}
       <Toaster />

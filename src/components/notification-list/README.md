@@ -2,7 +2,7 @@
 
 A list of notifications: what happened, when, and whether it was read.
 
-A secondary component, built on `Avatar`, `Badge`, `Button`, `EmptyState`, `IconButton`, `List`, `Skeleton` and `Text`.
+A ready-made block, built on `Avatar`, `Badge`, `Button`, `EmptyState`, `IconButton`, `List`, `Skeleton` and `Text`.
 
 ```tsx
 <NotificationList

@@ -526,8 +526,8 @@ Do this for every new component, and for every change to a stylesheet or to wher
 to run it, with a script that opens every story at phone width, is in "The browser check" in
 `docs/testing.md`.
 
-1. `npm run build:css`, then check that Storybook shows your change. It can go on serving the old
-   stylesheet after a reload. If it does, restart it.
+1. Run `npm run storybook`, or `npm run dev` in the website's folder, which starts the same Storybook. A saved change shows
+   by itself, in a stylesheet too. If a style does not show, look in the terminal for an error from the stylesheet.
 2. Every story renders, with no error page, and none scrolls sideways at 375px or at 320px. Use a touch
    screen in the browser's device mode, because controls are larger there, and look at a tablet and a phone
    on its side as well.
@@ -664,13 +664,13 @@ Follow "Comments for people and agents" in `src/components/README.md`: what it i
 
 Run from `uireload/`. Full list in `DEVELOPMENT.md`.
 
-| Command                        | Use                                                                                            |
-| ------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `npm run verify`               | The whole gate. Must pass before work is done.                                                 |
-| `npm run storybook`            | Storybook on port 8999 (builds the CSS first).                                                 |
-| `npm run build:css`            | Rebuild `dist/index.css` after a stylesheet edit, then reload Storybook (section 5.7, step 1). |
-| `npx vitest run <path>`        | One test file.                                                                                 |
-| `npm run sync:exports`         | After adding a component or an icon.                                                           |
-| `npm run build:docs`           | Rebuild `dist/docs/` from the built types. Part of `npm run build`.                            |
-| `node scripts/icons/build.mjs` | Regenerate icons from `scripts/icons/glyphs/`.                                                 |
-| `npm run format`               | Prettier; `verify` runs `format:check`.                                                        |
+| Command                        | Use                                                                                          |
+| ------------------------------ | -------------------------------------------------------------------------------------------- |
+| `npm run verify`               | The whole gate. Must pass before work is done.                                               |
+| `npm run storybook`            | Storybook on port 8999. It shows a saved change by itself, in a stylesheet too.              |
+| `npm run build:css`            | Rebuild `dist/index.css` when Storybook is not running, such as before a test that reads it. |
+| `npx vitest run <path>`        | One test file.                                                                               |
+| `npm run sync:exports`         | After adding a component or an icon.                                                         |
+| `npm run build:docs`           | Rebuild `dist/docs/` from the built types. Part of `npm run build`.                          |
+| `node scripts/icons/build.mjs` | Regenerate icons from `scripts/icons/glyphs/`.                                               |
+| `npm run format`               | Prettier; `verify` runs `format:check`.                                                      |

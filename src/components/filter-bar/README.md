@@ -2,7 +2,7 @@
 
 A search field and a row of categories, above a list of results.
 
-A secondary component: built on `Textbox`, `ToggleButtonGroup`, `ToggleButton`, `Popover`, `Button`, `Badge` and `Text`.
+A ready-made block: built on `Textbox`, `ToggleButtonGroup`, `ToggleButton`, `Popover`, `Button`, `Badge` and `Text`.
 
 ```tsx
 <FilterBar

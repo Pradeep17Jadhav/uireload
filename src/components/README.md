@@ -69,8 +69,8 @@ styles, into a single published `dist/index.css` that consumers import as
    breaks tree shaking for every consumer.
 2. The rules would be duplicated in every consumer bundle instead of shipping once.
 
-A story imports its own stylesheet (`import "./button.css"`), because Storybook has no
-build step to assemble them.
+A story imports no stylesheet either. `.storybook/preview.tsx` loads the assembled `dist/index.css` for all of them, and
+Storybook assembles it again when you save a part of it. `tests/stories.test.ts` checks this.
 
 A published component's **story and test import the component through the package
 specifier**, not relatively:

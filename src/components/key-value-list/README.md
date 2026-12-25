@@ -2,7 +2,7 @@
 
 Lines of label and value, such as an order summary or the details of an account.
 
-A secondary component, built on `Text`.
+A ready-made block, built on `Text`.
 
 ```tsx
 <KeyValueList

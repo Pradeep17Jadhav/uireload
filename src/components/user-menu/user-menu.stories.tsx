@@ -35,7 +35,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ display: "flex", justifyContent: "flex-end", minBlockSize: "24rem" }}>
+      <div style={{ display: "flex", justifyContent: "center", minBlockSize: "24rem" }}>
         <Story />
       </div>
     ),
@@ -52,7 +52,6 @@ export const Default: Story = {};
 export const WithNameAndContent: Story = {
   args: {
     showName: true,
-    defaultOpen: true,
     children: <ThemeSwitch storageKey="uireload-story-scheme" size="sm" />,
     footer: "Version 4.2.0",
   },

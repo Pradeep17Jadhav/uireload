@@ -87,9 +87,12 @@ const TOTALS = {
  * marks and groups in eight others: 65.9 kB.
  *
  * index.css: 70 -> 80 for 0.8.0, for six components and the advanced tables: 70.5 kB.
+ *
+ * index.css: 80 -> 90 after 0.9.0, for the seven charts: 81.5 kB. The colour tokens, axes, legend and tooltip are one
+ * set of rules for all of them.
  */
 const CSS_BUDGETS = {
-  "index.css": 80,
+  "index.css": 90,
 };
 
 const KIB = 1024;

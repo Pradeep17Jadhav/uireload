@@ -1,0 +1,19 @@
+/* ScatterChart. The rest of its look is shared by all charts, in `line-chart.css`. */
+@layer uireload.components {
+  /* Each point is a line of no length with round ends, so thousands of them are one element. */
+  .uir-scatter-chart__dots {
+    fill: none;
+    opacity: var(--uir-opacity-80);
+    stroke: var(--_ink);
+    stroke-linecap: round;
+    stroke-width: var(--uir-scatter-chart-dot-size, var(--uir-space-6));
+  }
+
+  .uir-scatter-chart .uir-chart__dot {
+    r: var(--uir-chart-dot-size, var(--uir-space-5));
+  }
+
+  .uir-scatter-chart .uir-chart__dot[data-active] {
+    r: var(--uir-space-7);
+  }
+}

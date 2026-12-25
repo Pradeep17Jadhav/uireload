@@ -21,15 +21,15 @@ A tiny chart without axes, to show which way a number goes, beside it in a card 
 - `tone="trend"` is green when it ends higher than it started, and red when lower. `lowerIsBetter` turns that round, for costs.
 - `null` in `values` leaves a gap.
 - `showValue` writes the last value beside it, and `formatValue` says how.
-- `interactive` shows each value under the pointer and with the arrow keys. In a table leave it off, or every row is a stop for `Tab`.
+- `interactive` shows each value under the pointer and with the arrow keys. It is off by default. In a table leave it off, or every row is a stop for `Tab`.
 - `fullWidth` fills a card. Otherwise it is 96 by 28 pixels.
-- It shows a direction, not exact numbers. Use a chart library where people need to read values off.
+- It shows a direction, not exact numbers. Use `LineChart` or `BarChart` where people need to read values off.
 
 ## Examples
 
 ### Default
 
-As small as a word, to stand beside a number.
+Drawn large here, with `interactive` on. Without `width` and `height` it is as small as a word, to stand beside a number.
 
 <Canvas of={SparklineStories.Default} />
 
@@ -65,7 +65,7 @@ In a card.
 
 ### In a table
 
-In the cells of a table.
+In the cells of a table, at its own small size and without `interactive`.
 
 <Canvas of={SparklineStories.InATable} />
 

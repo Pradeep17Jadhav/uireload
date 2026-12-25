@@ -2,7 +2,7 @@
 
 A single bar that shows how a whole is divided, with a name and share for each part.
 
-A secondary component, built on `List` and `Text`.
+A ready-made block, built on `List` and `Text`.
 
 ```tsx
 <BreakdownBar
@@ -77,4 +77,4 @@ Variables (read, never declared): `--uir-breakdown-bar-gap`, `--uir-breakdown-ba
 
 ## Gaps
 
-- It cannot be pressed, and shows one bar. For more, use a chart library.
+- It cannot be pressed, and shows one bar. For more, use `BarChart` with `stacked`.

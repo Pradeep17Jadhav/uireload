@@ -1,0 +1,127 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as ScatterChartStories from "./scatter-chart.stories";
+
+<Meta of={ScatterChartStories} />
+
+# ScatterChart
+
+```tsx
+import { ScatterChart } from "uireload/components/scatter-chart";
+```
+
+A point for each pair of numbers, to see whether one goes with the other.
+
+## Usage
+
+```tsx
+<ScatterChart
+  label="Rent by size"
+  xTitle="Size"
+  yTitle="Rent"
+  series={[
+    {
+      label: "Flats",
+      points: [
+        { x: 42, y: 780 },
+        { x: 65, y: 990 },
+        { x: 88, y: 1350 },
+      ],
+    },
+  ]}
+/>
+```
+
+- `xTitle` and `yTitle` say what the two numbers are, beside the axes and in the tooltip.
+- `formatX` and `formatY` get `"axis"` as their second argument where the text has to be short.
+- `lines` draws dashed lines between two places, such as where the plan and the result are the same.
+- `negativeTone` of a series colours the points below 0.
+- Up to three series can be told apart. For more, use several charts.
+- Keep `series` the same object between renders, such as with `useMemo`, when there are thousands of points.
+
+## Examples
+
+### Default
+
+The point nearest to the pointer shows its values. The arrow keys go from left to right.
+
+<Canvas of={ScatterChartStories.Default} />
+
+### Plan and result
+
+`lines` draws dashed lines between two places, such as where the plan and the result are the same.
+
+<Canvas of={ScatterChartStories.PlanAndResult} />
+
+### Profit and loss
+
+`negativeTone` colours the points below 0.
+
+<Canvas of={ScatterChartStories.ProfitAndLoss} />
+
+### Many points
+
+5,000 points. Above 500 they are drawn as one shape, which stays fast.
+
+<Canvas of={ScatterChartStories.ManyPoints} />
+
+### Empty
+
+Without points.
+
+<Canvas of={ScatterChartStories.Empty} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={ScatterChartStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={ScatterChartStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `ArrowLeft` and `ArrowRight` go from point to point by their place from left to right, `Home` and `End` to the first and the last, and `Escape` hides the values.
+- Each name in the legend is a button that hides or shows its series.
+
+## Styling
+
+These classes are stable. Those that begin with `.uir-chart` are the same in all charts:
+
+- `.uir-scatter-chart`
+- `.uir-scatter-chart__dots`
+- `.uir-chart__legend`
+- `.uir-chart__legend-item`
+- `.uir-chart__mark`
+- `.uir-chart__body`
+- `.uir-chart__title`
+- `.uir-chart__axis`
+- `.uir-chart__tick`
+- `.uir-chart__plot`
+- `.uir-chart__svg`
+- `.uir-chart__grid`
+- `.uir-chart__lines`
+- `.uir-chart__dot`
+- `.uir-chart__reference`
+- `.uir-chart__reference-label`
+- `.uir-chart__tooltip`
+- `.uir-chart__tooltip-title`
+- `.uir-chart__tooltip-row`
+- `.uir-chart__tooltip-label`
+- `.uir-chart__tooltip-value`
+- `.uir-chart__tooltip-detail`
+- `.uir-chart__empty`
+
+`classNames` has a key for each of these parts: `root`, `legend`, `legend-item`, `title`, `axis`, `plot`, `grid`, `dot`, `reference`, `tooltip`, `empty`.
+
+State is exposed as `data-active`, `data-animate`, `data-edge`, `data-low`, `data-shape`, `data-side`, `data-slot`, `data-tone`, `data-wrap`, `data-zero`.
+
+Set these on the component or any ancestor: `--uir-chart-1` to `--uir-chart-8`, `--uir-chart-dot-size`, `--uir-chart-duration`, `--uir-chart-grid`, `--uir-chart-label-color`, `--uir-chart-label-width`, `--uir-chart-reference`, `--uir-chart-ring`, `--uir-chart-zero`, `--uir-scatter-chart-dot-size`.
+
+## Accessibility
+
+- The chart is one stop for `Tab`. It is a group named after `label` with the two scales, and each point that the arrow keys reach is read out.
+- Where every value has to be reachable at once, put a `Table` with the same values beside it.

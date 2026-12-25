@@ -111,13 +111,18 @@ describe("the sidebar", () => {
     const pages = libraryStories()
       .map(
         (path) =>
-          /title: "((?:Secondary c|C)omponents\/[^"]+)"/.exec(readFileSync(path, "utf8"))?.[1]
+          /title: "((?:(?:Secondary c|C)omponents|Charts)\/[^"]+)"/.exec(
+            readFileSync(path, "utf8")
+          )?.[1]
       )
       .filter((title) => title !== undefined);
+    const roots = {
+      components: "Components",
+      charts: "Charts",
+      "secondary-components": "Secondary components",
+    };
     const listed = GROUPS.flatMap(({ section, names }) =>
-      names.map(
-        (name) => `${section === "components" ? "Components" : "Secondary components"}/${name}`
-      )
+      names.map((name) => `${roots[section]}/${name}`)
     );
     expect(listed.sort(), "add new components to .storybook/groups.ts").toEqual(pages.sort());
   });

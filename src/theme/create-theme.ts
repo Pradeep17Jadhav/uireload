@@ -68,6 +68,8 @@ export interface ThemeSchemeConfig {
     | Partial<Record<"xs" | "sm" | "md" | "lg" | "xl" | "handle" | "thumb" | "inset", string>>
     | undefined;
   focusRingColor?: string | undefined;
+  /** The colours of the series in a chart, in order. Up to eight. */
+  chartColors?: readonly string[] | undefined;
   /** Raw custom properties, written last. The escape hatch for anything not modelled here. */
   vars?: Record<`--${string}`, string | number> | undefined;
 }
@@ -377,6 +379,9 @@ function schemeVars(config: ThemeSchemeConfig, dark: boolean, out: ThemeVars): v
     out[`--uir-shadow-${step}`] = value;
   }
   if (config.focusRingColor !== undefined) out["--uir-focus-ring-color"] = config.focusRingColor;
+  for (const [index, value] of (config.chartColors ?? []).slice(0, 8).entries()) {
+    out[`--uir-chart-${index + 1}`] = value;
+  }
   for (const [name, value] of Object.entries(config.vars ?? {})) {
     out[name as `--${string}`] = String(value);
   }

@@ -16,9 +16,10 @@ const months = [
 ];
 
 const meta = {
-  title: "Components/Sparkline",
+  title: "Charts/Sparkline",
   component: Sparkline,
-  args: { values: orders, label: "Orders" },
+  // Larger than it is by itself, so that the details can be seen, and with its values under the pointer.
+  args: { values: orders, label: "Orders", width: "18rem", height: "6rem", interactive: true },
   argTypes: {
     values: { control: false },
     type: { control: "inline-radio", options: ["line", "area", "bar"] },
@@ -34,7 +35,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** As small as a word, to stand beside a number. */
+/** Drawn large here, with `interactive` on. Without `width` and `height` it is as small as a word, to stand beside a number. */
 export const Default: Story = {};
 
 /** A line, a filled area and bars. */
@@ -84,15 +85,14 @@ export const Interactive: Story = {
   args: {
     values: months,
     label: "Sales",
-    interactive: true,
     fullWidth: true,
-    height: 64,
+    height: "10rem",
     type: "area",
     baseline: 1500,
     formatValue: (value) => `€${value}`,
   },
   render: (args) => (
-    <div style={{ maxInlineSize: "24rem", paddingBlockStart: "2rem" }}>
+    <div style={{ maxInlineSize: "40rem", paddingBlockStart: "2rem" }}>
       <Sparkline {...args} />
     </div>
   ),
@@ -101,11 +101,11 @@ export const Interactive: Story = {
 /** In a card. */
 export const InACard: Story = {
   render: (args) => (
-    <Tile style={{ maxInlineSize: "16rem" }}>
+    <Tile style={{ maxInlineSize: "24rem" }}>
       <div style={{ padding: "1rem" }}>
         <div>Orders</div>
         <strong style={{ fontSize: "1.5rem" }}>31</strong>
-        <Sparkline {...args} fullWidth height={48} type="area" dots="last" tone="trend" />
+        <Sparkline {...args} fullWidth height="7rem" type="area" dots="last" tone="trend" />
       </div>
     </Tile>
   ),
@@ -117,7 +117,7 @@ const products = [
   { id: "3", product: "Notebook", sold: 18, weeks: [18, 18, 18, 18] },
 ];
 
-/** In the cells of a table. */
+/** In the cells of a table, at its own small size and without `interactive`. */
 export const InATable: Story = {
   render: () => (
     <DataTable

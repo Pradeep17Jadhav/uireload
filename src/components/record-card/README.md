@@ -2,7 +2,7 @@
 
 A card for one record: its name, the figure that matters most, and facts about it.
 
-A secondary component, built on `Tile`, `Text`, `Link`, `Checkbox` and `Skeleton`.
+A ready-made block, built on `Tile`, `Text`, `Link`, `Checkbox` and `Skeleton`.
 
 ```tsx
 <RecordCard

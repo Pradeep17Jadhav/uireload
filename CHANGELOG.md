@@ -11,6 +11,11 @@ Every component was tried on phones and tablets, upright and on their side.
 
 ### Added
 
+- Seven charts, drawn as SVG without a chart library: `LineChart` (lines, areas, stacked, dates, dashed targets, a second
+  axis), `BarChart` (side by side, stacked, horizontal, histogram, profit and loss, a line over the bars), `PieChart`
+  (ring or circle), `ScatterChart`, `HeatmapChart`, `RadarChart` and `GaugeChart`. They follow the theme, have a tooltip
+  for the pointer and the arrow keys, and are read out. Legends hide and show their series.
+- Tokens for the colours of charts, `--uir-chart-1` to `--uir-chart-8`, and `chartColors` in `createTheme`.
 - `Pagination` has `responsive`, on by default: where the buttons do not fit on one line, it leaves out the first and
   last arrows, then the pages beside the current one, and at last the numbers.
 - `Stepper` has `responsive`, on by default: a horizontal strip without room for its steps puts them under one another.
@@ -33,6 +38,8 @@ Every component was tried on phones and tablets, upright and on their side.
 
 ### Fixed
 
+- `Chat`, `SideNav` and `Table` no longer give the page or box around them a scrollbar of its own when their content
+  scrolls. Their hidden text for screen readers stuck out of the scrolling part.
 - A `Slider` keeps its thumbs inside its own box, so its line is half a thumb shorter at each end. They stuck out, and
   a `TabBar` panel or any other scrolling place around it scrolled sideways.
 - The lists of `Select`, `Combobox`, `MultiCombobox`, `TreeSelect`, `CascadeSelect` and `MentionField` no longer cover

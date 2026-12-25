@@ -22,7 +22,7 @@ const TONES: readonly Tone[] = [
  *
  * **Use when** two to six parts add up to something: spending by category, storage by kind of file.
  *
- * **Use instead:** `Loader` for progress of one thing, a chart from a chart library to compare over time.
+ * **Use instead:** `Loader` for progress of one thing, `BarChart` with `stacked` to compare over time.
  *
  * **Note:** give a part the same colour everywhere it appears. The names carry the meaning, not the
  * colours.

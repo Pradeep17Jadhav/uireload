@@ -1,0 +1,103 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as GaugeChartStories from "./gauge-chart.stories";
+
+<Meta of={GaugeChartStories} />
+
+# GaugeChart
+
+```tsx
+import { GaugeChart } from "uireload/components/gauge-chart";
+```
+
+A dial with a needle that shows one value on its scale.
+
+## Usage
+
+```tsx
+<GaugeChart
+  label="Discipline"
+  value={72}
+  zones={[
+    { upTo: 40, tone: "danger", label: "Weak" },
+    { upTo: 70, tone: "warning", label: "Fair" },
+    { upTo: 100, tone: "success", label: "Strong" },
+  ]}
+/>
+```
+
+- `zones` colour parts of the scale. The one with the value stands out. Without them the dial is filled up to the value.
+- `target` is a mark on the scale, and `targetLabel` says what it is.
+- `formatValue` gets `"axis"` as its second argument for the numbers around the dial, where it has to be short.
+- `size` is its width. Turn off `showTicks` below about 180 pixels.
+- It takes much room for one number. In a card or a list, `Meter` says the same in less, also as a half circle.
+
+## Examples
+
+### Default
+
+`zones` colour the parts of the scale, and the one with the value stands out.
+
+<Canvas of={GaugeChartStories.Default} />
+
+### Filled
+
+Without `zones` the dial is filled up to the value.
+
+<Canvas of={GaugeChartStories.Filled} />
+
+### Target
+
+`target` puts a mark on the scale, and `caption` is text under it.
+
+<Canvas of={GaugeChartStories.Target} />
+
+### Sizes
+
+`size` sets its width. Small ones are clearer without the numbers.
+
+<Canvas of={GaugeChartStories.Sizes} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={GaugeChartStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={GaugeChartStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None. It is not a stop for `Tab`.
+
+## Styling
+
+These classes are stable. Those that begin with `.uir-chart` are the same in all charts:
+
+- `.uir-gauge-chart`
+- `.uir-gauge-chart__dial`
+- `.uir-gauge-chart__svg`
+- `.uir-gauge-chart__track`
+- `.uir-gauge-chart__fill`
+- `.uir-gauge-chart__zone`
+- `.uir-gauge-chart__target`
+- `.uir-gauge-chart__needle`
+- `.uir-gauge-chart__hub`
+- `.uir-gauge-chart__tick`
+- `.uir-gauge-chart__value`
+- `.uir-gauge-chart__label`
+- `.uir-gauge-chart__caption`
+
+`classNames` has a key for each of these parts: `root`, `dial`, `zone`, `fill`, `tick`, `needle`, `target`, `value`, `label`, `caption`.
+
+State is exposed as `data-active`, `data-animate`, `data-tone`.
+
+Set these on the component or any ancestor: `--uir-chart-duration`, `--uir-chart-label-color`, `--uir-chart-ring`, `--uir-gauge-chart-needle`, `--uir-gauge-chart-thickness`, `--uir-gauge-chart-track`, `--uir-gauge-chart-zone-opacity`.
+
+## Accessibility
+
+- It is a meter named after `label`, with the value, the `label` of its zone and the target.
+- Give the zones a `label`, or their meaning is in the colour only.

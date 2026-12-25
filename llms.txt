@@ -23,8 +23,7 @@
 - **Slots/parts styling:** many components expose `classNames` and/or `slotProps` keyed by part names (e.g. Button parts: `root,label,startIcon,endIcon,loading`). Stable classes follow `uir-<component>` / `uir-<component>__<part>`; state uses `data-*` attributes.
 - **Polymorphic rendering:** components that can render as another element/component accept `as` (e.g. Button, Link, Text, Box, Grid, Stack, Table, Tile, IconButton, List). Native attributes of the chosen element are forwarded.
 - **Controlled/uncontrolled:** pass a value and its callback, or a `default...` prop, never both. Callback names differ:
-  - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`, `TimeField`, `DateTimeField`, `Rating`, `ColorPicker`, `PresetSlider`, `ThemeSwitch`
-  - `onChange` (receives the value): `Select`, `Combobox`, `DateField`, `MonthPicker`, `Calendar`
+  - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`, `TimeField`, `DateTimeField`, `Rating`, `ColorPicker`, `PresetSlider`, `ThemeSwitch`, `Select`, `Combobox`, `DateField`, `MonthPicker`, `Calendar`. On the last five, `onChange` is a deprecated name for it.
   - `onCheckedChange`: `Checkbox`, `Switch`
   - `DataTable` has one per state: `onSortChange`, `onSelectedChange`, `onPageChange`, `onExpandedChange`
   - `Tree`: `onSelectedChange`, `onExpandedChange`; `Splitter`: `onSizesChange`; `Carousel`: `onIndexChange`; `Wizard`: `onStepChange`

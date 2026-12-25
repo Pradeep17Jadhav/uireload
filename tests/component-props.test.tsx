@@ -87,6 +87,51 @@ const MESSAGES = [
   },
 ];
 
+const PAIR = [
+  { label: "One", values: [1, 5, 3] },
+  { label: "Two", values: [2, 3, 4] },
+];
+const POINTS = [
+  { x: 1, y: 2 },
+  { x: 5, y: 9 },
+];
+/** What every chart with a legend takes. */
+const CHART = {
+  label: ["Costs"],
+  height: [100],
+  legend: ["top", "bottom"],
+  hiddenSeries: [["One", "City"]],
+  defaultHiddenSeries: [["One", "City"]],
+  animate: [false],
+  empty: { try: ["Nothing"], with: { series: [] } },
+};
+/** What the charts with a value axis take. */
+const CARTESIAN = {
+  min: [-20],
+  max: [70],
+  formatValue: [() => "Many"],
+  formatLabel: [() => "Day"],
+  timeZone: {
+    try: ["Asia/Tokyo"],
+    // Without it the first drawing is in the time zone of the computer, where the days can be Tokyo's too.
+    with: {
+      timeZone: "UTC",
+      labels: [Date.UTC(2026, 0, 1, 20), Date.UTC(2026, 0, 2, 20), Date.UTC(2026, 0, 3, 20)].map(
+        (time) => new Date(time)
+      ),
+    },
+  },
+  valueTitle: ["Euros"],
+  labelTitle: ["Month"],
+  rightAxis: {
+    try: [{ title: "Orders", max: 90 }],
+    with: { series: [PAIR[0], { ...PAIR[1], axis: "right" }] },
+  },
+  references: [[{ value: 2, label: "Goal" }]],
+  showGrid: [false],
+  locale: { try: ["de"], with: { series: [{ label: "One", values: [1234.5, 2000, 1500] }] } },
+};
+
 const CASES: Record<string, Case> = {
   TreeSelect: {
     base: {
@@ -480,6 +525,178 @@ const CASES: Record<string, Case> = {
     },
     scenes: [{ renderPreview: () => "Preview" }, { items: [] }],
     later: ["page"],
+  },
+  LineChart: {
+    base: {
+      label: "Sales",
+      labels: ["A", "B", "C"],
+      series: [{ label: "One", values: [1, 5, 3] }],
+    },
+    props: {
+      ...CHART,
+      ...CARTESIAN,
+      type: ["area"],
+      curve: ["straight", "step"],
+      stacked: { try: [true], with: { type: "area", series: PAIR } },
+      dots: ["last", "all"],
+    },
+    scenes: [
+      {
+        series: PAIR,
+        type: "area",
+        dots: "all",
+        valueTitle: "Euros",
+        references: [{ value: 2, label: "Goal" }],
+      },
+      { series: [] },
+    ],
+    later: ["crosshair", "tooltip"],
+  },
+  BarChart: {
+    base: {
+      label: "Sales",
+      labels: ["A", "B", "C"],
+      series: [{ label: "One", values: [1, 5, 3] }],
+    },
+    props: {
+      ...CHART,
+      ...CARTESIAN,
+      orientation: ["horizontal"],
+      stacked: { try: [true], with: { series: PAIR } },
+      gap: [0.9],
+      maxBarSize: [4],
+    },
+    scenes: [
+      {
+        series: [PAIR[0], { ...PAIR[1], type: "line" }],
+        dots: "all",
+        valueTitle: "Euros",
+        references: [{ value: 2, label: "Goal" }],
+      },
+      { series: [] },
+    ],
+    later: ["crosshair", "tooltip", "dot"],
+  },
+  PieChart: {
+    base: {
+      label: "Spending",
+      items: [
+        { label: "Rent", value: 6 },
+        { label: "Food", value: 4 },
+      ],
+    },
+    props: {
+      label: ["Costs"],
+      items: [[{ label: "Rent", value: 6, tone: "danger" }]],
+      type: ["pie"],
+      center: ["10"],
+      size: [90, "50%"],
+      legend: ["bottom", "none"],
+      formatValue: [() => "Much"],
+      animate: [false],
+      empty: { try: ["Nothing"], with: { items: [] } },
+      locale: ["de"],
+    },
+    scenes: [{ center: "10" }, { items: [] }],
+    later: ["tooltip"],
+  },
+  ScatterChart: {
+    base: {
+      label: "Rent",
+      xTitle: "Size",
+      yTitle: "Price",
+      series: [{ label: "City", points: POINTS }],
+    },
+    props: {
+      ...CHART,
+      xTitle: ["Room"],
+      yTitle: ["Cost"],
+      xMin: [-50],
+      xMax: [90],
+      yMin: [-900],
+      yMax: [9000],
+      formatX: [() => "wide"],
+      formatY: [() => "high"],
+      lines: [[{ from: { x: 0, y: 0 }, to: { x: 9, y: 9 }, label: "Plan" }]],
+      showGrid: [false],
+    },
+    scenes: [
+      {
+        series: [
+          { label: "City", points: POINTS },
+          { label: "Town", points: POINTS },
+        ],
+        lines: [{ from: { x: 0, y: 0 }, to: { x: 9, y: 9 } }],
+      },
+      { series: [] },
+    ],
+    later: ["tooltip"],
+  },
+  HeatmapChart: {
+    base: {
+      label: "Visits",
+      rows: ["Mon", "Tue"],
+      columns: ["9", "10"],
+      values: [
+        [1, -4],
+        [3, null],
+      ],
+    },
+    props: {
+      label: ["Orders"],
+      scale: ["diverging"],
+      max: [20],
+      tone: TONES,
+      negativeTone: { try: ["warning"], with: { scale: "diverging" } },
+      showValues: [true],
+      showLegend: [false],
+      formatValue: { try: [() => "Many"] },
+      rowTitle: ["Day"],
+      columnTitle: ["Hour"],
+      height: [300],
+      animate: [false],
+      empty: { try: ["Nothing"], with: { values: [] } },
+      locale: { try: ["de"], with: { values: [[1234.5]] } },
+    },
+    scenes: [{ rowTitle: "Day", showValues: true }, { values: [] }],
+    later: ["tooltip"],
+  },
+  RadarChart: {
+    base: {
+      label: "Review",
+      labels: ["A", "B", "C"],
+      series: [{ label: "One", values: [1, 5, 3] }],
+    },
+    props: {
+      ...CHART,
+      min: [-5],
+      max: [50],
+      shape: ["circle"],
+      formatValue: [() => "Good"],
+    },
+    scenes: [{ series: PAIR }, { series: [] }],
+    later: ["tooltip"],
+  },
+  GaugeChart: {
+    base: { label: "Score", value: 72 },
+    props: {
+      label: ["Load"],
+      value: [30],
+      min: [-100],
+      max: [200],
+      showLabel: [false],
+      formatValue: [() => "Fine"],
+      zones: [[{ upTo: 100, tone: "danger", label: "Bad" }]],
+      tone: TONES,
+      target: [80],
+      targetLabel: { try: ["Goal"], with: { target: 80 } },
+      showTicks: [false],
+      size: [100],
+      caption: ["Under"],
+      animate: [false],
+      locale: { try: ["de"], with: { value: 72.5 } },
+    },
+    scenes: [{}, { zones: [{ upTo: 100, tone: "danger" }], target: 80, caption: "Under" }],
   },
   Sparkline: {
     base: { values: [1, 5, 3, 8], label: "Orders" },

@@ -2,7 +2,7 @@
 
 Names with an amount, and a bar behind each one, to compare them.
 
-A secondary component, built on `List`, `Text`, `Link` and `Button`.
+A ready-made block, built on `List`, `Text`, `Link` and `Button`.
 
 ```tsx
 <BarList

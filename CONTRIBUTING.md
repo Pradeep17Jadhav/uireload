@@ -117,8 +117,10 @@ not hold one.
 ### The website
 
 The [website](https://github.com/Pradeep17Jadhav/uireload-ui) looks for a new version on npm every six hours, then
-opens a pull request in its own repository that updates the package and rebuilds the documentation from this
-repository's `v<version>` tag. A version published by hand needs that tag pushed too, or the website cannot update.
+opens a pull request in its own repository that updates the package and the site's version. The live documentation is a
+build of this repository's Storybook at the `v<version>` tag, made when the website is deployed
+with that version. So every version on npm needs its tag, also one published by hand. Without it the website can be
+neither updated nor deployed.
 The manual steps are in the
 [website's README](https://github.com/Pradeep17Jadhav/uireload-ui#update-to-a-new-version-of-the-library).
 

@@ -1,0 +1,81 @@
+/* HeatmapChart. The axes and the tooltip are shared by all charts, in `line-chart.css`. */
+@layer uireload.components {
+  .uir-heatmap-chart {
+    --_most: 80%;
+  }
+
+  /* With words on them the colours stay light enough to read those. */
+  .uir-heatmap-chart[data-values] {
+    --_most: 45%;
+  }
+
+  .uir-heatmap-chart__cell,
+  .uir-heatmap-chart__swatch {
+    --_fill: var(--uir-heatmap-chart-empty, var(--uir-neutral-wash));
+  }
+
+  .uir-heatmap-chart__cell[data-tone],
+  .uir-heatmap-chart__swatch[data-tone] {
+    --_fill: color-mix(
+      in srgb,
+      var(--uir-tone) calc(10% + var(--_most) * var(--_strength)),
+      var(--uir-surface-raised)
+    );
+  }
+
+  /* A 0 is not a place without a value. */
+  .uir-heatmap-chart [data-level="0"] {
+    --_fill: var(--uir-heatmap-chart-zero, var(--uir-neutral-wash-active));
+  }
+
+  .uir-heatmap-chart__cell {
+    fill: var(--_fill);
+    rx: var(--uir-heatmap-chart-radius, var(--uir-radius-xs));
+    /* The line around each square is the space between them. */
+    stroke: var(--uir-chart-ring, var(--uir-surface-raised));
+    stroke-width: var(--uir-heatmap-chart-gap, var(--uir-border-width-thick));
+  }
+
+  .uir-heatmap-chart__cell[data-active] {
+    stroke: var(--uir-text);
+    stroke-width: var(--uir-border-width-medium);
+  }
+
+  .uir-heatmap-chart__value {
+    dominant-baseline: central;
+    fill: var(--uir-text);
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-xs);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    text-anchor: middle;
+  }
+
+  .uir-heatmap-chart__legend {
+    align-items: center;
+    color: var(--uir-text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+    gap: var(--uir-space-4);
+    justify-content: flex-end;
+  }
+
+  /* "-480" keeps its sign in front in right to left text too. */
+  .uir-heatmap-chart__legend > span {
+    unicode-bidi: plaintext;
+  }
+
+  .uir-heatmap-chart__swatch {
+    background-color: var(--_fill);
+    block-size: var(--uir-space-14);
+    border-radius: var(--uir-radius-2xs);
+    inline-size: var(--uir-space-14);
+  }
+
+  @media (forced-colors: active) {
+    .uir-heatmap-chart__swatch {
+      forced-color-adjust: none;
+    }
+  }
+}

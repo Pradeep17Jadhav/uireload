@@ -2,7 +2,7 @@
 
 Links to the headings of a long page, with the one in view marked.
 
-A secondary component, built on `Link`, `List` and `Text`.
+A ready-made block, built on `Link`, `List` and `Text`.
 
 ```tsx
 const article = useRef<HTMLElement>(null);

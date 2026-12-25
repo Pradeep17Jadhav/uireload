@@ -2,7 +2,7 @@
 
 The bottom of a site: brand, columns of links and a last row.
 
-A secondary component: built on `List`, `Link` and `Text`.
+A ready-made block: built on `List`, `Link` and `Text`.
 
 ```tsx
 <PageFooter

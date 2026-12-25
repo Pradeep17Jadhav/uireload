@@ -62,6 +62,8 @@
     min-block-size: 0;
     overflow: hidden auto;
     padding: var(--uir-space-12);
+    /* Text for screen readers is placed out of the flow, and without this it would make the page behind scroll. */
+    position: relative;
     scrollbar-width: thin;
   }
 

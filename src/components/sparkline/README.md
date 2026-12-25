@@ -14,7 +14,7 @@ A tiny chart without axes, to show which way a number goes, beside it in a card 
 - `showValue` writes the last value beside it, and `formatValue` says how.
 - `interactive` shows each value under the pointer and with the arrow keys. In a table leave it off, or every row is a stop for `Tab`.
 - `fullWidth` fills a card. Otherwise it is 96 by 28 pixels.
-- It shows a direction, not exact numbers. Use a chart library where people need to read values off.
+- It shows a direction, not exact numbers. Use `LineChart` or `BarChart` where people need to read values off.
 
 ## Props
 

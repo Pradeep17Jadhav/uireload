@@ -2,7 +2,7 @@
 
 The signed-in user's picture, which opens their account links and "Sign out".
 
-A secondary component, built on `Avatar`, `Button`, `List`, `Popover` and `Text`.
+A ready-made block, built on `Avatar`, `Button`, `List`, `Popover` and `Text`.
 
 ```tsx
 <UserMenu

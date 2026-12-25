@@ -1,0 +1,114 @@
+/* GaugeChart. A dial goes clockwise in every language. */
+@layer uireload.components {
+  .uir-gauge-chart {
+    align-items: center;
+    gap: var(--uir-space-4);
+    max-inline-size: 100%;
+    text-align: center;
+  }
+
+  .uir-gauge-chart__dial {
+    direction: ltr;
+    inline-size: 100%;
+    position: relative;
+  }
+
+  .uir-gauge-chart__svg {
+    display: block;
+    inline-size: 100%;
+    overflow: visible;
+  }
+
+  .uir-gauge-chart__track,
+  .uir-gauge-chart__fill,
+  .uir-gauge-chart__zone {
+    fill: none;
+    stroke: var(--uir-gauge-chart-track, var(--uir-neutral-wash-active));
+    stroke-width: var(--uir-gauge-chart-thickness, 7);
+  }
+
+  .uir-gauge-chart__fill,
+  .uir-gauge-chart__zone {
+    stroke: var(--_ink);
+  }
+
+  /* The part that the value is in stands out from the others. */
+  .uir-gauge-chart__zone:not([data-active]) {
+    opacity: var(--uir-gauge-chart-zone-opacity, 0.4);
+  }
+
+  .uir-gauge-chart__target {
+    stroke: var(--uir-text);
+    stroke-linecap: round;
+    stroke-width: 1.4;
+  }
+
+  .uir-gauge-chart__needle {
+    fill: var(--uir-gauge-chart-needle, var(--uir-text));
+    /* The middle of the dial, 50 of 80 down. */
+    transform-origin: 50% 62.5%;
+    transition: transform var(--uir-duration-slow) var(--uir-easing-emphasized);
+  }
+
+  .uir-gauge-chart__hub {
+    fill: var(--uir-gauge-chart-needle, var(--uir-text));
+    stroke: var(--uir-chart-ring, var(--uir-surface-raised));
+    stroke-width: 1;
+  }
+
+  .uir-gauge-chart[data-animate] .uir-gauge-chart__needle {
+    animation: uir-gauge-chart-swing var(--_draw) var(--uir-easing-emphasized) backwards;
+  }
+
+  @keyframes uir-gauge-chart-swing {
+    from {
+      transform: rotate(-120deg);
+    }
+  }
+
+  .uir-gauge-chart__tick {
+    color: var(--uir-chart-label-color, var(--uir-text-muted));
+    font-variant-numeric: tabular-nums;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    unicode-bidi: plaintext;
+    white-space: nowrap;
+  }
+
+  .uir-gauge-chart__value {
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-xl);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+    inset-block-end: 0;
+    inset-inline: 25%;
+    line-height: var(--uir-line-height-tight);
+    position: absolute;
+    unicode-bidi: plaintext;
+  }
+
+  .uir-gauge-chart__label {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-gauge-chart__caption {
+    color: var(--uir-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-gauge-chart__needle {
+      transition: none;
+    }
+
+    .uir-gauge-chart[data-animate] .uir-gauge-chart__needle {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .uir-gauge-chart__svg {
+      forced-color-adjust: none;
+    }
+  }
+}

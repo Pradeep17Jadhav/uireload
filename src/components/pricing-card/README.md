@@ -2,7 +2,7 @@
 
 One plan: its name, its price, what it has and the button to choose it.
 
-A secondary component, built on `CheckList`, `Chip`, `Text` and `Tile`.
+A ready-made block, built on `CheckList`, `Chip`, `Text` and `Tile`.
 
 ```tsx
 <PricingCard

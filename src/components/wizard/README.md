@@ -2,7 +2,7 @@
 
 A task in steps, with the content of one step, a check before the next, and the buttons to move.
 
-A secondary component, built on `Alert`, `Button`, `Stepper` and `Text`.
+A ready-made block, built on `Alert`, `Button`, `Stepper` and `Text`.
 
 ```tsx
 <Wizard

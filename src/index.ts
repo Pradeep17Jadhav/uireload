@@ -1018,6 +1018,67 @@ export type {
   SparklineProps,
 } from "./components/sparkline";
 
+export { LineChart } from "./components/line-chart";
+export type {
+  LineChartOwnProps,
+  LineChartPart,
+  LineChartProps,
+  LineChartSeries,
+  ChartNumberPlace,
+  ChartReference,
+  ChartRightAxis,
+  ChartSeries,
+} from "./components/line-chart";
+
+export { BarChart } from "./components/bar-chart";
+export type {
+  BarChartOwnProps,
+  BarChartPart,
+  BarChartProps,
+  BarChartSeries,
+} from "./components/bar-chart";
+
+export { PieChart } from "./components/pie-chart";
+export type {
+  PieChartItem,
+  PieChartOwnProps,
+  PieChartPart,
+  PieChartProps,
+} from "./components/pie-chart";
+
+export { ScatterChart } from "./components/scatter-chart";
+export type {
+  ScatterChartLine,
+  ScatterChartOwnProps,
+  ScatterChartPart,
+  ScatterChartPoint,
+  ScatterChartProps,
+  ScatterChartSeries,
+} from "./components/scatter-chart";
+
+export { HeatmapChart } from "./components/heatmap-chart";
+export type {
+  HeatmapChartOwnProps,
+  HeatmapChartPart,
+  HeatmapChartProps,
+} from "./components/heatmap-chart";
+
+export { RadarChart } from "./components/radar-chart";
+export type {
+  RadarChartOwnProps,
+  RadarChartPart,
+  RadarChartProps,
+  RadarChartSeries,
+} from "./components/radar-chart";
+
+export { GaugeChart } from "./components/gauge-chart";
+export type {
+  GaugeChartOwnProps,
+  GaugeChartPart,
+  GaugeChartProps,
+  GaugeChartZone,
+} from "./components/gauge-chart";
+
 export { TrendValue } from "./components/trend-value";
 export type { TrendValueOwnProps, TrendValuePart, TrendValueProps } from "./components/trend-value";
 

@@ -2,7 +2,7 @@
 
 A button that copies a text and shows for a moment that it did.
 
-A secondary component, built on `Button` and `IconButton`.
+A ready-made block, built on `Button` and `IconButton`.
 
 ```tsx
 <CopyButton display="field" label="Copy link" value="https://example.com/r/8f2k" />

@@ -12,20 +12,14 @@ import type { Preview } from "@storybook/react";
  *   `ToggleButtonGroup` member with the browser's default grey, because the group renders
  *   ToggleButton which renders Button. That is invisible in production — the bundled
  *   stylesheet has everything — and glaring in Storybook.
- * - `npm run storybook` runs `build:css` first, so this is never stale.
+ * - It is never stale: `npm run storybook` runs `build:css` first, and `assembleStyles` in `main.ts`
+ *   assembles it again when a stylesheet in `src` is saved.
  */
 import "../dist/index.css";
-import { create } from "@storybook/theming";
+import { DocsPage } from "./docs-page";
 import { applyMotion, savedMotion, type Motion } from "./motion";
 import { presetCss, type PresetName } from "./presets";
-import { dark, light, savedScheme } from "./theme";
-
-/*
- * The two library stylesheets are imported here so every story gets tokens and base
- * styles. A story imports its own component stylesheet (`./widget.css`) because
- * component CSS is assembled into `uireload/styles.css` at build time rather than
- * imported from JavaScript.
- */
+import { savedScheme } from "./theme";
 
 /*
  * Storybook preview.
@@ -68,7 +62,7 @@ function printable(value: unknown, seen = new Set<unknown>()): boolean {
 
 const preview: Preview = {
   parameters: {
-    docs: { theme: create(savedScheme() === "dark" ? dark : light) },
+    docs: { container: DocsPage },
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -76,8 +70,9 @@ const preview: Preview = {
       },
     },
     a11y: {
-      // "error" makes violations fail the Storybook test run instead of quietly
-      // rendering a warning badge nobody reads.
+      // Checked when asked for in the Accessibility panel. By itself it checked the whole page again for
+      // every example on it, which froze the long pages. `tests/stories-browser.test.tsx` checks every story.
+      manual: true,
       test: "error",
       config: {
         rules: [{ id: "region", enabled: false }],
@@ -124,12 +119,33 @@ const preview: Preview = {
             "Dates",
             "Overlays",
             "Display",
+            "Chat",
             "Data and layout",
             "Navigation",
             "Other",
           ],
-          "Secondary components",
-          ["Blocks for apps", "Blocks for data", "Blocks for sites", "Other"],
+          "Charts",
+          [
+            "LineChart",
+            "BarChart",
+            "PieChart",
+            "ScatterChart",
+            "HeatmapChart",
+            "RadarChart",
+            "GaugeChart",
+            "Sparkline",
+            "CalendarHeatmap",
+          ],
+          "Ready-made blocks",
+          [
+            "Page structure",
+            "Data and figures",
+            "Filters and steps",
+            "Account and settings",
+            "Messages and questions",
+            "Marketing",
+            "Other",
+          ],
           "Icons",
           "Examples",
         ],
@@ -216,6 +232,9 @@ const preview: Preview = {
      * The scheme goes on `<html>`, not on this wrapper, which is where an application puts it. The
      * page's canvas and scrollbar take their colours from there, and so does everything a story
      * renders in a portal outside this wrapper. See `docs/theming.md`.
+     *
+     * A documentation page shows many stories, so there the root has the toolbar's choice, and a story with
+     * a scheme of its own, such as high contrast, has it on its wrapper alone.
      */
     (Story, context) => {
       const direction = (context.globals.direction ?? "ltr") as Direction;
@@ -223,7 +242,12 @@ const preview: Preview = {
       const density = (context.globals.density ?? "comfortable") as Density;
       const theme = (context.globals.theme ?? "default") as PresetName;
 
-      applyGlobals(scheme, density);
+      const page = context.viewMode === "docs" ? context.userGlobals : context.globals;
+      const pageScheme = (page.scheme ?? "light") as Scheme;
+      const pageDensity = (page.density ?? "comfortable") as Density;
+
+      applyGlobals(pageScheme, pageDensity);
+      offerScheme(pageScheme);
       applyPreset(theme);
       const motion = (context.globals.motion ?? "system") as Motion;
       applyMotion(motion);
@@ -233,6 +257,8 @@ const preview: Preview = {
           // Drawn again for components that asked about motion from JavaScript.
           key={motion}
           dir={direction}
+          data-uir-scheme={scheme === pageScheme ? undefined : scheme}
+          data-uir-density={density === pageDensity ? undefined : density}
           style={{
             minHeight: "100%",
             padding: "2rem",
@@ -265,6 +291,24 @@ function applyGlobals(scheme: Scheme, density: Density): void {
   const root = document.documentElement;
   root.setAttribute("data-uir-scheme", scheme);
   root.setAttribute("data-uir-density", density);
+}
+
+/** Where the `ThemeSwitch` in a story keeps its choice. */
+const STORY_SCHEME_KEY = "uireload-story-scheme";
+
+/**
+ * Gives the toolbar's scheme to any `ThemeSwitch` in the stories. It sets the scheme of the whole page as soon
+ * as it is drawn, so with a choice of its own it would turn a light page dark.
+ */
+function offerScheme(scheme: Scheme): void {
+  try {
+    if (localStorage.getItem(STORY_SCHEME_KEY) === scheme) return;
+    localStorage.setItem(STORY_SCHEME_KEY, scheme);
+  } catch {
+    return;
+  }
+  // Tells those already on the page, once this one is drawn.
+  queueMicrotask(() => window.dispatchEvent(new StorageEvent("storage")));
 }
 
 /**

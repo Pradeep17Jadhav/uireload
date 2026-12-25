@@ -479,6 +479,22 @@ the same eleven roles. Defaults shown for `primary`.
 | `--uir-text-muted`     | Secondary text, placeholders   | `#5c5c66`           |
 | `--uir-text-disabled`  | Disabled text                  | `#a1a1aa`           |
 
+### Charts
+
+The colours of the series in a chart, taken in this order. Neighbours can be told apart with colour blindness, and each
+has a contrast of 3:1 with `--uir-surface-raised`. `createTheme` takes others as `chartColors`, also per scheme.
+
+| Token           | Purpose        | Default              |
+| --------------- | -------------- | -------------------- |
+| `--uir-chart-1` | First series   | `var(--uir-primary)` |
+| `--uir-chart-2` | Second series  | `#e05f1b`            |
+| `--uir-chart-3` | Third series   | `#009f80`            |
+| `--uir-chart-4` | Fourth series  | `#c58200`            |
+| `--uir-chart-5` | Fifth series   | `#e0559a`            |
+| `--uir-chart-6` | Sixth series   | `#00801a`            |
+| `--uir-chart-7` | Seventh series | `#257de0`            |
+| `--uir-chart-8` | Eighth series  | `#dc3c3d`            |
+
 ### Shape
 
 | Token                | Purpose                                                                   | Default                              |

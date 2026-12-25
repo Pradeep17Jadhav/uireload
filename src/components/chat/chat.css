@@ -54,6 +54,8 @@
     /* The component keeps the place itself, and the browser would move it a second time. */
     overflow-anchor: none;
     overscroll-behavior: contain;
+    /* Text for screen readers is placed out of the flow, and without this it would make the page behind scroll. */
+    position: relative;
     scrollbar-gutter: stable;
   }
 

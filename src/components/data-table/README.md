@@ -2,7 +2,7 @@
 
 A table from columns and rows, with sorting, filters, search, groups, editing, selection, pages, and saved views.
 
-A secondary component, built on `Table`, `Checkbox`, `Pagination`, `Select`, `Menu`, `Popover`, `EmptyState`, `Skeleton`, `Loader`, `IconButton`, `Link`, `Button`, `Textbox`, `NumberField`, `DateField` and `Text`.
+A ready-made block, built on `Table`, `Checkbox`, `Pagination`, `Select`, `Menu`, `Popover`, `EmptyState`, `Skeleton`, `Loader`, `IconButton`, `Link`, `Button`, `Textbox`, `NumberField`, `DateField` and `Text`.
 
 ```tsx
 <DataTable

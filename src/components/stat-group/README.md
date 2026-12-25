@@ -2,7 +2,7 @@
 
 A strip of short figures, each with a label: four numbers under a hero, or the totals above a table.
 
-A secondary component: built on `Tile`, `Text`, `TrendValue` and `Skeleton`.
+A ready-made block: built on `Tile`, `Text`, `TrendValue` and `Skeleton`.
 
 ```tsx
 <StatGroup

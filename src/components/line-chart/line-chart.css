@@ -1,0 +1,494 @@
+/*
+ * LineChart, and what all charts share: the axes, the legend, the tooltip and the marks.
+ *
+ * Marks are placed in percentages by the component. Everything here is how they look. A chart runs from left to
+ * right in every language, as its axes do, and the legend goes the way of the page.
+ */
+@layer uireload.components {
+  .uir-chart {
+    color: var(--uir-text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-xs);
+    gap: var(--uir-space-12);
+    inline-size: 100%;
+    line-height: var(--uir-line-height-tight);
+    min-inline-size: 0;
+  }
+
+  /* ---- Colours ----------------------------------------------------------- */
+
+  .uir-chart [data-slot] {
+    --_ink: var(--uir-chart-other, var(--uir-border-strong));
+  }
+
+  .uir-chart [data-slot="1"] {
+    --_ink: var(--uir-chart-1);
+  }
+
+  .uir-chart [data-slot="2"] {
+    --_ink: var(--uir-chart-2);
+  }
+
+  .uir-chart [data-slot="3"] {
+    --_ink: var(--uir-chart-3);
+  }
+
+  .uir-chart [data-slot="4"] {
+    --_ink: var(--uir-chart-4);
+  }
+
+  .uir-chart [data-slot="5"] {
+    --_ink: var(--uir-chart-5);
+  }
+
+  .uir-chart [data-slot="6"] {
+    --_ink: var(--uir-chart-6);
+  }
+
+  .uir-chart [data-slot="7"] {
+    --_ink: var(--uir-chart-7);
+  }
+
+  .uir-chart [data-slot="8"] {
+    --_ink: var(--uir-chart-8);
+  }
+
+  .uir-chart [data-tone] {
+    --_ink: var(--uir-tone);
+  }
+
+  /* ---- Legend ------------------------------------------------------------ */
+
+  .uir-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--uir-space-2) var(--uir-space-4);
+    list-style: none;
+    margin: 0;
+    /* The names line up with the edge of the chart, and their press area goes past it. */
+    margin-inline: calc(-1 * var(--uir-space-8));
+    padding: 0;
+  }
+
+  .uir-chart__legend-item {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-radius: var(--uir-radius-sm);
+    color: var(--uir-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    gap: var(--uir-space-6);
+    min-block-size: max(var(--uir-space-24), var(--uir-touch-row));
+    padding: var(--uir-space-2) var(--uir-space-8);
+    text-align: start;
+  }
+
+  .uir-chart__legend-item[aria-pressed="false"] {
+    text-decoration: line-through;
+  }
+
+  .uir-chart__legend-item[aria-pressed="false"] .uir-chart__mark {
+    opacity: var(--uir-disabled-opacity);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .uir-chart__legend-item:hover {
+      background-color: var(--uir-neutral-wash);
+      color: var(--uir-text);
+    }
+  }
+
+  .uir-chart__mark {
+    background-color: var(--_ink);
+    block-size: var(--uir-space-10);
+    border-radius: var(--uir-radius-2xs);
+    flex: none;
+    inline-size: var(--uir-space-10);
+  }
+
+  .uir-chart__mark[data-shape="line"] {
+    block-size: var(--uir-border-width-heavy);
+    border-radius: var(--uir-radius-pill);
+    inline-size: var(--uir-space-14);
+  }
+
+  .uir-chart__mark[data-shape="dot"] {
+    border-radius: 50%;
+  }
+
+  /* ---- Axes -------------------------------------------------------------- */
+
+  .uir-chart__body {
+    direction: ltr;
+    display: grid;
+    /* Half a label above the highest value. */
+    padding-block-start: var(--uir-space-8);
+    position: relative;
+    grid-template:
+      "left-title left plot right right-title" minmax(0, 1fr)
+      ". . bottom . ." auto
+      ". . bottom-title . ." auto / auto auto minmax(0, 1fr) auto auto;
+    box-sizing: border-box;
+    min-inline-size: 0;
+  }
+
+  .uir-chart__axis {
+    color: var(--uir-chart-label-color, var(--uir-text-muted));
+    display: grid;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .uir-chart__axis[data-side="left"] {
+    grid-area: left;
+    padding-inline-end: var(--uir-space-8);
+    text-align: end;
+  }
+
+  .uir-chart__axis[data-side="right"] {
+    grid-area: right;
+    padding-inline-start: var(--uir-space-8);
+  }
+
+  .uir-chart__axis[data-side="bottom"] {
+    grid-area: bottom;
+    padding-block-start: var(--uir-space-8);
+  }
+
+  /* All in one place of the grid, which is then as wide as the longest, and moved from there. */
+  .uir-chart__tick {
+    align-self: start;
+    grid-area: 1 / 1;
+    position: relative;
+    transform: translateY(-50%);
+    unicode-bidi: plaintext;
+    white-space: nowrap;
+  }
+
+  .uir-chart__axis[data-side="left"] .uir-chart__tick {
+    max-inline-size: var(--uir-chart-label-width, var(--uir-size-2xs));
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .uir-chart__axis[data-side="bottom"] .uir-chart__tick {
+    justify-self: start;
+    transform: translateX(-50%);
+  }
+
+  .uir-chart__axis[data-wrap] .uir-chart__tick {
+    padding-inline: var(--uir-space-2);
+    text-align: center;
+    white-space: normal;
+  }
+
+  .uir-chart__tick[data-edge="start"] {
+    transform: translateX(calc(-1 * var(--uir-space-8)));
+  }
+
+  .uir-chart__axis .uir-chart__tick[data-edge="end"] {
+    transform: translateX(calc(-100% + var(--uir-space-8)));
+  }
+
+  .uir-chart__title {
+    color: var(--uir-chart-label-color, var(--uir-text-muted));
+    font-weight: var(--uir-font-weight-medium);
+    text-align: center;
+  }
+
+  .uir-chart__title[data-side="bottom"] {
+    grid-area: bottom-title;
+    padding-block-start: var(--uir-space-6);
+  }
+
+  .uir-chart__title:is([data-side="left"], [data-side="right"]) {
+    grid-area: left-title;
+    /* Beside the text, which runs upwards. */
+    padding-block: var(--uir-space-8);
+    rotate: 180deg;
+    writing-mode: vertical-rl;
+  }
+
+  .uir-chart__title[data-side="right"] {
+    grid-area: right-title;
+    rotate: none;
+  }
+
+  /* ---- Drawing ----------------------------------------------------------- */
+
+  .uir-chart__plot {
+    border-radius: var(--uir-radius-xs);
+    grid-area: plot;
+    min-inline-size: 0;
+    position: relative;
+    /* A finger that goes along the values reads them, and one that goes up or down scrolls the page. */
+    touch-action: pan-y;
+  }
+
+  .uir-chart__plot:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-chart__svg,
+  .uir-chart__lines {
+    display: block;
+    overflow: visible;
+  }
+
+  .uir-chart__svg {
+    inset: 0;
+    position: absolute;
+  }
+
+  .uir-chart__grid {
+    stroke: var(--uir-chart-grid, var(--uir-border));
+    stroke-width: var(--uir-border-width);
+  }
+
+  .uir-chart__grid [data-zero] {
+    stroke: var(--uir-chart-zero, var(--uir-border-strong));
+  }
+
+  .uir-chart__line {
+    fill: none;
+    stroke: var(--_ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: var(--uir-chart-line-width, var(--uir-stroke-width-thick));
+  }
+
+  .uir-chart__line[data-dashed] {
+    stroke-dasharray: 6 5;
+  }
+
+  .uir-chart__area {
+    fill: var(--_ink);
+    fill-opacity: var(--uir-chart-area-opacity, 0.14);
+  }
+
+  .uir-line-chart .uir-chart__area[data-stacked] {
+    fill-opacity: var(--uir-chart-stacked-opacity, 0.4);
+  }
+
+  .uir-chart__dot {
+    fill: var(--_ink);
+    r: var(--uir-chart-dot-size, var(--uir-space-4));
+    stroke: var(--uir-chart-ring, var(--uir-surface-raised));
+    stroke-width: var(--uir-border-width-medium);
+  }
+
+  .uir-chart__dot[data-active] {
+    r: var(--uir-space-5);
+    stroke-width: var(--uir-border-width-thick);
+  }
+
+  .uir-chart__crosshair {
+    stroke: var(--uir-chart-crosshair, var(--uir-border-strong));
+    stroke-width: var(--uir-border-width);
+  }
+
+  .uir-chart__reference {
+    stroke: var(--uir-chart-reference, var(--uir-text-muted));
+    stroke-dasharray: 6 4;
+    stroke-width: var(--uir-border-width-medium);
+  }
+
+  .uir-chart__reference[data-tone] {
+    stroke: var(--_ink);
+  }
+
+  .uir-chart__reference-label {
+    background-color: var(--uir-chart-ring, var(--uir-surface-raised));
+    border-radius: var(--uir-radius-2xs);
+    color: var(--uir-text-muted);
+    inset-inline-end: 0;
+    padding: var(--uir-space-1) var(--uir-space-4);
+    pointer-events: none;
+    position: absolute;
+    transform: translateY(calc(-100% - var(--uir-space-2)));
+    unicode-bidi: plaintext;
+    white-space: nowrap;
+  }
+
+  .uir-chart__reference-label[data-low] {
+    transform: translateY(var(--uir-space-2));
+  }
+
+  .uir-chart__reference-label[data-horizontal] {
+    inset-block-start: 0;
+    inset-inline-end: auto;
+    transform: translateX(var(--uir-space-2));
+  }
+
+  .uir-chart__reference-label[data-horizontal][data-low] {
+    transform: translateX(calc(-100% - var(--uir-space-2)));
+  }
+
+  .uir-chart__empty {
+    align-items: center;
+    block-size: 100%;
+    border: var(--uir-border-width) dashed var(--uir-border);
+    border-radius: var(--uir-radius-md);
+    box-sizing: border-box;
+    color: var(--uir-text-muted);
+    display: flex;
+    font-size: var(--uir-font-size-sm);
+    justify-content: center;
+    padding: var(--uir-space-16);
+    text-align: center;
+  }
+
+  /* ---- Tooltip ----------------------------------------------------------- */
+
+  .uir-chart__tooltip {
+    background-color: var(--uir-surface-raised);
+    border: var(--uir-border-width) solid var(--uir-border);
+    border-radius: var(--uir-radius-md);
+    box-shadow: var(--uir-shadow-md);
+    box-sizing: border-box;
+    color: var(--uir-text);
+    display: grid;
+    gap: var(--uir-space-4);
+    inline-size: max-content;
+    max-inline-size: min(100%, var(--uir-size-sm));
+    padding: var(--uir-space-8) var(--uir-space-10);
+    pointer-events: none;
+    position: absolute;
+    /* In a place too narrow for either side: along with the pointer, and never past the drawing. */
+    transform: translate(var(--_x), var(--_y));
+    z-index: var(--uir-z-index-tooltip);
+  }
+
+  .uir-chart__tooltip[data-side="right"] {
+    transform: translate(var(--uir-space-12), var(--_y));
+  }
+
+  .uir-chart__tooltip[data-side="left"] {
+    transform: translate(calc(-100% - var(--uir-space-12)), var(--_y));
+  }
+
+  .uir-chart__tooltip-title {
+    font-weight: var(--uir-font-weight-semibold);
+    unicode-bidi: plaintext;
+  }
+
+  .uir-chart__tooltip-row {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-6);
+  }
+
+  .uir-chart__tooltip-label {
+    color: var(--uir-text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .uir-chart__tooltip-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+    margin-inline-start: auto;
+    padding-inline-start: var(--uir-space-8);
+    white-space: nowrap;
+  }
+
+  .uir-chart__tooltip-detail {
+    border-block-start: var(--uir-border-width) solid var(--uir-border);
+    color: var(--uir-text-muted);
+    padding-block-start: var(--uir-space-4);
+  }
+
+  /* ---- Drawing itself in ------------------------------------------------- */
+
+  .uir-chart[data-animate] {
+    --_draw: var(--uir-chart-duration, calc(var(--uir-duration-slow) * 2));
+  }
+
+  .uir-chart[data-animate] .uir-chart__lines {
+    animation: uir-chart-draw var(--_draw) var(--uir-easing-emphasized) backwards;
+  }
+
+  .uir-chart[data-animate] .uir-chart__bars {
+    animation: uir-chart-rise var(--_draw) var(--uir-easing-emphasized) backwards;
+  }
+
+  .uir-chart[data-animate] .uir-chart__dot:not([data-active]) {
+    animation: uir-chart-fade var(--uir-duration-slow) var(--uir-easing) calc(var(--_draw) * 0.7)
+      backwards;
+  }
+
+  @keyframes uir-chart-draw {
+    from {
+      clip-path: inset(-20% 100% -20% -20%);
+    }
+
+    to {
+      clip-path: inset(-20%);
+    }
+  }
+
+  @keyframes uir-chart-rise {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes uir-chart-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-chart[data-animate]
+      :is(.uir-chart__lines, .uir-chart__bars, .uir-chart__dot, .uir-chart__slice) {
+      animation: none;
+    }
+  }
+
+  /* ---- High contrast ------------------------------------------------------ */
+
+  /* The dark colours there are closer to each other, so lines differ in their dashes as well. */
+  [data-uir-scheme="high-contrast"] [data-slot="2"] .uir-chart__line {
+    stroke-dasharray: 8 4;
+  }
+
+  [data-uir-scheme="high-contrast"] [data-slot="3"] .uir-chart__line {
+    stroke-dasharray: 2 4;
+  }
+
+  [data-uir-scheme="high-contrast"] [data-slot="4"] .uir-chart__line {
+    stroke-dasharray: 10 4 2 4;
+  }
+
+  [data-uir-scheme="high-contrast"] .uir-chart__grid {
+    stroke-opacity: var(--uir-opacity-50);
+  }
+
+  [data-uir-scheme="high-contrast"] .uir-chart__area {
+    fill-opacity: 0.14;
+  }
+
+  /* The colours are the content, and forced ones would make every series the same. */
+  @media (forced-colors: active) {
+    .uir-chart__svg,
+    .uir-chart__mark {
+      forced-color-adjust: none;
+    }
+
+    .uir-chart__grid {
+      stroke: GrayText;
+    }
+
+    .uir-chart__tooltip {
+      border-color: CanvasText;
+    }
+  }
+}

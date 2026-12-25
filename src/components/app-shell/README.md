@@ -2,7 +2,7 @@
 
 The frame of an app: a top bar, a sidebar and the page.
 
-A secondary component, built on `Drawer`, `IconButton`, `Link` and `SideNav`.
+A ready-made block, built on `Drawer`, `IconButton`, `Link` and `SideNav`.
 
 ```tsx
 <AppShell

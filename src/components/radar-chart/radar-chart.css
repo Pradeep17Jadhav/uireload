@@ -1,0 +1,77 @@
+/* RadarChart. The legend, the lines and the tooltip are shared by all charts, in `line-chart.css`. */
+@layer uireload.components {
+  /* The names are placed by the shorter side of the box, as the drawing is, with room for them on both sides. */
+  .uir-radar-chart .uir-chart__plot {
+    container-type: size;
+  }
+
+  /* `SIDE` in the component. */
+  .uir-radar-chart .uir-chart__svg {
+    inline-size: calc(100% - 2 * var(--uir-space-48));
+    inset-inline: var(--uir-space-48);
+  }
+
+  .uir-radar-chart .uir-chart__grid {
+    fill: none;
+  }
+
+  .uir-radar-chart__shapes {
+    display: block;
+    overflow: visible;
+  }
+
+  .uir-radar-chart__label {
+    --_unit: min(50cqi - var(--uir-space-48), 50cqb);
+
+    color: var(--uir-chart-label-color, var(--uir-text-muted));
+    inline-size: max-content;
+    inset-block-start: calc(50% + var(--_unit) * var(--_down) * 1.08);
+    inset-inline-start: calc(50% + var(--_unit) * var(--_across) * 1.08);
+    /* As wide as what is left beside the rings, and more for the ones above and below them. */
+    max-inline-size: max(
+      var(--uir-space-40),
+      calc(
+        50cqi - var(--_unit) * max(var(--_across), -1 * var(--_across)) * 1.08 + var(--uir-space-8)
+      )
+    );
+    overflow-wrap: break-word;
+    pointer-events: none;
+    position: absolute;
+    text-align: center;
+    unicode-bidi: plaintext;
+  }
+
+  .uir-radar-chart__label[data-active] {
+    color: var(--uir-text);
+  }
+
+  /* A line of no length with round ends, which stays round and the same size at every width. */
+  .uir-radar-chart__dot {
+    fill: none;
+    stroke: var(--_ink);
+    stroke-linecap: round;
+    stroke-width: var(--uir-radar-chart-dot-size, var(--uir-space-6));
+  }
+
+  .uir-radar-chart__dot[data-active] {
+    stroke-width: var(--uir-space-10);
+  }
+
+  .uir-radar-chart[data-animate] .uir-radar-chart__shape {
+    animation: uir-radar-chart-grow var(--_draw) var(--uir-easing-emphasized) backwards;
+    transform-origin: 50% 50%;
+  }
+
+  @keyframes uir-radar-chart-grow {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-radar-chart[data-animate] .uir-radar-chart__shape {
+      animation: none;
+    }
+  }
+}

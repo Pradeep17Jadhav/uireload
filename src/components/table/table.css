@@ -13,6 +13,8 @@
     box-shadow: var(--uir-shadow-xs);
     max-inline-size: 100%;
     overflow: auto;
+    /* Text for screen readers is placed out of the flow, and without this it would make the page behind scroll. */
+    position: relative;
   }
 
   .uir-table-container:focus-visible {

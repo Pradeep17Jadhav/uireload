@@ -1,0 +1,43 @@
+/* BarChart. The axes, the legend and the tooltip are shared by all charts, in `line-chart.css`. */
+@layer uireload.components {
+  .uir-chart__bar {
+    --_round: var(--uir-chart-bar-radius, var(--uir-radius-xs));
+
+    fill: var(--_ink);
+  }
+
+  /* Round at the end of the value, and square where it stands. */
+  .uir-chart__bar[data-end="top"] {
+    clip-path: inset(0 round var(--_round) var(--_round) 0 0);
+  }
+
+  .uir-chart__bar[data-end="bottom"] {
+    clip-path: inset(0 round 0 0 var(--_round) var(--_round));
+  }
+
+  .uir-chart__bar[data-end="right"] {
+    clip-path: inset(0 round 0 var(--_round) var(--_round) 0);
+  }
+
+  .uir-chart__bar[data-end="left"] {
+    clip-path: inset(0 round var(--_round) 0 0 var(--_round));
+  }
+
+  .uir-chart__band {
+    fill: var(--uir-chart-band, var(--uir-neutral-wash));
+  }
+
+  .uir-bar-chart[data-animate][data-orientation="horizontal"] .uir-chart__bars {
+    animation-name: uir-bar-chart-reach;
+  }
+
+  @keyframes uir-bar-chart-reach {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

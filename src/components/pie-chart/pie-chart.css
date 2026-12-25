@@ -1,0 +1,126 @@
+/* PieChart. The colours, the tooltip and the empty state are shared by all charts, in `line-chart.css`. */
+@layer uireload.components {
+  .uir-pie-chart {
+    align-items: center;
+    flex-flow: row wrap;
+    gap: var(--uir-space-16) var(--uir-space-24);
+  }
+
+  .uir-pie-chart[data-legend="bottom"] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .uir-pie-chart > .uir-chart__empty {
+    block-size: auto;
+    flex: 1;
+    min-block-size: var(--uir-size-2xs);
+  }
+
+  .uir-pie-chart__plot {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    direction: ltr;
+    flex: none;
+    max-inline-size: 100%;
+    position: relative;
+    touch-action: pan-y;
+  }
+
+  .uir-pie-chart__plot:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-chart__slice {
+    fill: var(--_ink);
+    stroke: var(--uir-chart-ring, var(--uir-surface-raised));
+    stroke-linejoin: round;
+    stroke-width: var(--uir-border-width-thick);
+    transition: opacity var(--uir-duration-fast) var(--uir-easing);
+  }
+
+  .uir-chart__slice[data-whole] {
+    stroke: none;
+  }
+
+  .uir-chart__slice[data-dimmed] {
+    opacity: var(--uir-opacity-50);
+  }
+
+  .uir-pie-chart[data-animate] .uir-chart__svg {
+    animation: uir-pie-chart-turn var(--_draw) var(--uir-easing-emphasized) backwards;
+  }
+
+  @keyframes uir-pie-chart-turn {
+    from {
+      opacity: 0;
+      transform: rotate(-40deg) scale(0.92);
+    }
+  }
+
+  .uir-pie-chart__center {
+    align-content: center;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-lg);
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-semibold);
+    /* The square that fits in the hole. */
+    inset: 27%;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    position: absolute;
+    text-align: center;
+  }
+
+  .uir-pie-chart__legend {
+    display: grid;
+    flex: 1 1 var(--uir-size-2xs);
+    font-size: var(--uir-font-size-sm);
+    gap: var(--uir-space-8);
+    list-style: none;
+    margin: 0;
+    max-inline-size: var(--uir-size-sm);
+    min-inline-size: min-content;
+    padding: 0;
+  }
+
+  .uir-pie-chart[data-legend="bottom"] .uir-pie-chart__legend {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--uir-space-6) var(--uir-space-16);
+    justify-content: center;
+    max-inline-size: 100%;
+  }
+
+  .uir-pie-chart__item {
+    align-items: center;
+    display: flex;
+    gap: var(--uir-space-8);
+  }
+
+  .uir-pie-chart__label {
+    color: var(--uir-text-muted);
+  }
+
+  .uir-pie-chart__item[data-active] .uir-pie-chart__label {
+    color: var(--uir-text);
+  }
+
+  .uir-pie-chart__value {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--uir-font-weight-medium);
+    margin-inline-start: auto;
+  }
+
+  .uir-pie-chart[data-legend="bottom"] .uir-pie-chart__value {
+    margin-inline-start: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .uir-pie-chart[data-animate] .uir-chart__svg {
+      animation: none;
+    }
+  }
+}

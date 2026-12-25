@@ -16,7 +16,7 @@ import {
   useTranslator,
 } from "../../internal";
 import type { Tone } from "../../foundations";
-import { linePath, runsOf } from "./path";
+import { linePath, runsOf } from "../../internal/line-path";
 import type { SparklineProps } from "./sparkline.types";
 
 /**
@@ -25,7 +25,7 @@ import type { SparklineProps } from "./sparkline.types";
  * **Use when** a number in a card or a table row needs its recent past beside it.
  *
  * **Use instead:** `ProgressRing` or `BreakdownBar` for parts of a whole. For axes, several lines or
- * exact reading, use a chart library.
+ * exact reading, use `LineChart` or `BarChart`.
  *
  * **Note:** it has no scale, so write the number that matters beside it. Give a `label`: a screen reader
  * hears it with the first, last, lowest and highest value.

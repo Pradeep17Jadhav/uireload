@@ -176,6 +176,19 @@
   --uir-neutral-wash-active: #e0e0e4;
   --uir-neutral-on-wash: #09090b;
 
+  /*
+   * The colours of the series in a chart, taken in this order. Neighbours differ for people with colour blindness
+   * too, and each has a contrast of 3:1 with a raised surface.
+   */
+  --uir-chart-1: var(--uir-primary);
+  --uir-chart-2: #e05f1b;
+  --uir-chart-3: #009f80;
+  --uir-chart-4: #c58200;
+  --uir-chart-5: #e0559a;
+  --uir-chart-6: #00801a;
+  --uir-chart-7: #257de0;
+  --uir-chart-8: #dc3c3d;
+
   /* ---- Shape ----------------------------------------------------------- */
   /*
    * `--uir-shape` is one knob for the whole radius scale: 0 is square, 1 the default, 2 twice
@@ -597,6 +610,15 @@
   --uir-neutral-wash: #27272a;
   --uir-neutral-wash-active: #3f3f46;
   --uir-neutral-on-wash: #fafafa;
+
+  --uir-chart-1: var(--uir-primary);
+  --uir-chart-2: #e76624;
+  --uir-chart-3: #00a888;
+  --uir-chart-4: #d28e05;
+  --uir-chart-5: #e24d8b;
+  --uir-chart-6: #0aac23;
+  --uir-chart-7: #338ced;
+  --uir-chart-8: #eb6263;
 }
 
 /*
@@ -705,6 +727,15 @@
   --uir-neutral-wash: #e5e7eb;
   --uir-neutral-wash-active: #d1d5db;
   --uir-neutral-on-wash: #000000;
+
+  --uir-chart-1: var(--uir-primary);
+  --uir-chart-2: #a33c00;
+  --uir-chart-3: #00665a;
+  --uir-chart-4: #7a5200;
+  --uir-chart-5: #a8005c;
+  --uir-chart-6: #005a00;
+  --uir-chart-7: #004f9e;
+  --uir-chart-8: #b00000;
 
   --uir-focus-ring-width: 3px;
   --uir-shadow-xs: 0 0 transparent;
@@ -869,6 +900,15 @@
     --uir-neutral-wash: #27272a;
     --uir-neutral-wash-active: #3f3f46;
     --uir-neutral-on-wash: #fafafa;
+
+    --uir-chart-1: var(--uir-primary);
+    --uir-chart-2: #e76624;
+    --uir-chart-3: #00a888;
+    --uir-chart-4: #d28e05;
+    --uir-chart-5: #e24d8b;
+    --uir-chart-6: #0aac23;
+    --uir-chart-7: #338ced;
+    --uir-chart-8: #eb6263;
   }
 }
 

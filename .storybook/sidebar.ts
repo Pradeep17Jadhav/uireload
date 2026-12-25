@@ -1,8 +1,10 @@
 import { GROUPS } from "./groups";
 
-const SECTIONS: Record<string, string> = {
-  Components: "components",
-  "Secondary components": "secondary-components",
+/** The sections, by the first part of a story's title. The ids are in the address of every page, so they stay. */
+const SECTIONS: Record<string, { title: string; id: string }> = {
+  Components: { title: "Components", id: "components" },
+  Charts: { title: "Charts", id: "charts" },
+  "Secondary components": { title: "Ready-made blocks", id: "secondary-components" },
 };
 
 export interface Place {
@@ -23,9 +25,12 @@ export function placeOf(title: string | undefined): Place | undefined {
   const [root = "", name, ...rest] = (title ?? "").split("/");
   const section = SECTIONS[root];
   if (section === undefined || name === undefined || rest.length > 0) return undefined;
-  const group = GROUPS.find((item) => item.section === section && item.names.includes(name));
+  const id = `${section.id}-${name.toLowerCase()}`;
+  // Few enough for one list.
+  if (section.id === "charts") return { title: `${section.title}/${name}`, id };
+  const group = GROUPS.find((item) => item.section === section.id && item.names.includes(name));
   return {
-    title: `${root}/${group?.title ?? "Other"}/${name}`,
-    id: `${section}-${name.toLowerCase()}`,
+    title: `${section.title}/${group?.title ?? "Other"}/${name}`,
+    id,
   };
 }

@@ -2,7 +2,7 @@
 
 A note set apart from the text around it: a tip, a warning, something to know first.
 
-A secondary component, built on `Text`.
+A ready-made block, built on `Text`.
 
 ```tsx
 <Callout tone="warning" title="Back up first">

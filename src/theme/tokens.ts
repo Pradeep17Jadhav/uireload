@@ -39,6 +39,16 @@ export interface ThemeTokens {
   textMuted: string;
   textDisabled: string;
 
+  /* ---- Charts ---------------------------------------------------------- */
+  chart1: string;
+  chart2: string;
+  chart3: string;
+  chart4: string;
+  chart5: string;
+  chart6: string;
+  chart7: string;
+  chart8: string;
+
   /* ---- Shape ----------------------------------------------------------- */
   shape: string;
   radiusNone: string;
@@ -272,6 +282,14 @@ export const TOKENS = {
   text: "--uir-text",
   textMuted: "--uir-text-muted",
   textDisabled: "--uir-text-disabled",
+  chart1: "--uir-chart-1",
+  chart2: "--uir-chart-2",
+  chart3: "--uir-chart-3",
+  chart4: "--uir-chart-4",
+  chart5: "--uir-chart-5",
+  chart6: "--uir-chart-6",
+  chart7: "--uir-chart-7",
+  chart8: "--uir-chart-8",
   shape: "--uir-shape",
   radiusNone: "--uir-radius-none",
   radiusSm: "--uir-radius-sm",

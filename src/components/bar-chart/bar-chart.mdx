@@ -1,0 +1,143 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as BarChartStories from "./bar-chart.stories";
+
+<Meta of={BarChartStories} />
+
+# BarChart
+
+```tsx
+import { BarChart } from "uireload/components/bar-chart";
+```
+
+Bars that compare amounts, upright or lying down, side by side or stacked.
+
+## Usage
+
+```tsx
+<BarChart
+  label="Profit by month"
+  labels={["Jan", "Feb", "Mar", "Apr"]}
+  series={[
+    { label: "Profit", values: [420, -130, 260, 510], tone: "success", negativeTone: "danger" },
+  ]}
+/>
+```
+
+- Several series stand side by side, or on top of each other with `stacked`.
+- `orientation="horizontal"` leaves room for long names.
+- `tone` and `negativeTone` of a series colour its values above and below 0.
+- A histogram is a `gap` close to 0, with the ranges as `labels`. Count the values in each range first.
+- `type: "line"` draws a series as a line over the bars. With `axis: "right"` it has a scale of its own, set with `rightAxis`. Readers compare the two all the same, so use it only where they belong together.
+- `references` are dashed lines at a value, and `renderDetail` adds to the tooltip.
+- For a ranking with names and links, use `BarList`.
+
+## Examples
+
+### Default
+
+Several series stand side by side. The names above hide and show theirs.
+
+<Canvas of={BarChartStories.Default} />
+
+### Stacked
+
+`stacked` puts the series on top of each other, so that a bar is their total.
+
+<Canvas of={BarChartStories.Stacked} />
+
+### Profit and loss
+
+`tone` and `negativeTone` colour the values above and below 0.
+
+<Canvas of={BarChartStories.ProfitAndLoss} />
+
+### Horizontal
+
+`orientation="horizontal"` leaves room for long names.
+
+<Canvas of={BarChartStories.Horizontal} />
+
+### Histogram
+
+A small `gap` for a histogram, where the bars are parts of one scale.
+
+<Canvas of={BarChartStories.Histogram} />
+
+### With aLine
+
+`type: "line"` draws a series as a line over the bars, here with its own scale on the right.
+
+<Canvas of={BarChartStories.WithALine} />
+
+### Detail and target
+
+`renderDetail` adds to the tooltip, and `references` draw a line at a value.
+
+<Canvas of={BarChartStories.DetailAndTarget} />
+
+### Empty
+
+Without values.
+
+<Canvas of={BarChartStories.Empty} />
+
+### High contrast
+
+The high contrast scheme.
+
+<Canvas of={BarChartStories.HighContrast} />
+
+## Props
+
+<ArgTypes of={BarChartStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- `ArrowLeft` and `ArrowRight` go from label to label, or `ArrowUp` and `ArrowDown` with `orientation="horizontal"`. `Home` and `End` go to the first and the last, and `Escape` hides the values.
+- Each name in the legend is a button that hides or shows its series.
+
+## Styling
+
+These classes are stable. Those that begin with `.uir-chart` are the same in all charts:
+
+- `.uir-bar-chart`
+- `.uir-chart__legend`
+- `.uir-chart__legend-item`
+- `.uir-chart__mark`
+- `.uir-chart__body`
+- `.uir-chart__title`
+- `.uir-chart__axis`
+- `.uir-chart__tick`
+- `.uir-chart__plot`
+- `.uir-chart__svg`
+- `.uir-chart__grid`
+- `.uir-chart__lines`
+- `.uir-chart__line`
+- `.uir-chart__dot`
+- `.uir-chart__reference`
+- `.uir-chart__reference-label`
+- `.uir-chart__crosshair`
+- `.uir-chart__band`
+- `.uir-chart__bars`
+- `.uir-chart__bar`
+- `.uir-chart__tooltip`
+- `.uir-chart__tooltip-title`
+- `.uir-chart__tooltip-row`
+- `.uir-chart__tooltip-label`
+- `.uir-chart__tooltip-value`
+- `.uir-chart__tooltip-detail`
+- `.uir-chart__empty`
+
+`classNames` has a key for each of these parts: `root`, `legend`, `legend-item`, `title`, `axis`, `plot`, `grid`, `bar`, `line`, `dot`, `reference`, `crosshair`, `tooltip`, `empty`.
+
+State is exposed as `data-active`, `data-animate`, `data-dashed`, `data-edge`, `data-end`, `data-horizontal`, `data-low`, `data-orientation`, `data-shape`, `data-side`, `data-slot`, `data-tone`, `data-wrap`, `data-zero`.
+
+Set these on the component or any ancestor: `--uir-chart-1` to `--uir-chart-8`, `--uir-chart-band`, `--uir-chart-crosshair`, `--uir-chart-duration`, `--uir-chart-grid`, `--uir-chart-label-color`, `--uir-chart-label-width`, `--uir-chart-line-width`, `--uir-chart-reference`, `--uir-chart-ring`, `--uir-chart-zero`, `--uir-chart-bar-radius`, `--uir-chart-dot-size`.
+
+## Accessibility
+
+- The chart is one stop for `Tab`. It is a group named after `label` with a summary of the values, and each value that the arrow keys reach is read out.
+- With `negativeTone`, the colour is not the only sign of a loss: its bar goes the other way from 0.
+- Where every value has to be reachable at once, put a `Table` with the same values beside it.

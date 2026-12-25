@@ -2,7 +2,7 @@
 
 How something works, in numbered cards.
 
-A secondary component: built on `List`, `Tile` and `Text`.
+A ready-made block: built on `List`, `Tile` and `Text`.
 
 ```tsx
 <StepCards

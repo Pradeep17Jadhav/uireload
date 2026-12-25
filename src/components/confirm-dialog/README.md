@@ -2,7 +2,7 @@
 
 A question before a step that matters, with a button to go on and one to go back.
 
-A secondary component, built on `Dialog`, `Button`, `Alert`, `Avatar`, `Text` and `Textbox`.
+A ready-made block, built on `Dialog`, `Button`, `Alert`, `Avatar`, `Text` and `Textbox`.
 
 ```tsx
 <ConfirmDialog

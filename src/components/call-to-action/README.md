@@ -2,7 +2,7 @@
 
 The band that asks for the next step.
 
-A secondary component: built on `Tile` and `SectionHeader`.
+A ready-made block: built on `Tile` and `SectionHeader`.
 
 ```tsx
 <CallToAction

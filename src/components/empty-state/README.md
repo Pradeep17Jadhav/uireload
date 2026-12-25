@@ -2,7 +2,7 @@
 
 What to show where there is nothing yet: what is missing, why, and a way on.
 
-A secondary component, built on `Avatar` and `Text`.
+A ready-made block, built on `Avatar` and `Text`.
 
 ```tsx
 <EmptyState

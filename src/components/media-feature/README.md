@@ -2,7 +2,7 @@
 
 Features with a picture beside the text, from side to side.
 
-A secondary component, built on `CheckList` and `Text`.
+A ready-made block, built on `CheckList` and `Text`.
 
 ```tsx
 <MediaFeature

@@ -2,7 +2,7 @@
 
 One number to drag, type or pick from a few ready values.
 
-A secondary component, built on `Button`, `NumberField` and `Slider`.
+A ready-made block, built on `Button`, `NumberField` and `Slider`.
 
 ```tsx
 <PresetSlider

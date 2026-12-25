@@ -1,0 +1,4 @@
+/* An example in a frame of its own stood on a line of text, whose few pixels under it gave the box a scrollbar. */
+.docs-story iframe {
+  display: block;
+}

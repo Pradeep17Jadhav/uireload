@@ -2,7 +2,7 @@
 
 Events in order, each with a marker, a time and what happened.
 
-A secondary component, built on `Avatar`, `List` and `Text`.
+A ready-made block, built on `Avatar`, `List` and `Text`.
 
 ```tsx
 <Timeline

@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 962 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 1013 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -37,6 +37,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Avatar](#avatar)                           | 16       | 3        | 2     | Yes                | Yes           |
 | [AvatarGroup](#avatar-group)                | 5        | –        | –     | –                  | –             |
 | [Badge](#badge)                             | 7        | –        | –     | –                  | Yes           |
+| [BarChart](#bar-chart)                      | 10       | 2        | –     | –                  | –             |
 | [BarList](#bar-list)                        | 7        | –        | –     | –                  | Yes           |
 | [BottomNav](#bottom-nav)                    | 5        | –        | –     | –                  | Yes           |
 | [Box](#box)                                 | 1        | –        | –     | –                  | –             |
@@ -80,11 +81,14 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [FileUpload](#file-upload)                  | 7        | –        | –     | –                  | Yes           |
 | [FilterBar](#filter-bar)                    | 6        | –        | –     | –                  | Yes           |
 | [FormField, Label, HelperText](#form-field) | 3        | –        | –     | –                  | –             |
+| [GaugeChart](#gauge-chart)                  | 6        | –        | –     | –                  | Yes           |
 | [Grid](#grid)                               | 3        | –        | –     | –                  | –             |
+| [HeatmapChart](#heatmap-chart)              | 6        | 1        | –     | –                  | Yes           |
 | [Icon](#icon)                               | 1        | –        | –     | –                  | –             |
 | [IconButton](#icon-button)                  | 7        | 1        | 1     | Yes                | –             |
 | [ImageViewer](#image-viewer)                | 8        | 5        | 1     | –                  | Yes           |
 | [KeyValueList](#key-value-list)             | 5        | –        | –     | –                  | –             |
+| [LineChart](#line-chart)                    | 10       | 3        | –     | –                  | Yes           |
 | [Link](#link)                               | 11       | 2        | 2     | Yes                | Yes           |
 | [List](#list)                               | 3        | 1        | 1     | –                  | Yes           |
 | [Loader](#loader)                           | 13       | –        | –     | Yes                | Yes           |
@@ -105,14 +109,17 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Pagination](#pagination)                   | 18       | –        | –     | Yes                | Yes           |
 | [PasswordField](#password-field)            | 7        | 2        | –     | –                  | Yes           |
 | [PeriodNavigator](#period-navigator)        | 7        | 3        | –     | –                  | –             |
+| [PieChart](#pie-chart)                      | 7        | 1        | –     | –                  | –             |
 | [Popover](#popover)                         | 11       | 8        | 5     | Yes                | Yes           |
 | [PresetSlider](#preset-slider)              | 4        | 1        | –     | –                  | –             |
 | [PricingCard](#pricing-card)                | 4        | –        | –     | –                  | Yes           |
 | [ProgressRing](#progress-ring)              | 6        | –        | –     | –                  | Yes           |
 | [QRCode](#qr-code)                          | 8        | –        | –     | –                  | –             |
+| [RadarChart](#radar-chart)                  | 5        | 1        | –     | –                  | –             |
 | [RadioGroup](#radio-group)                  | 18       | 13       | 5     | Yes                | Yes           |
 | [Rating](#rating)                           | 6        | 3        | 1     | Yes                | Yes           |
 | [RecordCard](#record-card)                  | 7        | –        | –     | –                  | Yes           |
+| [ScatterChart](#scatter-chart)              | 7        | 1        | –     | –                  | –             |
 | [SearchField](#search-field)                | 6        | 3        | 2     | –                  | Yes           |
 | [SectionHeader](#section-header)            | 5        | –        | –     | –                  | –             |
 | [Select](#select)                           | 18       | 28       | 18    | Yes                | Yes           |
@@ -218,6 +225,17 @@ No test presses keys.
 Roles, keys and known gaps are in its [README](../src/components/badge/README.md).
 
 No test presses keys.
+
+<a id="bar-chart"></a>
+
+### BarChart
+
+Roles, keys and known gaps are in its [README](../src/components/bar-chart/README.md).
+
+Tested with keys:
+
+- goes up and down through lying bars
+- adds the detail of a label to what is read out
 
 <a id="bar-list"></a>
 
@@ -697,6 +715,14 @@ Roles, keys and known gaps are in its [README](../src/components/form-field/READ
 
 No test presses keys.
 
+<a id="gauge-chart"></a>
+
+### GaugeChart
+
+Roles, keys and known gaps are in its [README](../src/components/gauge-chart/README.md).
+
+No test presses keys.
+
 <a id="grid"></a>
 
 ### Grid
@@ -704,6 +730,16 @@ No test presses keys.
 Roles, keys and known gaps are in its [README](../src/components/grid/README.md).
 
 No test presses keys.
+
+<a id="heatmap-chart"></a>
+
+### HeatmapChart
+
+Roles, keys and known gaps are in its [README](../src/components/heatmap-chart/README.md).
+
+Tested with keys:
+
+- goes through the squares in two directions, and stays inside
 
 <a id="icon"></a>
 
@@ -744,6 +780,18 @@ Tested with keys:
 Roles, keys and known gaps are in its [README](../src/components/key-value-list/README.md).
 
 No test presses keys.
+
+<a id="line-chart"></a>
+
+### LineChart
+
+Roles, keys and known gaps are in its [README](../src/components/line-chart/README.md).
+
+Tested with keys:
+
+- goes through the values with the arrow keys and reads them out
+- places dates by the time between them, in the time zone given
+- writes the values of the right axis its own way
 
 <a id="link"></a>
 
@@ -965,6 +1013,16 @@ Tested with keys:
 - knows where the next %s starts and ends
 - goes back to the period of today
 
+<a id="pie-chart"></a>
+
+### PieChart
+
+Roles, keys and known gaps are in its [README](../src/components/pie-chart/README.md).
+
+Tested with keys:
+
+- goes from slice to slice and dims the others
+
 <a id="popover"></a>
 
 ### Popover
@@ -1016,6 +1074,16 @@ Roles, keys and known gaps are in its [README](../src/components/qr-code/README.
 
 No test presses keys.
 
+<a id="radar-chart"></a>
+
+### RadarChart
+
+Roles, keys and known gaps are in its [README](../src/components/radar-chart/README.md).
+
+Tested with keys:
+
+- reads out every score in its name, and one label at a time with the arrow keys
+
 <a id="radio-group"></a>
 
 ### RadioGroup
@@ -1057,6 +1125,16 @@ Tested with keys:
 Roles, keys and known gaps are in its [README](../src/components/record-card/README.md).
 
 No test presses keys.
+
+<a id="scatter-chart"></a>
+
+### ScatterChart
+
+Roles, keys and known gaps are in its [README](../src/components/scatter-chart/README.md).
+
+Tested with keys:
+
+- goes through the points from left to right
 
 <a id="search-field"></a>
 

@@ -149,30 +149,44 @@ Native `Date` and `Intl`, no date library.
 
 ### Display
 
-| Component         | What it is                                                     |
-| ----------------- | -------------------------------------------------------------- |
-| `Text`            | Typography roles, truncation and line clamping.                |
-| `Alert`           | A status message in every tone and variant, dismissible.       |
-| `Avatar`          | An image, initials or icon, with a fallback.                   |
-| `AvatarGroup`     | Overlapping avatars that end in "+3".                          |
-| `Chip`            | A compact label: selectable, removable or clickable.           |
-| `Badge`           | A count or a dot, alone or on a corner.                        |
-| `Divider`         | A horizontal or vertical separator, with an optional label.    |
-| `Skeleton`        | A loading placeholder.                                         |
-| `Spinner`         | An indeterminate progress indicator.                           |
-| `Loader`          | A determinate or indeterminate progress bar.                   |
-| `ProgressRing`    | Progress with a known value, as a ring or a gauge.             |
-| `ExpandableText`  | Long text cut short, with "Show more".                         |
-| `Carousel`        | Slides to swipe or step through.                               |
-| `ImageViewer`     | Pictures that open large, with zoom and turning.               |
-| `QRCode`          | A code to scan, in your colours and with your logo.            |
-| `Countdown`       | The time left, as a clock, words, boxes or a ring.             |
-| `TrendValue`      | How much a number went up or down, with a sign and a colour.   |
-| `Meter`           | Where a value lies on a scale: a bar, a mark or a gauge.       |
-| `Sparkline`       | A tiny line, area or bars, for cards and table cells.          |
-| `CalendarHeatmap` | A square for each day, stronger where there was more.          |
-| `Tile`            | A raised surface for grouping content.                         |
-| `Icon`            | The generic SVG wrapper, and `createIcon` for your own glyphs. |
+| Component        | What it is                                                     |
+| ---------------- | -------------------------------------------------------------- |
+| `Text`           | Typography roles, truncation and line clamping.                |
+| `Alert`          | A status message in every tone and variant, dismissible.       |
+| `Avatar`         | An image, initials or icon, with a fallback.                   |
+| `AvatarGroup`    | Overlapping avatars that end in "+3".                          |
+| `Chip`           | A compact label: selectable, removable or clickable.           |
+| `Badge`          | A count or a dot, alone or on a corner.                        |
+| `Divider`        | A horizontal or vertical separator, with an optional label.    |
+| `Skeleton`       | A loading placeholder.                                         |
+| `Spinner`        | An indeterminate progress indicator.                           |
+| `Loader`         | A determinate or indeterminate progress bar.                   |
+| `ProgressRing`   | Progress with a known value, as a ring or a gauge.             |
+| `ExpandableText` | Long text cut short, with "Show more".                         |
+| `Carousel`       | Slides to swipe or step through.                               |
+| `ImageViewer`    | Pictures that open large, with zoom and turning.               |
+| `QRCode`         | A code to scan, in your colours and with your logo.            |
+| `Countdown`      | The time left, as a clock, words, boxes or a ring.             |
+| `TrendValue`     | How much a number went up or down, with a sign and a colour.   |
+| `Meter`          | Where a value lies on a scale: a bar, a mark or a gauge.       |
+| `Tile`           | A raised surface for grouping content.                         |
+| `Icon`           | The generic SVG wrapper, and `createIcon` for your own glyphs. |
+
+### Charts
+
+SVG, without a chart library. They follow the theme, work with the keyboard and are read out.
+
+| Component         | What it is                                                          |
+| ----------------- | ------------------------------------------------------------------- |
+| `LineChart`       | Lines or filled areas over time, with axes, a legend and a tooltip. |
+| `BarChart`        | Bars side by side, stacked or lying down, with a line over them.    |
+| `PieChart`        | The parts of a whole, as a ring or a circle.                        |
+| `ScatterChart`    | A point for each pair of numbers.                                   |
+| `HeatmapChart`    | A grid of squares, stronger where there is more.                    |
+| `RadarChart`      | Scores on several scales, as one shape.                             |
+| `GaugeChart`      | A dial with zones and a needle.                                     |
+| `Sparkline`       | A tiny line, area or bars, for cards and table cells.               |
+| `CalendarHeatmap` | A square for each day, stronger where there was more.               |
 
 ### Data
 
@@ -207,9 +221,9 @@ Native `Date` and `Intl`, no date library.
 | `Stepper`     | A horizontal or vertical progress sequence.                            |
 | `Accordion`   | Expandable sections, single or multiple open.                          |
 
-### Secondary components
+### Ready-made blocks
 
-Ready-made blocks for showing a kind of content, each built from the components above. Pass data, get the
+Larger parts for showing a kind of content, each built from the components above. Pass data, get the
 layout, the headings and the list semantics.
 
 | Component          | What it is                                                                                                            |

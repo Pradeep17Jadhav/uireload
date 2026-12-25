@@ -292,6 +292,7 @@ export const es: Messages = {
   "commandPalette.choose": "para elegir",
   "commandPalette.goBack": "para volver",
   "commandPalette.actions": "para más opciones de la fila",
+  "chart.role": "Gráfico",
   "sparkline.empty": "Sin valores",
   "sparkline.summary": "de {first} a {last}, mínimo {lowest}, máximo {highest}",
   "errorBoundary.description":

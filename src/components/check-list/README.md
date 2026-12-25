@@ -2,7 +2,7 @@
 
 Ticked lines that say what is included: a plan's contents, or the small print under a button.
 
-A secondary component: built on `List` and `Text`.
+A ready-made block: built on `List` and `Text`.
 
 ```tsx
 <CheckList items={["Unlimited projects", "10 team members", "Version history"]} />

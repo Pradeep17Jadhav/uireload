@@ -2,7 +2,7 @@
 
 The title of a page, with the path to it, its status and its actions.
 
-A secondary component, built on `Breadcrumbs`, `IconButton` and `Text`.
+A ready-made block, built on `Breadcrumbs`, `IconButton` and `Text`.
 
 ```tsx
 <PageHeader

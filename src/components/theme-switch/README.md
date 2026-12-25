@@ -2,7 +2,7 @@
 
 Lets people choose between light, dark and their system's setting.
 
-A secondary component, built on `IconButton`, `Menu`, `ToggleButton` and `ToggleButtonGroup`.
+A ready-made block, built on `IconButton`, `Menu`, `ToggleButton` and `ToggleButtonGroup`.
 
 ```tsx
 <ThemeSwitch />

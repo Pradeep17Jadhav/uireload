@@ -29,7 +29,7 @@ const ROOM_FOR_MONTH = 3;
  *
  * **Use when** the pattern over weeks and months matters: activity, daily profit, habits, attendance.
  *
- * **Use instead:** `Calendar` to pick a day, `Sparkline` for a short trend.
+ * **Use instead:** `Calendar` to pick a day, `HeatmapChart` for weekdays by hour, `Sparkline` for a short trend.
  *
  * **Note:** colour cannot be read exactly, so each value is also shown under the pointer and with the
  * arrow keys.

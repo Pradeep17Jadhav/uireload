@@ -1,6 +1,6 @@
 export interface ComponentGroup {
   title: string;
-  section: "components" | "secondary-components";
+  section: "components" | "charts" | "secondary-components";
   names: readonly string[];
 }
 
@@ -92,8 +92,6 @@ export const GROUPS: readonly ComponentGroup[] = [
       "Countdown",
       "TrendValue",
       "Meter",
-      "Sparkline",
-      "CalendarHeatmap",
       "Tile",
       "Icon",
     ],
@@ -134,29 +132,27 @@ export const GROUPS: readonly ComponentGroup[] = [
     ],
   },
   {
-    title: "Blocks for apps",
-    section: "secondary-components",
+    title: "Charts",
+    section: "charts",
     names: [
-      "AppShell",
-      "PageHeader",
-      "UserMenu",
-      "ThemeSwitch",
-      "NotificationList",
-      "FilterBar",
-      "PeriodNavigator",
-      "SettingRow",
-      "PresetSlider",
-      "Wizard",
-      "ConfirmDialog",
-      "ConfirmPopover",
-      "PasswordField",
-      "CopyButton",
-      "EmptyState",
-      "ErrorBoundary",
+      "LineChart",
+      "BarChart",
+      "PieChart",
+      "ScatterChart",
+      "HeatmapChart",
+      "RadarChart",
+      "GaugeChart",
+      "Sparkline",
+      "CalendarHeatmap",
     ],
   },
   {
-    title: "Blocks for data",
+    title: "Page structure",
+    section: "secondary-components",
+    names: ["AppShell", "PageHeader", "SectionHeader", "TableOfContents", "PageFooter"],
+  },
+  {
+    title: "Data and figures",
     section: "secondary-components",
     names: [
       "DataTable",
@@ -170,20 +166,38 @@ export const GROUPS: readonly ComponentGroup[] = [
     ],
   },
   {
-    title: "Blocks for sites",
+    title: "Filters and steps",
+    section: "secondary-components",
+    names: ["FilterBar", "PeriodNavigator", "PresetSlider", "Wizard"],
+  },
+  {
+    title: "Account and settings",
+    section: "secondary-components",
+    names: ["UserMenu", "ThemeSwitch", "SettingRow", "PasswordField", "CopyButton"],
+  },
+  {
+    title: "Messages and questions",
     section: "secondary-components",
     names: [
-      "SectionHeader",
+      "NotificationList",
+      "Callout",
+      "EmptyState",
+      "ErrorBoundary",
+      "ConfirmDialog",
+      "ConfirmPopover",
+    ],
+  },
+  {
+    title: "Marketing",
+    section: "secondary-components",
+    names: [
       "FeatureList",
       "MediaFeature",
       "StepCards",
       "ActionCard",
       "PricingCard",
       "CheckList",
-      "Callout",
-      "TableOfContents",
       "CallToAction",
-      "PageFooter",
     ],
   },
 ];

@@ -109,7 +109,7 @@ All five are built, and in `CHANGELOG.md`.
 | 57  | `Chat`           | Primary   | Data display | Support, comments and assistants. Staying at the newest message is hard to get right. | Conversation, MessageList |
 | 58  | `ChatComposer`   | Primary   | Input        | The field under it: growing, files, stopping an answer.                               | Sender, PromptInput       |
 | 59  | `CommandPalette` | Primary   | Overlay      | Large apps have more pages than fit in a menu.                                        | Spotlight, cmdk           |
-| 60  | `Sparkline`      | Primary   | Data display | A direction beside a number. Full charts stay with chart libraries.                   | MiniChart                 |
+| 60  | `Sparkline`      | Primary   | Data display | A direction beside a number.                                                          | MiniChart                 |
 | 61  | `ErrorBoundary`  | Secondary | Feedback     | One crash must not take the whole page away.                                          | ErrorFallback             |
 
 ### The fourth round
@@ -145,11 +145,27 @@ These gaps were better fixed in a component that exists. The first two are done 
 | `Combobox`                     | Options under headings.                                                                                                                                            |
 | `Textbox`                      | A count of the letters.                                                                                                                                            |
 
+### The charts
+
+Full charts were turned down at first, because libraries exist for them. An app that is to move to this library
+has 28 charts, and they are of seven kinds. All seven are built as SVG, and in `CHANGELOG.md`. Zooming, panning, maps, live
+streams of data and drawing on a canvas stay out.
+
+| #   | Component      | Kind    | Category | What it is and why                              | Also called |
+| --- | -------------- | ------- | -------- | ----------------------------------------------- | ----------- |
+| 68  | `LineChart`    | Primary | Charts   | Values over time.                               | AreaChart   |
+| 69  | `BarChart`     | Primary | Charts   | Amounts beside each other, and histograms.      | ColumnChart |
+| 70  | `PieChart`     | Primary | Charts   | The parts of a whole.                           | DonutChart  |
+| 71  | `ScatterChart` | Primary | Charts   | Whether one number goes with another.           | –           |
+| 72  | `HeatmapChart` | Primary | Charts   | Weekday by hour. `CalendarHeatmap` is for days. | –           |
+| 73  | `RadarChart`   | Primary | Charts   | A few scores as one picture.                    | SpiderChart |
+| 74  | `GaugeChart`   | Primary | Charts   | A dial with a needle. `Meter` is the small one. | Speedometer |
+
 ## Will not implement
 
 | Name                                                 | Why                                                                                                                                                            |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Full charts, Markdown                                | Large, and libraries exist for both. `Sparkline` shows a direction, and `renderMessage` on `Chat` takes your own Markdown.                                     |
+| Markdown                                             | Large, and libraries exist for it. `renderMessage` on `Chat` takes your own.                                                                                   |
 | Floating Action Button, Speed Dial                   | Tied to one design style. A fixed `IconButton`, with a `Menu` if needed, does the same.                                                                        |
 | Transfer List                                        | Takes a lot of room and works badly on phones. `MultiCombobox` does the job.                                                                                   |
 | Menubar                                              | A desktop-program pattern that is rare on the web. `Navbar` and `Menu` cover most needs.                                                                       |

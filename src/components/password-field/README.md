@@ -2,7 +2,7 @@
 
 A field for a password, with a button to read what was typed.
 
-A secondary component, built on `Textbox`, `Button`, `IconButton`, `CheckList` and `Text`.
+A ready-made block, built on `Textbox`, `Button`, `IconButton`, `CheckList` and `Text`.
 
 ```tsx
 <PasswordField

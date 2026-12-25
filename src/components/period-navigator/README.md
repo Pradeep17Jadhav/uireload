@@ -2,7 +2,7 @@
 
 Goes through days, weeks, months, quarters or years, one at a time.
 
-A secondary component, built on `IconButton`, `Button`, `Text`, `ToggleButtonGroup` and `ToggleButton`.
+A ready-made block, built on `IconButton`, `Button`, `Text`, `ToggleButtonGroup` and `ToggleButton`.
 
 ```tsx
 <PeriodNavigator

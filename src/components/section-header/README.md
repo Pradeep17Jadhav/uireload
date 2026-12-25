@@ -2,7 +2,7 @@
 
 The eyebrow, heading, description and actions that open a section.
 
-A secondary component: built on `Text`.
+A ready-made block: built on `Text`.
 
 ```tsx
 <section aria-labelledby="orders">
