@@ -86,7 +86,7 @@ describe("published content", () => {
         ? `${offenders.length} published mention(s). Run \`npm run build\` after fixing the source.`
         : ""
     ).toEqual([]);
-  });
+  }, 120_000); // Reads every shipped file; the built output is large, so it runs past the 30s default.
 
   it.runIf(HAS_BUILD)("publishes no source map", () => {
     const maps = publishedFiles().filter(

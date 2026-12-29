@@ -399,26 +399,20 @@
     color: var(--uir-textbox-label-color, var(--uir-danger-text));
   }
 
-  /* Outlined floats onto the border; the label's own background cuts the notch. */
+  /*
+   * Outlined floats onto the border. The gap in the border is cut by the legend of `FloatingNotch`, not by
+   * this label's background, so the label paints none unless a consumer asks for one.
+   */
   .uir-textbox[data-variant="outlined"]
     .uir-textbox__control:has(:is(:autofill, :-webkit-autofill))
     .uir-textbox__label,
   .uir-textbox[data-variant="outlined"] .uir-textbox__control:focus-within .uir-textbox__label,
   .uir-textbox[data-variant="outlined"][data-populated] .uir-textbox__label {
-    background-color: var(--uir-textbox-notch-bg, var(--uir-textbox-bg, var(--uir-background)));
-    inset-block-start: calc(var(--uir-control-border-width) * -1);
+    background-color: var(--uir-textbox-notch-bg, transparent);
+    inset-block-start: 0;
     inset-inline-start: calc(var(--_label-inline) - var(--uir-space-5));
     padding-inline: var(--uir-space-5);
     translate: 0 -50%;
-  }
-
-  /* The lower half of the notch lies on the box, which has another colour then. */
-  @media (forced-colors: none) {
-    .uir-textbox[data-variant="outlined"]
-      .uir-textbox__control:has(:is(:autofill, :-webkit-autofill))
-      .uir-textbox__label {
-      background-image: linear-gradient(transparent 50%, var(--_autofill) 50%);
-    }
   }
 
   /* Filled and regular float to the top of the box. */
@@ -612,5 +606,34 @@
     .uir-textbox__control:has(.uir-textbox__input:focus-visible) {
       outline-color: Highlight;
     }
+  }
+
+  /*
+ * Outlined with a label: the outline and the focus halo come from `FloatingNotch`, which reads these
+ * variables, so the box draws neither its own border nor its own halo. A keyboard outline would cross the
+ * gap too, so it is off here as well; the halo takes its place.
+ */
+  .uir-textbox[data-variant="outlined"] .uir-textbox__control[data-floating-notch] {
+    --uir-floating-notch-border: var(--uir-textbox-border);
+    --uir-floating-notch-font-size: var(--uir-control-font-size-xs);
+    --uir-floating-notch-halo: var(
+      --uir-textbox-halo,
+      color-mix(in srgb, var(--uir-textbox-ring) 22%, transparent)
+    );
+    --uir-floating-notch-hover: var(--uir-textbox-border-hover);
+    --uir-floating-notch-inline: var(--_label-inline);
+    --uir-floating-notch-radius: var(--uir-textbox-radius, var(--uir-control-radius));
+    --uir-floating-notch-ring: var(--uir-textbox-ring);
+    border-color: transparent;
+    outline: none;
+  }
+
+  .uir-textbox[data-variant="outlined"]
+    .uir-textbox__control[data-floating-notch]:is(:hover, :focus-within) {
+    border-color: transparent;
+  }
+
+  .uir-textbox[data-variant="outlined"] .uir-textbox__control[data-floating-notch]:focus-within {
+    box-shadow: none;
   }
 }

@@ -224,10 +224,14 @@ to `--uir-control-font-size-xs` and moves onto the top border (`outlined`) or to
 
 ### The notch, and only for `outlined`
 
-`outlined`'s floated label straddles the control's top border, so it paints the border out with its own
-background and a little inline padding: `--uir-textbox-notch-bg`, falling back to `--uir-textbox-bg` and
-then the page background. Set it when the field sits on a raised or tinted surface. `filled` and
-`regular` float inside the box and paint no background.
+`outlined`'s floated label straddles the control's top border. The gap in that border is cut by the legend of
+a decorative fieldset (`FloatingNotch`, in `src/internal`), not painted with a background, so it shows on any
+page or field colour. The focus ring and the halo leave the same gap, and the label stays the accessible name.
+The box draws no border of its own while it has an outlined label. `--uir-textbox-notch-bg` still works, but
+it now only paints behind the label, and is optional. The control carries `data-floating-notch`, `data-notch-raised` and
+`data-notch-inert` (read-only or disabled); the outline and halo are the `uir-floating-notch__outline` and
+`uir-floating-notch__halo` fieldsets. `filled` and `regular` float inside the box and paint
+no background.
 
 ### The label clears a start adornment
 

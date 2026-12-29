@@ -191,6 +191,20 @@ describe("CSS data attributes", () => {
     expect(undocumented.sort()).toEqual([]);
   });
 
+  /*
+   * Tokens that a stylesheet in `src/internal` reads. Only those stylesheets are read, so a token that
+   * nothing in the library reads anywhere is still an orphan.
+   */
+  const SHARED_CSS_READS = readdirSync(join(ROOT, "src/internal"))
+    .filter((file) => file.endsWith(".css"))
+    .flatMap((file) =>
+      [
+        ...strip(readFileSync(join(ROOT, "src/internal", file), "utf8")).matchAll(
+          /var\(\s*(--uir-[a-z0-9-]+)/g
+        ),
+      ].map((match) => match[1] as string)
+    );
+
   it("consumes every component-local token its stylesheet declares", () => {
     /*
      * The bug this exists to prevent: `Popover` declared `--uir-popover-border` in each of its four
@@ -213,9 +227,12 @@ describe("CSS data attributes", () => {
       const declared = new Set(
         [...css.matchAll(/^\s*(--uir-[a-z0-9-]+)\s*:/gm)].map((match) => match[1] as string)
       );
-      const consumed = new Set(
-        [...css.matchAll(/var\(\s*(--uir-[a-z0-9-]+)/g)].map((match) => match[1] as string)
-      );
+      // A component may hand a token to a shared stylesheet in `src/internal` (the outline of a floating
+      // label, `floating-notch.css`), which then reads it. That read counts as a consumer.
+      const consumed = new Set([
+        ...[...css.matchAll(/var\(\s*(--uir-[a-z0-9-]+)/g)].map((match) => match[1] as string),
+        ...SHARED_CSS_READS,
+      ]);
 
       for (const token of declared) {
         if (!consumed.has(token)) orphans.push(`${dir}.css: ${token}`);

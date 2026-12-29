@@ -7,6 +7,17 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- A floating label no longer runs its border through the label, in `Select`, the outlined `Textbox` and `Combobox`.
+  The gap is cut by the legend of a decorative fieldset (a shared internal piece), not painted with a background, so
+  it shows on any page or field colour. The focus ring and halo leave the same gap. `--uir-select-notch-bg`,
+  `--uir-textbox-notch-bg` and `--uir-combobox-notch-bg` still work, but now only paint behind the label.
+- The `Select` and `Textbox` gap is now the label's own box, so a long label truncates in step with the gap.
+- On iPhone Safari, the option lists of `Combobox`, `MultiCombobox`, `CommandPalette` and `MentionField` can be
+  scrolled by touch. They cancelled `pointerdown`, which also cancelled the touch that started a scroll; they now
+  cancel `mousedown`, so a tap still reaches the option and the focus stays in the field.
+
 ## [0.10.0] - 2026-12-25
 
 0.10.0 brings charts, and makes every component work with a finger as well as with a mouse. The library now has 128

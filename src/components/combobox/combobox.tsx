@@ -24,6 +24,7 @@ import {
   composeHandlers,
   composeRefs,
   cx,
+  FloatingNotch,
   partProps,
   useControllableState,
   useDefaultProps,
@@ -395,6 +396,12 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
   /** Open is what the user asked for. An empty list with nothing to say stays out of sight meanwhile. */
   const shown = open && (filtered.length > 0 || isRenderable(emptyText));
 
+  /*
+   * The outline of a floating label is drawn by `FloatingNotch`, so the gap shows on any page; see
+   * floating-notch.tsx. The control's own border is then transparent (combobox.css).
+   */
+  const floatingNotch = floatingLabel && isRenderable(label);
+
   const labelElement = isRenderable(label) ? (
     <label
       {...partProps("label", "uir-combobox__label", classNames, slotProps)}
@@ -433,7 +440,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
         data-active={isActive ? "" : undefined}
         data-selected={selected ? "" : undefined}
         data-disabled={optionDisabled ? "" : undefined}
-        onPointerDown={(event) => event.preventDefault()}
+        onMouseDown={(event) => event.preventDefault()}
         onPointerMove={() => {
           if (!optionDisabled && active !== index) setActive(index);
         }}
@@ -483,6 +490,9 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
 
       <div
         {...partProps("control", "uir-combobox__control", classNames, slotProps)}
+        data-floating-notch={floatingNotch ? "" : undefined}
+        data-notch-raised={floatingNotch && (open || inputValue !== "") ? "" : undefined}
+        data-notch-inert={floatingNotch && (disabled || readOnly) ? "" : undefined}
         ref={controlRef}
         onPointerDown={(event) => {
           // A press on the box's padding focuses the input rather than nothing.
@@ -493,6 +503,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
         }}
       >
         {floatingLabel ? labelElement : null}
+        {floatingNotch ? <FloatingNotch label={label} required={required} /> : null}
         {isRenderable(startAdornment) ? (
           <span className="uir-combobox__adornment" aria-hidden="true">
             {startAdornment}
@@ -547,7 +558,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
             className="uir-combobox__clear"
             aria-label={t("combobox.clear")}
             tabIndex={-1}
-            onPointerDown={(event) => event.preventDefault()}
+            onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
               commit(null);
               inputRef.current?.focus();
@@ -566,7 +577,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
           aria-controls={open ? listboxId : undefined}
           tabIndex={-1}
           disabled={disabled || readOnly}
-          onPointerDown={(event) => event.preventDefault()}
+          onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
             if (open) closeList();
             else openList();

@@ -20,6 +20,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import {
   composeHandlers,
+  FloatingNotch,
   useSafeId,
   cx,
   isRenderable,
@@ -834,7 +835,16 @@ export function Select(inProps: SelectProps) {
         focus on the listbox from the start; that is the other valid pattern and it would need the
         text input this component does not have.
       */}
-      <span className="uir-select__field">
+      <span
+        className="uir-select__field"
+        data-floating-notch={floatingLabel && hasLabel ? "" : undefined}
+        data-notch-raised={floatingLabel && (open || !isEmpty) ? "" : undefined}
+        data-notch-disabled={floatingLabel && disabled ? "" : undefined}
+        data-notch-inert={floatingLabel && disabled ? "" : undefined}
+        data-notch-plain={
+          floatingLabel && (variant === "ghost" || variant === "solid") ? "" : undefined
+        }
+      >
         {floatingLabel ? labelElement : null}
         <button
           {...rest}
@@ -904,6 +914,10 @@ export function Select(inProps: SelectProps) {
             </svg>
           </button>
         ) : null}
+        {/*
+          The outline and focus halo of a floating label; see `FloatingNotch`. The label stays the accessible name.
+        */}
+        {floatingLabel && hasLabel ? <FloatingNotch label={label} required={required} /> : null}
       </span>
       {sayRequired ? (
         <span id={requiredId} hidden>

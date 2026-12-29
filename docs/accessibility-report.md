@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 1013 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 1014 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -122,7 +122,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [ScatterChart](#scatter-chart)              | 7        | 1        | –     | –                  | –             |
 | [SearchField](#search-field)                | 6        | 3        | 2     | –                  | Yes           |
 | [SectionHeader](#section-header)            | 5        | –        | –     | –                  | –             |
-| [Select](#select)                           | 18       | 28       | 18    | Yes                | Yes           |
+| [Select](#select)                           | 19       | 28       | 18    | Yes                | Yes           |
 | [SettingRow](#setting-row)                  | 5        | –        | –     | –                  | –             |
 | [SideNav](#side-nav)                        | 6        | 1        | –     | –                  | Yes           |
 | [Skeleton](#skeleton)                       | 12       | –        | –     | Yes                | Yes           |

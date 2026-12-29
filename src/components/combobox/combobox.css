@@ -417,21 +417,12 @@
     .uir-combobox__label,
   .uir-combobox[data-floating-label][data-raised] .uir-combobox__label,
   .uir-combobox[data-floating-label] .uir-combobox__control:focus-within .uir-combobox__label {
-    background-color: var(--uir-combobox-notch-bg, var(--uir-surface-raised));
+    background-color: var(--uir-combobox-notch-bg, transparent);
     font-size: var(--uir-control-font-size-xs);
     font-weight: var(--uir-font-weight-medium);
     inset-block-start: 0;
     inset-inline-start: calc(var(--_label-inline) - var(--uir-space-5));
     padding-inline: var(--uir-space-5);
-  }
-
-  /* The lower half of the notch lies on the box, which has another colour then. */
-  @media (forced-colors: none) {
-    .uir-combobox[data-floating-label]
-      .uir-combobox__control:has(:is(:autofill, :-webkit-autofill))
-      .uir-combobox__label {
-      background-image: linear-gradient(transparent 50%, var(--_autofill) 50%);
-    }
   }
 
   .uir-combobox[data-floating-label][data-invalid] .uir-combobox__label {
@@ -447,5 +438,41 @@
 
   .uir-combobox[data-floating-label] .uir-combobox__control {
     position: relative;
+  }
+  /*
+   * Floating label: the outline and the focus halo come from `FloatingNotch`, which reads these variables, so
+   * the control draws neither its own border nor its own halo or keyboard outline. The halo takes their place.
+   */
+  .uir-combobox[data-floating-label] .uir-combobox__control[data-floating-notch] {
+    --uir-floating-notch-border: var(
+      --uir-combobox-border,
+      color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+    );
+    --uir-floating-notch-font-size: var(--uir-control-font-size-xs);
+    --uir-floating-notch-hover: var(
+      --uir-combobox-border-hover,
+      color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
+    );
+    --uir-floating-notch-inline: var(--_label-inline);
+    --uir-floating-notch-radius: var(--uir-combobox-radius, var(--uir-control-radius));
+    --uir-floating-notch-ring: var(--uir-combobox-ring, var(--uir-focus-ring-color));
+    border-color: transparent;
+    outline: none;
+  }
+
+  .uir-combobox[data-floating-label][data-invalid] .uir-combobox__control[data-floating-notch] {
+    --uir-floating-notch-border: var(--uir-danger);
+    --uir-floating-notch-hover: var(--uir-danger);
+    --uir-floating-notch-ring: var(--uir-danger);
+  }
+
+  .uir-combobox[data-floating-label][data-status] .uir-combobox__control[data-floating-notch] {
+    --uir-floating-notch-border: var(--_status);
+    --uir-floating-notch-hover: var(--_status);
+    --uir-floating-notch-ring: var(--_status);
+  }
+
+  .uir-combobox[data-floating-label] .uir-combobox__control[data-floating-notch]:focus-within {
+    box-shadow: none;
   }
 }

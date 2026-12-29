@@ -116,6 +116,8 @@ function main() {
   const sources = [
     join(SRC, "theme", "tokens.css"),
     join(SRC, "index.css"),
+    // Shared by several components (the outline of a floating label), so it is not a component's own.
+    join(SRC, "internal", "floating-notch.css"),
     ...componentCss,
   ].filter(existsSync);
 

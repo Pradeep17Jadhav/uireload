@@ -195,12 +195,18 @@ describe("the suppressed input ring", () => {
     );
   });
 
-  it("is the only outline suppression in the component", () => {
+  it("is the only outline suppression in the component, bar the notched outline's", () => {
     // `outline: none` anywhere else would be a bare removal with no replacement, which is
     // the accessibility failure this library does not ship.
+    //
+    // The one other is the outlined variant with a floating label. There the keyboard outline would
+    // be drawn across the label's gap, so it is off, and the focus halo of `FloatingNotch` takes its
+    // place: the same focus indication, drawn so that it leaves the gap. See
+    // `.uir-textbox[data-variant="outlined"] .uir-textbox__control[data-floating-notch]`.
     const suppressions = [...css.matchAll(/outline:\s*none/g)];
 
-    expect(suppressions).toHaveLength(1);
+    expect(suppressions).toHaveLength(2);
+    expect(css).toMatch(/\[data-floating-notch\]\s*\{[^}]*outline:\s*none/);
   });
 
   it("still focuses visibly: the gate cannot resolve to neither ring", () => {

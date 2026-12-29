@@ -666,7 +666,8 @@
 
   .uir-select[data-floating-label][data-raised] .uir-select__label,
   .uir-select[data-floating-label] .uir-select__field:focus-within .uir-select__label {
-    background-color: var(--uir-select-notch-bg, var(--uir-surface-raised));
+    /* Transparent by default: the gap is cut by the legend of `FloatingNotch`, so no colour is painted behind it. */
+    background-color: var(--uir-select-notch-bg, transparent);
     font-size: var(--uir-control-font-size-xs);
     font-weight: var(--uir-font-weight-medium);
     inset-block-start: 0;
@@ -687,5 +688,30 @@
 
   .uir-select[data-floating-label] .uir-select__field {
     position: relative;
+  }
+
+  /*
+   * The outline and the focus halo come from `FloatingNotch` (src/internal/floating-notch.css), which reads
+   * these variables. While the label floats, the trigger draws neither its border nor its ring, so the
+   * outline is the only one, and the gap cut in it stays clean whatever is behind the field.
+   */
+  .uir-select[data-floating-label] .uir-select__field {
+    --uir-floating-notch-border: var(--uir-select-border);
+    --uir-floating-notch-hover: var(--uir-select-border-hover);
+    --uir-floating-notch-inline: var(--_label-inline);
+    --uir-floating-notch-radius: var(--uir-select-radius, var(--uir-control-radius));
+    --uir-floating-notch-ring: var(--uir-select-ring);
+  }
+
+  .uir-select[data-floating-label] .uir-select__trigger,
+  .uir-select[data-floating-label]
+    .uir-select__trigger:is(:hover, [aria-expanded="true"], :focus-visible),
+  .uir-select[data-floating-label]
+    .uir-select__validity:focus
+    ~ .uir-select__field
+    .uir-select__trigger {
+    border-color: transparent;
+    box-shadow: none;
+    outline: none;
   }
 }

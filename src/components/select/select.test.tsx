@@ -1085,6 +1085,22 @@ describe("Select: focus and the floating label", () => {
     expect(root).toHaveAttribute("data-raised");
   });
 
+  it("cuts the floating label's gap with a hidden legend, and keeps the label as the name", () => {
+    const { container, getByRole } = render(
+      <Select floatingLabel label="Category" required options={OPTIONS} value="" />
+    );
+    const notch = container.querySelector(".uir-floating-notch__outline");
+    const halo = container.querySelector(".uir-floating-notch__halo");
+    expect(notch?.tagName).toBe("FIELDSET");
+    expect(halo?.tagName).toBe("FIELDSET");
+    for (const decor of [notch, halo]) {
+      expect(decor).toHaveAttribute("aria-hidden", "true");
+      expect(decor?.querySelector("legend")).toHaveTextContent("Category *");
+    }
+    // The visible label stays the one accessible name of the trigger.
+    expect(getByRole("button", { name: /Category/ })).toBeInTheDocument();
+  });
+
   it("reserves the helper row, so a message does not push the form down", () => {
     const { container, rerender } = render(
       <Select label="Pick" options={OPTIONS} reserveHelperSpace />

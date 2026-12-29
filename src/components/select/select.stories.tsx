@@ -499,3 +499,37 @@ export const FloatingLabel: Story = {
     </div>
   ),
 };
+
+/** Every state of a floating label, with its outline. The gap is the same in each, on any page colour. */
+export const FloatingLabelStates: Story = {
+  render: () => {
+    const options = [
+      { value: "asha", label: "Asha Rao" },
+      { value: "victor", label: "Victor Silva" },
+    ];
+    const cell = (title: string, props: Partial<SingleSelectProps>) => (
+      <div style={{ display: "grid", gap: "0.25rem" }}>
+        <span style={{ fontSize: "0.75rem" }}>{title}</span>
+        <SingleSelect fullWidth floatingLabel label="Reviewer" options={options} {...props} />
+      </div>
+    );
+    return (
+      <div
+        style={{
+          display: "grid",
+          gap: "1.25rem",
+          gridTemplateColumns: "repeat(auto-fill, minmax(14rem, 1fr))",
+        }}
+      >
+        {cell("Rest, small", { size: "sm" })}
+        {cell("Rest, medium", {})}
+        {cell("Rest, large", { size: "lg" })}
+        {cell("Value", { defaultValue: "victor" })}
+        {cell("Invalid", { invalid: true, defaultValue: "victor" })}
+        {cell("Disabled", { disabled: true, defaultValue: "victor" })}
+        {cell("Ghost", { variant: "ghost" })}
+        {cell("Required", { required: true })}
+      </div>
+    );
+  },
+};

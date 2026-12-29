@@ -54,6 +54,13 @@ the selection; `Home` / `End` move to the first and last option; and typing sele
 | `ref`                             | `Ref<HTMLButtonElement>`                    | —                    | The trigger.                                                                                                     |
 | `messages`                        | `Messages`                                  | —                    | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.            |
 
+**Floating label gap.** With `floatingLabel`, the gap in the border around the label is cut by a hidden
+legend inside a decorative `fieldset`, not painted with a solid background. The gap therefore works on any
+page or field colour. The focus ring and the open shadow leave the same gap. The label stays the accessible
+name; the `fieldset` is `aria-hidden`. `--uir-select-notch-bg` now only paints behind the label and is
+optional. The field carries `data-floating-notch`, `data-notch-raised`, `data-notch-inert`, `data-notch-disabled` and
+`data-notch-plain`; the outline and halo are the `uir-floating-notch__outline` and `uir-floating-notch__halo` fieldsets.
+
 **There is no `closeOnEscape` prop.** It is typed as `closeOnEscape?: never` so that passing it is a
 type error rather than a silently ignored prop. A listbox that cannot be dismissed with Escape
 strands a keyboard user inside it, and UI5 documents Escape as "Closes the drop-down without

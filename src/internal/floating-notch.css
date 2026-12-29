@@ -1,0 +1,149 @@
+/*
+ * The outline of a field with a floating label. Used by `FloatingNotch` (src/internal/floating-notch.tsx).
+ *
+ * This stylesheet is bundled with the components by scripts/bundle-css.mjs. It is not a component: it
+ * has no class of its own, and every rule reads the host's state and variables. The host is the element
+ * that holds the field's box, marked with `data-floating-notch`. The host sets, on itself:
+ *
+ *   data-notch-raised     the label floats (the gap opens)
+ *   data-notch-inert      disabled or read-only: no focus ring, no hover colour
+ *   data-notch-disabled   disabled: dimmed
+ *   data-notch-plain      ghost and solid fields: no outline at rest
+ *
+ *   --uir-floating-notch-border   the outline at rest          (defaults to --uir-border-strong)
+ *   --uir-floating-notch-hover    the outline on hover          (defaults to the rest colour)
+ *   --uir-floating-notch-ring     the outline with focus or open (defaults to the focus ring colour)
+ *   --uir-floating-notch-halo     the soft ring around the box   (defaults to the ring colour at 22%)
+ *   --uir-floating-notch-inline   where the label starts, from the box's inline start
+ *   --uir-floating-notch-radius   the box's corner radius
+ *   --uir-floating-notch-font-size the floated label's size
+ *
+ * The outline is drawn from the box's top edge down, so the host must be `position: relative`. The
+ * fieldset starts half a legend line above the box, because a fieldset's top border runs through the
+ * middle of its legend.
+ */
+
+@layer uireload.components {
+  [data-floating-notch] {
+    position: relative;
+  }
+
+  .uir-floating-notch {
+    --_lift: calc(
+      var(--uir-floating-notch-font-size, var(--uir-control-font-size-xs)) *
+        var(--uir-line-height-tight) / 2
+    );
+
+    box-sizing: border-box;
+    display: block;
+    inset-block-end: 0;
+    inset-block-start: calc(var(--_lift) * -1);
+    inset-inline: 0;
+    margin: 0;
+    min-inline-size: 0;
+    padding: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .uir-floating-notch__outline {
+    border: var(--uir-control-border-width) solid
+      var(--uir-floating-notch-border, var(--uir-border-strong));
+    border-radius: var(--uir-floating-notch-radius, var(--uir-control-radius));
+  }
+
+  /* The halo sits outside the box, so it is as wide as the focus halo, and is drawn only while focused. */
+  .uir-floating-notch__halo {
+    border: var(--uir-focus-halo-width) solid
+      var(
+        --uir-floating-notch-halo,
+        color-mix(
+          in srgb,
+          var(--uir-floating-notch-ring, var(--uir-focus-ring-color)) 22%,
+          transparent
+        )
+      );
+    border-radius: calc(
+      var(--uir-floating-notch-radius, var(--uir-control-radius)) + var(--uir-focus-halo-width)
+    );
+    display: none;
+    inset-block-end: calc(var(--uir-focus-halo-width) * -1);
+    inset-block-start: calc(var(--_lift) * -1 - var(--uir-focus-halo-width));
+    inset-inline: calc(var(--uir-focus-halo-width) * -1);
+  }
+
+  /* Each legend is the label's own box, so the gap is as wide as the label, with the same padding. */
+  .uir-floating-notch > legend {
+    box-sizing: border-box;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-floating-notch-font-size, var(--uir-control-font-size-xs));
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+    /* The fieldset's own border sits between its edge and its legend, so it is taken off the margin. */
+    margin-inline-start: calc(
+      var(--uir-floating-notch-inline, var(--uir-space-5)) - var(--uir-space-5) -
+        var(--uir-control-border-width)
+    );
+    /* At rest the legend keeps its line, so the outline does not move, but it has no width to cut. */
+    max-inline-size: 0;
+    overflow: hidden;
+    padding-inline: 0;
+    text-overflow: ellipsis;
+    visibility: hidden;
+    white-space: nowrap;
+  }
+
+  .uir-floating-notch__halo > legend {
+    /* The halo is outside the box by its own width, and its border is that width, so they cancel out. */
+    margin-inline-start: calc(
+      var(--uir-floating-notch-inline, var(--uir-space-5)) - var(--uir-space-5)
+    );
+  }
+
+  /* The gap opens only while the label floats, as the label does. */
+  [data-floating-notch][data-notch-raised] > .uir-floating-notch > legend,
+  [data-floating-notch]:focus-within > .uir-floating-notch > legend {
+    max-inline-size: calc(
+      100% - var(--uir-floating-notch-inline, var(--uir-space-5)) - var(--uir-space-32)
+    );
+    padding-inline: var(--uir-space-5);
+  }
+
+  /* Focus, from the keyboard or a pointer, and open: the halo shows and the outline takes the ring colour. */
+  [data-floating-notch]:not([data-notch-inert]):is(
+      :has(:focus-visible),
+      :has([aria-expanded="true"])
+    )
+    > .uir-floating-notch__halo {
+    display: block;
+  }
+
+  [data-floating-notch]:not([data-notch-inert]):is(
+      :has(:focus-visible),
+      :has([aria-expanded="true"])
+    )
+    > .uir-floating-notch__outline {
+    border-color: var(--uir-floating-notch-ring, var(--uir-focus-ring-color));
+  }
+
+  /* Ghost and solid fields draw no outline at rest, as they draw no border. */
+  [data-floating-notch][data-notch-plain] > .uir-floating-notch__outline {
+    border-color: transparent;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-floating-notch]:hover:not([data-notch-inert], [data-notch-plain]):not(
+        :has(:focus-visible, [aria-expanded="true"])
+      )
+      > .uir-floating-notch__outline {
+      border-color: var(
+        --uir-floating-notch-hover,
+        var(--uir-floating-notch-border, var(--uir-border-strong))
+      );
+    }
+  }
+
+  [data-floating-notch][data-notch-disabled] > .uir-floating-notch {
+    opacity: var(--uir-disabled-opacity);
+  }
+}

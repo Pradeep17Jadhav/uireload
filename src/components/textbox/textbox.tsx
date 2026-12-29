@@ -15,6 +15,7 @@ import { forwardRef, useCallback, useEffect, useRef, type ChangeEvent } from "re
 import { announce } from "../../announce";
 import {
   composeHandlers,
+  FloatingNotch,
   useSafeId,
   cx,
   partProps,
@@ -368,6 +369,12 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     </label>
   ) : null;
 
+  /*
+   * The outlined variant's outline is drawn by `FloatingNotch`, so that the label's gap shows on any page;
+   * see floating-notch.tsx. The border of the box itself is then transparent (textbox.css).
+   */
+  const notched = variant === "outlined" && hasLabel;
+
   const helperNode = hasHelper ? (
     <div {...partProps("helper", "uir-textbox__helper", classNames, slotProps)} id={helperId}>
       {helper}
@@ -422,7 +429,12 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
       */}
       {integrated ? null : labelNode}
 
-      <div {...partProps("control", "uir-textbox__control", classNames, slotProps)}>
+      <div
+        {...partProps("control", "uir-textbox__control", classNames, slotProps)}
+        data-floating-notch={notched ? "" : undefined}
+        data-notch-raised={notched && populated ? "" : undefined}
+        data-notch-inert={notched && (disabled || readOnly) ? "" : undefined}
+      >
         {/*
           The integrated variants put the label *inside* the control, where the stylesheet positions it
           absolutely — resting where a placeholder would sit, and floating over the top edge once focused
@@ -430,6 +442,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
           there is nothing for a consumer's `querySelector("label")` to find twice.
         */}
         {integrated ? labelNode : null}
+        {notched ? <FloatingNotch label={label} required={required} /> : null}
 
         {isRenderable(startAction) ? (
           <span className="uir-textbox__action uir-textbox__action--start">{startAction}</span>

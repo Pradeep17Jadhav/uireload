@@ -283,3 +283,30 @@ describe("Combobox: results from a server", () => {
     expect(renderOption).toHaveBeenCalled();
   });
 });
+
+describe("Combobox: floating-label notch", () => {
+  it("cuts the outline's gap with a hidden legend, and keeps the label as the name", () => {
+    const { container, getByRole } = render(
+      <Combobox id="f" label="Fruit" required floatingLabel options={FRUIT} />
+    );
+    const outline = container.querySelector(".uir-floating-notch__outline");
+    expect(outline?.tagName).toBe("FIELDSET");
+    expect(outline).toHaveAttribute("aria-hidden", "true");
+    expect(outline?.querySelector("legend")).toHaveTextContent("Fruit *");
+    expect(container.querySelector(".uir-floating-notch__halo")?.tagName).toBe("FIELDSET");
+    expect(getByRole("combobox", { name: /Fruit/ })).toBeInTheDocument();
+  });
+
+  it("opens the gap while the list is open, and draws no notch without a floating label", () => {
+    const { container, getByRole } = render(
+      <Combobox id="f" label="Fruit" floatingLabel options={FRUIT} />
+    );
+    const input = getByRole("combobox", { name: /Fruit/ });
+    fireEvent.focus(input);
+    fireEvent.click(input);
+    expect(container.querySelector("[data-floating-notch]")).toHaveAttribute("data-notch-raised");
+
+    const plain = render(<Combobox id="g" label="Fruit" options={FRUIT} />);
+    expect(plain.container.querySelector(".uir-floating-notch")).toBeNull();
+  });
+});

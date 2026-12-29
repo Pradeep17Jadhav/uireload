@@ -66,6 +66,14 @@ is composed from `Popover`, non-modal and without autofocus. Provenance is recor
 Other input attributes (`placeholder`, `autoFocus`, `on*`) go to the `<input>`. `name` and `form` go to a hidden input, which
 submits the chosen option's key (from `getOptionKey`), or with `allowCustomValue` the text as typed.
 
+## Floating label
+
+With `floatingLabel`, the outline's gap around the label is cut by a hidden legend (`FloatingNotch`, in
+`src/internal`), so it shows on any page or field colour, the same as `Select` and an outlined `Textbox`. The
+focus ring and halo leave the gap too. `--uir-combobox-notch-bg` now only paints behind the label, and is
+optional. The control carries `data-floating-notch`, `data-notch-raised` and `data-notch-inert`; the outline and halo are
+the `uir-floating-notch__outline` and `uir-floating-notch__halo` fieldsets.
+
 ## Keyboard
 
 | Key                | Action                                                       |

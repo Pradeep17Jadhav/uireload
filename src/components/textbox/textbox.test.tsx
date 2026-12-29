@@ -1023,3 +1023,39 @@ describe("Textbox: clearable", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 });
+
+describe("Textbox: outlined notch", () => {
+  it("cuts the outline's gap with a hidden legend, and keeps the label as the name", () => {
+    const { container } = render(<Textbox variant="outlined" label="Reviewer" required />);
+    const outline = container.querySelector(".uir-floating-notch__outline");
+    const halo = container.querySelector(".uir-floating-notch__halo");
+    expect(outline?.tagName).toBe("FIELDSET");
+    expect(halo?.tagName).toBe("FIELDSET");
+    for (const decor of [outline, halo]) {
+      expect(decor).toHaveAttribute("aria-hidden", "true");
+      expect(decor?.querySelector("legend")).toHaveTextContent("Reviewer *");
+    }
+    expect(container.querySelector("[data-floating-notch]")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: /Reviewer/ })).toBeInTheDocument();
+  });
+
+  it("marks a read-only box as inert, and an outlined box with a value as raised", () => {
+    const { container, rerender } = render(
+      <Textbox variant="outlined" label="Code" readOnly value="A1" onValueChange={() => {}} />
+    );
+    const control = container.querySelector("[data-floating-notch]");
+    expect(control).toHaveAttribute("data-notch-inert");
+    expect(control).toHaveAttribute("data-notch-raised");
+    rerender(<Textbox variant="outlined" label="Code" value="" onValueChange={() => {}} />);
+    expect(container.querySelector("[data-floating-notch]")).not.toHaveAttribute(
+      "data-notch-raised"
+    );
+  });
+
+  it("draws no notch for the other variants, or without a label", () => {
+    const { container } = render(<Textbox variant="filled" label="Name" />);
+    expect(container.querySelector(".uir-floating-notch")).toBeNull();
+    const bare = render(<Textbox variant="outlined" />);
+    expect(bare.container.querySelector(".uir-floating-notch")).toBeNull();
+  });
+});
