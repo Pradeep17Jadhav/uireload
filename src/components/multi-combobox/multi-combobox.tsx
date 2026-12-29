@@ -509,7 +509,7 @@ function MultiComboboxInner<T>(
         data-active={isActive ? "" : undefined}
         data-selected={selected ? "" : undefined}
         data-disabled={off ? "" : undefined}
-        onPointerDown={(event) => event.preventDefault()}
+        onMouseDown={(event) => event.preventDefault()}
         onPointerMove={() => {
           if (!off && active !== index) setActive(index);
         }}
@@ -676,7 +676,7 @@ function MultiComboboxInner<T>(
               {...partProps("clear", "uir-multi-combobox__button", classNames, slotProps)}
               type="button"
               aria-label={t("multiCombobox.clear")}
-              onPointerDown={(event) => event.preventDefault()}
+              onMouseDown={(event) => event.preventDefault()}
               onClick={() => {
                 update([]);
                 setInputValue("");
@@ -699,7 +699,7 @@ function MultiComboboxInner<T>(
             aria-expanded={open}
             aria-controls={open ? listboxId : undefined}
             disabled={locked}
-            onPointerDown={(event) => event.preventDefault()}
+            onMouseDown={(event) => event.preventDefault()}
             onClick={() => {
               inputRef.current?.focus();
               if (open) closeList();

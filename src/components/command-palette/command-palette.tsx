@@ -319,7 +319,12 @@ function Body({
         data-active={isActive ? "" : undefined}
         data-disabled={item.disabled === true ? "" : undefined}
         data-destructive={item.destructive === true ? "" : undefined}
-        onPointerDown={(event) => event.preventDefault()}
+        /*
+         * `mousedown`, not `pointerdown`: on iPhone Safari, cancelling `pointerdown` also cancels the
+         * touch that started it, so the list cannot be scrolled from an item. A tap still reaches the
+         * option, and the focus stays in the field.
+         */
+        onMouseDown={(event) => event.preventDefault()}
         onPointerMove={() => {
           if (item.disabled !== true && !isActive) setWanted(item.id);
         }}
@@ -382,7 +387,7 @@ function Body({
                 data-active={isActiveAction ? "" : undefined}
                 data-current={action.current === true ? "" : undefined}
                 data-disabled={item.disabled === true ? "" : undefined}
-                onPointerDown={(event) => event.preventDefault()}
+                onMouseDown={(event) => event.preventDefault()}
                 onPointerMove={() => {
                   if (item.disabled !== true && !isActiveAction) setWanted(item.id, action.id);
                 }}

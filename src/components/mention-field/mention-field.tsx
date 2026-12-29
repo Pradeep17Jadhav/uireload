@@ -495,7 +495,7 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
                   data-index={position}
                   data-active={isActive ? "" : undefined}
                   data-disabled={option.disabled ? "" : undefined}
-                  onPointerDown={(event) => event.preventDefault()}
+                  onMouseDown={(event) => event.preventDefault()}
                   onPointerMove={() => {
                     if (option.disabled !== true && active !== position) setActive(position);
                   }}
