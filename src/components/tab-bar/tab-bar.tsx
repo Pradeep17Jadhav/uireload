@@ -78,7 +78,7 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
     fullWidth = false,
     indicatorPosition = "auto",
     scrollable = true,
-    activation = "automatic",
+    activation = "auto",
     disabled = false,
     classNames,
     className,
@@ -189,13 +189,12 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
   /**
    * Whether an arrow key should change the selection as well as the focus.
    *
-   * `automatic` means the platform's convention: a horizontal strip is a list of things you press, so
+   * `auto` means the platform's convention: a horizontal strip is a list of things you press, so
    * Enter and Space activate; a vertical strip is a listbox, so the arrows do. Which is why the mode is
    * derived from the orientation rather than being one flat default.
    */
   const autoActivate =
-    activation === "automatic-activation" ||
-    (activation === "automatic" && orientation === "vertical");
+    activation === "automatic" || (activation === "auto" && orientation === "vertical");
 
   const step = useCallback(
     (from: number, delta: number) => {

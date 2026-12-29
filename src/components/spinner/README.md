@@ -14,7 +14,7 @@ is recorded in `docs/references.md`, which is not published.
 | ----------- | ------------------------------------------ | ----------- | ------------------------------------------------------------------------------ |
 | `size`      | `"sm" \| "md" \| "lg" \| number \| string` | `"md"`      | Diameter. A number is pixels, a string any CSS length (0.4.0).                 |
 | `variant`   | `"ring" \| "dots" \| "bars"`               | `"ring"`    | What moves. `dots` suits "someone is typing", and `bars` sound or a live feed. |
-| `thickness` | `"thin" \| "md" \| "thick" \| number`      | `"md"`      | Ring width, as a fraction of the diameter; a number is pixels (0.4.0).         |
+| `thickness` | `"thin" \| "regular" \| "thick" \| number` | `"regular"` | Ring width, as a fraction of the diameter; a number is pixels (0.4.0).         |
 | `tone`      | `Tone \| "inherit"`                        | `"primary"` | `inherit` uses the surrounding text colour (0.4.0).                            |
 | `label`     | `string`                                   | —           | **Decides the accessibility role.** See below.                                 |
 | `className` | `string`                                   | —           |                                                                                |

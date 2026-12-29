@@ -18,7 +18,7 @@ import type { Messages } from "../../i18n";
  * that interrupts or an info banner that shouts.
  */
 /** How loud it looks. A page of solid alerts is a page of stop signs. */
-export type AlertVariant = "soft" | "outlined" | "solid" | "accent";
+export type AlertVariant = "soft" | "outline" | "solid" | "accent";
 
 /** Inner parts of an alert, for `classNames` and `slotProps`. */
 export type AlertPart = "root" | "icon" | "body" | "title" | "message" | "action" | "dismiss";
@@ -67,7 +67,7 @@ export interface AlertOwnProps {
   /**
    * How loud it looks.
    *
-   * `soft` is the tone's pale fill, `outlined` a tone border on the surface, `solid` a filled tone. A page of solid
+   * `soft` is the tone's pale fill, `outline` a tone border on the surface, `solid` a filled tone. A page of solid
    * alerts is a page of stop signs, so solid is for the one thing that is actually wrong.
    *
    * @default "soft"
@@ -96,7 +96,7 @@ export interface AlertOwnProps {
    *
    * @default "h3"
    */
-  titleLevel?: "h2" | "h3" | "h4" | "h5" | "h6" | undefined;
+  titleAs?: "h2" | "h3" | "h4" | "h5" | "h6" | undefined;
 
   /** Trailing actions — "Retry", "Dismiss", "View details". */
   action?: ReactNode | undefined;

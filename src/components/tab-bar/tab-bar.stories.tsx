@@ -44,7 +44,7 @@ const meta = {
     orientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
     activation: {
       control: "inline-radio",
-      options: ["automatic", "automatic-activation", "manual"],
+      options: ["auto", "automatic", "manual"],
     },
     indicatorPosition: {
       control: "inline-radio",
@@ -61,7 +61,7 @@ const meta = {
     label: "Project sections",
     items: SECTIONS,
     orientation: "horizontal",
-    activation: "automatic",
+    activation: "auto",
     indicatorPosition: "auto",
     lazy: false,
     scrollable: true,
@@ -117,13 +117,13 @@ export const ManualActivation: Story = {
  * independent — a settings sidebar, a filter bar — and wrong for one whose panels are expensive.
  */
 export const AutomaticActivation: Story = {
-  args: { activation: "automatic-activation" },
+  args: { activation: "automatic" },
 };
 
 /**
  * Vertical.
  *
- * `automatic` resolves to *activation* on a vertical bar, because a vertical strip is a listbox: there
+ * `auto` resolves to *activation* on a vertical bar, because a vertical strip is a listbox: there
  * the arrows do what Enter does on a horizontal one.
  */
 export const Vertical: Story = {

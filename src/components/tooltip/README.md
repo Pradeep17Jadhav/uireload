@@ -11,26 +11,26 @@ something that does not exist.
 
 ## Props
 
-| Prop             | Type                                                  | Default     | Notes                                                                                                     |
-| ---------------- | ----------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
-| `label`          | `ReactNode`                                           | —           | No surface without it.                                                                                    |
-| `children`       | `ReactNode`                                           | —           | Wrapped in a focusable `<span>`.                                                                          |
-| `placement`      | `"top" \| "bottom" \| "inline-start" \| "inline-end"` | `"top"`     | Logical, not `left` / `right`.                                                                            |
-| `offset`         | `number`                                              | `8`         | Pixels.                                                                                                   |
-| `delay`          | `number`                                              | `400`       | Hover only.                                                                                               |
-| `hideDelay`      | `number`                                              | `200`       | The grace period.                                                                                         |
-| `touchDelay`     | `number`                                              | `700`       | Long-press time on touch screens.                                                                         |
-| `touchHideDelay` | `number`                                              | `1500`      | How long it lingers after a touch.                                                                        |
-| `arrow`          | `boolean`                                             | `true`      | The pointer triangle; follows the trigger when shifted.                                                   |
-| `tone`           | `Tone`                                                | `"neutral"` | Colour of the tooltip.                                                                                    |
-| `variant`        | `"solid" \| "plain"`                                  | `"solid"`   | `plain` is the surface of the page with an edge, for longer text and for content with colours of its own. |
-| `maxWidth`       | `number \| string`                                    | —           | Widest it gets before the text goes to a second line. A number is pixels.                                 |
-| `open`           | `boolean`                                             | `false`     | Controlled.                                                                                               |
-| `onOpenChange`   | `(open: boolean) => void`                             | —           |                                                                                                           |
-| `describe`       | `"tooltip" \| "label"`                                | `"tooltip"` | `aria-describedby` vs `aria-label`.                                                                       |
-| `className`      | `string`                                              | —           | Merged onto the **trigger**.                                                                              |
-| `style`          | `CSSProperties`                                       | —           | Merged onto the **trigger**.                                                                              |
-| `ref`            | `Ref<HTMLSpanElement>`                                | —           | The **trigger**.                                                                                          |
+| Prop             | Type                                    | Default     | Notes                                                                                                     |
+| ---------------- | --------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| `label`          | `ReactNode`                             | —           | No surface without it.                                                                                    |
+| `children`       | `ReactNode`                             | —           | Wrapped in a focusable `<span>`.                                                                          |
+| `placement`      | `"top" \| "bottom" \| "start" \| "end"` | `"top"`     | Logical, not `left` / `right`.                                                                            |
+| `offset`         | `number`                                | `8`         | Pixels.                                                                                                   |
+| `delay`          | `number`                                | `400`       | Hover only.                                                                                               |
+| `hideDelay`      | `number`                                | `200`       | The grace period.                                                                                         |
+| `touchDelay`     | `number`                                | `700`       | Long-press time on touch screens.                                                                         |
+| `touchHideDelay` | `number`                                | `1500`      | How long it lingers after a touch.                                                                        |
+| `arrow`          | `boolean`                               | `true`      | The pointer triangle; follows the trigger when shifted.                                                   |
+| `tone`           | `Tone`                                  | `"neutral"` | Colour of the tooltip.                                                                                    |
+| `variant`        | `"solid" \| "plain"`                    | `"solid"`   | `plain` is the surface of the page with an edge, for longer text and for content with colours of its own. |
+| `maxWidth`       | `number \| string`                      | —           | Widest it gets before the text goes to a second line. A number is pixels.                                 |
+| `open`           | `boolean`                               | `false`     | Controlled.                                                                                               |
+| `onOpenChange`   | `(open: boolean) => void`               | —           |                                                                                                           |
+| `describe`       | `"tooltip" \| "label"`                  | `"tooltip"` | `aria-describedby` vs `aria-label`.                                                                       |
+| `className`      | `string`                                | —           | Merged onto the **trigger**.                                                                              |
+| `style`          | `CSSProperties`                         | —           | Merged onto the **trigger**.                                                                              |
+| `ref`            | `Ref<HTMLSpanElement>`                  | —           | The **trigger**.                                                                                          |
 
 ## A delay, a grace period, and a difference between hover and focus
 
@@ -118,21 +118,21 @@ moment it appears — so announcing a dialog that is not there is worse than ann
 
 ## Reconciled design
 
-| Decision           | Choice                               | Why                                                                 |
-| ------------------ | ------------------------------------ | ------------------------------------------------------------------- |
-| `delay`            | `400`, hover only                    | A tooltip with no delay fires on every pass across a toolbar.       |
-| `hideDelay`        | `200`                                | Moving onto the tooltip to read it must not dismiss it.             |
-| Focus              | immediate                            | No accidental-pass-over equivalent exists with a keyboard.          |
-| `Escape`           | dismisses                            | Otherwise the only dismissal is moving the pointer.                 |
-| Trigger            | the control, or a focusable `<span>` | One tab stop either way, and the words are on what they are about.  |
-| Portalled          | yes, `position: fixed`               | Not clipped by an ancestor's `overflow`.                            |
-| Always rendered    | `hidden`, not unmounted              | A description that appears with its element is never observed.      |
-| `describe`         | a prop                               | `aria-describedby` cannot replace a missing name.                   |
-| Placements         | logical, four values                 | `left` / `right` are `inline-start` / `inline-end` plus `vertical`. |
-| Flip and clamp     | the shared overlay algorithm         | Same behaviour as every other overlay in the library.               |
-| Reposition         | on scroll and resize                 | A tooltip belongs to the viewport, so scrolling strands it.         |
-| No arrow enter     | `pointer-events: none`               | A tooltip the pointer cannot enter dismisses as you read it.        |
-| No enter animation | —                                    | A fade-in tooltip is missed by the time it appears.                 |
+| Decision           | Choice                               | Why                                                                |
+| ------------------ | ------------------------------------ | ------------------------------------------------------------------ |
+| `delay`            | `400`, hover only                    | A tooltip with no delay fires on every pass across a toolbar.      |
+| `hideDelay`        | `200`                                | Moving onto the tooltip to read it must not dismiss it.            |
+| Focus              | immediate                            | No accidental-pass-over equivalent exists with a keyboard.         |
+| `Escape`           | dismisses                            | Otherwise the only dismissal is moving the pointer.                |
+| Trigger            | the control, or a focusable `<span>` | One tab stop either way, and the words are on what they are about. |
+| Portalled          | yes, `position: fixed`               | Not clipped by an ancestor's `overflow`.                           |
+| Always rendered    | `hidden`, not unmounted              | A description that appears with its element is never observed.     |
+| `describe`         | a prop                               | `aria-describedby` cannot replace a missing name.                  |
+| Placements         | logical, four values                 | `left` / `right` are `start` / `end` plus `vertical`.              |
+| Flip and clamp     | the shared overlay algorithm         | Same behaviour as every other overlay in the library.              |
+| Reposition         | on scroll and resize                 | A tooltip belongs to the viewport, so scrolling strands it.        |
+| No arrow enter     | `pointer-events: none`               | A tooltip the pointer cannot enter dismisses as you read it.       |
+| No enter animation | —                                    | A fade-in tooltip is missed by the time it appears.                |
 
 ## CSS contract
 

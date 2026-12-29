@@ -64,7 +64,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
       invalid,
       status,
       shape = "rounded",
-      variant = "outlined",
+      variant = "outline",
       tone = "primary",
       size = "md",
       fullWidth = false,
@@ -206,7 +206,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
           control: cx("uir-search-field__control", classNames?.control),
           input: cx("uir-search-field__input", classNames?.input),
           helper: classNames?.helper ?? "",
-          startAdornment: cx("uir-search-field__icon", classNames?.icon),
+          "start-adornment": cx("uir-search-field__icon", classNames?.icon),
         }}
         slotProps={{
           root: {

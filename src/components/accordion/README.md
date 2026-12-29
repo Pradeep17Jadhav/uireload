@@ -11,23 +11,23 @@ recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                | Type                                                                 | Default      | Notes                                                                                 |
-| ------------------- | -------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------- |
-| `items`             | `readonly AccordionItem[]`                                           | —            | Required. Each has `id`, `title`, `children`.                                         |
-| `selectionMode`     | `"single" \| "multiple"`                                             | `"single"`   | A discriminator, not a flag. See below.                                               |
-| `value`             | `string \| null` \| `readonly string[]`                              | —            | Depends on `selectionMode`.                                                           |
-| `defaultValue`      | same as `value`                                                      | —            | Uncontrolled initial state.                                                           |
-| `onExpandedChange`  | `(id: string \| null) => void` \| `(ids: readonly string[]) => void` | —            | Depends on `selectionMode`.                                                           |
-| `allowAllClosed`    | `boolean`                                                            | `true`       | `"single"` only.                                                                      |
-| `headingLevel`      | `2 \| 3 \| 4 \| 5 \| 6`                                              | `3`          | `1` is not offered.                                                                   |
-| `variant`           | `"outlined" \| "plain" \| "separated" \| "filled"`                   | `"outlined"` |                                                                                       |
-| `indicator`         | `"chevron" \| "plus"`                                                | `"chevron"`  | What shows that an item is open: an arrow that turns, or a plus that becomes a minus. |
-| `indicatorPosition` | `"start" \| "end"`                                                   | `"end"`      | Where that sign is.                                                                   |
-| `size`              | `Size`                                                               | `"md"`       |                                                                                       |
-| `lazy`              | `boolean`                                                            | `false`      |                                                                                       |
-| `disabled`          | `boolean`                                                            | `false`      | All items.                                                                            |
-| `className`         | `string`                                                             | —            |                                                                                       |
-| `ref`               | `Ref<HTMLDivElement>`                                                | —            |                                                                                       |
+| Prop                | Type                                                                 | Default     | Notes                                                                                 |
+| ------------------- | -------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------- |
+| `items`             | `readonly AccordionItem[]`                                           | —           | Required. Each has `id`, `title`, `children`.                                         |
+| `selectionMode`     | `"single" \| "multiple"`                                             | `"single"`  | A discriminator, not a flag. See below.                                               |
+| `value`             | `string \| null` \| `readonly string[]`                              | —           | Depends on `selectionMode`.                                                           |
+| `defaultValue`      | same as `value`                                                      | —           | Uncontrolled initial state.                                                           |
+| `onExpandedChange`  | `(id: string \| null) => void` \| `(ids: readonly string[]) => void` | —           | Depends on `selectionMode`.                                                           |
+| `allowAllClosed`    | `boolean`                                                            | `true`      | `"single"` only.                                                                      |
+| `headingLevel`      | `2 \| 3 \| 4 \| 5 \| 6`                                              | `3`         | `1` is not offered.                                                                   |
+| `variant`           | `"outline" \| "plain" \| "separated" \| "filled"`                    | `"outline"` |                                                                                       |
+| `indicator`         | `"chevron" \| "plus"`                                                | `"chevron"` | What shows that an item is open: an arrow that turns, or a plus that becomes a minus. |
+| `indicatorPosition` | `"start" \| "end"`                                                   | `"end"`     | Where that sign is.                                                                   |
+| `size`              | `Size`                                                               | `"md"`      |                                                                                       |
+| `lazy`              | `boolean`                                                            | `false`     |                                                                                       |
+| `disabled`          | `boolean`                                                            | `false`     | All items.                                                                            |
+| `className`         | `string`                                                             | —           |                                                                                       |
+| `ref`               | `Ref<HTMLDivElement>`                                                | —           |                                                                                       |
 
 `AccordionItem` is `{ id, title, children?, disabled?, tone? }`.
 

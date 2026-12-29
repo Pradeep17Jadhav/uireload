@@ -45,7 +45,7 @@
     --_pad: var(--uir-accordion-padding, var(--uir-space-20));
   }
 
-  .uir-accordion[data-variant="outlined"] {
+  .uir-accordion[data-variant="outline"] {
     background-color: var(--uir-accordion-surface);
     border: var(--uir-border-width) solid var(--uir-accordion-border);
     border-radius: var(--uir-accordion-radius, var(--uir-radius-lg));
@@ -353,7 +353,7 @@
   }
 
   @media (forced-colors: active) {
-    .uir-accordion[data-variant="outlined"] {
+    .uir-accordion[data-variant="outline"] {
       border-color: CanvasText;
     }
 

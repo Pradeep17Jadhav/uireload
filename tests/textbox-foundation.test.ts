@@ -202,7 +202,7 @@ describe("the suppressed input ring", () => {
     // The one other is the outlined variant with a floating label. There the keyboard outline would
     // be drawn across the label's gap, so it is off, and the focus halo of `FloatingNotch` takes its
     // place: the same focus indication, drawn so that it leaves the gap. See
-    // `.uir-textbox[data-variant="outlined"] .uir-textbox__control[data-floating-notch]`.
+    // `.uir-textbox[data-variant="outline"] .uir-textbox__control[data-floating-notch]`.
     const suppressions = [...css.matchAll(/outline:\s*none/g)];
 
     expect(suppressions).toHaveLength(2);

@@ -25,7 +25,7 @@ const meta = {
   component: Stepper,
   parameters: { layout: "fullWidth" },
   argTypes: {
-    navigation: { control: "inline-radio", options: ["linear", "non-linear"] },
+    navigation: { control: "inline-radio", options: ["linear", "free"] },
     orientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
     labelPlacement: {
       control: "inline-radio",
@@ -75,13 +75,13 @@ export const Default: Story = {
 };
 
 /**
- * Non-linear.
+ * Free.
  *
  * Every step the user has not reached is a button, forward ones included. Right when nothing before
  * the current step has to be filled in first.
  */
 export const NonLinear: Story = {
-  args: { navigation: "non-linear" },
+  args: { navigation: "free" },
   render: function Render(args) {
     const [active, setActive] = useState(args.active ?? 2);
 
@@ -116,12 +116,12 @@ export const Vertical: Story = {
  * line through a word. Use `block-start` when you want the unbroken line.
  */
 export const LabelBesideMarker: Story = {
-  args: { labelPlacement: "inline-end", navigation: "non-linear" },
+  args: { labelPlacement: "inline-end", navigation: "free" },
 };
 
 /** A label below its marker, for a strip read downward. */
 export const LabelBelowMarker: Story = {
-  args: { labelPlacement: "block-end", navigation: "non-linear" },
+  args: { labelPlacement: "block-end", navigation: "free" },
 };
 
 /**
@@ -173,7 +173,7 @@ export const ErrorState: Story = {
       { id: "d", label: "Review" },
     ],
     active: 2,
-    navigation: "non-linear",
+    navigation: "free",
   },
   render: (args) => (
     <div style={{ padding: "2rem" }}>
@@ -197,7 +197,7 @@ export const LockedStep: Story = {
       { id: "d", label: "Review" },
     ],
     active: 0,
-    navigation: "non-linear",
+    navigation: "free",
   },
   render: (args) => (
     <div style={{ padding: "2rem" }}>
@@ -334,7 +334,7 @@ export const HighContrastRtl: Story = {
           {...args}
           orientation={orientation}
           active={2}
-          navigation="non-linear"
+          navigation="free"
           steps={[
             { id: "a", label: "الحساب" },
             { id: "b", label: "الملف الشخصي" },

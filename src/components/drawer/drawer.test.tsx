@@ -211,21 +211,22 @@ describe("Drawer: dismissal", () => {
     expect(screen.getByRole("button", { name: "Close navigation" })).toBeInTheDocument();
   });
 
-  it("reports the reason on onDismiss as well", () => {
-    const onClose = vi.fn();
-    const onDismiss = vi.fn();
-    render(
-      <Drawer open title="Nav" onClose={onClose} onDismiss={onDismiss}>
-        Body
-      </Drawer>
-    );
+  it("reports the new state and the reason, controlled or not", () => {
+    for (const state of [{ open: true }, { defaultOpen: true }]) {
+      const onClose = vi.fn();
+      const onOpenChange = vi.fn();
+      const { unmount } = render(
+        <Drawer {...state} title="Nav" onClose={onClose} onOpenChange={onOpenChange}>
+          Body
+        </Drawer>
+      );
 
-    screen.getByRole("button", { name: "Close" }).click();
+      fireEvent.click(screen.getByRole("button", { name: "Close" }));
 
-    // `onClose` is the request; `onDismiss` is the fact. Both fire, so a consumer can rely on one
-    // having happened by the time the drawer is gone.
-    expect(onClose).toHaveBeenCalledWith("dismiss");
-    expect(onDismiss).toHaveBeenCalledWith("dismiss");
+      expect(onOpenChange.mock.calls).toEqual([[false]]);
+      expect(onClose.mock.calls).toEqual([["dismiss"]]);
+      unmount();
+    }
   });
 });
 

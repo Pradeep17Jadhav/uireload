@@ -99,7 +99,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Meter](#meter)                             | 8        | –        | –     | –                  | Yes           |
 | [MetricPanel](#metric-panel)                | 6        | –        | –     | –                  | Yes           |
 | [MonthPicker](#month-picker)                | 3        | –        | –     | –                  | –             |
-| [MultiCombobox](#multi-combobox)            | 8        | 3        | –     | –                  | Yes           |
+| [MultiCombobox](#multi-combobox)            | 8        | 4        | –     | –                  | Yes           |
 | [Navbar](#navbar)                           | 15       | 4        | 3     | Yes                | Yes           |
 | [NotificationList](#notification-list)      | 5        | –        | 1     | –                  | Yes           |
 | [NumberField](#number-field)                | 7        | 7        | –     | –                  | –             |
@@ -920,6 +920,7 @@ Roles, keys and known gaps are in its [README](../src/components/multi-combobox/
 Tested with keys:
 
 - filters while typing, by label and description, and Enter takes the match
+- tells why the typed text changed, as Combobox does
 - skips disabled options with the arrow keys
 - removes with the chip's button, Backspace and the clear button
 

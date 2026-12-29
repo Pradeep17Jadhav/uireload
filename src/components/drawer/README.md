@@ -14,8 +14,8 @@ is recorded in `docs/references.md`, which is not published.
 | `children`               | `ReactNode`                                                      | —                      |                                                                                                       |
 | `open`                   | `boolean`                                                        | `false`                | Controlled when set.                                                                                  |
 | `defaultOpen`            | `boolean`                                                        | `false`                | Uncontrolled initial state.                                                                           |
-| `onClose`                | `(reason: DrawerCloseReason) => void`                            | —                      | **The request.**                                                                                      |
-| `onDismiss`              | `(reason: DrawerCloseReason) => void`                            | —                      | **The fact.**                                                                                         |
+| `onOpenChange`           | `(open: boolean) => void`                                        | —                      | Called when the drawer asks to close, controlled or not.                                              |
+| `onClose`                | `(reason: DrawerCloseReason) => void`                            | —                      | Called when the drawer asks to close, with why.                                                       |
 | `placement`              | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"`       | Logical.                                                                                              |
 | `padding`                | `"md" \| "none"`                                                 | `"md"`                 | `none` lets a list or a menu go up to the edge.                                                       |
 | `transition`             | `"none" \| "slide"`                                              | `"none"`               | `slide` moves the panel in from its edge and out again.                                               |
@@ -77,10 +77,10 @@ The panel's node is kept in **state**, and the effect that moves focus depends o
 alone would run once against an empty ref. Because it runs once per opening, a drawer that renders again
 while you type never takes the caret away.
 
-## `onClose` is the request, `onDismiss` is the fact
+## `onClose` says why
 
 ```tsx
-<Drawer open={open} onClose={setOpenFalse} onDismiss={logWhy}>
+<Drawer open={open} onOpenChange={setOpen} onClose={logWhy}>
   …
 </Drawer>
 ```
@@ -98,8 +98,8 @@ for the same reason.
 A **controlled** drawer does not close itself. React is the source of truth; the component reports and
 the consumer decides.
 
-Both fire for one dismissal. `onClose` is what you act on; `onDismiss` is for logging and for work that
-must happen regardless of who decided.
+`onOpenChange` and `onClose` are both called for every close, as in `Dialog` and `Popover`. Set your state in either of
+them. `onClose` also has the reason.
 
 ## `placement` is logical, not physical
 
@@ -130,20 +130,20 @@ that is not there is worse than announcing nothing.
 
 ## Reconciled design
 
-| Decision                | Choice                    | Why                                                                                       |
-| ----------------------- | ------------------------- | ----------------------------------------------------------------------------------------- |
-| `modal` default         | `false`                   | A navigation drawer that traps focus is unusable.                                         |
-| Role                    | `dialog`, always          | It is a named region to read, modal or not.                                               |
-| `aria-modal`            | only when `modal`         | A promise about the rest of the page, kept only when kept.                                |
-| Focus on open           | the panel, when not modal | Otherwise `Tab` never gets inside.                                                        |
-| Focus mechanism         | the panel node in state   | `Portal`'s first pass renders nothing for an effect to find.                              |
-| Closed                  | unmounted                 | An unannounced dialog in the tree is worse than none.                                     |
-| Placement               | logical                   | Mirrors in RTL without a second prop.                                                     |
-| `onClose`/`onDismiss`   | both, with a reason       | A dismissal and a reset are different facts.                                              |
-| Controlled              | never self-closes         | React is the source of truth.                                                             |
-| Title level             | fixed `h2`                | One heading level in the component beats a prop per caller.                               |
-| `size`                  | a prop, not a token       | 16rem for navigation, 28rem for filters; a token cannot be both.                          |
-| No animation by default | `transition="none"`       | A panel that slides over content makes the user wait for it. `slide` is there to ask for. |
+| Decision                 | Choice                    | Why                                                                                       |
+| ------------------------ | ------------------------- | ----------------------------------------------------------------------------------------- |
+| `modal` default          | `false`                   | A navigation drawer that traps focus is unusable.                                         |
+| Role                     | `dialog`, always          | It is a named region to read, modal or not.                                               |
+| `aria-modal`             | only when `modal`         | A promise about the rest of the page, kept only when kept.                                |
+| Focus on open            | the panel, when not modal | Otherwise `Tab` never gets inside.                                                        |
+| Focus mechanism          | the panel node in state   | `Portal`'s first pass renders nothing for an effect to find.                              |
+| Closed                   | unmounted                 | An unannounced dialog in the tree is worse than none.                                     |
+| Placement                | logical                   | Mirrors in RTL without a second prop.                                                     |
+| `onOpenChange`/`onClose` | the state, and the reason | A dismissal and a reset are different facts.                                              |
+| Controlled               | never self-closes         | React is the source of truth.                                                             |
+| Title level              | fixed `h2`                | One heading level in the component beats a prop per caller.                               |
+| `size`                   | a prop, not a token       | 16rem for navigation, 28rem for filters; a token cannot be both.                          |
+| No animation by default  | `transition="none"`       | A panel that slides over content makes the user wait for it. `slide` is there to ask for. |
 
 ## Keyboard
 

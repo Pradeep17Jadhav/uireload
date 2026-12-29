@@ -28,7 +28,7 @@ Use a spinner when work is in flight and its progress cannot be measured. There 
 ### Sizing, thickness and colour
 
 - `size` accepts `sm`, `md` (the default) or `lg`, matching the library's size vocabulary. A number is a diameter in pixels, and a string is any CSS length for an exact size.
-- `thickness` accepts `thin`, `md` (the default) or `thick` and scales the ring width relative to the diameter, so the arc's gap stays open at small sizes. A number sets the ring width in pixels.
+- `thickness` accepts `thin`, `regular` (the default) or `thick` and scales the ring width relative to the diameter, so the arc's gap stays open at small sizes. A number sets the ring width in pixels.
 - `tone` accepts `primary` (the default), `secondary`, `success`, `warning`, `danger`, `info`, `neutral` or `inherit`. Use `neutral` where a coloured ring would read as a status, and `inherit` for a spinner inside a filled control so it takes the surrounding text colour.
 - `classNames` adds classes to the `root`, `track` and `arc` parts. A caption beside the ring is the caller's markup; compose it with `Text`.
 
@@ -112,11 +112,11 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `track` — `.uir-spinner__track` — the full ring behind the arc.
 - `arc` — `.uir-spinner__arc` — the turning half arc.
 
-State is exposed on the root as `data-size` (`sm`, `md`, `lg` or `custom`), `data-thickness` (`thin`, `md`, `thick` or `custom`) and `data-tone`.
+State is exposed on the root as `data-size` (`sm`, `md`, `lg` or `custom`), `data-thickness` (`thin`, `regular`, `thick` or `custom`) and `data-tone`.
 
 ```text
 .uir-spinner          the root; data-size (sm | md | lg | custom),
-                      data-thickness (thin | md | thick | custom), data-tone
+                      data-thickness (thin | regular | thick | custom), data-tone
 .uir-spinner__track   the full ring behind the arc
 .uir-spinner__arc     the turning half arc
 ```

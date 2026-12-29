@@ -228,7 +228,7 @@
     text-decoration: none;
   }
 
-  .uir-pagination[data-variant="outlined"] {
+  .uir-pagination[data-variant="outline"] {
     --uir-pagination-border: var(--uir-border);
     --uir-pagination-fill: var(--uir-surface-raised);
   }

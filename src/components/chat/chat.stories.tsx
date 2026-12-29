@@ -271,7 +271,7 @@ const files: ChatMessage[] = [
     content: "Here is the plan for March.",
     attachments: <Chip size="sm">plan-march.pdf</Chip>,
     footer: (
-      <Chip size="sm" variant="outlined">
+      <Chip size="sm" variant="outline">
         Two people liked this
       </Chip>
     ),

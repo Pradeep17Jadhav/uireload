@@ -35,7 +35,7 @@ export interface TimeFieldOwnProps {
   label?: ReactNode | undefined;
   /**
    * Puts the label inside the box, where a placeholder would be, and moves it up onto the edge once there
-   * is a value or the field is in use. As `Textbox` does with `variant="outlined"`.
+   * is a value or the field is in use. As `Textbox` does with `variant="outline"`.
    *
    * @default false
    */

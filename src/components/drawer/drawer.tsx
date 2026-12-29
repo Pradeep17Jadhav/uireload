@@ -74,7 +74,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
     open: openProp,
     defaultOpen = false,
     onClose,
-    onDismiss,
+    onOpenChange,
     placement = "inline-start",
     modal = false,
     size,
@@ -102,6 +102,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
   const [open, setOpen] = useControllableState<boolean>({
     value: openProp,
     defaultValue: defaultOpen,
+    onChange: onOpenChange,
   });
 
   const baseId = useSafeId("uir-drawer");
@@ -144,7 +145,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
    * Ask to close, once.
    *
    * The `closed` ref is what makes Escape and a backdrop press landing in the same tick safe: a
-   * consumer that navigates on `onDismiss` would otherwise navigate twice. It is cleared by the next
+   * consumer that navigates on `onClose` would otherwise navigate twice. It is cleared by the next
    * render rather than by `open` changing, so a parent that keeps the drawer open is asked again.
    */
   const closed = useRef(false);
@@ -160,16 +161,11 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
       closed.current = true;
       rerender((count) => count + 1);
 
+      /* A controlled drawer only asks: `setOpen` calls `onOpenChange`, and the parent decides, as with `Dialog`. */
+      setOpen(false);
       onClose?.(reason);
-      /*
-       * A controlled drawer does not close itself. The consumer decides, exactly as with `Dialog` —
-       * and `programmatic` is the reason for a consumer-driven close, so a consumer can tell its own
-       * reset apart from a user's dismissal.
-       */
-      if (openProp === undefined) setOpen(false);
-      onDismiss?.(reason);
     },
-    [onClose, onDismiss, openProp, setOpen]
+    [onClose, setOpen]
   );
 
   /* ---- Modal behaviour ----------------------------------------------- */

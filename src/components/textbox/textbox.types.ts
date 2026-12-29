@@ -16,7 +16,7 @@ import type { Messages } from "../../i18n";
  * `Button`'s variant is about visual weight, and a field's is about the box's treatment plus where the
  * label sits.
  */
-export type TextboxVariant = "simple" | "outlined" | "filled" | "regular";
+export type TextboxVariant = "simple" | "outline" | "filled" | "regular";
 
 /**
  * The elements a `Textbox` can render.
@@ -68,8 +68,8 @@ export type TextboxPart =
   | "input"
   | "helper"
   | "count"
-  | "startAdornment"
-  | "endAdornment"
+  | "start-adornment"
+  | "end-adornment"
   | "clear";
 
 /**
@@ -180,13 +180,9 @@ export interface TextboxOwnProps {
    * rather than the shared `Variant`.
    *
    * - `simple` — bordered box, label above it. The straightforward field.
-   * - `outlined` — bordered box, label integrated, floating over the top edge.
+   * - `outline` — bordered box, label integrated, floating over the top edge.
    * - `filled` — filled surface, no box border, label integrated at the top edge.
    * - `regular` — underline only, label integrated. The lightest field.
-   *
-   * `ghost`, `outline` and `solid` were the previous values. `outline` became `simple`. `ghost` and
-   * `solid` are deliberately not retained as aliases: a deprecated name that still renders is a second
-   * thing to keep in step, with nobody to thank for it.
    *
    * @default "simple"
    */

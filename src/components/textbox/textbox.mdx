@@ -20,11 +20,11 @@ A single-line or multi-line text field with a visible label, an announced descri
 `variant` controls how the box is drawn and where the label sits:
 
 - `simple` (default) — bordered box with a transparent fill; the label sits outside, above the box.
-- `outlined` — bordered box with an opaque fill; the label is integrated and floats over the top edge.
+- `outline` — bordered box with an opaque fill; the label is integrated and floats over the top edge.
 - `filled` — filled surface with only a bottom edge; the label is integrated and floats to the top.
 - `regular` — underline only; the label is integrated and floats to the top.
 
-Every variant renders exactly one `label`. Integrated variants keep it inside the control and float it when the field is focused or has a value (`data-populated`), derived from the current value. The label is positioned out of flow, so the field never reflows when it moves, and `--uir-textbox-notch-bg` paints out the border behind the floating `outlined` label.
+Every variant renders exactly one `label`. Integrated variants keep it inside the control and float it when the field is focused or has a value (`data-populated`), derived from the current value. The label is positioned out of flow, so the field never reflows when it moves, and `--uir-textbox-notch-bg` paints out the border behind the floating `outline` label.
 
 ### Size, tone and validation
 
@@ -178,7 +178,7 @@ Component tokens read with fallbacks and never declared, so they can be set at a
 
 - `--uir-textbox-radius` — corner radius.
 - `--uir-textbox-bg` — control background.
-- `--uir-textbox-notch-bg` — background behind the floating `outlined` label.
+- `--uir-textbox-notch-bg` — background behind the floating `outline` label.
 - `--uir-textbox-label-color` — label text colour.
 - `--uir-textbox-halo` — pointer-focus halo.
 

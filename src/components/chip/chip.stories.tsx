@@ -23,7 +23,7 @@ const meta = {
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
     },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    variant: { control: "inline-radio", options: ["filled", "outlined", "solid", "status"] },
+    variant: { control: "inline-radio", options: ["filled", "outline", "solid", "status"] },
     disabled: { control: "boolean" },
   },
   args: {
@@ -124,7 +124,7 @@ export const Variants: Story = {
         (tone) => (
           <div key={tone} style={{ display: "flex", flexWrap: "wrap", gap: "var(--uir-space)" }}>
             <Chip {...args} tone={tone} variant="filled" children={`${tone} filled`} />
-            <Chip {...args} tone={tone} variant="outlined" children={`${tone} outlined`} />
+            <Chip {...args} tone={tone} variant="outline" children={`${tone} outlined`} />
           </div>
         )
       )}
@@ -188,7 +188,7 @@ export const FilterRow: Story = {
                 key={filter.id}
                 intent="button"
                 tone={on ? "primary" : "neutral"}
-                variant={on ? "filled" : "outlined"}
+                variant={on ? "filled" : "outline"}
                 aria-pressed={on}
                 onClick={() =>
                   setActive((current) =>
@@ -292,7 +292,7 @@ export const Selectable: Story = {
             key={name}
             intent="button"
             tone="primary"
-            variant="outlined"
+            variant="outline"
             selected={on.includes(name)}
             onClick={() =>
               setOn((now) =>

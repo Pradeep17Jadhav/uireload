@@ -14,8 +14,8 @@ choice — is recorded in `docs/references.md`, which is not published.
 | `children`              | `ReactNode`                              | —              | The message.                                                                                          |
 | `open`                  | `boolean`                                | —              | Controlled.                                                                                           |
 | `defaultOpen`           | `boolean`                                | `false`        | Uncontrolled, mount only.                                                                             |
-| `onClose`               | `(reason: SnackbarCloseReason) => void`  | —              | The **request**.                                                                                      |
-| `onDismiss`             | `(reason: SnackbarCloseReason) => void`  | —              | The **fact**. Fires for every close.                                                                  |
+| `onOpenChange`          | `(open: boolean) => void`                | —              | Called when the snackbar asks to close, controlled or not.                                            |
+| `onClose`               | `(reason: SnackbarCloseReason) => void`  | —              | Called when the snackbar asks to close, with why.                                                     |
 | `duration`              | `number \| null`                         | `7000`         | Floored at 5000. `null` never closes.                                                                 |
 | `placement`             | `"top-\|bottom-" + "start\|center\|end"` | `"bottom-end"` | Logical.                                                                                              |
 | `tone`                  | `Tone`                                   | `"neutral"`    | Glyph and border only.                                                                                |
@@ -55,12 +55,11 @@ throttled by a background tab resumes from where it actually was.
 responses, and a consumer that cannot tell them apart gets the behaviour wrong in a way that is very
 hard to see.
 
-Two callbacks, both always:
+Two callbacks are called for every close, controlled or not, as in `Dialog` and `Popover`:
 
-- `onClose(reason)` is the **request**. In controlled mode the component acts on nothing and the
+- `onOpenChange(open)` has the new state. In controlled mode the component closes nothing itself, and the
   consumer decides.
-- `onDismiss(reason)` is the **fact**. It fires for every close regardless of mode, from one place, so
-  it cannot be missed by a reason added later.
+- `onClose(reason)` says why. Setting your state here works just as well.
 
 `requestClose` is idempotent: a timer expiring and Escape landing in the same tick calls it once. A
 consumer that enqueues an undo on `onClose` would otherwise offer it twice.
@@ -116,21 +115,21 @@ message is a property of the page, not of the subtree that happened to trigger i
 
 ## Reconciled design
 
-| Decision           | Choice                               | Why                                                                        |
-| ------------------ | ------------------------------------ | -------------------------------------------------------------------------- |
-| Timer              | pauses on hover **and focus**        | A countdown aimed at the control the user is reaching for.                 |
-| Pause resume       | from the time that was left          | A fresh full duration is a message that hides longer every hover.          |
-| Close              | `onClose` request + `onDismiss` fact | Controlled and uncontrolled both need a reliable signal.                   |
-| `requestClose`     | idempotent                           | A timer and a key in one tick must not offer two undos.                    |
-| Duration           | floored at 5000                      | Below that, the message is more likely unread than read.                   |
-| Live region        | present from the first render        | A region born with its text is frequently not announced.                   |
-| Closed             | `visibility: hidden`, not unmounted  | See above.                                                                 |
-| Surface            | dark and opaque for every tone       | It has to work over content it cannot see.                                 |
-| Click-away         | off by default                       | A hazard on a message carrying a button.                                   |
-| Placement          | logical                              | `bottom-end` is the reading direction's trailing edge.                     |
-| Escape             | on the root, not on `document`       | Must not steal Escape from a dialog behind it.                             |
-| `onClick` on close | composed, consumer-first             | The consumer's handler runs first and can veto the dismissal.              |
-| Portalled          | to the end of the body               | `overflow: hidden` and `transform` on an ancestor both trap a fixed child. |
+| Decision           | Choice                                   | Why                                                                        |
+| ------------------ | ---------------------------------------- | -------------------------------------------------------------------------- |
+| Timer              | pauses on hover **and focus**            | A countdown aimed at the control the user is reaching for.                 |
+| Pause resume       | from the time that was left              | A fresh full duration is a message that hides longer every hover.          |
+| Close              | `onOpenChange` + `onClose` with a reason | Controlled and uncontrolled both need a reliable signal.                   |
+| `requestClose`     | idempotent                               | A timer and a key in one tick must not offer two undos.                    |
+| Duration           | floored at 5000                          | Below that, the message is more likely unread than read.                   |
+| Live region        | present from the first render            | A region born with its text is frequently not announced.                   |
+| Closed             | `visibility: hidden`, not unmounted      | See above.                                                                 |
+| Surface            | dark and opaque for every tone           | It has to work over content it cannot see.                                 |
+| Click-away         | off by default                           | A hazard on a message carrying a button.                                   |
+| Placement          | logical                                  | `bottom-end` is the reading direction's trailing edge.                     |
+| Escape             | on the root, not on `document`           | Must not steal Escape from a dialog behind it.                             |
+| `onClick` on close | composed, consumer-first                 | The consumer's handler runs first and can veto the dismissal.              |
+| Portalled          | to the end of the body                   | `overflow: hidden` and `transform` on an ancestor both trap a fixed child. |
 
 ## Keyboard
 
@@ -188,7 +187,7 @@ surface that shifts under text while the pointer crosses it is text the user can
 - **A queue.** Only one snackbar at a time. Three at once is three live regions competing, and
   deciding which to show is a policy question — FIFO, by severity, deduplicated — that belongs to the
   application.
-- **A undo stack.** `onDismiss(reason)` gives you everything needed to build one; the component does
+- **An undo stack.** `onClose(reason)` gives you everything needed to build one; the component does
   not, because an undo stack has opinions about how long an undo stays available that are not the
   component's to hold.
 - **Stacking against a portal.** `z-index: var(--uir-z-index-overlay)`, the same as `Popover` and

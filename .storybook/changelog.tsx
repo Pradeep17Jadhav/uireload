@@ -62,7 +62,7 @@ export function Changelog() {
             <h2 id={id} tabIndex={-1} className="changelog__version">
               {version}
             </h2>
-            <Chip size="sm" variant="outlined" className="sb-unstyled">
+            <Chip size="sm" variant="outline" className="sb-unstyled">
               <time dateTime={date}>{date}</time>
             </Chip>
             <Markdown options={{ slugify: (heading: string) => `${id}-${slug(heading)}` }}>

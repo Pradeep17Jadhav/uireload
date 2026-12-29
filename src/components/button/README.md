@@ -29,7 +29,7 @@ provides; nothing about activation is reimplemented here.
 | `endIcon`          | `ReactNode`                                                                             | —           | Meaningless without a label.                                                                         |
 | `fullWidth`        | `boolean`                                                                               | `false`     | The only layout-affecting prop.                                                                      |
 | `type`             | `"button" \| "submit" \| "reset"`                                                       | `"button"`  | Narrowed from `string`. Only on a native `<button>`.                                                 |
-| `classNames`       | `{ root, label, startIcon, endIcon, loading }`                                          | —           | Extra classes per part.                                                                              |
+| `classNames`       | `{ root, label, "start-icon", "end-icon", loading }`                                    | —           | Extra classes per part.                                                                              |
 | `slotProps`        | same keys, native attributes                                                            | —           | Attributes per part (`data-testid`, `aria-*`, `style`).                                              |
 
 The rendered element's own attributes are forwarded: `form`, `name` and `value` on a

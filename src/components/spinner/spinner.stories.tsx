@@ -16,14 +16,14 @@ const meta = {
   parameters: { layout: "centered" },
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    thickness: { control: "inline-radio", options: ["thin", "md", "thick"] },
+    thickness: { control: "inline-radio", options: ["thin", "regular", "thick"] },
     tone: {
       control: "inline-radio",
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
     },
     label: { control: "text" },
   },
-  args: { size: "md", thickness: "md", tone: "primary" },
+  args: { size: "md", thickness: "regular", tone: "primary" },
 } satisfies Meta<typeof Spinner>;
 
 export default meta;
@@ -133,7 +133,7 @@ export const Sizes: Story = {
 export const Thickness: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space-lg)", padding: "2rem 0" }}>
-      {(["thin", "md", "thick"] as const).map((thickness) => (
+      {(["thin", "regular", "thick"] as const).map((thickness) => (
         <div
           key={thickness}
           style={{ display: "flex", alignItems: "center", gap: "var(--uir-space-xl)" }}

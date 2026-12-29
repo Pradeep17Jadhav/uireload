@@ -319,7 +319,7 @@ describe("Tooltip: placement", () => {
      * terms, so `start` and `end` are already direction-agnostic.
      */
     for (const dir of ["ltr", "rtl"] as const) {
-      for (const placement of ["top", "bottom", "inline-start", "inline-end"] as const) {
+      for (const placement of ["top", "bottom", "start", "end"] as const) {
         const { unmount } = renderWithProviders(
           <Tooltip label="Explain" open placement={placement}>
             Trigger
@@ -344,7 +344,7 @@ describe("Tooltip: placement", () => {
      * what is asserted below, is that the value stays inside the four logical names.
      */
     render(
-      <Tooltip label="Explain" open placement="inline-start">
+      <Tooltip label="Explain" open placement="start">
         Trigger
       </Tooltip>
     );
@@ -364,7 +364,7 @@ describe("Tooltip: placement", () => {
   });
 
   it("states no physical side in a styling hook", () => {
-    for (const placement of ["top", "bottom", "inline-start", "inline-end"] as const) {
+    for (const placement of ["top", "bottom", "start", "end"] as const) {
       const { unmount } = render(
         <Tooltip label="Explain" open placement={placement}>
           Trigger
@@ -372,7 +372,7 @@ describe("Tooltip: placement", () => {
       );
 
       /*
-       * `inline-start` rather than `left`: the tooltip appears on the reading direction's leading edge
+       * `start` rather than `left`: the tooltip appears on the reading direction's leading edge
        * and the whole set mirrors in RTL with no second prop. A physical side here would need a
        * physical CSS property to position the arrow, which `lint:css` rejects.
        */
@@ -382,7 +382,7 @@ describe("Tooltip: placement", () => {
   });
 
   it("keeps a logical placement in RTL", () => {
-    for (const placement of ["inline-start", "inline-end"] as const) {
+    for (const placement of ["start", "end"] as const) {
       const { unmount } = renderWithProviders(
         <Tooltip label="اشرح" open placement={placement}>
           Trigger

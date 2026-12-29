@@ -60,8 +60,8 @@ export interface SearchFieldOwnProps {
   status?: FieldStatus | undefined;
   /** Corner style of the field. @default "rounded" */
   shape?: "rounded" | "pill" | undefined;
-  /** `outlined` has a border and `filled` a tinted surface. @default "outlined" */
-  variant?: "outlined" | "filled" | undefined;
+  /** `outline` has a border and `filled` a tinted surface. @default "outline" */
+  variant?: "outline" | "filled" | undefined;
   /** Colour of the focus ring and the search button. @default "primary" */
   tone?: Tone | undefined;
   /** Size of the field. @default "md" */

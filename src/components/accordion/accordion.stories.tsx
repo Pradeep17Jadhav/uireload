@@ -76,7 +76,7 @@ const meta = {
     selectionMode: { control: "inline-radio", options: ["single", "multiple"] },
     allowAllClosed: { control: "boolean" },
     headingLevel: { control: "inline-radio", options: [2, 3, 4, 5, 6] },
-    variant: { control: "inline-radio", options: ["outlined", "plain", "separated", "filled"] },
+    variant: { control: "inline-radio", options: ["outline", "plain", "separated", "filled"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     lazy: { control: "boolean" },
     disabled: { control: "boolean" },
@@ -348,7 +348,7 @@ export const ManyItems: Story = {
 export const SizesAndVariants: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space-xl)", maxWidth: "44rem" }}>
-      {(["outlined", "plain"] as const).map((variant) =>
+      {(["outline", "plain"] as const).map((variant) =>
         (["sm", "md", "lg"] as const).map((size) => (
           <section key={`${variant}-${size}`} style={{ display: "grid", gap: "0.5rem" }}>
             <code style={{ color: "var(--uir-text-muted)", fontSize: "0.8125rem" }}>
@@ -372,7 +372,7 @@ export const SizesAndVariants: Story = {
 export const Looks: Story = {
   render: () => (
     <div style={{ display: "grid", gap: "2rem" }}>
-      {(["outlined", "plain", "separated", "filled"] as const).map((variant) => (
+      {(["outline", "plain", "separated", "filled"] as const).map((variant) => (
         <Accordion
           key={variant}
           variant={variant}

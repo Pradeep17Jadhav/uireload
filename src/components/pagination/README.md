@@ -21,7 +21,7 @@ from the one that does and the live region is this component's own answer to a g
 | `showEdges`        | `boolean`                        | `true`            | First / previous / next / last.                                                                                         |
 | `layout`           | `"numbers" \| "compact"`         | `"numbers"`       | `compact` shows "3 of 12" between the arrows, for a phone or a narrow panel.                                            |
 | `responsive`       | `boolean`                        | `true`            | Keeps the buttons on one line where they do not all fit, by leaving out the least useful ones. `false` lets them wrap.  |
-| `variant`          | `"plain" \| "outlined"`          | `"plain"`         | `outlined` puts a line around each button.                                                                              |
+| `variant`          | `"plain" \| "outline"`           | `"plain"`         | `outline` puts a line around each button.                                                                               |
 | `shape`            | `Shape`                          | `"rounded"`       | Shape of the corners.                                                                                                   |
 | `totalItems`       | `number`                         | —                 | How many items there are on all pages. With `pageSize`, writes "21 to 40 of 213" before the buttons.                    |
 | `pageSize`         | `number`                         | —                 | How many items there are on a page.                                                                                     |

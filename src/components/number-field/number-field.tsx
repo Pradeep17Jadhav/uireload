@@ -396,7 +396,12 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
           {controls === "split" ? button("decrement") : null}
           {isRenderable(startAdornment) ? (
             <span
-              {...partProps("startAdornment", "uir-number-field__adornment", classNames, slotProps)}
+              {...partProps(
+                "start-adornment",
+                "uir-number-field__adornment",
+                classNames,
+                slotProps
+              )}
               aria-hidden="true"
             >
               {startAdornment}
@@ -447,7 +452,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
           />
           {isRenderable(endAdornment) ? (
             <span
-              {...partProps("endAdornment", "uir-number-field__adornment", classNames, slotProps)}
+              {...partProps("end-adornment", "uir-number-field__adornment", classNames, slotProps)}
               aria-hidden="true"
             >
               {endAdornment}

@@ -15,7 +15,7 @@ import type { Messages } from "../../i18n";
  *
  * The component's one real fork, and it changes the keyboard contract rather than just the styling.
  */
-export type StepperNavigation = "linear" | "non-linear";
+export type StepperNavigation = "linear" | "free";
 
 export interface StepperStep {
   /** Stable identity. Used in `onStepClick` and for React's key. */
@@ -104,7 +104,7 @@ export interface StepperOwnProps {
    * not a button. Going *back* is still allowed — a wizard you cannot return to in order to fix the
    * address you typed two steps ago is a wizard people abandon.
    *
-   * `non-linear` makes every step the user has not yet reached a button too, which is the right
+   * `free` makes every step the user has not yet reached a button too, which is the right
    * shape when nothing before the current step has to be filled in first.
    *
    * Either way the **current** step's header is a `<div>` rather than a button, because activating it

@@ -4,7 +4,7 @@
  * Four treatments of one field:
  *
  *   simple    label above, bordered box. The default and the most legible.
- *   outlined  bordered box, the label rests inside and floats into a notch cut in the top border.
+ *   outline   bordered box, the label rests inside and floats into a notch cut in the top border.
  *   filled    soft filled box, the label rests inside and floats to the top of the box.
  *   regular   underline only, the label floats the same way as `filled`.
  *
@@ -180,7 +180,7 @@
     padding-inline: var(--uir-space-2);
   }
 
-  .uir-textbox[data-variant="outlined"] .uir-textbox__control {
+  .uir-textbox[data-variant="outline"] .uir-textbox__control {
     background-color: var(--uir-textbox-bg, var(--uir-background));
   }
 
@@ -270,7 +270,7 @@
 
   /* The one rule that keeps label and placeholder from printing over each other. Without a label
      there is nothing to print over, so the placeholder stays. */
-  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"]):not(
+  .uir-textbox:is([data-variant="outline"], [data-variant="filled"], [data-variant="regular"]):not(
       [data-populated]
     ):has(.uir-textbox__label)
     .uir-textbox__control:not(:focus-within)
@@ -298,7 +298,7 @@
 
   /* ---- Floating label ----------------------------------------------------- */
 
-  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"]) {
+  .uir-textbox:is([data-variant="outline"], [data-variant="filled"], [data-variant="regular"]) {
     --_label-inline: var(--_pad-inline);
   }
 
@@ -307,7 +307,7 @@
   }
 
   .uir-textbox[data-has-start-adornment]:is(
-      [data-variant="outlined"],
+      [data-variant="outline"],
       [data-variant="filled"],
       [data-variant="regular"]
     ) {
@@ -315,11 +315,11 @@
   }
 
   /* The outlined label pokes above the box by half its floated height. */
-  .uir-textbox[data-variant="outlined"]:has(.uir-textbox__label) {
+  .uir-textbox[data-variant="outline"]:has(.uir-textbox__label) {
     padding-block-start: calc(var(--uir-control-font-size-xs) * var(--uir-line-height-tight) / 2);
   }
 
-  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
+  .uir-textbox:is([data-variant="outline"], [data-variant="filled"], [data-variant="regular"])
     .uir-textbox__label {
     color: var(--uir-textbox-label-color, var(--uir-text-muted));
     font-size: var(--_font);
@@ -346,7 +346,7 @@
 
   /* A textarea's resting label sits on its first line, not in the middle of the box. */
   .uir-textbox[data-multiline]:is(
-      [data-variant="outlined"],
+      [data-variant="outline"],
       [data-variant="filled"],
       [data-variant="regular"]
     )
@@ -362,14 +362,14 @@
 
   /* Floated: on focus (pointer or keyboard), once the field has a value, or when the browser filled it in. A page
      does not get that value before the user does something. */
-  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
+  .uir-textbox:is([data-variant="outline"], [data-variant="filled"], [data-variant="regular"])
     .uir-textbox__control:has(:is(:autofill, :-webkit-autofill))
     .uir-textbox__label,
-  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
+  .uir-textbox:is([data-variant="outline"], [data-variant="filled"], [data-variant="regular"])
     .uir-textbox__control:focus-within
     .uir-textbox__label,
   .uir-textbox:is(
-      [data-variant="outlined"],
+      [data-variant="outline"],
       [data-variant="filled"],
       [data-variant="regular"]
     )[data-populated]
@@ -378,7 +378,7 @@
     font-weight: var(--uir-font-weight-medium);
   }
 
-  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
+  .uir-textbox:is([data-variant="outline"], [data-variant="filled"], [data-variant="regular"])
     .uir-textbox__control:focus-within
     .uir-textbox__label {
     color: var(--uir-textbox-label-color, var(--uir-textbox-ring));
@@ -391,7 +391,7 @@
   }
 
   .uir-textbox[data-invalid]:is(
-      [data-variant="outlined"],
+      [data-variant="outline"],
       [data-variant="filled"],
       [data-variant="regular"]
     )
@@ -403,11 +403,11 @@
    * Outlined floats onto the border. The gap in the border is cut by the legend of `FloatingNotch`, not by
    * this label's background, so the label paints none unless a consumer asks for one.
    */
-  .uir-textbox[data-variant="outlined"]
+  .uir-textbox[data-variant="outline"]
     .uir-textbox__control:has(:is(:autofill, :-webkit-autofill))
     .uir-textbox__label,
-  .uir-textbox[data-variant="outlined"] .uir-textbox__control:focus-within .uir-textbox__label,
-  .uir-textbox[data-variant="outlined"][data-populated] .uir-textbox__label {
+  .uir-textbox[data-variant="outline"] .uir-textbox__control:focus-within .uir-textbox__label,
+  .uir-textbox[data-variant="outline"][data-populated] .uir-textbox__label {
     background-color: var(--uir-textbox-notch-bg, transparent);
     inset-block-start: 0;
     inset-inline-start: calc(var(--_label-inline) - var(--uir-space-5));
@@ -495,7 +495,7 @@
     inline-size: var(--_icon);
   }
 
-  .uir-textbox:is([data-variant="outlined"], [data-variant="filled"], [data-variant="regular"])
+  .uir-textbox:is([data-variant="outline"], [data-variant="filled"], [data-variant="regular"])
     .uir-textbox__adornment--start {
     justify-content: flex-start;
     min-inline-size: var(--_icon);
@@ -613,7 +613,7 @@
  * variables, so the box draws neither its own border nor its own halo. A keyboard outline would cross the
  * gap too, so it is off here as well; the halo takes its place.
  */
-  .uir-textbox[data-variant="outlined"] .uir-textbox__control[data-floating-notch] {
+  .uir-textbox[data-variant="outline"] .uir-textbox__control[data-floating-notch] {
     --uir-floating-notch-border: var(--uir-textbox-border);
     --uir-floating-notch-edge: var(--uir-control-border-width);
     --uir-floating-notch-font-size: var(--uir-control-font-size-xs);
@@ -629,12 +629,12 @@
     outline: none;
   }
 
-  .uir-textbox[data-variant="outlined"]
+  .uir-textbox[data-variant="outline"]
     .uir-textbox__control[data-floating-notch]:is(:hover, :focus-within) {
     border-color: transparent;
   }
 
-  .uir-textbox[data-variant="outlined"] .uir-textbox__control[data-floating-notch]:focus-within {
+  .uir-textbox[data-variant="outline"] .uir-textbox__control[data-floating-notch]:focus-within {
     box-shadow: none;
   }
 }

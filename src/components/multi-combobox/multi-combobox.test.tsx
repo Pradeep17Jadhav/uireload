@@ -51,6 +51,29 @@ describe("MultiCombobox", () => {
     expect(box()).toHaveValue("");
   });
 
+  it("tells why the typed text changed, as Combobox does", async () => {
+    const onInputChange = vi.fn();
+    const calls = (): unknown[] => onInputChange.mock.calls.splice(0);
+    render(
+      <MultiCombobox label="People" options={["Asha", "Mei"]} onInputChange={onInputChange} />
+    );
+    await userEvent.type(screen.getByRole("combobox"), "a");
+    expect(calls()).toEqual([["a", "input"]]);
+    await userEvent.keyboard("{Enter}");
+    expect(calls()).toEqual([["", "select"]]);
+    await userEvent.keyboard("m{Escape}{Escape}");
+    expect(calls()).toEqual([
+      ["m", "input"],
+      ["", "clear"],
+    ]);
+    await userEvent.keyboard("m");
+    await userEvent.tab();
+    expect(calls()).toEqual([
+      ["m", "input"],
+      ["", "reset"],
+    ]);
+  });
+
   it("skips disabled options with the arrow keys", async () => {
     const { last } = setup();
     await userEvent.click(box());

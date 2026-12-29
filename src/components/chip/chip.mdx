@@ -20,7 +20,7 @@ The remove control renders only when `onRemove` is provided. `onRemove` reports 
 Appearance props:
 
 - `tone` defaults to `"neutral"` and accepts the full tone palette. Tones are painted as a wash with matching dark text, not a solid fill.
-- `variant` is `"filled"` (default, a wash of the tone) or `"outlined"` (the surface with a border matching the label colour). Prefer `outlined` for dense sets where colour carries no information.
+- `variant` is `"filled"` (default, a wash of the tone) or `"outline"` (the surface with a border matching the label colour). Prefer `outline` for dense sets where colour carries no information.
 - `variant="status"` has no shape, only a dot in the colour of the tone and plain text, for the cells of a table. `dot` puts the same dot in the other looks, and `pulse` sends a ring out of it, for something that is going on now.
 - `size` is `"sm"`, `"md"` (default) or `"lg"`.
 - `icon` is a decorative leading icon and is `aria-hidden`. When an icon carries meaning the text does not, put that meaning in the text instead.
@@ -64,7 +64,7 @@ A tone colours the chip lightly, so that a row of them stays calm. Use it to say
 
 ### Variants
 
-`filled` has a light fill and `outlined` only a border. Prefer `outlined` when there are many chips and the colour says nothing.
+`filled` has a light fill and `outline` only a border. Prefer `outline` when there are many chips and the colour says nothing.
 
 <Canvas of={ChipStories.Variants} />
 

@@ -46,7 +46,7 @@ const GroupLabel = ({ children }: { children: ReactNode }) => (
   <code style={{ color: "var(--uir-text-muted)", fontSize: "0.8125rem" }}>{children}</code>
 );
 
-const VARIANTS = ["simple", "outlined", "filled", "regular"] as const;
+const VARIANTS = ["simple", "outline", "filled", "regular"] as const;
 const TONES = ["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const;
 const SIZES = ["sm", "md", "lg"] as const;
 
@@ -57,7 +57,7 @@ const meta = {
   argTypes: {
     variant: {
       control: "inline-radio",
-      options: ["simple", "outlined", "filled", "regular"],
+      options: ["simple", "outline", "filled", "regular"],
       description:
         "`simple` keeps the label outside the box. The other three integrate it and float it when focused or populated.",
     },
@@ -303,7 +303,7 @@ export const ControlledVsUncontrolled: Story = {
           <GroupLabel>controlled</GroupLabel>
           <Textbox
             {...args}
-            variant="outlined"
+            variant="outline"
             id="cu-controlled"
             label="Name"
             value={name}
@@ -322,7 +322,7 @@ export const ControlledVsUncontrolled: Story = {
           <GroupLabel>uncontrolled</GroupLabel>
           <Textbox
             {...args}
-            variant="outlined"
+            variant="outline"
             id="cu-uncontrolled"
             label="Name"
             defaultValue="Ada"
@@ -385,7 +385,7 @@ export const InteractionStates: Story = {
         <GroupLabel>disabled — out of the tab order, not submitted</GroupLabel>
         <Textbox
           {...args}
-          variant="outlined"
+          variant="outline"
           id="state-disabled"
           label="Account ID"
           defaultValue="ACC-0042"
@@ -397,7 +397,7 @@ export const InteractionStates: Story = {
         <GroupLabel>readOnly — focusable, submitted, not dimmed</GroupLabel>
         <Textbox
           {...args}
-          variant="outlined"
+          variant="outline"
           id="state-readonly"
           label="Account ID"
           defaultValue="ACC-0042"
@@ -409,7 +409,7 @@ export const InteractionStates: Story = {
         <GroupLabel>required — asterisk plus the hidden word</GroupLabel>
         <Textbox
           {...args}
-          variant="outlined"
+          variant="outline"
           id="state-required"
           label="Email address"
           type="email"
@@ -421,7 +421,7 @@ export const InteractionStates: Story = {
         <GroupLabel>required and populated</GroupLabel>
         <Textbox
           {...args}
-          variant="outlined"
+          variant="outline"
           id="state-required-filled"
           label="Email address"
           type="email"
@@ -452,7 +452,7 @@ export const Tones: Story = {
           <GroupLabel>{tone}</GroupLabel>
           <Textbox
             {...args}
-            variant="outlined"
+            variant="outline"
             tone={tone}
             id={`tone-${tone}`}
             label={`${tone} field`}
@@ -527,7 +527,7 @@ export const PlaceholderAndLabel: Story = {
         <GroupLabel>both — the normal case</GroupLabel>
         <Textbox
           {...args}
-          variant="outlined"
+          variant="outline"
           id="pl-both"
           label="Email address"
           placeholder="you@example.com"
@@ -537,14 +537,14 @@ export const PlaceholderAndLabel: Story = {
 
       <Field>
         <GroupLabel>label only — no format hint</GroupLabel>
-        <Textbox {...args} variant="outlined" id="pl-label-only" label="Email address" />
+        <Textbox {...args} variant="outline" id="pl-label-only" label="Email address" />
       </Field>
 
       <Field>
         <GroupLabel>placeholder only — no accessible name</GroupLabel>
         <Textbox
           {...args}
-          variant="outlined"
+          variant="outline"
           id="pl-placeholder-only"
           label={undefined}
           placeholder="you@example.com"
@@ -556,7 +556,7 @@ export const PlaceholderAndLabel: Story = {
         <GroupLabel>with a value — the placeholder is gone</GroupLabel>
         <Textbox
           {...args}
-          variant="outlined"
+          variant="outline"
           id="pl-filled"
           label="Email address"
           placeholder="you@example.com"
@@ -595,7 +595,7 @@ export const NativeInputAttributes: Story = {
     <div style={{ display: "grid", gap: "var(--uir-space)", maxWidth: "32rem" }}>
       <Textbox
         {...args}
-        variant="outlined"
+        variant="outline"
         id="dom-email"
         label="Email address"
         name="email"
@@ -636,7 +636,7 @@ export const AriaLabelledOnly: Story = {
     <div style={{ display: "grid", gap: "var(--uir-space-lg)", maxWidth: "30rem" }}>
       <Textbox
         {...args}
-        variant="outlined"
+        variant="outline"
         id="aria-search"
         label={undefined}
         aria-label="Search projects"
@@ -646,7 +646,7 @@ export const AriaLabelledOnly: Story = {
 
       <Textbox
         {...args}
-        variant="outlined"
+        variant="outline"
         id="aria-external-label"
         label={undefined}
         aria-labelledby="external-label"
@@ -687,7 +687,7 @@ export const Adornments: Story = {
           <GroupLabel>prefix — an icon</GroupLabel>
           <Textbox
             {...args}
-            variant="outlined"
+            variant="outline"
             id="ad-search"
             label="Search"
             startAdornment={<Search />}
@@ -698,7 +698,7 @@ export const Adornments: Story = {
           <GroupLabel>prefix and suffix — units</GroupLabel>
           <Textbox
             {...args}
-            variant="outlined"
+            variant="outline"
             id="ad-amount"
             label="Amount"
             type="text"
@@ -713,7 +713,7 @@ export const Adornments: Story = {
           <div style={{ alignItems: "flex-end", display: "flex", gap: "var(--uir-space-xs)" }}>
             <Textbox
               {...args}
-              variant="outlined"
+              variant="outline"
               id="ad-password"
               label="Password"
               type={revealed ? "text" : "password"}
@@ -783,7 +783,7 @@ export const AdornmentRevealOnFloat: Story = {
       <div className="uir-demo-reveal">
         <Textbox
           {...args}
-          variant="outlined"
+          variant="outline"
           id="reveal-domain"
           label="Domain"
           endAdornment=".example.com"
@@ -821,7 +821,7 @@ export const AdornmentRevealOnFloat: Story = {
 export const Multiline: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space-lg)", maxWidth: "34rem" }}>
-      {(["simple", "outlined"] as const).map((variant) => (
+      {(["simple", "outline"] as const).map((variant) => (
         <Field key={variant}>
           <GroupLabel>{variant}</GroupLabel>
 
@@ -925,12 +925,12 @@ export const HelperTextHeight: Story = {
           <div style={row}>
             <Textbox
               {...args}
-              variant="outlined"
+              variant="outline"
               id="hh-a"
               label="Name"
               helperText="Please enter your name."
             />
-            <Textbox {...args} variant="outlined" id="hh-b" label="Name" />
+            <Textbox {...args} variant="outline" id="hh-b" label="Name" />
           </div>
         </Field>
 
@@ -939,12 +939,12 @@ export const HelperTextHeight: Story = {
           <div style={row}>
             <Textbox
               {...args}
-              variant="outlined"
+              variant="outline"
               id="hh-space"
               label="Name"
               helperText="Please enter your name."
             />
-            <Textbox {...args} variant="outlined" id="hh-space2" label="Name" helperText=" " />
+            <Textbox {...args} variant="outline" id="hh-space2" label="Name" helperText=" " />
           </div>
         </Field>
 
@@ -953,12 +953,12 @@ export const HelperTextHeight: Story = {
           <div style={row}>
             <Textbox
               {...args}
-              variant="outlined"
+              variant="outline"
               id="hh-c"
               label="Name"
               helperText="Please enter your name."
             />
-            <Textbox {...args} variant="outlined" id="hh-d" label="Name" helperText={"\u00a0"} />
+            <Textbox {...args} variant="outline" id="hh-d" label="Name" helperText={"\u00a0"} />
           </div>
         </Field>
 
@@ -967,12 +967,12 @@ export const HelperTextHeight: Story = {
           <div style={{ ...row, alignItems: "normal" }}>
             <Textbox
               {...args}
-              variant="outlined"
+              variant="outline"
               id="hh-e"
               label="Name"
               helperText="Please enter your name."
             />
-            <Textbox {...args} variant="outlined" id="hh-f" label="Name" />
+            <Textbox {...args} variant="outline" id="hh-f" label="Name" />
           </div>
         </Field>
       </div>
@@ -1033,7 +1033,7 @@ export const NumberType: Story = {
     <div style={{ display: "grid", gap: "var(--uir-space-lg)", maxWidth: "30rem" }}>
       <Textbox
         {...args}
-        variant="outlined"
+        variant="outline"
         id="number-native"
         label="Amount"
         type="number"
@@ -1041,7 +1041,7 @@ export const NumberType: Story = {
       />
       <Textbox
         {...args}
-        variant="outlined"
+        variant="outline"
         id="number-text"
         label="Amount"
         type="text"
@@ -1075,7 +1075,7 @@ export const InputTypes: Story = {
           <GroupLabel>{type}</GroupLabel>
           <Textbox
             {...args}
-            variant="outlined"
+            variant="outline"
             id={`type-${type}`}
             type={type}
             label={type}
@@ -1097,14 +1097,14 @@ export const InputTypes: Story = {
 export const IntrinsicWidth: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space-lg)", maxWidth: "34rem" }}>
-      <Textbox {...args} variant="outlined" id="iw-short" label="PIN" />
+      <Textbox {...args} variant="outline" id="iw-short" label="PIN" />
       <Textbox
         {...args}
-        variant="outlined"
+        variant="outline"
         id="iw-long"
         label="A considerably longer label than the one above it"
       />
-      <Textbox {...args} variant="outlined" id="iw-value" label="Code" defaultValue="ABC-123-XYZ" />
+      <Textbox {...args} variant="outline" id="iw-value" label="Code" defaultValue="ABC-123-XYZ" />
     </div>
   ),
 };
@@ -1124,7 +1124,7 @@ export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space-lg)", maxWidth: "34rem" }}>
-      {(["simple", "outlined"] as const).map((variant) => (
+      {(["simple", "outline"] as const).map((variant) => (
         <Field key={variant}>
           <GroupLabel>{variant}</GroupLabel>
           <Textbox
@@ -1203,7 +1203,7 @@ export const RtlVariants: Story = {
 /**
  * Every variant in the dark scheme.
  *
- * The notch is the thing to check here. `outlined`'s label has to be the same
+ * The notch is the thing to check here. `outline`'s label has to be the same
  * colour as the control it straddles, in every scheme — otherwise it is a patch of
  * the wrong colour sitting on the border.
  */

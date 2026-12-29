@@ -48,7 +48,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(inPro
     banner = false,
     actionPlacement = "below",
     title,
-    titleLevel = "h3",
+    titleAs = "h3",
     action,
     dismissible = false,
     dismissLabel,
@@ -90,7 +90,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(inPro
 
   const dismissName = dismissLabel ?? t("common.close");
 
-  const Title = titleLevel;
+  const Title = titleAs;
   const glyph =
     icon === false ? null : isRenderable(icon) ? icon : statusGlyph(tone, "uir-alert__glyph");
 

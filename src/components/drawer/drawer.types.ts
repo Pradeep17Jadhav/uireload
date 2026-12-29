@@ -42,21 +42,17 @@ export interface DrawerOwnProps {
    */
   defaultOpen?: boolean | undefined;
 
-  /**
-   * Called when the drawer asks to close.
-   *
-   * Reports a reason, like `Dialog`: a user dismissing it and a consumer resetting it are different
-   * facts and a consumer that cannot tell them apart will undo its own navigation.
-   */
-  onClose?: ((reason: DrawerCloseReason) => void) | undefined;
+  /** Called with the new open state when the drawer asks to close, controlled or not. */
+  onOpenChange?: ((open: boolean) => void) | undefined;
 
   /**
-   * Why the drawer is asking to close.
+   * Called when the drawer asks to close, with why.
    *
    * `escape` is the key, `dismiss` the close button or a click on the backdrop, and `programmatic` a
-   * consumer closing it from outside.
+   * consumer closing it from outside. It is called for every close, controlled or not, after
+   * `onOpenChange`.
    */
-  onDismiss?: ((reason: DrawerCloseReason) => void) | undefined;
+  onClose?: ((reason: DrawerCloseReason) => void) | undefined;
 
   /**
    * Which edge the drawer slides in from.

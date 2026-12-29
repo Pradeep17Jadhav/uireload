@@ -116,7 +116,7 @@ describe("Alert: content", () => {
 
   it("accepts a different title level", () => {
     render(
-      <Alert title="Note" titleLevel="h2">
+      <Alert title="Note" titleAs="h2">
         Body
       </Alert>
     );
@@ -329,7 +329,7 @@ describe("Alert: direction and scheme", () => {
 
   it("renders every tone in every variant in every scheme", () => {
     for (const scheme of ["light", "dark", "high-contrast"] as const) {
-      for (const variant of ["soft", "outlined", "solid"] as const) {
+      for (const variant of ["soft", "outline", "solid"] as const) {
         for (const tone of [
           "primary",
           "secondary",

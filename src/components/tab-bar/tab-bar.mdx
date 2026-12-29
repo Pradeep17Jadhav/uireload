@@ -32,10 +32,10 @@ Use `value` for a controlled bar or `defaultValue` for an uncontrolled one; when
 
 `activation` controls whether arrow keys move only focus or also move selection:
 
-- `automatic` is the default and resolves per orientation: on a horizontal bar it means manual activation, and on a vertical bar it means automatic activation.
+- `auto` is the default and resolves per orientation: on a horizontal bar it means manual activation, and on a vertical bar it means automatic activation.
 - Under manual activation, arrow keys move focus and `Enter` or `Space` moves selection. This is the default on horizontal bars because arrowing across a strip should not fire a request or discard form state for every tab passed.
 - Under automatic activation, moving focus also selects the tab. Use it when panels are cheap and independent.
-- `automatic-activation` forces automatic activation on a horizontal bar; `manual` forces manual activation on a vertical one.
+- `automatic` forces automatic activation on a horizontal bar; `manual` forces manual activation on a vertical one.
 
 Focus and selection are separate state. Arrows step from the focused tab, and focus follows selection changes made from outside, such as a deep link or a reset.
 

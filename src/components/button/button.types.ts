@@ -9,7 +9,7 @@ import type { Shape, Size, Tone, Variant } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../internal/slots";
 
 /** Inner parts of a button, for `classNames` and `slotProps`. */
-export type ButtonPart = "root" | "label" | "startIcon" | "endIcon" | "loading";
+export type ButtonPart = "root" | "label" | "start-icon" | "end-icon" | "loading";
 
 /**
  * Props specific to `Button`. Everything else comes from the native element.

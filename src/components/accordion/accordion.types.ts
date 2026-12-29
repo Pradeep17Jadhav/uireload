@@ -106,8 +106,8 @@ export interface AccordionOwnPropsBase {
    */
   headingLevel?: AccordionHeadingLevel | undefined;
 
-  /** Visual style. @default "outlined" */
-  variant?: "outlined" | "plain" | "separated" | "filled" | undefined;
+  /** Visual style. @default "outline" */
+  variant?: "outline" | "plain" | "separated" | "filled" | undefined;
 
   /** What shows that an item is open: an arrow that turns, or a plus that becomes a minus. @default "chevron" */
   indicator?: "chevron" | "plus" | undefined;

@@ -66,7 +66,7 @@
     color: var(--uir-alert-title, var(--uir-text));
   }
 
-  .uir-alert[data-variant="outlined"] {
+  .uir-alert[data-variant="outline"] {
     --uir-alert-fill: var(--uir-surface-raised);
     --uir-alert-text: var(--uir-text);
     --uir-alert-border: color-mix(in srgb, var(--uir-tone-border) 55%, var(--uir-border));

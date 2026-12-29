@@ -907,7 +907,7 @@ const CASES: Record<string, Case> = {
     base: { children: "Vegan", intent: "button" },
     props: {
       shape: ["rounded", "square"],
-      variant: ["outlined", "solid", "status"],
+      variant: ["outline", "solid", "status"],
       selected: [true, false],
     },
   },
@@ -1028,7 +1028,7 @@ const CASES: Record<string, Case> = {
     base: { pageCount: 9, page: 3 },
     props: {
       layout: ["compact"],
-      variant: ["outlined"],
+      variant: ["outline"],
       shape: ["pill", "square"],
       showJump: [true],
       totalItems: { try: [90], with: { pageSize: 10 } },
@@ -1048,7 +1048,7 @@ const CASES: Record<string, Case> = {
     parts: false,
     base: { children: "Saved" },
     props: {
-      variant: ["outlined", "solid", "accent"],
+      variant: ["outline", "solid", "accent"],
       size: ["sm"],
       banner: [true],
       actionPlacement: { try: ["end"], with: { action: "Undo" } },

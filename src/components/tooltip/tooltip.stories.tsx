@@ -18,7 +18,7 @@ const meta = {
   argTypes: {
     placement: {
       control: "inline-radio",
-      options: ["top", "bottom", "inline-start", "inline-end"],
+      options: ["top", "bottom", "start", "end"],
     },
     describe: { control: "inline-radio", options: ["tooltip", "label"] },
     delay: { control: { type: "number", min: 0, max: 1000 } },
@@ -113,7 +113,7 @@ export const AlwaysOpen: Story = {
   ),
 };
 
-/** Every placement. `inline-start` / `inline-end` mirror in RTL without a second prop. */
+/** Every placement. `start` / `end` mirror in RTL without a second prop. */
 export const Placements: Story = {
   render: (args) => (
     <div
@@ -125,7 +125,7 @@ export const Placements: Story = {
         padding: "4rem 0",
       }}
     >
-      {(["top", "bottom", "inline-start", "inline-end"] as const).map((placement) => (
+      {(["top", "bottom", "start", "end"] as const).map((placement) => (
         <Tooltip key={placement} {...args} placement={placement} label={`placement: ${placement}`}>
           <Button variant="outline">{placement}</Button>
         </Tooltip>
@@ -243,7 +243,7 @@ export const HighContrastRtl: Story = {
     <div
       style={{ display: "flex", flexWrap: "wrap", gap: "3rem var(--uir-space)", padding: "3rem" }}
     >
-      {(["top", "bottom", "inline-start", "inline-end"] as const).map((placement) => (
+      {(["top", "bottom", "start", "end"] as const).map((placement) => (
         <Tooltip key={placement} {...args} placement={placement} label={placement} open>
           <Button variant="outline">زر</Button>
         </Tooltip>

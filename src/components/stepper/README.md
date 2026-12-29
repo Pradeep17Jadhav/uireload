@@ -14,7 +14,7 @@ is recorded in `docs/references.md`, which is not published.
 | `steps`            | `StepperStep[]`                                | —              | **Required.**                                                                                           |
 | `active`           | `number`                                       | `0`            | Zero-based. Clamped.                                                                                    |
 | `onStepChange`     | `(index: number) => void`                      | —              | The component never moves.                                                                              |
-| `navigation`       | `"linear" \| "non-linear"`                     | `"linear"`     |                                                                                                         |
+| `navigation`       | `"linear" \| "free"`                           | `"linear"`     |                                                                                                         |
 | `orientation`      | `"horizontal" \| "vertical"`                   | `"horizontal"` |                                                                                                         |
 | `responsive`       | `boolean`                                      | `true`         | A horizontal strip without room for its steps puts them under one another. `false` keeps it horizontal. |
 | `variant`          | `"numbered" \| "dots" \| "bar"`                | `"numbered"`   | `dots` is small, for a side note or a phone. `bar` is a row of lines that fill up, for a short form.    |
@@ -59,7 +59,7 @@ Going **back** is allowed. A wizard you cannot return to in order to fix the add
 steps ago is a wizard people abandon. Jumping **ahead** is not, because arriving there is the wizard's
 decision rather than the user's.
 
-`navigation="non-linear"` makes every step the user has not reached a button, forward ones included —
+`navigation="free"` makes every step the user has not reached a button, forward ones included —
 right when nothing before the current step has to be filled in first.
 
 ### The current step's header is always a `<div>`

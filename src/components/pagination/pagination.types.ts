@@ -74,8 +74,8 @@ export interface PaginationOwnProps {
    */
   responsive?: boolean | undefined;
 
-  /** `outlined` puts a line around each button. @default "plain" */
-  variant?: "plain" | "outlined" | undefined;
+  /** `outline` puts a line around each button. @default "plain" */
+  variant?: "plain" | "outline" | undefined;
 
   /** Shape of the corners. @default "rounded" */
   shape?: Shape | undefined;

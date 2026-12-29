@@ -29,7 +29,7 @@ The stepper is controlled: `active` is the zero-based index of the current step 
 ### Navigation
 
 - `navigation="linear"` (the default) makes the steps behind the current one buttons, so the user can go back and fix an earlier answer. Steps ahead are plain text, because arriving there is the wizard's decision.
-- `navigation="non-linear"` makes every step except the current one a button, forward steps included, for sequences where nothing earlier has to be completed first.
+- `navigation="free"` makes every step except the current one a button, forward steps included, for sequences where nothing earlier has to be completed first.
 - In both modes the current step's header is a `div`, because activating it would report a move that did not happen. Steps that cannot be entered are also `div`s rather than disabled buttons, so `Tab` stops on exactly the reachable steps and nothing is announced as an unavailable control.
 
 ### Layout and content
@@ -52,9 +52,9 @@ Shows how far someone is in a task with several steps. They can go back to an ea
 
 <Canvas of={StepperStories.Default} />
 
-### Non-linear navigation
+### Free navigation
 
-`navigation="non-linear"` lets people open any step. Use it when the steps do not depend on each other.
+`navigation="free"` lets people open any step. Use it when the steps do not depend on each other.
 
 <Canvas of={StepperStories.NonLinear} />
 

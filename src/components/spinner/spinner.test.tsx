@@ -44,7 +44,7 @@ describe("Spinner", () => {
 
       const root = screen.getByTestId("root");
       expect(root).toHaveAttribute("data-size", "md");
-      expect(root).toHaveAttribute("data-thickness", "md");
+      expect(root).toHaveAttribute("data-thickness", "regular");
       expect(root).toHaveAttribute("data-tone", "primary");
     });
 

@@ -27,7 +27,7 @@ Around a control that can take focus, such as a button, the tooltip belongs to t
 
 ### Placement and surface
 
-- `placement` — `top` (default), `bottom`, `inline-start` or `inline-end`. Logical placements mirror in RTL.
+- `placement` — `top` (default), `bottom`, `start` or `end`. Logical placements mirror in RTL.
 - `offset` — gap in pixels between trigger and surface; default `8`.
 - `arrow` — draws the pointer triangle; default `true`. The arrow follows the trigger when the surface has to shift.
 - The surface is portalled with `position: fixed`, so an ancestor's overflow cannot clip it. It flips to the opposite side when the requested side does not fit, reports the side it landed on through `data-placement`, and repositions on scroll and resize. Long text wraps at `max-inline-size: 20ch`.

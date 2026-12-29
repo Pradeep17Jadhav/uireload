@@ -89,7 +89,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
     open: openProp,
     defaultOpen = false,
     onClose,
-    onDismiss,
+    onOpenChange,
     duration = DEFAULT_DURATION,
     placement = "bottom-end",
     tone = "neutral",
@@ -117,6 +117,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
   const [open, setOpen] = useControllableState<boolean>({
     value: openProp,
     defaultValue: defaultOpen,
+    onChange: onOpenChange,
   });
 
   const baseId = useId();
@@ -166,14 +167,14 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
   /*
    * The latest callbacks, read at call time.
    *
-   * `requestClose` used to list `onClose`, `onDismiss` and `openProp` as dependencies, and the timer
+   * `requestClose` used to list `onClose` as a dependency, and the timer
    * effect depends on it through `start`. A parent passing an inline `onClose` therefore gave it a new
    * identity on every render, the effect re-ran, and the countdown restarted from the full duration:
    * a snackbar whose owner re-rendered more often than the duration never timed out. Reading the
    * callbacks through a ref keeps `requestClose`, `start` and the effect stable.
    */
-  const latest = useRef({ onClose, onDismiss, openProp, setOpen });
-  latest.current = { onClose, onDismiss, openProp, setOpen };
+  const latestOnClose = useRef(onClose);
+  latestOnClose.current = onClose;
 
   const requestClose = useCallback(
     (reason: SnackbarCloseReason) => {
@@ -184,26 +185,11 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
         closed.current = false;
       });
       clear();
-      const { onClose, onDismiss, openProp, setOpen } = latest.current;
-
-      /*
-       * Both callbacks, both always.
-       *
-       * `onClose` is the request and `onDismiss` is the fact. In uncontrolled mode the component acts
-       * on the request; in controlled mode it does not, and the consumer must — so `onDismiss` exists
-       * to be the one a consumer can rely on having fired by the time the snackbar is gone.
-       */
-      onClose?.(reason);
-      if (openProp === undefined) setOpen(false);
-
-      /*
-       * `onDismiss` fires here rather than at each call site, so it cannot be missed by a reason added
-       * later — and so a consumer can rely on it having fired for *every* close, not just the ones
-       * someone remembered to wire up.
-       */
-      onDismiss?.(reason);
+      /* A controlled snackbar only asks: `setOpen` calls `onOpenChange`, and the parent decides, as with `Dialog`. */
+      setOpen(false);
+      latestOnClose.current?.(reason);
     },
-    [clear]
+    [clear, setOpen]
   );
 
   /**

@@ -16,38 +16,38 @@ The `type` union is the seven values every enterprise input publishes: `Text`, `
 
 ## Props
 
-| Prop                        | Type                                              | Default     | Notes                                                                                                                                                                                       |
-| --------------------------- | ------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `label`                     | `ReactNode`                                       | —           | Visible `<label for>`.                                                                                                                                                                      |
-| `helperText`                | `ReactNode`                                       | —           | Announced via `aria-describedby`.                                                                                                                                                           |
-| `invalid`                   | `boolean`                                         | `false`     | `aria-invalid` + the `danger` role set, whatever the tone.                                                                                                                                  |
-| `status`                    | `"warning" \| "success" \| "info"`                | —           | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it.                                                                            |
-| `size`                      | `"sm" \| "md" \| "lg"`                            | `"md"`      | `docs/foundations.md` §2.                                                                                                                                                                   |
-| `variant`                   | `"simple" \| "outlined" \| "filled" \| "regular"` | `"simple"`  | A field's own ladder. See below.                                                                                                                                                            |
-| `tone`                      | any of the seven tones                            | `"neutral"` | Advisory intent. `invalid` overrides it.                                                                                                                                                    |
-| `disabled`                  | `boolean`                                         | `false`     | Native `disabled`: out of the tab order, not submitted.                                                                                                                                     |
-| `readOnly`                  | `boolean`                                         | `false`     | Native `readonly`: still focusable, still submitted.                                                                                                                                        |
-| `required`                  | `boolean`                                         | `false`     | Native `required` + a hidden "Required" in the label.                                                                                                                                       |
-| `fullWidth`                 | `boolean`                                         | `false`     | The only layout-affecting prop, as on every control.                                                                                                                                        |
-| `multiline`                 | `boolean`                                         | `false`     | Renders a `<textarea>`; `type` is dropped.                                                                                                                                                  |
-| `rows`                      | `number`                                          | browser     | Textarea only. A fixed height.                                                                                                                                                              |
-| `minRows` / `maxRows`       | `number`                                          | —           | Textarea only. Either one turns auto-sizing on.                                                                                                                                             |
-| `reserveHelperSpace`        | `boolean`                                         | `false`     | Keeps the helper row's height with no `helperText`.                                                                                                                                         |
-| `startAdornment`            | `ReactNode`                                       | —           | Decorative, `aria-hidden`.                                                                                                                                                                  |
-| `endAdornment`              | `ReactNode`                                       | —           | Decorative, `aria-hidden`.                                                                                                                                                                  |
-| `startAction` / `endAction` | `ReactNode`                                       | —           | Interactive (a clear button); stays in the a11y tree.                                                                                                                                       |
-| `classNames` / `slotProps`  | per part                                          | —           | root, label, control, input, helper, start/endAdornment.                                                                                                                                    |
-| `value`                     | `string`                                          | —           | Controlled value.                                                                                                                                                                           |
-| `defaultValue`              | `string`                                          | `""`        | Uncontrolled initial value.                                                                                                                                                                 |
-| `onValueChange`             | `(value: string) => void`                         | —           | Every keystroke.                                                                                                                                                                            |
-| `type`                      | `TextboxType`                                     | `"text"`    | Text types plus `date`, `time`, `datetime-local`, `month`, `week`, `color`.                                                                                                                 |
-| `ref`                       | `Ref<TextboxElement>`                             | —           | The `<input>`, or the `<textarea>` when `multiline`.                                                                                                                                        |
-| `className`                 | `string`                                          | —           | Always merged onto the **root**, never the input.                                                                                                                                           |
-| `messages`                  | `Messages`                                        | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.                                                                                       |
-| `showCount`                 | `boolean`                                         | `false`     | Counts the letters, under the field at its end: "42 / 200" with a `maxLength`, and "42" without one. What is left is read out near the end.                                                 |
-| `clearable`                 | `boolean`                                         | `false`     | Adds a button that empties the field while it has text.                                                                                                                                     |
-| `allowOver`                 | `boolean`                                         | `false`     | Lets people type past `maxLength`, and turns the count red. For text that is pasted and then cut down, where the browser would silently drop the rest. Check the length before you send it. |
-| `getCount`                  | `((value: string) => number)`                     | —           | Counts something else, such as words: `(text) => text.split(/\s+/).filter(Boolean).length`. Use it with `allowOver`.                                                                        |
+| Prop                        | Type                                             | Default     | Notes                                                                                                                                                                                       |
+| --------------------------- | ------------------------------------------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`                     | `ReactNode`                                      | —           | Visible `<label for>`.                                                                                                                                                                      |
+| `helperText`                | `ReactNode`                                      | —           | Announced via `aria-describedby`.                                                                                                                                                           |
+| `invalid`                   | `boolean`                                        | `false`     | `aria-invalid` + the `danger` role set, whatever the tone.                                                                                                                                  |
+| `status`                    | `"warning" \| "success" \| "info"`               | —           | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it.                                                                            |
+| `size`                      | `"sm" \| "md" \| "lg"`                           | `"md"`      | `docs/foundations.md` §2.                                                                                                                                                                   |
+| `variant`                   | `"simple" \| "outline" \| "filled" \| "regular"` | `"simple"`  | A field's own ladder. See below.                                                                                                                                                            |
+| `tone`                      | any of the seven tones                           | `"neutral"` | Advisory intent. `invalid` overrides it.                                                                                                                                                    |
+| `disabled`                  | `boolean`                                        | `false`     | Native `disabled`: out of the tab order, not submitted.                                                                                                                                     |
+| `readOnly`                  | `boolean`                                        | `false`     | Native `readonly`: still focusable, still submitted.                                                                                                                                        |
+| `required`                  | `boolean`                                        | `false`     | Native `required` + a hidden "Required" in the label.                                                                                                                                       |
+| `fullWidth`                 | `boolean`                                        | `false`     | The only layout-affecting prop, as on every control.                                                                                                                                        |
+| `multiline`                 | `boolean`                                        | `false`     | Renders a `<textarea>`; `type` is dropped.                                                                                                                                                  |
+| `rows`                      | `number`                                         | browser     | Textarea only. A fixed height.                                                                                                                                                              |
+| `minRows` / `maxRows`       | `number`                                         | —           | Textarea only. Either one turns auto-sizing on.                                                                                                                                             |
+| `reserveHelperSpace`        | `boolean`                                        | `false`     | Keeps the helper row's height with no `helperText`.                                                                                                                                         |
+| `startAdornment`            | `ReactNode`                                      | —           | Decorative, `aria-hidden`.                                                                                                                                                                  |
+| `endAdornment`              | `ReactNode`                                      | —           | Decorative, `aria-hidden`.                                                                                                                                                                  |
+| `startAction` / `endAction` | `ReactNode`                                      | —           | Interactive (a clear button); stays in the a11y tree.                                                                                                                                       |
+| `classNames` / `slotProps`  | per part                                         | —           | root, label, control, input, helper, start-adornment, end-adornment.                                                                                                                        |
+| `value`                     | `string`                                         | —           | Controlled value.                                                                                                                                                                           |
+| `defaultValue`              | `string`                                         | `""`        | Uncontrolled initial value.                                                                                                                                                                 |
+| `onValueChange`             | `(value: string) => void`                        | —           | Every keystroke.                                                                                                                                                                            |
+| `type`                      | `TextboxType`                                    | `"text"`    | Text types plus `date`, `time`, `datetime-local`, `month`, `week`, `color`.                                                                                                                 |
+| `ref`                       | `Ref<TextboxElement>`                            | —           | The `<input>`, or the `<textarea>` when `multiline`.                                                                                                                                        |
+| `className`                 | `string`                                         | —           | Always merged onto the **root**, never the input.                                                                                                                                           |
+| `messages`                  | `Messages`                                       | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.                                                                                       |
+| `showCount`                 | `boolean`                                        | `false`     | Counts the letters, under the field at its end: "42 / 200" with a `maxLength`, and "42" without one. What is left is read out near the end.                                                 |
+| `clearable`                 | `boolean`                                        | `false`     | Adds a button that empties the field while it has text.                                                                                                                                     |
+| `allowOver`                 | `boolean`                                        | `false`     | Lets people type past `maxLength`, and turns the count red. For text that is pasted and then cut down, where the browser would silently drop the rest. Check the length before you send it. |
+| `getCount`                  | `((value: string) => number)`                    | —           | Counts something else, such as words: `(text) => text.split(/\s+/).filter(Boolean).length`. Use it with `allowOver`.                                                                        |
 
 Everything else in `InputHTMLAttributes` is forwarded to the text entry element, so
 `name`, `form`, `placeholder`, `autoComplete`, `maxLength`, `inputMode`, `enterKeyHint` and
@@ -155,15 +155,15 @@ a calendar popover, use `DateField`. `range` and `file` remain absent: neither i
 
 `simple` is the default, so the least surprising rendering is the one you get without asking.
 
-| Value      | Box                        | Label                                  |
-| ---------- | -------------------------- | -------------------------------------- |
-| `simple`   | Bordered, transparent fill | **Outside**, above the box             |
-| `outlined` | Bordered, opaque fill      | **Inside**, floating over the top edge |
-| `filled`   | Filled, bottom edge only   | **Inside**, floating to the top edge   |
-| `regular`  | Underline only             | **Inside**, floating to the top edge   |
+| Value     | Box                        | Label                                  |
+| --------- | -------------------------- | -------------------------------------- |
+| `simple`  | Bordered, transparent fill | **Outside**, above the box             |
+| `outline` | Bordered, opaque fill      | **Inside**, floating over the top edge |
+| `filled`  | Filled, bottom edge only   | **Inside**, floating to the top edge   |
+| `regular` | Underline only             | **Inside**, floating to the top edge   |
 
 ```text
-simple                    outlined                  filled          regular
+simple                    outline                   filled          regular
 
 Label                      ┌──────────────┐              Label          Label
 ┌──────────────────────┐   │ Label        │      ┌────────────────┐   Value
@@ -174,7 +174,7 @@ Label                      ┌──────────────┐     
                            └──────────────────┘
 ```
 
-`outlined`, `filled` and `regular` are the **integrated** variants: their label is rendered _inside_
+`outline`, `filled` and `regular` are the **integrated** variants: their label is rendered _inside_
 `.uir-textbox__control`. `simple` keeps the classic sibling layout. That is a DOM difference, not a visual
 one, which is why it cannot be left to CSS to rearrange.
 
@@ -212,19 +212,19 @@ use alike, so there is no second copy of the input's value to fall out of step w
 The label is absolutely positioned in **both** states, resting and floated, so it is never in flow and
 the field cannot reflow when it moves. The space it floats into is reserved statically:
 
-- `outlined` pads the root's block start by half the floated label's line box, which is exactly how far
+- `outline` pads the root's block start by half the floated label's line box, which is exactly how far
   the floated label pokes above the border.
 - `filled` and `regular` pad the input's block start by a fixed label band (`--uir-control-font-size-xs`
   times its line height, plus a hairline), so the value sits under the floated label.
 
 Resting, the label is centred in the box (`inset-block-start: 50%; translate: 0 -50%`), which is where
 the placeholder would be drawn; a multiline field rests it on the first line instead. Floated, it shrinks
-to `--uir-control-font-size-xs` and moves onto the top border (`outlined`) or to the top of the box
+to `--uir-control-font-size-xs` and moves onto the top border (`outline`) or to the top of the box
 (`filled`, `regular`). Both moves are transitions on position and size, and stop under reduced motion.
 
-### The notch, and only for `outlined`
+### The notch, and only for `outline`
 
-`outlined`'s floated label straddles the control's top border. The gap in that border is cut by the legend of
+`outline`'s floated label straddles the control's top border. The gap in that border is cut by the legend of
 a decorative fieldset (`FloatingNotch`, in `src/internal`), not painted with a background, so it shows on any
 page or field colour. The focus ring and the halo leave the same gap, and the label stays the accessible name.
 The box draws no border of its own while it has an outlined label. `--uir-textbox-notch-bg` still works, but
@@ -251,17 +251,17 @@ knows the size of.
 
 ## Reconciled design
 
-| Decision        | UIReload                                           | Why                                                                                                                  |
-| --------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Emphasis axis   | field's own `simple`/`outlined`/`filled`/`regular` | See below — a field's variant axis is not a button's.                                                                |
-| Validation      | `invalid` boolean                                  | Validation and intent are separate decisions. Named for `aria-invalid` and `:invalid`.                               |
-| Advisory state  | `tone`                                             | Reuses the library's tone set rather than inventing a second vocabulary.                                             |
-| `invalid` wins  | overrides `tone`                                   | A green field above a red message is worse than no colour.                                                           |
-| Label           | real `<label for>`                                 | A real label is clickable and needs no JavaScript; a floating label is a design idiom with its own contrast problem. |
-| Description     | `helperText` + automatic wiring                    | Auto-wired, because an unannounced message is the usual way this goes wrong.                                         |
-| Required marker | hidden "Required" word + `*`                       | A CSS asterisk tells a screen reader nothing (`docs/foundations.md` §8).                                             |
-| Native `type`   | narrowed to seven values                           | A typo becomes a compile error, as `ButtonType` already does.                                                        |
-| Ref target      | the `<input>`/`<textarea>`                         | The element with focus is the thing worth a ref, and `ref` beats `inputRef` because this component is not a wrapper. |
+| Decision        | UIReload                                          | Why                                                                                                                  |
+| --------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Emphasis axis   | field's own `simple`/`outline`/`filled`/`regular` | See below — a field's variant axis is not a button's.                                                                |
+| Validation      | `invalid` boolean                                 | Validation and intent are separate decisions. Named for `aria-invalid` and `:invalid`.                               |
+| Advisory state  | `tone`                                            | Reuses the library's tone set rather than inventing a second vocabulary.                                             |
+| `invalid` wins  | overrides `tone`                                  | A green field above a red message is worse than no colour.                                                           |
+| Label           | real `<label for>`                                | A real label is clickable and needs no JavaScript; a floating label is a design idiom with its own contrast problem. |
+| Description     | `helperText` + automatic wiring                   | Auto-wired, because an unannounced message is the usual way this goes wrong.                                         |
+| Required marker | hidden "Required" word + `*`                      | A CSS asterisk tells a screen reader nothing (`docs/foundations.md` §8).                                             |
+| Native `type`   | narrowed to seven values                          | A typo becomes a compile error, as `ButtonType` already does.                                                        |
+| Ref target      | the `<input>`/`<textarea>`                        | The element with focus is the thing worth a ref, and `ref` beats `inputRef` because this component is not a wrapper. |
 
 ### Rejected, with reasons
 

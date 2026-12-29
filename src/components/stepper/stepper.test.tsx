@@ -1,7 +1,7 @@
 /**
  * Stepper tests.
  *
- * The centre of gravity is the linear/non-linear fork, because it decides which steps exist as
+ * The centre of gravity is the linear/free fork, because it decides which steps exist as
  * *buttons* — and therefore what the strip's tab stops are. The bug this guards against is the
  * mirror image: a stepper that makes unreachable steps focusable, so `Tab` lands on something inert.
  */
@@ -234,22 +234,22 @@ describe("Stepper: linear navigation", () => {
     expect(onStepChange).not.toHaveBeenCalled();
   });
 
-  it("makes every non-current step a button in non-linear mode", () => {
-    render(<Stepper navigation="non-linear" steps={STEPS} active={2} />);
+  it("makes every non-current step a button in free mode", () => {
+    render(<Stepper navigation="free" steps={STEPS} active={2} />);
 
-    // Forward ones included — the whole point of non-linear is that the user chooses.
+    // Forward ones included — the whole point of `free` is that the user chooses.
     expect(header(0).tagName).toBe("BUTTON");
     expect(header(3).tagName).toBe("BUTTON");
   });
 
   it("still leaves the current step a div, because it is not a destination", () => {
-    render(<Stepper navigation="non-linear" steps={STEPS} active={2} />);
+    render(<Stepper navigation="free" steps={STEPS} active={2} />);
 
     expect(header(2).tagName).toBe("DIV");
   });
 
   it("gives an actionable step an accessible name from its label", () => {
-    render(<Stepper navigation="non-linear" steps={STEPS} active={2} />);
+    render(<Stepper navigation="free" steps={STEPS} active={2} />);
 
     expect(screen.getByRole("button", { name: "Step 1: Account" })).toBeInTheDocument();
   });
@@ -257,7 +257,7 @@ describe("Stepper: linear navigation", () => {
   it("gives a non-string label a name from the number alone", () => {
     render(
       <Stepper
-        navigation="non-linear"
+        navigation="free"
         steps={[{ label: <span data-testid="node">Rich</span> }, { label: "Next" }]}
         active={1}
       />
@@ -272,21 +272,17 @@ describe("Stepper: changing step", () => {
   it("reports a step change from a completed step", async () => {
     const user = userEvent.setup();
     const onStepChange = vi.fn();
-    render(
-      <Stepper navigation="non-linear" onStepChange={onStepChange} steps={STEPS} active={3} />
-    );
+    render(<Stepper navigation="free" onStepChange={onStepChange} steps={STEPS} active={3} />);
 
     await user.click(screen.getByRole("button", { name: "Step 1: Account" }));
 
     expect(onStepChange).toHaveBeenCalledWith(0);
   });
 
-  it("reports a forward step change in non-linear mode", async () => {
+  it("reports a forward step change in free mode", async () => {
     const user = userEvent.setup();
     const onStepChange = vi.fn();
-    render(
-      <Stepper navigation="non-linear" onStepChange={onStepChange} steps={STEPS} active={0} />
-    );
+    render(<Stepper navigation="free" onStepChange={onStepChange} steps={STEPS} active={0} />);
 
     await user.click(screen.getByRole("button", { name: "Step 3: Billing" }));
 
@@ -295,7 +291,7 @@ describe("Stepper: changing step", () => {
 
   it("never moves itself, even when nothing is wired up", async () => {
     const user = userEvent.setup();
-    render(<Stepper navigation="non-linear" steps={STEPS} active={0} />);
+    render(<Stepper navigation="free" steps={STEPS} active={0} />);
 
     await user.click(screen.getByRole("button", { name: "Step 2: Profile" }));
 
@@ -309,9 +305,7 @@ describe("Stepper: changing step", () => {
 
     function Controlled() {
       const [active, setActive] = useState(3);
-      return (
-        <Stepper navigation="non-linear" active={active} onStepChange={setActive} steps={STEPS} />
-      );
+      return <Stepper navigation="free" active={active} onStepChange={setActive} steps={STEPS} />;
     }
 
     render(<Controlled />);
@@ -332,7 +326,7 @@ describe("Stepper: changing step", () => {
     const onStepChange = vi.fn();
     render(
       <Stepper
-        navigation="non-linear"
+        navigation="free"
         onStepChange={onStepChange}
         steps={[{ label: "Locked", disabled: true }, { label: "Open" }, { label: "Third" }]}
         active={1}
@@ -353,7 +347,7 @@ describe("Stepper: changing step", () => {
   it("leaves a disabled step's error readable", () => {
     render(
       <Stepper
-        navigation="non-linear"
+        navigation="free"
         steps={[{ label: "Locked", disabled: true, errorText: "Locked because billing failed" }]}
         active={1}
       />
@@ -367,13 +361,7 @@ describe("Stepper: changing step", () => {
     const user = userEvent.setup();
     const onStepChange = vi.fn();
     render(
-      <Stepper
-        disabled
-        navigation="non-linear"
-        onStepChange={onStepChange}
-        steps={STEPS}
-        active={3}
-      />
+      <Stepper disabled navigation="free" onStepChange={onStepChange} steps={STEPS} active={3} />
     );
 
     // Nothing was pressed: `disabled` is a flag, not an attribute on the headers, so there is no
@@ -440,7 +428,7 @@ describe("Stepper: errors", () => {
   it("points an actionable step's aria-describedby at its error", () => {
     render(
       <Stepper
-        navigation="non-linear"
+        navigation="free"
         steps={[{ label: "Billing", errorText: "Card number is invalid" }, { label: "Review" }]}
         active={1}
       />
@@ -458,12 +446,12 @@ describe("Stepper: errors", () => {
     render(
       <>
         <Stepper
-          navigation="non-linear"
+          navigation="free"
           steps={[{ label: "A", errorText: "First error" }, { label: "B" }]}
           active={1}
         />
         <Stepper
-          navigation="non-linear"
+          navigation="free"
           steps={[{ label: "A", errorText: "Second error" }, { label: "B" }]}
           active={1}
         />
@@ -481,7 +469,7 @@ describe("Stepper: errors", () => {
   });
 
   it("describes no step when there is no error", () => {
-    render(<Stepper navigation="non-linear" steps={STEPS} active={3} />);
+    render(<Stepper navigation="free" steps={STEPS} active={3} />);
 
     expect(screen.getByRole("button", { name: "Step 1: Account" })).not.toHaveAttribute(
       "aria-describedby"
@@ -618,7 +606,7 @@ describe("Stepper: direction and scheme", () => {
     for (const scheme of ["light", "dark", "high-contrast"] as const) {
       for (const orientation of ["horizontal", "vertical"] as const) {
         const { unmount } = renderWithProviders(
-          <Stepper navigation="non-linear" orientation={orientation} steps={STEPS} active={2} />,
+          <Stepper navigation="free" orientation={orientation} steps={STEPS} active={2} />,
           { scheme }
         );
 

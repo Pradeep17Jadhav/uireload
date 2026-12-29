@@ -93,7 +93,7 @@ describe("Chip: rendering", () => {
 
   it("exposes state as data attributes, not class names", () => {
     const { container } = render(
-      <Chip size="lg" tone="danger" variant="outlined">
+      <Chip size="lg" tone="danger" variant="outline">
         Weekly
       </Chip>
     );
@@ -101,8 +101,8 @@ describe("Chip: rendering", () => {
     const root = container.querySelector(".uir-chip") as HTMLElement;
     expect(root).toHaveAttribute("data-size", "lg");
     expect(root).toHaveAttribute("data-tone", "danger");
-    expect(root).toHaveAttribute("data-variant", "outlined");
-    expect(root.className).not.toMatch(/lg|danger|outlined/);
+    expect(root).toHaveAttribute("data-variant", "outline");
+    expect(root.className).not.toMatch(/lg|danger|outline/);
   });
 
   it("merges a consumer className onto the root", () => {

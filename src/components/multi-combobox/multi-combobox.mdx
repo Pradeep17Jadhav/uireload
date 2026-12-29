@@ -26,7 +26,7 @@ A field to choose several options from a list, by typing. The choices show as ch
 ```
 
 - `value` is an array of options and not of ids. Any kind of option works: `getOptionLabel`, `getOptionKey`, `getOptionDisabled` and `getOptionGroup` read it.
-- The list filters by label and description. To search on a server, pass `filterOptions={(options) => options}`, listen to `onInputValueChange` and set `loading`.
+- The list filters by label and description. To search on a server, pass `filterOptions={(options) => options}`, listen to `onInputChange` and set `loading`.
 - `onCreateOption` turns text into a new option. With `separators={[","]}` a comma adds it, and a pasted list adds each part.
 - `maxSelected` stops at a number. `maxVisibleChips` replaces the rest with "+3 more" while the field is not in use.
 - `showSelectAll` adds a row that chooses everything listed. `hideSelected` leaves chosen options out of the list.

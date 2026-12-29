@@ -110,7 +110,7 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(inPr
       {startIcon ? (
         <span
           {...partProps(
-            "startIcon",
+            "start-icon",
             "uir-button__icon",
             classNames,
             slotProps,
@@ -127,7 +127,7 @@ const ButtonImpl = forwardRef<HTMLElement, ButtonImplProps>(function Button(inPr
       {endIcon ? (
         <span
           {...partProps(
-            "endIcon",
+            "end-icon",
             "uir-button__icon",
             classNames,
             slotProps,

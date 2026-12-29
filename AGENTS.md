@@ -666,21 +666,22 @@ Additionally, because of the rule in section 1:
 
 ## 8. Conventions every component follows
 
-| Convention         | What it means                                                                                                                                                                                             |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant` / `tone` | `variant`: `ghost`, `outline`, `soft`, `solid`. `tone`: `primary`, `secondary`, `success`, `warning`, `danger`, `info`, `neutral` (`accent`/`positive` no longer exist). From `src/foundations.ts`.       |
-| `size`             | `sm`, `md`, `lg`, on the `--uir-control-*` ladder.                                                                                                                                                        |
-| Parts              | Every styled element has a stable `uir-<component>__<part>` class and is a key of the component's `<Name>Part` union.                                                                                     |
-| `classNames`       | `classNames?: PartClassNames<NamePart>` adds classes per part; `slotProps` adds props where a part takes them.                                                                                            |
-| State              | Visual state is a documented `data-*` attribute (`data-open`, `data-active`, `data-checked`, …), never a modifier class.                                                                                  |
-| Component tokens   | Read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared, so a consumer can set them at any scope. A declared variable must be read in the same file (`tests/source-hygiene.test.ts`). |
-| Hardcoded sizes    | None for size, padding, margin or font size; use tokens (`tests/button-foundation.test.ts`).                                                                                                              |
-| Screens            | Works from 320px up, with touch and with a mouse. A prop that adapts the layout to its room is called `responsive` and is on by default.                                                                  |
-| `as`               | Box, Button, Container, Grid, IconButton, Link, List, Stack, Table, Text and Tile render as another element or component (router links).                                                                  |
-| Ids                | A label, title or helper text is connected without the caller passing `id` (`useSafeId`). The caller's `id` wins, and nothing is generated when there is nothing to connect.                              |
-| Callbacks          | Pass the value, not an event. Use `onValueChange` for a value and `onOpenChange` for open state. `onChange` is only ever a native event.                                                                  |
-| Opt-in costs       | Effects with a GPU or attention cost are off by default behind a token (`--uir-backdrop-filter`, `--uir-navbar-backdrop-filter`).                                                                         |
-| Defaults           | `UIReloadConfigProvider` sets default props only; it is the one provider, and styling never needs it.                                                                                                     |
+| Convention         | What it means                                                                                                                                                                                                   |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant` / `tone` | `variant`: `ghost`, `outline`, `soft`, `solid`. `tone`: `primary`, `secondary`, `success`, `warning`, `danger`, `info`, `neutral` (`accent`/`positive` no longer exist). From `src/foundations.ts`.             |
+| `size`             | `sm`, `md`, `lg`, on the `--uir-control-*` ladder.                                                                                                                                                              |
+| Parts              | Every styled element has a stable `uir-<component>__<part>` class and is a key of the component's `<Name>Part` union.                                                                                           |
+| `classNames`       | `classNames?: PartClassNames<NamePart>` adds classes per part; `slotProps` adds props where a part takes them.                                                                                                  |
+| State              | Visual state is a documented `data-*` attribute (`data-open`, `data-active`, `data-checked`, …), never a modifier class.                                                                                        |
+| Component tokens   | Read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared, so a consumer can set them at any scope. A declared variable must be read in the same file (`tests/source-hygiene.test.ts`).       |
+| Hardcoded sizes    | None for size, padding, margin or font size; use tokens (`tests/button-foundation.test.ts`).                                                                                                                    |
+| Screens            | Works from 320px up, with touch and with a mouse. A prop that adapts the layout to its room is called `responsive` and is on by default.                                                                        |
+| `as`               | Box, Button, Container, Grid, IconButton, Link, List, Stack, Table, Text and Tile render as another element or component (router links).                                                                        |
+| Ids                | A label, title or helper text is connected without the caller passing `id` (`useSafeId`). The caller's `id` wins, and nothing is generated when there is nothing to connect.                                    |
+| Callbacks          | Pass the value, not an event. Use `onValueChange` for a value and `onOpenChange` for open state. `onChange` is only ever a native event. What closes and says why has `onClose(reason)` next to `onOpenChange`. |
+| Names              | The same thing has the same name everywhere, and an old name can only go in a major version. Look at what other components call it first; `tests/shared-names.test.ts` holds the settled ones.                  |
+| Opt-in costs       | Effects with a GPU or attention cost are off by default behind a token (`--uir-backdrop-filter`, `--uir-navbar-backdrop-filter`).                                                                               |
+| Defaults           | `UIReloadConfigProvider` sets default props only; it is the one provider, and styling never needs it.                                                                                                           |
 
 ## 8.1 Comments that ship
 

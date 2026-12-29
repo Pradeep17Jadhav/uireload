@@ -337,7 +337,7 @@ describe("Textbox: states", () => {
 });
 
 describe("Textbox: variants", () => {
-  const ALL = ["simple", "outlined", "filled", "regular"] as const;
+  const ALL = ["simple", "outline", "filled", "regular"] as const;
 
   it("accepts exactly the four documented variants", () => {
     for (const variant of ALL) {
@@ -369,7 +369,7 @@ describe("Textbox: variants", () => {
   });
 
   it("moves the label inside the control under every integrated variant", () => {
-    for (const variant of ["outlined", "filled", "regular"] as const) {
+    for (const variant of ["outline", "filled", "regular"] as const) {
       const { container, unmount } = render(
         <Textbox id={`f-${variant}`} label="Field" variant={variant} />
       );
@@ -466,20 +466,20 @@ describe("Textbox: variants", () => {
  */
 describe("Textbox: floating label state", () => {
   it("marks an empty field unpopulated", () => {
-    const { container } = render(<Textbox id="f" label="Field" variant="outlined" />);
+    const { container } = render(<Textbox id="f" label="Field" variant="outline" />);
 
     expect(rootOf(container)).not.toHaveAttribute("data-populated");
   });
 
   it("marks a field populated once it has a value", () => {
-    const { container } = render(<Textbox id="f" label="Field" variant="outlined" value="Ada" />);
+    const { container } = render(<Textbox id="f" label="Field" variant="outline" value="Ada" />);
 
     expect(rootOf(container)).toHaveAttribute("data-populated", "");
   });
 
   it("marks a field populated from defaultValue without being controlled", () => {
     const { container } = render(
-      <Textbox id="f" label="Field" variant="outlined" defaultValue="Ada" />
+      <Textbox id="f" label="Field" variant="outline" defaultValue="Ada" />
     );
 
     expect(rootOf(container)).toHaveAttribute("data-populated", "");
@@ -487,7 +487,7 @@ describe("Textbox: floating label state", () => {
 
   it("marks a field populated as the user types, uncontrolled", async () => {
     const user = userEvent.setup();
-    const { container } = render(<Textbox id="f" label="Field" variant="outlined" />);
+    const { container } = render(<Textbox id="f" label="Field" variant="outline" />);
 
     await user.type(screen.getByRole("textbox"), "A");
     expect(rootOf(container)).toHaveAttribute("data-populated", "");
@@ -495,16 +495,16 @@ describe("Textbox: floating label state", () => {
 
   it("returns to unpopulated when a controlled value is cleared", () => {
     const { container, rerender } = render(
-      <Textbox id="f" label="Field" variant="outlined" value="Ada" />
+      <Textbox id="f" label="Field" variant="outline" value="Ada" />
     );
     expect(rootOf(container)).toHaveAttribute("data-populated", "");
 
-    rerender(<Textbox id="f" label="Field" variant="outlined" value="" />);
+    rerender(<Textbox id="f" label="Field" variant="outline" value="" />);
     expect(rootOf(container)).not.toHaveAttribute("data-populated");
   });
 
   it("emits the signal for every variant, so consumer CSS can key on it uniformly", () => {
-    for (const variant of ["simple", "outlined", "filled", "regular"] as const) {
+    for (const variant of ["simple", "outline", "filled", "regular"] as const) {
       const { container, unmount } = render(
         <Textbox id={`f-${variant}`} label="Field" variant={variant} value="Ada" />
       );
@@ -523,7 +523,7 @@ describe("Textbox: floating label state", () => {
    */
   it("tracks the value rather than a separate flag", async () => {
     const user = userEvent.setup();
-    const { container } = render(<Textbox id="f" label="Field" variant="outlined" />);
+    const { container } = render(<Textbox id="f" label="Field" variant="outline" />);
     const root = rootOf(container);
 
     await user.type(screen.getByRole("textbox"), "Ada");
@@ -542,7 +542,7 @@ describe("Textbox: floating label state", () => {
  */
 describe("Textbox: label is not the placeholder", () => {
   it("keeps a consumer's placeholder on the native input", () => {
-    for (const variant of ["simple", "outlined", "filled", "regular"] as const) {
+    for (const variant of ["simple", "outline", "filled", "regular"] as const) {
       const { container, unmount } = render(
         <Textbox
           id={`f-${variant}`}
@@ -564,7 +564,7 @@ describe("Textbox: label is not the placeholder", () => {
 
   it("never uses the placeholder as the accessible name", () => {
     const { container } = render(
-      <Textbox id="f" label="Email address" placeholder="you@example.com" variant="outlined" />
+      <Textbox id="f" label="Email address" placeholder="you@example.com" variant="outline" />
     );
 
     const input = container.querySelector("input") as HTMLInputElement;
@@ -576,7 +576,7 @@ describe("Textbox: label is not the placeholder", () => {
   it("floats the label from the value alone, with no placeholder present", () => {
     // The reason `data-populated` exists rather than `:placeholder-shown`: a label that depended on a
     // placeholder would silently stop floating the moment the prop was omitted.
-    const { container } = render(<Textbox id="f" label="Field" variant="outlined" value="Ada" />);
+    const { container } = render(<Textbox id="f" label="Field" variant="outline" value="Ada" />);
 
     expect(container.querySelector("input")?.hasAttribute("placeholder")).toBe(false);
     expect(rootOf(container)).toHaveAttribute("data-populated", "");
@@ -612,11 +612,11 @@ describe("Textbox: adornments", () => {
    */
   it("marks the root when a start adornment is rendered", () => {
     const { container, rerender } = render(
-      <Textbox id="amount" label="Amount" variant="outlined" startAdornment="$" />
+      <Textbox id="amount" label="Amount" variant="outline" startAdornment="$" />
     );
     expect(rootOf(container)).toHaveAttribute("data-has-start-adornment", "");
 
-    rerender(<Textbox id="amount" label="Amount" variant="outlined" />);
+    rerender(<Textbox id="amount" label="Amount" variant="outline" />);
     expect(rootOf(container)).not.toHaveAttribute("data-has-start-adornment");
   });
 
@@ -624,7 +624,7 @@ describe("Textbox: adornments", () => {
     // Only the *start* slot sits where the label floats, so marking on `endAdornment` would reserve space
     // that nothing occupies.
     const { container } = render(
-      <Textbox id="amount" label="Amount" variant="outlined" endAdornment="USD" />
+      <Textbox id="amount" label="Amount" variant="outline" endAdornment="USD" />
     );
 
     expect(rootOf(container)).not.toHaveAttribute("data-has-start-adornment");
@@ -634,7 +634,7 @@ describe("Textbox: adornments", () => {
     // `isRenderable` counts `0` and `""` as renderable. A falsiness check here would drop the attribute for
     // a `0` adornment and put the label back on top of it.
     const { container } = render(
-      <Textbox id="amount" label="Amount" variant="outlined" startAdornment={0} />
+      <Textbox id="amount" label="Amount" variant="outline" startAdornment={0} />
     );
 
     expect(rootOf(container)).toHaveAttribute("data-has-start-adornment", "");
@@ -913,7 +913,7 @@ describe("Textbox: direction and scheme", () => {
 
 describe("Textbox: 0.4.0 additions", () => {
   it("floats the label for date types, which always show a format hint", () => {
-    const { container } = render(<Textbox id="d" label="Date" type="date" variant="outlined" />);
+    const { container } = render(<Textbox id="d" label="Date" type="date" variant="outline" />);
     expect(container.querySelector(".uir-textbox")).toHaveAttribute("data-populated", "");
     expect(container.querySelector("input")).toHaveAttribute("type", "date");
   });
@@ -1026,7 +1026,7 @@ describe("Textbox: clearable", () => {
 
 describe("Textbox: outlined notch", () => {
   it("cuts the outline's gap with a hidden legend, and keeps the label as the name", () => {
-    const { container } = render(<Textbox variant="outlined" label="Reviewer" required />);
+    const { container } = render(<Textbox variant="outline" label="Reviewer" required />);
     const outline = container.querySelector(".uir-floating-notch__outline");
     const halo = container.querySelector(".uir-floating-notch__halo");
     expect(outline?.tagName).toBe("FIELDSET");
@@ -1041,12 +1041,12 @@ describe("Textbox: outlined notch", () => {
 
   it("marks a read-only box as inert, and an outlined box with a value as raised", () => {
     const { container, rerender } = render(
-      <Textbox variant="outlined" label="Code" readOnly value="A1" onValueChange={() => {}} />
+      <Textbox variant="outline" label="Code" readOnly value="A1" onValueChange={() => {}} />
     );
     const control = container.querySelector("[data-floating-notch]");
     expect(control).toHaveAttribute("data-notch-inert");
     expect(control).toHaveAttribute("data-notch-raised");
-    rerender(<Textbox variant="outlined" label="Code" value="" onValueChange={() => {}} />);
+    rerender(<Textbox variant="outline" label="Code" value="" onValueChange={() => {}} />);
     expect(container.querySelector("[data-floating-notch]")).not.toHaveAttribute(
       "data-notch-raised"
     );
@@ -1055,7 +1055,7 @@ describe("Textbox: outlined notch", () => {
   it("draws no notch for the other variants, or without a label", () => {
     const { container } = render(<Textbox variant="filled" label="Name" />);
     expect(container.querySelector(".uir-floating-notch")).toBeNull();
-    const bare = render(<Textbox variant="outlined" />);
+    const bare = render(<Textbox variant="outline" />);
     expect(bare.container.querySelector(".uir-floating-notch")).toBeNull();
   });
 });

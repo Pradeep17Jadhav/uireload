@@ -2,6 +2,7 @@ import type { InputHTMLAttributes, ReactNode, Ref } from "react";
 import type { Messages } from "../../i18n";
 import type { Size, Tone, FieldStatus } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
+import type { ComboboxInputReason } from "../combobox";
 
 /** The default shape of an option. Any other shape works with `getOptionLabel` and `getOptionKey`. */
 export interface MultiComboboxOption {
@@ -61,8 +62,8 @@ export interface MultiComboboxOwnProps<T = MultiComboboxOption> {
   onValueChange?: ((value: T[]) => void) | undefined;
   /** The typed text, when controlled. */
   inputValue?: string | undefined;
-  /** Called with the typed text. Use it to load options from a server. */
-  onInputValueChange?: ((text: string) => void) | undefined;
+  /** Called with the typed text and why it changed. Use it to load options from a server. */
+  onInputChange?: ((text: string, reason: ComboboxInputReason) => void) | undefined;
   /** Text of an option. Its `label` by default. */
   getOptionLabel?: ((option: T) => string) | undefined;
   /** Identity of an option. Its `value` by default, or its label. */

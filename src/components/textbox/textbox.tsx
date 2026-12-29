@@ -92,7 +92,7 @@ function autosize(node: HTMLTextAreaElement, minRows: number, maxRows: number): 
  * </div>
  * ```
  *
- * `outlined` / `filled` / `regular` - the same single label, inside the box, which the
+ * `outline` / `filled` / `regular` - the same single label, inside the box, which the
  * stylesheet floats:
  *
  * ```html
@@ -364,7 +364,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
    * The outlined variant's outline is drawn by `FloatingNotch`, so that the label's gap shows on any page;
    * see floating-notch.tsx. The border of the box itself is then transparent (textbox.css).
    */
-  const notched = variant === "outlined" && hasLabel;
+  const notched = variant === "outline" && hasLabel;
 
   const helperNode = hasHelper ? (
     <div {...partProps("helper", "uir-textbox__helper", classNames, slotProps)} id={helperId}>
@@ -442,7 +442,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
         {isRenderable(startAdornment) ? (
           <span
             {...partProps(
-              "startAdornment",
+              "start-adornment",
               "uir-textbox__adornment uir-textbox__adornment--start",
               classNames,
               slotProps
@@ -480,7 +480,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
         {isRenderable(endAdornment) ? (
           <span
             {...partProps(
-              "endAdornment",
+              "end-adornment",
               "uir-textbox__adornment uir-textbox__adornment--end",
               classNames,
               slotProps

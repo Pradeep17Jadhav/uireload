@@ -210,7 +210,7 @@ export const Wizard = forwardRef<HTMLFormElement, WizardProps>(function Wizard(i
             disabled: item.disabled,
           }))}
           active={active}
-          navigation={navigation === "free" ? "non-linear" : "linear"}
+          navigation={navigation}
           orientation={orientation}
           disabled={busy}
           onStepChange={(index) => leave(index, index > active)}

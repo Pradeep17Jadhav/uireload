@@ -154,7 +154,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
    * Whether a step's header can be activated.
    *
    * Linear: the steps behind the current one, and nothing ahead of it — going back is allowed, and
-   * jumping ahead is not. Non-linear: everything reachable, because the whole point of non-linear is
+   * jumping ahead is not. `free`: everything reachable, because the whole point of `free` is
    * that the user chooses.
    *
    * Either way the current step is excluded: it is not a destination.

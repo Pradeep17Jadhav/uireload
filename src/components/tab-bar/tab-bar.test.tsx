@@ -357,7 +357,7 @@ describe("TabBar: automatic activation", () => {
 
   it("can be forced to automatic on a horizontal bar", async () => {
     const user = userEvent.setup();
-    render(<TabBar label="Sections" items={ITEMS} activation="automatic-activation" />);
+    render(<TabBar label="Sections" items={ITEMS} activation="automatic" />);
 
     tab(0).focus();
     await user.keyboard("{ArrowRight}");

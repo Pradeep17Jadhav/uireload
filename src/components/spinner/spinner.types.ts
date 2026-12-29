@@ -64,9 +64,9 @@ export interface SpinnerOwnProps {
    * solid disc; `thick` reads as more deliberate at large ones. A number is the
    * ring's width in pixels.
    *
-   * @default "md"
+   * @default "regular"
    */
-  thickness?: "thin" | "md" | "thick" | number | undefined;
+  thickness?: "thin" | "regular" | "thick" | number | undefined;
 
   /** Extra class names per inner part, next to the stable `uir-spinner__<part>` classes. */
   classNames?: PartClassNames<SpinnerPart> | undefined;

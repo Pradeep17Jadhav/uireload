@@ -80,7 +80,7 @@ describe("Button: polymorphism", () => {
     render(
       <Button
         startIcon={<span>+</span>}
-        classNames={{ root: "r", label: "l", startIcon: "s" }}
+        classNames={{ root: "r", label: "l", "start-icon": "s" }}
         slotProps={{ label: { "data-testid": "label" } }}
       >
         Add

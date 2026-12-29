@@ -52,7 +52,7 @@ import * as UI from "uireload";
 
   it("leaves other libraries, and a tag that has both, alone", () => {
     const other = `import { Select } from "elsewhere";\n<Select onChange={a} />;`;
-    expect(valueCallbacks(other)).toEqual({ code: other, count: 0 });
+    expect(valueCallbacks(other)).toEqual({ code: other, count: 0, notes: [] });
     const both = `import { Select } from "uireload";\n<Select onChange={a} onValueChange={b} />;`;
     expect(valueCallbacks(both).count).toBe(0);
   });
@@ -72,9 +72,9 @@ import * as UI from "uireload";
       });
 
     it("changes the files, unless it is a dry run", () => {
-      expect(cli("codemod", "value-callbacks", folder, "--dry")).toContain("Would rename 1 prop");
+      expect(cli("codemod", "value-callbacks", folder, "--dry")).toContain("Would rename 1 name");
       expect(readFileSync(join(folder, "page.tsx"), "utf8")).toBe(source);
-      expect(cli("codemod", "value-callbacks", folder)).toContain("Renamed 1 prop in 1 file");
+      expect(cli("codemod", "value-callbacks", folder)).toContain("Renamed 1 name in 1 file");
       expect(readFileSync(join(folder, "page.tsx"), "utf8")).toContain("onValueChange={a}");
     });
 

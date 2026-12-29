@@ -10,26 +10,26 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop              | Type                                          | Default   | Notes                                                                                                 |
-| ----------------- | --------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------- |
-| `children`        | `ReactNode`                                   | —         | The message.                                                                                          |
-| `tone`            | `Tone`                                        | `"info"`  | `danger` derives `role="alert"`.                                                                      |
-| `variant`         | `"soft" \| "outlined" \| "solid" \| "accent"` | `"soft"`  |                                                                                                       |
-| `size`            | `"sm" \| "md"`                                | `"md"`    | `sm` has less space and smaller text, for a message inside a form or a card.                          |
-| `banner`          | `boolean`                                     | `false`   | Goes from edge to edge without corners, for a message about the whole page or app.                    |
-| `title`           | `ReactNode`                                   | —         | A real heading.                                                                                       |
-| `titleLevel`      | `"h2" \| "h3" \| "h4"`                        | `"h3"`    |                                                                                                       |
-| `icon`            | `ReactNode`                                   | —         | `aria-hidden`. Replaces the built-in mark.                                                            |
-| `action`          | `ReactNode`                                   | —         | Inside the alert, not beside it.                                                                      |
-| `actionPlacement` | `"below" \| "end"`                            | `"below"` | `end` puts the action in line with the message, when there is room.                                   |
-| `urgency`         | `"polite" \| "assertive"`                     | derived   | See below.                                                                                            |
-| `role`            | `"status" \| "alert"`                         | derived   | See below.                                                                                            |
-| `dismissible`     | `boolean`                                     | `false`   |                                                                                                       |
-| `dismissLabel`    | `string`                                      | `"Close"` |                                                                                                       |
-| `onDismiss`       | `() => void`                                  | —         | Reports; the alert **stays**.                                                                         |
-| `className`       | `string`                                      | —         |                                                                                                       |
-| `ref`             | `Ref<HTMLDivElement>`                         | —         |                                                                                                       |
-| `messages`        | `Messages`                                    | —         | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop              | Type                                         | Default   | Notes                                                                                                 |
+| ----------------- | -------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------- |
+| `children`        | `ReactNode`                                  | —         | The message.                                                                                          |
+| `tone`            | `Tone`                                       | `"info"`  | `danger` derives `role="alert"`.                                                                      |
+| `variant`         | `"soft" \| "outline" \| "solid" \| "accent"` | `"soft"`  |                                                                                                       |
+| `size`            | `"sm" \| "md"`                               | `"md"`    | `sm` has less space and smaller text, for a message inside a form or a card.                          |
+| `banner`          | `boolean`                                    | `false`   | Goes from edge to edge without corners, for a message about the whole page or app.                    |
+| `title`           | `ReactNode`                                  | —         | A real heading.                                                                                       |
+| `titleAs`         | `"h2" \| "h3" \| "h4"`                       | `"h3"`    |                                                                                                       |
+| `icon`            | `ReactNode`                                  | —         | `aria-hidden`. Replaces the built-in mark.                                                            |
+| `action`          | `ReactNode`                                  | —         | Inside the alert, not beside it.                                                                      |
+| `actionPlacement` | `"below" \| "end"`                           | `"below"` | `end` puts the action in line with the message, when there is room.                                   |
+| `urgency`         | `"polite" \| "assertive"`                    | derived   | See below.                                                                                            |
+| `role`            | `"status" \| "alert"`                        | derived   | See below.                                                                                            |
+| `dismissible`     | `boolean`                                    | `false`   |                                                                                                       |
+| `dismissLabel`    | `string`                                     | `"Close"` |                                                                                                       |
+| `onDismiss`       | `() => void`                                 | —         | Reports; the alert **stays**.                                                                         |
+| `className`       | `string`                                     | —         |                                                                                                       |
+| `ref`             | `Ref<HTMLDivElement>`                        | —         |                                                                                                       |
+| `messages`        | `Messages`                                   | —         | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 ## Role and urgency are the same fact stated twice
 
@@ -96,7 +96,7 @@ Propagation is stopped so the handler runs exactly once rather than once here an
 A bold `<div>` is not in a screen reader's heading list, and the heading list is how a user skips past
 this to the content they came for.
 
-`h3` is the default so an alert does not outrank the section it sits in. `titleLevel` exists for a
+`h3` is the default so an alert does not outrank the section it sits in. `titleAs` exists for a
 page whose outline starts higher.
 
 ## The action is inside the alert

@@ -50,7 +50,7 @@ export interface ChipOwnProps {
   /**
    * Filled or outlined.
    *
-   * `filled` is a wash of the tone; `outlined` is a border of the tone on the surface. Outlined is
+   * `filled` is a wash of the tone; `outline` is a border of the tone on the surface. Outlined is
    * for a set where colour carries no information and the chips would otherwise read as a wall of
    * colour — outlined is quieter at the same contrast.
    *
@@ -59,7 +59,7 @@ export interface ChipOwnProps {
    *
    * @default "filled"
    */
-  variant?: "filled" | "outlined" | "solid" | "status" | undefined;
+  variant?: "filled" | "outline" | "solid" | "status" | undefined;
 
   /** Corners of the chip. @default "pill" */
   shape?: Shape | undefined;

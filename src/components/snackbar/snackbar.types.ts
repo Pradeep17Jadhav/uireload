@@ -35,21 +35,17 @@ export interface SnackbarOwnProps {
   /** Initial state when uncontrolled. @default false */
   defaultOpen?: boolean | undefined;
 
-  /**
-   * Called when the snackbar asks to close.
-   *
-   * Reports a reason and never closes itself when `open` is controlled — the consumer decides, exactly
-   * as with `Dialog`. In uncontrolled mode the snackbar does close itself, and still calls this.
-   */
-  onClose?: ((reason: SnackbarCloseReason) => void) | undefined;
+  /** Called with the new open state when the snackbar asks to close, controlled or not. */
+  onOpenChange?: ((open: boolean) => void) | undefined;
 
   /**
-   * Why the snackbar closed, so the consumer can distinguish the cases.
+   * Called when the snackbar asks to close, with why.
    *
    * `timeout` is the timer expiring, `dismiss` is the close control or a click outside, and `escape`
-   * is the key. Without this a consumer has to guess, and the three want different responses.
+   * is the key. It is called for every close, controlled or not, after `onOpenChange`. A controlled
+   * snackbar never closes itself, exactly as with `Dialog`.
    */
-  onDismiss?: ((reason: SnackbarCloseReason) => void) | undefined;
+  onClose?: ((reason: SnackbarCloseReason) => void) | undefined;
 
   /**
    * Milliseconds before the snackbar asks to close itself.

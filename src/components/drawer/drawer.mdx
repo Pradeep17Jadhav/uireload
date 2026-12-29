@@ -26,13 +26,13 @@ Focus returns to the previously focused element on close in both modes.
 
 ### Dismissal and reasons
 
-A controlled drawer never closes itself: it reports a close request and your state decides. Both callbacks receive a `DrawerCloseReason`:
+A controlled drawer never closes itself: it reports a close request and your state decides. `onOpenChange` gets the new state, and `onClose` gets a `DrawerCloseReason`:
 
 - `"escape"` — the Escape key.
 - `"dismiss"` — the close control or a press on the backdrop.
 - `"programmatic"` — the consumer closing or resetting the drawer from outside.
 
-`onClose` is the request you act on; `onDismiss` reports the fact for logging or for work that must happen regardless of who decided. Both fire for a single dismissal.
+Both are called for every close, as in `Dialog` and `Popover`, so set your state in either of them.
 
 ### Placement, size and sheets
 

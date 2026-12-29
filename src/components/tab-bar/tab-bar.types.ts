@@ -172,13 +172,14 @@ export interface TabBarOwnProps {
   /**
    * Which way the activation key moves selection.
    *
-   * `automatic` follows the platform: on a horizontal bar Enter or Space activates the focused tab,
-   * on a vertical one ArrowUp/ArrowDown do. Set either explicitly when a design insists, which
+   * `auto` follows the platform: on a horizontal bar Enter or Space activates the focused tab,
+   * on a vertical one ArrowUp/ArrowDown do. `automatic` selects the tab that gets focus, and `manual`
+   * waits for Enter or Space, on either. Set one of them when a design insists, which
    * `Select` does — typing commits there, because a listbox has no concept of activation.
    *
-   * @default "automatic"
+   * @default "auto"
    */
-  activation?: "automatic" | "automatic-activation" | "manual" | undefined;
+  activation?: "auto" | "automatic" | "manual" | undefined;
 
   /** Not actionable. Every tab leaves the tab order. @default false */
   disabled?: boolean | undefined;

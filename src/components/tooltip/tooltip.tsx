@@ -50,9 +50,9 @@ function toOverlay(placement: TooltipPlacement): OverlayPlacement {
       return "top";
     case "bottom":
       return "bottom";
-    case "inline-start":
+    case "start":
       return "start";
-    case "inline-end":
+    case "end":
       return "end";
   }
 }

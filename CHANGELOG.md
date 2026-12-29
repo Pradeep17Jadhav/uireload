@@ -12,16 +12,46 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 1.0.0 is the first stable version. No component is new. From here on, a minor release adds and a patch release fixes, and
 what your code uses is only changed or removed in a major release.
 
-To update from 0.11.0, run `npx uireload@latest codemod value-callbacks src`. It renames the one prop that is gone.
+To update from 0.11.0 or older, run `npx uireload@latest codemod v1 src`. It gives props and values their new names in your
+code, and lists what to look at by hand. TypeScript shows an error for every old name that is left, apart from
+`activation="automatic"` on `TabBar`.
 
 ### Removed
 
 - **Breaking: `onChange` on `Select`, `Combobox`, `DateField`, `MonthPicker` and `Calendar`.** Use `onValueChange`, which
   gets the same value. `onChange` was its old name since 0.8.0. TypeScript shows an error where it is still used. Without
   TypeScript, nothing is called.
+- **Breaking: `onDismiss` on `Drawer` and `Snackbar`.** Use `onClose`, which was called with the same reason. The two are now
+  as in `Dialog` and `Popover`: `onClose` has the reason, and the new `onOpenChange` has the new state. `onDismiss` stays on
+  `Alert` and `NotificationList`, where it is the only one.
+
+### Renamed
+
+**Breaking:** the same thing now has the same name in every component. The old names are gone.
+
+| Component                                                                             | Before                                     | Now                                   |
+| ------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------- |
+| `Accordion`, `Alert`, `Chip`, `Pagination`, `PasswordField`, `SearchField`, `Textbox` | `variant="outlined"`                       | `variant="outline"`                   |
+| `Alert`                                                                               | `titleLevel`                               | `titleAs`                             |
+| `MultiCombobox`                                                                       | `onInputValueChange(text)`                 | `onInputChange(text, reason)`         |
+| `Spinner`                                                                             | `thickness="md"`                           | `thickness="regular"`                 |
+| `Stepper`                                                                             | `navigation="non-linear"`                  | `navigation="free"`                   |
+| `TabBar`                                                                              | `activation="automatic"`                   | `activation="auto"`                   |
+| `TabBar`                                                                              | `activation="automatic-activation"`        | `activation="automatic"`              |
+| `Tooltip`                                                                             | `placement="inline-start"`, `"inline-end"` | `placement="start"`, `"end"`          |
+| `Button`, in `classNames` and `slotProps`                                             | `startIcon`, `endIcon`                     | `"start-icon"`, `"end-icon"`          |
+| `Textbox` and `NumberField`, in `classNames` and `slotProps`                          | `startAdornment`, `endAdornment`           | `"start-adornment"`, `"end-adornment"` |
+
+- `activation="automatic"` on `TabBar` is still a valid value with another meaning: the tab that gets focus is always
+  selected. Before, that was so on a vertical bar only. The default works as before.
+- `data-variant`, `data-thickness` and `data-navigation` have the new values too, so change them in your own CSS. The props
+  `startIcon`, `endIcon`, `startAdornment` and `endAdornment` keep their names, and so do all classes. `Icon` keeps
+  `variant="outlined"`, like the names of the icons.
 
 ### Added
 
+- `npx uireload codemod v1 <folder>` updates your code to the names of 1.0.0. `--dry` only lists the files.
+- `onOpenChange` on `Drawer` and `Snackbar`.
 - `onInvalidChange` on `DateRangeField` tells a form that the dates in the field cannot be used, as on `DateField`. Its
   second argument has the text of both inputs.
 - `floatingLabel` on `DateField`, `MonthPicker`, `TimeField` and `DateTimeField`, as on `Select` and `Combobox`. The label rests

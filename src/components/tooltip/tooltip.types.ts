@@ -14,7 +14,7 @@ import type { Tone } from "../../foundations";
  * The four are the ones that work on every trigger geometry. `left` / `right` are reachable by
  * flipping `side` on a `vertical` placement, so eight enum values would be four.
  */
-export type TooltipPlacement = "top" | "bottom" | "inline-start" | "inline-end";
+export type TooltipPlacement = "top" | "bottom" | "start" | "end";
 
 export interface TooltipOwnProps {
   /**
@@ -31,7 +31,7 @@ export interface TooltipOwnProps {
   /**
    * Where the tooltip sits.
    *
-   * `inline-start` and `inline-end` rather than `left` / `right`, so the tooltip appears on the
+   * `start` and `end` rather than `left` / `right`, so the tooltip appears on the
    * reading direction's leading or trailing edge and mirrors in RTL without a second prop.
    *
    * @default "top"

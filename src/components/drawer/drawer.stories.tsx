@@ -265,19 +265,10 @@ export const DismissReasons: Story = {
           </Text>
         </div>
 
-        <Drawer
-          {...args}
-          modal
-          open={open}
-          onClose={(reason) => {
-            setLast(`onClose: ${reason}`);
-            setOpen(false);
-          }}
-          onDismiss={(reason) => setLast(`onDismiss: ${reason}`)}
-        >
+        <Drawer {...args} modal open={open} onOpenChange={setOpen} onClose={setLast}>
           <Text>
             Press <kbd>Escape</kbd>, click the backdrop, or press the close control. A consumer that
-            navigates on <code>onDismiss</code> can tell each apart.
+            navigates on <code>onClose</code> can tell each apart.
           </Text>
         </Drawer>
       </div>

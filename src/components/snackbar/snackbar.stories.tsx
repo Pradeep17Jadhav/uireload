@@ -204,8 +204,7 @@ export const Placements: Story = {
 /**
  * The close reasons, which a consumer cannot otherwise tell apart.
  *
- * `onClose` is the request and `onDismiss` is the fact, and both fire for one dismissal — so this
- * story exists to show the reason arriving on each.
+ * `onClose` has the reason, and `onOpenChange` has the new state.
  */
 export const CloseReasons: Story = {
   render: function Render(args) {
@@ -225,13 +224,7 @@ export const CloseReasons: Story = {
           Last dismissal: <code>{last ?? "none yet"}</code>
         </p>
 
-        <Snackbar
-          {...args}
-          open={open}
-          onClose={show}
-          onDismiss={(reason) => setLast(`onDismiss: ${reason}`)}
-          dismissOnClickOutside
-        />
+        <Snackbar {...args} open={open} onClose={show} dismissOnClickOutside />
       </div>
     );
   },

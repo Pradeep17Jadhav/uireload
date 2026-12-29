@@ -9,25 +9,25 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop          | Type                                            | Default     | Notes                                                                                                          |
-| ------------- | ----------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------- |
-| `children`    | `ReactNode`                                     | —           | The label.                                                                                                     |
-| `intent`      | `"none" \| "button" \| "remove"`                | `"none"`    | Decides the rendered element. See below.                                                                       |
-| `tone`        | `Tone`                                          | `"neutral"` | A wash, not a solid fill.                                                                                      |
-| `size`        | `"sm" \| "md" \| "lg"`                          | `"md"`      |                                                                                                                |
-| `variant`     | `"filled" \| "outlined" \| "solid" \| "status"` | `"filled"`  |                                                                                                                |
-| `shape`       | `Shape`                                         | `"pill"`    | Corners of the chip.                                                                                           |
-| `icon`        | `ReactNode`                                     | —           | Decorative; `aria-hidden`.                                                                                     |
-| `removeLabel` | `string`                                        | built       | The remove button's accessible name.                                                                           |
-| `onRemove`    | `() => void`                                    | —           | Required for the cross to render.                                                                              |
-| `disabled`    | `boolean`                                       | `false`     | Native `disabled` where interactive.                                                                           |
-| `selected`    | `boolean`                                       | —           | Turns an `intent="button"` chip into a choice that is on or off, such as a filter. Read out as pressed or not. |
-| `buttonLabel` | `string`                                        | —           | Accessible name for rich button content.                                                                       |
-| `className`   | `string`                                        | —           | Merged onto the root.                                                                                          |
-| `ref`         | `Ref<HTMLElement>`                              | —           | The button, when there is one.                                                                                 |
-| `messages`    | `Messages`                                      | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.          |
-| `dot`         | `boolean`                                       | `false`     | A dot of the tone before the text. `status` always has one, unless there is an `icon`.                         |
-| `pulse`       | `boolean`                                       | `false`     | The dot sends out a ring, for something that is going on right now.                                            |
+| Prop          | Type                                           | Default     | Notes                                                                                                          |
+| ------------- | ---------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------- |
+| `children`    | `ReactNode`                                    | —           | The label.                                                                                                     |
+| `intent`      | `"none" \| "button" \| "remove"`               | `"none"`    | Decides the rendered element. See below.                                                                       |
+| `tone`        | `Tone`                                         | `"neutral"` | A wash, not a solid fill.                                                                                      |
+| `size`        | `"sm" \| "md" \| "lg"`                         | `"md"`      |                                                                                                                |
+| `variant`     | `"filled" \| "outline" \| "solid" \| "status"` | `"filled"`  |                                                                                                                |
+| `shape`       | `Shape`                                        | `"pill"`    | Corners of the chip.                                                                                           |
+| `icon`        | `ReactNode`                                    | —           | Decorative; `aria-hidden`.                                                                                     |
+| `removeLabel` | `string`                                       | built       | The remove button's accessible name.                                                                           |
+| `onRemove`    | `() => void`                                   | —           | Required for the cross to render.                                                                              |
+| `disabled`    | `boolean`                                      | `false`     | Native `disabled` where interactive.                                                                           |
+| `selected`    | `boolean`                                      | —           | Turns an `intent="button"` chip into a choice that is on or off, such as a filter. Read out as pressed or not. |
+| `buttonLabel` | `string`                                       | —           | Accessible name for rich button content.                                                                       |
+| `className`   | `string`                                       | —           | Merged onto the root.                                                                                          |
+| `ref`         | `Ref<HTMLElement>`                             | —           | The button, when there is one.                                                                                 |
+| `messages`    | `Messages`                                     | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.          |
+| `dot`         | `boolean`                                      | `false`     | A dot of the tone before the text. `status` always has one, unless there is an `icon`.                         |
+| `pulse`       | `boolean`                                      | `false`     | The dot sends out a ring, for something that is going on right now.                                            |
 
 ## `intent` is the whole component
 
@@ -84,7 +84,7 @@ Every tone resolves to a **wash** of the tone with the tone's own dark text, rat
 full strength. A chip is a small object seen in a group; a saturated fill per chip turns a row of
 filters into a colour chart. The wash keeps the text at full contrast while still reading as the tone.
 
-`variant="outlined"` uses the surface with a border of `--uir-chip-text` — the same colour as the
+`variant="outline"` uses the surface with a border of `--uir-chip-text` — the same colour as the
 label beside it, not the raw tone. A border lighter than the label next to it is a shape a low-vision
 user can see and a label they cannot read.
 

@@ -217,11 +217,11 @@ describe("component stories", () => {
          * the label sits, which is why `Textbox` declares its own `TextboxVariant`. Requiring the shared
          * ladder here would have quietly re-forced the old API, and allowing the old values would have
          * documented names the component no longer accepts — so the option list is checked positively
-         * against all four current values *and* negatively against the three retired ones.
+         * against all four current values *and* negatively against the ones it does not have.
          */
         "textbox/textbox.stories.tsx",
         [
-          /simple.*outlined.*filled.*regular/s,
+          /simple.*outline.*filled.*regular/s,
           /primary.*secondary.*success.*warning.*danger.*info.*neutral/s,
           /text.*email.*number.*password.*search.*tel.*url/s,
         ],
@@ -243,15 +243,14 @@ describe("component stories", () => {
     /*
      * The inverse of the check above, and the reason it is worth having.
      *
-     * `Textbox`'s variant axis was redesigned: `outline` became `simple`, and `ghost` and `solid` were
-     * dropped rather than kept as aliases. A Storybook control still listing one of the retired names would
+     * `Textbox`'s variant axis was redesigned: `ghost` and `solid` were dropped rather than kept as
+     * aliases, and 1.0.0 renamed `outlined` to `outline`. A Storybook control still listing one of the retired names would
      * set an attribute the component ignores — it renders, it looks plausible, and the consumer's chosen
      * emphasis silently does nothing. That failure is invisible in review, and the positive assertion alone
      * would not catch it because it only checks that the four current names are present.
      *
-     * Scoped to `Textbox`, and only to the values retired *from it*. `solid` and `outline` are still current
-     * elsewhere — `Button` and `IconButton` take `ghost | outline | solid` and `Alert` takes
-     * `subtle | outlined | solid` — so a repo-wide ban would be wrong rather than merely over-eager.
+     * Scoped to `Textbox`, and only to the values retired *from it*. `ghost` and `solid` are still current
+     * elsewhere, such as in `Button`.
      *
      * Scoped to the `options` list rather than the whole file, so a doc comment may still name a retired
      * value when it explains what the value replaced.
@@ -260,7 +259,7 @@ describe("component stories", () => {
       join(root, "src", "components", "textbox", "textbox.stories.tsx"),
       "utf8"
     );
-    const retired = /\b(ghost|solid)\b|"outline"/;
+    const retired = /\b(ghost|solid)\b|"outlined"/;
     const offenders: string[] = [];
 
     for (const match of source.matchAll(/options:\s*\[([^\]]*)\]/g)) {

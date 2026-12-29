@@ -206,7 +206,7 @@ export const Looks: Story = {
         <Pagination
           key={shape}
           aria-label={shape}
-          variant="outlined"
+          variant="outline"
           shape={shape}
           page={3}
           pageCount={9}
@@ -241,7 +241,7 @@ export const Compact: Story = {
       <Pagination
         layout="compact"
         showEdges={false}
-        variant="outlined"
+        variant="outline"
         page={page}
         onPageChange={setPage}
         pageCount={12}

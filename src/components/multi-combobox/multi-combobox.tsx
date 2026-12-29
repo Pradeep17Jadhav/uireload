@@ -33,6 +33,7 @@ import {
 } from "../../internal";
 import { markText } from "../../internal/pick-field";
 import { Popover } from "../popover";
+import type { ComboboxInputReason } from "../combobox";
 import type { MultiComboboxOption, MultiComboboxProps } from "./multi-combobox.types";
 
 function read(option: unknown, key: string): unknown {
@@ -76,7 +77,7 @@ function MultiComboboxInner<T>(
     defaultValue = [],
     onValueChange,
     inputValue: inputValueProp,
-    onInputValueChange,
+    onInputChange,
     getOptionLabel = defaultLabel,
     getOptionKey,
     getOptionDisabled = defaultDisabled,
@@ -155,8 +156,12 @@ function MultiComboboxInner<T>(
   const [inputValue, setInputValue, resetInputValue] = useControllableState<string>({
     value: inputValueProp,
     defaultValue: "",
-    onChange: onInputValueChange,
   });
+  const changeInput = (text: string, reason: ComboboxInputReason): void => {
+    if (text === inputValue) return;
+    setInputValue(text);
+    onInputChange?.(text, reason);
+  };
   const chosen = useMemo(() => new Set(value.map(keyOf)), [keyOf, value]);
 
   const [open, setOpen] = useState(false);
@@ -301,11 +306,11 @@ function MultiComboboxInner<T>(
       const created = onCreateOption?.(row.text);
       if (created === undefined) return;
       add([created]);
-      setInputValue("");
+      changeInput("", "select");
     } else {
       if (chosen.has(keyOf(row.option))) remove(row.option);
       else add([row.option]);
-      if (!keepInputOnSelect) setInputValue("");
+      if (!keepInputOnSelect) changeInput("", "select");
     }
     if (closeOnSelect) closeList();
   };
@@ -337,9 +342,9 @@ function MultiComboboxInner<T>(
     if (pieces.length > 1) {
       const last = pieces.pop() ?? "";
       const unknown = addPieces(pieces);
-      setInputValue([...unknown, last].join(unknown.length > 0 ? " " : "").trimStart());
+      changeInput([...unknown, last].join(unknown.length > 0 ? " " : "").trimStart(), "input");
     } else {
-      setInputValue(text);
+      changeInput(text, "input");
     }
     openList(FIRST_MATCH);
   };
@@ -349,7 +354,7 @@ function MultiComboboxInner<T>(
     const pieces = event.clipboardData.getData("text").split(/\r?\n/).flatMap(split);
     if (pieces.length < 2) return;
     event.preventDefault();
-    setInputValue(addPieces(pieces).join(" "));
+    changeInput(addPieces(pieces).join(" "), "input");
   };
 
   /* ---- Keyboard -------------------------------------------------------- */
@@ -384,7 +389,7 @@ function MultiComboboxInner<T>(
         return;
       case "Escape":
         if (open) closeList();
-        else if (inputValue !== "") setInputValue("");
+        else if (inputValue !== "") changeInput("", "clear");
         else return;
         event.preventDefault();
         event.stopPropagation();
@@ -663,7 +668,7 @@ function MultiComboboxInner<T>(
               const to = event.relatedTarget as Node | null;
               if (to !== null && listRef.current?.contains(to)) return;
               closeList();
-              if (inputValue !== "") setInputValue("");
+              changeInput("", "reset");
             }}
             onClick={composeHandlers(() => {
               if (!open) openList();
@@ -680,7 +685,7 @@ function MultiComboboxInner<T>(
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => {
                 update([]);
-                setInputValue("");
+                changeInput("", "clear");
                 inputRef.current?.focus();
               }}
             >

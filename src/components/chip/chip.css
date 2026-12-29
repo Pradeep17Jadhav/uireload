@@ -34,7 +34,7 @@
     --uir-chip-gap: var(--uir-control-gap);
 
     /*
-     * The border is declared here but left transparent, so `variant="outlined"` has something to
+     * The border is declared here but left transparent, so `variant="outline"` has something to
      * reveal rather than having to add a border where the filled variant has none — a border added
      * only in the outlined rule would shift every outlined chip by its own border width.
      */
@@ -197,7 +197,7 @@
    * contrast as the filled version's text — a border in a lighter tone than the label beside it is a
    * shape a low-vision user can see and a label they cannot read.
    */
-  .uir-chip[data-variant="outlined"] {
+  .uir-chip[data-variant="outline"] {
     background-color: transparent;
     border-color: color-mix(in srgb, var(--uir-chip-text) 40%, transparent);
   }

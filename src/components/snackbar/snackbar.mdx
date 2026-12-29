@@ -24,10 +24,10 @@ Show one snackbar at a time for feedback that should not interrupt the page. The
 
 ### Closing and reasons
 
-Every close reports a `SnackbarCloseReason` of `"timeout"`, `"dismiss"` or `"escape"`:
+Two callbacks are called for every close, controlled or not:
 
-- `onClose(reason)` is the request. In controlled mode the snackbar closes nothing itself; update `open` in response if the close should happen. In uncontrolled mode it closes itself and still calls `onClose`.
-- `onDismiss(reason)` is the fact. It fires for every close in both modes, so it is the one callback to use for analytics or cleanup.
+- `onOpenChange(open)` has the new state. A controlled snackbar closes nothing itself, so set `open` here if it should close.
+- `onClose(reason)` says why, with a `SnackbarCloseReason` of `"timeout"`, `"dismiss"` or `"escape"`. Setting `open` here works just as well.
 - A close request is idempotent: a timer expiring and `Escape` arriving in the same tick reports once.
 - `showClose` (default `true`) renders the close control with `closeLabel` (default `"Close"`).
 - `dismissOnClickOutside` defaults to `false`. Leave it off for messages that carry a control; a stray click should not throw away what the user was reaching for.

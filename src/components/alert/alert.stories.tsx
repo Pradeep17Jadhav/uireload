@@ -20,10 +20,10 @@ const meta = {
       control: "inline-radio",
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
     },
-    variant: { control: "inline-radio", options: ["soft", "outlined", "solid", "accent"] },
+    variant: { control: "inline-radio", options: ["soft", "outline", "solid", "accent"] },
     urgency: { control: "inline-radio", options: ["polite", "assertive"] },
     dismissible: { control: "boolean" },
-    titleLevel: { control: { type: "select" }, options: ["h2", "h3", "h4"] },
+    titleAs: { control: { type: "select" }, options: ["h2", "h3", "h4"] },
   },
   args: {
     tone: "neutral",
@@ -92,7 +92,7 @@ export const Tones: Story = {
 export const Variants: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["soft", "outlined", "solid"] as const).map((variant) => (
+      {(["soft", "outline", "solid"] as const).map((variant) => (
         <Alert
           key={variant}
           {...args}
@@ -109,7 +109,7 @@ export const Variants: Story = {
 export const Matrix: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["soft", "outlined", "solid"] as const).map((variant) =>
+      {(["soft", "outline", "solid"] as const).map((variant) =>
         (["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
           (tone) => (
             <Alert
@@ -142,7 +142,7 @@ export const WithTitle: Story = {
 
 /** A custom title level, for an alert inside a page whose outline starts higher. */
 export const CustomTitleLevel: Story = {
-  args: { title: "Session expired", titleLevel: "h2", children: "Sign in again to continue." },
+  args: { title: "Session expired", titleAs: "h2", children: "Sign in again to continue." },
 };
 
 /**
@@ -274,7 +274,7 @@ export const HighContrastRtl: Story = {
             key={tone}
             {...args}
             tone={tone}
-            variant="outlined"
+            variant="outline"
             title="فشل الدفع"
             children="لم نتمكن من الخصم من بطاقتك."
             dismissible

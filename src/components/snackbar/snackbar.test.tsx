@@ -436,18 +436,21 @@ describe("Snackbar: pause and resume", () => {
 
 describe("Snackbar: dismissal", () => {
   it("dismisses with the close control", () => {
-    const onClose = vi.fn();
-    const onDismiss = vi.fn();
-    render(
-      <Snackbar open onClose={onClose} onDismiss={onDismiss}>
-        Saved
-      </Snackbar>
-    );
+    for (const state of [{ open: true }, { defaultOpen: true }]) {
+      const onClose = vi.fn();
+      const onOpenChange = vi.fn();
+      const { unmount } = render(
+        <Snackbar {...state} onClose={onClose} onOpenChange={onOpenChange}>
+          Saved
+        </Snackbar>
+      );
 
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+      fireEvent.click(screen.getByRole("button", { name: "Close" }));
 
-    expect(onClose).toHaveBeenCalledWith("dismiss");
-    expect(onDismiss).toHaveBeenCalledWith("dismiss");
+      expect(onOpenChange.mock.calls).toEqual([[false]]);
+      expect(onClose.mock.calls).toEqual([["dismiss"]]);
+      unmount();
+    }
   });
 
   it("dismisses with Escape, without stealing it from a dialog behind", () => {
@@ -508,9 +511,9 @@ describe("Snackbar: dismissal", () => {
   });
 
   it("reports a reason, so a consumer can tell a timeout from a dismissal", () => {
-    const onDismiss = vi.fn();
+    const onClose = vi.fn();
     const { rerender } = render(
-      <Snackbar open duration={5000} onDismiss={onDismiss}>
+      <Snackbar open duration={5000} onClose={onClose}>
         Saved
       </Snackbar>
     );
@@ -519,14 +522,14 @@ describe("Snackbar: dismissal", () => {
       vi.advanceTimersByTime(5000);
     });
     rerender(
-      <Snackbar open={false} onDismiss={onDismiss}>
+      <Snackbar open={false} onClose={onClose}>
         Saved
       </Snackbar>
     );
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
 
     // A timed-out message and a dismissed one want different responses.
-    expect(onDismiss.mock.calls).toEqual([["timeout"], ["dismiss"]]);
+    expect(onClose.mock.calls).toEqual([["timeout"], ["dismiss"]]);
   });
 
   it("reports a reason once, even when the timer and a key land together", () => {

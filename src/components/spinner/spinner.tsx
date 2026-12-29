@@ -58,7 +58,7 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
     style,
     size = "md",
     variant = "ring",
-    thickness = "md",
+    thickness = "regular",
     tone = "primary",
     label,
     ...rest

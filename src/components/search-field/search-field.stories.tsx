@@ -9,7 +9,7 @@ const meta = {
   args: { placeholder: "Search orders", style: { inlineSize: "20rem" } },
   argTypes: {
     shape: { control: "inline-radio", options: ["rounded", "pill"] },
-    variant: { control: "inline-radio", options: ["outlined", "filled"] },
+    variant: { control: "inline-radio", options: ["outline", "filled"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     submitButton: { control: "boolean" },
     tone: {

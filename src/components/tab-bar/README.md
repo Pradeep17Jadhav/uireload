@@ -26,7 +26,7 @@ choice — is recorded in `docs/references.md`, which is not published.
 | `fullWidth`         | `boolean`                                                | `false`          | Shares the width between the tabs.                                                                                                  |
 | `indicatorPosition` | `"auto" \| "block-end" \| "block-start" \| "inline-end"` | `"auto"`         |                                                                                                                                     |
 | `scrollable`        | `boolean`                                                | `true`           |                                                                                                                                     |
-| `activation`        | `"automatic" \| "automatic-activation" \| "manual"`      | `"automatic"`    | See below.                                                                                                                          |
+| `activation`        | `"auto" \| "automatic" \| "manual"`                      | `"auto"`         | See below.                                                                                                                          |
 | `disabled`          | `boolean`                                                | `false`          |                                                                                                                                     |
 | `className`         | `string`                                                 | —                |                                                                                                                                     |
 | `ref`               | `Ref<HTMLDivElement>`                                    | —                | The `tablist`.                                                                                                                      |
@@ -60,15 +60,15 @@ This is the component's most consequential decision and the one the APG is expli
 Automatic activation — selection following focus — means arrowing past four tabs fires four requests,
 and on a tab set that is not wrapped in a router it destroys the form data on the tab the user left.
 
-`activation="automatic"` resolves per orientation, which is the one place it deviates from a flat
+`activation="auto"` resolves per orientation, which is the one place it deviates from a flat
 default:
 
-| Orientation  | `automatic` means | Why                                                            |
-| ------------ | ----------------- | -------------------------------------------------------------- |
-| `horizontal` | manual            | A strip is a row of things you press, so Enter/Space activate. |
-| `vertical`   | automatic         | A vertical strip is a listbox, so the arrows do.               |
+| Orientation  | `auto` means | Why                                                            |
+| ------------ | ------------ | -------------------------------------------------------------- |
+| `horizontal` | manual       | A strip is a row of things you press, so Enter/Space activate. |
+| `vertical`   | automatic    | A vertical strip is a listbox, so the arrows do.               |
 
-Set either explicitly when a design insists. `automatic-activation` forces automatic on a horizontal
+Set either explicitly when a design insists. `automatic` forces it on a horizontal
 bar; `manual` forces manual on a vertical one.
 
 ## Focus and selection are two pieces of state

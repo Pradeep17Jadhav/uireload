@@ -10,8 +10,8 @@ export type NumberFieldPart =
   | "control"
   | "input"
   | "helper"
-  | "startAdornment"
-  | "endAdornment"
+  | "start-adornment"
+  | "end-adornment"
   | "decrement"
   | "increment";
 

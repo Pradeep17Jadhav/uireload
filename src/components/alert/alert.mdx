@@ -12,8 +12,8 @@ A message that stays until it is dealt with. Use an alert for information the us
 `children` is the message. Choose a `tone` for intent, a `variant` for visual weight, and optionally add a `title`, an `icon`, an `action` and a dismiss control.
 
 - `tone` defaults to `"info"` and accepts the full tone palette: `primary`, `secondary`, `success`, `warning`, `danger`, `info` and `neutral`. Each status tone draws its own glyph shape, so meaning does not depend on colour alone.
-- `variant` is `"soft"` (default), `"outlined"` or `"solid"`. Reserve `solid` for the one thing that is actually wrong; a page of solid alerts is a page of stop signs.
-- `title` renders a real heading for the alert, with `titleLevel` choosing the element (default `"h3"`, with `h2` through `h6` accepted).
+- `variant` is `"soft"` (default), `"outline"` or `"solid"`. Reserve `solid` for the one thing that is actually wrong; a page of solid alerts is a page of stop signs.
+- `title` renders a real heading for the alert, with `titleAs` choosing the element (default `"h3"`, with `h2` through `h6` accepted).
 - `action` renders trailing controls inside the alert, so the button and the message it acts on are one thing.
 - `icon` replaces the built-in tone glyph. It is `aria-hidden`. Pass `false` to hide the glyph for any tone; `neutral` shows no glyph by default.
 
@@ -49,7 +49,7 @@ Pick the tone from what the message means, not from the colour you want. Each st
 
 ### Variants
 
-`soft` suits most messages and `outlined` is quieter. Keep `solid` for the one message on the page that must not be missed.
+`soft` suits most messages and `outline` is quieter. Keep `solid` for the one message on the page that must not be missed.
 
 <Canvas of={AlertStories.Variants} />
 

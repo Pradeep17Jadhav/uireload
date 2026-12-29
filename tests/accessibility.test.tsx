@@ -798,7 +798,7 @@ describe("Spinner", () => {
     const { Spinner } = await import("uireload/components/spinner");
 
     for (const size of ["sm", "md", "lg"] as const) {
-      for (const thickness of ["thin", "md", "thick"] as const) {
+      for (const thickness of ["thin", "regular", "thick"] as const) {
         const { container, unmount } = render(<Spinner size={size} thickness={thickness} />);
 
         await expectNoViolations(container);
@@ -1081,7 +1081,7 @@ describe("Alert", () => {
     const { Alert } = await import("uireload/components/alert");
 
     for (const tone of ["neutral", "primary", "success", "danger"] as const) {
-      for (const variant of ["soft", "outlined", "solid"] as const) {
+      for (const variant of ["soft", "outline", "solid"] as const) {
         const { container, unmount } = render(
           <Alert
             action={<button type="button">Retry</button>}
@@ -1237,7 +1237,7 @@ describe("Pagination", () => {
 });
 
 describe("Stepper", () => {
-  it("has no accessibility violations in linear and non-linear mode", async () => {
+  it("has no accessibility violations in linear and free mode", async () => {
     const { Stepper } = await import("uireload/components/stepper");
 
     const steps = [
@@ -1247,7 +1247,7 @@ describe("Stepper", () => {
       { id: "d", label: "Review" },
     ];
 
-    for (const navigation of ["linear", "non-linear"] as const) {
+    for (const navigation of ["linear", "free"] as const) {
       for (const orientation of ["horizontal", "vertical"] as const) {
         const { container, unmount } = render(
           <Stepper
@@ -1276,7 +1276,7 @@ describe("Stepper", () => {
     const { container } = render(
       <Stepper
         active={2}
-        navigation="non-linear"
+        navigation="free"
         steps={[
           { id: "a", label: "Account" },
           { id: "b", label: "Identity check", disabled: true },
