@@ -7,7 +7,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-A review of every component, hook and icon: bugs fixed, less work on each redraw, and the same rules everywhere.
+## [0.11.0] - 2026-12-29
+
+0.11.0 is a review of every component, hook and icon: bugs fixed, less work on each redraw, and the same rules
+everywhere. No component is new, and no default changed.
 
 ### Added
 

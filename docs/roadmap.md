@@ -54,6 +54,13 @@ No new component, but more options in about 45 of them: bookings by the night in
 buttons, badges and chips, cards and chips in `RadioGroup`, tabs that close, and more. An option was added only when a
 common screen needs it, and none of them changes a default. The examples page of the documentation puts them together.
 
+## Done: 0.11.0, a review of the whole library
+
+No new component. Every component, hook and icon was read again. Keys with Alt, Ctrl or Command are left to the browser, a
+dozen components and three hooks have fixes, and charts, popovers and long lists do less work on each redraw. What the
+review found is now a list of rules with tests, in section 5.6 of `AGENTS.md`. The list is in the
+[changelog](../CHANGELOG.md).
+
 ## Done: 0.10.0, charts, and every component on a phone
 
 0.10.0 brings the library to 128 components, 93 primary and 35 secondary. `LineChart`, `BarChart`, `PieChart`,
