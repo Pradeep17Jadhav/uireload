@@ -244,3 +244,51 @@ describe("DateRangeField: nights", () => {
     expect(screen.getByText("Choose at least 5 nights")).toBeInTheDocument();
   });
 });
+
+describe("DateRangeField: onInvalidChange", () => {
+  it("tells of text that is no date once it is left, and of the end of it", async () => {
+    const onInvalidChange = vi.fn();
+    render(<DateRangeField label="Period" onInvalidChange={onInvalidChange} />);
+    await userEvent.type(start(), "31/02/2026");
+    expect(onInvalidChange).not.toHaveBeenCalled();
+    await userEvent.tab();
+    expect(onInvalidChange).toHaveBeenCalledExactlyOnceWith(true, { start: "31/02/2026", end: "" });
+
+    await userEvent.clear(start());
+    expect(onInvalidChange).toHaveBeenCalledTimes(2);
+    expect(onInvalidChange).toHaveBeenLastCalledWith(false, { start: "", end: "" });
+  });
+
+  it("tells of two dates that are no range, and of a preset that replaces them", async () => {
+    const onInvalidChange = vi.fn();
+    render(
+      <DateRangeField
+        label="Period"
+        presets={[{ label: "March", range: VALUE }]}
+        onInvalidChange={onInvalidChange}
+      />
+    );
+    await userEvent.type(start(), "20/03/2026");
+    await userEvent.type(end(), "09/03/2026");
+    expect(onInvalidChange).toHaveBeenCalledExactlyOnceWith(true, {
+      start: "20/03/2026",
+      end: "09/03/2026",
+    });
+    await open();
+    await userEvent.click(screen.getByRole("button", { name: "March" }));
+    expect(onInvalidChange).toHaveBeenCalledTimes(2);
+    expect(onInvalidChange).toHaveBeenLastCalledWith(false, {
+      start: "09/03/2026",
+      end: "20/03/2026",
+    });
+  });
+
+  it("says nothing while the dates can be used", async () => {
+    const onInvalidChange = vi.fn();
+    render(<DateRangeField label="Period" onInvalidChange={onInvalidChange} />);
+    await userEvent.type(start(), "09/03/2026");
+    await userEvent.type(end(), "20/03/2026");
+    await userEvent.tab();
+    expect(onInvalidChange).not.toHaveBeenCalled();
+  });
+});

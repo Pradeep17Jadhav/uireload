@@ -36,8 +36,6 @@ export interface DateFieldOwnProps {
    * picked, and with `null` when the field is emptied.
    */
   onValueChange?: ((value: string | null) => void) | undefined;
-  /** The old name of `onValueChange`, which still works. @deprecated Use `onValueChange`. */
-  onChange?: ((value: string | null) => void) | undefined;
   /**
    * Display and typing pattern: `DD`, `D`, `MM`, `M`, `MMM`, `MMMM`, `YYYY`, `YY`.
    * @default "DD/MM/YYYY" (or "MMMM YYYY" for months)
@@ -113,5 +111,5 @@ export interface DateFieldOwnProps {
 export type DateFieldProps = DateFieldOwnProps &
   Omit<
     InputHTMLAttributes<HTMLInputElement>,
-    keyof DateFieldOwnProps | "type" | "min" | "max" | "children"
+    keyof DateFieldOwnProps | "onChange" | "type" | "min" | "max" | "children"
   >;

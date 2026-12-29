@@ -197,12 +197,16 @@ git push origin v<version>
 Pushing the tag starts the Release workflow. It builds the package, runs `verify`, checks that the tag matches
 `package.json`, and publishes. A published version cannot be replaced.
 
-The workflow signs in to npm with the `NPM_TOKEN` repository secret. If the "Publish" step fails because of it:
+npm lets the workflow publish because it trusts this repository, so there is no token to store. That is set up once, on
+the npm page of `uireload` under Settings > Trusted publishing:
 
-1. On npm, create a granular access token with read and write access to `uireload` and "Bypass 2FA" turned on.
-2. On GitHub, save it as `NPM_TOKEN` under Settings > Secrets and variables > Actions. Never put the token in a file,
-   an issue or a chat.
-3. Choose "Re-run failed jobs" on the failed run. It does not need a new tag.
+1. Choose GitHub Actions, with `Pradeep17Jadhav` as the user, `uireload` as the repository and `release.yml` as the
+   workflow. Leave the environment empty.
+2. Under the allowed actions, turn on `npm publish`. A new publisher may only stage a version without it.
+3. Publish a version with it within two days. npm drops a publisher that was not used by then.
+
+If the "Publish" step fails, check these names first, because npm does not check them when you save. Then choose "Re-run
+failed jobs" on the failed run. It does not need a new tag.
 
 ### Publishing by hand
 
@@ -225,7 +229,7 @@ git tag v<version>
 git push origin v<version>
 ```
 
-This starts the Release workflow, which fails at "Publish" because the version is already on npm. Ignore that failure.
+This starts the Release workflow, which sees that the version is on npm already and publishes nothing.
 
 ### The website after a release
 

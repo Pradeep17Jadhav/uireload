@@ -42,7 +42,6 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
   const {
     value: valueProp,
     defaultValue = null,
-    onChange,
     onValueChange,
     selectionMode = "single",
     dates: datesProp,
@@ -87,9 +86,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     value: valueProp,
     defaultValue,
     onChange: (next) => {
-      if (next === null) return;
-      onValueChange?.(next);
-      onChange?.(next);
+      if (next !== null) onValueChange?.(next);
     },
   });
 

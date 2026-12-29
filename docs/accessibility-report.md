@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 1014 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 1015 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -68,7 +68,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Countdown](#countdown)                     | 9        | –        | –     | –                  | Yes           |
 | [DataTable](#data-table)                    | 20       | 17       | 8     | Yes                | Yes           |
 | [DateField](#date-field)                    | 8        | 11       | 3     | –                  | –             |
-| [DateRangeField](#date-range-field)         | 8        | 5        | –     | –                  | Yes           |
+| [DateRangeField](#date-range-field)         | 9        | 7        | –     | –                  | Yes           |
 | [DateTimeField](#date-time-field)           | 5        | 2        | 1     | –                  | Yes           |
 | [Dialog](#dialog)                           | 12       | 10       | 7     | Yes                | Yes           |
 | [Divider](#divider)                         | 11       | –        | –     | Yes                | Yes           |
@@ -595,6 +595,8 @@ Tested with keys:
 - throws away half a choice when it is closed
 - allows every day of the last month when max is a month
 - does not commit on the Enter that accepts composed text
+- tells of text that is no date once it is left, and of the end of it
+- says nothing while the dates can be used
 
 <a id="date-time-field"></a>
 

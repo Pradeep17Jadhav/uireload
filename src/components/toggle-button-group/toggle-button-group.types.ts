@@ -21,7 +21,7 @@ import type { Shape, Size, Tone, Variant } from "../../foundations";
  */
 export type SelectionMode = "single" | "multiple";
 
-interface ToggleButtonGroupBaseProps {
+export interface ToggleButtonGroupBaseProps {
   /**
    * Accessible name for the group, applied as `aria-label`.
    *
@@ -86,7 +86,7 @@ interface ToggleButtonGroupBaseProps {
   ref?: Ref<HTMLDivElement> | undefined;
 }
 
-interface SingleSelectionProps {
+export interface SingleSelectionProps {
   /** One member pressed at a time. @default "single" */
   selectionMode?: "single" | undefined;
 
@@ -106,7 +106,7 @@ interface SingleSelectionProps {
   onValueChange?: ((value: string | null) => void) | undefined;
 }
 
-interface MultipleSelectionProps {
+export interface MultipleSelectionProps {
   /** Any number of members pressed. */
   selectionMode: "multiple";
 

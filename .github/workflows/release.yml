@@ -28,15 +28,17 @@ jobs:
     # wait timers on the upload step.
     permissions:
       contents: read
-      # Required for provenance: this is what lets npm verify the build came
-      # from this workflow and mint a Sigstore attestation for it.
+      # npm trusts this repository and this file by name ("trusted publishing"), so there is no
+      # token to store or to renew. This permission is what proves to npm where the job runs, and
+      # what the provenance of the package is made from. Renaming this file breaks it.
       id-token: write
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Trusted publishing needs npm 11.5.1 or newer, which comes with Node 24.
+          node-version: 24
           registry-url: https://registry.npmjs.org
           # Never cache in a release build. A cache hit would mean verifying
           # against a tree nobody in this run produced.
@@ -58,7 +60,17 @@ jobs:
         # npm versions are immutable, so it cannot be undone by republishing.
         run: node scripts/check-tag.mjs "${GITHUB_REF_NAME}"
 
+      # A version published by hand still needs its tag, for the website. The tag starts this
+      # workflow, which has nothing left to do then.
+      - name: Look for the version on npm
+        id: npm
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$(npm view "uireload@$version" version 2>/dev/null)" = "$version" ]; then
+            echo "uireload@$version is on npm already."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        if: steps.npm.outputs.published != 'true'
+        run: npm publish --access public

@@ -115,7 +115,7 @@ import type {
  * }
  * ```
  */
-export function Dialog(inProps: DialogProps) {
+export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(inProps, ref) {
   const props = useDefaultProps("Dialog", inProps);
   const {
     open: openProp,
@@ -149,7 +149,6 @@ export function Dialog(inProps: DialogProps) {
     style,
     children,
     id,
-    ref,
     ...rest
   } = props;
   const t = useTranslator(messages);
@@ -415,7 +414,7 @@ export function Dialog(inProps: DialogProps) {
       </Scroller>
     </Portal>
   );
-}
+});
 
 /** Gives a `DialogTitle` its id, and tells the dialog which id it ended up with. */
 const DialogContext = createContext<{

@@ -15,7 +15,7 @@
  *    arrived at the element and there is no accidental-pass-through equivalent.
  */
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   FOCUSABLE_SELECTOR,
   composeHandlers,
@@ -104,7 +104,7 @@ function addDescription(element: HTMLElement, id: string): () => void {
  * </Tooltip>;
  * ```
  */
-export function Tooltip(inProps: TooltipProps) {
+export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Tooltip(inProps, ref) {
   const props = useDefaultProps("Tooltip", inProps);
   const {
     children,
@@ -124,7 +124,6 @@ export function Tooltip(inProps: TooltipProps) {
     describe = "tooltip",
     className,
     style,
-    ref,
     onPointerEnter,
     onPointerLeave,
     onPointerDown,
@@ -474,4 +473,4 @@ export function Tooltip(inProps: TooltipProps) {
       ) : null}
     </>
   );
-}
+});

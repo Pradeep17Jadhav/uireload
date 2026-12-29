@@ -13,7 +13,7 @@ A month input with a month-grid popup: a date field at month granularity. Values
 
 ## Usage
 
-`MonthPicker` takes every `DateField` prop except `granularity`. Use `value` or `defaultValue` for the selected `YYYY-MM` string (or `null` when empty), and `onChange` to receive the new `YYYY-MM` string or `null` when the field is cleared.
+`MonthPicker` takes every `DateField` prop except `granularity`. Use `value` or `defaultValue` for the selected `YYYY-MM` string (or `null` when empty), and `onValueChange` to receive the new `YYYY-MM` string or `null` when the field is cleared.
 
 ```tsx
 <MonthPicker label="Statement month" value={month} onValueChange={setMonth} openTo="year" />

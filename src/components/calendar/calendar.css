@@ -342,18 +342,22 @@
   /* ---- Something in each day, and a board of them ---- */
 
   .uir-calendar__day:has(.uir-calendar__content) {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     gap: var(--uir-space-2);
     justify-content: center;
+    padding-inline: 0;
   }
 
   .uir-calendar__content {
     display: block;
-    font-size: var(--uir-font-size-xs);
+    /* Below 340px a day is 30px wide, and a price such as "€140" needs smaller letters to fit. */
+    font-size: clamp(var(--uir-space-10), 32cqi, var(--uir-font-size-xs));
     line-height: var(--uir-line-height-tight);
     max-inline-size: 100%;
     overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .uir-calendar__week {

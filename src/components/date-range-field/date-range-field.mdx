@@ -72,6 +72,12 @@ The sizes, other date formats, and the states a field in a form can be in.
 
 <Canvas of={DateRangeFieldStories.SavedPreset} />
 
+### Hold back saving
+
+`onInvalidChange` tells the form that the dates cannot be used, so it can wait with saving. Try "31/02/2026".
+
+<Canvas of={DateRangeFieldStories.HoldBackSaving} />
+
 ### Hotel booking
 
 A stay: prices under the days, booked days that can still be the day of leaving, the number of nights and the total.

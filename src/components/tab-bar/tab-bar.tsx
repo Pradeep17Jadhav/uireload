@@ -10,7 +10,7 @@
  * tab set that is not wrapped in a router it destroys the form data on the tab the user left.
  */
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   composeHandlers,
   composeRefs,
@@ -59,7 +59,7 @@ import type { TabBarProps } from "./tab-bar.types";
  * />;
  * ```
  */
-export function TabBar(inProps: TabBarProps) {
+export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(inProps, ref) {
   const props = useDefaultProps("TabBar", inProps);
   const {
     label,
@@ -83,7 +83,6 @@ export function TabBar(inProps: TabBarProps) {
     classNames,
     className,
     style,
-    ref,
     onKeyDown,
     ...rest
   } = props;
@@ -517,4 +516,4 @@ export function TabBar(inProps: TabBarProps) {
       })}
     </div>
   );
-}
+});

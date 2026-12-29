@@ -14,7 +14,7 @@
  *    very hard to see.
  */
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   composeHandlers,
   composeRefs,
@@ -82,7 +82,7 @@ const DEFAULT_DURATION = 7000;
  * }
  * ```
  */
-export function Snackbar(inProps: SnackbarProps) {
+export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(inProps, ref) {
   const props = useDefaultProps("Snackbar", inProps);
   const {
     children,
@@ -104,7 +104,6 @@ export function Snackbar(inProps: SnackbarProps) {
     messages,
     className,
     style,
-    ref,
     id,
     onKeyDown,
     onPointerEnter,
@@ -449,4 +448,4 @@ export function Snackbar(inProps: SnackbarProps) {
       </div>
     </Portal>
   );
-}
+});

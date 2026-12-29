@@ -76,6 +76,22 @@ describe("mistakes made before", () => {
     ).toEqual(exceptions);
   });
 
+  it("takes its `ref` through forwardRef, because React 18 does not pass it as a prop", () => {
+    // As a prop it is `undefined` there, without a warning: focus did not go into a popover.
+    const takesRef = (name: string): boolean => {
+      const types = join(COMPONENTS, name, `${name === "_template" ? "example" : name}.types.ts`);
+      return existsSync(types) && /^ {2}ref\?: /m.test(strip(readFileSync(types, "utf8")));
+    };
+    expect(
+      breaking(
+        ({ name, source }) =>
+          (takesRef(name) && !/forwardRef[<(]/.test(source)) ||
+          // Beside parts that do it right, as `Dialog` was beside `DialogTitle`.
+          /export function [A-Z]\w*\(inProps/.test(source)
+      )
+    ).toEqual([]);
+  });
+
   it("reads the FormField around it", () => {
     expect(
       breaking(

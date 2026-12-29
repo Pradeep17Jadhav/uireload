@@ -111,10 +111,8 @@ message namespace is a major one.
 Write the `CHANGELOG.md` entries first. The command refuses to release an empty
 `[Unreleased]`, because a release with nothing under it documents nothing.
 
-Before the first release: an npm automation token (not a personal token) as the
-`NPM_TOKEN` repository secret. The workflow declares no GitHub environment, so that is
-the only credential. Trusted publishing via OIDC replaces the token if you would rather
-not hold one.
+The workflow holds no npm token. npm trusts this repository and `release.yml` instead, which
+is set up once on npm: see "Publishing with a tag" in [`DEVELOPMENT.md`](./DEVELOPMENT.md).
 
 ### The website
 

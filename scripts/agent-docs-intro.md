@@ -30,7 +30,7 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
   - `onValueChange`: `Textbox`, `RadioGroup`, `ToggleButtonGroup`, `Slider`, `TabBar`, `FilterBar`,
     `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`,
     `TimeField`, `DateTimeField`, `Rating`, `ColorPicker`, `PresetSlider`, `ThemeSwitch`, `Select`, `Combobox`,
-    `DateField`, `MonthPicker`, `Calendar`. On the last five, `onChange` is a deprecated name for it.
+    `DateField`, `MonthPicker`, `Calendar`.
   - `onCheckedChange`: `Checkbox`, `Switch`
   - `onOpenChange`: `Dialog`, `ConfirmDialog`, `Popover`, `Menu`, `Tooltip`,
     `SplitButton`, `UserMenu`

@@ -52,7 +52,7 @@ import type { DateFieldProps } from "./date-field.types";
  * <DateField
  *   label="Start date"
  *   min="2026-01-01"
- *   onChange={(date) => console.log(date)} // "2026-03-15", or null when cleared
+ *   onValueChange={(date) => console.log(date)} // "2026-03-15", or null when cleared
  * />;
  * ```
  */
@@ -62,7 +62,6 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     const {
       value: valueProp,
       defaultValue = null,
-      onChange,
       onValueChange,
       granularity = "day",
       format: formatProp,
@@ -116,10 +115,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     const [value, setValue, resetValue] = useControllableState<string | null>({
       value: valueProp === "" ? null : valueProp,
       defaultValue: defaultValue === "" ? null : defaultValue,
-      onChange: (next) => {
-        onValueChange?.(next);
-        onChange?.(next);
-      },
+      onChange: onValueChange,
     });
 
     const display = useCallback(

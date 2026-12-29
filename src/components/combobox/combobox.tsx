@@ -85,7 +85,6 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     options,
     value: valueProp,
     defaultValue,
-    onChange,
     onValueChange,
     inputValue: inputValueProp,
     onInputChange,
@@ -157,10 +156,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
   const [value, setValue, resetValue] = useControllableState<T | null>({
     value: valueProp,
     defaultValue: defaultValue ?? null,
-    onChange: (next) => {
-      onValueChange?.(next);
-      onChange?.(next);
-    },
+    onChange: onValueChange,
   });
 
   const [inputValue, setInputValueState] = useControllableState<string>({
@@ -692,7 +688,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
  * **Use instead:** `MultiCombobox` to pick several, `Select` for a short fixed list, `Textbox` for
  * free text with no suggestions.
  *
- * **Note:** `value` and `onChange` carry the whole option object, or `null`. For options without
+ * **Note:** `value` and `onValueChange` carry the whole option object, or `null`. For options without
  * `label` and `value`, pass `getOptionLabel` and `getOptionKey`. For server search, pass
  * `filterOptions={(options) => options}` and fetch in `onInputChange`.
  *

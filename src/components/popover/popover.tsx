@@ -9,7 +9,7 @@
  * centred rather than anchored and has a different keyboard contract.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Portal,
   composeRefs,
@@ -186,7 +186,7 @@ function asElement(value: unknown): Element | null {
  * }
  * ```
  */
-export function Popover(inProps: PopoverProps) {
+export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover(inProps, ref) {
   const props = useDefaultProps("Popover", inProps);
   const {
     open: openProp,
@@ -218,7 +218,6 @@ export function Popover(inProps: PopoverProps) {
     onClose,
     children,
     id,
-    ref,
     ...rest
   } = props;
 
@@ -573,4 +572,4 @@ export function Popover(inProps: PopoverProps) {
       </div>
     </Portal>
   );
-}
+});

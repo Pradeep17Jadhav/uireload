@@ -83,8 +83,6 @@ export interface CalendarOwnProps {
   defaultValue?: string | null | undefined;
   /** Called with the picked value, in the same form. */
   onValueChange?: ((value: string) => void) | undefined;
-  /** The old name of `onValueChange`, which still works. @deprecated Use `onValueChange`. */
-  onChange?: ((value: string) => void) | undefined;
   /** Pick a day (`day`) or stop at the month grid (`month`). @default "day" */
   granularity?: "day" | "month" | undefined;
   /** Earliest pickable day, `YYYY-MM-DD` (or `YYYY-MM`). */
@@ -110,4 +108,4 @@ export interface CalendarOwnProps {
 }
 
 export type CalendarProps = CalendarOwnProps &
-  Omit<HTMLAttributes<HTMLDivElement>, keyof CalendarOwnProps | "onSelect">;
+  Omit<HTMLAttributes<HTMLDivElement>, keyof CalendarOwnProps | "onChange" | "onSelect">;

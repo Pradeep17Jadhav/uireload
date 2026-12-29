@@ -54,6 +54,13 @@ No new component, but more options in about 45 of them: bookings by the night in
 buttons, badges and chips, cards and chips in `RadioGroup`, tabs that close, and more. An option was added only when a
 common screen needs it, and none of them changes a default. The examples page of the documentation puts them together.
 
+## Done: 1.0.0, the first stable version
+
+No new component. The API is what it stays until 2.0.0: the old `onChange` name of five components is gone, and
+[the rules for what may change](#long-term-api-stability) hold from here on. Every test runs on React 18 as well as 19, which
+found eleven components that lost their `ref` on 18. The trading dashboard and the personal-finance site have both moved off
+their old component kit. The list is in the [changelog](../CHANGELOG.md).
+
 ## Done: 0.11.0, a review of the whole library
 
 No new component. Every component, hook and icon was read again. Keys with Alt, Ctrl or Command are left to the browser, a
@@ -90,14 +97,6 @@ have: `Badge`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, 
 `Breadcrumbs`, `DataTable`, `EmptyState` and `ConfirmDialog`. The 10 secondary components before them, and the docs
 for AI coding agents, are in the same release.
 
-## Now: migrate the two applications
-
-| Step                               | Done when                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Migrate the trading dashboard      | Its old component kit and icon packages are removed from `package.json`, using the `trading` preset as its theme. |
-| Migrate the personal-finance site  | The same, with the `money` preset.                                                                                |
-| Feed back what the migrations need | Every workaround written in an application becomes an issue here, then a fix or a documented gap.                 |
-
 ## Next
 
 | Candidate                                    | Why                                                                                                                                        |
@@ -112,16 +111,13 @@ for AI coding agents, are in the same release.
 
 Found while building the secondary components and the agent docs, and not fixed yet.
 
-| Gap                                                                                                                                          | What to do                                                                                                                                                 |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Select`, `Combobox`, `DateField`, `MonthPicker` and `Calendar` have two names for one callback: `onValueChange`, and `onChange` from before | Remove `onChange` in the next major release. `npx uireload codemod value-callbacks` already renames it.                                                    |
-| The six language packs were not reviewed by native speakers                                                                                  | Have each read by someone who speaks it, and note it in `i18n.md`.                                                                                         |
-| Reordering has no way to drag with a finger in `TabBar` and `Tree`, where that scrolls                                                       | Add an optional handle, as in `List` and `DataTable`.                                                                                                      |
-| Most AI, social and payment logos are missing from the icons: Claude, OpenAI, Gemini, WhatsApp, Discord, Visa and others                     | They cannot be drawn exactly by hand. They need a source with the exact shapes, such as Simple Icons. The list is in [`brand-logos.md`](./brand-logos.md). |
-| `DateRangeField` does not tell a form that the typed text is not a date                                                                      | Give it `onInvalidChange`, as `DateField` has.                                                                                                             |
-| No measurement of how well an agent uses the library                                                                                         | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                    |
-| Phones and tablets were tried in the device mode of Chrome only                                                                              | Try the fields, the lists above the keyboard, the drawers and the messages on a real iPhone and a real Android phone.                                      |
-| A price under each day of a `Calendar` is cut off below 340px, where a day is 30px wide                                                      | Leave the price out there, or shorten it.                                                                                                                  |
+| Gap                                                                                                                      | What to do                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The six language packs were not reviewed by native speakers                                                              | Have each read by someone who speaks it, and note it in `i18n.md`.                                                                                         |
+| Reordering has no way to drag with a finger in `TabBar` and `Tree`, where that scrolls                                   | Add an optional handle, as in `List` and `DataTable`.                                                                                                      |
+| Most AI, social and payment logos are missing from the icons: Claude, OpenAI, Gemini, WhatsApp, Discord, Visa and others | They cannot be drawn exactly by hand. They need a source with the exact shapes, such as Simple Icons. The list is in [`brand-logos.md`](./brand-logos.md). |
+| No measurement of how well an agent uses the library                                                                     | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                    |
+| Phones and tablets were tried in the device mode of Chrome only                                                          | Try the fields, the lists above the keyboard, the drawers and the messages on a real iPhone and a real Android phone.                                      |
 
 ## Secondary components
 
@@ -154,8 +150,8 @@ Each of these has a trigger, not a date.
 
 ## Long-term API stability
 
-- Tokens, message key namespaces, and the export map shape are the stable surface.
-  Changes to any of them are breaking.
+- Components with their props, hooks, tokens, part classes, `data-*` attributes, message key namespaces and the export
+  map are the stable surface. Changes to any of them are breaking.
 - Component internals are not. `src/internal` may change in any release.
 - Adding a component is a minor release. Adding an optional prop is a minor release.
   Changing or removing a prop, renaming a token, or changing a message namespace is a

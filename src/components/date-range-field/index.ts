@@ -5,4 +5,5 @@ export type {
   DateRangeFieldOwnProps,
   DateRangeFieldPart,
   DateRangePreset,
+  DateRangeText,
 } from "./date-range-field.types";

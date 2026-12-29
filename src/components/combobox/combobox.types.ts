@@ -47,8 +47,6 @@ export interface ComboboxProps<T = ComboboxOption> extends Omit<
   defaultValue?: T | null | undefined;
   /** Called with the new selection: an option, or `null` when cleared. */
   onValueChange?: ((value: T | null) => void) | undefined;
-  /** The old name of `onValueChange`, which still works. @deprecated Use `onValueChange`. */
-  onChange?: ((value: T | null) => void) | undefined;
   /** Controlled text in the input. */
   inputValue?: string | undefined;
   /** Called on every text change, with the reason it changed. */

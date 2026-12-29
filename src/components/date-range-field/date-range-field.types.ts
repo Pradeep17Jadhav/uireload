@@ -12,6 +12,14 @@ export interface DateRange {
   end: string;
 }
 
+/** What stands in the two inputs, as it is written there. */
+export interface DateRangeText {
+  /** The text of the first input. Empty when there is none. */
+  start: string;
+  /** The text of the second input. Empty when there is none. */
+  end: string;
+}
+
 /** A named range offered beside the calendar. */
 export interface DateRangePreset {
   /** The button's text, such as "Last 7 days". */
@@ -47,6 +55,13 @@ export interface DateRangeFieldOwnProps {
   defaultValue?: DateRange | null | undefined;
   /** Called with a complete, valid range, or `null` when it is cleared. Never with half a range. */
   onValueChange?: ((value: DateRange | null) => void) | undefined;
+  /**
+   * Called when the dates in the field stop being a range that can be used, and again when that is over. That
+   * is a text that is no date, once the input is left or Enter is pressed, or two dates that break `min`,
+   * `max`, the length or the order. `onValueChange` says nothing then, and the value stays what it was, so a
+   * form that saves it should wait. `text` is what stands in the two inputs.
+   */
+  onInvalidChange?: ((invalid: boolean, text: DateRangeText) => void) | undefined;
   /** How dates are written, from `YYYY`, `MM`, `MMM`, `DD` and the like. @default "DD/MM/YYYY" */
   format?: string | undefined;
   /** Earliest date allowed, as `YYYY-MM-DD`. */

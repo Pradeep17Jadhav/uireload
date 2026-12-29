@@ -54,7 +54,7 @@ A group is `{ group: true, label, textValue?, options }` and renders as a `role=
 - `menuMaxHeight` limits the height of the open list (default `min(60vh, 18rem)`); longer lists scroll. `popupClassName` adds a class to the popup surface.
 - `typeahead` defaults to `true` and `typeaheadDelay` defaults to `1000` milliseconds. Typing commits, browsing does not: arrows and `Home`/`End` open the list and move only the highlight, while typing selects the first match without opening the list. `typeahead={false}` removes the only keyboard route to change the value without opening the popup.
 - `closeOnOutsidePress` defaults to `true`. `closeOnSelect` defaults to `true` for single selection and `false` when `multiple`. `closeOnEscape` is deliberately absent and typed as `never`: Escape always closes the list without changing the selection, and passing `closeOnEscape` is a type error.
-- `classNames` and `slotProps` address the parts `root`, `label`, `trigger`, `value`, `helper`, `popup`, `listbox` and `option`. Native `HTMLAttributes` are forwarded to the trigger `<button>`, not the root, and `ref` points at the trigger. `onValueChange` reports a value rather than a DOM event. `onChange` is its old name and still works.
+- `classNames` and `slotProps` address the parts `root`, `label`, `trigger`, `value`, `helper`, `popup`, `listbox` and `option`. Native `HTMLAttributes` are forwarded to the trigger `<button>`, not the root, and `ref` points at the trigger. `onValueChange` reports a value rather than a DOM event.
 - `children` on an option is a second line, such as the full name of a time zone.
 - `clearable` for a choice that people may take back. Leave it out when an answer is needed.
 

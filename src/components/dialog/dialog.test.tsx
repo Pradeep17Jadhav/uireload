@@ -17,12 +17,19 @@ import { renderWithProviders } from "uireload-test";
 import { Dialog, DialogActions, DialogContent, DialogTitle } from "uireload/components/dialog";
 
 /** A trigger plus an open dialog, which is the only shape that makes sense. */
-function Harness({ defaultOpen = true, ...props }: Partial<React.ComponentProps<typeof Dialog>>) {
+function Harness({
+  defaultOpen = true,
+  surfaceRef,
+  ...props
+}: Partial<React.ComponentPropsWithoutRef<typeof Dialog>> & {
+  surfaceRef?: React.Ref<HTMLDivElement>;
+}) {
   return (
     <>
       <button type="button">Trigger</button>
       <Dialog
         {...props}
+        ref={surfaceRef}
         id="surface"
         title="Confirm"
         footer={
@@ -143,7 +150,7 @@ describe("Dialog: rendering", () => {
 
   it("forwards its ref to the surface", () => {
     const ref = { current: null as HTMLDivElement | null };
-    render(<Harness ref={ref} />);
+    render(<Harness surfaceRef={ref} />);
 
     expect(ref.current).toBe(screen.getByRole("dialog"));
   });

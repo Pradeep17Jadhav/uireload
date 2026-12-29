@@ -104,7 +104,7 @@ export const Default: Story = {
 
     return (
       <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-        <SingleSelect {...args} value={region} onChange={setRegion} />
+        <SingleSelect {...args} value={region} onValueChange={setRegion} />
         <p style={{ color: "var(--uir-text-muted)", marginTop: "var(--uir-space)" }}>
           Selected: <code>{region}</code>
         </p>
@@ -128,7 +128,7 @@ export const WithGroups: Story = {
 
     return (
       <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-        <SingleSelect {...args} value={state} onChange={setState} />
+        <SingleSelect {...args} value={state} onValueChange={setState} />
       </div>
     );
   },
@@ -152,7 +152,7 @@ export const WithDisabledOptions: Story = {
 
     return (
       <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-        <SingleSelect {...args} value={region} onChange={setRegion} />
+        <SingleSelect {...args} value={region} onValueChange={setRegion} />
       </div>
     );
   },
@@ -301,7 +301,7 @@ export const Typeahead: Story = {
           with it.
         </p>
         <div style={{ maxWidth: "24rem" }}>
-          <SingleSelect {...args} value={region} onChange={setRegion} />
+          <SingleSelect {...args} value={region} onValueChange={setRegion} />
         </div>
       </div>
     );
@@ -355,7 +355,7 @@ export const WithASummary: Story = {
 
     return (
       <div style={{ maxWidth: "24rem", padding: "2rem" }}>
-        <SingleSelect {...args} value={region} onChange={setRegion} />
+        <SingleSelect {...args} value={region} onValueChange={setRegion} />
         <p
           id="summary-region-hint"
           style={{ color: "var(--uir-text-muted)", marginTop: "var(--uir-space)" }}
@@ -397,7 +397,7 @@ export const Multiple: Story = {
     const {
       value: _value,
       defaultValue: _default,
-      onChange: _onChange,
+      onValueChange: _onValueChange,
       renderValue: _rv,
       ...rest
     } = args;

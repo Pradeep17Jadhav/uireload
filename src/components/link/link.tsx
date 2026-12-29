@@ -10,7 +10,7 @@
  * somewhere new.
  */
 
-import { useEffect } from "react";
+import { forwardRef, useEffect } from "react";
 import { cx, useDefaultProps, isRenderable } from "../../internal";
 
 /*
@@ -40,7 +40,7 @@ import type { LinkProps } from "./link.types";
  * </Link>;
  * ```
  */
-export function Link(inProps: LinkProps) {
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(inProps, ref) {
   const props = useDefaultProps("Link", inProps);
   const {
     as,
@@ -57,7 +57,6 @@ export function Link(inProps: LinkProps) {
     classNames,
     className,
     style,
-    ref,
     onClick,
     ...rest
   } = props;
@@ -162,4 +161,4 @@ export function Link(inProps: LinkProps) {
       ) : null}
     </Element>
   );
-}
+});

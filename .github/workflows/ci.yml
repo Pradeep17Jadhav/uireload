@@ -61,6 +61,24 @@ jobs:
           path: storybook-static
           retention-days: 7
 
+  # The package says that it works with React 18.2 and newer. `verify` has React 19, so without this
+  # nothing would notice a `ref` that React 18 does not pass on.
+  react-18:
+    name: React 18
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Built with React 19, as the published package is.
+      - run: npm run build
+      - name: Use React 18
+        run: npm install --no-save --no-audit --no-fund react@18 react-dom@18
+      - run: npm test
+
   size-report:
     name: Bundle size
     runs-on: ubuntu-latest

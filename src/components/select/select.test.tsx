@@ -147,7 +147,7 @@ describe("Select: roles", () => {
 
   it("forwards its ref to the trigger", () => {
     const ref = { current: null as HTMLButtonElement | null };
-    render(<Harness ref={ref} />);
+    render(<Select ref={ref} id="status" label="Status" options={OPTIONS} />);
 
     expect(ref.current).toBe(trigger());
   });
@@ -205,7 +205,7 @@ describe("Select: value", () => {
   it("selects on click and closes", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness onChange={onChange} />);
+    render(<Harness onValueChange={onChange} />);
 
     await user.click(trigger());
     await user.click(screen.getByRole("option", { name: "Published" }));
@@ -217,7 +217,7 @@ describe("Select: value", () => {
   it("stays controlled when `value` is provided", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness value="draft" onChange={onChange} />);
+    render(<Harness value="draft" onValueChange={onChange} />);
 
     await user.click(trigger());
     await user.click(screen.getByRole("option", { name: "Published" }));
@@ -392,7 +392,7 @@ describe("Select: disabled options", () => {
   it("does not select a disabled option on click", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness options={WITH_DISABLED} onChange={onChange} />);
+    render(<Harness options={WITH_DISABLED} onValueChange={onChange} />);
 
     await user.click(trigger());
     await user.click(screen.getByRole("option", { name: "Archived" }));
@@ -414,7 +414,7 @@ describe("Select: disabled options", () => {
   it("skips a disabled option when typeaheading onto it", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness options={WITH_DISABLED} onChange={onChange} />);
+    render(<Harness options={WITH_DISABLED} onValueChange={onChange} />);
 
     await user.click(trigger());
     await user.keyboard("a");
@@ -440,7 +440,7 @@ describe("Select: keyboard on the trigger", () => {
   it("opens the list on an arrow key without changing the value", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness defaultValue="draft" onChange={onChange} />);
+    render(<Harness defaultValue="draft" onValueChange={onChange} />);
 
     trigger().focus();
     await user.keyboard("{ArrowDown}");
@@ -470,7 +470,7 @@ describe("Select: keyboard on the trigger", () => {
   it("jumps to the first and last option with Home and End, without committing", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness defaultValue="review" onChange={onChange} />);
+    render(<Harness defaultValue="review" onValueChange={onChange} />);
 
     trigger().focus();
     await user.keyboard("{End}");
@@ -486,7 +486,7 @@ describe("Select: keyboard on the trigger", () => {
   it("commits a typeahead selection", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness defaultValue="draft" onChange={onChange} />);
+    render(<Harness defaultValue="draft" onValueChange={onChange} />);
 
     trigger().focus();
     await user.keyboard("p");
@@ -514,7 +514,7 @@ describe("Select: keyboard on the trigger", () => {
   it("typeaheads to an option without opening", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness onChange={onChange} />);
+    render(<Harness onValueChange={onChange} />);
 
     trigger().focus();
     await user.keyboard("p");
@@ -560,7 +560,7 @@ describe("Select: keyboard on the listbox", () => {
   it("moves the highlight with the arrow keys without changing the value", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness defaultValue="draft" onChange={onChange} />);
+    render(<Harness defaultValue="draft" onValueChange={onChange} />);
 
     await user.click(trigger());
     await waitFor(() => expect(document.activeElement).toHaveTextContent("Draft"));
@@ -592,7 +592,7 @@ describe("Select: keyboard on the listbox", () => {
   it("commits with Enter and closes", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness defaultValue="draft" onChange={onChange} />);
+    render(<Harness defaultValue="draft" onValueChange={onChange} />);
 
     await user.click(trigger());
     await user.keyboard("{ArrowDown}{Enter}");
@@ -604,7 +604,7 @@ describe("Select: keyboard on the listbox", () => {
   it("commits with Space and closes", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness defaultValue="draft" onChange={onChange} />);
+    render(<Harness defaultValue="draft" onValueChange={onChange} />);
 
     await user.click(trigger());
     await user.keyboard("{ArrowDown} ");
@@ -626,7 +626,7 @@ describe("Select: keyboard on the listbox", () => {
   it("closes on Escape without changing the selection", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness defaultValue="draft" onChange={onChange} />);
+    render(<Harness defaultValue="draft" onValueChange={onChange} />);
 
     await user.click(trigger());
     await user.keyboard("{ArrowDown}");
@@ -765,7 +765,7 @@ describe("Select: dismissal", () => {
   it("stays open when closeOnSelect is false", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness closeOnSelect={false} onChange={onChange} />);
+    render(<Harness closeOnSelect={false} onValueChange={onChange} />);
 
     await user.click(trigger());
     await user.click(screen.getByRole("option", { name: "Published" }));
@@ -953,7 +953,7 @@ describe("Select: keyboard details", () => {
   it("only moves the highlight while typing in the open list", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness defaultValue="draft" onChange={onChange} />);
+    render(<Harness defaultValue="draft" onValueChange={onChange} />);
     await user.click(trigger());
     await user.keyboard("p");
     expect(await screen.findByRole("option", { name: "Published" })).toHaveFocus();
@@ -965,7 +965,7 @@ describe("Select: keyboard details", () => {
   it("does not report choosing what is chosen already", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<Harness defaultValue="draft" onChange={onChange} />);
+    render(<Harness defaultValue="draft" onValueChange={onChange} />);
     await user.click(trigger());
     await user.click(await screen.findByRole("option", { name: "Draft" }));
     expect(onChange).not.toHaveBeenCalled();

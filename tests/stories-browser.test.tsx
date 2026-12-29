@@ -64,7 +64,13 @@ describe("in a browser", () => {
 
       // React always logs what an `ErrorBoundary` catches, and its examples crash on purpose.
       const unexpected = logged.filter(
-        (text) => component !== "error-boundary" || !text.includes("Cannot read the sales of March")
+        (text) =>
+          // React 19 names the error, and React 18 the component.
+          (component !== "error-boundary" ||
+            !/Cannot read the sales of March|error occurred in the <Broken>/.test(text)) &&
+          // Only React 18, and only here, where the "server" has a window. `useIsomorphicLayoutEffect`
+          // looks for one. On a real server, `stories-server.test.ts` finds nothing logged.
+          !text.includes("useLayoutEffect does nothing on the server")
       );
       expect(unexpected, "React logged an error").toEqual([]);
 

@@ -583,6 +583,7 @@ export type {
   DateRangeFieldOwnProps,
   DateRangeFieldPart,
   DateRangePreset,
+  DateRangeText,
 } from "./components/date-range-field";
 export { FileUpload } from "./components/file-upload";
 export type {

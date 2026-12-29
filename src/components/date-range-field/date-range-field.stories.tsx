@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
+import { Button } from "uireload/components/button";
 import { DateRangeField } from "uireload/components/date-range-field";
 
 const PRESETS = [
@@ -132,6 +133,21 @@ export const SavedPreset: Story = {
           onPresetChange={setSaved}
         />
         <span>Saved: {saved ?? "dates of your own"}</span>
+      </div>
+    );
+  },
+};
+
+/** `onInvalidChange` tells the form that the dates cannot be used, so it can wait with saving. Try "31/02/2026". */
+export const HoldBackSaving: Story = {
+  render: function HoldBackSaving(args) {
+    const [invalid, setInvalid] = useState(false);
+    return (
+      <div style={{ display: "grid", gap: "0.75rem", justifyItems: "start" }}>
+        <DateRangeField {...args} onInvalidChange={setInvalid} />
+        <Button variant="solid" disabled={invalid}>
+          Save
+        </Button>
       </div>
     );
   },

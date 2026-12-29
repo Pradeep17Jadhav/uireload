@@ -26,8 +26,12 @@ import { Popover } from "uireload/components/popover";
  * the thunk form separately would leave the primary path less exercised.
  */
 function Harness({
+  surfaceRef,
   ...props
-}: Partial<React.ComponentProps<typeof Popover>> & { defaultOpen?: boolean }) {
+}: Partial<React.ComponentPropsWithoutRef<typeof Popover>> & {
+  defaultOpen?: boolean;
+  surfaceRef?: React.Ref<HTMLDivElement>;
+}) {
   const trigger = useRef<HTMLButtonElement>(null);
 
   return (
@@ -37,6 +41,7 @@ function Harness({
       </button>
       <Popover
         {...props}
+        ref={surfaceRef}
         anchor={trigger}
         id="surface"
         title="Details"
@@ -471,7 +476,7 @@ it("shows its title and is named by it without an id", () => {
 describe("Popover: node and direction", () => {
   it("attaches the caller's ref", () => {
     const ref = createRef<HTMLDivElement>();
-    render(<Harness ref={ref} />);
+    render(<Harness surfaceRef={ref} />);
     expect(ref.current).toBe(screen.getByRole("dialog"));
   });
 

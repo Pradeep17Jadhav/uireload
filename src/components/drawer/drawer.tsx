@@ -9,7 +9,7 @@
  * than one that does not, because the user cannot reach the navigation item they opened it to change.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   composeRefs,
   cx,
@@ -67,7 +67,7 @@ import type { DrawerProps, DrawerCloseReason } from "./drawer.types";
  * }
  * ```
  */
-export function Drawer(inProps: DrawerProps) {
+export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(inProps, ref) {
   const props = useDefaultProps("Drawer", inProps);
   const {
     children,
@@ -95,7 +95,6 @@ export function Drawer(inProps: DrawerProps) {
     messages,
     className,
     style,
-    ref,
     ...rest
   } = props;
   const t = useTranslator(messages);
@@ -415,4 +414,4 @@ export function Drawer(inProps: DrawerProps) {
       ) : null}
     </Portal>
   );
-}
+});

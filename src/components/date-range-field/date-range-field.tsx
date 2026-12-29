@@ -1,6 +1,6 @@
 /** DateRangeField: a start and an end date in one field, typed or picked from a calendar. */
 
-import { forwardRef, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   CalendarPanel,
   composeRefs,
@@ -86,6 +86,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       value: valueProp,
       defaultValue: defaultValueProp = null,
       onValueChange,
+      onInvalidChange,
       format = "DD/MM/YYYY",
       min,
       max,
@@ -366,7 +367,17 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       : picked.start !== null && picked.end !== null
         ? problemWith(picked.start, picked.end)
         : null;
-    const invalid = invalidProp || problem !== null;
+    const unusable = problem !== null;
+    const told = useRef(false);
+    useEffect(() => {
+      if (unusable === told.current) return;
+      told.current = unusable;
+      onInvalidChange?.(unusable, {
+        start: draft.start ?? write(picked.start),
+        end: draft.end ?? write(picked.end),
+      });
+    });
+    const invalid = invalidProp || unusable;
     const status = invalid ? undefined : (statusProp ?? field?.status);
     const helper: ReactNode =
       problem ?? withStatus(invalid ? undefined : statusProp, helperText, t);

@@ -17,7 +17,16 @@
  * state rather than decoration.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from "react";
 import {
   composeHandlers,
   FloatingNotch,
@@ -126,8 +135,8 @@ function flatten(items: readonly SelectItem[]): FlatOption[] {
  * **Use instead:** `Combobox` when the list is long or searched, `RadioGroup` for a few options,
  * `Menu` for actions.
  *
- * **Note:** Options are data in `options`, not children. `onChange` receives the value, not an
- * event.
+ * **Note:** Options are data in `options`, not children. `onValueChange` receives the value, not
+ * an event.
  *
  * @example
  * ```tsx
@@ -140,11 +149,11 @@ function flatten(items: readonly SelectItem[]): FlatOption[] {
  *     { value: "in", label: "India" },
  *     { value: "jp", label: "Japan" },
  *   ]}
- *   onChange={(value) => console.log(value)}
+ *   onValueChange={(value) => console.log(value)}
  * />;
  * ```
  */
-export function Select(inProps: SelectProps) {
+export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select(inProps, ref) {
   const field = useFieldContext();
   const props = useDefaultProps("Select", inProps);
   const {
@@ -154,7 +163,6 @@ export function Select(inProps: SelectProps) {
     multiple = false,
     value: valueProp,
     defaultValue,
-    onChange,
     onValueChange,
     renderValue,
     menuMaxHeight,
@@ -186,7 +194,6 @@ export function Select(inProps: SelectProps) {
     messages,
     className,
     style,
-    ref,
     onKeyDown,
     onFocus,
     onBlur,
@@ -221,10 +228,8 @@ export function Select(inProps: SelectProps) {
     value: toArray(valueProp),
     defaultValue: toArray(defaultValue) ?? [],
     onChange: (next) => {
-      for (const report of [onValueChange, onChange]) {
-        if (multiple) (report as ((value: string[]) => void) | undefined)?.(next);
-        else (report as ((value: string) => void) | undefined)?.(next[0] ?? "");
-      }
+      if (multiple) (onValueChange as ((value: string[]) => void) | undefined)?.(next);
+      else (onValueChange as ((value: string) => void) | undefined)?.(next[0] ?? "");
     },
   });
   const selected = selectedValues[0] ?? null;
@@ -1108,7 +1113,7 @@ export function Select(inProps: SelectProps) {
       </div>
     );
   }
-}
+});
 
 /**
  * An element's index among the options.

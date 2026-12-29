@@ -94,7 +94,10 @@ export const Wizard = forwardRef<HTMLFormElement, WizardProps>(function Wizard(i
 
   const [working, setWorking] = useState(false);
   const [failure, setFailure] = useState<ReactNode>(null);
-  const [seen, setSeen] = useState<ReadonlySet<string>>(new Set());
+  /* Starts with the first step: React 18 gives other ids on the server when a first render sets state. */
+  const [seen, setSeen] = useState<ReadonlySet<string>>(
+    () => new Set(step === undefined ? [] : [step.id])
+  );
   if (step !== undefined && !seen.has(step.id)) setSeen(new Set(seen).add(step.id));
 
   /* An answer that arrives after the step has changed, or the wizard is gone, no longer counts. */

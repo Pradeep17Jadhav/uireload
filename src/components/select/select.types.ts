@@ -22,7 +22,7 @@ import type { Messages } from "../../i18n";
  * its own announcement contract.
  */
 export interface SelectOption {
-  /** The value submitted with the form and reported by `onChange`. Required and stable. */
+  /** The value submitted with the form and reported by `onValueChange`. Required and stable. */
   value: string;
   /** What the user reads. */
   label: ReactNode;
@@ -105,9 +105,6 @@ export interface SelectSingleProps {
   /** Called with the newly selected value. */
   onValueChange?: ((value: string) => void) | undefined;
 
-  /** The old name of `onValueChange`, which still works. @deprecated Use `onValueChange`. */
-  onChange?: ((value: string) => void) | undefined;
-
   /** Custom trigger content for the selected option (`undefined` when nothing is selected). */
   renderValue?: ((option: SelectOption | undefined) => ReactNode) | undefined;
 }
@@ -122,8 +119,6 @@ export interface SelectMultipleProps {
   defaultValue?: readonly string[] | undefined;
   /** Called with every selected value. */
   onValueChange?: ((value: string[]) => void) | undefined;
-  /** The old name of `onValueChange`, which still works. @deprecated Use `onValueChange`. */
-  onChange?: ((value: string[]) => void) | undefined;
   /** Custom trigger content for the selected options, in option order. */
   renderValue?: ((options: SelectOption[]) => ReactNode) | undefined;
 }
@@ -326,9 +321,8 @@ export interface SelectOwnProps {
  * Native `HTMLAttributes` are forwarded to the **trigger button**, not to the root, so `name`,
  * `form`, `aria-*` and every `on*` handler behave as they do on a bare `<button>`.
  *
- * `onChange` is excluded because this component redefines it to report a *value* rather than an
- * event — see {@link SelectOwnProps.onChange}. Native change events on the trigger would be
- * meaningless, since a `<button>` fires none.
+ * `onChange` is excluded, because a `<button>` fires no change event. `onValueChange` reports the
+ * value.
  */
 export type SelectProps = SelectOwnProps &
   (SelectSingleProps | SelectMultipleProps) &
@@ -336,6 +330,7 @@ export type SelectProps = SelectOwnProps &
     ButtonHTMLAttributes<HTMLButtonElement>,
     | keyof SelectOwnProps
     | keyof SelectSingleProps
+    | "onChange"
     | "children"
     | "className"
     | "style"
