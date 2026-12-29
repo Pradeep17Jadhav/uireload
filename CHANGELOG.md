@@ -7,6 +7,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-29
+
 1.0.0 is the first stable version. No component is new. From here on, a minor release adds and a patch release fixes, and
 what your code uses is only changed or removed in a major release.
 
@@ -22,18 +24,24 @@ To update from 0.11.0, run `npx uireload@latest codemod value-callbacks src`. It
 
 - `onInvalidChange` on `DateRangeField` tells a form that the dates in the field cannot be used, as on `DateField`. Its
   second argument has the text of both inputs.
+- `floatingLabel` on `DateField`, `MonthPicker`, `TimeField` and `DateTimeField`, as on `Select` and `Combobox`. The label rests
+  in the box and goes up into a gap in the outline, so an app no longer has to lay its own label over the edge.
 - `SECURITY.md` says how to report a security problem.
 
 ### Changed
 
 - The six language packs are marked as a preview, because no native speaker has reviewed them yet.
 - Every test runs on React 18 as well as on React 19.
+- The stylesheet for every component is about 83 kB compressed. It was 82 kB.
 
 ### Fixed
 
 - **`ref` works on React 18** in `Dialog`, `Select`, `Popover`, `Tooltip`, `Link`, `Drawer`, `Slider`, `RadioGroup`, `TabBar`,
   `Snackbar` and `ToggleButtonGroup`. It was ignored there. So the focus did not go into, or come back from, components that
   open a `Popover`, such as `ConfirmPopover`, `ColorPicker`, `TreeSelect`, `CascadeSelect` and `UserMenu`.
+- The focus ring of a `Select`, `Combobox` or outlined `Textbox` with a floating label is the same on all four sides. On the
+  top edge there was a gap of 1px between the ring and the outline. In `Combobox` and `Textbox` the outline also stood 1px inside
+  the box.
 - `Wizard` no longer gets other ids on the server than in the browser with React 18.
 - A price such as "€140" under the days of a `Calendar` is no longer cut off on a small phone. It has the whole width of the
   day, and smaller letters where a day is narrow. A longer one ends in "…".

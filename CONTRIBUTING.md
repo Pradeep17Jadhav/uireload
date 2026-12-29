@@ -88,9 +88,9 @@ They show what is needed; the design, the tokens and the code are our own.
 One command, named for the part of the version that changes:
 
 ```bash
-npm run release:patch     # 0.1.2 -> 0.1.3
-npm run release:minor     # 0.1.2 -> 0.2.0
-npm run release:major     # 0.1.2 -> 1.0.0
+npm run release:patch     # 1.0.0 -> 1.0.1
+npm run release:minor     # 1.0.0 -> 1.1.0
+npm run release:major     # 1.0.0 -> 2.0.0
 ```
 
 Each does the whole sequence: bump `package.json` and `package-lock.json` via
@@ -126,9 +126,9 @@ The manual steps are in the
 
 ### Why the command does not call `npm publish`
 
-`publishConfig.provenance` is set, and npm only mints Sigstore attestations from GitHub
-Actions or GitLab CI on a cloud-hosted runner. A local `npm publish` cannot produce
-provenance, so it would either fail or silently ship an unattested package.
+npm adds provenance, the proof of which commit a version was built from, by itself when a
+trusted publisher uploads it. A local `npm publish` works too, but cannot produce that proof.
+So `package.json` does not ask for provenance, which would make a local publish fail, and
 `.github/workflows/release.yml` publishes instead, after re-running `release:check` and
 asserting the tag matches `package.json` via `scripts/check-tag.mjs`.
 

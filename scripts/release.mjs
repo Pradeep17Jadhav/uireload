@@ -16,10 +16,9 @@
  *   5. Push the commit and the tag, which is what triggers the publish.
  *
  * Publishing itself happens in `.github/workflows/release.yml`, not here. That is
- * not a convenience: `publishConfig.provenance` is set, and npm only mints
- * Sigstore attestations from a supported CI provider on a cloud-hosted runner.
- * A local `npm publish` cannot produce provenance, so running it here would
- * either fail or silently ship an unattested package. Pushing the tag is how the
+ * not a convenience: npm adds provenance by itself to what the workflow uploads
+ * as a trusted publisher. A local `npm publish` works, but cannot produce it, so
+ * running it here would ship an unattested package. Pushing the tag is how the
  * release reaches npm, with provenance.
  *
  * The guards exist because npm versions are immutable. Once a version is

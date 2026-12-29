@@ -210,13 +210,14 @@ failed jobs" on the failed run. It does not need a new tag.
 
 ### Publishing by hand
 
-Use this when the workflow cannot publish. Provenance works only in the workflow, so it is turned off here.
+Use this when the workflow cannot publish. The version then has no provenance, the proof on npm of which commit it was
+built from. Only the workflow can add that.
 
 ```bash
 git push origin main
 npm login
 npm run verify
-npm publish --access public --provenance=false
+npm publish
 npm view uireload version
 ```
 

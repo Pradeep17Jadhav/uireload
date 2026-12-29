@@ -10,9 +10,15 @@ npm install uireload
 
 It works with React 18.2 or newer, including React 19, and has no other dependencies.
 
+Coming from a version before 1.0.0? This renames the one prop that is gone. The [changelog](?path=/docs/getting-started-changelog--docs) has the rest.
+
+```bash
+npx uireload@latest codemod value-callbacks src
+```
+
 ## Add the stylesheet
 
-Load it once, at the root of your app. It has the styles of every component, in about 82 kB compressed.
+Load it once, at the root of your app. It has the styles of every component, in about 83 kB compressed.
 
 ```tsx
 import "uireload/styles.css";

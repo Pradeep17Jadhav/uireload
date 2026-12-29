@@ -2,7 +2,12 @@
 
 ## Supported versions
 
-Fixes go into the newest version on npm. Older versions do not get them, so update to the newest one of your major version.
+Fixes go into the newest version on npm.
+
+| Version      | Gets fixes                 |
+| ------------ | -------------------------- |
+| 1.x          | Yes, in the newest release |
+| Before 1.0.0 | No, update to 1.x          |
 
 ## Report a problem
 

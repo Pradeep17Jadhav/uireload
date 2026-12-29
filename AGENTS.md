@@ -332,6 +332,9 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
    | Changed default, renamed or removed prop, part, `data-*` attribute, class, component variable or token, changed message key, changed keyboard behaviour, a markup change that breaks the documented parts | major (breaking)                   |
    | Visual change with the same API                                                                                                                                                                           | minor, called out in the CHANGELOG |
 
+   The library is stable since 1.0.0, so a breaking change waits for the next major release. Until then, add the new
+   way beside the old one and mark the old one `@deprecated`.
+
 3. **Keep the conventions while you are there:** a hard-coded value you touch becomes a token
    (`npm run lint:css` will insist), a modifier class becomes a `data-*` attribute, and a missing part
    class or `classNames` key gets added.

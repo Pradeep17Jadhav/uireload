@@ -20,7 +20,7 @@ React.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
 - **Phones, tablets and desktops:** every component works from 320px up, with larger controls where you use a finger.
 - **Right-to-left and translations** work out of the box.
-- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 82 kB compressed.
+- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 83 kB compressed.
 - **Works with server rendering**, including Next.js.
 
 ## Install
@@ -30,6 +30,9 @@ npm install uireload
 ```
 
 It works with React 18.2 or newer, including React 19.
+
+Since 1.0.0 the library is stable and follows [semantic versioning](https://semver.org): a minor or patch release does not
+remove or change what your code uses. The [changelog](./CHANGELOG.md) says how to update from an older version.
 
 ## Quick start
 
@@ -359,7 +362,7 @@ TONES.map((tone) => <option key={tone}>{tone}</option>);
 - [Component guides](https://github.com/Pradeep17Jadhav/uireload/blob/main/src/components): props, keyboard and styling for each component.
 - [Accessibility](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/accessibility.md), [right-to-left](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/rtl.md) and
   [translations](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/i18n.md).
-- [Changelog](./CHANGELOG.md), including how to upgrade from 0.3.
+- [Changelog](./CHANGELOG.md), including how to update to 1.0.0.
 
 ## Using it with AI coding agents
 
