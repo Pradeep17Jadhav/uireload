@@ -73,6 +73,13 @@ export interface DateFieldOwnProps {
   closeOnSelect?: boolean | undefined;
   /** Visible label above the control. */
   label?: ReactNode | undefined;
+  /**
+   * Puts the label inside the box, where a placeholder would be, and moves it up onto the edge once there
+   * is a value or the field is in use. As `Textbox` does with `variant="outlined"`.
+   *
+   * @default false
+   */
+  floatingLabel?: boolean | undefined;
   /** Help or error text under the control, announced with it. */
   helperText?: ReactNode | undefined;
   /**

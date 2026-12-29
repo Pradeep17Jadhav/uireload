@@ -22,6 +22,7 @@ import type { PartClassNames, PartSlotProps } from "../types";
 import { cx } from "./classnames";
 import { composeRefs } from "./compose-refs";
 import { useFieldContext, useSafeId } from "./field";
+import { FloatingNotch } from "./floating-notch";
 import { glyph, type GlyphName } from "./glyphs";
 import { isRenderable } from "./renderable";
 import { partProps } from "./slots";
@@ -60,6 +61,7 @@ export interface PickerFieldProps extends Omit<
   /** What is wrong with text that `parse` turned down. */
   problem: (text: string) => ReactNode;
   label: ReactNode;
+  floatingLabel?: boolean | undefined;
   helperText: ReactNode;
   invalid: boolean | undefined;
   status: FieldStatus | undefined;
@@ -91,6 +93,7 @@ export function PickerField({
   parse,
   problem,
   label,
+  floatingLabel = false,
   helperText,
   invalid: invalidProp,
   status: statusProp,
@@ -209,6 +212,33 @@ export function PickerField({
   const helperId = hasHelper ? `${id}-helper` : field?.helperId;
   const showPopup = open && !disabled && !readOnly;
 
+  const text = draft ?? display(value);
+  const hasLabel = isRenderable(label);
+  /* The outline of a floating label is drawn by `FloatingNotch`, so that nothing crosses the label. */
+  const floating = floatingLabel && hasLabel;
+  const raised = floating && (showPopup || text !== "");
+  const labelElement = hasLabel ? (
+    <label
+      {...partProps(
+        "label",
+        cx(`${base}__label`, floating && "uir-floating-notch__label"),
+        classNames,
+        slotProps
+      )}
+      htmlFor={id}
+    >
+      {label}
+      {required ? (
+        <>
+          <span aria-hidden="true" className={`${base}__required`}>
+            {" *"}
+          </span>
+          <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
+        </>
+      ) : null}
+    </label>
+  ) : null;
+
   return (
     <div
       {...partProps("root", base, classNames, slotProps, className)}
@@ -219,22 +249,18 @@ export function PickerField({
       data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
+      data-floating-label={floating ? "" : undefined}
     >
-      {isRenderable(label) ? (
-        <label {...partProps("label", `${base}__label`, classNames, slotProps)} htmlFor={id}>
-          {label}
-          {required ? (
-            <>
-              <span aria-hidden="true" className={`${base}__required`}>
-                {" *"}
-              </span>
-              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-            </>
-          ) : null}
-        </label>
-      ) : null}
+      {floating ? null : labelElement}
 
-      <div {...partProps("control", `${base}__control`, classNames, slotProps)} ref={controlRef}>
+      <div
+        {...partProps("control", `${base}__control`, classNames, slotProps)}
+        ref={controlRef}
+        data-floating-notch={floating ? "" : undefined}
+        data-notch-raised={raised ? "" : undefined}
+        data-notch-inert={floating && disabled ? "" : undefined}
+      >
+        {floating ? labelElement : null}
         <input
           autoComplete="off"
           {...slotProps?.input}
@@ -243,7 +269,7 @@ export function PickerField({
           id={id}
           className={cx(`${base}__input`, classNames?.input, slotProps?.input?.className)}
           type="text"
-          value={draft ?? display(value)}
+          value={text}
           required={required}
           disabled={disabled}
           readOnly={readOnly}
@@ -268,6 +294,7 @@ export function PickerField({
         >
           {glyph(icon)}
         </button>
+        {floating ? <FloatingNotch label={label} required={required} /> : null}
       </div>
 
       {hasHelper ? (

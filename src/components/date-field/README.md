@@ -34,6 +34,7 @@ Typing is lenient: any separator works (`7-3-2026`, `07.03.2026`), so do digits 
 | `openTo`                                      | `"day" \| "month" \| "year"`               | first view     |                                                                                                                                                                            |
 | `closeOnSelect`                               | `boolean`                                  | `true`         |                                                                                                                                                                            |
 | `label`, `helperText`                         | `ReactNode`                                | —              |                                                                                                                                                                            |
+| `floatingLabel`                               | `boolean`                                  | `false`        | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                                                                                        |
 | `invalidDateText`                             | `ReactNode`                                | localised      | Replaces the helper while the text is not a date.                                                                                                                          |
 | `onInvalidChange`                             | `(invalid: boolean, text: string) => void` | —              | Called when the typed text turns out not to be a date that can be chosen, and when that is over. A form that saves should wait meanwhile, as `onValueChange` says nothing. |
 | `invalid`, `required`, `disabled`, `readOnly` | `boolean`                                  | `false`        | Read from an enclosing `FormField` when unset.                                                                                                                             |
@@ -65,7 +66,8 @@ Inside the calendar, see `Calendar`. Picking returns focus to the input.
 
 ```
 .uir-date-field            data-size, data-granularity, data-open, data-invalid, data-status,
-                           data-disabled, data-full-width
+                           data-disabled, data-full-width,
+                           data-floating-label
 .uir-date-field__label
 .uir-date-field__control   the box; focus ring via :focus-within
 .uir-date-field__input
@@ -78,6 +80,10 @@ Inside the calendar, see `Calendar`. Picking returns focus to the input.
 
 Tokens (read, never declared): `--uir-date-field-border`, `--uir-date-field-border-hover`,
 `--uir-date-field-ring`, `--uir-date-field-fill`, `--uir-date-field-radius`.
+
+With `floatingLabel`, the outline and the focus ring are drawn by `FloatingNotch` (`src/internal`), which cuts a gap for
+the label, so nothing has to be painted behind it. The same variables colour them. The control then carries
+`data-floating-notch`, `data-notch-raised` and `data-notch-inert`.
 
 ## On phones and tablets
 

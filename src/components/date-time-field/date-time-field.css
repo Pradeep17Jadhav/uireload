@@ -255,4 +255,65 @@
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);
   }
+
+  /* ---- Floating label ---- */
+
+  /* The label goes up onto the edge, so there is room above the box for half of it. */
+  .uir-date-time-field[data-floating-label] {
+    padding-block-start: calc(var(--uir-control-font-size-xs) * var(--uir-line-height-tight) / 2);
+  }
+
+  /*
+   * The outline, the focus halo and the label are drawn by `FloatingNotch` (src/internal/floating-notch.css),
+   * which reads these variables. The box draws no border or halo itself: they would cross the label.
+   */
+  .uir-date-time-field[data-floating-label] .uir-date-time-field__control {
+    --uir-floating-notch-border: var(
+      --uir-date-time-field-border,
+      color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+    );
+    --uir-floating-notch-edge: var(--uir-control-border-width);
+    --uir-floating-notch-font-size: var(--uir-control-font-size-xs);
+    --uir-floating-notch-hover: var(
+      --uir-date-time-field-border-hover,
+      color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
+    );
+    --uir-floating-notch-inline: var(--uir-control-pad-inline-md);
+    --uir-floating-notch-radius: var(--uir-date-time-field-radius, var(--uir-control-radius));
+    --uir-floating-notch-ring: var(--uir-date-time-field-ring, var(--uir-primary));
+  }
+
+  .uir-date-time-field[data-floating-label][data-size="sm"] .uir-date-time-field__control {
+    --uir-floating-notch-inline: var(--uir-control-pad-inline-sm);
+  }
+
+  .uir-date-time-field[data-floating-label][data-size="lg"] .uir-date-time-field__control {
+    --uir-floating-notch-inline: var(--uir-control-pad-inline-lg);
+  }
+
+  .uir-date-time-field[data-floating-label][data-status] .uir-date-time-field__control {
+    --uir-floating-notch-border: var(--_status);
+    --uir-floating-notch-hover: var(--_status);
+    --uir-floating-notch-ring: var(--_status);
+  }
+
+  .uir-date-time-field[data-floating-label][data-invalid] .uir-date-time-field__control {
+    --uir-floating-notch-border: var(--uir-danger);
+    --uir-floating-notch-hover: var(--uir-danger);
+    --uir-floating-notch-ring: var(--uir-danger);
+  }
+
+  .uir-date-time-field[data-floating-label]
+    .uir-date-time-field__control:is([data-floating-notch], :hover, :focus-within) {
+    border-color: transparent;
+  }
+
+  .uir-date-time-field[data-floating-label] .uir-date-time-field__control:focus-within,
+  .uir-date-time-field[data-floating-label][data-open] .uir-date-time-field__control {
+    box-shadow: none;
+  }
+
+  .uir-date-time-field[data-floating-label][data-invalid] .uir-date-time-field__label {
+    color: var(--uir-danger-text);
+  }
 }

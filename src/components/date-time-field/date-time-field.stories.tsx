@@ -65,3 +65,27 @@ export const SizesAndStates: Story = {
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
 };
+
+/** With a value, empty, wrong and disabled. The outline and the focus ring leave a gap for the label, on any page colour. */
+export const FloatingLabel: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.25rem", maxWidth: "20rem" }}>
+      <DateTimeField label="Publish on" floatingLabel fullWidth defaultValue="2026-12-29T10:30" />
+      <DateTimeField label="Empty" floatingLabel fullWidth required />
+      <DateTimeField
+        label="Invalid"
+        floatingLabel
+        fullWidth
+        invalid
+        defaultValue="2026-12-29T10:30"
+      />
+      <DateTimeField
+        label="Disabled"
+        floatingLabel
+        fullWidth
+        disabled
+        defaultValue="2026-12-29T10:30"
+      />
+    </div>
+  ),
+};

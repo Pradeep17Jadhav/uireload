@@ -448,6 +448,7 @@
       --uir-combobox-border,
       color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
     );
+    --uir-floating-notch-edge: var(--uir-control-border-width);
     --uir-floating-notch-font-size: var(--uir-control-font-size-xs);
     --uir-floating-notch-hover: var(
       --uir-combobox-border-hover,

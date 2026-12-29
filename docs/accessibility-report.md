@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 1015 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 1019 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -67,9 +67,9 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [CopyButton](#copy-button)                  | 6        | 4        | –     | –                  | –             |
 | [Countdown](#countdown)                     | 9        | –        | –     | –                  | Yes           |
 | [DataTable](#data-table)                    | 20       | 17       | 8     | Yes                | Yes           |
-| [DateField](#date-field)                    | 8        | 11       | 3     | –                  | –             |
+| [DateField](#date-field)                    | 9        | 11       | 3     | –                  | –             |
 | [DateRangeField](#date-range-field)         | 9        | 7        | –     | –                  | Yes           |
-| [DateTimeField](#date-time-field)           | 5        | 2        | 1     | –                  | Yes           |
+| [DateTimeField](#date-time-field)           | 6        | 2        | 1     | –                  | Yes           |
 | [Dialog](#dialog)                           | 12       | 10       | 7     | Yes                | Yes           |
 | [Divider](#divider)                         | 11       | –        | –     | Yes                | Yes           |
 | [Drawer](#drawer)                           | 11       | 5        | 2     | Yes                | Yes           |
@@ -98,7 +98,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Menu](#menu)                               | 15       | 22       | 18    | Yes                | Yes           |
 | [Meter](#meter)                             | 8        | –        | –     | –                  | Yes           |
 | [MetricPanel](#metric-panel)                | 6        | –        | –     | –                  | Yes           |
-| [MonthPicker](#month-picker)                | 2        | –        | –     | –                  | –             |
+| [MonthPicker](#month-picker)                | 3        | –        | –     | –                  | –             |
 | [MultiCombobox](#multi-combobox)            | 8        | 3        | –     | –                  | Yes           |
 | [Navbar](#navbar)                           | 15       | 4        | 3     | Yes                | Yes           |
 | [NotificationList](#notification-list)      | 5        | –        | 1     | –                  | Yes           |
@@ -144,7 +144,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Textbox](#textbox)                         | 27       | 4        | 4     | Yes                | Yes           |
 | [ThemeSwitch](#theme-switch)                | 4        | –        | –     | –                  | –             |
 | [Tile](#tile)                               | 14       | 2        | 1     | Yes                | Yes           |
-| [TimeField](#time-field)                    | 7        | 6        | 1     | Yes                | Yes           |
+| [TimeField](#time-field)                    | 8        | 6        | 1     | Yes                | Yes           |
 | [Timeline](#timeline)                       | 7        | –        | –     | –                  | Yes           |
 | [Toaster](#toaster)                         | 6        | 1        | 1     | –                  | Yes           |
 | [ToggleButton](#toggle-button)              | 5        | 1        | –     | Yes                | Yes           |

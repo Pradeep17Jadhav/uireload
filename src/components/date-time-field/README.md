@@ -35,6 +35,7 @@ A day and a time in one field, with a calendar and a clock in its popup.
 | `locale`            | `string`                                   | —              | Language of the calendar, of AM and PM, and of the clock when `hour12` is not set.                                                                                                  |
 | `weekStartsOn`      | `number`                                   | —              | First day of the week, where 0 is Sunday. Follows `locale` when left out.                                                                                                           |
 | `label`             | `ReactNode`                                | —              | The field's label.                                                                                                                                                                  |
+| `floatingLabel`     | `boolean`                                  | `false`        | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                                                                                                 |
 | `helperText`        | `ReactNode`                                | —              | Help under the field.                                                                                                                                                               |
 | `invalidText`       | `ReactNode`                                | —              | Shown when the text is not a date and time, or not an allowed one.                                                                                                                  |
 | `onInvalidChange`   | `(invalid: boolean, text: string) => void` | —              | Called when the typed text turns out not to be a date and time that can be chosen, and when that is over. A form that saves should wait meanwhile, as `onValueChange` says nothing. |
@@ -59,7 +60,8 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-date-time-field            data-size, data-open, data-invalid, data-status, data-disabled, data-full-width
+.uir-date-time-field            data-size, data-open, data-invalid, data-status, data-disabled, data-full-width,
+                                data-floating-label
 .uir-date-time-field__picker
 .uir-date-time-field__time
 .uir-date-time-field__footer
@@ -73,6 +75,10 @@ Provenance is in `docs/references.md`.
 ```
 
 Variables (read, never declared): `--uir-date-time-field-border`, `--uir-date-time-field-border-hover`, `--uir-date-time-field-fill`, `--uir-date-time-field-radius`, `--uir-date-time-field-ring`.
+
+With `floatingLabel`, the outline and the focus ring are drawn by `FloatingNotch` (`src/internal`), which cuts a gap for
+the label, so nothing has to be painted behind it. The same variables colour them. The control then carries
+`data-floating-notch`, `data-notch-raised` and `data-notch-inert`.
 
 ## Keyboard
 

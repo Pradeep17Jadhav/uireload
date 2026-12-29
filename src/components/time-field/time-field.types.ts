@@ -33,6 +33,13 @@ export interface TimeFieldOwnProps {
   locale?: string | undefined;
   /** The field's label. */
   label?: ReactNode | undefined;
+  /**
+   * Puts the label inside the box, where a placeholder would be, and moves it up onto the edge once there
+   * is a value or the field is in use. As `Textbox` does with `variant="outlined"`.
+   *
+   * @default false
+   */
+  floatingLabel?: boolean | undefined;
   /** Help under the field. */
   helperText?: ReactNode | undefined;
   /**

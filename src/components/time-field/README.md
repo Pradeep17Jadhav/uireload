@@ -32,6 +32,7 @@ A time that can be typed or picked, on a 12 or 24-hour clock.
 | `openTo`            | `string`                                   | —       | Where the picker starts while the field is empty, such as `"09:00"`.                                                                                                       |
 | `locale`            | `string`                                   | —       | Language of AM and PM, and of the clock when `hour12` is not set: `"en-US"`.                                                                                               |
 | `label`             | `ReactNode`                                | —       | The field's label.                                                                                                                                                         |
+| `floatingLabel`     | `boolean`                                  | `false` | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                                                                                        |
 | `helperText`        | `ReactNode`                                | —       | Help under the field.                                                                                                                                                      |
 | `invalidTimeText`   | `ReactNode`                                | —       | Shown when the text is not a time, or not an allowed one.                                                                                                                  |
 | `onInvalidChange`   | `(invalid: boolean, text: string) => void` | —       | Called when the typed text turns out not to be a time that can be chosen, and when that is over. A form that saves should wait meanwhile, as `onValueChange` says nothing. |
@@ -55,7 +56,8 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-time-field            data-size, data-open, data-invalid, data-status, data-disabled, data-full-width
+.uir-time-field            data-size, data-open, data-invalid, data-status, data-disabled, data-full-width,
+                           data-floating-label
 .uir-time-field__time
 .uir-time-field__label
 .uir-time-field__required
@@ -67,6 +69,10 @@ Provenance is in `docs/references.md`.
 ```
 
 Variables (read, never declared): `--uir-time-field-border`, `--uir-time-field-border-hover`, `--uir-time-field-fill`, `--uir-time-field-radius`, `--uir-time-field-ring`.
+
+With `floatingLabel`, the outline and the focus ring are drawn by `FloatingNotch` (`src/internal`), which cuts a gap for
+the label, so nothing has to be painted behind it. The same variables colour them. The control then carries
+`data-floating-notch`, `data-notch-raised` and `data-notch-inert`.
 
 ## Keyboard
 

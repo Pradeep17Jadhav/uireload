@@ -58,6 +58,7 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
       openTo,
       locale: localeProp,
       label,
+      floatingLabel,
       helperText,
       invalidTimeText,
       invalid,
@@ -129,6 +130,7 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
         parse={parse}
         problem={(text) => invalidTimeText ?? problem(text)}
         label={label}
+        floatingLabel={floatingLabel}
         helperText={helperText}
         invalid={invalid}
         status={status}

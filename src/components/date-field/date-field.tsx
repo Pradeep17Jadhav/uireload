@@ -9,6 +9,7 @@
 import { forwardRef, useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   CalendarPanel,
+  FloatingNotch,
   composeRefs,
   cx,
   formatDate,
@@ -78,6 +79,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
       openTo,
       closeOnSelect = true,
       label,
+      floatingLabel = false,
       helperText,
       status: statusProp,
       invalidDateText,
@@ -219,6 +221,32 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     const helperId = hasHelper ? `${id}-helper` : field?.helperId;
     const chooseLabel = t(month ? "date.chooseMonth" : "date.choose");
 
+    const hasLabel = isRenderable(label);
+    /* The outline of a floating label is drawn by `FloatingNotch`, so that nothing crosses the label. */
+    const floating = floatingLabel && hasLabel;
+    const raised = floating && (open || text !== "");
+    const labelElement = hasLabel ? (
+      <label
+        {...partProps(
+          "label",
+          cx("uir-date-field__label", floating && "uir-floating-notch__label"),
+          classNames,
+          slotProps
+        )}
+        htmlFor={id}
+      >
+        {label}
+        {required ? (
+          <>
+            <span aria-hidden="true" className="uir-date-field__required">
+              {" *"}
+            </span>
+            <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
+          </>
+        ) : null}
+      </label>
+    ) : null;
+
     return (
       <div
         {...partProps("root", "uir-date-field", classNames, slotProps, className)}
@@ -230,28 +258,18 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
         data-status={status}
         data-disabled={disabled ? "" : undefined}
         data-full-width={fullWidth ? "" : undefined}
+        data-floating-label={floating ? "" : undefined}
       >
-        {isRenderable(label) ? (
-          <label
-            {...partProps("label", "uir-date-field__label", classNames, slotProps)}
-            htmlFor={id}
-          >
-            {label}
-            {required ? (
-              <>
-                <span aria-hidden="true" className="uir-date-field__required">
-                  {" *"}
-                </span>
-                <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-              </>
-            ) : null}
-          </label>
-        ) : null}
+        {floating ? null : labelElement}
 
         <div
           {...partProps("control", "uir-date-field__control", classNames, slotProps)}
           ref={controlRef}
+          data-floating-notch={floating ? "" : undefined}
+          data-notch-raised={raised ? "" : undefined}
+          data-notch-inert={floating && disabled ? "" : undefined}
         >
+          {floating ? labelElement : null}
           <input
             {...slotProps?.input}
             {...rest}
@@ -320,6 +338,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
               <path d="M3.875 10h16.25M8 3.5v3.5M16 3.5v3.5" />
             </svg>
           </button>
+          {floating ? <FloatingNotch label={label} required={required} /> : null}
         </div>
 
         {hasHelper ? (

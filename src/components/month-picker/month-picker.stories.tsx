@@ -20,3 +20,15 @@ export const Default: Story = {
 };
 
 export const OpenToYear: Story = { ...Default, args: { openTo: "year", max: "2026-06" } };
+
+/** With a value, empty, wrong and disabled. The outline and the focus ring leave a gap for the label, on any page colour. */
+export const FloatingLabel: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.25rem", maxWidth: "20rem" }}>
+      <MonthPicker label="Statement month" floatingLabel fullWidth defaultValue="2026-12" />
+      <MonthPicker label="Empty" floatingLabel fullWidth required />
+      <MonthPicker label="Invalid" floatingLabel fullWidth invalid defaultValue="2026-12" />
+      <MonthPicker label="Disabled" floatingLabel fullWidth disabled defaultValue="2026-12" />
+    </div>
+  ),
+};

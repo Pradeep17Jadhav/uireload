@@ -185,3 +185,41 @@ describe("TimeField: onInvalidChange", () => {
     expect(onInvalidChange).toHaveBeenLastCalledWith(false, "");
   });
 });
+
+describe("TimeField: floating label", () => {
+  it("rests while empty, goes up for a value, and stays the name of the field", () => {
+    const { container, rerender } = render(
+      <TimeField label="Time" floatingLabel required value={null} />
+    );
+    const control = container.querySelector("[data-floating-notch]");
+    expect(control).not.toHaveAttribute("data-notch-raised");
+    expect(control?.querySelector("label")).toHaveClass("uir-floating-notch__label");
+    rerender(<TimeField label="Time" floatingLabel required value="10:30" />);
+    expect(control).toHaveAttribute("data-notch-raised");
+    expect(container.querySelector(".uir-floating-notch__outline")).toHaveAttribute(
+      "aria-hidden",
+      "true"
+    );
+    expect(screen.getByRole("textbox", { name: /^Time/ })).toBeInTheDocument();
+  });
+
+  it("goes up while the picker is open, and shows no ring when disabled", async () => {
+    const { container } = render(<TimeField label="Time" floatingLabel />);
+    await userEvent.click(screen.getByRole("button"));
+    expect(container.querySelector("[data-floating-notch]")).toHaveAttribute("data-notch-raised");
+    const off = render(<TimeField label="Time" floatingLabel disabled />);
+    expect(off.container.querySelector("[data-floating-notch]")).toHaveAttribute(
+      "data-notch-inert"
+    );
+  });
+
+  it("draws no notch without `floatingLabel` or without a label", () => {
+    const { container } = render(
+      <>
+        <TimeField label="Time" />
+        <TimeField floatingLabel aria-label="Time" />
+      </>
+    );
+    expect(container.querySelector(".uir-floating-notch, [data-floating-label]")).toBeNull();
+  });
+});

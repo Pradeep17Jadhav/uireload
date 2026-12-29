@@ -255,3 +255,79 @@ describe("DateField: onInvalidChange", () => {
     expect(onInvalidChange).toHaveBeenLastCalledWith(false, "");
   });
 });
+
+describe("DateField: floating label", () => {
+  it("rests while empty, goes up for a value, and stays the name of the field", () => {
+    const { container, rerender } = render(
+      <DateField label="Date" floatingLabel required value={null} />
+    );
+    const control = container.querySelector("[data-floating-notch]");
+    expect(control).not.toHaveAttribute("data-notch-raised");
+    expect(control?.querySelector("label")).toHaveClass("uir-floating-notch__label");
+    rerender(<DateField label="Date" floatingLabel required value="2026-12-29" />);
+    expect(control).toHaveAttribute("data-notch-raised");
+    expect(container.querySelector(".uir-floating-notch__outline")).toHaveAttribute(
+      "aria-hidden",
+      "true"
+    );
+    expect(screen.getByRole("textbox", { name: /^Date/ })).toBeInTheDocument();
+  });
+
+  it("goes up while the picker is open, and shows no ring when disabled", async () => {
+    const { container } = render(<DateField label="Date" floatingLabel />);
+    await userEvent.click(screen.getByRole("button"));
+    expect(container.querySelector("[data-floating-notch]")).toHaveAttribute("data-notch-raised");
+    const off = render(<DateField label="Date" floatingLabel disabled />);
+    expect(off.container.querySelector("[data-floating-notch]")).toHaveAttribute(
+      "data-notch-inert"
+    );
+  });
+
+  it("draws no notch without `floatingLabel` or without a label", () => {
+    const { container } = render(
+      <>
+        <DateField label="Date" />
+        <DateField floatingLabel aria-label="Date" />
+      </>
+    );
+    expect(container.querySelector(".uir-floating-notch, [data-floating-label]")).toBeNull();
+  });
+});
+
+describe("MonthPicker: floating label", () => {
+  it("rests while empty, goes up for a value, and stays the name of the field", () => {
+    const { container, rerender } = render(
+      <MonthPicker label="Month" floatingLabel required value={null} />
+    );
+    const control = container.querySelector("[data-floating-notch]");
+    expect(control).not.toHaveAttribute("data-notch-raised");
+    expect(control?.querySelector("label")).toHaveClass("uir-floating-notch__label");
+    rerender(<MonthPicker label="Month" floatingLabel required value="2026-12" />);
+    expect(control).toHaveAttribute("data-notch-raised");
+    expect(container.querySelector(".uir-floating-notch__outline")).toHaveAttribute(
+      "aria-hidden",
+      "true"
+    );
+    expect(screen.getByRole("textbox", { name: /^Month/ })).toBeInTheDocument();
+  });
+
+  it("goes up while the picker is open, and shows no ring when disabled", async () => {
+    const { container } = render(<MonthPicker label="Month" floatingLabel />);
+    await userEvent.click(screen.getByRole("button"));
+    expect(container.querySelector("[data-floating-notch]")).toHaveAttribute("data-notch-raised");
+    const off = render(<MonthPicker label="Month" floatingLabel disabled />);
+    expect(off.container.querySelector("[data-floating-notch]")).toHaveAttribute(
+      "data-notch-inert"
+    );
+  });
+
+  it("draws no notch without `floatingLabel` or without a label", () => {
+    const { container } = render(
+      <>
+        <MonthPicker label="Month" />
+        <MonthPicker floatingLabel aria-label="Month" />
+      </>
+    );
+    expect(container.querySelector(".uir-floating-notch, [data-floating-label]")).toBeNull();
+  });
+});

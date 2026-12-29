@@ -615,6 +615,7 @@
  */
   .uir-textbox[data-variant="outlined"] .uir-textbox__control[data-floating-notch] {
     --uir-floating-notch-border: var(--uir-textbox-border);
+    --uir-floating-notch-edge: var(--uir-control-border-width);
     --uir-floating-notch-font-size: var(--uir-control-font-size-xs);
     --uir-floating-notch-halo: var(
       --uir-textbox-halo,

@@ -93,3 +93,15 @@ export const HoldBackSaving: Story = {
     );
   },
 };
+
+/** With a value, empty, wrong and disabled. The outline and the focus ring leave a gap for the label, on any page colour. */
+export const FloatingLabel: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.25rem", maxWidth: "20rem" }}>
+      <DateField label="Payment date" floatingLabel fullWidth defaultValue="2026-12-29" />
+      <DateField label="Empty" floatingLabel fullWidth required />
+      <DateField label="Invalid" floatingLabel fullWidth invalid defaultValue="2026-12-29" />
+      <DateField label="Disabled" floatingLabel fullWidth disabled defaultValue="2026-12-29" />
+    </div>
+  ),
+};

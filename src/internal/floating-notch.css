@@ -17,10 +17,14 @@
  *   --uir-floating-notch-inline   where the label starts, from the box's inline start
  *   --uir-floating-notch-radius   the box's corner radius
  *   --uir-floating-notch-font-size the floated label's size
+ *   --uir-floating-notch-edge     the width of the host's own transparent border, if it has one (defaults to 0px)
  *
- * The outline is drawn from the box's top edge down, so the host must be `position: relative`. The
- * fieldset starts half a legend line above the box, because a fieldset's top border runs through the
- * middle of its legend.
+ * The host must be `position: relative`. A fieldset's top border runs through the middle of its legend, so
+ * each fieldset starts above the box by half a legend line less half its own border. Both borders then
+ * sit on the top edge just as they sit on the other three, with no gap between the halo and the outline.
+ *
+ * A host may also give its label the class `uir-floating-notch__label`. The label then rests in the box
+ * and goes up into the gap, by the same state.
  */
 
 @layer uireload.components {
@@ -33,12 +37,15 @@
       var(--uir-floating-notch-font-size, var(--uir-control-font-size-xs)) *
         var(--uir-line-height-tight) / 2
     );
+    /* How far the fieldset reaches outside the host's padding box, and the width of its border. */
+    --_reach: var(--uir-floating-notch-edge, 0px);
+    --_line: var(--uir-control-border-width);
 
     box-sizing: border-box;
     display: block;
-    inset-block-end: 0;
-    inset-block-start: calc(var(--_lift) * -1);
-    inset-inline: 0;
+    inset-block-end: calc(var(--_reach) * -1);
+    inset-block-start: calc(var(--_line) / 2 - var(--_lift) - var(--_reach));
+    inset-inline: calc(var(--_reach) * -1);
     margin: 0;
     min-inline-size: 0;
     padding: 0;
@@ -47,14 +54,16 @@
   }
 
   .uir-floating-notch__outline {
-    border: var(--uir-control-border-width) solid
-      var(--uir-floating-notch-border, var(--uir-border-strong));
+    border: var(--_line) solid var(--uir-floating-notch-border, var(--uir-border-strong));
     border-radius: var(--uir-floating-notch-radius, var(--uir-control-radius));
   }
 
   /* The halo sits outside the box, so it is as wide as the focus halo, and is drawn only while focused. */
   .uir-floating-notch__halo {
-    border: var(--uir-focus-halo-width) solid
+    --_reach: calc(var(--uir-floating-notch-edge, 0px) + var(--uir-focus-halo-width));
+    --_line: var(--uir-focus-halo-width);
+
+    border: var(--_line) solid
       var(
         --uir-floating-notch-halo,
         color-mix(
@@ -67,9 +76,6 @@
       var(--uir-floating-notch-radius, var(--uir-control-radius)) + var(--uir-focus-halo-width)
     );
     display: none;
-    inset-block-end: calc(var(--uir-focus-halo-width) * -1);
-    inset-block-start: calc(var(--_lift) * -1 - var(--uir-focus-halo-width));
-    inset-inline: calc(var(--uir-focus-halo-width) * -1);
   }
 
   /* Each legend is the label's own box, so the gap is as wide as the label, with the same padding. */
@@ -79,10 +85,10 @@
     font-size: var(--uir-floating-notch-font-size, var(--uir-control-font-size-xs));
     font-weight: var(--uir-font-weight-medium);
     line-height: var(--uir-line-height-tight);
-    /* The fieldset's own border sits between its edge and its legend, so it is taken off the margin. */
+    /* The legend starts inside the fieldset's border, which may itself start outside the host. */
     margin-inline-start: calc(
-      var(--uir-floating-notch-inline, var(--uir-space-5)) - var(--uir-space-5) -
-        var(--uir-control-border-width)
+      var(--uir-floating-notch-inline, var(--uir-space-5)) - var(--uir-space-5) + var(--_reach) -
+        var(--_line)
     );
     /* At rest the legend keeps its line, so the outline does not move, but it has no width to cut. */
     max-inline-size: 0;
@@ -91,13 +97,6 @@
     text-overflow: ellipsis;
     visibility: hidden;
     white-space: nowrap;
-  }
-
-  .uir-floating-notch__halo > legend {
-    /* The halo is outside the box by its own width, and its border is that width, so they cancel out. */
-    margin-inline-start: calc(
-      var(--uir-floating-notch-inline, var(--uir-space-5)) - var(--uir-space-5)
-    );
   }
 
   /* The gap opens only while the label floats, as the label does. */
@@ -145,5 +144,53 @@
 
   [data-floating-notch][data-notch-disabled] > .uir-floating-notch {
     opacity: var(--uir-disabled-opacity);
+  }
+
+  /* ---- Label ------------------------------------------------------------ */
+
+  /* At rest it stands where the placeholder would. */
+  [data-floating-notch] > .uir-floating-notch__label {
+    color: var(--uir-text-muted);
+    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
+    font-weight: var(--uir-font-weight-regular);
+    inset-block-start: 50%;
+    inset-inline-start: var(--uir-floating-notch-inline, var(--uir-space-5));
+    line-height: var(--uir-line-height-tight);
+    max-inline-size: calc(
+      100% - var(--uir-floating-notch-inline, var(--uir-space-5)) - var(--uir-space-32)
+    );
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    text-overflow: ellipsis;
+    transition:
+      font-size var(--uir-duration) var(--uir-easing),
+      inset-block-start var(--uir-duration) var(--uir-easing);
+    translate: 0 -50%;
+    white-space: nowrap;
+    z-index: var(--uir-z-index-raised);
+  }
+
+  [data-floating-notch][data-notch-raised] > .uir-floating-notch__label,
+  [data-floating-notch]:focus-within > .uir-floating-notch__label {
+    font-size: var(--uir-floating-notch-font-size, var(--uir-control-font-size-xs));
+    font-weight: var(--uir-font-weight-medium);
+    inset-block-start: 0;
+    inset-inline-start: calc(
+      var(--uir-floating-notch-inline, var(--uir-space-5)) - var(--uir-space-5)
+    );
+    padding-inline: var(--uir-space-5);
+  }
+
+  /* A resting label stands on the placeholder, so only one of them is drawn. */
+  [data-floating-notch]:not([data-notch-raised], :focus-within):has(> .uir-floating-notch__label)
+    > input::placeholder {
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-floating-notch] > .uir-floating-notch__label {
+      transition-duration: 0ms;
+    }
   }
 }

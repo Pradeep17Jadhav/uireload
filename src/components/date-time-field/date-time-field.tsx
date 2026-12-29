@@ -90,6 +90,7 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
       locale: localeProp,
       weekStartsOn,
       label,
+      floatingLabel,
       helperText,
       invalidText,
       invalid,
@@ -169,6 +170,7 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
             : t("dateTimeField.outOfRange"))
         }
         label={label}
+        floatingLabel={floatingLabel}
         helperText={helperText}
         invalid={invalid}
         status={status}
