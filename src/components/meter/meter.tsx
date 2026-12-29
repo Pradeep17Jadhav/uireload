@@ -8,6 +8,7 @@ import {
   useLocale,
   useSafeId,
   useTranslator,
+  formatNumber,
 } from "../../internal";
 import type { Tone } from "../../foundations";
 import type { MeterProps } from "./meter.types";
@@ -70,12 +71,13 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(inPro
   const t = useTranslator(messages, locale);
   const id = useSafeId("uir-meter");
 
-  const write = (number: number): string =>
-    formatValue?.(number) ?? number.toLocaleString(locale, { maximumFractionDigits: 2 });
-  const held = Math.min(Math.max(value, min), max);
+  const write = (number: number): string => formatValue?.(number) ?? formatNumber(number, locale);
+  const held = Number.isFinite(value) ? Math.min(Math.max(value, min), max) : min;
   /** A place on the scale, from 0 to 100. */
   const at = (number: number): number =>
-    max > min ? ((Math.min(Math.max(number, min), max) - min) / (max - min)) * 100 : 0;
+    max > min && !Number.isNaN(number)
+      ? ((Math.min(Math.max(number, min), max) - min) / (max - min)) * 100
+      : 0;
 
   const parts = (zones ?? []).map((zone, index, all) => {
     const from = index === 0 ? 0 : at(all[index - 1]?.upTo ?? min);

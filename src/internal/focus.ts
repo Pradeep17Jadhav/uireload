@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react";
+import { hasModifier } from "./keys";
 import { layersAboveNode } from "./layers";
 import { useIsomorphicLayoutEffect } from "./use-media-query";
 
@@ -154,7 +155,7 @@ export function useRovingFocus({
    * stale closure of `items` is the usual source of roving-focus bugs.
    */
   const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>): void => {
-    if (event.defaultPrevented) return;
+    if (event.defaultPrevented || hasModifier(event)) return;
 
     const current = event.currentTarget;
     const container = within?.current ?? current.parentElement;

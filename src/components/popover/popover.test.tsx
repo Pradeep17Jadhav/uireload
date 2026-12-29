@@ -11,7 +11,7 @@
  */
 
 import { useRef, useState, createRef } from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -521,5 +521,30 @@ describe("Popover: backdrop, padding and position", () => {
   it("marks a surface without padding", () => {
     render(<Harness padding="none" />);
     expect(screen.getByRole("dialog")).toHaveAttribute("data-padding", "none");
+  });
+});
+
+describe("Popover: speed", () => {
+  it("does not draw its content again when a scroll moves nothing", () => {
+    const drawn = vi.fn();
+    const Content = (): null => {
+      drawn();
+      return null;
+    };
+    const anchor = document.body.appendChild(document.createElement("button"));
+    render(
+      <Popover open anchor={anchor} label="Panel" onOpenChange={() => undefined}>
+        <Content />
+      </Popover>
+    );
+    drawn.mockClear();
+    const settled = document.querySelector("[role=dialog]")?.getAttribute("style");
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+      window.dispatchEvent(new Event("resize"));
+    });
+    expect(document.querySelector("[role=dialog]")?.getAttribute("style")).toBe(settled);
+    expect(drawn).not.toHaveBeenCalled();
+    anchor.remove();
   });
 });

@@ -228,6 +228,7 @@ export function Select(inProps: SelectProps) {
     },
   });
   const selected = selectedValues[0] ?? null;
+  const chosenValues = useMemo(() => new Set(selectedValues), [selectedValues]);
 
   const [open, setOpen] = useState(false);
   /**
@@ -386,11 +387,11 @@ export function Select(inProps: SelectProps) {
       const chosen = entry.option.value;
       if (multiple) {
         setSelectedValues(
-          selectedValues.includes(chosen)
+          chosenValues.has(chosen)
             ? selectedValues.filter((value) => value !== chosen)
             : flat
                 .map((item) => item.option.value)
-                .filter((value) => value === chosen || selectedValues.includes(value))
+                .filter((value) => value === chosen || chosenValues.has(value))
         );
       } else if (chosen !== selected) {
         // Choosing what is already chosen is not a change.
@@ -399,7 +400,16 @@ export function Select(inProps: SelectProps) {
       if (closeOnSelect) closeList(index);
       else setActiveIndex(index);
     },
-    [closeList, closeOnSelect, flat, multiple, selected, selectedValues, setSelectedValues]
+    [
+      chosenValues,
+      closeList,
+      closeOnSelect,
+      flat,
+      multiple,
+      selected,
+      selectedValues,
+      setSelectedValues,
+    ]
   );
 
   /* ---- Opening ------------------------------------------------------- */
@@ -540,14 +550,16 @@ export function Select(inProps: SelectProps) {
     if (canClear) setSelectedValues([]);
   };
   const free = enabledIndexes.map((index) => (flat[index] as FlatOption).option.value);
-  const allChosen = free.length > 0 && free.every((value) => selectedValues.includes(value));
+  const allChosen = free.length > 0 && free.every((value) => chosenValues.has(value));
   /** Chosen options that are disabled stay as they are. */
-  const toggleAll = (): void =>
+  const toggleAll = (): void => {
+    const changing = new Set(free);
     setSelectedValues(
       flat
         .map((entry) => entry.option.value)
-        .filter((value) => (free.includes(value) ? !allChosen : selectedValues.includes(value)))
+        .filter((value) => (changing.has(value) ? !allChosen : chosenValues.has(value)))
     );
+  };
 
   const onTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>): void => {
     if (disabled) return;
@@ -727,7 +739,7 @@ export function Select(inProps: SelectProps) {
   /* ---- Rendering ----------------------------------------------------- */
 
   const selectedOptions = flat
-    .filter((entry) => selectedValues.includes(entry.option.value))
+    .filter((entry) => chosenValues.has(entry.option.value))
     .map((entry) => entry.option);
   const isEmpty = selectedOptions.length === 0;
 
@@ -1065,7 +1077,7 @@ export function Select(inProps: SelectProps) {
   /** One option. Declared inside the component so it closes over `flat` and `activeIndex`. */
   function renderOption(option: SelectOption) {
     const index = indexByValue.get(option.value);
-    const isSelected = selectedValues.includes(option.value);
+    const isSelected = chosenValues.has(option.value);
     const isActive = index === activeIndex;
 
     return (

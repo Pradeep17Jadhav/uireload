@@ -10,6 +10,7 @@ import {
   getTabbableElements,
   glyph,
   type Translate,
+  numberFormat,
 } from "../../internal";
 import { Button } from "../button";
 import { CheckboxGroup } from "../checkbox-group";
@@ -279,7 +280,7 @@ export function wordsFor(
       : names.join(", ");
   }
   const write = (end: string | number): string => {
-    if (typeof end === "number") return end.toLocaleString(locale);
+    if (typeof end === "number") return numberFormat(locale).format(end);
     const day = fromISO(end);
     return day === null ? end : formatDate(day, "D MMM YYYY", locale);
   };

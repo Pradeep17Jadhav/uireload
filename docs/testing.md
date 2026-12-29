@@ -58,11 +58,12 @@ since the build gate is only as trustworthy as they are.
 
 These read the component folders and their stories, so a new component is covered with nothing to register:
 
-| File                             | What it does                                                                                  |
-| -------------------------------- | --------------------------------------------------------------------------------------------- |
-| `tests/stories-server.test.ts`   | Renders every story in Node, with no `window`, `document` or `CSS`.                           |
-| `tests/stories-browser.test.tsx` | Hydrates every story over its server markup, fails on anything React logs, and runs axe.      |
-| `tests/component-guards.test.ts` | Looks in the source for mistakes made before. The full list is in section 5.6 of `AGENTS.md`. |
+| File                                | What it does                                                                                  |
+| ----------------------------------- | --------------------------------------------------------------------------------------------- |
+| `tests/stories-server.test.ts`      | Renders every story in Node, with no `window`, `document` or `CSS`.                           |
+| `tests/stories-browser.test.tsx`    | Hydrates every story over its server markup, fails on anything React logs, and runs axe.      |
+| `tests/component-guards.test.ts`    | Looks in the source for mistakes made before. The full list is in section 5.6 of `AGENTS.md`. |
+| `tests/keyboard-modifiers.test.tsx` | Presses arrow keys with Alt, Ctrl and Command, which belong to the browser.                   |
 
 An exception is listed by name in the file with its reason, and fails once it is no longer needed.
 `tests/narrow-layout.test.ts` holds layout rules found in a browser, one declaration each.

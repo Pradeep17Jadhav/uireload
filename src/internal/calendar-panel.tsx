@@ -24,6 +24,7 @@ import type { Tone } from "../foundations";
 import type { Translate } from "./translate";
 import { cx } from "./classnames";
 import { composeRefs } from "./compose-refs";
+import { hasModifier } from "./keys";
 import { isRenderable } from "./renderable";
 import {
   addDays,
@@ -363,6 +364,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
 
   /* From the day that has focus, which a click on a day that cannot be chosen moves off the cursor. */
   const onDayKey = (event: KeyboardEvent<HTMLElement>, from: Date) => {
+    if (hasModifier(event)) return;
     const flip = rtl() ? -1 : 1;
     let next: Date | null = null;
     switch (event.key) {
@@ -410,6 +412,7 @@ export function CalendarPanel(props: CalendarPanelProps) {
     go: (index: number) => void,
     pick: () => void
   ) => {
+    if (hasModifier(event)) return;
     const flip = rtl() ? -1 : 1;
     let next = index;
     switch (event.key) {

@@ -7,6 +7,7 @@
  * The context is in a global registry for the reason that `defaults.tsx` gives.
  */
 
+import { pluralRules } from "./intl";
 import { createContext, useContext, type Context } from "react";
 import {
   BASE_MESSAGES,
@@ -57,9 +58,9 @@ function countIn(values: MessageValues | undefined): number | undefined {
 /** Which plural form a language uses for a number. A locale the browser does not know counts as English. */
 function pluralCategory(locale: string | undefined, count: number): string {
   try {
-    return new Intl.PluralRules(locale ?? "en").select(count);
+    return pluralRules(locale ?? "en").select(count);
   } catch {
-    return new Intl.PluralRules("en").select(count);
+    return pluralRules("en").select(count);
   }
 }
 

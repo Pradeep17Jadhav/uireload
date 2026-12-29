@@ -5,7 +5,7 @@
  * stops and as many things for a screen reader to walk through.
  */
 
-import { forwardRef, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { cloneElement, forwardRef, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import {
   cx,
   fromISO,
@@ -16,6 +16,8 @@ import {
   useDefaultProps,
   useLocale,
   useTranslator,
+  hasModifier,
+  formatNumber,
 } from "../../internal";
 import { addDays, addMonths, monthNames, weekdayNames, weekStartFor } from "../../internal/date";
 import type { CalendarHeatmapProps } from "./calendar-heatmap.types";
@@ -23,6 +25,8 @@ import type { CalendarHeatmapProps } from "./calendar-heatmap.types";
 const DAY = 86_400_000;
 /** A month name needs this many weeks, or it runs into the next one. */
 const ROOM_FOR_MONTH = 3;
+
+const ACTIVE = { "data-active": "" } as Record<string, string>;
 
 /**
  * Many days at a glance, each a square coloured by its value.
@@ -92,28 +96,75 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
     const count = Math.max(0, Math.round((to.getTime() - from.getTime()) / DAY) + 1);
     /** Empty places before the first day, so that it stands in the row of its weekday. */
     const lead = (from.getUTCDay() - weekStart + 7) % 7;
-    /** The column of each day. Split, a month begins in a column of its own, after an empty one. */
-    const weekOf: number[] = [];
-    /** The first day of each month in the plot, and of the plot itself. */
-    const monthStarts: number[] = [];
-    for (let index = 0, shift = 0; index < count; index += 1) {
-      const isStart = index === 0 || addDays(from, index).getUTCDate() === 1;
-      if (isStart) monthStarts.push(index);
-      if (isStart && index > 0 && splitMonths) shift += (lead + index) % 7 === 0 ? 1 : 2;
-      weekOf.push(Math.floor((lead + index) / 7) + shift);
-    }
+    const firstDay = from.getTime();
+    const { weekOf, monthStarts } = useMemo(() => {
+      /** The column of each day. Split, a month begins in a column of its own, after an empty one. */
+      const columns: number[] = [];
+      /** The first day of each month in the plot, and of the plot itself. */
+      const starts: number[] = [];
+      for (let index = 0, shift = 0; index < count; index += 1) {
+        const isStart = index === 0 || addDays(new Date(firstDay), index).getUTCDate() === 1;
+        if (isStart) starts.push(index);
+        if (isStart && index > 0 && splitMonths) shift += (lead + index) % 7 === 0 ? 1 : 2;
+        columns.push(Math.floor((lead + index) / 7) + shift);
+      }
+      return { weekOf: columns, monthStarts: starts };
+    }, [count, firstDay, lead, splitMonths]);
     const weeks = (weekOf.at(-1) ?? -1) + 1;
 
     const largest = useMemo(
       () => maxProp ?? days.reduce((most, { value }) => Math.max(most, Math.abs(value)), 0),
       [days, maxProp]
     );
-    const levelOf = (value: number): number =>
-      value === 0 || largest === 0
-        ? 0
-        : Math.min(levels, Math.max(1, Math.ceil((Math.abs(value) / largest) * levels)));
-    const write = (value: number): string =>
-      formatValue?.(value) ?? value.toLocaleString(locale, { maximumFractionDigits: 2 });
+    /*
+     * The days do not change as the pointer goes over them, and a year has 365. They are made once, and only
+     * the one it is on is drawn again.
+     */
+    const cells = useMemo(
+      () =>
+        weekOf.map((week, index) => {
+          const value = byDate.get(toISO(addDays(new Date(firstDay), index)))?.value;
+          const level =
+            value === undefined
+              ? undefined
+              : value === 0 || largest === 0
+                ? 0
+                : Math.min(levels, Math.max(1, Math.ceil((Math.abs(value) / largest) * levels)));
+          return (
+            <span
+              key={index}
+              aria-hidden="true"
+              className={cx("uir-calendar-heatmap__day", classNames?.day)}
+              data-day={index}
+              data-level={level}
+              data-tone={
+                value !== undefined && value < 0 && scale === "diverging" ? negativeTone : tone
+              }
+              style={
+                splitMonths
+                  ? { gridColumnStart: week + 1, gridRowStart: ((lead + index) % 7) + 1 }
+                  : index === 0
+                    ? { gridRowStart: lead + 1 }
+                    : undefined
+              }
+            />
+          );
+        }),
+      [
+        byDate,
+        classNames?.day,
+        firstDay,
+        largest,
+        lead,
+        levels,
+        negativeTone,
+        scale,
+        splitMonths,
+        tone,
+        weekOf,
+      ]
+    );
+    const write = (value: number): string => formatValue?.(value) ?? formatNumber(value, locale);
 
     const format = useMemo(() => longDate(locale), [locale]);
     const dateAt = (index: number): string => toISO(addDays(from, index));
@@ -142,7 +193,12 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
           splitMonths || (all[index + 1]?.week ?? weeks) - start.week >= ROOM_FOR_MONTH
       );
 
-    const known = days.filter(({ date }) => date >= toISO(from) && date <= toISO(to));
+    const firstDate = toISO(from);
+    const lastDate = toISO(to);
+    const known = useMemo(
+      () => days.filter(({ date }) => date >= firstDate && date <= lastDate),
+      [days, firstDate, lastDate]
+    );
     const totals = new Map<string, number>();
     if (showMonthTotals) {
       for (const { date, value } of known) {
@@ -163,6 +219,7 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
       plot.current?.children[next]?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
     };
     const onKeyDown = (event: KeyboardEvent<HTMLDivElement>): void => {
+      if (hasModifier(event)) return;
       const now = at ?? count - 1;
       const turn = readDirection(event.currentTarget) === "rtl" ? -1 : 1;
       const by = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7 * turn, ArrowRight: 7 * turn };
@@ -272,35 +329,9 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
                   if (index !== null && onDayClick !== undefined) click(index);
                 }}
               >
-                {Array.from({ length: count }, (_, index) => {
-                  const day = byDate.get(dateAt(index));
-                  const level = day === undefined ? undefined : levelOf(day.value);
-                  return (
-                    <span
-                      key={index}
-                      aria-hidden="true"
-                      className={cx("uir-calendar-heatmap__day", classNames?.day)}
-                      data-day={index}
-                      data-level={level}
-                      data-tone={
-                        day !== undefined && day.value < 0 && scale === "diverging"
-                          ? negativeTone
-                          : tone
-                      }
-                      data-active={index === at ? "" : undefined}
-                      style={
-                        splitMonths
-                          ? {
-                              gridColumnStart: (weekOf[index] ?? 0) + 1,
-                              gridRowStart: ((lead + index) % 7) + 1,
-                            }
-                          : index === 0
-                            ? { gridRowStart: lead + 1 }
-                            : undefined
-                      }
-                    />
-                  );
-                })}
+                {at === null
+                  ? cells
+                  : cells.map((cell, index) => (index === at ? cloneElement(cell, ACTIVE) : cell))}
               </div>
               {at === null ? null : (
                 <span

@@ -10,7 +10,14 @@
  */
 
 import { forwardRef, Fragment, useMemo, useRef } from "react";
-import { composeRefs, cx, useDefaultProps, useLocale, useTranslator } from "../../internal";
+import {
+  composeRefs,
+  cx,
+  useDefaultProps,
+  useLocale,
+  useTranslator,
+  numberFormat,
+} from "../../internal";
 import { formatMessage } from "../../i18n";
 
 /*
@@ -157,7 +164,13 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             {...shared}
             href={getPageHref(target)}
             onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || onPageChange === undefined)
+              if (
+                event.metaKey ||
+                event.ctrlKey ||
+                event.altKey ||
+                event.shiftKey ||
+                onPageChange === undefined
+              )
                 return;
               event.preventDefault();
               go(target);
@@ -180,7 +193,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         aria-hidden="true"
       />
     );
-    const number = (value: number): string => value.toLocaleString(locale);
+    const number = (value: number): string => numberFormat(locale).format(value);
 
     return (
       <nav
@@ -193,7 +206,12 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
          * page, and a user moving between them by landmark has nothing to tell them apart.
          */
         aria-label={
-          rest["aria-label"] ?? (rest["aria-labelledby"] === undefined ? `${noun}s` : undefined)
+          rest["aria-label"] ??
+          (rest["aria-labelledby"] !== undefined
+            ? undefined
+            : pageLabel === undefined
+              ? t("pagination.label")
+              : `${pageLabel}s`)
         }
         className={cx("uir-pagination", classNames?.root, className)}
         style={style}
@@ -275,7 +293,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
            */}
             {formatMessage(`${noun} {current} ${t("common.of")}`, {
               current: current + 1,
-              total: pageCount,
+              total: last + 1,
             })}
           </span>
         ) : null}

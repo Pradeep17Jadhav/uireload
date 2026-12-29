@@ -104,6 +104,7 @@ const preview: Preview = {
             "Theme variables",
             "Color schemes",
             "Customizing",
+            "Hooks",
             "Accessibility",
             "Accessibility report",
             "Right-to-left",

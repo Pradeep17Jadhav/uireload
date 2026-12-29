@@ -14,6 +14,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import {
   composeHandlers,
   cx,
+  hasModifier,
   idPart,
   useControllableState,
   useDefaultProps,
@@ -21,6 +22,7 @@ import {
   useSafeId,
   useFormReset,
   useTranslator,
+  isRenderable,
 } from "../../internal";
 
 /*
@@ -31,11 +33,6 @@ import {
 
 import type { PartClassNames } from "../../types";
 import type { RadioGroupPart, RadioGroupProps, RadioOption } from "./radio-group.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /** The values of every option that can be reached. */
 function selectable(options: readonly RadioOption[]): string[] {
@@ -239,7 +236,9 @@ export function RadioGroup(inProps: RadioGroupProps) {
   );
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
-    if (disabled || reachable.length === 0) return;
+    if (disabled || reachable.length === 0 || hasModifier(event)) return;
+    // A field inside an option has uses of its own for these keys.
+    if (!isOwn(event.target)) return;
 
     /*
      * Both arrow axes are accepted regardless of `orientation`.
@@ -302,9 +301,15 @@ export function RadioGroup(inProps: RadioGroupProps) {
    */
   const groupName = name ?? `uir-radio-${id}`;
 
+  /** Whether an event came from one of the radios, and not from a field that an option holds. */
+  const isOwn = (target: EventTarget): target is HTMLInputElement =>
+    target instanceof HTMLInputElement &&
+    target.dataset["uirValue"] !== undefined &&
+    target.name === groupName;
+
   /** The option an event came from, if it came from one at all. */
   const optionFrom = (event: React.SyntheticEvent<HTMLFieldSetElement>): string | null =>
-    event.target instanceof HTMLInputElement ? event.target.value : null;
+    isOwn(event.target) ? event.target.value : null;
 
   const handleClick = composeHandlers<React.MouseEvent<HTMLFieldSetElement>>((event) => {
     /*

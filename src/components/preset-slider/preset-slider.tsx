@@ -11,6 +11,7 @@ import {
   useFormReset,
   composeRefs,
   useLocale,
+  numberFormat,
 } from "../../internal";
 import { Button } from "../button";
 import { NumberField } from "../number-field";
@@ -91,8 +92,7 @@ export const PresetSlider = forwardRef<HTMLDivElement, PresetSliderProps>(
       setValue(next);
       onValueCommit?.(next);
     };
-    const written = (number: number): string =>
-      new Intl.NumberFormat(locale, format).format(number);
+    const written = (number: number): string => numberFormat(locale, format).format(number);
 
     return (
       <FieldContext.Provider value={null}>

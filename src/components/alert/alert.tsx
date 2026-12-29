@@ -12,12 +12,9 @@ import {
   statusGlyph,
   useDefaultProps,
   useTranslator,
+  isRenderable,
 } from "../../internal";
 import type { AlertProps } from "./alert.types";
-
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * A message in the page that stays until it is dealt with.

@@ -4,6 +4,7 @@
  * A time is a number of seconds since midnight inside the library, and `HH:mm` or `HH:mm:ss` outside it.
  * Neither has a date or a time zone, so a time never moves when the clocks change.
  */
+import { dateTimeFormat } from "./intl";
 
 export interface TimeFormat {
   /** 12-hour clock, with a day period. */
@@ -36,7 +37,9 @@ export function toISOTime(time: number, seconds = false): string {
 /** Whether a locale writes times on a 12-hour clock. */
 export function usesHour12(locale: string): boolean {
   try {
-    return new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions().hour12 === true;
+    return (
+      dateTimeFormat(locale, { hour: "numeric", timeZone: "UTC" }).resolvedOptions().hour12 === true
+    );
   } catch {
     return false;
   }
@@ -47,7 +50,7 @@ export function dayPeriods(locale: string | undefined): {
   names: readonly [string, string];
   first: boolean;
 } {
-  const format = new Intl.DateTimeFormat(locale, {
+  const format = dateTimeFormat(locale, {
     hour: "numeric",
     hour12: true,
     timeZone: "UTC",

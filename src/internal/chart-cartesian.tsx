@@ -16,6 +16,7 @@ import {
   type Ink,
   type TooltipContent,
 } from "./chart-frame";
+import { formatNumber } from "./intl";
 import {
   dateWriter,
   fitScale,
@@ -23,6 +24,7 @@ import {
   nearestIndex,
   thinRun,
   type Scale,
+  isKnown,
 } from "./chart-scale";
 import type { CartesianChartProps, ChartNumberPlace, ChartSeries } from "./chart-types";
 import { cx } from "./classnames";
@@ -65,9 +67,6 @@ interface Bar {
   isEnd: boolean;
   isNegative: boolean;
 }
-
-const isKnown = (value: number | null | undefined): value is number =>
-  value !== null && value !== undefined && Number.isFinite(value);
 
 /** An area between two lines, or between a line and the bottom. */
 function areaPath(
@@ -344,7 +343,7 @@ export function CartesianChart(props: CartesianProps) {
     (entry instanceof Date
       ? (dates?.[place](entry) ?? "")
       : typeof entry === "number"
-        ? entry.toLocaleString(locale, { useGrouping: false, maximumFractionDigits: 2 })
+        ? formatNumber(entry, locale, { useGrouping: false, maximumFractionDigits: 2 })
         : entry);
 
   /* The labels that fit. Those in slots may wrap, if their longest word has room in one. */

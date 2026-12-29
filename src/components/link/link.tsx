@@ -11,7 +11,7 @@
  */
 
 import { useEffect } from "react";
-import { cx, useDefaultProps } from "../../internal";
+import { cx, useDefaultProps, isRenderable } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./link.css".
@@ -20,11 +20,6 @@ import { cx, useDefaultProps } from "../../internal";
  */
 
 import type { LinkProps } from "./link.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * A real `<a>` with the library's colors, underline and handling of external links.

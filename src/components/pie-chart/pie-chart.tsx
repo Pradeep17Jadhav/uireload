@@ -8,6 +8,7 @@ import {
   useDefaultProps,
   useLocale,
   useTranslator,
+  numberFormat,
 } from "../../internal";
 import { ChartTooltip, inkOf, useActive } from "../../internal/chart-frame";
 import type { PieChartProps } from "./pie-chart.types";
@@ -78,7 +79,7 @@ export const PieChart = forwardRef<HTMLDivElement, PieChartProps>(function PieCh
   const locale = useLocale(localeProp);
   const t = useTranslator(messages, locale);
   const percent = useMemo(
-    () => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 }),
+    () => numberFormat(locale, { style: "percent", maximumFractionDigits: 1 }),
     [locale]
   );
 

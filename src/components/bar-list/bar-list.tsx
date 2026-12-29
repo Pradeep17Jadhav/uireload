@@ -1,7 +1,14 @@
 /** BarList: names and amounts in rows, each with a bar as long as its amount. Built on `List`, `Text`, `Link` and `Button`. */
 
 import { forwardRef, useState } from "react";
-import { cx, isRenderable, useDefaultProps, useLocale, useTranslator } from "../../internal";
+import {
+  cx,
+  isRenderable,
+  useDefaultProps,
+  useLocale,
+  useTranslator,
+  formatNumber,
+} from "../../internal";
 import { Button } from "../button";
 import { Link } from "../link";
 import { List, ListItem } from "../list";
@@ -61,10 +68,9 @@ export const BarList = forwardRef<HTMLDivElement, BarListProps>(function BarList
   const shown = isCut && !isOpen ? sorted.slice(0, limit) : sorted;
   const longest = max ?? items.reduce((most, { value }) => Math.max(most, Math.abs(value)), 0);
   const whole = total ?? items.reduce((sum, { value }) => sum + Math.max(0, value), 0);
-  const write = (value: number): string =>
-    formatValue?.(value) ?? value.toLocaleString(locale, { maximumFractionDigits: 2 });
+  const write = (value: number): string => formatValue?.(value) ?? formatNumber(value, locale);
   const shareOf = (value: number): string =>
-    (whole > 0 ? value / whole : 0).toLocaleString(locale, {
+    formatNumber(whole > 0 ? value / whole : 0, locale, {
       style: "percent",
       maximumFractionDigits: 1,
     });

@@ -22,6 +22,8 @@ import {
   useReorder,
   useSlidingMark,
   useTranslator,
+  hasModifier,
+  isRenderable,
 } from "../../internal";
 
 /*
@@ -31,11 +33,6 @@ import {
  */
 
 import type { TabBarProps } from "./tab-bar.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * Tabs that switch between panels in the same place.
@@ -268,6 +265,7 @@ export function TabBar(inProps: TabBarProps) {
     const target = event.target as HTMLElement;
     const value = target.dataset["uirValue"];
     if (value === undefined) return;
+    if (hasModifier(event)) return;
     if (event.key === "Delete" && canClose(value)) {
       event.preventDefault();
       closeTab(value);

@@ -109,6 +109,38 @@ describe("useClipboard", () => {
   });
 });
 
+describe("useClipboard, twice at once", () => {
+  it("keeps saying so for the whole time after the last of two overlapping copies", async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+    const { result, unmount } = renderHook(() => useClipboard({ timeout: 500 }));
+    await act(async () => {
+      await Promise.all([result.current.copy("a"), result.current.copy("b")]);
+    });
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    await act(async () => {
+      await result.current.copy("c");
+    });
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(result.current.copied).toBe(true);
+
+    /* Gone before the clipboard answered: nothing is left running. */
+    let settle = (): void => undefined;
+    writeText.mockReturnValueOnce(new Promise<void>((resolve) => (settle = resolve)));
+    const pending = result.current.copy("d");
+    unmount();
+    settle();
+    await pending;
+    expect(vi.getTimerCount()).toBe(0);
+    vi.useRealTimers();
+  });
+});
+
 describe("useCountdown", () => {
   afterEach(() => vi.useRealTimers());
 
@@ -242,6 +274,65 @@ describe("useHotkey", () => {
     expect(help).not.toHaveBeenCalled();
     fireEvent.keyDown(document.body, { key: "?", shiftKey: true });
     expect(help).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("useHotkey, by the place of the key", () => {
+  it("knows a letter that Option turns into a sign, and a digit under Shift", () => {
+    const save = vi.fn();
+    const first = vi.fn();
+    renderHook(() => {
+      useHotkey("alt+s", save);
+      useHotkey("shift+1", first);
+    });
+    fireEvent.keyDown(document.body, { key: "ß", code: "KeyS", altKey: true });
+    expect(save).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(document.body, { key: "!", code: "Digit1", shiftKey: true });
+    expect(first).toHaveBeenCalledTimes(1);
+    /* A letter that the layout does write counts as itself, wherever it is. */
+    fireEvent.keyDown(document.body, { key: "o", code: "KeyS", altKey: true });
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it("ignores the event without a key that a browser sends as it fills a form in", () => {
+    const find = vi.fn();
+    const failed = vi.fn();
+    window.addEventListener("error", failed);
+    renderHook(() => useHotkey("mod+k", find));
+    document.body.dispatchEvent(new Event("keydown", { bubbles: true }));
+    window.removeEventListener("error", failed);
+    expect(failed).not.toHaveBeenCalled();
+    expect(find).not.toHaveBeenCalled();
+  });
+});
+
+describe("useStoredState, when the store changes", () => {
+  it("starts over for another key that holds nothing", () => {
+    localStorage.setItem("one", '"stored"');
+    const { result, rerender } = renderHook(({ name }) => useStoredState(name, "initial"), {
+      initialProps: { name: "one" },
+    });
+    expect(result.current[0]).toBe("stored");
+    rerender({ name: "two" });
+    expect(result.current[0]).toBe("initial");
+    localStorage.removeItem("one");
+  });
+
+  it("follows another tab that empties the whole store", () => {
+    const { result } = renderHook(() => useStoredState("test", 1));
+    act(() => result.current[1](2));
+    act(() => {
+      window.dispatchEvent(new StorageEvent("storage", { key: null, storageArea: localStorage }));
+    });
+    expect(result.current[0]).toBe(1);
+    localStorage.removeItem("test");
+  });
+
+  it("stores nothing for undefined, which JSON cannot hold", () => {
+    const { result } = renderHook(() => useStoredState<string | undefined>("test", undefined));
+    act(() => result.current[1]("a"));
+    act(() => result.current[1](undefined));
+    expect(localStorage.getItem("test")).toBeNull();
   });
 });
 

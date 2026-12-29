@@ -21,6 +21,7 @@ import {
   useFormReset,
   composeRefs,
   useTranslator,
+  isRenderable,
 } from "../../internal";
 
 /*
@@ -39,10 +40,6 @@ import type { SwitchProps } from "./switch.types";
  */
 /** While it is saving, neither the switch nor its `onChange` hears about a press. */
 const held = (): void => undefined;
-
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /*
  * A binary setting.

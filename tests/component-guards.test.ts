@@ -47,6 +47,24 @@ describe("mistakes made before", () => {
     ).toEqual([]);
   });
 
+  it("leaves the arrow keys pressed with Alt, Control or Command to the browser", () => {
+    // Alt+Left goes back a page. `hasModifier` asks for all three.
+    expect(
+      breaking(
+        ({ source }) =>
+          /"Arrow(Left|Right|Up|Down)"/.test(source) && !/altKey|hasModifier/.test(source)
+      )
+    ).toEqual([]);
+  });
+
+  it("asks `isRenderable` whether a slot is filled, and has no copy of its own", () => {
+    expect(breaking(({ source }) => /(function|const) isRenderable\b/.test(source))).toEqual([]);
+  });
+
+  it("makes no Intl formatter while drawing, which is slow: numberFormat and dateFormat keep them", () => {
+    expect(breaking(({ source }) => /new Intl\.|\.toLocaleString\(/.test(source))).toEqual([]);
+  });
+
   it("closes surfaces through useDismiss, so Escape closes one at a time", () => {
     const exceptions = [
       "side-nav", // A name beside a collapsed item, which closes with hover and focus.

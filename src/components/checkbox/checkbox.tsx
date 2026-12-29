@@ -20,6 +20,7 @@ import {
   useSafeId,
   useFormReset,
   useTranslator,
+  isRenderable,
 } from "../../internal";
 
 /*
@@ -31,11 +32,6 @@ import {
  */
 
 import type { CheckboxProps } from "./checkbox.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /*
  * A binary form value.

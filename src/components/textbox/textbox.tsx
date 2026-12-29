@@ -27,6 +27,8 @@ import {
   useFormReset,
   useTranslator,
   withStatus,
+  isRenderable,
+  numberFormat,
 } from "../../internal";
 
 /*
@@ -39,17 +41,6 @@ import {
  */
 
 import type { TextboxElement, TextboxProps } from "./textbox.types";
-
-/**
- * Whether a slot has anything to render.
- *
- * `0` and `""` count as renderable, because they render as `0` and as an empty label;
- * only `undefined`, `null` and `false` mean "not supplied". A truthiness check would
- * silently drop a label of `"0"`.
- */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /** Types whose empty field still shows a browser-drawn hint, so the label must float. */
 const ALWAYS_POPULATED = new Set(["date", "time", "datetime-local", "month", "week", "color"]);
@@ -531,10 +522,10 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
             data-over={over ? "" : undefined}
           >
             {maxLength === undefined
-              ? count.toLocaleString(locale)
+              ? numberFormat(locale).format(count)
               : t("textbox.count", {
-                  count: count.toLocaleString(locale),
-                  max: maxLength.toLocaleString(locale),
+                  count: numberFormat(locale).format(count),
+                  max: numberFormat(locale).format(maxLength),
                 })}
           </div>
         </div>

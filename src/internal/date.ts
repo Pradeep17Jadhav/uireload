@@ -7,6 +7,8 @@
  * round-trips to the same day on every machine.
  */
 
+import { dateTimeFormat } from "./intl";
+
 /** A calendar day at UTC midnight. */
 export function makeDate(year: number, month: number, day: number): Date {
   const date = new Date(Date.UTC(2000, 0, 1));
@@ -115,7 +117,7 @@ export type DateWords = Omit<Intl.DateTimeFormatOptions, "calendar" | "timeZone"
 
 /** Writes days of this module: in the calendar they are counted in, and in the time zone they are kept in. */
 export function dateFormat(locale: string | undefined, words: DateWords): Intl.DateTimeFormat {
-  return new Intl.DateTimeFormat(locale, { ...words, calendar: "gregory", timeZone: "UTC" });
+  return dateTimeFormat(locale, { ...words, calendar: "gregory", timeZone: "UTC" });
 }
 
 /**

@@ -18,12 +18,9 @@ import {
   type FieldContextValue,
   useTranslator,
   withStatus,
+  isRenderable,
 } from "../../internal";
 import type { FormFieldProps, HelperTextProps, LabelProps } from "./form-field.types";
-
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * The label part of a field, on its own. Renders a real `<label>`.

@@ -28,13 +28,10 @@ import {
   useTranslator,
   useLocale,
   withStatus,
+  isRenderable,
 } from "../../internal";
 import { Popover } from "../popover";
 import type { DateFieldProps } from "./date-field.types";
-
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * A date input the user can type into, with a calendar popup.

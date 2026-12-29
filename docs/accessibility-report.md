@@ -59,7 +59,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Chip](#chip)                               | 16       | 6        | 4     | Yes                | Yes           |
 | [Collapse](#collapse)                       | 2        | –        | –     | –                  | –             |
 | [ColorPicker](#color-picker)                | 6        | 5        | 1     | –                  | Yes           |
-| [Combobox](#combobox)                       | 5        | 6        | –     | –                  | Yes           |
+| [Combobox](#combobox)                       | 5        | 7        | –     | –                  | Yes           |
 | [CommandPalette](#command-palette)          | 10       | 7        | 1     | –                  | Yes           |
 | [ConfirmDialog](#confirm-dialog)            | 6        | 3        | 1     | –                  | –             |
 | [ConfirmPopover](#confirm-popover)          | 6        | 6        | 4     | –                  | –             |
@@ -83,7 +83,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [FormField, Label, HelperText](#form-field) | 3        | –        | –     | –                  | –             |
 | [GaugeChart](#gauge-chart)                  | 6        | –        | –     | –                  | Yes           |
 | [Grid](#grid)                               | 3        | –        | –     | –                  | –             |
-| [HeatmapChart](#heatmap-chart)              | 6        | 1        | –     | –                  | Yes           |
+| [HeatmapChart](#heatmap-chart)              | 6        | 2        | –     | –                  | Yes           |
 | [Icon](#icon)                               | 1        | –        | –     | –                  | –             |
 | [IconButton](#icon-button)                  | 7        | 1        | 1     | Yes                | –             |
 | [ImageViewer](#image-viewer)                | 8        | 5        | 1     | –                  | Yes           |
@@ -116,7 +116,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [ProgressRing](#progress-ring)              | 6        | –        | –     | –                  | Yes           |
 | [QRCode](#qr-code)                          | 8        | –        | –     | –                  | –             |
 | [RadarChart](#radar-chart)                  | 5        | 1        | –     | –                  | –             |
-| [RadioGroup](#radio-group)                  | 18       | 13       | 5     | Yes                | Yes           |
+| [RadioGroup](#radio-group)                  | 18       | 14       | 6     | Yes                | Yes           |
 | [Rating](#rating)                           | 6        | 3        | 1     | Yes                | Yes           |
 | [RecordCard](#record-card)                  | 7        | –        | –     | –                  | Yes           |
 | [ScatterChart](#scatter-chart)              | 7        | 1        | –     | –                  | –             |
@@ -126,7 +126,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [SettingRow](#setting-row)                  | 5        | –        | –     | –                  | –             |
 | [SideNav](#side-nav)                        | 6        | 1        | –     | –                  | Yes           |
 | [Skeleton](#skeleton)                       | 12       | –        | –     | Yes                | Yes           |
-| [Slider](#slider)                           | 19       | 18       | 3     | Yes                | Yes           |
+| [Slider](#slider)                           | 19       | 19       | 3     | Yes                | Yes           |
 | [Snackbar](#snackbar)                       | 10       | 3        | –     | Yes                | Yes           |
 | [Sparkline](#sparkline)                     | 9        | 1        | –     | –                  | Yes           |
 | [Spinner](#spinner)                         | 10       | –        | –     | Yes                | Yes           |
@@ -461,6 +461,7 @@ Tested with keys:
 - clears with Escape when closed and with the clear button
 - opens on focus when asked, and caps the menu height
 - ignores Enter while an input method is composing
+- keeps the value on Escape when it cannot be changed
 - sends free text as it was typed
 
 <a id="command-palette"></a>
@@ -740,6 +741,7 @@ Roles, keys and known gaps are in its [README](../src/components/heatmap-chart/R
 Tested with keys:
 
 - goes through the squares in two directions, and stays inside
+- writes the numbers of the cells once, not again for each cell the pointer goes over
 
 <a id="icon"></a>
 
@@ -1105,6 +1107,7 @@ Tested with keys:
 - leaves Tab alone, so focus is not trapped
 - moves the right way in RTL, where Right is backwards
 - stays reachable when the selected option is disabled
+- leaves the typing and the keys of a nested field alone
 
 <a id="rating"></a>
 
@@ -1245,6 +1248,7 @@ Tested with keys:
 - measures from the right edge in a right-to-left page
 - does not report the same value again while a drag stays on one step
 - restores on Escape the value the thumb had when it was reached
+- answers its own keys whatever the id of the field is
 
 <a id="snackbar"></a>
 

@@ -6,7 +6,11 @@ import {
   composeRefs,
   cx,
   glyph,
+  isApple,
+  isInField,
   isRenderable,
+  matchesHotkey,
+  parseHotkey,
   useTranslator,
   useControllableState,
   useDefaultProps,
@@ -16,36 +20,6 @@ import {
 import { Spinner } from "../spinner";
 import { Textbox, type TextboxElement } from "../textbox";
 import type { SearchFieldProps } from "./search-field.types";
-
-interface Shortcut {
-  key: string;
-  mod: boolean;
-  alt: boolean;
-  shift: boolean;
-}
-
-function parseShortcut(text: string): Shortcut {
-  const parts = text.toLowerCase().split("+");
-  /* "+" itself splits into two empty strings. */
-  const key = parts.at(-1) || "+";
-  return {
-    key,
-    mod: parts.includes("mod"),
-    alt: parts.includes("alt"),
-    shift: parts.includes("shift"),
-  };
-}
-
-function isApple(): boolean {
-  return /mac|iphone|ipad/i.test(navigator.platform);
-}
-
-function isTyping(target: EventTarget | null): boolean {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
-  );
-}
 
 /**
  * A text field for searching, with a search icon, a clear button and a loading state.
@@ -159,12 +133,14 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
     const [ariaKeys, setAriaKeys] = useState<string>();
     useEffect(() => {
       if (shortcut === undefined) return;
-      const wanted = parseShortcut(shortcut);
+      const wanted = parseHotkey(shortcut);
       const apple = isApple();
       const keyName = wanted.key.charAt(0).toUpperCase() + wanted.key.slice(1);
       setAriaKeys(
         [
           wanted.mod ? (apple ? "Meta" : "Control") : "",
+          wanted.ctrl ? "Control" : "",
+          wanted.meta ? "Meta" : "",
           wanted.alt ? "Alt" : "",
           wanted.shift ? "Shift" : "",
           keyName === "+" ? "Plus" : keyName,
@@ -175,6 +151,8 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
       setHint(
         [
           wanted.mod ? (apple ? "⌘" : "Ctrl") : "",
+          wanted.ctrl ? (apple ? "⌃" : "Ctrl") : "",
+          wanted.meta ? (apple ? "⌘" : "Meta") : "",
           wanted.alt ? (apple ? "⌥" : "Alt") : "",
           wanted.shift ? (apple ? "⇧" : "Shift") : "",
           wanted.key.length === 1 ? wanted.key.toUpperCase() : wanted.key,
@@ -183,17 +161,9 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
           .join(apple ? "" : " ")
       );
       const onKey = (event: globalThis.KeyboardEvent): void => {
-        const mod = apple ? event.metaKey : event.ctrlKey;
-        if (
-          event.defaultPrevented ||
-          event.key.toLowerCase() !== wanted.key ||
-          mod !== wanted.mod ||
-          event.altKey !== wanted.alt ||
-          (wanted.shift && !event.shiftKey) ||
-          (!wanted.mod && !wanted.alt && isTyping(event.target))
-        ) {
-          return;
-        }
+        if (event.defaultPrevented || !matchesHotkey(event, wanted)) return;
+        const isChord = wanted.mod || wanted.ctrl || wanted.meta || wanted.alt;
+        if (!isChord && isInField(event.target)) return;
         event.preventDefault();
         inputRef.current?.focus();
         inputRef.current?.select();

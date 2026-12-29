@@ -9,6 +9,7 @@ import {
   useDefaultProps,
   useSafeId,
   useLocale,
+  numberFormat,
 } from "../../internal";
 import { CheckList } from "../check-list";
 import { Chip } from "../chip";
@@ -72,7 +73,7 @@ export const PricingCard = forwardRef<HTMLElement, PricingCardProps>(
     /** A whole amount is written without its zeros: $24, not $24.00. */
     const written = (amount: ReactNode): ReactNode =>
       typeof amount === "number"
-        ? new Intl.NumberFormat(locale, {
+        ? numberFormat(locale, {
             style: "currency",
             currency,
             ...(Number.isInteger(amount) ? { maximumFractionDigits: 0 } : {}),

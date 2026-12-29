@@ -4,7 +4,8 @@ import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { NumberField } from "uireload/components/number-field";
-import { clampNumber, decimalsOf, parseNumber, roundTo, snap } from "./number";
+import { decimalsOf } from "../../internal";
+import { clampNumber, parseNumber, roundTo, snap } from "./number";
 
 afterEach(() => vi.useRealTimers());
 

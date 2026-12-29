@@ -14,6 +14,8 @@ import {
   useLocale,
   useSafeId,
   useTranslator,
+  hasModifier,
+  formatNumber,
 } from "../../internal";
 import type { Tone } from "../../foundations";
 import { linePath, runsOf } from "../../internal/line-path";
@@ -80,8 +82,7 @@ export const Sparkline = forwardRef<HTMLSpanElement, SparklineProps>(
     const known = points.flatMap(({ value }, index) =>
       value === null || !Number.isFinite(value) ? [] : [{ value, index }]
     );
-    const write = (value: number): string =>
-      formatValue?.(value) ?? value.toLocaleString(locale, { maximumFractionDigits: 2 });
+    const write = (value: number): string => formatValue?.(value) ?? formatNumber(value, locale);
 
     const first = known[0];
     const last = known.at(-1);
@@ -153,6 +154,7 @@ export const Sparkline = forwardRef<HTMLSpanElement, SparklineProps>(
     };
     const keys = (event: KeyboardEvent<HTMLSpanElement>): void => {
       /* The line runs from left to right in every language, and so do the arrows. */
+      if (hasModifier(event)) return;
       if (event.key === "ArrowLeft") step(-1);
       else if (event.key === "ArrowRight") step(1);
       else if (event.key === "Home") setAt(first?.index ?? null);

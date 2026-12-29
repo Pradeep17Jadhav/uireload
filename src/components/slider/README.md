@@ -214,7 +214,7 @@ marks and the bubbles all read the same property, so they cannot disagree about 
   an `aria-label` on the root: the root is not the slider, each thumb is, and a label associated with
   the first input is what a browser and a screen reader both understand.
 - Every thumb is its own tab stop, so a range slider is two stops and not one.
-- `helperText` is wired to `aria-describedby` on each thumb.
+- `helperText` is wired to `aria-describedby` on each thumb, together with an `aria-describedby` of your own.
 - Inside a `FormField` it takes the field's description and disabled state, and the field's label focuses the
   first thumb. It still needs its own `label`.
 - `getAriaValueText` covers both the announced value and the displayed readout, so "40 dollars" is

@@ -1,7 +1,14 @@
 /** HeatmapChart: a square for each pair of row and column, coloured by its value. */
 
-import { forwardRef, useMemo, useRef, type KeyboardEvent } from "react";
-import { cx, useDefaultProps, useLocale, useTranslator } from "../../internal";
+import { cloneElement, forwardRef, useMemo, useRef, type KeyboardEvent } from "react";
+import {
+  cx,
+  useDefaultProps,
+  useLocale,
+  useTranslator,
+  hasModifier,
+  formatNumber,
+} from "../../internal";
 import {
   ChartFrame,
   textRoom,
@@ -9,14 +16,13 @@ import {
   usePlotSize,
   type TooltipContent,
 } from "../../internal/chart-frame";
-import { labelsThatFit } from "../../internal/chart-scale";
+import { labelsThatFit, isKnown } from "../../internal/chart-scale";
 import type { HeatmapChartProps } from "./heatmap-chart.types";
 
 /** The squares of the legend, on each side of 0. */
 const STEPS = [0.25, 0.5, 0.75, 1];
 
-const isKnown = (value: number | null | undefined): value is number =>
-  typeof value === "number" && Number.isFinite(value);
+const ACTIVE = { "data-active": "" } as Record<string, string>;
 
 /**
  * A grid of squares coloured by their values, to find the busy and the quiet places.
@@ -75,15 +81,17 @@ export const HeatmapChart = forwardRef<HTMLDivElement, HeatmapChartProps>(
     const t = useTranslator(messages, locale);
     const plot = useRef<HTMLDivElement | null>(null);
     const size = usePlotSize(plot);
-    const writer = useMemo(
-      () => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }),
-      [locale]
-    );
-    const write = (value: number): string => formatValue?.(value) ?? writer.format(value);
+    const write = (value: number): string => formatValue?.(value) ?? formatNumber(value, locale);
 
     const known = useMemo(() => values.flatMap((row) => row.filter(isKnown)), [values]);
-    const low = known.reduce((least, value) => Math.min(least, value), Number.POSITIVE_INFINITY);
-    const high = known.reduce((most, value) => Math.max(most, value), Number.NEGATIVE_INFINITY);
+    const [low, high] = useMemo(
+      () =>
+        known.reduce(
+          ([least, most], value) => [Math.min(least, value), Math.max(most, value)] as const,
+          [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY] as const
+        ),
+      [known]
+    );
     const largest =
       maxProp ??
       (scale === "diverging" ? Math.max(Math.abs(low), Math.abs(high)) : Math.max(high, 0));
@@ -91,10 +99,6 @@ export const HeatmapChart = forwardRef<HTMLDivElement, HeatmapChartProps>(
 
     const wide = 100 / Math.max(1, columns.length);
     const tall = 100 / Math.max(1, rows.length);
-    const strengthOf = (value: number): number =>
-      largest > 0
-        ? Math.min(1, (scale === "diverging" ? Math.abs(value) : Math.max(0, value)) / largest)
-        : 0;
     const toneOf = (value: number) => (scale === "diverging" && value < 0 ? negativeTone : tone);
 
     const active = useActive(rows.length * columns.length, {
@@ -110,6 +114,7 @@ export const HeatmapChart = forwardRef<HTMLDivElement, HeatmapChartProps>(
 
     /* Two ways to go, and the edges of the grid hold. */
     const onKeyDown = (event: KeyboardEvent<HTMLElement>): void => {
+      if (hasModifier(event)) return;
       const by: Partial<Record<string, readonly [number, number]>> = {
         ArrowUp: [-1, 0],
         ArrowDown: [1, 0],
@@ -149,6 +154,66 @@ export const HeatmapChart = forwardRef<HTMLDivElement, HeatmapChartProps>(
             ],
             detail: renderDetail?.(row, column),
           };
+
+    /*
+     * The cells do not change as the pointer goes over them, and there can be hundreds. They are made once,
+     * and only the one it is on is drawn again.
+     */
+    const cells = useMemo(
+      () =>
+        rows.flatMap((_, y) =>
+          columns.map((__, x) => {
+            const cell = values[y]?.[x];
+            const amount = isKnown(cell)
+              ? scale === "diverging"
+                ? Math.abs(cell)
+                : Math.max(0, cell)
+              : 0;
+            const strength = largest > 0 ? Math.min(1, amount / largest) : 0;
+            return (
+              <rect
+                key={`${y}-${x}`}
+                className={cx("uir-heatmap-chart__cell", classNames?.cell)}
+                data-tone={
+                  isKnown(cell)
+                    ? scale === "diverging" && cell < 0
+                      ? negativeTone
+                      : tone
+                    : undefined
+                }
+                data-level={isKnown(cell) && strength === 0 ? 0 : undefined}
+                style={{ ["--_strength" as string]: strength }}
+                x={`${x * wide}%`}
+                y={`${y * tall}%`}
+                width={`${wide}%`}
+                height={`${tall}%`}
+              />
+            );
+          })
+        ),
+      [classNames?.cell, columns, largest, negativeTone, rows, scale, tall, tone, values, wide]
+    );
+    const numbers = useMemo(
+      () =>
+        showValues
+          ? rows.map((_, y) =>
+              columns.map((__, x) => {
+                const cell = values[y]?.[x];
+                return isKnown(cell) ? (
+                  <text
+                    key={`${y}-${x}`}
+                    className={cx("uir-heatmap-chart__value", classNames?.value)}
+                    x={`${(x + 0.5) * wide}%`}
+                    y={`${(y + 0.5) * tall}%`}
+                  >
+                    {formatValue?.(cell) ?? formatNumber(cell, locale)}
+                  </text>
+                ) : null;
+              })
+            )
+          : null,
+      [classNames?.value, columns, formatValue, locale, rows, showValues, tall, values, wide]
+    );
 
     const centres = columns.map((_, index) => (index + 0.5) * wide);
     const fitting = labelsThatFit(centres, (textRoom(columns) / size.width) * 100);
@@ -197,44 +262,11 @@ export const HeatmapChart = forwardRef<HTMLDivElement, HeatmapChartProps>(
           classNames={classNames}
         >
           <g className="uir-chart__bars">
-            {rows.map((_, y) =>
-              columns.map((__, x) => {
-                const cell = values[y]?.[x];
-                const strength = isKnown(cell) ? strengthOf(cell) : 0;
-                return (
-                  <rect
-                    key={`${y}-${x}`}
-                    className={cx("uir-heatmap-chart__cell", classNames?.cell)}
-                    data-tone={isKnown(cell) ? toneOf(cell) : undefined}
-                    data-level={isKnown(cell) && strength === 0 ? 0 : undefined}
-                    data-active={at === y * columns.length + x ? "" : undefined}
-                    style={{ ["--_strength" as string]: strength }}
-                    x={`${x * wide}%`}
-                    y={`${y * tall}%`}
-                    width={`${wide}%`}
-                    height={`${tall}%`}
-                  />
-                );
-              })
-            )}
+            {at === null
+              ? cells
+              : cells.map((cell, index) => (index === at ? cloneElement(cell, ACTIVE) : cell))}
           </g>
-          {showValues
-            ? rows.map((_, y) =>
-                columns.map((__, x) => {
-                  const cell = values[y]?.[x];
-                  return isKnown(cell) ? (
-                    <text
-                      key={`${y}-${x}`}
-                      className={cx("uir-heatmap-chart__value", classNames?.value)}
-                      x={`${(x + 0.5) * wide}%`}
-                      y={`${(y + 0.5) * tall}%`}
-                    >
-                      {write(cell)}
-                    </text>
-                  ) : null;
-                })
-              )
-            : null}
+          {numbers}
         </ChartFrame>
         {showLegend && !isEmpty ? (
           <div className={cx("uir-heatmap-chart__legend", classNames?.legend)} aria-hidden="true">

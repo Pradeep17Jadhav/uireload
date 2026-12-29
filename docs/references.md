@@ -1675,6 +1675,16 @@ Read when every component was checked on a phone and a tablet.
 | A message over the whole width          | `@mui/material/Snackbar/Snackbar.js` - `left: 8, right: 8` below `sm`                                              |
 | `Pagination` and `Stepper` `responsive` | Our own. `@mui/material/Pagination/Pagination.js` wraps, and `Stepper` leaves the change of orientation to the app |
 
+### Keys with Alt, Ctrl or Command
+
+Read when every component was reviewed for keys that belong to the browser.
+
+| Choice                                   | Source                                                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Arrow keys with a modifier do nothing    | `@ui5/webcomponents-base/dist/Keys.js` - `isLeft`, `isRight` and the others end in `!hasModifierKeys(event)` |
+| The same in `TabBar` and `Slider`        | Our own. `@mui/material/Tabs/Tabs.js` and `Slider/useSlider.js` do not look at modifiers                     |
+| One message for the name of `Pagination` | `@mui/material/Pagination/Pagination.js` - `aria-label` is one text, "pagination navigation"                 |
+
 ## Versions
 
 Read from `../referenceUILibraries/package.json` and the installed `package.json` before citing a

@@ -10,7 +10,7 @@
  */
 
 import { forwardRef } from "react";
-import { cx, useDefaultProps, useTranslator } from "../../internal";
+import { cx, useDefaultProps, useTranslator, cssLength } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./skeleton.css".
@@ -125,8 +125,8 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
        */
       style={{
         ...style,
-        ...(inlineSize === undefined ? {} : { inlineSize: toLength(inlineSize) }),
-        ...(height === undefined ? {} : { blockSize: toLength(height) }),
+        ...(inlineSize === undefined ? {} : { inlineSize: cssLength(inlineSize) }),
+        ...(height === undefined ? {} : { blockSize: cssLength(height) }),
       }}
       data-variant={variant}
       data-animate={animate ? "" : undefined}
@@ -148,6 +148,3 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
  * So `width={200}` and `width="50%"` both work, which is what a consumer writing either expects and
  * what a component that silently ignored one of them would not.
  */
-function toLength(value: number | string): string {
-  return typeof value === "number" ? `${value}px` : value;
-}

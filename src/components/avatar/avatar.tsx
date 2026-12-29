@@ -8,7 +8,7 @@
 
 import { forwardRef, useEffect, useRef, useState } from "react";
 import { TONES, type Tone } from "../../foundations";
-import { cx, useDefaultProps, useTranslator } from "../../internal";
+import { cx, useDefaultProps, useTranslator, isRenderable } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./avatar.css".
@@ -17,11 +17,6 @@ import { cx, useDefaultProps, useTranslator } from "../../internal";
  */
 
 import type { AvatarProps } from "./avatar.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * At most two initials from a name.

@@ -39,6 +39,8 @@ const isGroup = (entry: SideNavEntry): entry is SideNavGroup =>
 const isSeparator = (entry: SideNavEntry): entry is SideNavSeparator =>
   "type" in entry && entry.type === "separator";
 
+const NONE: readonly SideNavEntry[] = [];
+
 /** Ids of everything above an item, outermost first, or `null` when it is not in the tree. */
 function pathTo(entries: readonly SideNavEntry[], id: string): string[] | null {
   for (const entry of entries) {
@@ -110,7 +112,7 @@ interface Tip {
 export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(inProps, ref) {
   const {
     items,
-    footerItems = [],
+    footerItems = NONE,
     current,
     onNavigate,
     expanded: expandedProp,

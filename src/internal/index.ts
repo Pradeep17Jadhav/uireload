@@ -95,3 +95,8 @@ export {
   type PickFieldPart,
 } from "./pick-field";
 export { canEndAt, rangeLength, rangeProblem, type RangeRules } from "./date-range";
+export { hasModifier, isApple, isInField, matchesHotkey, parseHotkey, type Hotkey } from "./keys";
+export { collatorFor, dateTimeFormat, formatNumber, numberFormat } from "./intl";
+export { decimalsOf } from "./decimals";
+export { keepSame } from "./positioning";
+export { isKnown } from "./chart-scale";

@@ -51,3 +51,11 @@ describe("Meter", () => {
     expect(container.querySelector(".uir-meter__arc-value")).toHaveAttribute("data-empty");
   });
 });
+
+describe("Meter: a value that is not a number", () => {
+  it("stands at the start of the scale", () => {
+    const { container } = render(<Meter label="Load" value={Number.NaN} />);
+    expect(screen.getByRole("meter")).toHaveAttribute("aria-valuenow", "0");
+    expect(container.innerHTML).not.toContain("NaN%");
+  });
+});

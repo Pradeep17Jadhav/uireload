@@ -12,7 +12,7 @@ import {
   usePlotSize,
   type TooltipContent,
 } from "../../internal/chart-frame";
-import { fitScale } from "../../internal/chart-scale";
+import { fitScale, isKnown } from "../../internal/chart-scale";
 import type { RadarChartProps } from "./radar-chart.types";
 
 /** The share of the box that the rings take. The names go in the rest. */
@@ -20,9 +20,6 @@ const REACH = 0.76;
 
 /** Room for the names on each side of the rings, in pixels. The stylesheet has the same. */
 const SIDE = 48;
-
-const isKnown = (value: number | null | undefined): value is number =>
-  typeof value === "number" && Number.isFinite(value);
 
 /**
  * Scores on several scales, drawn around a middle as one shape.

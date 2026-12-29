@@ -29,15 +29,11 @@ import {
   useSafeId,
   useFormReset,
   withStatus,
+  foldText,
 } from "../../internal";
 import { markText } from "../../internal/pick-field";
 import { Popover } from "../popover";
 import type { MultiComboboxOption, MultiComboboxProps } from "./multi-combobox.types";
-
-/** Text for comparing: without case or accents, so "creme" finds "Crème". */
-function fold(text: string): string {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
-}
 
 function read(option: unknown, key: string): unknown {
   return typeof option === "object" && option !== null
@@ -184,12 +180,12 @@ function MultiComboboxInner<T>(
     let found: readonly T[];
     if (filterOptions) found = filterOptions(options, inputValue);
     else {
-      const needle = fold(inputValue);
+      const needle = foldText(inputValue);
       found =
         needle === ""
           ? options
           : options.filter((option) =>
-              fold(`${labelOf(option)} ${descriptionOf(option) ?? ""}`).includes(needle)
+              foldText(`${labelOf(option)} ${descriptionOf(option) ?? ""}`).includes(needle)
             );
     }
     return hideSelected ? found.filter((option) => !chosen.has(keyOf(option))) : found;
@@ -208,10 +204,14 @@ function MultiComboboxInner<T>(
   }, [getOptionGroup, matches]);
 
   const typed = inputValue.trim();
-  const creatable =
-    onCreateOption !== undefined &&
-    typed !== "" &&
-    ![...options, ...value].some((option) => fold(labelOf(option)) === fold(typed));
+  const canCreate = onCreateOption !== undefined;
+  /** What there is already, by its label. Only read when something new can be made. */
+  const taken = useMemo(
+    () =>
+      new Set(canCreate ? [...options, ...value].map((option) => foldText(labelOf(option))) : []),
+    [canCreate, labelOf, options, value]
+  );
+  const creatable = canCreate && typed !== "" && !taken.has(foldText(typed));
   const rows: Row<T>[] = [
     ...(showSelectAll && matches.length > 0 ? [{ kind: "all" as const }] : []),
     ...groups.flatMap(([, members]) =>
@@ -318,7 +318,8 @@ function MultiComboboxInner<T>(
       const text = piece.trim();
       if (text === "") continue;
       const match =
-        options.find((option) => fold(labelOf(option)) === fold(text)) ?? onCreateOption?.(text);
+        options.find((option) => foldText(labelOf(option)) === foldText(text)) ??
+        onCreateOption?.(text);
       if (match === undefined) unknown.push(text);
       else if (!getOptionDisabled(match)) found.push(match);
     }

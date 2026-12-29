@@ -25,6 +25,8 @@ import {
   composeRefs,
   cx,
   FloatingNotch,
+  foldText,
+  markText,
   partProps,
   useControllableState,
   useDefaultProps,
@@ -33,19 +35,10 @@ import {
   useFormReset,
   useTranslator,
   withStatus,
+  isRenderable,
 } from "../../internal";
-import { markText } from "../../internal/pick-field";
 import { Popover } from "../popover";
 import type { ComboboxInputReason, ComboboxOption, ComboboxProps } from "./combobox.types";
-
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
-
-/** Lower-cased and stripped of accents, so "creme" finds "Crème". */
-function fold(text: string): string {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-}
 
 function defaultLabel(option: unknown): string {
   if (typeof option === "object" && option !== null && "label" in option) {
@@ -202,9 +195,9 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     if (filterOptions === false) return options;
     if (filterOptions) return filterOptions(options, text);
     if (text.trim() === "") return options;
-    const needle = fold(text.trim());
+    const needle = foldText(text.trim());
     return options.filter((option) => {
-      const haystack = fold(`${labelOf(option)} ${defaultDescription(option) ?? ""}`);
+      const haystack = foldText(`${labelOf(option)} ${defaultDescription(option) ?? ""}`);
       return haystack.includes(needle);
     });
   }, [filterOptions, filtering, inputValue, labelOf, options]);
@@ -360,7 +353,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
           if (!allowCustomValue) setInputValue(value === null ? "" : labelOf(value), "reset");
           return;
         }
-        if (clearable && inputValue !== "") {
+        if (clearable && !readOnly && inputValue !== "") {
           event.preventDefault();
           commit(null);
         }
@@ -375,7 +368,6 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     }
   };
 
-  const selectedKey = value === null ? null : keyOf(value);
   const activeId = open && active >= 0 ? `${id}-option-${active}` : undefined;
   const showClear = clearable && !disabled && !readOnly && inputValue !== "";
 
@@ -425,7 +417,7 @@ function ComboboxInner<T>(inProps: ComboboxProps<T>, ref: ForwardedRef<HTMLInput
     place += 1;
     const index = place;
     const optionDisabled = getOptionDisabled(option);
-    const selected = selectedKey !== null && keyOf(option) === selectedKey;
+    const selected = value !== null && equal(option, value);
     const isActive = index === active;
     const description = defaultDescription(option);
     return (

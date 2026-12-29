@@ -201,3 +201,20 @@ describe("FileUpload: edge cases", () => {
     expect(container.textContent).not.toMatch(/1 files/);
   });
 });
+
+describe("FileUpload: disabled", () => {
+  it("does not send a file again", () => {
+    const upload = vi.fn();
+    render(
+      <FileUpload
+        label="Receipts"
+        disabled
+        upload={upload}
+        defaultValue={[{ id: "a", name: "a.pdf", status: "error", file: new File(["a"], "a.pdf") }]}
+      />
+    );
+    for (const button of screen.getAllByRole("button", { name: /a\.pdf/ })) {
+      expect(button).toBeDisabled();
+    }
+  });
+});

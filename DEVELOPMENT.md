@@ -122,24 +122,32 @@ once, with no suffix. Draw anything that encloses an area with a solid body, so 
 
 ## Tests
 
-| Suite                                              | Enforces                                                                                                                     |
-| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `src/components/*/*.test.tsx`                      | Each component's behaviour: rendering, keyboard, state, ARIA, RTL.                                                           |
-| `tests/conventions.test.ts`                        | CSS and token architecture: tokens defined, no `!important`, no CSS imported from JS, no runtime style injection.            |
-| `tests/source-hygiene.test.ts`                     | Every component variable declared is used, and every variable read without a fallback is declared.                           |
-| `tests/package-structure.test.ts`                  | No runtime dependencies, `sideEffects`, one export per component, no deep imports between components, no internals exported. |
-| `tests/published-package.test.ts`                  | The built package resolves from ESM, CJS, node16 and bundler resolution.                                                     |
-| `tests/published-content.test.ts`                  | Shipped files name no reference library, and have no source maps and no internal comments.                                   |
-| `tests/agent-docs.test.ts`                         | Every component has a summary, "Use when" and an example that compiles; every prop is described.                             |
-| `tests/secondary-components.test.ts`               | Secondary components use primaries and tokens only.                                                                          |
-| `tests/ssr.test.tsx`                               | Server rendering and hydration without mismatches.                                                                           |
-| `tests/accessibility.test.tsx`                     | axe over every component.                                                                                                    |
-| `tests/contrast.test.ts`, `theme-tokens.test.ts`   | Contrast of every tone in every scheme; the token contract.                                                                  |
-| `tests/target-size.test.ts`                        | 24px minimum pointer targets.                                                                                                |
-| `tests/*-foundation.test.ts`, `group-seam.test.ts` | Button, IconButton and Textbox styling contracts; grouped-button seams.                                                      |
-| `tests/class-names.test.tsx`                       | `classNames` reaches every part.                                                                                             |
-| `tests/stories.test.ts`, `markdown.test.ts`        | Story and template hygiene; Markdown tables are well formed.                                                                 |
-| `scripts/*.test.ts`                                | The export map generator, the CSS lint rules and the release script.                                                         |
+| Suite                                                                           | Enforces                                                                                                                     |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/*/*.test.tsx`                                                   | Each component's behaviour: rendering, keyboard, state, ARIA, RTL.                                                           |
+| `tests/conventions.test.ts`                                                     | CSS and token architecture: tokens defined, no `!important`, no CSS imported from JS, no runtime style injection.            |
+| `tests/source-hygiene.test.ts`                                                  | Every component variable declared is used, and every variable read without a fallback is declared.                           |
+| `tests/package-structure.test.ts`                                               | No runtime dependencies, `sideEffects`, one export per component, no deep imports between components, no internals exported. |
+| `tests/published-package.test.ts`                                               | The built package resolves from ESM, CJS, node16 and bundler resolution.                                                     |
+| `tests/published-content.test.ts`                                               | Shipped files name no reference library, and have no source maps and no internal comments.                                   |
+| `tests/agent-docs.test.ts`                                                      | Every component has a summary, "Use when" and an example that compiles; every prop is described.                             |
+| `tests/secondary-components.test.ts`                                            | Secondary components use primaries and tokens only.                                                                          |
+| `tests/ssr.test.tsx`                                                            | Server rendering and hydration without mismatches.                                                                           |
+| `tests/accessibility.test.tsx`                                                  | axe over every component.                                                                                                    |
+| `tests/contrast.test.ts`, `theme-tokens.test.ts`                                | Contrast of every tone in every scheme; the token contract.                                                                  |
+| `tests/component-guards.test.ts`                                                | Mistakes made before, looked for in the source: section 5.6 of `AGENTS.md`.                                                  |
+| `tests/keyboard-modifiers.test.tsx`                                             | Keys with Alt, Ctrl or Command are left to the browser.                                                                      |
+| `tests/component-props.test.tsx`, `callback-names.test.tsx`                     | Every prop and part changes something; callbacks share their names.                                                          |
+| `tests/forms.test.tsx`, `field-status.test.tsx`, `autofill.test.ts`             | Fields submit, reset, show their status and look right when the browser fills them in.                                       |
+| `tests/layers.test.tsx`, `reorder.test.tsx`, `cursors.test.ts`                  | Surfaces open over one another; dragging and moving with keys; pointers.                                                     |
+| `tests/responsive.test.tsx`, `narrow-layout.test.ts`                            | Layout in narrow places and on touch screens.                                                                                |
+| `tests/stories-server.test.ts`, `stories-browser.test.tsx`, `examples.test.tsx` | Every story renders on a server, hydrates cleanly and passes axe; the example screens work.                                  |
+| `tests/accessibility-report.test.ts`                                            | `docs/accessibility-report.md` is up to date. Write it again with `npm run a11y:report`.                                     |
+| `tests/target-size.test.ts`                                                     | 24px minimum pointer targets.                                                                                                |
+| `tests/*-foundation.test.ts`, `group-seam.test.ts`                              | Button, IconButton and Textbox styling contracts; grouped-button seams.                                                      |
+| `tests/class-names.test.tsx`                                                    | `classNames` reaches every part.                                                                                             |
+| `tests/stories.test.ts`, `markdown.test.ts`                                     | Story and template hygiene; Markdown tables are well formed.                                                                 |
+| `scripts/*.test.ts`                                                             | The export map generator, the CSS lint rules and the release script.                                                         |
 
 **Coverage thresholds:** lines 85, functions 90, branches 85, statements 85 (the suite
 reaches about 88.5 / 94.6 / 89.1 / 88.5). Raise them as coverage rises; never lower them to

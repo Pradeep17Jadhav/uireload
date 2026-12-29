@@ -7,7 +7,7 @@
  */
 
 import { forwardRef, useRef } from "react";
-import { cx, useDefaultProps, useIsomorphicLayoutEffect } from "../../internal";
+import { cx, useDefaultProps, useIsomorphicLayoutEffect, isRenderable } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./tile.css".
@@ -16,11 +16,6 @@ import { cx, useDefaultProps, useIsomorphicLayoutEffect } from "../../internal";
  */
 
 import type { TileProps } from "./tile.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * A bordered surface that groups related content: the library's card.
@@ -191,7 +186,7 @@ export const Tile = forwardRef<HTMLElement, TileProps>(function Tile(inProps, re
         style={rootStyle}
         {...data}
         aria-busy={loading ? true : rest["aria-busy"]}
-        onClick={onClick}
+        onClick={loading ? undefined : onClick}
       >
         {body}
       </a>

@@ -9,7 +9,7 @@
  */
 
 import { forwardRef, useId } from "react";
-import { cx, useDefaultProps } from "../../internal";
+import { cx, useDefaultProps, isRenderable } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./divider.css".
@@ -18,11 +18,6 @@ import { cx, useDefaultProps } from "../../internal";
  */
 
 import type { DividerProps } from "./divider.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * A thin line between two things, horizontal or vertical, with an optional label.

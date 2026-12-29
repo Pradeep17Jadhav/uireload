@@ -406,4 +406,5 @@ export const es: Messages = {
   "select.clearAll": "Quitar todo",
   "timeField.unavailable": "Esta hora no está disponible",
   "pagination.goTo": "Ir a la página",
+  "pagination.label": "Paginación",
 } satisfies LanguagePack;

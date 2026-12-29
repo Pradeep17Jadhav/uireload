@@ -476,6 +476,7 @@ export const BASE_MESSAGES = {
   "select.clearAll": "Clear all",
   "timeField.unavailable": "This time is not available",
   "pagination.goTo": "Go to page",
+  "pagination.label": "Pages",
 } as const satisfies Messages;
 
 export type MessageKey = keyof typeof BASE_MESSAGES;
@@ -895,6 +896,7 @@ export const MESSAGE_PLACEHOLDERS: Readonly<Record<MessageKey, readonly string[]
   "select.clearAll": [],
   "timeField.unavailable": [],
   "pagination.goTo": [],
+  "pagination.label": [],
 };
 
 /** The languages with ready strings. English is built in, and the others are in `uireload/locales/<code>`. */

@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { HeatmapChart } from "uireload/components/heatmap-chart";
 
@@ -48,5 +48,29 @@ describe("HeatmapChart", () => {
     expect(cells(container)[0]).toHaveAttribute("data-level", "0");
     expect(cells(container)[4]).not.toHaveAttribute("data-level");
     expect(cells(container)[4]).not.toHaveAttribute("data-tone");
+  });
+});
+
+describe("HeatmapChart: speed", () => {
+  it("writes the numbers of the cells once, not again for each cell the pointer goes over", () => {
+    const formatValue = vi.fn((value: number) => `${value}!`);
+    const values = [Array.from({ length: 50 }, (_, index) => index)];
+    const rows = ["a"];
+    const columns = values[0]?.map(String) ?? [];
+    render(
+      <HeatmapChart
+        label="Hours"
+        rows={rows}
+        columns={columns}
+        values={values}
+        formatValue={formatValue}
+        showValues
+      />
+    );
+    const plot = document.querySelector("[aria-roledescription]") as HTMLElement;
+    formatValue.mockClear();
+    fireEvent.keyDown(plot, { key: "ArrowRight" });
+    expect(document.querySelectorAll("rect[data-active]")).toHaveLength(1);
+    expect(formatValue.mock.calls.length).toBeLessThan(10);
   });
 });

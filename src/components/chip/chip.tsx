@@ -11,7 +11,7 @@
  */
 
 import { forwardRef } from "react";
-import { composeHandlers, cx, useDefaultProps, useTranslator } from "../../internal";
+import { composeHandlers, cx, useDefaultProps, useTranslator, isRenderable } from "../../internal";
 
 /*
  * NOTE: this file deliberately does NOT import "./chip.css".
@@ -20,11 +20,6 @@ import { composeHandlers, cx, useDefaultProps, useTranslator } from "../../inter
  */
 
 import type { ChipProps } from "./chip.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * The chip's text, when it is plain text — the fallback for a remove button's accessible name.

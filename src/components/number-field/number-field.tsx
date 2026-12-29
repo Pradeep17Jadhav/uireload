@@ -25,8 +25,10 @@ import {
   useFormReset,
   useLocale,
   withStatus,
+  numberFormat,
+  decimalsOf,
 } from "../../internal";
-import { clampNumber, decimalsOf, parseNumber, roundTo, snap } from "./number";
+import { clampNumber, parseNumber, roundTo, snap } from "./number";
 import type { NumberFieldProps } from "./number-field.types";
 
 /* How long a button is held before it repeats, and the time between repeats, in milliseconds. */
@@ -121,7 +123,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       const stable =
         formatKey === undefined ? undefined : (JSON.parse(formatKey) as Intl.NumberFormatOptions);
       const percent = stable?.style === "percent";
-      const written = new Intl.NumberFormat(locale, stable);
+      const written = numberFormat(locale, stable);
       const places =
         precisionProp ??
         Math.max(
@@ -130,11 +132,11 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
             ? 0
             : (written.resolvedOptions().maximumFractionDigits ?? 0) + (percent ? 2 : 0)
         );
-      const formatter = new Intl.NumberFormat(locale, {
+      const formatter = numberFormat(locale, {
         maximumFractionDigits: Math.max(0, Math.min(percent ? places - 2 : places, 20)),
         ...stable,
       });
-      const editor = new Intl.NumberFormat(locale, {
+      const editor = numberFormat(locale, {
         useGrouping: false,
         maximumFractionDigits: 20,
       });

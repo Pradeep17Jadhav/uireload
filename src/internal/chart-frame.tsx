@@ -19,6 +19,8 @@ import {
 import { cx } from "./classnames";
 import { cssLength } from "./css-length";
 import type { ChartColor, ChartLegendProps } from "./chart-types";
+import { numberFormat } from "./intl";
+import { hasModifier } from "./keys";
 import { isRenderable } from "./renderable";
 import { useControllableState } from "./use-controllable-state";
 import { useIsomorphicLayoutEffect } from "./use-media-query";
@@ -47,11 +49,11 @@ export function numberWriter(
   locale: string | undefined,
   largest: number
 ): (value: number, place: "axis" | "value") => string {
-  const full = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const full = numberFormat(locale, { maximumFractionDigits: 2 });
   const short =
     largest >= 10_000
-      ? new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 })
-      : new Intl.NumberFormat(locale, { maximumSignificantDigits: 6 });
+      ? numberFormat(locale, { notation: "compact", maximumFractionDigits: 1 })
+      : numberFormat(locale, { maximumSignificantDigits: 6 });
   return (value, place) => (place === "axis" ? short : full).format(value);
 }
 
@@ -333,7 +335,7 @@ export function useActive(
       onKeyDown: (event: KeyboardEvent<HTMLElement>): void => {
         const go = (index: number): void => setAt(Math.min(count - 1, Math.max(0, index)));
         const start = first ?? count - 1;
-        if (count === 0) return;
+        if (count === 0 || hasModifier(event)) return;
         if (event.key === back) go(at === null ? start : at - 1);
         else if (event.key === forth) go(at === null ? start : at + 1);
         else if (event.key === "Home") go(0);

@@ -405,4 +405,5 @@ export const hi: Messages = {
   "select.clearAll": "सभी हटाएँ",
   "timeField.unavailable": "यह समय उपलब्ध नहीं है",
   "pagination.goTo": "पेज पर जाएँ",
+  "pagination.label": "पेज नेविगेशन",
 } satisfies LanguagePack;

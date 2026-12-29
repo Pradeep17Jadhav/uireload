@@ -1,3 +1,4 @@
+import { numberFormat } from "./intl";
 /** Checks on files. No React here. */
 
 /** Whether a file is of a kind that an HTML `accept` list allows. */
@@ -26,7 +27,7 @@ export function formatSize(bytes: number, locale: string | undefined): string {
     size /= 1000;
     unit += 1;
   }
-  return new Intl.NumberFormat(locale, {
+  return numberFormat(locale, {
     style: "unit",
     unit: UNITS[unit] ?? "byte",
     maximumFractionDigits: size < 10 && unit > 0 ? 1 : 0,

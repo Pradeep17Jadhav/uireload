@@ -404,4 +404,5 @@ export const ja: Messages = {
   "select.clearAll": "すべて解除",
   "timeField.unavailable": "この時刻は選択できません",
   "pagination.goTo": "ページへ移動",
+  "pagination.label": "ページ送り",
 } satisfies LanguagePack;

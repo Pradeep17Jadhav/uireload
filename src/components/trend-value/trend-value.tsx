@@ -1,7 +1,15 @@
 /** TrendValue: how much a number changed, with its direction in a colour, a sign and words. */
 
 import { forwardRef } from "react";
-import { cx, glyph, isRenderable, useDefaultProps, useLocale, useTranslator } from "../../internal";
+import {
+  cx,
+  glyph,
+  isRenderable,
+  useDefaultProps,
+  useLocale,
+  useTranslator,
+  numberFormat,
+} from "../../internal";
 import type { TrendValueProps } from "./trend-value.types";
 
 /**
@@ -54,9 +62,7 @@ export const TrendValue = forwardRef<HTMLSpanElement, TrendValueProps>(
         ...(isMoney ? { style: "currency", currency } : {}),
         ...(isMoney && decimals < 2 ? { minimumFractionDigits: 0 } : {}),
       };
-      return new Intl.NumberFormat(locale, options).format(
-        format === "percent" ? amount / 100 : amount
-      );
+      return numberFormat(locale, options).format(format === "percent" ? amount / 100 : amount);
     };
     const text = isKnown ? write(Math.abs(value)) : "–";
     /* 0.001% is written as "0%", and an arrow beside a 0 would make no sense. */

@@ -542,6 +542,7 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
                     <button
                       {...partProps("action", "uir-file-upload__action", classNames, slotProps)}
                       type="button"
+                      disabled={disabled}
                       aria-label={t("fileUpload.retry", { name: item.name })}
                       onClick={() => retry(item)}
                     >

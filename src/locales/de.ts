@@ -404,4 +404,5 @@ export const de: Messages = {
   "select.clearAll": "Alle abwählen",
   "timeField.unavailable": "Diese Uhrzeit ist nicht verfügbar",
   "pagination.goTo": "Gehe zu Seite",
+  "pagination.label": "Seitennavigation",
 } satisfies LanguagePack;

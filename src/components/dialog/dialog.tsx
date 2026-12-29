@@ -38,6 +38,7 @@ import {
   useTranslator,
   usePresence,
   useWhileOpen,
+  isRenderable,
 } from "../../internal";
 import type { PartClassNames } from "../../types";
 
@@ -57,14 +58,6 @@ import type {
   DialogProps,
   DialogTitleProps,
 } from "./dialog.types";
-
-/**
- * Whether a slot has anything to render. `0` and `""` count as renderable; only `undefined`,
- * `null` and `false` mean "not supplied".
- */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /*
  * A modal surface.

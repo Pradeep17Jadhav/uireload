@@ -395,3 +395,35 @@ describe("Pagination: range, jump, compact and links", () => {
     expect(onPageChange).toHaveBeenCalledOnce();
   });
 });
+
+describe("Pagination: names in another language, and links", () => {
+  it("does not put an English plural on a translated word", () => {
+    render(
+      <Pagination
+        page={0}
+        pageCount={3}
+        messages={{ "common.page": "Seite", "pagination.label": "Seitennavigation" }}
+      />
+    );
+    expect(screen.getByRole("navigation", { name: "Seitennavigation" })).toBeInTheDocument();
+  });
+
+  it("says the same whole number of pages as it shows", () => {
+    render(<Pagination page={0} pageCount={3.5} />);
+    expect(screen.getByRole("status")).toHaveTextContent("Page 1 of 3");
+  });
+
+  it("leaves a link pressed with Alt to the browser, which downloads it", () => {
+    const onPageChange = vi.fn();
+    render(
+      <Pagination
+        page={0}
+        pageCount={3}
+        onPageChange={onPageChange}
+        getPageHref={(page) => `#page-${page}`}
+      />
+    );
+    fireEvent.click(screen.getByRole("link", { name: "Page 2" }), { altKey: true });
+    expect(onPageChange).not.toHaveBeenCalled();
+  });
+});

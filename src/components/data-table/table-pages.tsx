@@ -1,7 +1,7 @@
 /** The line under a table: rows per page, which rows these are, and the pages. */
 
 import type { ReactElement } from "react";
-import { cx, type Translate } from "../../internal";
+import { cx, type Translate, numberFormat } from "../../internal";
 import type { Messages } from "../../i18n";
 import type { PartClassNames } from "../../types";
 import { Pagination, type PaginationProps } from "../pagination";
@@ -73,9 +73,9 @@ export function TablePages({
         className={cx("uir-data-table__footer-text", "uir-data-table__range", classNames?.range)}
       >
         {t("dataTable.range", {
-          from: from.toLocaleString(locale),
-          to: to.toLocaleString(locale),
-          total: total.toLocaleString(locale),
+          from: numberFormat(locale).format(from),
+          to: numberFormat(locale).format(to),
+          total: numberFormat(locale).format(total),
         })}
       </Text>
       <Pagination

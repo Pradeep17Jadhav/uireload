@@ -31,6 +31,8 @@ import {
   useRepositionOnChange,
   type OverlayPlacement,
   useDefaultProps,
+  isRenderable,
+  keepSame,
 } from "../../internal";
 
 /*
@@ -40,11 +42,6 @@ import {
  */
 
 import type { TooltipProps, TooltipPlacement } from "./tooltip.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /** The component's placement vocabulary, mapped onto the shared overlay one. */
 function toOverlay(placement: TooltipPlacement): OverlayPlacement {
@@ -303,7 +300,7 @@ export function Tooltip(inProps: TooltipProps) {
       direction,
     });
 
-    setPosition({
+    const placed = {
       top: next.top,
       left: next.left,
       side: next.placement,
@@ -313,7 +310,8 @@ export function Tooltip(inProps: TooltipProps) {
           ? 100 - next.arrowStartPercent
           : next.arrowStartPercent,
       dir: portalDirection(trigger, surface),
-    });
+    };
+    setPosition((old) => (old === null ? placed : keepSame<NonNullable<typeof old>>(placed)(old)));
   }, [offset, placement]);
 
   /**

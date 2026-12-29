@@ -8,12 +8,13 @@ const isWordPart = (letter: string | undefined): boolean =>
 
 /** Every known mention in a text, in order. Of two that start at the same place, the longer one. */
 export function findMentions(text: string, known: KnownMentions): Mention[] {
+  if (known.size === 0) return [];
   const written = [...known.keys()].sort((a, b) => b.length - a.length);
-  const signs = new Set([...known.values()].map((entry) => entry.sign));
+  const signs = [...new Set([...known.values()].map((entry) => entry.sign))];
   const found: Mention[] = [];
   let at = 0;
   while (at < text.length) {
-    const isSign = [...signs].some((sign) => text.startsWith(sign, at));
+    const isSign = signs.some((sign) => text.startsWith(sign, at));
     const match =
       isSign && !isWordPart(text[at - 1])
         ? written.find((one) => text.startsWith(one, at) && !isWordPart(text[at + one.length]))

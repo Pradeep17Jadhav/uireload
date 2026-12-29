@@ -38,6 +38,7 @@ import {
   useReorder,
   useSafeId,
   useTranslator,
+  numberFormat,
 } from "../../internal";
 import { Button } from "../button";
 import { Checkbox } from "../checkbox";
@@ -99,7 +100,7 @@ import type {
 const ROW_HEIGHT = { sm: 37, md: 45 };
 
 function asText(value: DataTableValue, locale: string | undefined): string {
-  if (typeof value === "number") return value.toLocaleString(locale);
+  if (typeof value === "number") return numberFormat(locale).format(value);
   if (value instanceof Date) return value.toLocaleDateString(locale);
   if (typeof value === "boolean") return String(value);
   return value ?? "";
@@ -417,10 +418,10 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
   });
   const loadedOf = (count: number): string =>
     rowCount === undefined
-      ? t("dataTable.loaded", { count: count.toLocaleString(locale) })
+      ? t("dataTable.loaded", { count: numberFormat(locale).format(count) })
       : t("dataTable.loadedOf", {
-          count: count.toLocaleString(locale),
-          total: rowCount.toLocaleString(locale),
+          count: numberFormat(locale).format(count),
+          total: numberFormat(locale).format(rowCount),
         });
   const wasLoading = useRef(false);
   useEffect(() => {
@@ -698,7 +699,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
         line={lineIndex}
         rowIndex={virtualized ? headRows + lineIndex + 1 : undefined}
         content={group.column.renderGroup?.(group.value, groupRows) ?? name}
-        count={inside.length.toLocaleString(locale)}
+        count={numberFormat(locale).format(inside.length)}
         depth={depth}
         isOpen={isOpen}
         onToggle={() => {
@@ -733,7 +734,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
           ...placed.slice(span).map((entry, index) => ({
             key: entry.column.id,
             props: cellProps(entry, span + index),
-            content: aggregateOf(groupRows, entry.column, written),
+            content: aggregateOf(groupRows, entry.column, written, locale),
           })),
           ...(hasActions ? [{ key: "uir-actions", props: actionProps, content: null }] : []),
         ]}
@@ -1215,7 +1216,9 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
                   tone="primary"
                   onClick={() => toggleMany(everywhere, true)}
                 >
-                  {t("dataTable.selectEvery", { count: everywhere.length.toLocaleString(locale) })}
+                  {t("dataTable.selectEvery", {
+                    count: numberFormat(locale).format(everywhere.length),
+                  })}
                 </Button>
               ) : null}
               <Button size="sm" variant="ghost" tone="neutral" onClick={() => setSelected([])}>

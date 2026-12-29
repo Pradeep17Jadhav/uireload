@@ -10,6 +10,7 @@ import {
   useLocale,
   useSafeId,
   useTranslator,
+  numberFormat,
 } from "../../internal";
 import { ProgressRing } from "../progress-ring";
 import type { CountdownProps, CountdownUnit } from "./countdown.types";
@@ -24,7 +25,7 @@ function describe(
   display: "long" | "short" | "narrow",
   amount: number
 ): { name: string; whole: string } {
-  const parts = new Intl.NumberFormat(locale, {
+  const parts = numberFormat(locale, {
     style: "unit",
     unit: SINGULAR[unit],
     unitDisplay: display,
@@ -122,10 +123,10 @@ export const Countdown = forwardRef<HTMLDivElement, CountdownProps>(
     const parts = splitTime(left, units);
 
     const digits = useMemo(
-      () => new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false }),
+      () => numberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false }),
       [locale]
     );
-    const plain = useMemo(() => new Intl.NumberFormat(locale), [locale]);
+    const plain = useMemo(() => numberFormat(locale), [locale]);
 
     const done = finished && isRenderable(finishedContent);
     const urgent =

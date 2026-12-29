@@ -195,7 +195,7 @@ Positioning uses the inline custom properties `--uir-slider-at` (from `0` to `1`
 - Each thumb is a real `<input type="range">`, so role, value, bounds, keyboard interaction and form participation come from the platform. The announced number is the submitted value.
 - `label` is required and rendered as a real `<label for>` on the first thumb rather than an `aria-label` on the root, because each thumb, not the root, is the slider.
 - Every thumb is its own tab stop, so a range slider is two stops.
-- `helperText` is wired to `aria-describedby` on each thumb.
+- `helperText` is wired to `aria-describedby` on each thumb, together with an `aria-describedby` of your own.
 - `getAriaValueText` supplies both the announced value and the displayed readout.
 - The rail, thumbs, marks and bubbles are `aria-hidden`; they are a drawing of a value the inputs already state.
 - `disabled` uses the native attribute, so every thumb leaves the tab order.

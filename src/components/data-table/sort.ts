@@ -1,5 +1,6 @@
 /** Ordering rows. No React here. */
 
+import { collatorFor } from "../../internal";
 import type { DataTableColumn, DataTableSort, DataTableValue } from "./data-table.types";
 
 /** The value of a column in a row: `value`, or the property named like the column. */
@@ -34,9 +35,7 @@ export function compareValues(
   return (Number(a) - Number(b)) * flip;
 }
 
-/** `numeric` puts "Item 9" before "Item 10". */
-export const collatorFor = (locale: string | undefined): Intl.Collator =>
-  new Intl.Collator(locale, { numeric: true, sensitivity: "base" });
+export { collatorFor };
 
 /**
  * Rows in the order of a sort, by its first column and then by the next. Rows with equal values keep the

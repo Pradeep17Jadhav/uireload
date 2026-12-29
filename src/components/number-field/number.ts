@@ -1,11 +1,6 @@
 /** Reading, writing and stepping numbers. No React here. */
 
-/** Decimal places in a number as written, so that 0.1 + 0.2 can be rounded back to 0.3. */
-export function decimalsOf(value: number): number {
-  const [mantissa = "", exponent] = String(value).split("e");
-  const places = mantissa.split(".")[1]?.length ?? 0;
-  return Math.max(0, places - Number(exponent ?? 0));
-}
+import { decimalsOf, numberFormat } from "../../internal";
 
 /** Rounds to a number of decimal places, without the binary error of multiplying. */
 export function roundTo(value: number, places: number): number {
@@ -35,10 +30,10 @@ export function parseNumber(
   locale: string | undefined,
   format: Intl.NumberFormatOptions | undefined
 ): number | null {
-  const parts = new Intl.NumberFormat(locale).formatToParts(-1234567.8);
+  const parts = numberFormat(locale).formatToParts(-1234567.8);
   const decimal = parts.find((part) => part.type === "decimal")?.value ?? ".";
   const group = parts.find((part) => part.type === "group")?.value ?? ",";
-  const digits = new Intl.NumberFormat(locale, { useGrouping: false }).format(9876543210);
+  const digits = numberFormat(locale, { useGrouping: false }).format(9876543210);
   const zeroToNine = [...digits].reverse();
 
   let plain = "";

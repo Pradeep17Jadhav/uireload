@@ -38,14 +38,16 @@ const NONE: readonly MentionOption[] = [];
 function search(options: readonly MentionOption[], query: string): readonly MentionOption[] {
   const needle = foldText(query.trim());
   if (needle === "") return options;
-  const starts = (option: MentionOption): boolean =>
-    foldText(option.label)
-      .split(/\s+/)
-      .some((word) => word.startsWith(needle)) || foldText(option.label).startsWith(needle);
-  const fits = options.filter((option) =>
-    foldText(`${option.label} ${option.description ?? ""}`).includes(needle)
-  );
-  return [...fits.filter(starts), ...fits.filter((option) => !starts(option))];
+  const first: MentionOption[] = [];
+  const others: MentionOption[] = [];
+  for (const option of options) {
+    const label = foldText(option.label);
+    if (!`${label} ${foldText(option.description ?? "")}`.includes(needle)) continue;
+    const starts =
+      label.startsWith(needle) || label.split(/\s+/).some((word) => word.startsWith(needle));
+    (starts ? first : others).push(option);
+  }
+  return [...first, ...others];
 }
 
 /**

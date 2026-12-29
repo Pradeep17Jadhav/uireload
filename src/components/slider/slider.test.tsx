@@ -811,3 +811,26 @@ describe("Slider: one number", () => {
     expect(screen.getByText("Volume")).toHaveClass("uir-visually-hidden");
   });
 });
+
+describe("Slider: inside a FormField", () => {
+  it("answers its own keys whatever the id of the field is", () => {
+    const onValueChange = vi.fn();
+    render(
+      <FormField label="Volume" id="price-2">
+        <Slider label="Volume" defaultValue={[50]} onValueChange={onValueChange} />
+      </FormField>
+    );
+    fireEvent.keyDown(screen.getByRole("slider"), { key: "PageUp" });
+    expect(onValueChange).toHaveBeenLastCalledWith([60]);
+  });
+
+  it("describes the thumbs with the caller's description", () => {
+    render(
+      <>
+        <Slider label="Volume" defaultValue={[50]} aria-describedby="hint" />
+        <p id="hint">Loud above 80</p>
+      </>
+    );
+    expect(screen.getByRole("slider")).toHaveAccessibleDescription("Loud above 80");
+  });
+});

@@ -1,0 +1,50 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Getting started/Hooks" />
+
+# Hooks
+
+The hooks that the components use are there for your own code too. They are safe on a server, and an app loads only the ones it imports.
+
+```tsx
+import { useDebouncedValue, useHotkey } from "uireload";
+```
+
+## Screen and system
+
+| Hook                        | What it gives                                                              |
+| --------------------------- | -------------------------------------------------------------------------- |
+| `useBreakpoint()`           | The size of the screen: `xs`, `sm`, `md`, `lg` or `xl`.                    |
+| `useMediaQuery(up("md"))`   | Whether a media query matches. `up` and `down` write one for a breakpoint. |
+| `usePrefersDark()`          | Whether the system is dark.                                                |
+| `usePrefersReducedMotion()` | Whether the reader asked for less motion.                                  |
+| `useColorScheme()`          | The chosen color scheme, and how to change it.                             |
+
+To change the scheme, see [Color schemes](?path=/docs/getting-started-color-schemes--docs).
+
+## Elements
+
+| Hook                          | What it does                                               |
+| ----------------------------- | ---------------------------------------------------------- |
+| `useElementSize(ref)`         | The width and height of an element, kept up to date.       |
+| `useInView(ref)`              | Whether an element is on the screen, such as to load more. |
+| `useClickAway(ref, callback)` | Calls back for a press outside an element.                 |
+
+## Values and time
+
+| Hook                              | What it does                                                                                                                  |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `useStoredState(key, initial)`    | State that is still there after a reload, and the same in every tab.                                                          |
+| `useDebouncedValue(value, delay)` | The value once it has stopped changing, such as for a search.                                                                 |
+| `useClipboard({ timeout })`       | `copy(text)`, and `copied` for a moment after it.                                                                             |
+| `useCountdown({ to })`            | The time left until a moment, or of a number of `seconds`.                                                                    |
+| `useInterval(callback, delay)`    | Calls the latest `callback` again and again. `null` stops it.                                                                 |
+| `useThrowError()`                 | Hands an error of an event or a request to the nearest [ErrorBoundary](?path=/docs/secondary-components-errorboundary--docs). |
+
+## Shortcuts
+
+```tsx
+useHotkey("mod+k", () => setOpen(true));
+```
+
+Join `mod`, `ctrl`, `meta`, `shift` or `alt` and a key with `+`. `mod` is Command on a Mac and Ctrl elsewhere. A single key does nothing while someone types in a field.

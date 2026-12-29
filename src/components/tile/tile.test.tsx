@@ -404,3 +404,16 @@ describe("Tile: aria-busy", () => {
     expect(container.querySelector(".uir-tile")).toHaveAttribute("aria-busy", "true");
   });
 });
+
+describe("Tile: a link that is loading", () => {
+  it("does nothing when it is pressed, like a button that is loading", async () => {
+    const onClick = vi.fn();
+    const { container } = render(
+      <Tile href="#there" loading onClick={onClick}>
+        Report
+      </Tile>
+    );
+    await userEvent.click(container.querySelector("a") as HTMLAnchorElement);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+});

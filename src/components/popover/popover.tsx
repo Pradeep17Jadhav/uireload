@@ -29,6 +29,7 @@ import {
   type PositionedOverlay,
   useDefaultProps,
   useSafeId,
+  keepSame,
 } from "../../internal";
 
 /*
@@ -300,7 +301,9 @@ export function Popover(inProps: PopoverProps) {
 
     if (!isPositionSource(anchorNode)) {
       // No anchor: centred rather than pinned to a corner. See UNMEASURED.
-      setPosition({ ...UNMEASURED, top: view.innerHeight / 2, left: view.innerWidth / 2 });
+      setPosition(
+        keepSame({ ...UNMEASURED, top: view.innerHeight / 2, left: view.innerWidth / 2 })
+      );
       return;
     }
 
@@ -337,20 +340,24 @@ export function Popover(inProps: PopoverProps) {
 
     setDirection(portalDirection(element, surface));
     setPosition(
-      computeOverlayPosition({
-        anchorRect,
-        surfaceWidth: surface.offsetWidth,
-        surfaceHeight: surface.offsetHeight,
-        viewportWidth: view.innerWidth,
-        /* What fits on neither side of the anchor goes under the keyboard, not over the field. */
-        viewportHeight:
-          surface.offsetHeight > Math.max(roomAbove, roomBelow) ? view.innerHeight : visibleHeight,
-        placement,
-        offset,
-        viewportPadding,
-        align,
-        direction: readDirection(element ?? surface),
-      })
+      keepSame(
+        computeOverlayPosition({
+          anchorRect,
+          surfaceWidth: surface.offsetWidth,
+          surfaceHeight: surface.offsetHeight,
+          viewportWidth: view.innerWidth,
+          /* What fits on neither side of the anchor goes under the keyboard, not over the field. */
+          viewportHeight:
+            surface.offsetHeight > Math.max(roomAbove, roomBelow)
+              ? view.innerHeight
+              : visibleHeight,
+          placement,
+          offset,
+          viewportPadding,
+          align,
+          direction: readDirection(element ?? surface),
+        })
+      )
     );
   }, [align, offset, placement, viewportPadding]);
 

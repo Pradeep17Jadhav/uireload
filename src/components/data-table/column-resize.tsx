@@ -8,7 +8,7 @@ import {
   type PointerEvent,
   type ReactElement,
 } from "react";
-import { holdPointer, readDirection, type Translate } from "../../internal";
+import { holdPointer, readDirection, type Translate, hasModifier } from "../../internal";
 
 /** Narrowest a column gets when it does not say so itself, in pixels. */
 const NARROWEST = 64;
@@ -120,6 +120,7 @@ export function ResizeHandle({
     if (cell !== null) onResize({ ...widthsOf(cell), [id]: fitOf(cell, narrowest) });
   };
   const onKeyDown = (event: KeyboardEvent<HTMLSpanElement>): void => {
+    if (hasModifier(event)) return;
     const cell = cellOf(event.currentTarget);
     if (cell === null) return;
     const step = event.shiftKey ? BIG_STEP : STEP;

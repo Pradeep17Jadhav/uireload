@@ -1,5 +1,6 @@
 /** The numbers behind the charts. No React here. */
 
+import { dateTimeFormat } from "./intl";
 import type { Place } from "./line-path";
 
 /** Without the noise of floating point: 0.30000000000000004 becomes 0.3. */
@@ -181,7 +182,7 @@ export function dateWriter(
   const isDaily = gap >= 20 * HOUR;
   const format = (options: Intl.DateTimeFormatOptions): ((date: Date) => string) => {
     /* Without a calendar of its own, some locales count other months and years. */
-    const formatter = new Intl.DateTimeFormat(locale, {
+    const formatter = dateTimeFormat(locale, {
       calendar: "gregory",
       ...(timeZone === undefined ? undefined : { timeZone }),
       ...options,
@@ -197,3 +198,7 @@ export function dateWriter(
     value: format({ ...day, year: "numeric", ...(isDaily ? undefined : time) }),
   };
 }
+
+/** Whether a value can be drawn. */
+export const isKnown = (value: number | null | undefined): value is number =>
+  value !== null && value !== undefined && Number.isFinite(value);

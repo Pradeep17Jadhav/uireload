@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { BREAKPOINT_KEYS, BREAKPOINTS, breakpointQuery } from "./foundations";
 import type { Breakpoint } from "./foundations";
+import { isInField, matchesHotkey, parseHotkey } from "./internal/keys";
 import { useMediaQuery as useMediaQueryInternal } from "./internal/use-media-query";
 
 export interface UseMediaQueryOptions {
@@ -132,10 +133,16 @@ export function useClipboard({
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const latest = useRef({ timeout, onCopy, onError });
   latest.current = { timeout, onCopy, onError };
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const mounted = useRef(false);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      clearTimeout(timer.current);
+    };
+  }, []);
 
   const copy = useCallback(async (text: string): Promise<boolean> => {
-    clearTimeout(timer.current);
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard?.writeText !== undefined) {
         await navigator.clipboard.writeText(text);
@@ -143,6 +150,7 @@ export function useClipboard({
         copyBySelection(text);
       }
     } catch (reason) {
+      clearTimeout(timer.current);
       setCopied(false);
       setError(reason);
       latest.current.onError?.(reason);
@@ -150,7 +158,11 @@ export function useClipboard({
     }
     setError(null);
     setCopied(true);
-    timer.current = setTimeout(() => setCopied(false), latest.current.timeout);
+    /* Here and not before the wait: another copy may have started a timer meanwhile. */
+    clearTimeout(timer.current);
+    if (mounted.current) {
+      timer.current = setTimeout(() => setCopied(false), latest.current.timeout);
+    }
     latest.current.onCopy?.(text);
     return true;
   }, []);
@@ -410,10 +422,6 @@ export interface UseHotkeyOptions {
   inFields?: boolean | undefined;
 }
 
-const isField = (target: EventTarget | null): boolean =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable || target.closest("input, textarea, select") !== null);
-
 /**
  * Runs something on a key, anywhere on the page: `useHotkey("mod+k", openSearch)`.
  *
@@ -429,28 +437,11 @@ export function useHotkey(
   latest.current = onPress;
   useEffect(() => {
     if (!enabled) return;
-    const parts = keys.toLowerCase().split("+");
-    /* `mod++` is the plus key. */
-    const key = parts.at(-1) === "" ? "+" : (parts.at(-1) ?? "").trim();
-    const has = (name: string): boolean => parts.slice(0, -1).some((part) => part.trim() === name);
-    const mac = /mac|iphone|ipad/i.test(navigator.userAgent);
-    const wants = {
-      ctrl: has("ctrl") || (has("mod") && !mac),
-      meta: has("meta") || (has("mod") && mac),
-      alt: has("alt"),
-      shift: has("shift"),
-    };
+    const wanted = parseHotkey(keys);
+    const isChord = wanted.mod || wanted.ctrl || wanted.meta || wanted.alt;
     const handle = (event: KeyboardEvent): void => {
-      if (event.defaultPrevented || event.isComposing) return;
-      const pressed = event.key === " " ? "space" : event.key.toLowerCase();
-      if (pressed !== key) return;
-      if (event.ctrlKey !== wants.ctrl || event.metaKey !== wants.meta) return;
-      if (event.altKey !== wants.alt) return;
-      /* A sign such as `?` needs Shift on some keyboards and not on others. */
-      const sign = key.length === 1 && key.toUpperCase() === key;
-      if (event.shiftKey !== wants.shift && !(sign && !wants.shift)) return;
-      const chord = wants.ctrl || wants.meta || wants.alt;
-      if (!chord && !inFields && isField(event.target)) return;
+      if (event.defaultPrevented || event.isComposing || !matchesHotkey(event, wanted)) return;
+      if (!isChord && !inFields && isInField(event.target)) return;
       event.preventDefault();
       latest.current(event);
     };
@@ -473,8 +464,16 @@ export function useStoredState<T>(
   const latest = useRef(value);
   latest.current = value;
   const start = useRef(initial);
+  const first = useRef(initial);
+  first.current = initial;
+  const lastKey = useRef(key);
 
   useEffect(() => {
+    const isOther = lastKey.current !== key;
+    if (isOther) {
+      lastKey.current = key;
+      start.current = first.current;
+    }
     const read = (text: string | null): void => {
       if (text === null) {
         setValue(() => start.current);
@@ -489,12 +488,16 @@ export function useStoredState<T>(
     };
     try {
       const text = localStorage.getItem(key);
-      if (text !== null) read(text);
+      /* What another key held is not what this one holds. */
+      if (text !== null || isOther) read(text);
     } catch {
       /* Storage is off. The state still works, for this visit. */
     }
     const handle = (event: StorageEvent): void => {
-      if (event.key === key && event.storageArea === localStorage) read(event.newValue);
+      if (event.storageArea !== localStorage) return;
+      /* No key: the whole store was emptied. */
+      if (event.key === null) read(null);
+      else if (event.key === key) read(event.newValue);
     };
     window.addEventListener("storage", handle);
     return () => window.removeEventListener("storage", handle);
@@ -506,7 +509,9 @@ export function useStoredState<T>(
       latest.current = made;
       setValue(() => made);
       try {
-        localStorage.setItem(key, JSON.stringify(made));
+        const text = JSON.stringify(made) as string | undefined;
+        if (text === undefined) localStorage.removeItem(key);
+        else localStorage.setItem(key, text);
       } catch {
         /* Storage is off or full. */
       }

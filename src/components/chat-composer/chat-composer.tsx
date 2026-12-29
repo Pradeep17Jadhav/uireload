@@ -23,6 +23,7 @@ import {
   accepts,
   formatSize,
   sameFile,
+  numberFormat,
 } from "../../internal";
 import { Button } from "../button";
 import { IconButton } from "../icon-button";
@@ -284,8 +285,8 @@ export const ChatComposer = forwardRef<HTMLTextAreaElement, ChatComposerProps>(
             data-over={tooLong ? "" : undefined}
           >
             {t("textbox.count", {
-              count: letters.toLocaleString(locale),
-              max: maxLength.toLocaleString(locale),
+              count: numberFormat(locale).format(letters),
+              max: numberFormat(locale).format(maxLength),
             })}
           </span>
         ) : null}

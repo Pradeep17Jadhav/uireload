@@ -24,6 +24,9 @@ import {
   useDefaultProps,
   useFieldContext,
   useFormReset,
+  hasModifier,
+  isRenderable,
+  decimalsOf,
 } from "../../internal";
 
 /*
@@ -38,11 +41,6 @@ import type { SliderProps, SliderValue } from "./slider.types";
 interface Fraction {
   value: number;
   at: number;
-}
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
 }
 
 /**
@@ -76,7 +74,9 @@ function snap(value: number, min: number, max: number, step: number | null): num
 
   const steps = Math.round((clamped - min) / step);
   /* `3 * 0.1` is `0.30000000000000004`: written with as many decimals as the step and the minimum have. */
-  const exact = Number((min + steps * step).toFixed(Math.max(decimalsOf(step), decimalsOf(min))));
+  const exact = Number(
+    (min + steps * step).toFixed(Math.min(Math.max(decimalsOf(step), decimalsOf(min)), 20))
+  );
   /* The second clamp covers `max` not being a whole number of steps from `min`. */
   return Math.min(Math.max(exact, min), max);
 }
@@ -183,6 +183,7 @@ export function Slider(inProps: SliderProps<number> | SliderProps): ReactElement
     // The name belongs on the inputs, which are the sliders. The root has no role to carry one.
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
     ...rest
   } = props;
 
@@ -363,14 +364,14 @@ export function Slider(inProps: SliderProps<number> | SliderProps): ReactElement
   }, []);
 
   const handleKeyDown = composeHandlers<React.KeyboardEvent<HTMLDivElement>>((event) => {
-    if (disabled) return;
+    if (disabled || hasModifier(event)) return;
 
     /*
      * `Home` / `End` act on the *focused* thumb, which is not necessarily the last one the user
      * touched — a keyboard user can move the low thumb, then reach for `End` on the high thumb.
      * Reading the thumb from the event target is what makes the key mean "this one".
      */
-    const index = thumbIndexFrom(event.target);
+    const index = inputRefs.current.indexOf(event.target as HTMLInputElement);
     if (index === -1) return;
     const current = values[index] as number;
 
@@ -720,7 +721,9 @@ export function Slider(inProps: SliderProps<number> | SliderProps): ReactElement
               className={cx("uir-slider__input", classNames?.["input"])}
               aria-label={isRenderable(label) ? undefined : ariaLabel}
               aria-labelledby={isRenderable(label) ? labelId : ariaLabelledBy}
-              aria-describedby={cx(hasHelper && helperId, field?.helperId) || undefined}
+              aria-describedby={
+                cx(ariaDescribedBy, hasHelper && helperId, field?.helperId) || undefined
+              }
               min={min}
               max={max}
               // Off the grid the platform would round the value it reports to the nearest step.
@@ -799,20 +802,6 @@ export function Slider(inProps: SliderProps<number> | SliderProps): ReactElement
       ) : null}
     </div>
   );
-}
-
-/** Which thumb an event came from, or -1. */
-function thumbIndexFrom(target: EventTarget | null): number {
-  if (!(target instanceof HTMLInputElement)) return -1;
-  const dash = target.id.lastIndexOf("-");
-  return dash === -1 ? -1 : Number(target.id.slice(dash + 1));
-}
-
-/** How many decimals a number is written with, `1e-7` included. */
-function decimalsOf(value: number): number {
-  const [digits = "", exponent = "0"] = String(value).split("e");
-  const places = (digits.split(".")[1] ?? "").length - Number(exponent);
-  return Math.min(Math.max(places, 0), 20);
 }
 
 function sameValues(a: readonly number[], b: readonly number[]): boolean {

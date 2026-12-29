@@ -310,3 +310,39 @@ describe("Combobox: floating-label notch", () => {
     expect(plain.container.querySelector(".uir-floating-notch")).toBeNull();
   });
 });
+
+describe("Combobox: read-only, and its own equality", () => {
+  const options = [
+    { value: "a", label: "Alpha" },
+    { value: "b", label: "Beta" },
+  ];
+
+  it("keeps the value on Escape when it cannot be changed", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Combobox
+        label="Letter"
+        readOnly
+        options={options}
+        defaultValue={options[0]}
+        onValueChange={onValueChange}
+      />
+    );
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Escape" });
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("combobox")).toHaveValue("Alpha");
+  });
+
+  it("marks the option that `isOptionEqualToValue` says is chosen", async () => {
+    render(
+      <Combobox
+        label="Letter"
+        options={options}
+        defaultValue={{ value: "A", label: "Alpha" }}
+        isOptionEqualToValue={(a, b) => a.value.toLowerCase() === b.value.toLowerCase()}
+      />
+    );
+    await userEvent.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("option", { name: "Alpha" })).toHaveAttribute("aria-selected", "true");
+  });
+});

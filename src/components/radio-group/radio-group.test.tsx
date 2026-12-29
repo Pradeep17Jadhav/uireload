@@ -651,3 +651,28 @@ describe("RadioGroup: looks", () => {
     expect(screen.getByRole("radiogroup")).not.toHaveAttribute("aria-invalid");
   });
 });
+
+describe("RadioGroup: controls inside an option", () => {
+  it("leaves the typing and the keys of a nested field alone", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <RadioGroup
+        label="Tip"
+        defaultValue="none"
+        onValueChange={onValueChange}
+        options={[
+          { value: "none", label: "None" },
+          { value: "own", label: "Own", children: <input aria-label="Amount" /> },
+        ]}
+      />
+    );
+    const amount = screen.getByRole("textbox", { name: "Amount" });
+    amount.focus();
+    onValueChange.mockClear();
+    await user.keyboard("25{ArrowLeft}{Home}1");
+    expect(amount).toHaveValue("125");
+    expect(amount).toHaveFocus();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+});

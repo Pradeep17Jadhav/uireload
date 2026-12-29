@@ -158,22 +158,22 @@ with nothing to say — and on a list of twenty tables that is twenty rows of de
 
 ## Reconciled design
 
-| Decision          | Choice                        | Why                                                             |
-| ----------------- | ----------------------------- | --------------------------------------------------------------- |
-| `pageCount`       | required                      | Without a total it is a "next" button with numbers around it.   |
-| Current marker    | `aria-current="page"`         | A position, not a toggle.                                       |
-| Live region       | always present                | A live region that appears with its content is never observed.  |
-| Politeness        | `polite`                      | Announced after the current utterance, not through it.          |
-| Index base        | zero-based prop, one-based UI | A consumer adding one everywhere is a bug in every one of them. |
-| Gap               | `aria-hidden`, not focusable  | Announcing "ellipsis" announces CSS.                            |
-| Window            | first + last always           | The ends must be one click away.                                |
-| `siblingCount`    | an opt-out                    | It asks for every page, so nothing is left out.                 |
-| `responsive`      | measures the container        | A row that wraps moves the content under it from page to page.  |
-| `page`            | clamped                       | A stale index would render a control pointing nowhere.          |
-| No-op clicks      | not reported                  | Do not report a change you did not make.                        |
-| `pageCount <= 1`  | renders nothing               | A control with nothing to say is worse than no control.         |
-| Announcement text | `{total}` template            | Word order is the translator's to choose.                       |
-| Root element      | `<nav>` with `aria-label`     | Unnamed landmarks are indistinguishable to a landmark user.     |
+| Decision          | Choice                                                    | Why                                                             |
+| ----------------- | --------------------------------------------------------- | --------------------------------------------------------------- |
+| `pageCount`       | required                                                  | Without a total it is a "next" button with numbers around it.   |
+| Current marker    | `aria-current="page"`                                     | A position, not a toggle.                                       |
+| Live region       | always present                                            | A live region that appears with its content is never observed.  |
+| Politeness        | `polite`                                                  | Announced after the current utterance, not through it.          |
+| Index base        | zero-based prop, one-based UI                             | A consumer adding one everywhere is a bug in every one of them. |
+| Gap               | `aria-hidden`, not focusable                              | Announcing "ellipsis" announces CSS.                            |
+| Window            | first + last always                                       | The ends must be one click away.                                |
+| `siblingCount`    | an opt-out                                                | It asks for every page, so nothing is left out.                 |
+| `responsive`      | measures the container                                    | A row that wraps moves the content under it from page to page.  |
+| `page`            | clamped                                                   | A stale index would render a control pointing nowhere.          |
+| No-op clicks      | not reported                                              | Do not report a change you did not make.                        |
+| `pageCount <= 1`  | renders nothing                                           | A control with nothing to say is worse than no control.         |
+| Announcement text | `{total}` template                                        | Word order is the translator's to choose.                       |
+| Root element      | `<nav>` with `aria-label`, the message `pagination.label` | Unnamed landmarks are indistinguishable to a landmark user.     |
 
 ## Keyboard
 

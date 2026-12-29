@@ -12,6 +12,7 @@ import {
   useReorder,
   useTranslator,
   type Translate,
+  isRenderable,
 } from "../../internal";
 import type {
   ListItemButtonProps,
@@ -21,10 +22,6 @@ import type {
   ListProps,
   ListSubheaderProps,
 } from "./list.types";
-
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /** The strings for the handles of a list whose items can be moved, or `null`. */
 const MoveContext = createContext<Translate | null>(null);

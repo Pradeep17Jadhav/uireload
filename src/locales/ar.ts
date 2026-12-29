@@ -424,4 +424,5 @@ export const ar: Messages = {
   "select.clearAll": "مسح الكل",
   "timeField.unavailable": "هذا الوقت غير متاح",
   "pagination.goTo": "الانتقال إلى الصفحة",
+  "pagination.label": "التنقل بين الصفحات",
 } satisfies LanguagePack;

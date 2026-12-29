@@ -168,7 +168,8 @@ export function linesOf<Row>(
 export function aggregateOf<Row>(
   rows: readonly Row[],
   column: DataTableColumn<Row>,
-  written: (value: DataTableValue) => string
+  written: (value: DataTableValue) => string,
+  locale: string | undefined
 ): ReactNode {
   const { aggregate } = column;
   if (aggregate === undefined) return null;
@@ -179,7 +180,7 @@ export function aggregateOf<Row>(
   if (aggregate === "count") return written(values.length);
   if (values.length === 0) return null;
   if (aggregate === "min" || aggregate === "max") {
-    const text = collatorFor(undefined);
+    const text = collatorFor(locale);
     const flip = aggregate === "max" ? -1 : 1;
     return written(
       values.reduce((best, value) => (compareValues(value, best, text, flip) < 0 ? value : best))

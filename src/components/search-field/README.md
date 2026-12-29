@@ -16,7 +16,7 @@ A search input with a clear button, a keyboard shortcut, a delay for searching w
 
 - `onValueChange` reports every key. `onSearch` is for the search itself: on Enter, on the button, on clearing, and with `searchDelay` when typing pauses.
 - `submitButton` shows a button at the end: `true` for the icon, or your own text.
-- `shortcut` focuses the field from anywhere on the page. `mod` is Command on a Mac and Ctrl elsewhere. A single key does nothing while someone is typing in another field.
+- `shortcut` focuses the field from anywhere on the page. `mod` is Command on a Mac and Ctrl elsewhere, and `ctrl`, `meta`, `shift` and `alt` are themselves. A single key does nothing while someone is typing in another field.
 - `loading` turns the icon into a spinner and is announced.
 - `endAction` holds a control of your own, such as a filter button.
 - To offer results as the user types, use `Combobox`. For a search with a row of categories, use `FilterBar`.

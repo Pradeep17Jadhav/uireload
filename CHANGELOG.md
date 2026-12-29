@@ -7,8 +7,43 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+A review of every component, hook and icon: bugs fixed, less work on each redraw, and the same rules everywhere.
+
+### Added
+
+- The name of a `Pagination` is a message of its own, `pagination.label`, translated in the six language packs. It used
+  to add an English "s" to the translated word for a page. `pageLabel` still names it as before.
+- The documentation has a page about the hooks.
+- The `shortcut` of `SearchField` understands `ctrl` and `meta` as well as `mod`, `shift` and `alt`.
+
+### Changed
+
+- Less work while the pointer moves or a parent redraws: the cells of `HeatmapChart` and `CalendarHeatmap` are drawn
+  again only when they change, `Popover` and `Tooltip` do nothing when they have not moved, and long lists in `Select`,
+  `MultiCombobox`, `CommandPalette`, `SideNav` and `MentionField` are searched and marked with fewer passes.
+- Number and date formatters, plural rules and collators are made once for a locale and shared by all components.
+- A label, helper text or icon that is an empty string counts as none in every component, so it leaves no empty element.
+
 ### Fixed
 
+- Keys pressed with Alt, Ctrl or Command are left to the browser in `RadioGroup`, `TabBar`, `Slider`, `Calendar`, the
+  charts, `CalendarHeatmap`, the columns of `DataTable` and every group with arrow keys. Alt and an arrow, which goes
+  back a page, moved the selection.
+- `useHotkey` works with `alt` and a letter on a Mac, and with `shift` and a digit, and no longer throws when a browser
+  fills in a form. `SearchField` follows the same rules.
+- `useStoredState` starts from `initial` when its `key` changes to one with nothing stored, and when another tab clears
+  the storage. It stores nothing for `undefined`.
+- `useClipboard` keeps `copied` right when two copies overlap, and does nothing after its component is gone.
+- `RadioGroup`: a text field inside an option keeps its own keys, and typing in it no longer changes the choice.
+- `Slider`: Page Up, Page Down, plus, minus and Escape work inside a `FormField`. A caller's `aria-describedby` reaches
+  the thumbs.
+- `Combobox`: Escape no longer clears a `readOnly` field, and `isOptionEqualToValue` decides which option is marked.
+- `Pagination`: a `pageCount` that is not a whole number is rounded down in the text too, and Alt and a click on a page
+  link is left to the browser.
+- `Tile`: a link that is loading ignores clicks.
+- `FileUpload`: Retry is disabled with the rest of the field.
+- `Meter` stands at `min` when its value is not a number.
+- `DataTable` finds the first and last text of a group in the order of its `locale`.
 - A floating label no longer runs its border through the label, in `Select`, the outlined `Textbox` and `Combobox`.
   The gap is cut by the legend of a decorative fieldset (a shared internal piece), not painted with a background, so
   it shows on any page or field colour. The focus ring and halo leave the same gap. `--uir-select-notch-bg`,

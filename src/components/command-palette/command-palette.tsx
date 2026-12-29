@@ -82,6 +82,8 @@ function Binding({ keys, onPress }: { keys: string; onPress: () => void }) {
   return null;
 }
 
+const NONE: readonly string[] = [];
+
 type Section = { heading: string | undefined; found: Found[] };
 
 type BodyProps = Omit<
@@ -100,7 +102,7 @@ function Body({
   searchInside = true,
   maxResults = 100,
   loading = false,
-  recent = [],
+  recent = NONE,
   empty,
   renderPreview,
   footer,
@@ -136,10 +138,12 @@ function Body({
   const sections = useMemo<Section[]>(() => {
     if (searched === "" || filter === false) {
       const all = items.map((item) => ({ item, path: [] }));
+      const everything =
+        searched === "" && path.length === 0 && recent.length > 0 ? flatten(items, true) : [];
       const first =
-        searched === "" && path.length === 0
+        everything.length > 0
           ? recent.flatMap((wanted) => {
-              const match = flatten(items, true).find((entry) => entry.item.id === wanted);
+              const match = everything.find((entry) => entry.item.id === wanted);
               return match === undefined ? [] : [match];
             })
           : [];

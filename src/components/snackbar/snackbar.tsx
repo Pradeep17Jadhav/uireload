@@ -25,6 +25,7 @@ import {
   useDefaultProps,
   useIsomorphicLayoutEffect,
   useTranslator,
+  isRenderable,
 } from "../../internal";
 
 /*
@@ -36,11 +37,6 @@ import {
 import { IconButton } from "../icon-button";
 
 import type { SnackbarProps, SnackbarCloseReason } from "./snackbar.types";
-
-/** Whether a slot has anything to render. */
-function isRenderable(node: unknown): boolean {
-  return node !== undefined && node !== null && node !== false;
-}
 
 /**
  * The shortest a message may stay up.

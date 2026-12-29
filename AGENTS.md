@@ -451,6 +451,8 @@ every row that applies, and write a test for it. Rows marked **(tested)** fail t
 | Set and clear what a surface holds, such as a search, from `open` itself and not in the handlers of its own buttons.                                 | A caller who controlled `open` got yesterday's search and the wrong column.                                |
 | Call `.focus({ preventScroll: true })`, except on an item that must scroll into view, such as a tab.                                                 | The page jumped, or a focused tab stayed out of sight.                                                     |
 | In a roving group, always leave one item in the tab order, also when the selected one is disabled, missing or arrives later.                         | The whole group could not be reached.                                                                      |
+| Leave keys pressed with Alt, Ctrl or Command alone: `if (hasModifier(event)) return;`. A shortcut goes through `matchesHotkey`. **(tested)**         | Alt and Left, which goes back a page, moved the choice in ten components.                                  |
+| Act only on keys that come from the component's own controls, when a caller can put anything inside it.                                              | A text field in an option of `RadioGroup` lost its arrow keys and changed the choice.                      |
 | Handle only the arrow keys of the component's own axis, and let the others scroll.                                                                   | A horizontal `TabBar` took the up and down arrows.                                                         |
 
 **Names and descriptions**
@@ -483,12 +485,23 @@ every row that applies, and write a test for it. Rows marked **(tested)** fail t
 
 **Servers, languages and direction**
 
-| Do                                                                                                                  | Because                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Read no browser global while rendering, `CSS.escape` included. Build an id from a value with `idPart`. **(tested)** | `TabBar` and `RadioGroup` threw on a server.                                                      |
-| Format and parse dates only with `src/internal/date.ts`. **(tested)**                                               | A bare `Intl.DateTimeFormat` uses the locale's calendar, so Persian and Thai showed other months. |
-| Mirror the pointer in right-to-left: measure from the right edge, and flip an animation that moves along the line.  | Dragging a `Slider` moved it the wrong way.                                                       |
-| Give a message with a number in it a separate form for one.                                                         | "1 files".                                                                                        |
+| Do                                                                                                                           | Because                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Read no browser global while rendering, `CSS.escape` included. Build an id from a value with `idPart`. **(tested)**          | `TabBar` and `RadioGroup` threw on a server.                                                      |
+| Format and parse dates only with `src/internal/date.ts`. **(tested)**                                                        | A bare `Intl.DateTimeFormat` uses the locale's calendar, so Persian and Thai showed other months. |
+| Format numbers, plurals and sorted text with `src/internal/intl.ts`, never with `new Intl` or `toLocaleString`. **(tested)** | A formatter is slow to make, and components made new ones for each cell on each redraw.           |
+| Never build a word from parts, such as a translated word and an "s". Give it a message of its own.                           | `Pagination` was called "Seites" in German.                                                       |
+| Mirror the pointer in right-to-left: measure from the right edge, and flip an animation that moves along the line.           | Dragging a `Slider` moved it the wrong way.                                                       |
+| Give a message with a number in it a separate form for one.                                                                  | "1 files".                                                                                        |
+
+**Speed and shared code**
+
+| Do                                                                                                                                | Because                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Look in `src/internal` before you write a helper. Use `isRenderable` to ask if a slot is filled, never a copy of it. **(tested)** | Nineteen copies of it did not agree on an empty string.                    |
+| Memoise the marks of a large grid, and change only the active one when the pointer moves.                                         | Each move over a `HeatmapChart` made every cell again.                     |
+| Default an array prop to a constant outside the component, not to `[]`, when a `useMemo` or an effect depends on it.              | `CommandPalette` and `SideNav` worked everything out again on each redraw. |
+| Keep the old object in state when a measurement gives the same values. `keepSame` does it for positions.                          | `Popover` and `Tooltip` drew twice on each scroll.                         |
 
 **Styles**
 

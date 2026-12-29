@@ -311,3 +311,14 @@ export function computeOverlayPosition({
  * not worth the indirection.
  */
 const ARROW_EDGE_MARGIN_PERCENT = 12;
+
+/**
+ * For a state setter: keeps the object there is when the new one says the same, so that a scroll or a resize
+ * that moves nothing does not draw the surface and all it holds again.
+ */
+export const keepSame =
+  <T extends object>(next: T) =>
+  (old: T): T =>
+    (Object.keys({ ...old, ...next }) as (keyof T)[]).every((key) => Object.is(old[key], next[key]))
+      ? old
+      : next;
