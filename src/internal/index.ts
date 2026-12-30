@@ -51,6 +51,8 @@ export { partProps, type PartClassNames, type PartSlotProps } from "./slots";
 export { useDefaultProps, MemberDefaults, type DefaultsMap } from "./defaults";
 export { statusGlyph } from "./status-icon";
 export { FloatingNotch, type FloatingNotchProps } from "./floating-notch";
+export { foldText } from "./fold-text";
+export { initialsOf } from "./initials";
 export { isThenable } from "./thenable";
 export { glyph, type GlyphName } from "./glyphs";
 export { isRenderable } from "./renderable";
@@ -86,7 +88,6 @@ export {
 } from "./calendar-panel";
 export { formatTime, fromISOTime, parseTime, toISOTime, usesHour12, type TimeFormat } from "./time";
 export {
-  foldText,
   markText,
   PickField,
   type PickChip,
@@ -96,7 +97,7 @@ export {
 } from "./pick-field";
 export { canEndAt, rangeLength, rangeProblem, type RangeRules } from "./date-range";
 export { hasModifier, isApple, isInField, matchesHotkey, parseHotkey, type Hotkey } from "./keys";
-export { collatorFor, dateTimeFormat, formatNumber, numberFormat } from "./intl";
+export { collatorFor, dateTimeFormat, formatNumber, formatPercent, numberFormat } from "./intl";
 export { decimalsOf } from "./decimals";
 export { keepSame } from "./positioning";
 export { isKnown } from "./chart-scale";

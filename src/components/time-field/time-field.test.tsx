@@ -223,3 +223,37 @@ describe("TimeField: floating label", () => {
     expect(container.querySelector(".uir-floating-notch, [data-floating-label]")).toBeNull();
   });
 });
+
+describe("TimeField: what is announced", () => {
+  it("says the chosen time in the same clock as the field", async () => {
+    const user = userEvent.setup();
+    render(<TimeField label="Start" hour12 locale="en-US" defaultValue="14:30" />);
+    await user.click(screen.getByRole("button", { name: /time/i }));
+    const live = document.querySelector('.uir-time-panel [aria-live="polite"]');
+    expect(live).toHaveTextContent(/2:30\sPM/);
+  });
+});
+
+describe("TimeField: clearing", () => {
+  it("empties the field from a button, and shows the button only while there is something to clear", async () => {
+    const onValueChange = vi.fn();
+    render(<TimeField label="When" clearable defaultValue="14:30" onValueChange={onValueChange} />);
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+    expect(screen.getByLabelText("When")).toHaveValue("");
+    expect(screen.getByLabelText("When")).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
+  });
+
+  it("clears text that is not a value too, and has no button where nothing can be changed", async () => {
+    const { rerender } = render(<TimeField label="When" clearable defaultValue="14:30" />);
+    const field = screen.getByLabelText("When");
+    await userEvent.type(field, "x");
+    await userEvent.tab();
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(field).not.toHaveAttribute("aria-invalid", "true");
+    rerender(<TimeField label="When" clearable readOnly value="14:30" />);
+    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
+  });
+});

@@ -20,10 +20,10 @@ const meta = {
       control: "inline-radio",
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
     },
-    variant: { control: "inline-radio", options: ["soft", "outline", "solid", "accent"] },
+    variant: { control: "inline-radio", options: ["soft", "outline", "solid", "line"] },
     urgency: { control: "inline-radio", options: ["polite", "assertive"] },
     dismissible: { control: "boolean" },
-    titleAs: { control: { type: "select" }, options: ["h2", "h3", "h4"] },
+    titleAs: { control: { type: "select" }, options: ["h2", "h3", "h4", "h5", "h6"] },
   },
   args: {
     tone: "neutral",
@@ -282,6 +282,19 @@ export const HighContrastRtl: Story = {
           />
         )
       )}
+    </div>
+  ),
+};
+
+/** `size` sets the space and the text: `sm` inside a form or a card, `lg` for one that stands alone. */
+export const Sizes: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      {(["sm", "md", "lg"] as const).map((size) => (
+        <Alert key={size} size={size} tone="info" title={`Size ${size}`}>
+          Prices change at midnight.
+        </Alert>
+      ))}
     </div>
   ),
 };

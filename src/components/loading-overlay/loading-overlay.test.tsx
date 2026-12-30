@@ -83,4 +83,15 @@ describe("LoadingOverlay", () => {
     render(<LoadingOverlay loading progress={40} />);
     expect(screen.getByText("40%")).toBeInTheDocument();
   });
+
+  it("turns any variant of the spinner", () => {
+    const { container, rerender } = render(<LoadingOverlay loading indicator="segments" />);
+    expect(container.querySelector(".uir-spinner")).toHaveAttribute("data-variant", "segments");
+    rerender(<LoadingOverlay loading indicator="spinner" />);
+    expect(container.querySelector(".uir-spinner")).toHaveAttribute("data-variant", "ring");
+    rerender(<LoadingOverlay loading indicator="comet" progress={40} />);
+    expect(screen.getByText("40%")).toBeInTheDocument();
+    rerender(<LoadingOverlay loading indicator="Please wait" />);
+    expect(screen.getByText("Please wait")).toBeInTheDocument();
+  });
 });

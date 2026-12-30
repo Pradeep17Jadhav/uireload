@@ -211,7 +211,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
         slotProps={{
           root: {
             "data-shape": shape,
-            "data-fill": variant === "filled" ? "" : undefined,
+            "data-fill": variant === "outline" ? undefined : "",
             "data-loading": loading ? "" : undefined,
             "data-submit": hasSubmit ? "" : undefined,
           },

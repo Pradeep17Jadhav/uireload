@@ -35,6 +35,7 @@ Slides that people swipe or step through.
 | `autoPlay`      | `number`                          | —          | Moves on by itself after this many milliseconds. Adds a pause button.                        |
 | `arrows`        | `"inside" \| "outside" \| "none"` | `"inside"` | Where the arrows are.                                                                        |
 | `dots`          | `boolean`                         | `true`     | Shows a dot for each position.                                                               |
+| `indicator`     | `"dots" \| "bars" \| "count"`     | `"dots"`   | What stands for the positions: dots, bars that share a line, or the words "3 of 12".         |
 | `gap`           | `number \| string`                | `"1rem"`   | Space between slides, as a CSS length.                                                       |
 | `messages`      | `Messages`                        | —          | Replaces the built-in strings, for translation.                                              |
 
@@ -58,7 +59,8 @@ Provenance is in `docs/references.md`.
 .uir-carousel__slide     data-shown
 .uir-carousel__controls
 .uir-carousel__play
-.uir-carousel__dots
+.uir-carousel__dots       data-indicator
+.uir-carousel__count
 .uir-carousel__dot
 ```
 

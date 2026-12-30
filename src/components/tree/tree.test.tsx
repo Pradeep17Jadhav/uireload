@@ -220,3 +220,21 @@ describe("Tree", () => {
     expect(onSelectedChange).not.toHaveBeenCalled();
   });
 });
+
+describe("Tree: typing ahead", () => {
+  it("finds a letter with an accent by the plain letter", async () => {
+    const user = userEvent.setup();
+    render(
+      <Tree
+        label="Files"
+        items={[
+          { id: "a", label: "Archive" },
+          { id: "b", label: "Übungen" },
+        ]}
+      />
+    );
+    await user.tab();
+    await user.keyboard("u");
+    expect(screen.getByRole("treeitem", { name: "Übungen" })).toHaveFocus();
+  });
+});

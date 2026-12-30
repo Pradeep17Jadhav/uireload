@@ -113,3 +113,14 @@ export const MoreAction: Story = {
     );
   },
 };
+
+/** `variant` marks the current place with a tint, a full colour, or a line at the top of the bar. */
+export const Looks: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "var(--uir-space-lg)" }}>
+      {(["soft", "solid", "line"] as const).map((variant) => (
+        <BottomNav key={variant} {...args} label={variant} position="static" variant={variant} />
+      ))}
+    </div>
+  ),
+};

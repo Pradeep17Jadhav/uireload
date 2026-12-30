@@ -12,6 +12,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "uireload-test";
 
+import { UIReloadConfigProvider } from "uireload";
 import { Pagination } from "uireload/components/pagination";
 
 /** Every page button, by accessible name. */
@@ -425,5 +426,17 @@ describe("Pagination: names in another language, and links", () => {
     );
     fireEvent.click(screen.getByRole("link", { name: "Page 2" }), { altKey: true });
     expect(onPageChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("Pagination: numbers of the language", () => {
+  it("writes the pages and the position as the locale does", () => {
+    render(
+      <UIReloadConfigProvider locale="ar-EG">
+        <Pagination page={2} pageCount={5} />
+      </UIReloadConfigProvider>
+    );
+    expect(screen.getByRole("button", { current: "page" })).toHaveTextContent("٣");
+    expect(screen.getByRole("status")).toHaveTextContent("٥");
   });
 });

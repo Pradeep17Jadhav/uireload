@@ -12,6 +12,7 @@ export type CarouselPart =
   | "next"
   | "controls"
   | "dots"
+  | "count"
   | "dot"
   | "play";
 
@@ -40,6 +41,13 @@ export interface CarouselOwnProps {
   arrows?: "inside" | "outside" | "none" | undefined;
   /** Shows a dot for each position. @default true */
   dots?: boolean | undefined;
+  /**
+   * What the dots look like: `dots`, `bars` that share a line, or `count`, which writes "3 of 12" in place of
+   * them, for more slides than there is room for.
+   *
+   * @default "dots"
+   */
+  indicator?: "dots" | "bars" | "count" | undefined;
   /** Space between slides, as a CSS length. @default "1rem" */
   gap?: number | string | undefined;
   /** Replaces the built-in strings, for translation. */

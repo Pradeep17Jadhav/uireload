@@ -22,7 +22,7 @@ How much a number went up or down, with a sign and a colour.
 - `lowerIsBetter` turns the colours round, for costs and errors.
 - `format` writes percent, a plain number, or money in `currency`. `formatValue` writes it in your own way, and gets the amount without its sign.
 - `sign` picks an arrow, a plus or minus, or both. One of them is always there, so the colour is never the only sign.
-- `variant="soft"` puts it on a tinted ground. `size="inherit"` takes the size of the text around it.
+- `variant` puts it in a line (`outline`), on a tinted ground (`soft`) or on a full colour (`solid`). `size="inherit"` takes the size of the text around it.
 - `StatGroup` draws one from `trend`. For the way a number went over time, use `Sparkline`.
 
 ## Examples
@@ -56,6 +56,12 @@ An arrow, a plus or minus, or both.
 `lowerIsBetter` is for costs and errors: down is green.
 
 <Canvas of={TrendValueStories.LowerIsBetter} />
+
+### Looks
+
+Text, and three kinds of label, from quiet to loud.
+
+<Canvas of={TrendValueStories.Looks} />
 
 ### Soft and sizes
 

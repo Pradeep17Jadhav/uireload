@@ -101,14 +101,23 @@
     inline-size: var(--uir-skeleton-shape-size, var(--uir-space-40));
   }
 
-  .uir-skeleton[data-variant="rounded"] {
+  .uir-skeleton:is([data-variant="rounded"], [data-variant="pill"], [data-variant="square"]) {
     /* The shape fills the root, so with no `height` the root has to state one or there is nothing to see. */
     block-size: var(--uir-skeleton-shape-size);
   }
 
-  .uir-skeleton[data-variant="rounded"] .uir-skeleton__shape {
+  .uir-skeleton:is([data-variant="rounded"], [data-variant="pill"], [data-variant="square"])
+    .uir-skeleton__shape {
     aspect-ratio: auto;
     inline-size: 100%;
+  }
+
+  .uir-skeleton[data-variant="pill"] {
+    --uir-skeleton-radius: var(--uir-radius-pill);
+  }
+
+  .uir-skeleton[data-variant="square"] {
+    --uir-skeleton-radius: 0;
   }
 
   .uir-skeleton[data-variant="circular"] {

@@ -32,6 +32,7 @@ import {
   FloatingNotch,
   useSafeId,
   cx,
+  foldText,
   isRenderable,
   useControllableState,
   useDefaultProps,
@@ -493,16 +494,14 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       typeaheadRef.current = { text, at: now };
 
       const repeated = [...text].every((letter) => letter === text[0]);
-      const needle = (repeated ? character : text).toLowerCase();
+      const needle = foldText(repeated ? character : text);
 
       // One letter moves on from where the user is. A longer prefix may still match that very option.
       const from = open ? activeIndex : selectedIndex;
       const ahead = enabledIndexes.filter((index) => (repeated ? index > from : index >= from));
       const match = [...ahead, ...enabledIndexes].find((index) => {
         const entry = flat[index] as FlatOption;
-        return announce(entry.option.label, entry.option.textValue)
-          .toLowerCase()
-          .startsWith(needle);
+        return foldText(announce(entry.option.label, entry.option.textValue)).startsWith(needle);
       });
 
       if (match === undefined) return;
@@ -823,6 +822,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       {required && !disabled && isEmpty ? (
         <input
           className="uir-select__validity"
+          form={rest.form}
           type="text"
           role="combobox"
           required
@@ -949,10 +949,25 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       */}
       {name === undefined ? null : multiple ? (
         selectedValues.map((value) => (
-          <input key={value} type="hidden" name={name} value={value} disabled={disabled} readOnly />
+          <input
+            key={value}
+            type="hidden"
+            name={name}
+            form={rest.form}
+            value={value}
+            disabled={disabled}
+            readOnly
+          />
         ))
       ) : (
-        <input type="hidden" name={name} value={selected ?? ""} disabled={disabled} readOnly />
+        <input
+          type="hidden"
+          name={name}
+          form={rest.form}
+          value={selected ?? ""}
+          disabled={disabled}
+          readOnly
+        />
       )}
 
       {hasHelper ? (

@@ -10,15 +10,33 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop        | Type                                       | Default     | Notes                                                                          |
-| ----------- | ------------------------------------------ | ----------- | ------------------------------------------------------------------------------ |
-| `size`      | `"sm" \| "md" \| "lg" \| number \| string` | `"md"`      | Diameter. A number is pixels, a string any CSS length (0.4.0).                 |
-| `variant`   | `"ring" \| "dots" \| "bars"`               | `"ring"`    | What moves. `dots` suits "someone is typing", and `bars` sound or a live feed. |
-| `thickness` | `"thin" \| "regular" \| "thick" \| number` | `"regular"` | Ring width, as a fraction of the diameter; a number is pixels (0.4.0).         |
-| `tone`      | `Tone \| "inherit"`                        | `"primary"` | `inherit` uses the surrounding text colour (0.4.0).                            |
-| `label`     | `string`                                   | —           | **Decides the accessibility role.** See below.                                 |
-| `className` | `string`                                   | —           |                                                                                |
-| `ref`       | `Ref<HTMLSpanElement>`                     | —           |                                                                                |
+| Prop        | Type                                       | Default     | Notes                                                                  |
+| ----------- | ------------------------------------------ | ----------- | ---------------------------------------------------------------------- |
+| `size`      | `"sm" \| "md" \| "lg" \| number \| string` | `"md"`      | Diameter. A number is pixels, a string any CSS length (0.4.0).         |
+| `variant`   | `SpinnerVariant`                           | `"ring"`    | What moves. See [Variants](#variants).                                 |
+| `thickness` | `"thin" \| "regular" \| "thick" \| number` | `"regular"` | Ring width, as a fraction of the diameter; a number is pixels (0.4.0). |
+| `tone`      | `Tone \| "inherit"`                        | `"primary"` | `inherit` uses the surrounding text colour (0.4.0).                    |
+| `label`     | `string`                                   | —           | **Decides the accessibility role.** See below.                         |
+| `className` | `string`                                   | —           |                                                                        |
+| `ref`       | `Ref<HTMLSpanElement>`                     | —           |                                                                        |
+
+## Variants
+
+| `variant`   | What it draws                            | Suits                                            |
+| ----------- | ---------------------------------------- | ------------------------------------------------ |
+| `ring`      | Half a ring that turns on a pale one.    | Any wait. The default.                           |
+| `comet`     | A ring with a tail that fades out.       | Any wait.                                        |
+| `dual-ring` | Two rings that turn against each other.  | Any wait, at `md` or larger.                     |
+| `segments`  | Eight strokes, lit one after the other.  | Any wait, in the style of a native indicator.    |
+| `orbit`     | A dot that goes round a pale ring.       | A quiet wait on a large, empty area.             |
+| `dots`      | Three dots.                              | "Someone is typing", or an answer being written. |
+| `bars`      | Three bars.                              | Sound, or a live feed.                           |
+| `pulse`     | A disc that grows and fades.             | Waiting for a device, a call or a location.      |
+| `ripple`    | Two rings that grow and fade.            | The same as `pulse`.                             |
+| `grid`      | Nine squares, lit from corner to corner. | Data that is being worked on.                    |
+
+All ten take `size`, `tone` and `label`. `thickness` sets the line of `ring`, `comet`, `dual-ring`,
+`segments`, `orbit` and `ripple`.
 
 ## There is no `value` prop, on purpose
 
@@ -83,7 +101,7 @@ None. A spinner is not interactive and has no tab stop. In the labelled form it 
 .uir-spinner          the root; data-size (sm | md | lg | custom), data-thickness (… | custom), data-tone, data-variant
 .uir-spinner__track   the full ring behind the arc
 .uir-spinner__arc     the turning half arc
-.uir-spinner__mark
+.uir-spinner__mark    one dot, bar, stroke, disc or square of the variants that have them
 ```
 
 Component-local tokens: `--uir-spinner-size`, `--uir-spinner-track-width`,
@@ -101,7 +119,7 @@ with it.
 - Unlabelled: `aria-hidden="true"` and no role.
 - `currentcolor` throughout, so the spinner is correct in every colour scheme and in forced colours with
   nothing extra to keep in step.
-- Under `prefers-reduced-motion` the rotation stops but the arc keeps its gap and its colour, so
+- Under `prefers-reduced-motion` nothing moves, and each variant stands still in its whole shape. The rotation stops but the arc keeps its gap and its colour, so
   something is still visibly a partial ring rather than a grey circle. A stopped ring with no gap would
   read as "nothing is happening", which is the opposite of the truth.
 
@@ -128,6 +146,7 @@ of it, so the library's own rules still apply and yours win by coming later or b
 | `root`           | `.uir-spinner`        |
 | `arc`            | `.uir-spinner__arc`   |
 | `track`          | `.uir-spinner__track` |
+| `mark`           | `.uir-spinner__mark`  |
 
 State is exposed as `data-*` attributes on these elements (see above), so style states with
 selectors such as `.my-class[data-disabled]` rather than extra props.

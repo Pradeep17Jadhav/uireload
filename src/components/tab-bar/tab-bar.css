@@ -179,8 +179,8 @@
   }
 
   .uir-tab-bar__tab[data-selected] .uir-tab-bar__badge {
-    background-color: var(--uir-primary-soft);
-    color: var(--uir-primary-on-soft);
+    background-color: var(--_accent-soft);
+    color: var(--_accent-on-soft);
   }
 
   /* ---- Tone ---------------------------------------------------------- */
@@ -192,13 +192,23 @@
    * It paints the indicator and the label only; the tab's background stays the surface, because a row
    * of coloured tab backgrounds is the failure `data-tone` is supposed to avoid.
    */
+  .uir-tab-bar__strip {
+    --uir-tab-bar-accent: var(--uir-tone);
+    --_accent-contrast: var(--uir-tone-contrast);
+    --_accent-soft: var(--uir-tone-soft);
+    --_accent-on-soft: var(--uir-tone-on-soft);
+  }
+
   .uir-tab-bar__tab[data-tone="neutral"] {
-    --uir-tab-indicator: var(--uir-primary);
+    --uir-tab-indicator: var(--uir-tab-bar-accent);
     --uir-tab-text: var(--uir-text-muted);
     --uir-tab-wash: transparent;
     --uir-tab-text-selected: var(--uir-text);
   }
   .uir-tab-bar__tab:not([data-tone="neutral"]) {
+    --_accent-contrast: var(--uir-tone-contrast);
+    --_accent-soft: var(--uir-tone-soft);
+    --_accent-on-soft: var(--uir-tone-on-soft);
     --uir-tab-indicator: var(--uir-tone);
     --uir-tab-text: var(--uir-tone-text);
     --uir-tab-wash: transparent;
@@ -385,6 +395,46 @@
     background-color: transparent;
   }
 
+  /* ---- Soft and solid --------------------------------------------------- */
+
+  /* A ground in the colour of the tab, behind the text for the same reason. */
+  .uir-tab-bar:is([data-variant="soft"], [data-variant="solid"]) .uir-tab-bar__strip {
+    border: 0;
+    isolation: isolate;
+  }
+
+  .uir-tab-bar:is([data-variant="soft"], [data-variant="solid"]) .uir-tab-bar__tab::after {
+    content: none;
+  }
+
+  .uir-tab-bar:is([data-variant="soft"], [data-variant="solid"])
+    .uir-tab-bar__tab[data-selected]::before {
+    background-color: var(--_accent-soft);
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    position: absolute;
+    z-index: -1; /* uir-allow-literal: behind the text of its own control */
+  }
+
+  .uir-tab-bar[data-variant="solid"] .uir-tab-bar__tab[data-selected]::before {
+    background-color: var(--uir-tab-indicator);
+  }
+
+  .uir-tab-bar[data-variant="soft"] .uir-tab-bar__tab[data-selected] {
+    background-color: transparent;
+    color: var(--_accent-on-soft);
+  }
+
+  .uir-tab-bar[data-variant="solid"] .uir-tab-bar__tab[data-selected] {
+    background-color: transparent;
+    color: var(--_accent-contrast);
+  }
+
+  .uir-tab-bar[data-variant="solid"] .uir-tab-bar__tab[data-selected] .uir-tab-bar__close {
+    color: inherit;
+  }
+
   .uir-tab-bar__icon {
     display: inline-flex;
     flex: none;
@@ -441,7 +491,13 @@
     padding-inline-start: var(--uir-space-8);
   }
 
-  .uir-tab-bar:is([data-variant="pill"], [data-orientation="vertical"]) .uir-tab-bar__actions {
+  .uir-tab-bar:is(
+      [data-variant="pill"],
+      [data-variant="soft"],
+      [data-variant="solid"],
+      [data-orientation="vertical"]
+    )
+    .uir-tab-bar__actions {
     border-block-end: 0;
   }
 
@@ -496,7 +552,8 @@
       forced-color-adjust: none;
     }
 
-    .uir-tab-bar__tab[data-selected] {
+    /* As specific as the rules of each look, which would leave the text in the colour of the page. */
+    .uir-tab-bar[data-variant] .uir-tab-bar__tab[data-tone][data-selected] {
       /*
        * The wash is an arbitrary tint no forced-colours theme knows, so the selected tab takes the
        * system selection pair outright — `Highlight` for the fill and `HighlightText` for the label.
@@ -508,9 +565,18 @@
       forced-color-adjust: none;
     }
 
+    .uir-tab-bar[data-variant] .uir-tab-bar__tab[data-selected]::before {
+      background-color: transparent;
+      box-shadow: none;
+    }
+
     .uir-tab-bar__tab[data-selected]::after {
       background-color: Highlight;
       forced-color-adjust: none;
+    }
+
+    .uir-tab-bar__tab[data-selected] .uir-tab-bar__close {
+      color: inherit;
     }
 
     .uir-tab-bar__tab:disabled {

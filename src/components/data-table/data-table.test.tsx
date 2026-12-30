@@ -366,3 +366,16 @@ describe("DataTable columns and more rows", () => {
     expect(screen.queryByRole("button", { name: "Load more" })).toBeNull();
   });
 });
+
+describe("DataTable: a date that is not one", () => {
+  it("leaves the cell empty", () => {
+    render(
+      <DataTable
+        label="Orders"
+        rows={[{ id: "1", at: new Date("nonsense") }]}
+        columns={[{ id: "at", header: "At", value: (row: { at: Date }) => row.at }]}
+      />
+    );
+    expect(screen.queryByText("Invalid Date")).not.toBeInTheDocument();
+  });
+});

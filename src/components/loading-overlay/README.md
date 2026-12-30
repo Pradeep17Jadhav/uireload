@@ -26,7 +26,7 @@ Covers a card, a table or the whole page while it loads, and keeps people from u
 | `fullPage`    | `boolean`                             | `false`     | Covers the whole page. The page behind it does not scroll and cannot be used.                                       |
 | `label`       | `ReactNode`                           | —           | What it says. "Loading" by default, for screen readers only.                                                        |
 | `description` | `ReactNode`                           | —           | A second line, such as how long it will take.                                                                       |
-| `indicator`   | `ReactNode`                           | `"spinner"` | What turns: `"spinner"`, `"dots"`, `"bar"`, or an element of your own.                                              |
+| `indicator`   | `ReactNode`                           | `"spinner"` | What turns: `"spinner"`, `"bar"`, a `variant` of `Spinner` such as `"comet"`, or an element of your own.            |
 | `progress`    | `number`                              | —           | How far it is, from 0 to 100.                                                                                       |
 | `backdrop`    | `"fade" \| "blur" \| "dim" \| "hide"` | `"fade"`    | What is done to the content behind it: `fade` makes it pale, `blur` out of focus, `dim` dark, and `hide` covers it. |
 | `panel`       | `boolean`                             | `false`     | Puts the indicator and the text on a small card.                                                                    |

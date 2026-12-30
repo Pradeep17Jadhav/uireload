@@ -37,13 +37,13 @@ recorded in `docs/references.md`.
 
 ### Table
 
-| Prop           | Type           | Default | Notes                                              |
-| -------------- | -------------- | ------- | -------------------------------------------------- |
-| `size`         | `"sm" \| "md"` | `"md"`  | Row density.                                       |
-| `stickyHeader` | `boolean`      | `false` | Header stays in view inside a scrolling container. |
-| `striped`      | `boolean`      | `false` | Shades alternate body rows.                        |
-| `hover`        | `boolean`      | `false` | Highlights body rows under the pointer.            |
-| `bordered`     | `boolean`      | `false` | Rules between columns too.                         |
+| Prop           | Type                   | Default | Notes                                              |
+| -------------- | ---------------------- | ------- | -------------------------------------------------- |
+| `size`         | `"sm" \| "md" \| "lg"` | `"md"`  | Row density.                                       |
+| `stickyHeader` | `boolean`              | `false` | Header stays in view inside a scrolling container. |
+| `striped`      | `boolean`              | `false` | Shades alternate body rows.                        |
+| `hover`        | `boolean`              | `false` | Highlights body rows under the pointer.            |
+| `bordered`     | `boolean`              | `false` | Rules between columns too.                         |
 
 ### TableCell
 

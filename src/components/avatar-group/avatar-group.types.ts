@@ -18,6 +18,9 @@ export interface AvatarGroupOwnProps {
   /** Size of every avatar that does not set its own. @default "md" */
   size?: AvatarSize | number | (string & {}) | undefined;
   /** Shape of every avatar that does not set its own. @default "circular" */
+  shape?: AvatarShape | undefined;
+
+  /** The older name of `shape`. @deprecated Use `shape`. */
   variant?: AvatarShape | undefined;
   /** How much each avatar covers the one before it. @default "normal" */
   overlap?: "none" | "loose" | "normal" | "tight" | undefined;

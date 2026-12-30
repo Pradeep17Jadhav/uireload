@@ -133,20 +133,50 @@
     }
   }
 
-  /* ---- Reduced motion ------------------------------------------------ */
+  /* ---- Variants of the ring ------------------------------------------- */
 
-  .uir-spinner:not([data-variant="ring"]) {
+  /* A tail that fades out behind the head: a sweep of colour, cut to a ring by the mask. */
+  .uir-spinner[data-variant="comet"] .uir-spinner__arc {
+    background-image: conic-gradient(transparent 8%, var(--uir-spinner-fill));
+    border: 0;
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--uir-spinner-track-width)),
+      currentcolor calc(100% - var(--uir-spinner-track-width) * 0.75)
+    );
+  }
+
+  /* Two arcs, one inside the other, that turn against each other. */
+  .uir-spinner[data-variant="dual-ring"] .uir-spinner__arc {
+    border-block-end-color: var(--uir-spinner-fill);
+    border-inline-end-color: transparent;
+  }
+
+  .uir-spinner[data-variant="dual-ring"] .uir-spinner__arc:nth-child(2) {
+    animation-direction: reverse;
+    animation-duration: calc(var(--uir-spinner-duration) * 1.5);
+    inset: calc(var(--uir-spinner-track-width) * 2);
+    opacity: var(--uir-opacity-50);
+  }
+
+  /* ---- Marks ----------------------------------------------------------- */
+
+  .uir-spinner[data-variant="dots"],
+  .uir-spinner[data-variant="bars"] {
     align-items: center;
     display: inline-flex;
     gap: 12%;
     justify-content: center;
   }
 
+  /* Each mark is a step behind the one before it. `--_at` is its number, from 0. */
   .uir-spinner__mark {
     animation: uir-spinner-fade var(--uir-duration-loop) var(--uir-easing) infinite;
+    animation-delay: calc(var(--uir-duration-loop) / 7 * var(--_at, 0));
     background-color: var(--uir-spinner-fill);
     block-size: 24%;
     border-radius: var(--uir-radius-pill);
+    box-sizing: border-box;
     flex: none;
     inline-size: 24%;
     opacity: var(--uir-opacity-50);
@@ -158,12 +188,67 @@
     inline-size: 18%;
   }
 
-  .uir-spinner__mark:nth-child(2) {
-    animation-delay: calc(var(--uir-duration-loop) / 7);
+  /* Eight strokes round a centre, each one paler than the next: the head goes round. */
+  .uir-spinner[data-variant="segments"] .uir-spinner__mark {
+    animation: uir-spinner-trail var(--uir-spinner-duration) linear infinite;
+    animation-delay: calc(var(--uir-spinner-duration) * (var(--_at, 0) / 8 - 1));
+    block-size: 28%;
+    inline-size: var(--uir-spinner-track-width);
+    inset-block-start: 0;
+    inset-inline-start: calc(50% - var(--uir-spinner-track-width) / 2);
+    /* uir-allow-literal: one step for each of the eight strokes */
+    opacity: calc((var(--_at, 0) + 1) / 8);
+    position: absolute;
+    rotate: calc(45deg * var(--_at, 0));
+    transform-origin: 50% calc(var(--uir-spinner-size) / 2);
   }
 
-  .uir-spinner__mark:nth-child(3) {
-    animation-delay: calc(var(--uir-duration-loop) / 3.5);
+  /* One dot that goes round a quiet track. */
+  .uir-spinner[data-variant="orbit"] .uir-spinner__track {
+    inset: calc(var(--uir-spinner-track-width) / 2);
+    border-width: calc(var(--uir-spinner-track-width) / 2);
+  }
+
+  .uir-spinner[data-variant="orbit"] .uir-spinner__mark {
+    animation: uir-spinner-rotate var(--uir-spinner-duration) linear infinite;
+    block-size: calc(var(--uir-spinner-track-width) * 1.75);
+    inline-size: calc(var(--uir-spinner-track-width) * 1.75);
+    inset-block-start: calc(var(--uir-spinner-track-width) * -0.125);
+    inset-inline-start: calc(50% - var(--uir-spinner-track-width) * 0.875);
+    opacity: 1;
+    position: absolute;
+    transform-origin: 50% calc(var(--uir-spinner-size) / 2 + var(--uir-spinner-track-width) * 0.125);
+  }
+
+  /* A disc, or two rings, that grow from the middle and fade on the way. */
+  .uir-spinner[data-variant="pulse"] .uir-spinner__mark,
+  .uir-spinner[data-variant="ripple"] .uir-spinner__mark {
+    animation: uir-spinner-spread var(--uir-duration-loop) linear infinite;
+    animation-delay: calc(var(--uir-duration-loop) / -2 * var(--_at, 0));
+    block-size: 100%;
+    inline-size: 100%;
+    inset: 0;
+    position: absolute;
+  }
+
+  .uir-spinner[data-variant="ripple"] .uir-spinner__mark {
+    background-color: transparent;
+    border: var(--uir-spinner-track-width) solid var(--uir-spinner-fill);
+    opacity: 1;
+  }
+
+  /* Nine squares, lit from one corner to the other. */
+  .uir-spinner[data-variant="grid"] {
+    display: inline-grid;
+    gap: 8%;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  }
+
+  .uir-spinner[data-variant="grid"] .uir-spinner__mark {
+    animation-delay: calc(var(--uir-duration-loop) / 7 * (var(--_at, 0) - 5));
+    block-size: auto;
+    border-radius: 15%;
+    inline-size: auto;
   }
 
   @keyframes uir-spinner-fade {
@@ -185,6 +270,31 @@
     }
   }
 
+  @keyframes uir-spinner-trail {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      /* uir-allow-literal: the end of the tail, one step of the eight */
+      opacity: 0.125;
+    }
+  }
+
+  @keyframes uir-spinner-spread {
+    from {
+      opacity: 1;
+      scale: 0;
+    }
+
+    to {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+
+  /* ---- Reduced motion ------------------------------------------------ */
+
   /*
    * The rotation stops; the ring does not.
    *
@@ -197,13 +307,20 @@
    * the outcome this rule exists to prevent.
    */
   @media (prefers-reduced-motion: reduce) {
-    .uir-spinner__mark {
+    /* The class twice, because each variant sets its own animation. */
+    .uir-spinner.uir-spinner .uir-spinner__arc,
+    .uir-spinner.uir-spinner .uir-spinner__mark {
       animation: none;
+    }
+
+    /* What stands still has to look whole. The strokes of `segments` keep their steps from pale to full. */
+    .uir-spinner:not([data-variant="segments"]) .uir-spinner__mark {
       opacity: 1;
     }
 
-    .uir-spinner__arc {
-      animation: none;
+    .uir-spinner[data-variant="pulse"] .uir-spinner__mark,
+    .uir-spinner[data-variant="ripple"] .uir-spinner__mark:nth-child(2) {
+      scale: 0.5;
     }
   }
 

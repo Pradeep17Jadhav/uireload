@@ -85,7 +85,7 @@ export const GaugeChart = forwardRef<HTMLDivElement, GaugeChartProps>(
     } = useDefaultProps("GaugeChart", inProps);
     const locale = useLocale(localeProp);
     const t = useTranslator(messages, locale);
-    const scale = fitScale([], { min, max: Math.max(max, min + Number.EPSILON), count: 5 });
+    const scale = fitScale([], { min, max, count: 5 });
     const number = numberWriter(locale, Math.max(Math.abs(min), Math.abs(max)));
     const write = (amount: number, where: "axis" | "value"): string =>
       formatValue?.(amount, where) ?? number(amount, where);

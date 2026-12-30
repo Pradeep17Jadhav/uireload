@@ -148,6 +148,8 @@ export interface DateRangeFieldOwnProps {
   disabled?: boolean | undefined;
   /** Shows the range without letting it change. @default false */
   readOnly?: boolean | undefined;
+  /** Id of the form to send the dates with, when the field is not inside it. */
+  form?: string | undefined;
   /** Submits the first date under this name, as `YYYY-MM-DD`. */
   startName?: string | undefined;
   /** Submits the second date under this name, as `YYYY-MM-DD`. */

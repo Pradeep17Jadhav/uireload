@@ -134,7 +134,7 @@ Both arrow axes are accepted regardless of `orientation` — see above.
 ## CSS contract
 
 ```
-.uir-radio-group                       the <fieldset>; data-orientation, data-size, data-tone,, data-variant, data-invalid, data-columns
+.uir-radio-group                       the <fieldset>; data-orientation, data-size, data-tone, data-variant, data-invalid, data-columns
                                         data-disabled, data-required
 .uir-radio-group__label                the real <legend>
 .uir-radio-group__options              the flex row/column of options

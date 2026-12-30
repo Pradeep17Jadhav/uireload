@@ -37,7 +37,7 @@ const meta = {
   component: TreeSelect,
   args: { label: "Department", items: departments },
   argTypes: {
-    variant: { control: "inline-radio", options: ["outline", "filled"] },
+    variant: { control: "inline-radio", options: ["outline", "soft"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     valueItems: { control: "inline-radio", options: ["top", "leaves", "all"] },
     items: { control: false },

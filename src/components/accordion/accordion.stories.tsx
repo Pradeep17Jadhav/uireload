@@ -76,7 +76,7 @@ const meta = {
     selectionMode: { control: "inline-radio", options: ["single", "multiple"] },
     allowAllClosed: { control: "boolean" },
     headingLevel: { control: "inline-radio", options: [2, 3, 4, 5, 6] },
-    variant: { control: "inline-radio", options: ["outline", "plain", "separated", "filled"] },
+    variant: { control: "inline-radio", options: ["outline", "plain", "separated", "soft"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     lazy: { control: "boolean" },
     disabled: { control: "boolean" },

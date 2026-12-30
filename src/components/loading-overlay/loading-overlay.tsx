@@ -20,8 +20,24 @@ import {
 import { Button } from "../button";
 import { Loader } from "../loader";
 import { ProgressRing } from "../progress-ring";
-import { Spinner } from "../spinner";
+import { Spinner, type SpinnerVariant } from "../spinner";
 import type { LoadingOverlayProps } from "./loading-overlay.types";
+
+const SPINNER_VARIANTS: ReadonlySet<unknown> = new Set<SpinnerVariant>([
+  "ring",
+  "comet",
+  "dual-ring",
+  "segments",
+  "orbit",
+  "dots",
+  "bars",
+  "pulse",
+  "ripple",
+  "grid",
+]);
+
+const isVariant = (indicator: ReactNode): indicator is SpinnerVariant =>
+  SPINNER_VARIANTS.has(indicator);
 
 /** `loading`, but late to start and slow to end, so that quick work does not flash. */
 function useSteady(loading: boolean, delay: number, minDuration: number): boolean {
@@ -145,7 +161,7 @@ export const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
     let turning: ReactNode;
     if (indicator === "bar") {
       turning = <Loader aria-hidden="true" value={percent} max={100} tone={tone} size={size} />;
-    } else if (percent !== undefined && (indicator === "spinner" || indicator === "dots")) {
+    } else if (percent !== undefined && (indicator === "spinner" || isVariant(indicator))) {
       turning = (
         <ProgressRing aria-hidden="true" value={percent} showValue tone={tone} size={size} />
       );
@@ -157,8 +173,15 @@ export const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
           <span />
         </span>
       );
-    } else if (indicator === "spinner") {
-      turning = <Spinner aria-hidden="true" tone={tone} size={size === "sm" ? "md" : "lg"} />;
+    } else if (indicator === "spinner" || isVariant(indicator)) {
+      turning = (
+        <Spinner
+          aria-hidden="true"
+          variant={isVariant(indicator) ? indicator : undefined}
+          tone={tone}
+          size={size === "sm" ? "md" : "lg"}
+        />
+      );
     } else {
       turning = indicator;
     }

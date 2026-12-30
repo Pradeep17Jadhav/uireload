@@ -164,7 +164,7 @@ Native `Date` and `Intl`, no date library.
 | `Badge`          | A count or a dot, alone or on a corner.                        |
 | `Divider`        | A horizontal or vertical separator, with an optional label.    |
 | `Skeleton`       | A loading placeholder.                                         |
-| `Spinner`        | An indeterminate progress indicator.                           |
+| `Spinner`        | Shows that something is busy, in ten looks.                    |
 | `Loader`         | A determinate or indeterminate progress bar.                   |
 | `ProgressRing`   | Progress with a known value, as a ring or a gauge.             |
 | `ExpandableText` | Long text cut short, with "Show more".                         |
@@ -363,6 +363,7 @@ TONES.map((tone) => <option key={tone}>{tone}</option>);
 - [Accessibility](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/accessibility.md), [right-to-left](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/rtl.md) and
   [translations](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/i18n.md).
 - [Changelog](./CHANGELOG.md), including how to update to 1.0.0.
+- [To do for 2.0.0](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/next-major.md): what the next major release will rename or change.
 
 ## Using it with AI coding agents
 

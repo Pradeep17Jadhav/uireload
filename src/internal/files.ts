@@ -23,7 +23,8 @@ const UNITS = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"] as const;
 export function formatSize(bytes: number, locale: string | undefined): string {
   let size = bytes;
   let unit = 0;
-  while (size >= 1000 && unit < UNITS.length - 1) {
+  /* From 999.5 it would be rounded to a thousand of the smaller unit. */
+  while (size >= (unit === 0 ? 1000 : 999.5) && unit < UNITS.length - 1) {
     size /= 1000;
     unit += 1;
   }

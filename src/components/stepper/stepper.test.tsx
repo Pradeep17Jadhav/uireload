@@ -639,3 +639,21 @@ describe("Stepper: what a step says", () => {
     expect(container.querySelector(".uir-stepper__marker")).toHaveAttribute("data-tone", "danger");
   });
 });
+
+describe("Stepper: empty content", () => {
+  it("draws nothing for a description or an error that is null or false", () => {
+    const { container } = render(
+      <Stepper
+        steps={[
+          { label: "One", description: null, errorText: "", icon: null },
+          { label: "Two", description: false },
+        ]}
+        active={0}
+      />
+    );
+    expect(container.querySelector(".uir-stepper__description")).toBeNull();
+    expect(container.querySelector(".uir-stepper__error")).toBeNull();
+    expect(container.querySelector(".uir-stepper__icon")).toBeNull();
+    expect(container.querySelector(".uir-stepper__number")).toHaveTextContent("1");
+  });
+});

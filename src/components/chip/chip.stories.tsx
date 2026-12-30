@@ -23,7 +23,7 @@ const meta = {
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
     },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
-    variant: { control: "inline-radio", options: ["filled", "outline", "solid", "status"] },
+    variant: { control: "inline-radio", options: ["soft", "outline", "solid", "status"] },
     disabled: { control: "boolean" },
   },
   args: {
@@ -31,7 +31,7 @@ const meta = {
     intent: "none",
     tone: "neutral",
     size: "md",
-    variant: "filled",
+    variant: "soft",
   },
 } satisfies Meta<typeof Chip>;
 

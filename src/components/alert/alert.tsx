@@ -104,7 +104,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(inPro
       aria-live={urgency}
       aria-atomic="true"
       data-tone={tone}
-      data-variant={variant}
+      data-variant={variant === "line" ? "accent" : variant}
       data-size={size === "md" ? undefined : size}
       data-banner={banner ? "" : undefined}
       data-action-placement={actionPlacement === "below" ? undefined : actionPlacement}

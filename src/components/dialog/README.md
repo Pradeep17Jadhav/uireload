@@ -137,7 +137,7 @@ had it before.
 ```
 
 State attributes: `data-size`, `data-tone`, `data-urgency`, `data-max-width`, `data-full-width`,
-`data-full-screen`, `data-padding` (only `none`), `data-scroll` (only `body`), `data-closing` (while it goes away, when it is also `aria-hidden`). `DialogContent` sets `data-dividers`.
+`data-full-screen`, `data-padding` (only `none`), `data-scroll` (only `body`), `data-closing` (while it goes away, when it is also `aria-hidden`). `DialogContent` sets `data-dividers`. The close button has `data-over-title` when no header holds it.
 
 Component-local tokens: `--uir-dialog-width-sm` / `-md` / `-lg`, `--uir-dialog-border`,
 `--uir-dialog-ring`, `--uir-dialog-footer`.

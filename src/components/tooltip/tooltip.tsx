@@ -57,6 +57,9 @@ function toOverlay(placement: TooltipPlacement): OverlayPlacement {
   }
 }
 
+/** How long after a touch a focus still counts as part of the tap, in milliseconds. */
+const TAP_FOCUS = 500;
+
 const CONTROL_SELECTOR = `${FOCUSABLE_SELECTOR},[tabindex]:not([aria-hidden="true"])`;
 
 /**
@@ -223,6 +226,12 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
 
   /** Whether the pointer is on the tooltip itself, which keeps it open when the trigger loses focus. */
   const onSurface = useRef(false);
+  /* A surface that is gone sends no `pointerleave`. */
+  useEffect(() => {
+    if (!open) onSurface.current = false;
+  }, [open]);
+  /** When a finger last touched the trigger. The focus that a tap gives comes just after it. */
+  const touchedAt = useRef(Number.NEGATIVE_INFINITY);
 
   /* ---- The control --------------------------------------------------- */
 
@@ -409,16 +418,23 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
         }, onPointerLeave)}
         onPointerDown={composeHandlers<React.PointerEvent<HTMLSpanElement>>((event) => {
           if (event.pointerType !== "touch") return;
+          touchedAt.current = Date.now();
           clearTimers();
           openTimer.current = setTimeout(() => setOpen(true), touchDelay);
         }, onPointerDown)}
         onPointerUp={composeHandlers<React.PointerEvent<HTMLSpanElement>>((event) => {
-          if (event.pointerType === "touch") hide(touchHideDelay);
+          if (event.pointerType !== "touch") return;
+          touchedAt.current = Date.now();
+          hide(touchHideDelay);
         }, onPointerUp)}
         onPointerCancel={composeHandlers<React.PointerEvent<HTMLSpanElement>>((event) => {
           if (event.pointerType === "touch") hide(touchHideDelay);
         }, onPointerCancel)}
-        onFocus={composeHandlers<React.FocusEvent<HTMLSpanElement>>(() => show(true), onFocus)}
+        onFocus={composeHandlers<React.FocusEvent<HTMLSpanElement>>(() => {
+          /* A tap on a button does what the button does. On plain text it is the only way to ask. */
+          const tapped = Date.now() - touchedAt.current < TAP_FOCUS;
+          if (control === null || !tapped) show(true);
+        }, onFocus)}
         onBlur={composeHandlers<React.FocusEvent<HTMLSpanElement>>(() => {
           if (!onSurface.current) hide();
         }, onBlur)}

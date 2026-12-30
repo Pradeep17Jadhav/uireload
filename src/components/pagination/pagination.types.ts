@@ -7,7 +7,7 @@ import type { PartClassNames } from "../../types";
  */
 
 import type { CSSProperties, HTMLAttributes, Ref } from "react";
-import type { Shape, Size } from "../../foundations";
+import type { Shape, Size, Tone } from "../../foundations";
 import type { Messages } from "../../i18n";
 
 /** Inner parts of a pagination, for `classNames`: each takes a class next to the stable `uir-pagination__<part>` one. */
@@ -74,8 +74,11 @@ export interface PaginationOwnProps {
    */
   responsive?: boolean | undefined;
 
-  /** `outline` puts a line around each button. @default "plain" */
-  variant?: "plain" | "outline" | undefined;
+  /** `outline` puts a line around each button, and `soft` a quiet ground under it. @default "plain" */
+  variant?: "plain" | "outline" | "soft" | undefined;
+
+  /** Colour of the current page. @default "primary" */
+  tone?: Tone | undefined;
 
   /** Shape of the corners. @default "rounded" */
   shape?: Shape | undefined;

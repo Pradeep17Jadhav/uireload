@@ -67,12 +67,12 @@ Other `div` attributes go to the root.
 
 ## Keyboard
 
-| Key                   | Day view                          | Month and year views |
-| --------------------- | --------------------------------- | -------------------- |
-| Arrows                | ±1 day, ±1 week (mirrored in RTL) | ±1, ±1 row of three  |
-| `Home` / `End`        | Start / end of the week           | First / last cell    |
-| `PageUp` / `PageDown` | ±1 month (`Shift`: ±1 year)       | —                    |
-| `Enter` / `Space`     | Pick                              | Pick                 |
+| Key                   | Day view                          | Month and year views          |
+| --------------------- | --------------------------------- | ----------------------------- |
+| Arrows                | ±1 day, ±1 week (mirrored in RTL) | ±1, ±1 row of three           |
+| `Home` / `End`        | Start / end of the week           | First / last cell             |
+| `PageUp` / `PageDown` | ±1 month (`Shift`: ±1 year)       | ±1 year, or one page of years |
+| `Enter` / `Space`     | Pick                              | Pick                          |
 
 The heading button switches to the year view; picking a year shows its months, and picking a
 month shows its days (or, at month granularity, picks it).

@@ -125,6 +125,42 @@ A button that empties the field and keeps the focus in it.
 
 <Canvas of={TextboxStories.Clearable} />
 
+### Full width
+
+The field fills its container.
+
+<Canvas of={TextboxStories.FullWidth} />
+
+### Width of its own
+
+Without `fullWidth` a field is as wide as its label and value need.
+
+<Canvas of={TextboxStories.IntrinsicWidth} />
+
+### Types of input
+
+The types that are text entry. Dates, colours and files have components of their own.
+
+<Canvas of={TextboxStories.InputTypes} />
+
+### Label and placeholder
+
+A placeholder is an example and goes away as you type. It does not replace the label.
+
+<Canvas of={TextboxStories.PlaceholderAndLabel} />
+
+### Density
+
+`data-uir-density` on a parent changes the space in all of its fields.
+
+<Canvas of={TextboxStories.Density} />
+
+### In a form
+
+The attributes of a native input, such as `name`, `required` and `autoComplete`.
+
+<Canvas of={TextboxStories.FormProps} />
+
 ## Props
 
 <ArgTypes of={TextboxStories} />

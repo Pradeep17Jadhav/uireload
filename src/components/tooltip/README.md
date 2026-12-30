@@ -11,26 +11,26 @@ something that does not exist.
 
 ## Props
 
-| Prop             | Type                                    | Default     | Notes                                                                                                     |
-| ---------------- | --------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
-| `label`          | `ReactNode`                             | —           | No surface without it.                                                                                    |
-| `children`       | `ReactNode`                             | —           | Wrapped in a focusable `<span>`.                                                                          |
-| `placement`      | `"top" \| "bottom" \| "start" \| "end"` | `"top"`     | Logical, not `left` / `right`.                                                                            |
-| `offset`         | `number`                                | `8`         | Pixels.                                                                                                   |
-| `delay`          | `number`                                | `400`       | Hover only.                                                                                               |
-| `hideDelay`      | `number`                                | `200`       | The grace period.                                                                                         |
-| `touchDelay`     | `number`                                | `700`       | Long-press time on touch screens.                                                                         |
-| `touchHideDelay` | `number`                                | `1500`      | How long it lingers after a touch.                                                                        |
-| `arrow`          | `boolean`                               | `true`      | The pointer triangle; follows the trigger when shifted.                                                   |
-| `tone`           | `Tone`                                  | `"neutral"` | Colour of the tooltip.                                                                                    |
-| `variant`        | `"solid" \| "plain"`                    | `"solid"`   | `plain` is the surface of the page with an edge, for longer text and for content with colours of its own. |
-| `maxWidth`       | `number \| string`                      | —           | Widest it gets before the text goes to a second line. A number is pixels.                                 |
-| `open`           | `boolean`                               | `false`     | Controlled.                                                                                               |
-| `onOpenChange`   | `(open: boolean) => void`               | —           |                                                                                                           |
-| `describe`       | `"tooltip" \| "label"`                  | `"tooltip"` | `aria-describedby` vs `aria-label`.                                                                       |
-| `className`      | `string`                                | —           | Merged onto the **trigger**.                                                                              |
-| `style`          | `CSSProperties`                         | —           | Merged onto the **trigger**.                                                                              |
-| `ref`            | `Ref<HTMLSpanElement>`                  | —           | The **trigger**.                                                                                          |
+| Prop             | Type                                    | Default     | Notes                                                                                                                                                      |
+| ---------------- | --------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`          | `ReactNode`                             | —           | No surface without it.                                                                                                                                     |
+| `children`       | `ReactNode`                             | —           | Wrapped in a focusable `<span>`.                                                                                                                           |
+| `placement`      | `"top" \| "bottom" \| "start" \| "end"` | `"top"`     | Logical, not `left` / `right`.                                                                                                                             |
+| `offset`         | `number`                                | `8`         | Pixels.                                                                                                                                                    |
+| `delay`          | `number`                                | `400`       | Hover only.                                                                                                                                                |
+| `hideDelay`      | `number`                                | `200`       | The grace period.                                                                                                                                          |
+| `touchDelay`     | `number`                                | `700`       | Long-press time on touch screens.                                                                                                                          |
+| `touchHideDelay` | `number`                                | `1500`      | How long it lingers after a touch.                                                                                                                         |
+| `arrow`          | `boolean`                               | `true`      | The pointer triangle; follows the trigger when shifted.                                                                                                    |
+| `tone`           | `Tone`                                  | `"neutral"` | Colour of the tooltip.                                                                                                                                     |
+| `variant`        | `"solid" \| "soft" \| "plain"`          | `"solid"`   | `plain` is the surface of the page with an edge, for longer text and for content with colours of its own. `soft` is a pale ground in the colour of `tone`. |
+| `maxWidth`       | `number \| string`                      | —           | Widest it gets before the text goes to a second line. A number is pixels.                                                                                  |
+| `open`           | `boolean`                               | `false`     | Controlled.                                                                                                                                                |
+| `onOpenChange`   | `(open: boolean) => void`               | —           |                                                                                                                                                            |
+| `describe`       | `"tooltip" \| "label"`                  | `"tooltip"` | `aria-describedby` vs `aria-label`.                                                                                                                        |
+| `className`      | `string`                                | —           | Merged onto the **trigger**.                                                                                                                               |
+| `style`          | `CSSProperties`                         | —           | Merged onto the **trigger**.                                                                                                                               |
+| `ref`            | `Ref<HTMLSpanElement>`                  | —           | The **trigger**.                                                                                                                                           |
 
 ## A delay, a grace period, and a difference between hover and focus
 

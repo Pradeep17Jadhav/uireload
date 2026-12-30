@@ -20,7 +20,12 @@ export interface LoadingOverlayOwnProps {
   label?: ReactNode | undefined;
   /** A second line, such as how long it will take. */
   description?: ReactNode | undefined;
-  /** What turns: `"spinner"`, `"dots"`, `"bar"`, or an element of your own. @default "spinner" */
+  /**
+   * What turns: `"spinner"`, `"bar"` for a line along the top, any `variant` of `Spinner` such as `"comet"`, or
+   * an element of your own.
+   *
+   * @default "spinner"
+   */
   indicator?: ReactNode | undefined;
   /** How far it is, from 0 to 100. */
   progress?: number | undefined;

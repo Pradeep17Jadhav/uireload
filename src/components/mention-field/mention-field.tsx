@@ -369,7 +369,7 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
         style={{ ...slotProps?.root?.style, ...style }}
         data-size={size}
         data-tone={tone}
-        data-variant={variant}
+        data-variant={variant === "soft" ? "filled" : variant}
         data-invalid={invalid ? "" : undefined}
         data-status={status}
         data-disabled={disabled ? "" : undefined}

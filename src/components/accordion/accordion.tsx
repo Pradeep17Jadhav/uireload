@@ -202,7 +202,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
         style={style}
         data-selection-mode={selectionMode}
         data-size={size}
-        data-variant={variant}
+        data-variant={variant === "soft" ? "filled" : variant}
         data-indicator={indicator === "chevron" ? undefined : indicator}
         data-indicator-position={indicatorPosition === "end" ? undefined : indicatorPosition}
         onClick={(event) => {

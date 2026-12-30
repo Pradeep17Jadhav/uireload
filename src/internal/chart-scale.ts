@@ -65,9 +65,12 @@ export function fitScale(
     if (min === undefined && max === undefined && !zero) low -= room;
   }
 
+  /* Two ends that were both given can be the same number, and a scale needs a length. */
+  if (low >= high) high = low + (Math.abs(low) / 2 || 1);
+
   const step = roundStep(high - low, count);
   const start = min ?? clean(Math.floor(clean(low / step)) * step);
-  const end = max ?? clean(Math.ceil(clean(high / step)) * step);
+  const end = max === undefined ? clean(Math.ceil(clean(high / step)) * step) : high;
   const ticks: number[] = [];
   for (let index = Math.ceil(clean(start / step)); ; index += 1) {
     const tick = clean(index * step);

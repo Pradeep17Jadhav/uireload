@@ -23,8 +23,8 @@ export interface TrendValueOwnProps {
   lowerIsBetter?: boolean | undefined;
   /** A colour of its own. Green for the good way and red for the other by default. */
   tone?: Tone | undefined;
-  /** `soft` puts it on a tinted ground. @default "text" */
-  variant?: "text" | "soft" | undefined;
+  /** `soft` puts it on a tinted ground, `solid` on a full colour, and `outline` in a line. @default "text" */
+  variant?: "text" | "soft" | "solid" | "outline" | undefined;
   /** Size of the text. `inherit` takes that of the text around it. @default "md" */
   size?: Size | "inherit" | undefined;
   /** After the value, in a quiet colour, such as "since May". */

@@ -33,7 +33,7 @@ const meta = {
   argTypes: {
     expandOn: { control: "inline-radio", options: ["click", "hover"] },
     display: { control: "inline-radio", options: ["path", "last"] },
-    variant: { control: "inline-radio", options: ["outline", "filled"] },
+    variant: { control: "inline-radio", options: ["outline", "soft"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     options: { control: false },
   },

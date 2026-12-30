@@ -67,6 +67,17 @@ export const Peek: Story = { args: { slidesPerView: 1.2, arrows: "none" } };
 /** Moves on by itself, with a button to stop it. It also waits for a pointer or focus. */
 export const AutoPlay: Story = { args: { autoPlay: 4000, loop: true } };
 
+/** `indicator` draws the positions as dots, as bars that share a line, or as words for a long row of slides. */
+export const Indicators: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "var(--uir-space-xl)" }}>
+      {(["dots", "bars", "count"] as const).map((indicator) => (
+        <Carousel key={indicator} {...args} label={indicator} indicator={indicator} />
+      ))}
+    </div>
+  ),
+};
+
 /** Right to left in the high contrast scheme. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

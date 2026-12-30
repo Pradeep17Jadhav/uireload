@@ -112,6 +112,18 @@ An `icon` in place of the number, in three sizes.
 
 <Canvas of={StepperStories.IconsAndSizes} />
 
+### Tones
+
+`tone` colours the steps that are done and the current one. A step with a `tone` of its own keeps it.
+
+<Canvas of={StepperStories.Tones} />
+
+### Labels below the markers
+
+For many short steps in a narrow place.
+
+<Canvas of={StepperStories.LabelBelowMarker} />
+
 ## Props
 
 <ArgTypes of={StepperStories} />
@@ -176,7 +188,7 @@ Component tokens can be set on any ancestor or on one stepper:
 
 The strip is a grid with one equal column per step, which keeps every connector the same length. `vertical` reuses the same grid with row flow, so the markup is identical in both orientations. The connector is a `::before` on every item except the first, positioned with logical inset properties so it mirrors in right-to-left layouts. Labels use `text-wrap: balance` rather than truncation.
 
-More state: `data-variant`, `data-size`.
+More state: `data-variant`, `data-size` and `data-tone` on the root.
 
 `.uir-stepper__icon` is stable too.
 

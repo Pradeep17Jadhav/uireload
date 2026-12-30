@@ -46,12 +46,15 @@ export function useZoomPan({
   image,
   maxZoom,
   wheel,
+  pinch,
   onSwipe,
 }: {
   stage: RefObject<HTMLElement | null>;
   image: RefObject<HTMLElement | null>;
   maxZoom: number;
   wheel: boolean;
+  /** Whether two fingers zoom. */
+  pinch: boolean;
   /** A quick drag to the side while it is not zoomed: 1 to the right, -1 to the left. */
   onSwipe: (side: 1 | -1) => void;
 }) {
@@ -154,6 +157,7 @@ export function useZoomPan({
       const from = middle(before);
       const to = middle(after);
       if (after.length > 1) {
+        if (!pinch) return;
         const share = spread(before) === 0 ? 1 : spread(after) / spread(before);
         zoomTo((zoom) => zoom * share, to);
         return;

@@ -32,7 +32,7 @@ import { useFormReset } from "./use-form-reset";
 import { useInvalidText } from "./use-invalid-text";
 
 export type PickerFieldPart =
-  "root" | "label" | "control" | "input" | "button" | "helper" | "popup" | "time";
+  "root" | "label" | "control" | "input" | "button" | "clear" | "helper" | "popup" | "time";
 
 /** What a component hands to its `Popover`. */
 export interface PickerSurfaceProps {
@@ -67,6 +67,7 @@ export interface PickerFieldProps extends Omit<
   status: FieldStatus | undefined;
   size: Size;
   fullWidth: boolean;
+  clearable: boolean;
   classNames: PartClassNames<PickerFieldPart> | undefined;
   slotProps: PartSlotProps<PickerFieldPart> | undefined;
   buttonLabel: string;
@@ -99,6 +100,7 @@ export function PickerField({
   status: statusProp,
   size,
   fullWidth,
+  clearable,
   classNames,
   slotProps,
   buttonLabel,
@@ -282,6 +284,21 @@ export function PickerField({
           }}
           onKeyDown={handleKeyDown}
         />
+        {clearable && value !== null && !disabled && !readOnly ? (
+          <button
+            {...partProps("clear", `${base}__button`, classNames, slotProps)}
+            type="button"
+            aria-label={t("combobox.clear")}
+            onClick={() => {
+              report(null);
+              setDraft(null);
+              setBadText(false, "");
+              fieldRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            {glyph("close")}
+          </button>
+        ) : null}
         <button
           {...partProps("button", `${base}__button`, classNames, slotProps)}
           ref={buttonRef}
@@ -308,7 +325,7 @@ export function PickerField({
       ) : null}
 
       {name === undefined ? null : (
-        <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />
+        <input type="hidden" name={name} form={rest.form} value={value ?? ""} disabled={disabled} />
       )}
 
       {surface({

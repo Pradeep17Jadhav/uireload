@@ -23,7 +23,7 @@ const meta = {
   argTypes: {
     children: { control: false },
     size: { control: "inline-radio", options: ["xs", "sm", "md", "lg", "xl"] },
-    variant: { control: "inline-radio", options: ["circular", "rounded"] },
+    shape: { control: "inline-radio", options: ["circular", "rounded", "square"] },
     overlap: { control: "inline-radio", options: ["none", "loose", "normal", "tight"] },
     stacking: { control: "inline-radio", options: ["first", "last"] },
   },
@@ -56,7 +56,7 @@ export const Sizes: Story = {
 export const ShapesAndOverlap: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
-      <AvatarGroup {...args} variant="rounded" label="Rounded" />
+      <AvatarGroup {...args} shape="rounded" label="Rounded" />
       <AvatarGroup {...args} overlap="tight" stacking="first" label="Tight, first on top" />
       <AvatarGroup {...args} overlap="none" label="Side by side" />
     </div>

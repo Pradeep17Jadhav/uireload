@@ -48,7 +48,8 @@ By default every panel stays mounted and unselected panels carry `hidden`. Set `
 An item without a `panel` renders as a tab only and gets no `aria-controls`. In that case, render your own panel with `role="tabpanel"`, `aria-labelledby` pointing at the tab's `id` and `tabIndex={0}`.
 
 - `orientation` is `horizontal` (the default) or `vertical`, and also selects the arrow-key axis.
-- `variant` is `underline` (the default), for the sections of a page, or `pill`, for switching a small area such as a card. `pill` has no line, so `indicatorPosition` does nothing on it.
+- `variant` is `underline` (the default), for the sections of a page, or `pill`, for switching a small area such as a card. `soft` tints the selected tab and `solid` fills it, with no line under the strip. `indicatorPosition` has an effect on `underline` alone.
+- `tone` colours the selected tab. A `tone` on one item wins over it.
 - `size` is `sm`, `md` or `lg`. `fullWidth` shares the width between the tabs.
 - `indicatorPosition` is `auto` (the default), `block-end`, `block-start` or `inline-end`. `auto` places the indicator on `block-end` for a horizontal bar and `inline-end` for a vertical one.
 - `scrollable` defaults to `true`, so a strip that overflows scrolls rather than wrapping or clipping tabs.
@@ -87,6 +88,12 @@ The arrow keys only move the focus, and Enter opens the tab. This is the default
 `orientation="vertical"` stacks the tabs, for a settings page. Here the arrow keys open each tab as they reach it.
 
 <Canvas of={TabBarStories.Vertical} />
+
+### Tone of the bar
+
+`tone` on the bar colours the selected tab, in every look.
+
+<Canvas of={TabBarStories.BarTone} />
 
 ### Per-tab tones
 
@@ -141,6 +148,18 @@ An `icon` before each label, in all three looks.
 Tabs that can be closed, with the cross or the Delete key, and a button that opens another.
 
 <Canvas of={TabBarStories.OpenFiles} />
+
+### Select with the arrow keys
+
+`activation` sets whether an arrow key selects a tab, or only moves to it.
+
+<Canvas of={TabBarStories.AutomaticActivation} />
+
+### Controlled
+
+With `value` and `onValueChange` the address of the page can hold the selected tab.
+
+<Canvas of={TabBarStories.Controlled} />
 
 ## Props
 

@@ -13,26 +13,26 @@ How much a number went up or down, with a sign and a colour.
 - `lowerIsBetter` turns the colours round, for costs and errors.
 - `format` writes percent, a plain number, or money in `currency`. `formatValue` writes it in your own way, and gets the amount without its sign.
 - `sign` picks an arrow, a plus or minus, or both. One of them is always there, so the colour is never the only sign.
-- `variant="soft"` puts it on a tinted ground. `size="inherit"` takes the size of the text around it.
+- `variant` puts it in a line (`outline`), on a tinted ground (`soft`) or on a full colour (`solid`). `size="inherit"` takes the size of the text around it.
 - `StatGroup` draws one from `trend`. For the way a number went over time, use `Sparkline`.
 
 ## Props
 
-| Prop            | Type                                  | Default     | Notes                                                                              |
-| --------------- | ------------------------------------- | ----------- | ---------------------------------------------------------------------------------- |
-| `value`         | `number \| null`                      | —           | How much it changed. More than 0 is up, less is down. `null` when it is not known. |
-| `format`        | `"number" \| "percent" \| "currency"` | `"percent"` | `percent` writes 4.2 as "4.2%", and `currency` needs a `currency`.                 |
-| `currency`      | `string`                              | —           | The currency code, such as `"EUR"`.                                                |
-| `decimals`      | `number`                              | `2`         | Digits after the decimal point, at most.                                           |
-| `formatValue`   | `((amount: number) => string)`        | —           | Writes the amount in your own way. It gets the value without its sign.             |
-| `sign`          | `"arrow" \| "symbol" \| "both"`       | `"arrow"`   | What shows the direction besides the colour: an arrow, a plus or minus, or both.   |
-| `lowerIsBetter` | `boolean`                             | `false`     | Down is the good way, as for costs or errors.                                      |
-| `tone`          | `Tone`                                | —           | A colour of its own. Green for the good way and red for the other by default.      |
-| `variant`       | `"text" \| "soft"`                    | `"text"`    | `soft` puts it on a tinted ground.                                                 |
-| `size`          | `Size \| "inherit"`                   | `"md"`      | Size of the text. `inherit` takes that of the text around it.                      |
-| `caption`       | `ReactNode`                           | —           | After the value, in a quiet colour, such as "since May".                           |
-| `locale`        | `string`                              | —           | Locale for writing numbers. The browser's by default.                              |
-| `messages`      | `Messages`                            | —           | Replaces the built-in strings, for translation.                                    |
+| Prop            | Type                                       | Default     | Notes                                                                                 |
+| --------------- | ------------------------------------------ | ----------- | ------------------------------------------------------------------------------------- |
+| `value`         | `number \| null`                           | —           | How much it changed. More than 0 is up, less is down. `null` when it is not known.    |
+| `format`        | `"number" \| "percent" \| "currency"`      | `"percent"` | `percent` writes 4.2 as "4.2%", and `currency` needs a `currency`.                    |
+| `currency`      | `string`                                   | —           | The currency code, such as `"EUR"`.                                                   |
+| `decimals`      | `number`                                   | `2`         | Digits after the decimal point, at most.                                              |
+| `formatValue`   | `((amount: number) => string)`             | —           | Writes the amount in your own way. It gets the value without its sign.                |
+| `sign`          | `"arrow" \| "symbol" \| "both"`            | `"arrow"`   | What shows the direction besides the colour: an arrow, a plus or minus, or both.      |
+| `lowerIsBetter` | `boolean`                                  | `false`     | Down is the good way, as for costs or errors.                                         |
+| `tone`          | `Tone`                                     | —           | A colour of its own. Green for the good way and red for the other by default.         |
+| `variant`       | `"text" \| "soft" \| "solid" \| "outline"` | `"text"`    | `soft` puts it on a tinted ground, `solid` on a full colour, and `outline` in a line. |
+| `size`          | `Size \| "inherit"`                        | `"md"`      | Size of the text. `inherit` takes that of the text around it.                         |
+| `caption`       | `ReactNode`                                | —           | After the value, in a quiet colour, such as "since May".                              |
+| `locale`        | `string`                                   | —           | Locale for writing numbers. The browser's by default.                                 |
+| `messages`      | `Messages`                                 | —           | Replaces the built-in strings, for translation.                                       |
 
 `className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
 

@@ -22,7 +22,7 @@ Other behaviour to plan for:
 
 - `allowAllClosed={false}` keeps the open header focusable with `aria-disabled` and ignores activation, rather than making it inert. Other disabled items render with the native `disabled` attribute and leave the tab sequence.
 - `headingLevel` (default `3`) sets the heading element; `1` is not offered.
-- `variant` is `"outline"` (default) or `"plain"`, and `size` is `"sm"`, `"md"` (default) or `"lg"`.
+- `variant` is `"outline"` (default), `"plain"`, `"separated"` or `"soft"`, and `size` is `"sm"`, `"md"` (default) or `"lg"`.
 - Collapsed panels carry the `hidden` attribute, so their content leaves both the tab sequence and the accessibility tree. There is no height animation; only the chevron rotates.
 - `lazy` mounts a panel's `children` the first time it is opened and keeps them mounted afterwards, so reopening is cheap.
 - Each panel is a `role="region"` landmark. For long lists of simultaneously expandable panels (more than about six), consider whether that many landmarks helps or hinders navigation.
@@ -95,6 +95,12 @@ Four looks. `separated` gives each item its own card, `filled` a quiet backgroun
 An icon and a second line in the button, something of its own beside it, and a plus in place of the arrow.
 
 <Canvas of={AccordionStories.IconsAndActions} />
+
+### Many items
+
+Each panel is a landmark with the name of its header. Above about six items, think about splitting the list, because a screen reader lists every landmark.
+
+<Canvas of={AccordionStories.ManyItems} />
 
 ## Props
 

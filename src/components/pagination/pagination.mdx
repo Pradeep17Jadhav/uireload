@@ -112,6 +112,30 @@ Only the position between the arrows, for a phone.
 
 <Canvas of={PaginationStories.Compact} />
 
+### Tones
+
+`tone` colours the current page.
+
+<Canvas of={PaginationStories.Tones} />
+
+### More pages around the current one
+
+`siblingCount` sets how many pages show on each side of the current page.
+
+<Canvas of={PaginationStories.ThreeSiblings} />
+
+### Few pages
+
+A short collection shows every page, with nothing left out.
+
+<Canvas of={PaginationStories.ShortCollection} />
+
+### Sizes
+
+Every target is large enough to press, also at `sm`.
+
+<Canvas of={PaginationStories.Sizes} />
+
 ## Props
 
 <ArgTypes of={PaginationStories} />
@@ -135,7 +159,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `page` — `.uir-pagination__page` — a page number button; carries `data-current`.
 - `status` — `.uir-pagination__status` — the visually hidden live region.
 
-State is exposed as `data-current`, `data-direction`, `data-disabled`, `data-fit`, `data-shape`, `data-size`, `data-variant`.
+State is exposed as `data-current`, `data-direction`, `data-disabled`, `data-fit`, `data-shape`, `data-size`, `data-tone`, `data-variant`.
 
 ```
 .uir-pagination           the <nav>; data-size, data-disabled

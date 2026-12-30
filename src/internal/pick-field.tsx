@@ -29,6 +29,7 @@ import { glyph } from "./glyphs";
 import { isRenderable } from "./renderable";
 import { partProps } from "./slots";
 import type { Translate } from "./translate";
+import { foldText } from "./fold-text";
 import { useFormReset } from "./use-form-reset";
 import { useNodeRef } from "./use-node-ref";
 
@@ -102,8 +103,8 @@ export interface PickFieldOwnProps<Part extends string> {
   defaultOpen?: boolean | undefined;
   /** Called with the new state when it opens or closes. */
   onOpenChange?: ((open: boolean) => void) | undefined;
-  /** `filled` has a ground in place of a border. @default "outline" */
-  variant?: "outline" | "filled" | undefined;
+  /** `soft` has a ground in place of a border. `filled` is its older name. @default "outline" */
+  variant?: "outline" | "soft" | "filled" | undefined;
   /** Colour, by meaning. @default "primary" */
   tone?: Tone | undefined;
   /** Size of the component. @default "md" */
@@ -305,7 +306,7 @@ export function PickField({
       style={{ ...slotProps?.root?.style, ...style }}
       data-size={size}
       data-tone={tone}
-      data-variant={variant}
+      data-variant={variant === "soft" ? "filled" : variant}
       data-open={open ? "" : undefined}
       data-invalid={invalid ? "" : undefined}
       data-status={status}
@@ -335,6 +336,7 @@ export function PickField({
         {required && !disabled && isEmpty ? (
           <input
             className={`${base}__validity`}
+            form={rest.form}
             type="text"
             required
             value=""
@@ -450,7 +452,13 @@ export function PickField({
       {name === undefined || disabled
         ? null
         : values.map((value, at) => (
-            <input key={`${at}-${value}`} type="hidden" name={name} value={value} />
+            <input
+              key={`${at}-${value}`}
+              type="hidden"
+              name={name}
+              form={rest.form}
+              value={value}
+            />
           ))}
       {surface({
         ...partProps("popup", `${base}__popup`, classNames, slotProps),
@@ -514,11 +522,6 @@ export function PickField({
       })}
     </div>
   );
-}
-
-/** Text for comparing: without case or accents, so "creme" finds "Crème". */
-export function foldText(text: string): string {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
 /** A text with what was searched for marked in it. */

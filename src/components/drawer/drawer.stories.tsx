@@ -23,14 +23,14 @@ const meta = {
       options: ["inline-start", "inline-end", "block-start", "block-end"],
     },
     modal: { control: "boolean" },
-    showClose: { control: "boolean" },
-    dismissOnBackdropClick: { control: "boolean" },
+    showCloseButton: { control: "boolean" },
+    closeOnBackdropPress: { control: "boolean" },
   },
   args: {
     placement: "inline-start",
     modal: false,
-    showClose: true,
-    dismissOnBackdropClick: true,
+    showCloseButton: true,
+    closeOnBackdropPress: true,
     title: "Navigation",
   },
 } satisfies Meta<typeof Drawer>;
@@ -188,7 +188,7 @@ export const BottomSheet: Story = {
 
 /** No close control, for a drawer the user dismisses some other way — Escape, or a selection. */
 export const NoCloseControl: Story = {
-  args: { showClose: false, title: "Pick a workspace" },
+  args: { showCloseButton: false, title: "Pick a workspace" },
   render: (args) => (
     <Drawer {...args} open>
       <ul style={{ display: "grid", gap: "0.5rem", listStyle: "none", margin: 0, padding: 0 }}>
@@ -206,7 +206,7 @@ export const NoCloseControl: Story = {
 
 /** A named drawer with no title, using `aria-label` on the root instead. */
 export const LabelledWithoutTitle: Story = {
-  args: { showClose: false, title: undefined },
+  args: { showCloseButton: false, title: undefined },
   render: (args) => (
     <Drawer {...args} aria-label="Filters" open size="20rem">
       <Text>No title, so the name comes from the root props.</Text>

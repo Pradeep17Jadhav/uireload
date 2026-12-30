@@ -77,3 +77,24 @@ describe("Collapse", () => {
     expect(root.style.getPropertyValue("--uir-collapse-min")).toBe("40px");
   });
 });
+
+describe("Collapse: without a transition", () => {
+  it("still says when it is done, as with reduced motion", async () => {
+    const onDone = vi.fn();
+    const { rerender } = render(
+      <Collapse in={false} onTransitionDone={onDone}>
+        Details
+      </Collapse>
+    );
+    await act(async () => Promise.resolve());
+    expect(onDone).not.toHaveBeenCalled();
+    rerender(
+      <Collapse in onTransitionDone={onDone}>
+        Details
+      </Collapse>
+    );
+    await act(async () => Promise.resolve());
+    expect(onDone).toHaveBeenCalledTimes(1);
+    expect(onDone).toHaveBeenCalledWith(true);
+  });
+});

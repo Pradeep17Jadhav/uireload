@@ -6,7 +6,7 @@ import type { PartClassNames } from "../../types";
  * non-obvious choice — is recorded in `docs/references.md`, which is not published.
  */
 
-import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode, Ref, RefObject } from "react";
 import type { Messages } from "../../i18n";
 
 /** Inner parts of a drawer, for `classNames`: each takes a class next to the stable `uir-drawer__<part>` one. */
@@ -118,13 +118,15 @@ export interface DrawerOwnProps {
    *
    * @default true
    */
+  showCloseButton?: boolean | undefined;
+
+  /** The older name of `showCloseButton`. @deprecated Use `showCloseButton`. */
   showClose?: boolean | undefined;
 
-  /**
-   * Announced name for the dismiss control.
-   *
-   * @default "Close"
-   */
+  /** Accessible name for the close button, from the i18n catalog by default. */
+  closeButtonLabel?: string | undefined;
+
+  /** The older name of `closeButtonLabel`. @deprecated Use `closeButtonLabel`. */
   closeLabel?: string | undefined;
 
   /** Content pinned to the block-start edge, above the body. */
@@ -134,14 +136,32 @@ export interface DrawerOwnProps {
   footer?: ReactNode | undefined;
 
   /**
-   * Whether clicking the backdrop dismisses.
+   * Whether pressing the backdrop closes the drawer.
    *
-   * Only when `modal`. A non-modal drawer has no backdrop to click, so the prop is inert without one —
-   * and inert props are recorded rather than silently accepted.
+   * Only when `modal`. A non-modal drawer has no backdrop to press.
    *
    * @default true
    */
+  closeOnBackdropPress?: boolean | undefined;
+
+  /** The older name of `closeOnBackdropPress`. @deprecated Use `closeOnBackdropPress`. */
   dismissOnBackdropClick?: boolean | undefined;
+
+  /**
+   * Whether Escape closes the drawer. Turn it off only while closing would lose work, and leave another way
+   * out that a keyboard can reach.
+   *
+   * @default true
+   */
+  closeOnEscape?: boolean | undefined;
+
+  /**
+   * Whether focus goes back to where it was when the drawer closes. Turn it off when closing takes the
+   * person somewhere else on the page.
+   *
+   * @default true
+   */
+  restoreFocus?: boolean | undefined;
 
   /** Not actionable as a whole. @default false */
   disabled?: boolean | undefined;
@@ -151,11 +171,11 @@ export interface DrawerOwnProps {
    *
    * `first` is the first focusable thing inside, or the drawer itself if there is none — a drawer
    * whose first focusable element is the close control is correct, and one that focuses the backdrop
-   * is not.
+   * is not. `container` is the drawer itself, `none` leaves focus where it is, and a ref names one element.
    *
    * @default "first"
    */
-  initialFocus?: "first" | "container" | "none" | undefined;
+  initialFocus?: "first" | "container" | "none" | RefObject<HTMLElement | null> | undefined;
 
   /** Merged onto the panel, never onto the backdrop. */
   className?: string | undefined;

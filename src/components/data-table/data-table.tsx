@@ -101,7 +101,9 @@ const ROW_HEIGHT = { sm: 37, md: 45 };
 
 function asText(value: DataTableValue, locale: string | undefined): string {
   if (typeof value === "number") return numberFormat(locale).format(value);
-  if (value instanceof Date) return value.toLocaleDateString(locale);
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? "" : value.toLocaleDateString(locale);
+  }
   if (typeof value === "boolean") return String(value);
   return value ?? "";
 }

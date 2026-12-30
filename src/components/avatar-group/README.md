@@ -15,7 +15,7 @@ A row of overlapping avatars that ends in "+3".
 
 - `max` is how many avatars are drawn. The rest are counted at the end.
 - `total` is for a long list of which only the first few were loaded: the count is worked out from it.
-- `size` and `variant` reach every avatar that does not set its own.
+- `size` and `shape` reach every avatar that does not set its own.
 - `onMoreClick` makes the count a button, for a dialog or a popover with everyone in it.
 - `renderMore` draws the count your own way.
 - When the names have to be read, use a `List`.
@@ -29,7 +29,7 @@ A row of overlapping avatars that ends in "+3".
 | `max`         | `number`                                   | —            | The most avatars to draw. The rest are counted in a "+3" at the end. All of them when left out. |
 | `total`       | `number`                                   | —            | How many people there are, when `children` holds only the first of them.                        |
 | `size`        | `AvatarSize \| number \| (string & {})`    | `"md"`       | Size of every avatar that does not set its own.                                                 |
-| `variant`     | `AvatarShape`                              | `"circular"` | Shape of every avatar that does not set its own.                                                |
+| `shape`       | `AvatarShape`                              | `"circular"` | Shape of every avatar that does not set its own. `variant` is its older name, and still works.  |
 | `overlap`     | `"none" \| "loose" \| "normal" \| "tight"` | `"normal"`   | How much each avatar covers the one before it.                                                  |
 | `stacking`    | `"first" \| "last"`                        | `"last"`     | Which avatar lies on top where two meet.                                                        |
 | `onMoreClick` | `(() => void)`                             | —            | Makes the "+3" a button, for showing everyone.                                                  |

@@ -23,7 +23,7 @@
  */
 
 import { forwardRef, type CSSProperties } from "react";
-import { cx, useDefaultProps, useTranslator } from "../../internal";
+import { cx, useDefaultProps, useTranslator, formatPercent, useLocale } from "../../internal";
 
 import type { LoaderProps } from "./loader.types";
 
@@ -63,6 +63,7 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
     ...rest
   } = useDefaultProps("Loader", inProps);
   const t = useTranslator(messages);
+  const locale = useLocale(undefined);
   const determinate = value !== undefined;
 
   /*
@@ -126,7 +127,7 @@ export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(in
 
       {(showValue || valueLabel !== undefined) && (
         <span className={cx("uir-loader__value", classNames?.["value"])}>
-          {valueLabel ?? (determinate ? `${Math.round(percent)}%` : null)}
+          {valueLabel ?? (determinate ? formatPercent(percent, locale) : null)}
         </span>
       )}
 

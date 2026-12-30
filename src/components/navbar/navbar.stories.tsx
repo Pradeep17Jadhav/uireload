@@ -354,3 +354,15 @@ export const VerticalSubmenus: Story = {
     </div>
   ),
 };
+
+/** `variant` marks the current link with a line, a tint or a full colour, and `tone` sets the colour. */
+export const Looks: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "var(--uir-space)" }}>
+      {(["line", "soft", "solid"] as const).map((variant) => (
+        <Navbar key={variant} {...args} label={variant} variant={variant} current="reports" />
+      ))}
+      <Navbar {...args} label="success" variant="soft" tone="success" current="reports" />
+    </div>
+  ),
+};

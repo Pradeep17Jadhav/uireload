@@ -8,7 +8,7 @@
  */
 
 import { useState } from "react";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -1057,5 +1057,32 @@ describe("Textbox: outlined notch", () => {
     expect(container.querySelector(".uir-floating-notch")).toBeNull();
     const bare = render(<Textbox variant="outline" />);
     expect(bare.container.querySelector(".uir-floating-notch")).toBeNull();
+  });
+});
+
+describe("Textbox: a height that fits the text", () => {
+  it("is measured again when the width changes, or when it is shown for the first time", () => {
+    const observed: { node: Element; run: () => void }[] = [];
+    const Before = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class {
+      constructor(private readonly run: () => void) {}
+      observe(node: Element): void {
+        observed.push({ node, run: this.run });
+      }
+      unobserve(): void {}
+      disconnect(): void {}
+    } as unknown as typeof ResizeObserver;
+    try {
+      render(<Textbox label="Notes" multiline minRows={1} defaultValue={"one two three"} />);
+      const area = screen.getByRole<HTMLTextAreaElement>("textbox");
+      Object.defineProperty(area, "scrollHeight", { value: 120, configurable: true });
+      Object.defineProperty(area, "clientWidth", { value: 80, configurable: true });
+      const mine = observed.filter(({ node }) => node === area);
+      expect(mine).toHaveLength(1);
+      act(() => mine[0]?.run());
+      expect(area.style.height).toBe("120px");
+    } finally {
+      globalThis.ResizeObserver = Before;
+    }
   });
 });

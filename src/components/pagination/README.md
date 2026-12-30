@@ -21,7 +21,8 @@ from the one that does and the live region is this component's own answer to a g
 | `showEdges`        | `boolean`                        | `true`            | First / previous / next / last.                                                                                         |
 | `layout`           | `"numbers" \| "compact"`         | `"numbers"`       | `compact` shows "3 of 12" between the arrows, for a phone or a narrow panel.                                            |
 | `responsive`       | `boolean`                        | `true`            | Keeps the buttons on one line where they do not all fit, by leaving out the least useful ones. `false` lets them wrap.  |
-| `variant`          | `"plain" \| "outline"`           | `"plain"`         | `outline` puts a line around each button.                                                                               |
+| `variant`          | `"plain" \| "outline" \| "soft"` | `"plain"`         | `outline` puts a line around each button, and `soft` a quiet ground under it.                                           |
+| `tone`             | `Tone`                           | `"primary"`       | Colour of the current page.                                                                                             |
 | `shape`            | `Shape`                          | `"rounded"`       | Shape of the corners.                                                                                                   |
 | `totalItems`       | `number`                         | —                 | How many items there are on all pages. With `pageSize`, writes "21 to 40 of 213" before the buttons.                    |
 | `pageSize`         | `number`                         | —                 | How many items there are on a page.                                                                                     |
@@ -195,7 +196,7 @@ announced as unavailable, which is true and useful ("you are on page 1").
 ## CSS contract
 
 ```
-.uir-pagination           the <nav>; data-size, data-disabled, data-variant, data-shape,
+.uir-pagination           the <nav>; data-size, data-disabled, data-variant, data-tone, data-shape,
                           data-fit ("narrow" where buttons are left out)
 .uir-pagination__control  first / previous / next / last;
                           data-direction on the inner chevron

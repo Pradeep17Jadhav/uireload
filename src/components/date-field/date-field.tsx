@@ -352,7 +352,13 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
         ) : null}
 
         {name === undefined ? null : (
-          <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />
+          <input
+            type="hidden"
+            name={name}
+            form={rest.form}
+            value={value ?? ""}
+            disabled={disabled}
+          />
         )}
 
         <Popover

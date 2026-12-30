@@ -136,11 +136,16 @@ export interface TabBarOwnProps {
    * The look of the strip.
    *
    * `underline` draws a line under the selected tab. `pill` puts the tabs in a tinted track and raises the
-   * selected one, for switching a small area such as a card. `indicatorPosition` has no effect on it.
+   * selected one, for switching a small area such as a card. `enclosed` joins the selected tab to the panel
+   * under it. `soft` tints the selected tab and `solid` fills it, with no line under the strip.
+   * `indicatorPosition` has an effect on `underline` alone.
    *
    * @default "underline"
    */
-  variant?: "underline" | "pill" | "enclosed" | undefined;
+  variant?: "underline" | "pill" | "enclosed" | "soft" | "solid" | undefined;
+
+  /** Colour of the selected tab, for tabs that have no `tone` of their own. @default "primary" */
+  tone?: Tone | undefined;
 
   /** Height and text size of the tabs. @default "md" */
   size?: Size | undefined;

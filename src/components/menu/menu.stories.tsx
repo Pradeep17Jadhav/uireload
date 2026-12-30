@@ -68,6 +68,7 @@ const meta = {
   parameters: { layout: "centered" },
   argTypes: {
     placement: { control: "inline-radio", options: ["top", "bottom", "start", "end"] },
+    align: { control: "inline-radio", options: ["start", "center", "end"] },
     initialFocus: { control: "inline-radio", options: ["first", "last"] },
     offset: { control: { type: "number", min: 0, max: 24 } },
     label: { control: "text" },
@@ -282,7 +283,7 @@ export const Placements: Story = {
         gap: "8rem 4rem",
         gridTemplateColumns: "repeat(auto-fit, minmax(9rem, max-content))",
         justifyContent: "center",
-        padding: "3rem",
+        padding: "3rem 0",
       }}
     >
       {(["bottom", "top", "start", "end"] as const).map((placement) => (

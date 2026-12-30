@@ -3,8 +3,8 @@ import type { FieldStatus, Size, Tone } from "../../foundations";
 import type { Messages } from "../../i18n";
 import type { PartClassNames, PartSlotProps } from "../../types";
 
-/** `outline` boxes with a frame, `filled` boxes with a ground and no frame, or a line under each letter. */
-export type OneTimeCodeFieldVariant = "outline" | "filled" | "underline";
+/** `outline` boxes with a frame, `soft` boxes with a ground and no frame (`filled` is its older name), or a line under each letter. */
+export type OneTimeCodeFieldVariant = "outline" | "soft" | "filled" | "underline";
 
 /** Inner parts of a one-time code field, for `classNames` and `slotProps`. */
 export type OneTimeCodeFieldPart =

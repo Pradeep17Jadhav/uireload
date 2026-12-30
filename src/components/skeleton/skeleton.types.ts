@@ -10,7 +10,7 @@ import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Messages } from "../../i18n";
 
 /** What the skeleton is standing in for. */
-export type SkeletonVariant = "text" | "rounded" | "circular";
+export type SkeletonVariant = "text" | "rounded" | "pill" | "square" | "circular";
 
 /** Inner parts of a skeleton, for `classNames`: each takes a class next to the stable `uir-skeleton__<part>` one. */
 export type SkeletonPart = "root" | "bar" | "shape";
@@ -19,7 +19,8 @@ export interface SkeletonOwnProps {
   /**
    * Shape.
    *
-   * `text` is a single line of prose, `rounded` a block, `circular` a dot. A skeleton shaped like
+   * `text` is a single line of prose, `rounded` a block, `pill` a chip or a round button, `square` a picture that
+   * goes to the edges, and `circular` a dot. A skeleton shaped like
    * what it replaces is the entire point: a page that jumps when the content arrives is a page that
    * reflows under the reader.
    *

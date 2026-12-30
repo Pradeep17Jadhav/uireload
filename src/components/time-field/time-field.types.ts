@@ -5,7 +5,7 @@ import type { PartClassNames, PartSlotProps } from "../../types";
 
 /** Inner parts of a time field, for `classNames` and `slotProps`. */
 export type TimeFieldPart =
-  "root" | "label" | "control" | "input" | "button" | "helper" | "popup" | "time";
+  "root" | "label" | "control" | "input" | "button" | "clear" | "helper" | "popup" | "time";
 
 export interface TimeFieldOwnProps {
   /** The time as `"HH:mm"`, or `"HH:mm:ss"` with `seconds`, always on a 24-hour clock. `null` is empty. */
@@ -59,6 +59,8 @@ export interface TimeFieldOwnProps {
   status?: FieldStatus | undefined;
   /** Height and text size. @default "md" */
   size?: Size | undefined;
+  /** Adds a button that empties the field while it has a time. @default false */
+  clearable?: boolean | undefined;
   /** Fills the width. @default false */
   fullWidth?: boolean | undefined;
   /** Name in a form. The value sent is the `"HH:mm"` one. */

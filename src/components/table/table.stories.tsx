@@ -26,7 +26,7 @@ const meta = {
   title: "Components/Table",
   component: Table,
   args: { size: "md", striped: false, hover: true, bordered: false, stickyHeader: true },
-  argTypes: { size: { control: "inline-radio", options: ["sm", "md"] } },
+  argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg"] } },
 } satisfies Meta<typeof Table>;
 
 export default meta;
@@ -76,3 +76,6 @@ export const Default: Story = {
 };
 
 export const Compact: Story = { ...Default, args: { size: "sm", striped: true, bordered: true } };
+
+/** `size="lg"` leaves room around a short list. */
+export const Roomy: Story = { ...Default, args: { size: "lg" } };

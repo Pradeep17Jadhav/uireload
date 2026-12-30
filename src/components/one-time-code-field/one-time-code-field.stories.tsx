@@ -7,7 +7,7 @@ const meta = {
   component: OneTimeCodeField,
   args: { label: "Code", helperText: "We sent it to the phone ending in 42." },
   argTypes: {
-    variant: { control: "inline-radio", options: ["outline", "filled", "underline"] },
+    variant: { control: "inline-radio", options: ["outline", "soft", "underline"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
   },
 } satisfies Meta<typeof OneTimeCodeField>;

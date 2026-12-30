@@ -16,8 +16,8 @@ export type TableCellAlign = "start" | "center" | "end" | "left" | "right";
 export type TableSortDirection = "asc" | "desc";
 
 export interface TableOwnProps {
-  /** Row density. @default "md" */
-  size?: "sm" | "md" | undefined;
+  /** Row density. `lg` leaves room around short lists and pictures. @default "md" */
+  size?: "sm" | "md" | "lg" | undefined;
   /** Keep the header row in view while the container scrolls. @default false */
   stickyHeader?: boolean | undefined;
   /** Shade alternate body rows. @default false */

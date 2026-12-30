@@ -53,6 +53,13 @@ export interface BottomNavOwnProps {
    * @default "fixed"
    */
   position?: "fixed" | "sticky" | "static" | undefined;
+  /**
+   * How the current destination is marked: `soft` tints a ground behind its icon, `solid` fills that ground, and
+   * `line` draws a line at the top of the bar.
+   *
+   * @default "soft"
+   */
+  variant?: "soft" | "solid" | "line" | undefined;
   /** Colour of the current destination. @default "primary" */
   tone?: Tone | undefined;
   /** Puts the icon beside the name when there is room. @default false */

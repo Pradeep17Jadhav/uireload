@@ -132,6 +132,24 @@ In a vertical bar, and in the menu of a small screen, they open in place.
 
 <Canvas of={NavbarStories.VerticalSubmenus} />
 
+### Looks
+
+`variant` marks the current link with a line, a tint or a full colour, and `tone` sets the colour.
+
+<Canvas of={NavbarStories.Looks} />
+
+### Icons
+
+An icon beside each label. It is decoration, and the label stays the name.
+
+<Canvas of={NavbarStories.WithIcons} />
+
+### Sizes
+
+The height of the bar and the size of its links.
+
+<Canvas of={NavbarStories.Sizes} />
+
 ## Props
 
 <ArgTypes of={NavbarStories} />
@@ -165,7 +183,7 @@ Additional stable classes:
 
 - `.uir-navbar__link--static` — modifier for the inert entry with neither `href` nor `onSelect`.
 
-State is exposed as `data-orientation`, `data-position`, `data-size`, `data-collapse-below` and `data-expanded` on the root, and `data-current` and `data-disabled` on each link.
+State is exposed as `data-orientation`, `data-position`, `data-variant`, `data-tone`, `data-size`, `data-collapse-below` and `data-expanded` on the root, and `data-current` and `data-disabled` on each link.
 
 ```
 .uir-navbar                 the <nav>; data-orientation, data-position, data-size

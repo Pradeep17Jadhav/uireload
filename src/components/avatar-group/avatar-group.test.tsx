@@ -59,3 +59,19 @@ describe("AvatarGroup", () => {
     expect(onMoreClick).toHaveBeenCalledOnce();
   });
 });
+
+describe("AvatarGroup: shape", () => {
+  it("reaches the avatars that do not set their own, under either name", () => {
+    const { container } = render(
+      <AvatarGroup shape="square">
+        <Avatar initials="A" />
+        <Avatar initials="B" variant="rounded" />
+        <Avatar initials="C" shape="circular" />
+      </AvatarGroup>
+    );
+    const shapes = [...container.querySelectorAll(".uir-avatar")].map((node) =>
+      node.getAttribute("data-variant")
+    );
+    expect(shapes).toEqual(["square", "rounded", "circular"]);
+  });
+});

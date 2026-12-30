@@ -40,6 +40,7 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
       total,
       size = "md",
       variant = "circular",
+      shape = variant,
       overlap = "normal",
       stacking = "last",
       onMoreClick,
@@ -69,9 +70,9 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
         ref={ref}
         className={cx("uir-avatar-group", classNames?.root, className)}
         data-overlap={overlap}
-        data-variant={variant}
+        data-variant={shape}
       >
-        <MemberDefaults names={MEMBERS} props={{ size, variant }}>
+        <MemberDefaults names={MEMBERS} props={{ size, variant: shape }}>
           {shown.map((avatar, index) => (
             <span
               key={avatar.key ?? index}

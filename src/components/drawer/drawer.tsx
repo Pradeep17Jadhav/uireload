@@ -84,10 +84,15 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
     title,
     handle,
     showClose = true,
+    showCloseButton = showClose,
     closeLabel,
+    closeButtonLabel = closeLabel,
     header,
     footer,
     dismissOnBackdropClick = true,
+    closeOnBackdropPress = dismissOnBackdropClick,
+    closeOnEscape = true,
+    restoreFocus = true,
     disabled = false,
     initialFocus = "first",
     classNames,
@@ -128,18 +133,22 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
    * The page stays usable beside a non-modal drawer, so the user may well be somewhere else by then.
    */
   const movesFocus = !modal && initialFocus !== "none";
+  const firstRef = typeof initialFocus === "object" ? initialFocus : undefined;
+  const restoreFocusRef = useRef(restoreFocus);
+  restoreFocusRef.current = restoreFocus;
   useEffect(() => {
     if (panel === null || !movesFocus) return;
     const doc = panel.ownerDocument;
     const previous = doc.activeElement as HTMLElement | null;
-    if (!panel.contains(previous)) panel.focus({ preventScroll: true });
+    if (!panel.contains(previous)) (firstRef?.current ?? panel).focus({ preventScroll: true });
 
     return () => {
+      if (!restoreFocusRef.current) return;
       const current = doc.activeElement;
       if (current !== null && current !== doc.body && !panel.contains(current)) return;
       previous?.focus?.({ preventScroll: true });
     };
-  }, [movesFocus, panel]);
+  }, [firstRef, movesFocus, panel]);
 
   /*
    * Ask to close, once.
@@ -183,7 +192,14 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
      * focus where it was, which is the consumer's problem and their choice.
      */
     initialFocus:
-      initialFocus === "none" ? false : initialFocus === "container" ? panelRef : undefined,
+      initialFocus === "none"
+        ? false
+        : initialFocus === "container"
+          ? panelRef
+          : initialFocus === "first"
+            ? undefined
+            : initialFocus,
+    restoreFocus,
   });
 
   /* ---- Input --------------------------------------------------------- */
@@ -197,13 +213,13 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
     active: open,
     onDismiss: () => requestClose("escape"),
     containerRef: panelRef,
-    escape: modal ? true : "inside",
+    escape: !closeOnEscape ? false : modal ? true : "inside",
     outsidePress: false,
     modal,
   });
 
   const onBackdropClick = (): void => {
-    if (!dismissOnBackdropClick || pressedInner()) return;
+    if (!closeOnBackdropPress || pressedInner()) return;
     requestClose("dismiss");
   };
 
@@ -256,6 +272,15 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
    */
   const labelledBy = isRenderable(content.title) ? titleId : rest["aria-labelledby"];
   const label = labelledBy === undefined ? rest["aria-label"] : undefined;
+
+  const isNamed = labelledBy !== undefined || label !== undefined;
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production" || !open || isNamed) return;
+    console.warn(
+      "Drawer: no accessible name. Pass `title`, `aria-label` or `aria-labelledby`. " +
+        'A `role="dialog"` with no name is announced as "dialog" and nothing else.'
+    );
+  }, [isNamed, open]);
 
   return (
     <Portal>
@@ -344,7 +369,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
               </div>
             ) : null}
 
-            {isRenderable(content.title) || showClose ? (
+            {isRenderable(content.title) || showCloseButton ? (
               <div className={cx("uir-drawer__titlebar", classNames?.["titlebar"])}>
                 {isRenderable(content.title) ? (
                   /*
@@ -362,7 +387,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
                   <span />
                 )}
 
-                {showClose ? (
+                {showCloseButton ? (
                   /*
                    * An `IconButton`, not a bare `<button>`.
                    *
@@ -374,7 +399,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
                    */
                   <IconButton
                     className={cx("uir-drawer__close", classNames?.["close"])}
-                    aria-label={closeLabel ?? t("common.close")}
+                    aria-label={closeButtonLabel ?? t("common.close")}
                     onClick={() => requestClose("dismiss")}
                   >
                     {

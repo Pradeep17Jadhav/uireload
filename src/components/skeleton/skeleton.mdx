@@ -17,6 +17,8 @@ A placeholder shaped like the content it replaces, so the page does not jump whe
 
 - `"text"` (default) — one or more lines of prose. Use `lines` to match a paragraph; `lines` is only meaningful for this variant and is clamped to at least `1`.
 - `"rounded"` — a rounded block for an image, card or other non-prose content.
+- `"pill"` — a block with round ends, for a chip, a badge or a round button.
+- `"square"` — a block with no rounding, for a picture that goes to the edges.
 - `"circular"` — a dot for an avatar or icon.
 
 ### Size and shape
@@ -94,6 +96,12 @@ One row of placeholders for each row that you expect in the table.
 A sheen that passes over it, or a slow fade for pages with many of them.
 
 <Canvas of={SkeletonStories.Animations} />
+
+### Sizes
+
+Every shape in every size.
+
+<Canvas of={SkeletonStories.Sizes} />
 
 ## Props
 

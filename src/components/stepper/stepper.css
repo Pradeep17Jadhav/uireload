@@ -124,7 +124,7 @@
       [data-state="completed"],
       [data-state="current"]
     )::before {
-    background-color: var(--uir-primary);
+    background-color: var(--uir-stepper-accent);
   }
 
   /*
@@ -206,7 +206,7 @@
     .uir-stepper__item:not(:last-child):has(
       + .uir-stepper__item :is([data-state="completed"], [data-state="current"])
     )::after {
-    background-color: var(--uir-primary);
+    background-color: var(--uir-stepper-accent);
   }
 
   /* ---- Label placement ------------------------------------------------ */
@@ -382,16 +382,16 @@
    * difference and not a border-width difference — which at a 2px border is hard to see at all.
    */
   .uir-stepper__marker[data-state="completed"] {
-    background-color: var(--uir-primary);
-    border-color: var(--uir-primary);
-    color: var(--uir-primary-contrast);
+    background-color: var(--uir-stepper-accent);
+    border-color: var(--uir-stepper-accent);
+    color: var(--_accent-contrast);
   }
 
   .uir-stepper__marker[data-state="current"] {
     background-color: var(--uir-surface-raised);
-    border: var(--uir-border-width-thick) solid var(--uir-primary);
-    box-shadow: 0 0 0 var(--uir-halo-width-md) var(--uir-primary-soft);
-    color: var(--uir-primary-text);
+    border: var(--uir-border-width-thick) solid var(--uir-stepper-accent);
+    box-shadow: 0 0 0 var(--uir-halo-width-md) var(--_accent-soft);
+    color: var(--_accent-text);
   }
 
   .uir-stepper__marker[data-state="upcoming"] {
@@ -533,13 +533,18 @@
     --uir-stepper-marker-text-muted: var(--uir-text-muted);
     --uir-stepper-label: var(--uir-text);
     --uir-stepper-connector: var(--uir-border);
+    /* Read here, because each marker has a tone of its own. */
+    --uir-stepper-accent: var(--uir-tone);
+    --_accent-contrast: var(--uir-tone-contrast);
+    --_accent-soft: var(--uir-tone-soft);
+    --_accent-text: var(--uir-tone-text);
   }
 
   /* ---- States -------------------------------------------------------- */
 
   @media (hover: hover) and (pointer: fine) {
     .uir-stepper__step--actionable:hover .uir-stepper__marker {
-      border-color: var(--uir-primary);
+      border-color: var(--uir-stepper-accent);
     }
   }
 
@@ -649,7 +654,7 @@
 
   .uir-stepper[data-variant="bar"]
     .uir-stepper__marker:is([data-state="completed"], [data-state="current"]) {
-    background-color: var(--uir-primary);
+    background-color: var(--uir-stepper-accent);
   }
 
   .uir-stepper[data-variant="bar"] .uir-stepper__marker[data-tone="danger"] {

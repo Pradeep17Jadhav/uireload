@@ -308,3 +308,33 @@ describe("Calendar: strength of a mark", () => {
     expect([strength("2"), strength("3"), strength("4")]).toEqual(["10%", "55%", ""]);
   });
 });
+
+describe("Calendar: PageUp and PageDown among months and years", () => {
+  it("goes to the next page of years, and to the same month of another year", async () => {
+    render(<Calendar defaultValue="2026-03-20" />);
+    await userEvent.click(screen.getByText("March 2026"));
+    screen.getByRole("button", { name: "2026" }).focus();
+    await userEvent.keyboard("{PageDown}");
+    expect(screen.getByRole("button", { name: "2038" })).toHaveFocus();
+    await userEvent.keyboard("{PageUp}{Enter}");
+    screen.getByRole("button", { name: "March 2026" }).focus();
+    await userEvent.keyboard("{PageDown}");
+    expect(screen.getByRole("button", { name: "March 2027" })).toHaveFocus();
+    await userEvent.keyboard("{PageUp}{PageUp}");
+    expect(screen.getByRole("button", { name: "March 2025" })).toHaveFocus();
+  });
+
+  it("marks the new day in a calendar that stays open past midnight", () => {
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 2, 20, 23, 59) });
+    try {
+      const { rerender } = render(<Calendar defaultValue="2026-03-02" />);
+      const marked = () => document.querySelector("[aria-current=date]")?.textContent;
+      expect(marked()).toBe("20");
+      vi.setSystemTime(new Date(2026, 2, 21, 0, 1));
+      rerender(<Calendar defaultValue="2026-03-02" />);
+      expect(marked()).toBe("21");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

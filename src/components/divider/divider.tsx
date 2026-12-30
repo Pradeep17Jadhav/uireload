@@ -43,6 +43,7 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
     label,
     weight = "thin",
     variant = "solid",
+    tone,
     labelAlign = "center",
     decorative = false,
     classNames,
@@ -84,6 +85,7 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider
       data-orientation={resolvedOrientation}
       data-weight={weight}
       data-variant={variant}
+      data-tone={tone}
       data-label-align={hasLabel ? labelAlign : undefined}
       data-labelled={hasLabel ? "" : undefined}
       /*

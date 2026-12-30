@@ -135,6 +135,9 @@ export interface StepperOwnProps {
   /** `dots` is small, for a side note or a phone. `bar` is a row of lines that fill up, for a short form. @default "numbered" */
   variant?: "numbered" | "dots" | "bar" | undefined;
 
+  /** Colour of the steps that are done and of the current one. @default "primary" */
+  tone?: Tone | undefined;
+
   /** Size of the markers and the text. @default "md" */
   size?: Size | undefined;
 

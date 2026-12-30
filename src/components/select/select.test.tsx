@@ -1130,3 +1130,23 @@ describe("Select: focus and the floating label", () => {
     expect(reads).toBeGreaterThan(0);
   });
 });
+
+describe("Select: typing ahead", () => {
+  it("finds a letter with an accent by the plain letter", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <Select
+        label="Country"
+        options={[
+          { value: "in", label: "India" },
+          { value: "at", label: "Österreich" },
+        ]}
+        onValueChange={onValueChange}
+      />
+    );
+    await user.tab();
+    await user.keyboard("o");
+    expect(onValueChange).toHaveBeenCalledWith("at");
+  });
+});

@@ -21,6 +21,8 @@ recorded in `docs/references.md`, which is not published.
 | `position`      | `"static" \| "sticky" \| "fixed"` | `"static"`          |                                                                                                       |
 | `brand`         | `ReactNode`                       | —                   | Before the items.                                                                                     |
 | `actions`       | `ReactNode`                       | —                   | After the items.                                                                                      |
+| `variant`       | `"line" \| "soft" \| "solid"`     | `"line"`            | How the current link is marked: a line, a tint or a full colour.                                      |
+| `tone`          | `Tone`                            | `"primary"`         | Colour of the current link.                                                                           |
 | `size`          | `Size`                            | `"md"`              |                                                                                                       |
 | `disabled`      | `boolean`                         | `false`             | All items.                                                                                            |
 | `collapseBelow` | `"sm" \| "md" \| "lg" \| "xl"`    | —                   | Menu button below this breakpoint. Horizontal bars only.                                              |
@@ -148,7 +150,7 @@ gap to every page that does not need one.
 ## CSS contract
 
 ```
-.uir-navbar            the <nav>; data-orientation, data-position, data-size,
+.uir-navbar            the <nav>; data-orientation, data-position, data-size, data-variant, data-tone,
                        data-collapse-below, data-expanded
 .uir-navbar__brand     before the items
 .uir-navbar__toggle    the menu button, with collapseBelow; aria-expanded

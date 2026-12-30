@@ -158,3 +158,23 @@ describe("Carousel", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("Carousel: indicator", () => {
+  it("writes the position in place of the dots, and keeps the words from being read twice", () => {
+    setup({ indicator: "count" });
+    expect(screen.queryByRole("button", { name: /Go to position/ })).toBeNull();
+    const count = document.querySelector(".uir-carousel__count");
+    expect(count).toHaveTextContent("1 of 4");
+    expect(count).toHaveAttribute("aria-hidden", "true");
+    press("Next slide");
+    expect(count).toHaveTextContent("2 of 4");
+  });
+
+  it("keeps the buttons for bars, and draws nothing with `dots` off", () => {
+    const { unmount } = setup({ indicator: "bars" });
+    expect(screen.getAllByRole("button", { name: /Go to position/ })).toHaveLength(4);
+    unmount();
+    setup({ indicator: "count", dots: false });
+    expect(document.querySelector(".uir-carousel__count")).toBeNull();
+  });
+});

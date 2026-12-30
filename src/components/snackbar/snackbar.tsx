@@ -94,8 +94,11 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
     placement = "bottom-end",
     tone = "neutral",
     showClose = true,
+    showCloseButton = showClose,
     closeLabel,
+    closeButtonLabel = closeLabel,
     dismissOnClickOutside = false,
+    closeOnOutsidePress = dismissOnClickOutside,
     pauseOnHover = true,
     live = "polite",
     action,
@@ -123,7 +126,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
   const baseId = useId();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const attachRoot = useMemo(() => composeRefs<HTMLDivElement>(rootRef, ref), [ref]);
-  const closeName = closeLabel ?? t("common.close");
+  const closeName = closeButtonLabel ?? t("common.close");
 
   /*
    * The remaining time, as a ref rather than state.
@@ -303,7 +306,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
   /* ---- Click away ---------------------------------------------------- */
 
   useEffect(() => {
-    if (!open || !dismissOnClickOutside) return;
+    if (!open || !closeOnOutsidePress) return;
     const doc = rootRef.current?.ownerDocument ?? document;
 
     // On the document, because a press outside never reaches the message.
@@ -313,7 +316,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
     };
     doc.addEventListener("pointerdown", onPointerDown, true);
     return () => doc.removeEventListener("pointerdown", onPointerDown, true);
-  }, [dismissOnClickOutside, open, requestClose]);
+  }, [closeOnOutsidePress, open, requestClose]);
 
   return (
     /*
@@ -404,7 +407,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
           <div className={cx("uir-snackbar__action", classNames?.["action"])}>{action}</div>
         ) : null}
 
-        {showClose ? (
+        {showCloseButton ? (
           /*
            * An `IconButton`, not a bare `<button>`.
            *

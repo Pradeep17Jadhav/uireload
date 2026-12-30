@@ -12,7 +12,7 @@ A message that stays until it is dealt with. Use an alert for information the us
 `children` is the message. Choose a `tone` for intent, a `variant` for visual weight, and optionally add a `title`, an `icon`, an `action` and a dismiss control.
 
 - `tone` defaults to `"info"` and accepts the full tone palette: `primary`, `secondary`, `success`, `warning`, `danger`, `info` and `neutral`. Each status tone draws its own glyph shape, so meaning does not depend on colour alone.
-- `variant` is `"soft"` (default), `"outline"` or `"solid"`. Reserve `solid` for the one thing that is actually wrong; a page of solid alerts is a page of stop signs.
+- `variant` is `"soft"` (default), `"outline"`, `"solid"` or `"line"`. Reserve `solid` for the one thing that is actually wrong; a page of solid alerts is a page of stop signs.
 - `title` renders a real heading for the alert, with `titleAs` choosing the element (default `"h3"`, with `h2` through `h6` accepted).
 - `action` renders trailing controls inside the alert, so the button and the message it acts on are one thing.
 - `icon` replaces the built-in tone glyph. It is `aria-hidden`. Pass `false` to hide the glyph for any tone; `neutral` shows no glyph by default.
@@ -88,6 +88,30 @@ Pass your own `icon`, or `false` for none. The icon is decoration, so the text s
 A banner over the whole page, a small alert for a form, and a colored line at the side.
 
 <Canvas of={AlertStories.BannerAndSizes} />
+
+### Sizes
+
+`size` sets the space and the text: `sm` inside a form or a card, `lg` for one that stands alone.
+
+<Canvas of={AlertStories.Sizes} />
+
+### Every tone in every look
+
+Pick a tone for the meaning and a look for the weight it needs on the page.
+
+<Canvas of={AlertStories.Matrix} />
+
+### Heading level
+
+`titleAs` sets the level of the title, to fit the outline of the page.
+
+<Canvas of={AlertStories.CustomTitleLevel} />
+
+### Name of the close button
+
+`dismissLabel` says which message a button closes, in a list of them.
+
+<Canvas of={AlertStories.CustomDismissLabel} />
 
 ## Props
 

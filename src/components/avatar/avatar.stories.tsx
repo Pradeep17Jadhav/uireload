@@ -37,17 +37,17 @@ const meta = {
   component: Avatar,
   parameters: { layout: "fullWidth" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["circular", "rounded", "square"] },
+    shape: { control: "inline-radio", options: ["circular", "rounded", "square"] },
     size: { control: "inline-radio", options: ["xs", "sm", "md", "lg", "xl"] },
     tone: {
       control: "inline-radio",
-      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral", "auto"],
     },
     interactive: { control: "boolean" },
     disabled: { control: "boolean" },
   },
   args: {
-    variant: "circular",
+    shape: "circular",
     size: "md",
     tone: "neutral",
     interactive: false,
@@ -250,7 +250,7 @@ export const Statuses: Story = {
       {(["online", "away", "busy", "offline"] as const).map((status) => (
         <Avatar key={status} alt="Asha Rao" initials="AR" size="lg" status={status} />
       ))}
-      <Avatar alt="Design team" initials="DT" size="xl" variant="rounded" status="online" />
+      <Avatar alt="Design team" initials="DT" size="xl" shape="rounded" status="online" />
     </div>
   ),
 };
@@ -262,8 +262,8 @@ export const ShapesAndColors: Story = {
       {["Asha Rao", "Vikram Shah", "Meera Iyer", "Tom Baker", "Li Wei"].map((name) => (
         <Avatar key={name} alt={name} initials={initialsFrom(name)} tone="auto" />
       ))}
-      <Avatar alt="Acme" initials="A" variant="rounded" tone="auto" />
-      <Avatar alt="Northwind" initials="N" variant="square" tone="auto" />
+      <Avatar alt="Acme" initials="A" shape="rounded" tone="auto" />
+      <Avatar alt="Northwind" initials="N" shape="square" tone="auto" />
     </div>
   ),
 };

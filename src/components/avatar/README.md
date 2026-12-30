@@ -14,7 +14,7 @@ is recorded in `docs/references.md`, which is not published.
 | `src`         | `string`                                                   | —            |                                                                                                           |
 | `alt`         | `string`                                                   | —            | `""` is meaningful. See below.                                                                            |
 | `initials`    | `string`                                                   | —            | See `initialsFrom` below.                                                                                 |
-| `variant`     | `"circular" \| "rounded" \| "square"`                      | `"circular"` |                                                                                                           |
+| `shape`       | `"circular" \| "rounded" \| "square"`                      | `"circular"` | `variant` is its older name, and still works.                                                             |
 | `size`        | `"xs" \| "sm" \| "md" \| "lg" \| "xl" \| number \| string` | `"md"`       | Own ladder; a number is pixels, a string any CSS length (0.4.0).                                          |
 | `fit`         | `"cover" \| "contain"`                                     | `"cover"`    | `contain` for logos (0.4.0).                                                                              |
 | `children`    | `ReactNode`                                                | —            | Fallback content, e.g. an icon or caller-made initials (0.4.0).                                           |
@@ -163,7 +163,7 @@ of twenty should not cost twenty tab presses.
 .uir-avatar__status  data-status
 ```
 
-Component tokens: `--uir-avatar-size`, `--uir-avatar-fill`, `--uir-avatar-text`, `--uir-avatar-border`, `--uir-avatar-hover`, `--uir-avatar-badge-fill`, `--uir-avatar-badge-text`. The corner radius follows `variant` (`circular` or `rounded`).
+Component tokens: `--uir-avatar-size`, `--uir-avatar-fill`, `--uir-avatar-text`, `--uir-avatar-border`, `--uir-avatar-hover`, `--uir-avatar-badge-fill`, `--uir-avatar-badge-text`. The corner radius follows `shape` (`circular` or `rounded`).
 
 Every child is `overflow: hidden` inside a round or rounded box, so the same four children work for
 both variants with no per-variant child rules.

@@ -44,6 +44,7 @@ Lets people choose a colour: on an area, from swatches, or by typing its hex cod
 | `disabled`      | `boolean`                            | `false`            | Stops changes.                                                                                              |
 | `size`          | `Size`                               | `"md"`             | Size of the field.                                                                                          |
 | `name`          | `string`                             | —                  | Name of the value in a form.                                                                                |
+| `form`          | `string`                             | —                  | Id of the form to send the value with, when the field is not inside it.                                     |
 | `messages`      | `Messages`                           | —                  | Replaces the built-in strings, for translation.                                                             |
 
 `className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.

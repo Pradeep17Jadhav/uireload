@@ -9,18 +9,18 @@ is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop        | Type                                | Default     | Notes                                                                                                 |
-| ----------- | ----------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `variant`   | `"text" \| "rounded" \| "circular"` | `"text"`    |                                                                                                       |
-| `lines`     | `number`                            | `1`         | `text` only. Clamped to at least 1.                                                                   |
-| `width`     | `number \| string`                  | —           | A number is pixels. A string passes through.                                                          |
-| `height`    | `number \| string`                  | —           |                                                                                                       |
-| `animate`   | `boolean`                           | `true`      |                                                                                                       |
-| `animation` | `"wave" \| "pulse"`                 | `"wave"`    | How it moves while `animate` is on: a sheen that passes over it, or a slow fade.                      |
-| `label`     | `string`                            | `"Loading"` | The region's accessible name.                                                                         |
-| `className` | `string`                            | —           |                                                                                                       |
-| `ref`       | `Ref<HTMLDivElement>`               | —           |                                                                                                       |
-| `messages`  | `Messages`                          | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop        | Type                                                      | Default     | Notes                                                                                                 |
+| ----------- | --------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `variant`   | `"text" \| "rounded" \| "pill" \| "square" \| "circular"` | `"text"`    | The shape of what is loading.                                                                         |
+| `lines`     | `number`                                                  | `1`         | `text` only. Clamped to at least 1.                                                                   |
+| `width`     | `number \| string`                                        | —           | A number is pixels. A string passes through.                                                          |
+| `height`    | `number \| string`                                        | —           |                                                                                                       |
+| `animate`   | `boolean`                                                 | `true`      |                                                                                                       |
+| `animation` | `"wave" \| "pulse"`                                       | `"wave"`    | How it moves while `animate` is on: a sheen that passes over it, or a slow fade.                      |
+| `label`     | `string`                                                  | `"Loading"` | The region's accessible name.                                                                         |
+| `className` | `string`                                                  | —           |                                                                                                       |
+| `ref`       | `Ref<HTMLDivElement>`                                     | —           |                                                                                                       |
+| `messages`  | `Messages`                                                | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 ## Nothing is announced, and that is the point
 
@@ -68,7 +68,7 @@ needs no prop.
 | `lines={0}`     | clamped to 1                 | Zero lines is the layout shift the component exists to prevent. |
 | Shortening      | last line only               | Four equal bars read as four items.                             |
 | `animate`       | on by default                | A static placeholder is hard to tell from a broken render.      |
-| Shape           | three variants               | A placeholder unlike its content reflows the page.              |
+| Shape           | five variants                | A placeholder unlike its content reflows the page.              |
 
 ## Keyboard
 
@@ -78,7 +78,7 @@ almost entirely — one named status region and a set of hidden bars.
 ## CSS contract
 
 ```
-.uir-skeleton          the root; data-variant, data-lines,, data-animation
+.uir-skeleton          the root; data-variant, data-lines, data-animation
                        data-animate (when animating)
 .uir-skeleton__bar     one line of text; aria-hidden
 .uir-skeleton__shape   a rounded or circular block; aria-hidden

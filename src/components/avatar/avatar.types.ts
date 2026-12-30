@@ -75,6 +75,9 @@ export interface AvatarOwnProps {
    *
    * @default "circular"
    */
+  shape?: AvatarShape | undefined;
+
+  /** The older name of `shape`. @deprecated Use `shape`. */
   variant?: AvatarShape | undefined;
 
   /**

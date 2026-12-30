@@ -9,26 +9,26 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                    | Type                                     | Default        | Notes                                                                                                 |
-| ----------------------- | ---------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------- |
-| `children`              | `ReactNode`                              | —              | The message.                                                                                          |
-| `open`                  | `boolean`                                | —              | Controlled.                                                                                           |
-| `defaultOpen`           | `boolean`                                | `false`        | Uncontrolled, mount only.                                                                             |
-| `onOpenChange`          | `(open: boolean) => void`                | —              | Called when the snackbar asks to close, controlled or not.                                            |
-| `onClose`               | `(reason: SnackbarCloseReason) => void`  | —              | Called when the snackbar asks to close, with why.                                                     |
-| `duration`              | `number \| null`                         | `7000`         | Floored at 5000. `null` never closes.                                                                 |
-| `placement`             | `"top-\|bottom-" + "start\|center\|end"` | `"bottom-end"` | Logical.                                                                                              |
-| `tone`                  | `Tone`                                   | `"neutral"`    | Glyph and border only.                                                                                |
-| `showClose`             | `boolean`                                | `true`         |                                                                                                       |
-| `closeLabel`            | `string`                                 | `"Close"`      |                                                                                                       |
-| `dismissOnClickOutside` | `boolean`                                | `false`        |                                                                                                       |
-| `pauseOnHover`          | `boolean`                                | `true`         | Also pauses on focus.                                                                                 |
-| `live`                  | `"off" \| "polite" \| "assertive"`       | `"polite"`     |                                                                                                       |
-| `action`                | `ReactNode`                              | —              |                                                                                                       |
-| `icon`                  | `ReactNode`                              | —              | Decorative.                                                                                           |
-| `className`             | `string`                                 | —              |                                                                                                       |
-| `ref`                   | `Ref<HTMLDivElement>`                    | —              | The live region.                                                                                      |
-| `messages`              | `Messages`                               | —              | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop                  | Type                                     | Default        | Notes                                                                                                 |
+| --------------------- | ---------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------- |
+| `children`            | `ReactNode`                              | —              | The message.                                                                                          |
+| `open`                | `boolean`                                | —              | Controlled.                                                                                           |
+| `defaultOpen`         | `boolean`                                | `false`        | Uncontrolled, mount only.                                                                             |
+| `onOpenChange`        | `(open: boolean) => void`                | —              | Called when the snackbar asks to close, controlled or not.                                            |
+| `onClose`             | `(reason: SnackbarCloseReason) => void`  | —              | Called when the snackbar asks to close, with why.                                                     |
+| `duration`            | `number \| null`                         | `7000`         | Floored at 5000. `null` never closes.                                                                 |
+| `placement`           | `"top-\|bottom-" + "start\|center\|end"` | `"bottom-end"` | Logical.                                                                                              |
+| `tone`                | `Tone`                                   | `"neutral"`    | Glyph and border only.                                                                                |
+| `showCloseButton`     | `boolean`                                | `true`         | `showClose` is its older name, and still works.                                                       |
+| `closeButtonLabel`    | `string`                                 | `"Close"`      | `closeLabel` is its older name, and still works.                                                      |
+| `closeOnOutsidePress` | `boolean`                                | `false`        | `dismissOnClickOutside` is its older name, and still works.                                           |
+| `pauseOnHover`        | `boolean`                                | `true`         | Also pauses on focus.                                                                                 |
+| `live`                | `"off" \| "polite" \| "assertive"`       | `"polite"`     |                                                                                                       |
+| `action`              | `ReactNode`                              | —              |                                                                                                       |
+| `icon`                | `ReactNode`                              | —              | Decorative.                                                                                           |
+| `className`           | `string`                                 | —              |                                                                                                       |
+| `ref`                 | `Ref<HTMLDivElement>`                    | —              | The live region.                                                                                      |
+| `messages`            | `Messages`                               | —              | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
 ## Two things carry the whole design
 

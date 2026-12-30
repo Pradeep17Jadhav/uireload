@@ -9,7 +9,7 @@ import type { PartClassNames } from "../../types";
  */
 
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Breakpoint, Size } from "../../foundations";
+import type { Breakpoint, Size, Tone } from "../../foundations";
 import type { Messages } from "../../i18n";
 
 /** One destination in the bar. */
@@ -148,6 +148,17 @@ export interface NavbarOwnProps {
 
   /** Content after the items — a sign-in button, a `Menu`. */
   actions?: ReactNode | undefined;
+
+  /**
+   * How the current link is marked: `line` draws a line at the edge of the bar, `soft` a tint behind the link,
+   * and `solid` a full colour.
+   *
+   * @default "line"
+   */
+  variant?: "line" | "soft" | "solid" | undefined;
+
+  /** Colour of the current link. @default "primary" */
+  tone?: Tone | undefined;
 
   /** Control size, matching the ladder every other control uses. @default "md" */
   size?: Size | undefined;

@@ -41,8 +41,8 @@
     --uir-navbar-border: var(--uir-border);
     --uir-navbar-text: var(--uir-text);
     --uir-navbar-muted: var(--uir-text-muted);
-    --uir-navbar-accent: var(--uir-primary);
-    --uir-navbar-accent-wash: var(--uir-primary-soft);
+    --uir-navbar-accent: var(--uir-tone);
+    --uir-navbar-accent-wash: var(--uir-tone-soft);
     --uir-navbar-gap: var(--uir-space-24);
     --uir-navbar-item-padding-block: var(--uir-space-6);
     --uir-navbar-item-padding-inline: var(--uir-space-12);
@@ -360,6 +360,21 @@
     position: absolute;
   }
 
+  /* `soft` and `solid` fill the current link, in a bar and in the menu it folds into. */
+  .uir-navbar:is([data-variant="soft"], [data-variant="solid"]) {
+    --_indicator: none;
+  }
+
+  .uir-navbar[data-variant="soft"] .uir-navbar__link[data-current] {
+    background-color: var(--uir-navbar-accent-wash);
+    color: var(--uir-tone-on-soft);
+  }
+
+  .uir-navbar[data-variant="solid"] .uir-navbar__link[data-current] {
+    background-color: var(--uir-navbar-accent);
+    color: var(--uir-tone-contrast);
+  }
+
   /* ---- Destinations inside another ---- */
 
   .uir-navbar__item[data-group] {
@@ -565,7 +580,7 @@
 
   .uir-navbar[data-orientation="vertical"] .uir-navbar__link[data-current] {
     background-color: var(--uir-navbar-accent-wash);
-    color: var(--uir-primary-on-soft);
+    color: var(--uir-tone-on-soft);
   }
 
   .uir-navbar[data-orientation="vertical"] .uir-navbar__item:has(> [data-current])::after {
@@ -605,7 +620,7 @@
       border-color: CanvasText;
     }
 
-    .uir-navbar__link[data-current] {
+    .uir-navbar[data-variant] .uir-navbar__link[data-current] {
       background-color: Highlight;
       color: HighlightText;
       forced-color-adjust: none;

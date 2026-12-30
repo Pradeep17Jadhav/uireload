@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
+import { UIReloadConfigProvider } from "uireload";
 import { ProgressRing } from "uireload/components/progress-ring";
 
 const fill = (container: HTMLElement) => container.querySelector(".uir-progress-ring__fill");
@@ -50,5 +51,16 @@ describe("ProgressRing", () => {
       "120px"
     );
     expect(screen.getByText("3 h").parentElement).toHaveClass("x-content");
+  });
+});
+
+describe("ProgressRing: the number of the language", () => {
+  it("writes the percentage as the locale does", () => {
+    render(
+      <UIReloadConfigProvider locale="de">
+        <ProgressRing value={45} label="Hochladen" showValue />
+      </UIReloadConfigProvider>
+    );
+    expect(screen.getByRole("progressbar").textContent).toBe("45\u00a0%");
   });
 });

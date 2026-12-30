@@ -36,3 +36,12 @@ describe("GaugeChart", () => {
     expect(strong).not.toHaveAttribute("data-active");
   });
 });
+
+describe("GaugeChart: a scale of no length", () => {
+  it("draws no NaN when min and max are the same number", () => {
+    const { container } = render(
+      <GaugeChart label="Load" value={100} min={100} max={100} target={100} />
+    );
+    expect(container.innerHTML).not.toContain("NaN");
+  });
+});

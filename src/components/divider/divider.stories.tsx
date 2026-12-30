@@ -131,11 +131,11 @@ export const FormSections: Story = {
   ),
 };
 
-/** `variant` draws the line solid, dashed or dotted. */
+/** `variant` draws the line solid, dashed, dotted, doubled, or fading towards its ends. */
 export const Lines: Story = {
   render: () => (
     <div style={{ display: "grid", gap: "1.5rem" }}>
-      {(["solid", "dashed", "dotted"] as const).map((variant) => (
+      {(["solid", "dashed", "dotted", "double", "fade"] as const).map((variant) => (
         <Divider key={variant} variant={variant} label={variant} />
       ))}
     </div>
@@ -166,6 +166,19 @@ export const HighContrastRtl: Story = {
         <Divider {...args} orientation="vertical" />
         <span>التوثيق</span>
       </div>
+    </div>
+  ),
+};
+
+/** `tone` colours the line and its label, to set one part of a page apart. */
+export const Tones: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.5rem" }}>
+      {(["primary", "secondary", "success", "warning", "danger", "info", "neutral"] as const).map(
+        (tone) => (
+          <Divider key={tone} tone={tone} label={tone} />
+        )
+      )}
     </div>
   ),
 };

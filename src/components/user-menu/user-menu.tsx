@@ -15,6 +15,7 @@ import {
   useTranslator,
   useControllableState,
   useDefaultProps,
+  initialsOf,
 } from "../../internal";
 import { Avatar } from "../avatar";
 import { Button } from "../button";
@@ -24,12 +25,6 @@ import { Text } from "../text";
 import type { UserMenuItem, UserMenuProps } from "./user-menu.types";
 
 /** The first letter of the first and last word, whatever the script. */
-function initialsOf(name: string): string {
-  const words = name.trim().split(/\s+/);
-  const letters = words.length > 1 ? [words[0], words[words.length - 1]] : words;
-  return letters.map((word) => Array.from(word ?? "")[0] ?? "").join("");
-}
-
 /**
  * The signed-in user's picture, which opens their account links and "Sign out".
  *

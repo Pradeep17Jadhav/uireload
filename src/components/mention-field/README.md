@@ -46,7 +46,7 @@ A text field where typing `@` opens a list of people to mention.
 | `helperText`    | `ReactNode`                                                          | —           | Text under the field: a hint, or what is wrong.                                                          |
 | `invalid`       | `boolean`                                                            | `false`     | The text is not accepted. Say why in `helperText`.                                                       |
 | `status`        | `FieldStatus`                                                        | —           | Something to say about the text that is not an error. `invalid` goes before it.                          |
-| `variant`       | `"outline" \| "filled"`                                              | `"outline"` | What the field looks like.                                                                               |
+| `variant`       | `"outline" \| "soft"`                                                | `"outline"` | What the field looks like. `filled` is the older name of `soft`.                                         |
 | `tone`          | `Tone`                                                               | `"primary"` | Colour of the mentions and the focus.                                                                    |
 | `size`          | `Size`                                                               | `"md"`      | Size of the component.                                                                                   |
 | `fullWidth`     | `boolean`                                                            | `false`     | Fills the width there is.                                                                                |

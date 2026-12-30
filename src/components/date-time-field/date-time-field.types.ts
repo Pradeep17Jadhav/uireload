@@ -11,6 +11,7 @@ export type DateTimeFieldPart =
   | "control"
   | "input"
   | "button"
+  | "clear"
   | "helper"
   | "popup"
   | "picker"
@@ -75,6 +76,8 @@ export interface DateTimeFieldOwnProps {
   status?: FieldStatus | undefined;
   /** Height and text size. @default "md" */
   size?: Size | undefined;
+  /** Adds a button that empties the field while it has a moment. @default false */
+  clearable?: boolean | undefined;
   /** Fills the width. @default false */
   fullWidth?: boolean | undefined;
   /** Name in a form. The value sent is the `"YYYY-MM-DDTHH:mm"` one. */

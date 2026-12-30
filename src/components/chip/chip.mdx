@@ -20,7 +20,7 @@ The remove control renders only when `onRemove` is provided. `onRemove` reports 
 Appearance props:
 
 - `tone` defaults to `"neutral"` and accepts the full tone palette. Tones are painted as a wash with matching dark text, not a solid fill.
-- `variant` is `"filled"` (default, a wash of the tone) or `"outline"` (the surface with a border matching the label colour). Prefer `outline` for dense sets where colour carries no information.
+- `variant` is `"soft"` (the default look, a wash of the tone; `"filled"` is its older name) or `"outline"` (the surface with a border matching the label colour). Prefer `outline` for dense sets where colour carries no information.
 - `variant="status"` has no shape, only a dot in the colour of the tone and plain text, for the cells of a table. `dot` puts the same dot in the other looks, and `pulse` sends a ring out of it, for something that is going on now.
 - `size` is `"sm"`, `"md"` (default) or `"lg"`.
 - `icon` is a decorative leading icon and is `aria-hidden`. When an icon carries meaning the text does not, put that meaning in the text instead.
@@ -103,6 +103,24 @@ The chip does not remove itself: `onRemove` tells you to update your list. Give 
 `selected` makes a chip a choice that is on or off. For a group with one value, use `CheckboxGroup` or `RadioGroup`.
 
 <Canvas of={ChipStories.Selectable} />
+
+### Sizes
+
+`sm` fits a toolbar or a table cell.
+
+<Canvas of={ChipStories.Sizes} />
+
+### Disabled
+
+A disabled chip stays readable and can still be reached, so that a tooltip can say why.
+
+<Canvas of={ChipStories.Disabled} />
+
+### Long label
+
+A long label ends in an ellipsis and stays on one line.
+
+<Canvas of={ChipStories.LongLabel} />
 
 ## Props
 

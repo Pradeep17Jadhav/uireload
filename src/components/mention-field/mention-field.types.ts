@@ -84,8 +84,8 @@ export interface MentionFieldOwnProps {
   invalid?: boolean | undefined;
   /** Something to say about the text that is not an error. `invalid` goes before it. */
   status?: FieldStatus | undefined;
-  /** What the field looks like. @default "outline" */
-  variant?: "outline" | "filled" | undefined;
+  /** What the field looks like. `filled` is the older name of `soft`. @default "outline" */
+  variant?: "outline" | "soft" | "filled" | undefined;
   /** Colour of the mentions and the focus. @default "primary" */
   tone?: Tone | undefined;
   /** Size of the component. @default "md" */

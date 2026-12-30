@@ -156,7 +156,7 @@ characters cycle — typing `s` three times over "Save / Share / Sign out" reach
 
 ```
 .uir-menu               the surface; role=menu, data-placement
-.uir-menu__item         one row; role=menuitem*, data-checked, data-disabled,, data-tone
+.uir-menu__item         one row; role=menuitem*, data-checked, data-disabled, data-tone
                         data-open, data-menu-id
 .uir-menu__icon         leading adornment; aria-hidden
 .uir-menu__label        the label

@@ -129,7 +129,7 @@ A plain tile has no keyboard interaction. A link tile follows it.
 ## CSS contract
 
 ```
-.uir-tile             the root; data-elevation (… | custom), data-shadow (0–5), data-radius,, data-media, data-selected
+.uir-tile             the root; data-elevation (… | custom), data-shadow (0–5), data-radius, data-media, data-selected
                       data-outlined (true | false), data-tone, data-padding, data-interactive,
                       data-link, data-loading, data-full-height, data-bounded, data-has-header,
                       data-has-footer

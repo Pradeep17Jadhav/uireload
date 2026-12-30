@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { type ComponentType, useMemo, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { Button } from "uireload/components/button";
@@ -85,7 +85,8 @@ function OrdersTable(props: Partial<DataTableProps<Order>>) {
 
 const meta = {
   title: "Secondary components/DataTable",
-  component: OrdersTable,
+  component: DataTable as ComponentType<Partial<DataTableProps<Order>>>,
+  render: (args) => <OrdersTable {...args} />,
   args: { defaultPageSize: 8, defaultSort: { id: "total", direction: "desc" } },
   argTypes: {
     columns: { control: false },
@@ -93,7 +94,7 @@ const meta = {
     size: { control: "inline-radio", options: ["sm", "md"] },
     selectionMode: { control: "inline-radio", options: ["none", "single", "multiple"] },
   },
-} satisfies Meta<typeof OrdersTable>;
+} satisfies Meta<ComponentType<Partial<DataTableProps<Order>>>>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -43,6 +43,8 @@ export interface RatingOwnProps {
   tone?: Tone | undefined;
   /** Name of the value in a form. */
   name?: string | undefined;
+  /** Id of the form to send the value with, when the field is not inside it. */
+  form?: string | undefined;
   /** Replaces the built-in strings, for translation. */
   messages?: Messages | undefined;
   /** Extra class names per inner part. */

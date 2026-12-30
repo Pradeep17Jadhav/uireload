@@ -20,7 +20,7 @@ const meta = {
     fullWidth: true,
   },
   argTypes: {
-    variant: { control: "inline-radio", options: ["outline", "filled"] },
+    variant: { control: "inline-radio", options: ["outline", "soft"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
   },
   decorators: [

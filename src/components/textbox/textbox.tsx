@@ -239,6 +239,20 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     autosize(node, minRows ?? 1, maxRows ?? Number.POSITIVE_INFINITY);
   }, [autoSize, maxRows, minRows, value]);
 
+  /* The same text needs more lines in less room, and has no height at all while it is hidden. */
+  useEffect(() => {
+    const node = textareaNode.current;
+    if (!autoSize || node === null || typeof ResizeObserver === "undefined") return;
+    let width = node.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (node.clientWidth === width) return;
+      width = node.clientWidth;
+      autosize(node, minRows ?? 1, maxRows ?? Number.POSITIVE_INFINITY);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [autoSize, maxRows, minRows]);
+
   /*
    * The description is wired to the field, not merely rendered next to it.
    *

@@ -6,8 +6,8 @@
  * Collapsed content is `inert` and hidden from assistive technology, so it cannot be tabbed into.
  */
 
-import { forwardRef, useEffect, useRef, useState } from "react";
-import { cx, useDefaultProps } from "../../internal";
+import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { composeRefs, cx, endingAnimations, useDefaultProps } from "../../internal";
 import type { CollapseProps } from "./collapse.types";
 
 /**
@@ -68,6 +68,24 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Colla
     return () => clearTimeout(timer);
   }, [open, unmountOnExit]);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const setRoot = useMemo(() => composeRefs(rootRef, ref), [ref]);
+
+  /* What was last reported as done, so that two properties that end do not report it twice. */
+  const settled = useRef(open);
+  const latestDone = useRef(onTransitionDone);
+  latestDone.current = onTransitionDone;
+  const finish = useCallback((now: boolean): void => {
+    if (settled.current === now) return;
+    settled.current = now;
+    latestDone.current?.(now);
+  }, []);
+
+  /* With reduced motion, or in a part of the page that is not shown, no transition runs and none ends. */
+  useEffect(() => {
+    if (settled.current !== open && endingAnimations(rootRef.current).length === 0) finish(open);
+  }, [finish, open]);
+
   /* `inert` is set as a DOM property, which works the same across React versions. */
   useEffect(() => {
     const node = innerRef.current;
@@ -79,7 +97,7 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Colla
   return (
     <div
       {...rest}
-      ref={ref}
+      ref={setRoot}
       className={cx("uir-collapse", classNames?.root, className)}
       style={{ ...style, ["--uir-collapse-min" as string]: size }}
       data-open={open ? "" : undefined}
@@ -89,7 +107,7 @@ export const Collapse = forwardRef<HTMLDivElement, CollapseProps>(function Colla
         onTransitionEnd?.(event);
         if (event.target !== event.currentTarget) return;
         if (!open && unmountOnExit) setMounted(false);
-        onTransitionDone?.(open);
+        finish(open);
       }}
     >
       <div

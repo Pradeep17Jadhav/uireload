@@ -92,13 +92,15 @@ export interface SnackbarOwnProps {
    *
    * @default true
    */
+  showCloseButton?: boolean | undefined;
+
+  /** The older name of `showCloseButton`. @deprecated Use `showCloseButton`. */
   showClose?: boolean | undefined;
 
-  /**
-   * Announced name for the close control.
-   *
-   * @default "Close"
-   */
+  /** Accessible name for the close button, from the i18n catalog by default. */
+  closeButtonLabel?: string | undefined;
+
+  /** The older name of `closeButtonLabel`. @deprecated Use `closeButtonLabel`. */
   closeLabel?: string | undefined;
 
   /**
@@ -111,6 +113,9 @@ export interface SnackbarOwnProps {
    *
    * @default false
    */
+  closeOnOutsidePress?: boolean | undefined;
+
+  /** The older name of `closeOnOutsidePress`. @deprecated Use `closeOnOutsidePress`. */
   dismissOnClickOutside?: boolean | undefined;
 
   /**

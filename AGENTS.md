@@ -333,7 +333,8 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
    | Visual change with the same API                                                                                                                                                                           | minor, called out in the CHANGELOG |
 
    The library is stable since 1.0.0, so a breaking change waits for the next major release. Until then, add the new
-   way beside the old one and mark the old one `@deprecated`.
+   way beside the old one, mark the old one `@deprecated`, and add a row to `docs/next-major.md`. That file is
+   the to-do list of the next major release. Put a breaking change there too when it has no way beside the old one.
 
 3. **Keep the conventions while you are there:** a hard-coded value you touch becomes a token
    (`npm run lint:css` will insist), a modifier class becomes a `data-*` attribute, and a missing part
@@ -480,6 +481,7 @@ every row that applies, and write a test for it. Rows marked **(tested)** fail t
 | Report a change only when the value changed, once, and never `null` on the way to a new value.                                                              | Callers saved the same value again, or cleared it.                                                                               |
 | Put `disabled` and `loading` in front of every path: click, keyboard, drop, and a component rendered as a link.                                             | A disabled link ran `onClick`, and a drop on a disabled upload left the page.                                                    |
 | Take `ref` with `forwardRef`, and not from the props. **(tested)**                                                                                          | React 18 does not pass it as a prop, and says nothing: eleven components had no `ref` there, so focus did not go into a popover. |
+| Pass `form` on to a hidden input, together with `name`.                                                                                                     | A field outside its form was not sent with it.                                                                                   |
 | Forward `ref`, `id` and every native handler in every branch that returns markup. Compose handlers with `composeHandlers` and refs with `composeRefs`.      | `Chip`, `Popover` and `Snackbar` dropped them in some of their forms.                                                            |
 | Validate after the user has typed or left the field, not before.                                                                                            | Fields showed an error on text nobody typed.                                                                                     |
 | When an answer arrives late, look where the focus is and what is being asked now before you act on it.                                                      | `EditableText` took the focus back from the next field, and `MentionField` offered the answer to another sign.                   |
@@ -489,14 +491,16 @@ every row that applies, and write a test for it. Rows marked **(tested)** fail t
 
 **Servers, languages and direction**
 
-| Do                                                                                                                           | Because                                                                                           |
-| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Read no browser global while rendering, `CSS.escape` included. Build an id from a value with `idPart`. **(tested)**          | `TabBar` and `RadioGroup` threw on a server.                                                      |
-| Format and parse dates only with `src/internal/date.ts`. **(tested)**                                                        | A bare `Intl.DateTimeFormat` uses the locale's calendar, so Persian and Thai showed other months. |
-| Format numbers, plurals and sorted text with `src/internal/intl.ts`, never with `new Intl` or `toLocaleString`. **(tested)** | A formatter is slow to make, and components made new ones for each cell on each redraw.           |
-| Never build a word from parts, such as a translated word and an "s". Give it a message of its own.                           | `Pagination` was called "Seites" in German.                                                       |
-| Mirror the pointer in right-to-left: measure from the right edge, and flip an animation that moves along the line.           | Dragging a `Slider` moved it the wrong way.                                                       |
-| Give a message with a number in it a separate form for one.                                                                  | "1 files".                                                                                        |
+| Do                                                                                                                              | Because                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Read no browser global while rendering, `CSS.escape` included. Build an id from a value with `idPart`. **(tested)**             | `TabBar` and `RadioGroup` threw on a server.                                                      |
+| Format and parse dates only with `src/internal/date.ts`. **(tested)**                                                           | A bare `Intl.DateTimeFormat` uses the locale's calendar, so Persian and Thai showed other months. |
+| Format numbers, plurals and sorted text with `src/internal/intl.ts`, never with `new Intl` or `toLocaleString`. **(tested)**    | A formatter is slow to make, and components made new ones for each cell on each redraw.           |
+| Never build a word from parts, such as a translated word and an "s". Give it a message of its own.                              | `Pagination` was called "Seites" in German.                                                       |
+| Mirror the pointer in right-to-left: measure from the right edge, and flip an animation that moves along the line.              | Dragging a `Slider` moved it the wrong way.                                                       |
+| Write every number and percentage that is shown or announced with the formatters of the locale, also a page number or a rating. | Arabic pages had Latin digits in `Pagination`.                                                    |
+| Compare typed text with `foldText`, and trim it.                                                                                | Typing "e" did not find "École", and a space at the end found nothing.                            |
+| Give a message with a number in it a separate form for one.                                                                     | "1 files".                                                                                        |
 
 **Speed and shared code**
 

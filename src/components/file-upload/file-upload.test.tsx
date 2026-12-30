@@ -218,3 +218,20 @@ describe("FileUpload: disabled", () => {
     }
   });
 });
+
+describe("FileUpload: sizes and checks", () => {
+  it("does not write a thousand of a unit when rounding reaches the next one", () => {
+    expect(formatSize(999_950, "en")).toBe("1 MB");
+    expect(formatSize(999_400, "en")).toBe("999 kB");
+    expect(formatSize(999, "en")).toBe("999 byte");
+  });
+
+  it("runs your own check only on files that passed the others", () => {
+    const validate = vi.fn(() => null);
+    render(<FileUpload label="Files" accept=".pdf" validate={validate} />);
+    fireEvent.drop(document.querySelector(".uir-file-upload__dropzone")!, {
+      dataTransfer: { files: [new File(["a"], "a.txt", { type: "text/plain" })], types: ["Files"] },
+    });
+    expect(validate).not.toHaveBeenCalled();
+  });
+});

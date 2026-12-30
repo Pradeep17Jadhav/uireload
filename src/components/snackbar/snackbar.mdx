@@ -29,8 +29,8 @@ Two callbacks are called for every close, controlled or not:
 - `onOpenChange(open)` has the new state. A controlled snackbar closes nothing itself, so set `open` here if it should close.
 - `onClose(reason)` says why, with a `SnackbarCloseReason` of `"timeout"`, `"dismiss"` or `"escape"`. Setting `open` here works just as well.
 - A close request is idempotent: a timer expiring and `Escape` arriving in the same tick reports once.
-- `showClose` (default `true`) renders the close control with `closeLabel` (default `"Close"`).
-- `dismissOnClickOutside` defaults to `false`. Leave it off for messages that carry a control; a stray click should not throw away what the user was reaching for.
+- `showCloseButton` (default `true`) renders the close control with `closeButtonLabel` (default `"Close"`).
+- `closeOnOutsidePress` defaults to `false`. Leave it off for messages that carry a control; a stray click should not throw away what the user was reaching for.
 
 ### Duration and pausing
 
@@ -99,6 +99,12 @@ Six places on the screen. Pick one and use it for the whole app, so that people 
 In a right-to-left language the icon, the text and the buttons swap sides by themselves. High contrast keeps the edges clear.
 
 <Canvas of={SnackbarStories.HighContrastRtl} />
+
+### Close on a press outside
+
+`closeOnOutsidePress` suits a message that has no action in it.
+
+<Canvas of={SnackbarStories.DismissOnClickOutside} />
 
 ## Props
 

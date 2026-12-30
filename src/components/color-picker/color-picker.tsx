@@ -59,6 +59,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       disabled: disabledProp,
       size = "md",
       name,
+      form,
       messages,
       id: idProp,
       className,
@@ -241,7 +242,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           </div>
         ) : null}
         {name === undefined ? null : (
-          <input type="hidden" name={name} value={shown ?? ""} disabled={disabled} />
+          <input type="hidden" name={name} form={form} value={shown ?? ""} disabled={disabled} />
         )}
         {inline ? null : (
           <Popover

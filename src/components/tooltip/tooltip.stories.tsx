@@ -206,7 +206,7 @@ export const NoLabel: Story = {
   ),
 };
 
-/** `variant="plain"` is a quiet surface for longer text, and `tone` colors it. `maxWidth` sets where the text wraps. */
+/** `variant="plain"` is a quiet surface for longer text, `soft` a pale one in the colour of `tone`. `maxWidth` sets where the text wraps. */
 export const Looks: Story = {
   render: () => (
     <div
@@ -214,7 +214,7 @@ export const Looks: Story = {
         alignItems: "center",
         display: "flex",
         flexWrap: "wrap",
-        gap: "6rem",
+        gap: "9rem 6rem",
         padding: "5rem 2rem",
       }}
     >
@@ -223,6 +223,9 @@ export const Looks: Story = {
       </Tooltip>
       <Tooltip open label="This cannot be undone" tone="danger" placement="bottom">
         <span>Danger</span>
+      </Tooltip>
+      <Tooltip open variant="soft" tone="info" label="Prices are 15 minutes old">
+        <span>Soft</span>
       </Tooltip>
       <Tooltip
         open

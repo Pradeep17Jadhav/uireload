@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
+import { UIReloadConfigProvider } from "uireload";
 import { FormField } from "uireload/components/form-field";
 import { Rating, type RatingProps } from "uireload/components/rating";
 
@@ -82,5 +83,16 @@ describe("Rating", () => {
     expect(slider).toHaveAttribute("aria-invalid", "true");
     expect(slider).toHaveAccessibleDescription("Choose a rating");
     expect(container.querySelector("input")).toHaveValue("3");
+  });
+});
+
+describe("Rating: the number of the language", () => {
+  it("writes the shown value as the locale does", () => {
+    const { container } = render(
+      <UIReloadConfigProvider locale="de">
+        <Rating label="Note" value={3.5} precision={0.5} showValue />
+      </UIReloadConfigProvider>
+    );
+    expect(container.querySelector(".uir-rating__value")).toHaveTextContent("3,5");
   });
 });

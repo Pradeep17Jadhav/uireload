@@ -58,6 +58,12 @@ An item with `onSelect` does something and leads nowhere, such as "More" that op
 
 <Canvas of={BottomNavStories.MoreAction} />
 
+### Looks
+
+`variant` marks the current place with a tint, a full colour, or a line at the top of the bar.
+
+<Canvas of={BottomNavStories.Looks} />
+
 ## Props
 
 <ArgTypes of={BottomNavStories} />
@@ -82,7 +88,7 @@ These classes are stable:
 
 `classNames` has a key for each of these parts: `root`, `list`, `item`, `link`, `icon`, `badge`, `label`.
 
-State is exposed as `data-dot`, `data-inline`, `data-labels`, `data-position`, `data-tone`.
+State is exposed as `data-dot`, `data-inline`, `data-labels`, `data-position`, `data-tone`, `data-variant`.
 
 Set these on the component or any ancestor: `--uir-bottom-nav-border`, `--uir-bottom-nav-current`, `--uir-bottom-nav-fill`, `--uir-bottom-nav-height`, `--uir-bottom-nav-item-max`, `--uir-bottom-nav-mark`.
 

@@ -54,6 +54,13 @@ No new component, but more options in about 45 of them: bookings by the night in
 buttons, badges and chips, cards and chips in `RadioGroup`, tabs that close, and more. An option was added only when a
 common screen needs it, and none of them changes a default. The examples page of the documentation puts them together.
 
+## Done: 1.1.0, a review of every component
+
+No new component. About 25 bugs are fixed, and the looks that people miss first are there: ten for `Spinner`, and more for
+`TabBar`, `Navbar`, `Pagination`, `Divider`, `Skeleton`, `Tooltip`, `TrendValue`, `BottomNav` and `Carousel`. A look was added
+only where a common screen uses it. The same prop has the same name in more components, with the old name still there. What
+could not be done without breaking code is in [`next-major.md`](./next-major.md).
+
 ## Done: 1.0.0, the first stable version
 
 No new component. The API is what it stays until 2.0.0: the old `onChange` name of five components is gone, and
@@ -99,13 +106,17 @@ for AI coding agents, are in the same release.
 
 ## Next
 
-| Candidate                                    | Why                                                                                                                                        |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Virtualised `List` and `Table`               | Only when a consumer's row count makes rendering every row measurable.                                                                     |
-| Responsive `spacing` on Grid                 | `Stack` has it. Add it to Grid when a consumer needs it.                                                                                   |
-| Pasting over several cells in `DataTable`    | Cells are edited one at a time. Add it when a consumer moves work from a spreadsheet.                                                      |
-| Split `BASE_MESSAGES` into one per component | Every component with a built-in string brings all of them, about 2.5 kB gzipped once per app. Splitting them touches every such component. |
-| Times in `DateRangeField`                    | It picks whole days. Add it with `TimeField` when a consumer needs it.                                                                     |
+| Candidate                                                                                             | Why                                                                                                                                        |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Virtualised `List` and `Table`                                                                        | Only when a consumer's row count makes rendering every row measurable.                                                                     |
+| Responsive `spacing` on Grid                                                                          | `Stack` has it. Add it to Grid when a consumer needs it.                                                                                   |
+| Pasting over several cells in `DataTable`                                                             | Cells are edited one at a time. Add it when a consumer moves work from a spreadsheet.                                                      |
+| Split `BASE_MESSAGES` into one per component                                                          | Every component with a built-in string brings all of them, about 2.5 kB gzipped once per app. Splitting them touches every such component. |
+| Times in `DateRangeField`                                                                             | It picks whole days. Add it with `TimeField` when a consumer needs it.                                                                     |
+| `status` on `Checkbox`, `Switch`, `ColorPicker` and `FileUpload`                                      | The text fields have it. `Switch` has no `invalid` either.                                                                                 |
+| `floatingLabel` on `DateRangeField`, `SearchField`, `NumberField`, `MultiCombobox` and `MentionField` | A form with floating labels has to mix two kinds of label when it uses one of these.                                                       |
+| `presets`, `renderDay` and `showWeekNumbers` on `DateTimeField`                                       | `DateField` has them.                                                                                                                      |
+| `fullWidth`, `readOnly` and `slotProps` on `ColorPicker`                                              | The other fields have them.                                                                                                                |
 
 ## Known gaps
 

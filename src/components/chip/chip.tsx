@@ -97,7 +97,7 @@ export const Chip = forwardRef<HTMLElement, ChipProps>(function Chip(inProps, re
     "data-intent": intent,
     "data-tone": tone,
     "data-size": size,
-    "data-variant": variant,
+    "data-variant": variant === "soft" ? "filled" : variant,
     "data-shape": shape,
     "data-selected": intent === "button" && selected ? "" : undefined,
     "data-disabled": disabled ? "" : undefined,

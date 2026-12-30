@@ -225,7 +225,12 @@ export type {
  * `mode` prop was rejected.
  */
 export { Spinner } from "./components/spinner";
-export type { SpinnerProps, SpinnerOwnProps, SpinnerSize } from "./components/spinner";
+export type {
+  SpinnerProps,
+  SpinnerOwnProps,
+  SpinnerSize,
+  SpinnerVariant,
+} from "./components/spinner";
 
 export { Loader } from "./components/loader";
 export type { LoaderProps, LoaderOwnProps, LoaderSize } from "./components/loader";

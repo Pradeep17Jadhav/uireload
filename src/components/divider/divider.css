@@ -101,6 +101,46 @@
     --uir-divider-style: dotted;
   }
 
+  /* Two lines and the gap between them take three times the weight of one. */
+  .uir-divider[data-variant="double"] {
+    --uir-divider-style: double;
+    --uir-divider-weight: calc(var(--uir-control-border-width) * 3);
+  }
+
+  .uir-divider[data-variant="double"][data-weight="thick"] {
+    --uir-divider-weight: calc(var(--uir-control-border-width) * 6);
+  }
+
+  .uir-divider[data-tone] {
+    --uir-divider-color: var(--uir-tone-border);
+    --uir-divider-label: var(--uir-tone-text);
+  }
+
+  .uir-divider[data-variant="fade"] {
+    border-image: linear-gradient(
+        var(--_to, to right),
+        transparent,
+        var(--uir-divider-color) 20% 80%,
+        transparent
+      )
+      1; /* uir-css-disable: both ends fade alike */
+  }
+
+  .uir-divider[data-variant="fade"][data-orientation="vertical"] {
+    --_to: to bottom;
+  }
+
+  /* Beside a label, each half fades away from it. */
+  .uir-divider[data-variant="fade"][data-labelled]::before,
+  .uir-divider[data-variant="fade"][data-labelled]:dir(rtl)::after {
+    border-image: linear-gradient(to right, transparent, var(--uir-divider-color)) 1; /* uir-css-disable: mirrored by :dir() */
+  }
+
+  .uir-divider[data-variant="fade"][data-labelled]::after,
+  .uir-divider[data-variant="fade"][data-labelled]:dir(rtl)::before {
+    border-image: linear-gradient(to right, var(--uir-divider-color), transparent) 1; /* uir-css-disable: mirrored by :dir() */
+  }
+
   /* A short piece of the line stays, so that the label still stands on it. */
   .uir-divider[data-orientation="horizontal"][data-labelled][data-label-align="start"]::before,
   .uir-divider[data-orientation="horizontal"][data-labelled][data-label-align="end"]::after {
@@ -115,8 +155,11 @@
    * deliberate gap do not look the same to anyone relying on the gap.
    */
   @media (forced-colors: active) {
-    .uir-divider {
+    .uir-divider,
+    .uir-divider[data-variant][data-labelled][data-orientation]::before,
+    .uir-divider[data-variant][data-labelled][data-orientation]::after {
       border-color: CanvasText;
+      border-image: none;
       forced-color-adjust: none;
     }
 

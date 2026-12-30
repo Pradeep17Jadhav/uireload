@@ -54,6 +54,12 @@ Moves on by itself, with a button to stop it. It also waits for a pointer or foc
 
 <Canvas of={CarouselStories.AutoPlay} />
 
+### Indicators
+
+`indicator` draws the positions as dots, as bars that share a line, or as words for a long row of slides.
+
+<Canvas of={CarouselStories.Indicators} />
+
 ## Props
 
 <ArgTypes of={CarouselStories} />
@@ -79,9 +85,10 @@ These classes are stable:
 - `.uir-carousel__controls`
 - `.uir-carousel__play`
 - `.uir-carousel__dots`
+- `.uir-carousel__count`
 - `.uir-carousel__dot`
 
-`classNames` has a key for each of these parts: `root`, `frame`, `viewport`, `slide`, `previous`, `next`, `controls`, `dots`, `dot`, `play`.
+`classNames` has a key for each of these parts: `root`, `frame`, `viewport`, `slide`, `previous`, `next`, `controls`, `dots`, `count`, `dot`, `play`.
 
 State is exposed as `data-arrows`, `data-shown`.
 

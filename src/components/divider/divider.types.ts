@@ -7,6 +7,7 @@ import type { PartClassNames } from "../../types";
  */
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
+import type { Tone } from "../../foundations";
 
 /** Which way the rule runs. */
 export type DividerOrientation = "horizontal" | "vertical";
@@ -53,8 +54,11 @@ export interface DividerOwnProps {
    */
   weight?: DividerWeight | undefined;
 
-  /** How the line is drawn. @default "solid" */
-  variant?: "solid" | "dashed" | "dotted" | undefined;
+  /** How the line is drawn. `double` is two lines, and `fade` goes away towards the ends. @default "solid" */
+  variant?: "solid" | "dashed" | "dotted" | "double" | "fade" | undefined;
+
+  /** Colour of the line and its label. The quiet border colour of the theme without it. */
+  tone?: Tone | undefined;
 
   /**
    * The line is only visual, so assistive technology skips it.

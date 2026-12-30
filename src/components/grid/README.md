@@ -51,7 +51,7 @@ spans add up to a full row whatever the spacing.
 ## CSS contract
 
 ```
-.uir-grid   data-container, data-item (a child of a container),, data-auto
+.uir-grid   data-container, data-item (a child of a container), data-auto
             data-xs | data-sm | data-md | data-lg | data-xl  = span | auto | grow,
             data-offset-xs, data-offset-sm, data-offset-md, data-offset-lg, data-offset-xl
 ```

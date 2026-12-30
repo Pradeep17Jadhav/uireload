@@ -96,3 +96,8 @@ export const FloatingLabel: Story = {
     </div>
   ),
 };
+
+/** `clearable` adds a button that empties the field while it has a value. */
+export const Clearable: Story = {
+  args: { clearable: true, defaultValue: "14:30" },
+};

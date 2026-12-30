@@ -597,3 +597,18 @@ describe("Dialog: a field in it", () => {
     expect(screen.getByRole("dialog")).toHaveAttribute("data-padding", "none");
   });
 });
+
+describe("Dialog: a close button beside the parts", () => {
+  it("shows the close button when the title is a DialogTitle", async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    render(
+      <Dialog defaultOpen showCloseButton onOpenChange={onOpenChange}>
+        <DialogTitle>Rename file</DialogTitle>
+        <DialogContent>Choose a new name.</DialogContent>
+      </Dialog>
+    );
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+});

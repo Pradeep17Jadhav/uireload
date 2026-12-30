@@ -118,6 +118,42 @@ With a plain number the callbacks give a number too. `hideLabel` leaves the labe
 
 <Canvas of={SliderStories.OneNumber} />
 
+### Only the marked values
+
+`step={null}` with `marks` stops the thumb at the marks alone.
+
+<Canvas of={SliderStories.Discrete} />
+
+### Both ends on one value
+
+A range may have no width. Drag either thumb to open it again.
+
+<Canvas of={SliderStories.Collapsed} />
+
+### Vertical, with the value
+
+The bubble with the value sits beside the track.
+
+<Canvas of={SliderStories.VerticalValueLabel} />
+
+### Helper text
+
+The text is announced with the slider.
+
+<Canvas of={SliderStories.WithHelperText} />
+
+### Sizes
+
+The size of the track and the thumb. The area to press stays large.
+
+<Canvas of={SliderStories.Sizes} />
+
+### In a form
+
+With `name` the value is sent with the form.
+
+<Canvas of={SliderStories.InAForm} />
+
 ## Props
 
 <ArgTypes of={SliderStories} />

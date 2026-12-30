@@ -223,6 +223,17 @@
     padding: var(--_pad) var(--_pad) 0;
   }
 
+  /* Beside a title that is a part, the button lies over the end of its row. */
+  .uir-dialog__close[data-over-title] {
+    inset-block-start: calc(var(--_pad) - var(--uir-space-6));
+    inset-inline-end: var(--_pad);
+    position: absolute;
+  }
+
+  .uir-dialog__close[data-over-title] + .uir-dialog__title-part {
+    padding-inline-end: calc(var(--_pad) + var(--uir-control-height-sm));
+  }
+
   .uir-dialog__title-part + .uir-dialog__content:not([data-dividers]) {
     padding-block-start: var(--uir-space-8);
   }

@@ -15,7 +15,7 @@ An avatar shows at most one thing at a time. When an image is present it is anno
 - `initials` are shown when there is no image. Generate them with the exported `initialsFrom` helper, which uses the first and last word (`"Augusta Ada King"` becomes `"AK"`, `"Ada"` becomes `"AD"`). `initialsFrom` is exported so avatars and bylines derive initials the same way, and you can pass your own string for names it cannot split.
 - `children` is fallback content when there is no image, such as an icon or caller-made initials. Explicit `initials` win when both are given.
 - `slotProps.img` forwards attributes to the inner `<img>`, such as `loading` or `onError`.
-- `tone` (default `"neutral"`) is the fill when there is no image. `variant` is `"circular"` (default) or `"rounded"`. `fit` is `"cover"` (default) or `"contain"` for logos that should not be cropped.
+- `tone` (default `"neutral"`) is the fill when there is no image. `shape` is `"circular"` (default), `"rounded"` or `"square"`. `fit` is `"cover"` (default) or `"contain"` for logos that should not be cropped.
 - `interactive` renders a real `<button type="button">`, giving one tab stop and native activation for avatars that open a profile menu. Default is `false`; `disabled` is only meaningful with `interactive` and also disables the button natively.
 - `badge` renders an overlay outside the avatar box and is `aria-hidden`. Put counts that matter in the accessible name or beside the avatar.
 
@@ -108,6 +108,24 @@ Round for people, rounded or square for teams and companies. `tone="auto"` picks
 
 <Canvas of={AvatarStories.ShapesAndColors} />
 
+### Tones
+
+The tone fills the avatar where there is no picture.
+
+<Canvas of={AvatarStories.Tones} />
+
+### Initials of your own
+
+`initials` replaces the letters that are taken from `name`.
+
+<Canvas of={AvatarStories.ExplicitInitials} />
+
+### In a row
+
+Beside the name and the status of an account. The avatar is decoration there, because the name is written next to it.
+
+<Canvas of={AvatarStories.AccountRow} />
+
 ## Props
 
 <ArgTypes of={AvatarStories} />
@@ -150,7 +168,7 @@ Component tokens can be set at any scope:
 - `--uir-avatar-badge-fill`
 - `--uir-avatar-badge-text`
 
-The corner radius follows `variant` (`circular` or `rounded`).
+The corner radius follows `shape`.
 
 `.uir-avatar__status` is stable too.
 

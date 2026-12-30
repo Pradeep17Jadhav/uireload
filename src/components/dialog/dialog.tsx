@@ -298,6 +298,19 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(in
   const labelledBy = titleId ?? consumerAriaLabelledBy;
 
   const closeLabel = closeButtonLabel ?? t("common.close");
+  const hasHeader = isRenderable(content.header) || hasTitle || (showCloseButton && !hasTitlePart);
+  const closeButton = showCloseButton ? (
+    <button
+      type="button"
+      className={cx("uir-dialog__close", classNames?.["close"])}
+      aria-label={closeLabel}
+      data-over-title={hasHeader ? undefined : ""}
+      onClick={() => close("escape")}
+    >
+      {/* A typographic glyph, decorative by construction: the button's name is the label. */}
+      <span aria-hidden="true">×</span>
+    </button>
+  ) : null;
 
   const close = (reason: DialogCloseReason): void => {
     setOpen(false);
@@ -369,7 +382,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(in
           aria-hidden={closing ? true : rest["aria-hidden"]}
           data-closing={closing ? "" : undefined}
         >
-          {(isRenderable(content.header) || hasTitle || (showCloseButton && !hasTitlePart)) && (
+          {hasHeader && (
             <div className={cx("uir-dialog__header", classNames?.["header"])}>
               {isRenderable(content.header) ? (
                 <div className={cx("uir-dialog__header-content", classNames?.["header-content"])}>
@@ -383,19 +396,11 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(in
                 </h2>
               ) : null}
 
-              {showCloseButton ? (
-                <button
-                  type="button"
-                  className={cx("uir-dialog__close", classNames?.["close"])}
-                  aria-label={closeLabel}
-                  onClick={() => close("escape")}
-                >
-                  {/* A typographic glyph, decorative by construction: the button's name is the label. */}
-                  <span aria-hidden="true">×</span>
-                </button>
-              ) : null}
+              {closeButton}
             </div>
           )}
+          {/* A `DialogTitle` has the first row to itself, so the button lies over the end of it. */}
+          {hasTitlePart && !hasHeader ? closeButton : null}
 
           <DialogContext.Provider value={titleContext}>
             {usesParts ? (

@@ -37,7 +37,7 @@ scripts/               build, export-map, CSS lint, size, release and icon gener
 .storybook/            Storybook config, theme presets and toolbars
                        and the look, sections and "Getting started" pages of the documentation
 docs/                  architecture, foundations, theming, i18n, RTL, accessibility, testing, roadmap,
-                       references, and the lists of components to build next
+                       references, the lists of components to build next, and what 2.0.0 will change
 dist/docs/             generated docs for AI coding agents; never edited by hand
 ```
 
@@ -71,7 +71,8 @@ npm run sync:exports
 npm run storybook
 ```
 
-What to build next is in [`docs/new-components.md`](./docs/new-components.md).
+What to build next is in [`docs/new-components.md`](./docs/new-components.md). What has to wait for the next major release is in
+[`docs/next-major.md`](./docs/next-major.md).
 
 Then follow the step-by-step playbook in [`AGENTS.md`](./AGENTS.md) section 5.1 (section 5.2 for
 changing a component, 5.3 for icons, 5.5 for a secondary component). In short:

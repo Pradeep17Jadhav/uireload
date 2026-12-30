@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { renderWithProviders } from "uireload-test";
 
+import { UIReloadConfigProvider } from "uireload";
 import { Loader } from "uireload/components/loader";
 
 /*
@@ -265,5 +266,16 @@ describe("Loader", () => {
     const host = screen.getByTestId("root").parentElement as HTMLElement;
     expect(host).toHaveAttribute("data-uir-scheme", "high-contrast");
     expect(screen.getByTestId("root")).toHaveAttribute("aria-valuenow", "40");
+  });
+});
+
+describe("Loader: the number of the language", () => {
+  it("writes the percentage as the locale does", () => {
+    const { container } = render(
+      <UIReloadConfigProvider locale="de">
+        <Loader value={45} label="Hochladen" showValue />
+      </UIReloadConfigProvider>
+    );
+    expect(container.querySelector(".uir-loader__value")?.textContent).toBe("45\u00a0%");
   });
 });

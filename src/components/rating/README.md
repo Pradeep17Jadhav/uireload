@@ -38,6 +38,7 @@ A row of stars that shows a rating, or lets people give one.
 | `size`          | `Size`                                | `"md"`      | Size of the stars.                                                              |
 | `tone`          | `Tone`                                | `"warning"` | Colour of the full stars.                                                       |
 | `name`          | `string`                              | —           | Name of the value in a form.                                                    |
+| `form`          | `string`                              | —           | Id of the form to send the value with, when the field is not inside it.         |
 | `messages`      | `Messages`                            | —           | Replaces the built-in strings, for translation.                                 |
 
 `className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.

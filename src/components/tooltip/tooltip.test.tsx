@@ -592,3 +592,55 @@ describe("Tooltip: around a control", () => {
     expect(trigger()).not.toHaveAttribute("data-bare");
   });
 });
+
+describe("Tooltip: what opens and closes it", () => {
+  it("does not open from the focus that a tap gives a button", () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <Tooltip label="Delete row">
+          <button type="button">x</button>
+        </Tooltip>
+      );
+      const button = screen.getByRole("button");
+      touch(button, "pointerdown");
+      touch(button, "pointerup");
+      act(() => button.focus());
+      act(() => void vi.advanceTimersByTime(100));
+      expect(screen.getByRole("tooltip", { hidden: true })).not.toBeVisible();
+
+      /* The keyboard still opens it afterwards. */
+      act(() => button.blur());
+      act(() => void vi.advanceTimersByTime(3000));
+      act(() => button.focus());
+      expect(screen.getByRole("tooltip")).toBeVisible();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("closes on blur after Escape closed it under the pointer", () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <Tooltip label="Delete row" delay={0} hideDelay={100}>
+          <button type="button">x</button>
+        </Tooltip>
+      );
+      const button = screen.getByRole("button");
+      act(() => button.focus());
+      fireEvent.pointerEnter(screen.getByRole("tooltip"), { pointerType: "mouse" });
+      fireEvent.keyDown(document.body, { key: "Escape" });
+      expect(screen.getByRole("tooltip", { hidden: true })).not.toBeVisible();
+
+      act(() => button.blur());
+      act(() => button.focus());
+      expect(screen.getByRole("tooltip")).toBeVisible();
+      act(() => button.blur());
+      act(() => void vi.advanceTimersByTime(200));
+      expect(screen.getByRole("tooltip", { hidden: true })).not.toBeVisible();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

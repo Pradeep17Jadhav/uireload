@@ -204,3 +204,31 @@ describe("Spinner: custom size, thickness and inherited colour", () => {
     expect(screen.getByTestId("root")).toHaveAttribute("data-tone", "inherit");
   });
 });
+
+describe("Spinner: variants", () => {
+  it.each([
+    ["ring", 1, 1, 0],
+    ["comet", 0, 1, 0],
+    ["dual-ring", 0, 2, 0],
+    ["segments", 0, 0, 8],
+    ["orbit", 1, 0, 1],
+    ["dots", 0, 0, 3],
+    ["bars", 0, 0, 3],
+    ["pulse", 0, 0, 1],
+    ["ripple", 0, 0, 2],
+    ["grid", 0, 0, 9],
+  ] as const)("draws %s from its own parts", (variant, tracks, arcs, marks) => {
+    render(<Spinner data-testid="root" variant={variant} label="Loading" />);
+    const root = screen.getByTestId("root");
+    expect(root).toHaveAttribute("data-variant", variant);
+    expect(root).toHaveAttribute("role", "progressbar");
+    expect(root.querySelectorAll(".uir-spinner__track")).toHaveLength(tracks);
+    expect(root.querySelectorAll(".uir-spinner__arc")).toHaveLength(arcs);
+    expect(root.querySelectorAll(".uir-spinner__mark")).toHaveLength(marks);
+  });
+
+  it("puts a class on each mark", () => {
+    render(<Spinner data-testid="root" variant="segments" classNames={{ mark: "mine" }} />);
+    expect(screen.getByTestId("root").querySelectorAll(".mine")).toHaveLength(8);
+  });
+});

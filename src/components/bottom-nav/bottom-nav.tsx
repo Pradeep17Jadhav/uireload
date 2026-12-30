@@ -47,6 +47,7 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(function Bottom
     label,
     labels = "always",
     position = "fixed",
+    variant = "soft",
     tone = "primary",
     inline = false,
     linkComponent: LinkComponent = "a",
@@ -77,6 +78,7 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(function Bottom
       className={cx("uir-bottom-nav", classNames?.root, className)}
       data-position={position}
       data-labels={labels}
+      data-variant={variant}
       data-tone={tone}
       data-inline={inline ? "" : undefined}
     >

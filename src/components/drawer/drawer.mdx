@@ -20,7 +20,7 @@ Open the drawer with `open` and `onClose` for controlled use, or `defaultOpen` f
 `modal` defaults to **`false`**, which suits the most common drawer — navigation:
 
 - **Non-modal (`modal={false}`):** no focus trap, no scroll lock, no backdrop, and no `aria-modal`. The page beside the drawer stays usable. Focus still moves into the panel on open so a keyboard user can reach it, and `Tab` moves past the panel rather than trapping.
-- **Modal (`modal={true}`):** adds `aria-modal="true"`, a focus trap, a scroll lock, and a backdrop. `dismissOnBackdropClick` (default `true`) applies only when modal. Use it for a confirmation or filter panel that must be finished before anything else happens.
+- **Modal (`modal={true}`):** adds `aria-modal="true"`, a focus trap, a scroll lock, and a backdrop. `closeOnBackdropPress` (default `true`) applies only when modal. Use it for a confirmation or filter panel that must be finished before anything else happens.
 
 Focus returns to the previously focused element on close in both modes.
 
@@ -44,8 +44,9 @@ Both are called for every close, as in `Dialog` and `Popover`, so set your state
 
 - `title` renders a real `<h2>` and names the dialog through `aria-labelledby`; without a `title`, pass `aria-label` on the root instead.
 - `header` is pinned above the title bar and `footer` below the body. The body is the only scrolling part.
-- `showClose` defaults to `true`; `closeLabel` defaults to `"Close"`.
-- `initialFocus` defaults to `"first"`, focusing the first focusable element inside or the panel itself when there is none. Use `"container"` when the first focusable element is the close control, or `"none"` to leave focus where it is.
+- `showCloseButton` defaults to `true`; `closeButtonLabel` defaults to `"Close"`.
+- `closeOnEscape={false}` keeps Escape from closing it, for the moment when closing would lose work. `restoreFocus={false}` leaves focus where it is when it closes.
+- `initialFocus` defaults to `"first"`, focusing the first focusable element inside or the panel itself when there is none. Use `"container"` when the first focusable element is the close control, a ref to name one element, or `"none"` to leave focus where it is.
 - `disabled` gives the drawer a non-actionable appearance. `className`, `style` and `ref` target the panel, never the backdrop.
 
 The panel does not animate unless you set `transition="slide"`. `classNames` keys are `root`, `backdrop`, `body`, `close`, `close-glyph`, `footer`, `handle`, `handle-bar`, `header`, `title` and `titlebar`.
@@ -105,6 +106,12 @@ Without a visible `title`, name the drawer with `aria-label` so that screen read
 A card at the side of the page, with room around it.
 
 <Canvas of={DrawerStories.Floating} />
+
+### Without a close button
+
+For a drawer that closes when something in it is picked. `Escape` still closes it.
+
+<Canvas of={DrawerStories.NoCloseControl} />
 
 ## Props
 

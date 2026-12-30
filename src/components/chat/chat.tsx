@@ -21,6 +21,7 @@ import {
   useLocale,
   useTranslator,
   longDate,
+  initialsOf,
 } from "../../internal";
 import { Avatar } from "../avatar";
 import { Button } from "../button";
@@ -42,15 +43,6 @@ function dayOf(dateTime: string | undefined): string | null {
   if (Number.isNaN(date.getTime())) return null;
   const two = (value: number): string => String(value).padStart(2, "0");
   return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
-}
-
-function initialsOf(name: string): string {
-  const words = name.trim().split(/\s+/);
-  const letters = [words[0], words.length > 1 ? words.at(-1) : undefined];
-  return letters
-    .map((word) => (word === undefined ? "" : (Array.from(word)[0] ?? "")))
-    .join("")
-    .toUpperCase();
 }
 
 function togetherWith(

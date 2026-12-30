@@ -185,7 +185,7 @@ function MultiComboboxInner<T>(
     let found: readonly T[];
     if (filterOptions) found = filterOptions(options, inputValue);
     else {
-      const needle = foldText(inputValue);
+      const needle = foldText(inputValue.trim());
       found =
         needle === ""
           ? options
@@ -734,6 +734,7 @@ function MultiComboboxInner<T>(
               key={keyOf(option)}
               type="hidden"
               name={name}
+              form={rest.form}
               value={keyOf(option)}
               disabled={disabled}
             />

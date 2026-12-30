@@ -7,7 +7,7 @@
 
 import { useEffect, useRef, type KeyboardEvent, type ReactElement } from "react";
 import { cx } from "./classnames";
-import { dayPeriods, toISOTime, type TimeFormat } from "./time";
+import { dayPeriods, formatTime, type TimeFormat } from "./time";
 import type { Translate } from "./translate";
 import { readDirection } from "./use-direction";
 import { useIsomorphicLayoutEffect } from "./use-media-query";
@@ -268,7 +268,7 @@ export function TimePanel({
         );
       })}
       <span className="uir-visually-hidden" aria-live="polite">
-        {value === null ? "" : toISOTime(value, format.seconds)}
+        {value === null ? "" : formatTime(value, format)}
       </span>
     </div>
   );

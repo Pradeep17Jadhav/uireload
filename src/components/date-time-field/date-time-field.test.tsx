@@ -164,3 +164,36 @@ describe("DateTimeField: floating label", () => {
     expect(container.querySelector(".uir-floating-notch, [data-floating-label]")).toBeNull();
   });
 });
+
+describe("DateTimeField: clearing", () => {
+  it("empties the field from a button, and shows the button only while there is something to clear", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <DateTimeField
+        label="When"
+        clearable
+        defaultValue="2026-03-15T14:30"
+        onValueChange={onValueChange}
+      />
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+    expect(screen.getByLabelText("When")).toHaveValue("");
+    expect(screen.getByLabelText("When")).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
+  });
+
+  it("clears text that is not a value too, and has no button where nothing can be changed", async () => {
+    const { rerender } = render(
+      <DateTimeField label="When" clearable defaultValue="2026-03-15T14:30" />
+    );
+    const field = screen.getByLabelText("When");
+    await userEvent.type(field, "x");
+    await userEvent.tab();
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(field).not.toHaveAttribute("aria-invalid", "true");
+    rerender(<DateTimeField label="When" clearable readOnly value="2026-03-15T14:30" />);
+    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
+  });
+});

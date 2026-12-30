@@ -6,7 +6,14 @@
  */
 
 import { forwardRef } from "react";
-import { cssLength, isRenderable, partProps, useDefaultProps } from "../../internal";
+import {
+  cssLength,
+  formatPercent,
+  isRenderable,
+  partProps,
+  useDefaultProps,
+  useLocale,
+} from "../../internal";
 import type { ProgressRingProps } from "./progress-ring.types";
 
 const STROKES = { thin: 6, regular: 10, thick: 16 } as const;
@@ -49,12 +56,12 @@ export const ProgressRing = forwardRef<HTMLDivElement, ProgressRingProps>(
       style,
       ...rest
     } = useDefaultProps("ProgressRing", inProps);
+    const locale = useLocale(undefined);
 
     const limit = max > 0 ? max : 100;
     const now = Number.isFinite(value) ? Math.min(Math.max(value, 0), limit) : 0;
     const share = now / limit;
-    const percent = `${Math.round(share * 100)}%`;
-    const text = valueLabel ?? percent;
+    const text = valueLabel ?? formatPercent(share * 100, locale);
 
     const named = NAMED.includes(String(size));
     const stroke = STROKES[thickness];

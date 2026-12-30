@@ -15,6 +15,7 @@ import {
   DateField,
   DateRangeField,
   DateTimeField,
+  EditableText,
   FileUpload,
   MonthPicker,
   MultiCombobox,
@@ -28,6 +29,7 @@ import {
   Switch,
   Textbox,
   TimeField,
+  TreeSelect,
 } from "uireload";
 
 const COUNTRIES = [
@@ -388,5 +390,104 @@ describe("a Combobox in a form", () => {
     await userEvent.type(screen.getByRole("combobox"), "Peru");
     await userEvent.tab();
     expect(values(form)).toEqual([["a", "Peru"]]);
+  });
+});
+
+/* A field can belong to a form that it is not inside of: `<input form="…">`. */
+describe("a field outside its form", () => {
+  it.each<[string, ReactElement, string]>([
+    ["Textbox", <Textbox key="" label="A" name="a" form="far" defaultValue="one" />, "one"],
+    [
+      "Combobox",
+      <Combobox
+        key=""
+        label="A"
+        name="a"
+        form="far"
+        options={COUNTRIES}
+        defaultValue={COUNTRIES[0]}
+      />,
+      "in",
+    ],
+    [
+      "MultiCombobox",
+      <MultiCombobox
+        key=""
+        label="A"
+        name="a"
+        form="far"
+        options={COUNTRIES}
+        defaultValue={[COUNTRIES[0]!]}
+      />,
+      "in",
+    ],
+    [
+      "Select",
+      <Select key="" label="A" name="a" form="far" options={COUNTRIES} defaultValue="in" />,
+      "in",
+    ],
+    ["NumberField", <NumberField key="" label="A" name="a" form="far" defaultValue={3} />, "3"],
+    [
+      "DateField",
+      <DateField key="" label="A" name="a" form="far" defaultValue="2026-03-15" />,
+      "2026-03-15",
+    ],
+    ["TimeField", <TimeField key="" label="A" name="a" form="far" defaultValue="14:30" />, "14:30"],
+    ["Rating", <Rating key="" label="A" name="a" form="far" defaultValue={3} />, "3"],
+    [
+      "ColorPicker",
+      <ColorPicker key="" label="A" name="a" form="far" defaultValue="#ff0000" />,
+      "#ff0000",
+    ],
+    [
+      "DateRangeField",
+      <DateRangeField
+        key=""
+        label="A"
+        startName="a"
+        form="far"
+        defaultValue={{ start: "2026-03-15", end: "2026-03-20" }}
+      />,
+      "2026-03-15",
+    ],
+    [
+      "EditableText",
+      <EditableText key="" label="A" name="a" form="far" defaultValue="one" />,
+      "one",
+    ],
+    [
+      "TreeSelect",
+      <TreeSelect
+        key=""
+        label="A"
+        name="a"
+        form="far"
+        items={[{ id: "x", label: "X" }]}
+        defaultValue={["x"]}
+      />,
+      "x",
+    ],
+  ])("%s sends its value with the form it names", (_name, field, sent) => {
+    render(
+      <>
+        <form id="far" data-testid="form" />
+        {field}
+      </>
+    );
+    expect(new FormData(screen.getByTestId<HTMLFormElement>("form")).get("a")).toBe(sent);
+  });
+
+  it("goes back to its default when the form it names is reset", () => {
+    const onValueChange = vi.fn();
+    render(
+      <>
+        <form id="far" data-testid="form" />
+        <Rating label="A" name="a" form="far" defaultValue={3} onValueChange={onValueChange} />
+      </>
+    );
+    fireEvent.keyDown(screen.getByRole("slider"), { key: "ArrowRight" });
+    expect(onValueChange).toHaveBeenLastCalledWith(4);
+    act(() => screen.getByTestId<HTMLFormElement>("form").reset());
+    expect(onValueChange).toHaveBeenLastCalledWith(3);
   });
 });

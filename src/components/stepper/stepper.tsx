@@ -20,6 +20,7 @@ import {
   composeHandlers,
   composeRefs,
   cx,
+  isRenderable,
   useDefaultProps,
   useTooNarrow,
   useTranslator,
@@ -75,6 +76,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     orientation: orientationProp = "horizontal",
     responsive = true,
     variant = "numbered",
+    tone = "primary",
     size = "md",
     labelPlacement: labelPlacementProp,
     showContent = false,
@@ -98,7 +100,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
   const stepWidth =
     labelPlacementProp === "inline-end"
       ? STEP_WIDTH.beside
-      : steps.some((item) => item.description !== undefined || item.errorText !== undefined)
+      : steps.some((item) => isRenderable(item.description) || isRenderable(item.errorText))
         ? STEP_WIDTH.text
         : STEP_WIDTH.label;
   const stacked = useTooNarrow(
@@ -189,7 +191,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
       {state === "completed" ? (
         /* Two borders rotated, so the tick is `currentcolor` and needs nothing in forced colours. */
         <span className={cx("uir-stepper__tick", classNames?.["tick"])} />
-      ) : item.icon !== undefined ? (
+      ) : isRenderable(item.icon) ? (
         <span className={cx("uir-stepper__icon", classNames?.["icon"])}>{item.icon}</span>
       ) : (
         <span className={cx("uir-stepper__number", classNames?.["number"])}>{index + 1}</span>
@@ -202,7 +204,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
       {marker(item, index, state)}
       <span className={cx("uir-stepper__text", classNames?.["text"])}>
         <span className={cx("uir-stepper__label", classNames?.["label"])}>{item.label}</span>
-        {item.description === undefined ? null : (
+        {!isRenderable(item.description) ? null : (
           <span
             className={cx("uir-stepper__description", classNames?.["description"])}
             id={`${baseId}-description-${index}`}
@@ -251,8 +253,8 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
         : `${noun} ${index + 1}`) + (item.optional === true ? `, ${optionalWord}` : "");
     /* The name replaces the button's content, so the rest of that content is its description. */
     const describedBy = [
-      item.description === undefined ? "" : `${baseId}-description-${index}`,
-      item.errorText === undefined ? "" : errorId,
+      !isRenderable(item.description) ? "" : `${baseId}-description-${index}`,
+      !isRenderable(item.errorText) ? "" : errorId,
     ]
       .filter((part) => part !== "")
       .join(" ");
@@ -281,7 +283,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
           key={item.id ?? index}
         >
           {body(item, index, state)}
-          {item.errorText === undefined ? null : (
+          {!isRenderable(item.errorText) ? null : (
             <span className={cx("uir-stepper__error", classNames?.["error"])} id={errorId}>
               {item.errorText}
             </span>
@@ -308,7 +310,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
         onClick={composeHandlers<React.MouseEvent<HTMLButtonElement>>(() => go(index), undefined)}
       >
         {body(item, index, state)}
-        {item.errorText === undefined ? null : (
+        {!isRenderable(item.errorText) ? null : (
           <span className={cx("uir-stepper__error", classNames?.["error"])} id={errorId}>
             {item.errorText}
           </span>
@@ -329,6 +331,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
       data-orientation={orientation}
       data-navigation={navigation}
       data-variant={variant}
+      data-tone={tone}
       data-size={size}
       data-label-placement={labelPlacement}
       data-disabled={disabled ? "" : undefined}

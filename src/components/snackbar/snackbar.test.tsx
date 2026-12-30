@@ -679,3 +679,28 @@ describe("Snackbar: outside presses and pausing", () => {
     expect(document.getElementById("saved")).not.toBeNull();
   });
 });
+
+describe("Snackbar: the names other components use", () => {
+  it("takes the new names, and still takes the old ones", () => {
+    const { rerender } = render(
+      <Snackbar open closeButtonLabel="Leave">
+        Saved
+      </Snackbar>
+    );
+    expect(screen.getByRole("button", { name: "Leave" })).toBeInTheDocument();
+    rerender(
+      <Snackbar open closeLabel="Go">
+        Saved
+      </Snackbar>
+    );
+    expect(screen.getByRole("button", { name: "Go" })).toBeInTheDocument();
+    for (const off of [{ showCloseButton: false }, { showClose: false }]) {
+      rerender(
+        <Snackbar open {...off}>
+          Saved
+        </Snackbar>
+      );
+      expect(screen.queryByRole("button")).toBeNull();
+    }
+  });
+});

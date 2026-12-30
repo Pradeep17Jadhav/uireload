@@ -9,28 +9,29 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop                | Type                                                     | Default          | Notes                                                                                                                               |
-| ------------------- | -------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `label`             | `string`                                                 | —                | Accessible name for the bar.                                                                                                        |
-| `items`             | `readonly TabItem[]`                                     | —                | Required.                                                                                                                           |
-| `value`             | `string`                                                 | —                | Controlled. Not `null`.                                                                                                             |
-| `defaultValue`      | `string`                                                 | first selectable | Uncontrolled, mount only.                                                                                                           |
-| `onValueChange`     | `(value: string) => void`                                | —                |                                                                                                                                     |
-| `onReorder`         | `(order: string[]) => void`                              | —                | Lets the user reorder the tabs. Put `items` in the order it gives.                                                                  |
-| `onClose`           | `((value: string) => void)`                              | —                | Adds a cross to each tab, for pages or files that people open and close. The Delete key does the same. Take the tab out of `items`. |
-| `actions`           | `ReactNode`                                              | —                | Something at the end of the row, such as a button that adds a tab.                                                                  |
-| `lazy`              | `boolean`                                                | `false`          | Unmount the unselected panels.                                                                                                      |
-| `orientation`       | `"horizontal" \| "vertical"`                             | `"horizontal"`   | Also selects the arrow axis.                                                                                                        |
-| `variant`           | `"underline" \| "pill" \| "enclosed"`                    | `"underline"`    | `pill` raises the chosen tab in a tinted track.                                                                                     |
-| `size`              | `"sm" \| "md" \| "lg"`                                   | `"md"`           | Height and text size of the tabs.                                                                                                   |
-| `fullWidth`         | `boolean`                                                | `false`          | Shares the width between the tabs.                                                                                                  |
-| `indicatorPosition` | `"auto" \| "block-end" \| "block-start" \| "inline-end"` | `"auto"`         |                                                                                                                                     |
-| `scrollable`        | `boolean`                                                | `true`           |                                                                                                                                     |
-| `activation`        | `"auto" \| "automatic" \| "manual"`                      | `"auto"`         | See below.                                                                                                                          |
-| `disabled`          | `boolean`                                                | `false`          |                                                                                                                                     |
-| `className`         | `string`                                                 | —                |                                                                                                                                     |
-| `ref`               | `Ref<HTMLDivElement>`                                    | —                | The `tablist`.                                                                                                                      |
-| `messages`          | `Messages`                                               | —                | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.                               |
+| Prop                | Type                                                       | Default          | Notes                                                                                                                               |
+| ------------------- | ---------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `label`             | `string`                                                   | —                | Accessible name for the bar.                                                                                                        |
+| `items`             | `readonly TabItem[]`                                       | —                | Required.                                                                                                                           |
+| `value`             | `string`                                                   | —                | Controlled. Not `null`.                                                                                                             |
+| `defaultValue`      | `string`                                                   | first selectable | Uncontrolled, mount only.                                                                                                           |
+| `onValueChange`     | `(value: string) => void`                                  | —                |                                                                                                                                     |
+| `onReorder`         | `(order: string[]) => void`                                | —                | Lets the user reorder the tabs. Put `items` in the order it gives.                                                                  |
+| `onClose`           | `((value: string) => void)`                                | —                | Adds a cross to each tab, for pages or files that people open and close. The Delete key does the same. Take the tab out of `items`. |
+| `actions`           | `ReactNode`                                                | —                | Something at the end of the row, such as a button that adds a tab.                                                                  |
+| `lazy`              | `boolean`                                                  | `false`          | Unmount the unselected panels.                                                                                                      |
+| `orientation`       | `"horizontal" \| "vertical"`                               | `"horizontal"`   | Also selects the arrow axis.                                                                                                        |
+| `variant`           | `"underline" \| "pill" \| "enclosed" \| "soft" \| "solid"` | `"underline"`    | `pill` raises the chosen tab in a tinted track, `enclosed` joins it to the panel, `soft` tints it and `solid` fills it.             |
+| `tone`              | `Tone`                                                     | `"primary"`      | Colour of the selected tab, for tabs with no `tone` of their own.                                                                   |
+| `size`              | `"sm" \| "md" \| "lg"`                                     | `"md"`           | Height and text size of the tabs.                                                                                                   |
+| `fullWidth`         | `boolean`                                                  | `false`          | Shares the width between the tabs.                                                                                                  |
+| `indicatorPosition` | `"auto" \| "block-end" \| "block-start" \| "inline-end"`   | `"auto"`         |                                                                                                                                     |
+| `scrollable`        | `boolean`                                                  | `true`           |                                                                                                                                     |
+| `activation`        | `"auto" \| "automatic" \| "manual"`                        | `"auto"`         | See below.                                                                                                                          |
+| `disabled`          | `boolean`                                                  | `false`          |                                                                                                                                     |
+| `className`         | `string`                                                   | —                |                                                                                                                                     |
+| `ref`               | `Ref<HTMLDivElement>`                                      | —                | The `tablist`.                                                                                                                      |
+| `messages`          | `Messages`                                                 | —                | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.                               |
 
 ### `TabItem`
 
@@ -158,7 +159,7 @@ With `onReorder`, `Alt` and an arrow key along the strip move the focused tab, a
 ## CSS contract
 
 ```
-.uir-tab-bar           the root; data-orientation, data-scrollable, data-indicator,, data-has-actions
+.uir-tab-bar           the root; data-orientation, data-scrollable, data-indicator, data-has-actions
                        data-variant, data-size, data-full-width, data-tone, data-disabled
 .uir-tab-bar__strip    role="tablist"; the scroll container
 .uir-tab-bar__tab      role="tab"; data-selected, data-focused, data-tone, and with onReorder
@@ -173,7 +174,7 @@ With `onReorder`, `Alt` and an arrow key along the strip move the focused tab, a
 
 Component-local tokens: `--uir-tab-pad-inline`, `--uir-tab-pad-block`, `--uir-tab-indicator-size`,
 `--uir-tab-bar-border`, `--uir-tab-indicator`, `--uir-tab-text`, `--uir-tab-badge-fill`,
-`--uir-tab-badge-text`. For `pill`: `--uir-tab-bar-track`, `--uir-tab-bar-thumb`, `--uir-tab-bar-radius`.
+`--uir-tab-badge-text`, `--uir-tab-bar-accent`. For `pill`: `--uir-tab-bar-track`, `--uir-tab-bar-thumb`, `--uir-tab-bar-radius`.
 
 The selection indicator is a `::after` on the tab rather than a separate element, so it is always
 exactly as wide as the tab it marks and needs no measuring in JavaScript.

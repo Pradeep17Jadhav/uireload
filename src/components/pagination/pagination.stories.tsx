@@ -198,11 +198,14 @@ export const InTableFooter: Story = {
   },
 };
 
-/** Plain and outlined, with rounded, round and square corners. */
+/** Plain, outlined and soft, with rounded, round and square corners. */
 export const Looks: Story = {
   render: () => (
     <div style={{ display: "grid", gap: "1rem" }}>
-      {(["rounded", "pill", "square"] as const).map((shape) => (
+      {(["plain", "outline", "soft"] as const).map((variant) => (
+        <Pagination key={variant} aria-label={variant} variant={variant} page={3} pageCount={9} />
+      ))}
+      {(["pill", "square"] as const).map((shape) => (
         <Pagination
           key={shape}
           aria-label={shape}
@@ -256,6 +259,17 @@ export const HighContrastRtl: Story = {
   render: (args) => (
     <div style={{ padding: "2rem" }}>
       <Pagination {...args} page={6} pageCount={20} />
+    </div>
+  ),
+};
+
+/** `tone` colours the current page. */
+export const Tones: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      {(["primary", "secondary", "success", "neutral"] as const).map((tone) => (
+        <Pagination key={tone} aria-label={tone} tone={tone} page={3} pageCount={9} />
+      ))}
     </div>
   ),
 };

@@ -812,3 +812,23 @@ describe("Menu: backdrop and attributes of an item", () => {
     expect(screen.getByTestId("copy")).toHaveAttribute("aria-label", "Copy row 12");
   });
 });
+
+describe("Menu: typing ahead", () => {
+  it("finds a letter with an accent by the plain letter", async () => {
+    const user = userEvent.setup();
+    render(
+      <Menu
+        open
+        anchor={null}
+        label="Actions"
+        items={[
+          { id: "a", label: "Cut" },
+          { id: "b", label: "Éditer" },
+        ]}
+      />
+    );
+    screen.getByRole("menuitem", { name: "Cut" }).focus();
+    await user.keyboard("e");
+    expect(screen.getByRole("menuitem", { name: "Éditer" })).toHaveFocus();
+  });
+});

@@ -50,7 +50,14 @@ const meta = {
       control: "inline-radio",
       options: ["auto", "block-end", "block-start", "inline-end"],
     },
-    variant: { control: "inline-radio", options: ["underline", "pill", "enclosed"] },
+    variant: {
+      control: "inline-radio",
+      options: ["underline", "pill", "enclosed", "soft", "solid"],
+    },
+    tone: {
+      control: "select",
+      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+    },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     fullWidth: { control: "boolean" },
     lazy: { control: "boolean" },
@@ -130,7 +137,7 @@ export const Vertical: Story = {
   args: { orientation: "vertical" },
 };
 
-/** A per-tab tone, which is why tone is not a bar-wide prop. */
+/** A `tone` on one tab wins over the `tone` of the bar. */
 export const Tones: Story = {
   render: (args) => (
     <div style={{ padding: "2rem" }}>
@@ -234,11 +241,11 @@ export const Disabled: Story = {
   args: { disabled: true },
 };
 
-/** An `icon` before each label, in all three looks. */
+/** An `icon` before each label, in every look. */
 export const WithIcons: Story = {
   render: () => (
     <div style={{ display: "grid", gap: "2rem" }}>
-      {(["underline", "pill", "enclosed"] as const).map((variant) => (
+      {(["underline", "pill", "enclosed", "soft", "solid"] as const).map((variant) => (
         <TabBar
           key={variant}
           label={variant}
@@ -321,4 +328,15 @@ export const Reorderable: Story = {
       />
     );
   },
+};
+
+/** `tone` on the bar colours the selected tab, in every look. */
+export const BarTone: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "var(--uir-space-24)", padding: "var(--uir-space-32)" }}>
+      {(["underline", "soft", "solid"] as const).map((variant) => (
+        <TabBar key={variant} {...args} label={variant} variant={variant} tone="success" />
+      ))}
+    </div>
+  ),
 };

@@ -6,7 +6,7 @@
  * drawer is often unreachable with a keyboard.
  */
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
@@ -519,5 +519,103 @@ describe("Drawer: padding", () => {
       </Drawer>
     );
     expect(screen.getByRole("dialog")).toHaveAttribute("data-padding", "none");
+  });
+});
+
+describe("Drawer: a missing name", () => {
+  it("warns in development, as Dialog does", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { rerender } = render(<Drawer open>Content</Drawer>);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("Drawer: no accessible name"));
+    warn.mockClear();
+    rerender(
+      <Drawer open title="Filters">
+        Content
+      </Drawer>
+    );
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+});
+
+describe("Drawer: the prop names it shares with Dialog", () => {
+  it("takes the new names, and still takes the old ones", () => {
+    const { rerender } = render(
+      <Drawer open title="Filters" closeButtonLabel="Leave">
+        x
+      </Drawer>
+    );
+    expect(screen.getByRole("button", { name: "Leave" })).toBeInTheDocument();
+    rerender(
+      <Drawer open title="Filters" closeLabel="Go">
+        x
+      </Drawer>
+    );
+    expect(screen.getByRole("button", { name: "Go" })).toBeInTheDocument();
+    for (const off of [{ showCloseButton: false }, { showClose: false }]) {
+      rerender(
+        <Drawer open title="Filters" {...off}>
+          x
+        </Drawer>
+      );
+      expect(screen.queryByRole("button")).toBeNull();
+    }
+  });
+
+  it.each([
+    [{ closeOnBackdropPress: false }, 0],
+    [{ dismissOnBackdropClick: false }, 0],
+    [{}, 1],
+  ])("closes from the backdrop with %o: %i times", async (props, times) => {
+    const onClose = vi.fn();
+    render(
+      <Drawer open modal title="Filters" onClose={onClose} {...props}>
+        x
+      </Drawer>
+    );
+    await userEvent.click(document.querySelector(".uir-drawer__backdrop") as Element);
+    expect(onClose).toHaveBeenCalledTimes(times);
+  });
+
+  it.each([true, false])("keeps Escape from closing it when asked to, modal %s", async (modal) => {
+    const onClose = vi.fn();
+    render(
+      <Drawer open modal={modal} title="Filters" closeOnEscape={false} onClose={onClose}>
+        x
+      </Drawer>
+    );
+    await userEvent.keyboard("{Escape}");
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it.each([true, false])("focuses the element of a ref, modal %s", (modal) => {
+    function Example() {
+      const field = useRef<HTMLInputElement>(null);
+      return (
+        <Drawer open modal={modal} title="Filters" initialFocus={field}>
+          <button type="button">First</button>
+          <input ref={field} aria-label="Name" />
+        </Drawer>
+      );
+    }
+    render(<Example />);
+    expect(screen.getByLabelText("Name")).toHaveFocus();
+  });
+
+  it.each([true, false])("leaves focus alone on closing when asked to, modal %s", (modal) => {
+    const view = (open: boolean) => (
+      <>
+        <button type="button">Open</button>
+        <Drawer open={open} modal={modal} title="Filters" restoreFocus={false}>
+          x
+        </Drawer>
+      </>
+    );
+    const { rerender } = render(view(false));
+    screen.getByText("Open").focus();
+    rerender(view(true));
+    expect(screen.getByText("Open")).not.toHaveFocus();
+    rerender(view(false));
+    expect(screen.getByText("Open")).not.toHaveFocus();
   });
 });

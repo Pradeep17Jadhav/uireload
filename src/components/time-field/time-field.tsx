@@ -65,6 +65,7 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
       status,
       size = "md",
       fullWidth = false,
+      clearable = false,
       messages,
       classNames,
       slotProps,
@@ -136,6 +137,7 @@ export const TimeField = forwardRef<HTMLInputElement, TimeFieldProps>(
         status={status}
         size={size}
         fullWidth={fullWidth}
+        clearable={clearable}
         classNames={classNames}
         slotProps={slotProps}
         placeholder={placeholder ?? (hour12 ? example : seconds ? "hh:mm:ss" : "hh:mm")}

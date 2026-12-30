@@ -14,6 +14,19 @@ import type { Tone } from "../../foundations";
 /** Diameter. */
 export type SpinnerSize = "sm" | "md" | "lg";
 
+/** What moves while something is loading. */
+export type SpinnerVariant =
+  | "ring"
+  | "comet"
+  | "dual-ring"
+  | "segments"
+  | "orbit"
+  | "dots"
+  | "bars"
+  | "pulse"
+  | "ripple"
+  | "grid";
+
 /** Inner parts of a spinner, for `classNames`: each takes a class next to the stable `uir-spinner__<part>` one. */
 export type SpinnerPart = "root" | "arc" | "track" | "mark";
 
@@ -29,8 +42,14 @@ export interface SpinnerOwnProps {
    */
   size?: SpinnerSize | number | (string & {}) | undefined;
 
-  /** What moves. `dots` suits "someone is typing", and `bars` sound or a live feed. @default "ring" */
-  variant?: "ring" | "dots" | "bars" | undefined;
+  /**
+   * What moves. `ring`, `comet`, `dual-ring`, `segments` and `orbit` go round, for work in progress. `dots`
+   * suits "someone is typing", and `bars` sound or a live feed. `pulse` and `ripple` suit waiting for
+   * something, such as a device or a call. `grid` suits data that is being worked on.
+   *
+   * @default "ring"
+   */
+  variant?: SpinnerVariant | undefined;
 
   /**
    * What is loading, for assistive technology.
@@ -58,7 +77,8 @@ export interface SpinnerOwnProps {
   tone?: Tone | "inherit" | undefined;
 
   /**
-   * How thick the ring is, relative to its diameter.
+   * How thick the ring is, relative to its diameter. It also sets the strokes of `segments`, and does nothing
+   * for `dots`, `bars`, `pulse` and `grid`.
    *
    * `thin` reads as quieter at small diameters, where a thick ring closes into a
    * solid disc; `thick` reads as more deliberate at large ones. A number is the

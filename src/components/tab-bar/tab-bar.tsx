@@ -74,6 +74,7 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
     lazy = false,
     orientation = "horizontal",
     variant = "underline",
+    tone = "primary",
     size = "md",
     fullWidth = false,
     indicatorPosition = "auto",
@@ -163,7 +164,7 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
   useSlidingMark({
     container: stripRef,
     selector: "[data-selected]",
-    pseudo: variant === "pill" ? "::before" : "::after",
+    pseudo: variant === "underline" || variant === "enclosed" ? "::after" : "::before",
     current: selected,
   });
 
@@ -357,6 +358,7 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
         ref={stripRefs}
         role="tablist"
         className={cx("uir-tab-bar__strip", classNames?.["strip"])}
+        data-tone={tone}
         aria-label={label}
         aria-orientation={orientation === "vertical" ? "vertical" : undefined}
         onKeyDown={handleKeyDown}

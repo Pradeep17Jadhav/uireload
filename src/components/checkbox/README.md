@@ -97,7 +97,7 @@ Clicking the label toggles, because it is a real `<label for>`.
 ## CSS contract
 
 ```
-.uir-checkbox                  the root; data-size, data-tone, data-checked, data-indeterminate,, data-invalid
+.uir-checkbox                  the root; data-size, data-tone, data-checked, data-indeterminate, data-invalid
                               data-disabled, data-required, data-label-position
 .uir-checkbox__input           the real input, stretched over the control and transparent
 .uir-checkbox__box             the drawn box; carries the tick via ::after

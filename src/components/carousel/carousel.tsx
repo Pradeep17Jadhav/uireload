@@ -66,6 +66,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
     autoPlay,
     arrows = "inside",
     dots = true,
+    indicator = "dots",
     gap,
     messages,
     className,
@@ -307,8 +308,16 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
               {glyph(stopped ? "play" : "pause")}
             </button>
           ) : null}
-          {dots ? (
-            <div className={cx("uir-carousel__dots", classNames?.dots)}>
+          {dots && indicator === "count" ? (
+            <span className={cx("uir-carousel__count", classNames?.count)} aria-hidden="true">
+              {t("carousel.position", { current: index + 1, total: last + 1 })}
+            </span>
+          ) : null}
+          {dots && indicator !== "count" ? (
+            <div
+              className={cx("uir-carousel__dots", classNames?.dots)}
+              data-indicator={indicator === "bars" ? "bars" : undefined}
+            >
               {Array.from({ length: last + 1 }, (_, at) => (
                 <button
                   key={at}

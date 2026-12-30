@@ -25,8 +25,22 @@ const meta = {
   title: "Components/Icon",
   component: Icon,
   argTypes: {
-    variant: { control: "inline-radio", options: ["filled", "outlined"] },
-    size: { control: "inline-radio", options: ["sm", "md", "lg", "2rem", "3rem"] },
+    variant: {
+      control: "inline-radio",
+      options: ["filled", "outlined"],
+      description: "How the marks are drawn: filled areas, or lines of the set's weight.",
+    },
+    size: {
+      control: "inline-radio",
+      options: ["sm", "md", "lg", "2rem", "3rem"],
+      description: "A size of the scale, or any CSS length.",
+    },
+    title: {
+      control: "text",
+      description: "Accessible name. Without one the icon is hidden from assistive technology.",
+    },
+    viewBox: { control: false, description: "The coordinates that the marks are drawn in." },
+    children: { control: false, description: "The SVG marks." },
   },
   args: { variant: "outlined", size: "3rem" },
 } satisfies Meta<typeof Icon>;

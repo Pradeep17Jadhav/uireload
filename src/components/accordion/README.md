@@ -20,7 +20,7 @@ recorded in `docs/references.md`, which is not published.
 | `onExpandedChange`  | `(id: string \| null) => void` \| `(ids: readonly string[]) => void` | —           | Depends on `selectionMode`.                                                           |
 | `allowAllClosed`    | `boolean`                                                            | `true`      | `"single"` only.                                                                      |
 | `headingLevel`      | `2 \| 3 \| 4 \| 5 \| 6`                                              | `3`         | `1` is not offered.                                                                   |
-| `variant`           | `"outline" \| "plain" \| "separated" \| "filled"`                    | `"outline"` |                                                                                       |
+| `variant`           | `"outline" \| "plain" \| "separated" \| "soft"`                      | `"outline"` | `soft` puts each item on a tint. `filled` is its older name.                          |
 | `indicator`         | `"chevron" \| "plus"`                                                | `"chevron"` | What shows that an item is open: an arrow that turns, or a plus that becomes a minus. |
 | `indicatorPosition` | `"start" \| "end"`                                                   | `"end"`     | Where that sign is.                                                                   |
 | `size`              | `Size`                                                               | `"md"`      |                                                                                       |

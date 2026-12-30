@@ -233,6 +233,16 @@
     font-size: var(--uir-font-size-xs);
   }
 
+  .uir-alert[data-size="lg"] {
+    font-size: var(--uir-alert-font-size, var(--uir-font-size-md));
+    padding-block: var(--uir-alert-padding-block, var(--uir-space-20));
+    padding-inline: var(--uir-alert-padding-inline, var(--uir-space-24));
+  }
+
+  .uir-alert[data-size="lg"] .uir-alert__title {
+    font-size: var(--uir-font-size-lg);
+  }
+
   .uir-alert[data-banner] {
     border-inline: 0;
     border-block-start: 0;

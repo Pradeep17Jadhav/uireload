@@ -15,7 +15,10 @@ const meta = {
   component: Skeleton,
   parameters: { layout: "fullWidth" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["text", "rounded", "circular"] },
+    variant: {
+      control: "inline-radio",
+      options: ["text", "rounded", "pill", "square", "circular"],
+    },
     animate: { control: "boolean" },
     lines: { control: { type: "number", min: 0, max: 10 } },
   },
@@ -62,7 +65,7 @@ export const Circular: Story = {
 export const Variants: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: "var(--uir-space)", padding: "2rem" }}>
-      {(["text", "rounded", "circular"] as const).map((variant) => (
+      {(["text", "rounded", "pill", "square", "circular"] as const).map((variant) => (
         <div
           key={variant}
           style={{ display: "flex", alignItems: "center", gap: "var(--uir-space)" }}
@@ -72,8 +75,8 @@ export const Variants: Story = {
             {...args}
             variant={variant}
             lines={variant === "text" ? 3 : undefined}
-            width={variant === "text" ? "100%" : 64}
-            height={variant === "text" ? undefined : 64}
+            width={variant === "text" ? "100%" : variant === "pill" ? 96 : 64}
+            height={variant === "text" ? undefined : variant === "pill" ? 32 : 64}
           />
         </div>
       ))}

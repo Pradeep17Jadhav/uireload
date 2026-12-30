@@ -72,3 +72,13 @@ describe("BottomNav: an action", () => {
     expect(onNavigate).not.toHaveBeenCalled();
   });
 });
+
+describe("BottomNav: variant", () => {
+  it("is soft unless it is asked for another look", () => {
+    const items = [{ id: "home", label: "Home", icon: <svg /> }];
+    const { rerender } = render(<BottomNav items={items} />);
+    expect(screen.getByRole("navigation")).toHaveAttribute("data-variant", "soft");
+    rerender(<BottomNav items={items} variant="line" />);
+    expect(screen.getByRole("navigation")).toHaveAttribute("data-variant", "line");
+  });
+});

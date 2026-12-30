@@ -87,6 +87,8 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     position = "static",
     brand,
     actions,
+    variant = "line",
+    tone = "primary",
     size = "md",
     disabled = false,
     collapseBelow,
@@ -185,6 +187,8 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
       aria-label={accessibleName}
       data-orientation={orientation}
       data-position={position}
+      data-variant={variant}
+      data-tone={tone}
       data-size={size}
       data-collapse-below={collapsible ? collapseBelow : undefined}
       data-expanded={expanded ? "" : undefined}

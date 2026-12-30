@@ -10,20 +10,43 @@ import type { Meta, StoryObj } from "@storybook/react";
 
 import { Spinner } from "uireload/components/spinner";
 
+const VARIANTS = [
+  "ring",
+  "comet",
+  "dual-ring",
+  "segments",
+  "orbit",
+  "dots",
+  "bars",
+  "pulse",
+  "ripple",
+  "grid",
+] as const;
+
 const meta = {
   title: "Components/Spinner",
   component: Spinner,
   parameters: { layout: "centered" },
   argTypes: {
+    variant: { control: "select", options: VARIANTS },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     thickness: { control: "inline-radio", options: ["thin", "regular", "thick"] },
     tone: {
       control: "inline-radio",
-      options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
+      options: [
+        "primary",
+        "secondary",
+        "success",
+        "warning",
+        "danger",
+        "info",
+        "neutral",
+        "inherit",
+      ],
     },
     label: { control: "text" },
   },
-  args: { size: "md", thickness: "regular", tone: "primary" },
+  args: { variant: "ring", size: "md", thickness: "regular", tone: "primary" },
 } satisfies Meta<typeof Spinner>;
 
 export default meta;
@@ -221,12 +244,63 @@ export const HighContrastRtl: Story = {
   ),
 };
 
-/** A turning ring, three dots or three bars. */
+/** Ten things that can move. Keep to one of them in an app, or to one for each kind of wait. */
 export const Variants: Story = {
   render: (args) => (
-    <div style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
-      {(["ring", "dots", "bars"] as const).map((variant) => (
-        <Spinner key={variant} {...args} size="lg" variant={variant} label={variant} />
+    <div
+      style={{
+        display: "grid",
+        gap: "var(--uir-space-xl)",
+        gridTemplateColumns: "repeat(auto-fit, minmax(6rem, 1fr))",
+        inlineSize: "min(40rem, 100vw - 6rem)",
+      }}
+    >
+      {VARIANTS.map((variant) => (
+        <div key={variant} style={{ display: "grid", gap: "0.75rem", justifyItems: "center" }}>
+          <Spinner {...args} size="lg" variant={variant} />
+          <code style={{ color: "var(--uir-text-muted)" }}>{variant}</code>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** Each variant at each size. The shapes stay open at `sm`, beside a line of text. */
+export const VariantSizes: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "var(--uir-space-lg)" }}>
+      {VARIANTS.map((variant) => (
+        <div
+          key={variant}
+          style={{ alignItems: "center", display: "flex", gap: "var(--uir-space-lg)" }}
+        >
+          <code style={{ color: "var(--uir-text-muted)", inlineSize: "5rem" }}>{variant}</code>
+          {(["sm", "md", "lg"] as const).map((size) => (
+            <Spinner key={size} {...args} size={size} variant={variant} />
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** `tone="inherit"` takes the colour of the text around it, here on a filled ground. */
+export const OnAFilledGround: Story = {
+  render: (args) => (
+    <div
+      style={{
+        alignItems: "center",
+        background: "var(--uir-primary)",
+        borderRadius: "var(--uir-radius-lg)",
+        color: "var(--uir-primary-contrast)",
+        display: "flex",
+        flexWrap: "wrap",
+        gap: "var(--uir-space-lg)",
+        padding: "var(--uir-space-lg)",
+      }}
+    >
+      {VARIANTS.map((variant) => (
+        <Spinner key={variant} {...args} tone="inherit" variant={variant} />
       ))}
     </div>
   ),

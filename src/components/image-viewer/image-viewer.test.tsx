@@ -148,3 +148,20 @@ describe("ImageViewer: zoom and backdrop", () => {
     expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false);
   });
 });
+
+describe("ImageViewer: without zoom", () => {
+  it("does not zoom from a pinch when zoom is not one of the actions", () => {
+    render(<ImageViewer defaultOpen actions={["rotate"]} images={[{ src: "a.jpg", alt: "A" }]} />);
+    const stage = document.querySelector(".uir-image-viewer__stage")!;
+    const image = document.querySelector<HTMLElement>(".uir-image-viewer__image")!;
+    const point = (type: string, pointerId: number, clientX: number): void => {
+      const event = new MouseEvent(type, { bubbles: true, clientX, clientY: 10 });
+      Object.defineProperty(event, "pointerId", { value: pointerId });
+      fireEvent(stage, event);
+    };
+    point("pointerdown", 1, 100);
+    point("pointerdown", 2, 200);
+    point("pointermove", 2, 400);
+    expect(image.style.transform).toContain("scale(1)");
+  });
+});

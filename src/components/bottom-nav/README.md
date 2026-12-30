@@ -34,6 +34,7 @@ A bar at the bottom of the screen with the three to five main places of an app.
 | `label`          | `string`                           | `"Main"`    | Name of the navigation.                                                                                                                     |
 | `labels`         | `"always" \| "current" \| "never"` | `"always"`  | Which names are shown. The hidden ones are still read out.                                                                                  |
 | `position`       | `"fixed" \| "sticky" \| "static"`  | `"fixed"`   | `fixed` holds it at the bottom of the screen, over the page. `sticky` at the bottom of its container, and `static` leaves it where it is. * |
+| `variant`        | `"soft" \| "solid" \| "line"`      | `"soft"`    | How the current destination is marked: a tint, a full colour, or a line at the top of the bar.                                              |
 | `tone`           | `Tone`                             | `"primary"` | Colour of the current destination.                                                                                                          |
 | `inline`         | `boolean`                          | `false`     | Puts the icon beside the name when there is room.                                                                                           |
 | `linkComponent`  | `ElementType`                      | `"a"`       | Component for the links, such as your router's.                                                                                             |
@@ -50,7 +51,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-bottom-nav         data-position, data-labels, data-tone, data-inline
+.uir-bottom-nav         data-position, data-variant, data-labels, data-tone, data-inline
 .uir-bottom-nav__list
 .uir-bottom-nav__item
 .uir-bottom-nav__link

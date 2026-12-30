@@ -122,6 +122,26 @@
     z-index: -1; /* uir-allow-literal: behind the text of its own control */
   }
 
+  .uir-bottom-nav[data-variant="solid"] [aria-current] .uir-bottom-nav__icon {
+    color: var(--uir-tone-contrast);
+  }
+
+  .uir-bottom-nav[data-variant="solid"] [aria-current] .uir-bottom-nav__icon::before {
+    background-color: var(--uir-bottom-nav-mark, var(--uir-tone));
+  }
+
+  /* On the edge of the bar, above the icon. */
+  .uir-bottom-nav[data-variant="line"] [aria-current] .uir-bottom-nav__icon {
+    position: static;
+  }
+
+  .uir-bottom-nav[data-variant="line"] [aria-current] .uir-bottom-nav__icon::before {
+    background-color: var(--uir-bottom-nav-mark, var(--uir-tone));
+    block-size: var(--uir-border-width-heavy);
+    border-radius: 0 0 var(--uir-radius-2xs) var(--uir-radius-2xs);
+    inset: 0 25% auto;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     .uir-bottom-nav__link:not(:disabled, [aria-current]):hover {
       color: var(--uir-text);

@@ -74,7 +74,7 @@ export const Placement: Story = {
     <div style={row}>
       {(["top-start", "top-end", "bottom-start", "bottom-end"] as const).map((placement) => (
         <Badge key={placement} content={4} placement={placement}>
-          <Avatar initials="AR" variant="rounded" size="lg" />
+          <Avatar initials="AR" shape="rounded" size="lg" />
         </Badge>
       ))}
       <Badge dot tone="success" overlap="circular" placement="bottom-end" label="Online">
@@ -104,7 +104,7 @@ export const Shapes: Story = {
       ))}
       {(["pill", "rounded", "square"] as const).map((shape) => (
         <Badge key={shape} content={8} shape={shape} label="8 unread">
-          <Avatar initials="AR" variant={shape === "pill" ? "circular" : shape} size="lg" />
+          <Avatar initials="AR" shape={shape === "pill" ? "circular" : shape} size="lg" />
         </Badge>
       ))}
       {(["pill", "square"] as const).map((shape) => (

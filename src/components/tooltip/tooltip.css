@@ -142,7 +142,7 @@
     --uir-tooltip-text: var(--uir-tone-contrast);
   }
 
-  .uir-tooltip[data-variant="plain"] {
+  .uir-tooltip:is([data-variant="plain"], [data-variant="soft"]) {
     --uir-tooltip-fill: var(--uir-surface-raised);
     --uir-tooltip-text: var(--uir-text);
 
@@ -151,27 +151,32 @@
     --_edge: var(--uir-border);
   }
 
-  .uir-tooltip[data-variant="plain"]:not([data-tone="neutral"]) {
+  .uir-tooltip:is([data-variant="plain"], [data-variant="soft"]):not([data-tone="neutral"]) {
     --_edge: var(--uir-tone-border);
   }
 
+  .uir-tooltip[data-variant="soft"] {
+    --uir-tooltip-fill: var(--uir-tone-soft);
+    --uir-tooltip-text: var(--uir-tone-on-soft);
+  }
+
   /* The two sides of the turned square that point away from the tooltip. */
-  .uir-tooltip[data-variant="plain"][data-arrow]::before {
+  .uir-tooltip:is([data-variant="plain"], [data-variant="soft"])[data-arrow]::before {
     border: 0 solid var(--_edge);
     box-sizing: border-box;
   }
 
-  .uir-tooltip[data-variant="plain"][data-placement="top"]::before {
+  .uir-tooltip:is([data-variant="plain"], [data-variant="soft"])[data-placement="top"]::before {
     border-block-end-width: var(--uir-border-width);
     border-right-width: var(--uir-border-width); /* uir-css-disable: the turn does not mirror */
   }
 
-  .uir-tooltip[data-variant="plain"][data-placement="bottom"]::before {
+  .uir-tooltip:is([data-variant="plain"], [data-variant="soft"])[data-placement="bottom"]::before {
     border-block-start-width: var(--uir-border-width);
     border-left-width: var(--uir-border-width); /* uir-css-disable: the turn does not mirror */
   }
 
-  .uir-tooltip[data-variant="plain"]:is(
+  .uir-tooltip:is([data-variant="plain"], [data-variant="soft"]):is(
       [data-placement="start"]:dir(ltr),
       [data-placement="end"]:dir(rtl)
     )::before {
@@ -179,7 +184,7 @@
     border-right-width: var(--uir-border-width); /* uir-css-disable: the turn does not mirror */
   }
 
-  .uir-tooltip[data-variant="plain"]:is(
+  .uir-tooltip:is([data-variant="plain"], [data-variant="soft"]):is(
       [data-placement="end"]:dir(ltr),
       [data-placement="start"]:dir(rtl)
     )::before {

@@ -81,6 +81,7 @@ export const EditableText = forwardRef<HTMLElement, EditableTextProps>(
       fullWidth = false,
       disabled = field?.disabled ?? false,
       name,
+      form,
       messages,
       classNames,
       slotProps,
@@ -355,7 +356,7 @@ export const EditableText = forwardRef<HTMLElement, EditableTextProps>(
           </span>
         )}
         {name === undefined ? null : (
-          <input type="hidden" name={name} value={value} disabled={disabled} />
+          <input type="hidden" name={name} form={form} value={value} disabled={disabled} />
         )}
       </Element>
     );

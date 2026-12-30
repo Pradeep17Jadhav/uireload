@@ -123,6 +123,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       required = field?.required ?? false,
       disabled = field?.disabled ?? false,
       readOnly = false,
+      form,
       startName,
       endName,
       size = "md",
@@ -549,13 +550,31 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
           </div>
         ) : null}
         {presetName === undefined ? null : (
-          <input type="hidden" name={presetName} value={active?.id ?? ""} disabled={disabled} />
+          <input
+            type="hidden"
+            name={presetName}
+            form={form}
+            value={active?.id ?? ""}
+            disabled={disabled}
+          />
         )}
         {startName === undefined ? null : (
-          <input type="hidden" name={startName} value={value?.start ?? ""} disabled={disabled} />
+          <input
+            type="hidden"
+            name={startName}
+            form={form}
+            value={value?.start ?? ""}
+            disabled={disabled}
+          />
         )}
         {endName === undefined ? null : (
-          <input type="hidden" name={endName} value={value?.end ?? ""} disabled={disabled} />
+          <input
+            type="hidden"
+            name={endName}
+            form={form}
+            value={value?.end ?? ""}
+            disabled={disabled}
+          />
         )}
         <Popover
           open={open}

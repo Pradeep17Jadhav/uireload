@@ -64,6 +64,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       layout = "numbers",
       responsive = true,
       variant = "plain",
+      tone = "primary",
       shape = "rounded",
       totalItems,
       pageSize,
@@ -218,6 +219,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
         data-size={size}
         data-fit={fit === FIT.all ? undefined : "narrow"}
         data-variant={variant === "plain" ? undefined : variant}
+        data-tone={tone}
         data-shape={shape === "rounded" ? undefined : shape}
         data-disabled={disabled ? "" : undefined}
       >
@@ -253,7 +255,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
                 …
               </span>
             ) : (
-              <Fragment key={slot}>{step(slot, `${noun} ${slot + 1}`, "page", slot + 1)}</Fragment>
+              <Fragment key={slot}>
+                {step(slot, `${noun} ${number(slot + 1)}`, "page", number(slot + 1))}
+              </Fragment>
             )
           )
         )}
@@ -292,8 +296,8 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             translator can work with.
            */}
             {formatMessage(`${noun} {current} ${t("common.of")}`, {
-              current: current + 1,
-              total: last + 1,
+              current: number(current + 1),
+              total: number(last + 1),
             })}
           </span>
         ) : null}

@@ -38,6 +38,7 @@ import {
 import {
   composeHandlers,
   composeRefs,
+  foldText,
   computeOverlayPosition,
   cx,
   dataAttributes,
@@ -518,7 +519,7 @@ const MenuLevel = forwardRef<
     const wasEmpty = bufferRef.current === "";
 
     if (bufferTimerRef.current !== undefined) clearTimeout(bufferTimerRef.current);
-    bufferRef.current += character.toLowerCase();
+    bufferRef.current += foldText(character);
     bufferTimerRef.current = setTimeout(() => {
       bufferRef.current = "";
     }, 500);
@@ -544,10 +545,10 @@ const MenuLevel = forwardRef<
      * does not leave the user with a dead keyboard until the buffer times out.
      */
     const match =
-      ordered.find((row) => (row.textContent ?? "").trim().toLowerCase().startsWith(query)) ??
+      ordered.find((row) => foldText((row.textContent ?? "").trim()).startsWith(query)) ??
       (query.length > 1
         ? ordered.find((row) =>
-            (row.textContent ?? "").trim().toLowerCase().startsWith(character.toLowerCase())
+            foldText((row.textContent ?? "").trim()).startsWith(foldText(character))
           )
         : undefined);
 

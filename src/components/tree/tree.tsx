@@ -20,6 +20,7 @@ import {
 import {
   composeRefs,
   cx,
+  foldText,
   glyph,
   idPart,
   isRenderable,
@@ -261,7 +262,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
   useEffect(() => () => clearTimeout(typedTimer.current), []);
   const find = (key: string, from: number): void => {
     clearTimeout(typedTimer.current);
-    typed.current += key.toLowerCase();
+    typed.current += foldText(key);
     typedTimer.current = setTimeout(() => {
       typed.current = "";
     }, TYPING_PAUSE);
@@ -272,7 +273,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
     const order = [...rows.slice(start), ...rows.slice(0, start)];
     const match = order.find(({ item }) => {
       const text = nodeOf(item.id)?.querySelector(".uir-tree__label")?.textContent ?? "";
-      return text.trim().toLowerCase().startsWith(query);
+      return foldText(text.trim()).startsWith(query);
     });
     focusRow(match?.item.id);
   };

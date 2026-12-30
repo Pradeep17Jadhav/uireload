@@ -35,8 +35,8 @@ const meta = {
     },
     live: { control: "inline-radio", options: ["off", "polite", "assertive"] },
     duration: { control: "number" },
-    showClose: { control: "boolean" },
-    dismissOnClickOutside: { control: "boolean" },
+    showCloseButton: { control: "boolean" },
+    closeOnOutsidePress: { control: "boolean" },
     pauseOnHover: { control: "boolean" },
   },
   args: {
@@ -55,8 +55,8 @@ const meta = {
      * worth seeing and not worth paying for on the other nine stories.
      */
     duration: null,
-    showClose: true,
-    dismissOnClickOutside: false,
+    showCloseButton: true,
+    closeOnOutsidePress: false,
     pauseOnHover: true,
   },
 } satisfies Meta<typeof Snackbar>;
@@ -224,7 +224,7 @@ export const CloseReasons: Story = {
           Last dismissal: <code>{last ?? "none yet"}</code>
         </p>
 
-        <Snackbar {...args} open={open} onClose={show} dismissOnClickOutside />
+        <Snackbar {...args} open={open} onClose={show} closeOnOutsidePress />
       </div>
     );
   },
@@ -248,7 +248,7 @@ export const Permanent: Story = {
 
 /** Dismiss on a click outside, which is what a toast wants and a message does not. */
 export const DismissOnClickOutside: Story = {
-  args: { open: true, dismissOnClickOutside: true },
+  args: { open: true, closeOnOutsidePress: true },
 };
 
 /** Assertive, for the one tone that should interrupt. */

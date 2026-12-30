@@ -132,3 +132,20 @@ describe("ConfirmDialog: answers that take a while", () => {
     expect(onOpenChange).not.toHaveBeenCalled();
   });
 });
+
+describe("ConfirmDialog: the text to type", () => {
+  it("can be typed when the wanted text has spaces around it", async () => {
+    const user = userEvent.setup();
+    render(
+      <ConfirmDialog
+        defaultOpen
+        title="Delete?"
+        requireText=" my-project "
+        confirmLabel="Delete"
+        onConfirm={() => undefined}
+      />
+    );
+    await user.type(screen.getByRole("textbox"), "my-project");
+    expect(screen.getByRole("button", { name: "Delete" })).toBeEnabled();
+  });
+});

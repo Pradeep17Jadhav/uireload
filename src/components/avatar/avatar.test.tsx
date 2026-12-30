@@ -338,3 +338,15 @@ describe("Avatar: status and tone", () => {
     expect(tone("Asha")).not.toBe("auto");
   });
 });
+
+describe("Avatar: shape", () => {
+  it("is the new name of `variant`, and wins over it", () => {
+    const { container, rerender } = render(<Avatar initials="A" shape="square" />);
+    const root = () => container.querySelector(".uir-avatar");
+    expect(root()).toHaveAttribute("data-variant", "square");
+    rerender(<Avatar initials="A" variant="rounded" />);
+    expect(root()).toHaveAttribute("data-variant", "rounded");
+    rerender(<Avatar initials="A" variant="rounded" shape="square" />);
+    expect(root()).toHaveAttribute("data-variant", "square");
+  });
+});

@@ -18,6 +18,7 @@ is recorded in `docs/references.md`, which is not published.
 | `orientation`      | `"horizontal" \| "vertical"`                   | `"horizontal"` |                                                                                                         |
 | `responsive`       | `boolean`                                      | `true`         | A horizontal strip without room for its steps puts them under one another. `false` keeps it horizontal. |
 | `variant`          | `"numbered" \| "dots" \| "bar"`                | `"numbered"`   | `dots` is small, for a side note or a phone. `bar` is a row of lines that fill up, for a short form.    |
+| `tone`             | `Tone`                                         | `"primary"`    | Colour of the steps that are done and of the current one.                                               |
 | `size`             | `Size`                                         | `"md"`         | Size of the markers and the text.                                                                       |
 | `labelPlacement`   | `"inline-end" \| "block-start" \| "block-end"` | `"inline-end"` | Where the label sits relative to its marker.                                                            |
 | `showContent`      | `boolean`                                      | `false`        |                                                                                                         |
@@ -221,7 +222,7 @@ find where they are.
 ## CSS contract
 
 ```
-.uir-stepper            the root; data-orientation, data-navigation,, data-variant, data-size
+.uir-stepper            the root; data-orientation, data-navigation, data-variant, data-tone, data-size
                         data-label-placement, data-disabled, data-has-content
 .uir-stepper__strip     the <ol>
 .uir-stepper__item      an <li>; draws the connector on :not(:first-child)
@@ -244,7 +245,7 @@ Per step: `data-state` (`completed` / `current` / `upcoming`), `data-optional`, 
 
 Component-local tokens: `--uir-stepper-marker`, `--uir-stepper-gap`, `--uir-stepper-marker-fill`,
 `--uir-stepper-marker-border`, `--uir-stepper-marker-text`, `--uir-stepper-marker-text-muted`,
-`--uir-stepper-label`, `--uir-stepper-connector`.
+`--uir-stepper-label`, `--uir-stepper-connector`, `--uir-stepper-accent`.
 
 The strip is a **grid with one equal column per step**, not a flex row sized to content. Equal columns
 are what makes the connectors line up: a content-sized row gives each step a different width, so the

@@ -26,7 +26,7 @@ const meta = {
       description:
         "Logical, so `start` is left in LTR and right in RTL. Flips to the opposite side when the requested one overflows.",
     },
-    align: { control: "inline-radio", options: ["center", "stretch"] },
+    align: { control: "inline-radio", options: ["center", "start", "end", "stretch"] },
     tone: {
       control: "inline-radio",
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],

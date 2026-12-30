@@ -101,7 +101,7 @@ import Add from "uireload/icons/Add";
 - `Badge`: count, word or dot, alone or on the corner of `children`.
 - `Divider`: visual/semantic separator.
 - `Skeleton`: loading placeholder shaped like content.
-- `Spinner`: indeterminate busy indicator (unknown duration/progress).
+- `Spinner`: indeterminate busy indicator (unknown duration/progress). Ten looks in `variant`: `ring`, `comet`, `dual-ring`, `segments`, `orbit`, `dots`, `bars`, `pulse`, `ripple`, `grid`.
 - `Loader`: determinate or indeterminate progress bar (measurable work when value known).
 - `ProgressRing`: the same as a ring or a gauge, with the value in the middle.
 - `ExpandableText`: text cut after some `lines`, with "Show more".
@@ -204,5 +204,6 @@ import Add from "uireload/icons/Add";
 
 - Types/JSDoc: `uireload/src/index.ts`, `uireload/src/types.ts`, `uireload/src/foundations.ts`, `uireload/src/components/*/*.types.ts`
 - Per-component behavior/keyboard/CSS contract: `uireload/src/components/*/README.md` (repo)
+- Names that 2.0.0 will remove (use the new ones in new code): `uireload/docs/next-major.md`
 - Theming/customization: `uireload/docs/theming.md`, `uireload/docs/customizing.md`
 - Examples: `uireload/src/components/*/*.stories.tsx`, tests

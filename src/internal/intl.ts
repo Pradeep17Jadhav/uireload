@@ -55,4 +55,12 @@ export const formatNumber = (
   options: Intl.NumberFormatOptions = TWO_DECIMALS
 ): string => numberFormat(locale, options).format(value);
 
+/**
+ * A whole percentage: "45%", or "45 %" in German. An app that names no locale gets the English form, so that
+ * the server and the browser write the same.
+ */
+export const formatPercent = (percent: number, locale: string | undefined): string =>
+  numberFormat(locale ?? "en-US", PERCENT).format(Math.round(percent) / 100);
+
+const PERCENT: Intl.NumberFormatOptions = { style: "percent" };
 const TWO_DECIMALS: Intl.NumberFormatOptions = { maximumFractionDigits: 2 };

@@ -20,7 +20,7 @@ const meta = {
     ],
   },
   argTypes: {
-    layout: { control: "inline-radio", options: ["joined", "plain"] },
+    layout: { control: "inline-radio", options: ["joined", "plain", "cards"] },
     align: { control: "inline-radio", options: ["start", "center"] },
     columns: { control: "inline-radio", options: [1, 2, 3, 4] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },

@@ -54,7 +54,7 @@ function toneOf(name: string): Tone {
 /**
  * A picture, initials or icon that stands for a person or thing.
  *
- * **Use when** showing who wrote, owns or did something. `variant="rounded"` suits an icon tile.
+ * **Use when** showing who wrote, owns or did something. `shape="rounded"` suits an icon tile.
  *
  * **Use instead:** a plain `<img>` for content images, `Icon` for an icon with no backdrop.
  *
@@ -75,6 +75,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
     alt = "",
     initials,
     variant = "circular",
+    shape = variant,
     size = "md",
     tone = "neutral",
     interactive = false,
@@ -187,7 +188,7 @@ export const Avatar = forwardRef<HTMLElement, AvatarProps>(function Avatar(inPro
   );
 
   const data = {
-    "data-variant": variant,
+    "data-variant": shape,
     "data-size": namedSize ? size : "custom",
     "data-fit": showImage && fit === "contain" ? "contain" : undefined,
     "data-tone": tone === "auto" ? toneOf(alt.trim() || (initials ?? "")) : tone,

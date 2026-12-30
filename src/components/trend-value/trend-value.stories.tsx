@@ -9,7 +9,7 @@ const meta = {
   argTypes: {
     format: { control: "inline-radio", options: ["number", "percent", "currency"] },
     sign: { control: "inline-radio", options: ["arrow", "symbol", "both"] },
-    variant: { control: "inline-radio", options: ["text", "soft"] },
+    variant: { control: "inline-radio", options: ["text", "soft", "solid", "outline"] },
     tone: {
       control: "select",
       options: ["primary", "secondary", "success", "warning", "danger", "info", "neutral"],
@@ -65,6 +65,20 @@ export const LowerIsBetter: Story = {
     <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5rem", alignItems: "center" }}>
       <TrendValue {...args} value={-8} lowerIsBetter caption="errors since May" />
       <TrendValue {...args} value={8} lowerIsBetter caption="costs since May" />
+    </div>
+  ),
+};
+
+/** Text, and three kinds of label, from quiet to loud. */
+export const Looks: Story = {
+  render: (args) => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5rem", alignItems: "center" }}>
+      {(["text", "outline", "soft", "solid"] as const).map((variant) => (
+        <TrendValue key={variant} {...args} variant={variant} />
+      ))}
+      {(["text", "outline", "soft", "solid"] as const).map((variant) => (
+        <TrendValue key={variant} {...args} variant={variant} value={-4.2} />
+      ))}
     </div>
   ),
 };

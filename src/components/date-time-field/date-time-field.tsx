@@ -97,6 +97,7 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
       status,
       size = "md",
       fullWidth = false,
+      clearable = false,
       messages,
       classNames,
       slotProps,
@@ -176,6 +177,7 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
         status={status}
         size={size}
         fullWidth={fullWidth}
+        clearable={clearable}
         classNames={classNames}
         slotProps={slotProps}
         placeholder={placeholder ?? `${pattern.toLowerCase()} ${seconds ? "hh:mm:ss" : "hh:mm"}`}

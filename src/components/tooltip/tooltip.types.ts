@@ -97,8 +97,13 @@ export interface TooltipOwnProps {
   /** Colour of the tooltip. @default "neutral" */
   tone?: Tone | undefined;
 
-  /** `plain` is the surface of the page with an edge, for longer text and for content with colours of its own. @default "solid" */
-  variant?: "solid" | "plain" | undefined;
+  /**
+   * `plain` is the surface of the page with an edge, for longer text and for content with colours of its own.
+   * `soft` is a pale ground in the colour of `tone`.
+   *
+   * @default "solid"
+   */
+  variant?: "solid" | "soft" | "plain" | undefined;
 
   /** Widest it gets before the text goes to a second line. A number is pixels. */
   maxWidth?: number | string | undefined;

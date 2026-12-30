@@ -289,7 +289,9 @@ export function CalendarPanel(props: CalendarPanelProps) {
     wasInView.current = inView;
     onMonthChange?.(inView);
   }, [inView, onMonthChange]);
-  const todayDate = useMemo(() => today(), []);
+  // The same object all day, and a new one after midnight for a calendar that stays on the page.
+  const todayIso = toISO(today());
+  const todayDate = useMemo(() => fromISO(todayIso) ?? today(), [todayIso]);
   const months = useMemo(() => monthNames(locale, "short"), [locale]);
   const longMonths = useMemo(() => monthNames(locale, "long"), [locale]);
   const weekdays = useMemo(
@@ -433,6 +435,13 @@ export function CalendarPanel(props: CalendarPanelProps) {
         break;
       case "End":
         next = count - 1;
+        break;
+      /* The same month of another year, or the same place on another page of years. */
+      case "PageUp":
+        next = index - count;
+        break;
+      case "PageDown":
+        next = index + count;
         break;
       case "Enter":
       case " ":

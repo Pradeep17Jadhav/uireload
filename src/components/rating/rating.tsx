@@ -11,7 +11,9 @@ import {
   glyph,
   isRenderable,
   readDirection,
+  useLocale,
   useTranslator,
+  numberFormat,
   useControllableState,
   useDefaultProps,
   useFieldContext,
@@ -61,6 +63,7 @@ export const Rating = forwardRef<HTMLSpanElement, RatingProps>(function Rating(i
     size = "md",
     tone = "warning",
     name,
+    form,
     messages,
     id,
     className,
@@ -72,6 +75,7 @@ export const Rating = forwardRef<HTMLSpanElement, RatingProps>(function Rating(i
     ...rest
   } = useDefaultProps("Rating", inProps);
   const t = useTranslator(messages);
+  const locale = useLocale(undefined);
   const field = useFieldContext();
   const disabled = disabledProp ?? field?.disabled ?? false;
   const max = Math.max(1, Math.floor(maxProp));
@@ -124,7 +128,8 @@ export const Rating = forwardRef<HTMLSpanElement, RatingProps>(function Rating(i
     else change(clearable ? null : step);
   };
 
-  const shown = hover ?? value ?? 0;
+  const pointed = hover ?? value;
+  const shown = pointed ?? 0;
   const text =
     getValueText?.(value) ??
     (value === null ? t("rating.none") : t("rating.value", { value, max }));
@@ -205,12 +210,13 @@ export const Rating = forwardRef<HTMLSpanElement, RatingProps>(function Rating(i
       )}
       {showValue ? (
         <span className={cx("uir-rating__value", classNames?.value)} aria-hidden="true">
-          {getValueText?.(hover ?? value) ?? hover ?? value ?? "\u2013"}
+          {getValueText?.(hover ?? value) ??
+            (pointed === null ? "\u2013" : numberFormat(locale ?? "en-US").format(pointed))}
         </span>
       ) : null}
       {isRenderable(children) ? children : null}
       {name === undefined ? null : (
-        <input type="hidden" name={name} value={value ?? ""} disabled={disabled} />
+        <input type="hidden" name={name} form={form} value={value ?? ""} disabled={disabled} />
       )}
     </span>
   );

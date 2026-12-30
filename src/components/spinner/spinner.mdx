@@ -11,7 +11,7 @@ import { Spinner } from "uireload/components/spinner";
 
 An indeterminate busy indicator: a turning ring for work that is taking longer than a moment and whose length is not knowable.
 
-The package also exports the `SpinnerProps`, `SpinnerOwnProps` and `SpinnerSize` types.
+The package also exports the `SpinnerProps`, `SpinnerOwnProps`, `SpinnerSize` and `SpinnerVariant` types.
 
 ## Usage
 
@@ -25,12 +25,22 @@ Use a spinner when work is in flight and its progress cannot be measured. There 
 - With `label`, the spinner is standalone: `role="progressbar"` with `aria-label` set to the label. Use it when the spinner is the only thing saying work is in flight.
 - `label` is trimmed, and an empty or whitespace-only value is treated as no label, giving the decorative form.
 
+### Which variant
+
+- `ring`, the default: any wait, at any size.
+- `comet`, `dual-ring`, `segments`: the same wait in another style. `segments` looks like a native one.
+- `orbit`: a quiet wait on a large, empty area.
+- `dots`: someone is typing, or an answer is being written.
+- `bars`: sound, or a live feed.
+- `pulse`, `ripple`: waiting for something else, such as a device, a call or a location.
+- `grid`: data that is being worked on.
+
 ### Sizing, thickness and colour
 
 - `size` accepts `sm`, `md` (the default) or `lg`, matching the library's size vocabulary. A number is a diameter in pixels, and a string is any CSS length for an exact size.
 - `thickness` accepts `thin`, `regular` (the default) or `thick` and scales the ring width relative to the diameter, so the arc's gap stays open at small sizes. A number sets the ring width in pixels.
 - `tone` accepts `primary` (the default), `secondary`, `success`, `warning`, `danger`, `info`, `neutral` or `inherit`. Use `neutral` where a coloured ring would read as a status, and `inherit` for a spinner inside a filled control so it takes the surrounding text colour.
-- `classNames` adds classes to the `root`, `track` and `arc` parts. A caption beside the ring is the caller's markup; compose it with `Text`.
+- `classNames` adds classes to the `root`, `track`, `arc` and `mark` parts. A caption beside the ring is the caller's markup; compose it with `Text`.
 
 The ring is drawn as two elements: a full-circle track and a half arc that turns. Rotation is a `transform` on the arc, so it costs no layout and cannot shift its neighbours. Under reduced motion the rotation stops, while the arc keeps its gap and colour so it still reads as a partial ring.
 
@@ -92,9 +102,21 @@ The spinner works in right-to-left pages and in high contrast without any extra 
 
 ### Variants
 
-A turning ring, three dots or three bars.
+Ten things that can move. Keep to one of them in an app, or to one for each kind of wait.
 
 <Canvas of={SpinnerStories.Variants} />
+
+### Variants at each size
+
+The shapes stay open at `sm`, beside a line of text.
+
+<Canvas of={SpinnerStories.VariantSizes} />
+
+### On a filled ground
+
+`tone="inherit"` takes the colour of the text around it.
+
+<Canvas of={SpinnerStories.OnAFilledGround} />
 
 ## Props
 
@@ -133,7 +155,7 @@ The root is `inline-block`, so its height comes from its diameter and no line bo
 
 More state: `data-variant`.
 
-`.uir-spinner__mark` is stable too.
+`.uir-spinner__mark` is stable too. It is one dot, bar, stroke, disc or square of the variants that have them.
 
 ## Accessibility
 

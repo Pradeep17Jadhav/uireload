@@ -220,7 +220,6 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
           refused.push({ file, reason, message });
         };
         const known = [...(replacing ? [] : items), ...accepted];
-        const problem = validate?.(file);
         if (!accepts(file, accept)) {
           refuse("type", t("fileUpload.wrongType", { name: file.name }));
         } else if (maxSize !== undefined && file.size > maxSize) {
@@ -235,14 +234,20 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
           );
         } else if (known.some((item) => sameFile(item.file, file))) {
           refuse("duplicate", t("fileUpload.duplicate", { name: file.name }));
-        } else if (problem !== undefined && problem !== null) {
-          refuse("custom", problem);
-        } else if (accepted.length >= room) {
-          refuse(
-            "too-many",
-            limit === 1 ? t("fileUpload.tooManyOne") : t("fileUpload.tooMany", { max: limit })
-          );
         } else {
+          /* Last, because it is the caller's own work and may be slow. */
+          const problem = validate?.(file);
+          if (problem !== undefined && problem !== null) {
+            refuse("custom", problem);
+            continue;
+          }
+          if (accepted.length >= room) {
+            refuse(
+              "too-many",
+              limit === 1 ? t("fileUpload.tooManyOne") : t("fileUpload.tooMany", { max: limit })
+            );
+            continue;
+          }
           accepted.push({
             id: `${id}-file-${(count.current += 1)}`,
             name: file.name,

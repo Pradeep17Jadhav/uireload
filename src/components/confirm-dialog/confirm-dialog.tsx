@@ -119,7 +119,8 @@ export const ConfirmDialog = forwardRef<HTMLDivElement, ConfirmDialogProps>(
     }, [open]);
 
     const busy = loading || working;
-    const blocked = confirmDisabled || (requireText !== undefined && typed.trim() !== requireText);
+    const blocked =
+      confirmDisabled || (requireText !== undefined && typed.trim() !== requireText.trim());
 
     const confirm = (): void => {
       if (busy || blocked) return;

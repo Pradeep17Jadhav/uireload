@@ -346,3 +346,25 @@ export const HighContrastRtl: Story = {
     </div>
   ),
 };
+
+/** `tone` colours the steps that are done and the current one. A step with a `tone` of its own keeps it. */
+export const Tones: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "2.5rem", inlineSize: "min(36rem, 85vw)" }}>
+      {(["primary", "success", "neutral"] as const).map((tone) => (
+        <Stepper
+          key={tone}
+          label={tone}
+          tone={tone}
+          active={2}
+          steps={[
+            { label: "Cart" },
+            { label: "Delivery" },
+            { label: "Payment" },
+            { label: "Done" },
+          ]}
+        />
+      ))}
+    </div>
+  ),
+};

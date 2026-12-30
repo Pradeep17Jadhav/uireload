@@ -11,7 +11,8 @@ import { useEffect, useRef, type RefObject } from "react";
 /** The form a node belongs to, with the `form` attribute of a native control taken into account. */
 function formOf(node: Element): HTMLFormElement | null {
   if ("form" in node) return node.form as HTMLFormElement | null;
-  return node.closest("form");
+  /* A component that is not a control itself can still name a form for the value it sends. */
+  return node.querySelector<HTMLInputElement>("input[form]")?.form ?? node.closest("form");
 }
 
 /**

@@ -173,7 +173,7 @@ function Shelf({ title, names }: { title: string; names: readonly IconName[] }) 
     // Off the screen, a shelf is neither laid out nor painted. The padding keeps its focus rings in view.
     <section
       style={{
-        containIntrinsicSize: `auto ${Math.ceil(names.length / 6) * 7}rem`,
+        containIntrinsicBlockSize: `auto ${Math.ceil(names.length / 6) * 7}rem`,
         contentVisibility: "auto",
         margin: "-0.5rem",
         padding: "0.5rem",
@@ -220,7 +220,7 @@ function IconBrowser() {
   const shown = useDeferredValue(found, NO_ICONS);
 
   return (
-    <div style={{ display: "grid", gap: "2rem" }}>
+    <div style={{ display: "grid", gap: "2rem", gridTemplateColumns: "minmax(0, 1fr)" }}>
       <div style={{ alignItems: "end", display: "flex", flexWrap: "wrap", gap: "1rem" }}>
         <div style={{ flex: "1 1 16rem" }}>
           <SearchField
@@ -297,7 +297,10 @@ export const Sizes: Story = {
   render: () => (
     <div style={{ display: "grid", gap: "1.25rem" }}>
       {SIZES.map((size) => (
-        <div key={size} style={{ alignItems: "center", display: "flex", gap: "1.25rem" }}>
+        <div
+          key={size}
+          style={{ alignItems: "center", display: "flex", flexWrap: "wrap", gap: "1.25rem" }}
+        >
           <code style={{ fontSize: "0.75rem", inlineSize: "3rem", opacity: 0.6 }}>{size}</code>
           {SAMPLE.map((name) => {
             const Icon = ICON_SET[name as keyof typeof ICON_SET];
@@ -341,7 +344,7 @@ export const AccessibleNames: Story = {
  */
 export const Large: Story = {
   render: () => (
-    <div style={{ display: "flex", gap: "1.5rem", alignItems: "center" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "1.5rem", alignItems: "center" }}>
       <ICON_SET.HomeFilled size="4rem" />
       <ICON_SET.WarningOutlined size="4rem" />
       <ICON_SET.At size="4rem" />

@@ -145,6 +145,7 @@ export const ImageViewer = forwardRef<HTMLDivElement, ImageViewerProps>(
       image: picture,
       maxZoom,
       wheel: wheelZoom && actions.includes("zoom"),
+      pinch: actions.includes("zoom"),
       onSwipe: (towards) => {
         const ahead = readDirection(viewer.current) === "rtl" ? 1 : -1;
         if (towards === ahead) go(index + 1, "next");

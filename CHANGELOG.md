@@ -7,8 +7,67 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-30
+
+A review of every component. Nothing you use is removed or changes its default, so there is nothing to do when you update.
+What has to wait for 2.0.0 is in [the to-do list of the next major release](./docs/next-major.md).
+
+### Added
+
+- **Seven more looks for `Spinner`:** `dual-ring`, `segments`, `orbit`, `bars`, `pulse`, `ripple` and `grid`, beside `ring`,
+  `comet` and `dots`. The type `SpinnerVariant` is exported, and `indicator` of `LoadingOverlay` takes the name of any of
+  them.
+- **More looks for other components:** `variant` takes `soft` and `solid` on `TabBar`, `soft` on `Pagination` and `Tooltip`,
+  `solid` and `outline` on `TrendValue`, `double` and `fade` on `Divider`, and `pill` and `square` on `Skeleton`. `Navbar`
+  (`line`, `soft`, `solid`) and `BottomNav` (`soft`, `solid`, `line`) have a `variant` for how they mark the current place.
+- **`tone` on `TabBar`, `Navbar`, `Pagination`, `Stepper` and `Divider`.** The first four were always `primary`.
+- **`clearable` on `TimeField` and `DateTimeField`,** as on `DateField`: a button that empties the field.
+- **`indicator` on `Carousel`:** `bars` that share a line, or `count`, which writes "3 of 12" where dots do not fit.
+- **`size="lg"` on `Table` and `Alert`.**
+- **`Drawer` can keep `Escape` from closing it** with `closeOnEscape`, leave focus where it is with `restoreFocus`, and take a
+  ref in `initialFocus`, as `Dialog` can.
+- **`PageUp` and `PageDown` in the months and years of `Calendar`** and the date fields: another year, or another page of
+  years.
+- **`form` on `Rating`, `ColorPicker`, `EditableText` and `DateRangeField`,** for a field that is outside its form.
+
+### Changed
+
+- **The same thing has the same name in more components.** The old names still work, and are marked `@deprecated`:
+
+  | Component                                                                                             | Before                                                  | Now                                                           |
+  | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------- |
+  | `Drawer`                                                                                              | `showClose`, `closeLabel`, `dismissOnBackdropClick`     | `showCloseButton`, `closeButtonLabel`, `closeOnBackdropPress` |
+  | `Snackbar`                                                                                            | `showClose`, `closeLabel`, `dismissOnClickOutside`      | `showCloseButton`, `closeButtonLabel`, `closeOnOutsidePress`  |
+  | `Avatar`, `AvatarGroup`                                                                               | `variant`                                               | `shape`                                                       |
+  | `Accordion`, `CascadeSelect`, `Chip`, `MentionField`, `OneTimeCodeField`, `SearchField`, `TreeSelect` | `variant="filled"`                                      | `variant="soft"`                                              |
+  | `Alert`                                                                                               | `variant="accent"`                                      | `variant="line"`                                              |
+
+- **Better component pages in Storybook.** About 60 examples that were only in the sidebar are on the pages too, the controls
+  offer every value, and `DataTable` lists all of its props, not six of them.
+
 ### Fixed
 
+- **The selected tab of `TabBar` could not be read in Windows high contrast,** and neither could the current link of `Navbar`.
+- **Numbers were not written in the language of the page** in `Pagination`, `Rating`, `Loader` and `ProgressRing`: Arabic and
+  Hindi pages had Latin digits, or the percent sign in the wrong place.
+- **Typing to find an item needed the exact accent** in `Menu`, `Select` and `Tree`. "e" now finds "École".
+- **Fields that send a hidden input ignored `form`,** so a field outside its form was left out when the form was sent, and was
+  not reset with it.
+- **`Dialog`** showed no close button when its title was a `DialogTitle`.
+- **`Drawer`** without a name now warns in development, as `Dialog` does.
+- **`Tooltip`** opened from the focus that a tap gives a button, and stayed open after `Escape` in some orders.
+- **`Textbox`** with a growing height kept the wrong height when its width changed, or when it was hidden at first.
+- **`Calendar`** kept yesterday marked as today when it stayed open past midnight.
+- **`TimeField`** announced the chosen time in a 24-hour clock where the field used a 12-hour one.
+- **`DataTable`** wrote "Invalid Date" for a date that is not one. The cell is now empty.
+- **`FileUpload`** wrote "1000 KB" for just under 1 MB, and ran your own `validate` on files it had already turned down.
+- **`ConfirmDialog`** could not be confirmed when the text to type had spaces around it, and **`MultiCombobox`** found nothing
+  when the search began or ended with a space.
+- **`GaugeChart`** and the charts drew nothing right when the scale had no length, as with `min` equal to `max`.
+- **`ImageViewer`** zoomed from a pinch when zoom was turned off.
+- **`Collapse`** never called `onTransitionDone` with reduced motion.
+- **`Stepper`** drew an empty line for a description or an error that was `null` or `false`.
+- **`UserMenu`** showed small letters for a name that was written in small letters.
 - **`QRCode` was missing from the docs for AI agents.** `dist/docs/llms.txt` now lists it, and
   `dist/docs/components/qr-code.md` has its props and an example. It was the only component left out.
 

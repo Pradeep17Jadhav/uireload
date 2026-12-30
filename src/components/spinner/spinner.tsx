@@ -28,10 +28,28 @@
  * keep in step, and no SVG to import.
  */
 
-import { forwardRef } from "react";
+import { forwardRef, type CSSProperties } from "react";
 import { cx, useDefaultProps } from "../../internal";
 
-import type { SpinnerProps } from "./spinner.types";
+import type { SpinnerProps, SpinnerVariant } from "./spinner.types";
+
+/** How many turning arcs a variant has. */
+const ARCS: Readonly<Partial<Record<SpinnerVariant, number>>> = {
+  ring: 1,
+  comet: 1,
+  "dual-ring": 2,
+};
+
+/** The marks of a variant, and how many steps each of them is behind the first. */
+const MARKS: Readonly<Partial<Record<SpinnerVariant, readonly number[]>>> = {
+  dots: [0, 1, 2],
+  bars: [0, 1, 2],
+  segments: [0, 1, 2, 3, 4, 5, 6, 7],
+  orbit: [0],
+  pulse: [0],
+  ripple: [0, 1],
+  grid: [0, 1, 2, 1, 2, 3, 2, 3, 4],
+};
 
 /**
  * A turning ring for a wait of unknown length.
@@ -104,16 +122,19 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
         rotation, because a circle has no landmarks. The arc is the bordered one and
         is what turns.
       */}
-      {variant === "ring" ? (
-        <>
-          <span className={cx("uir-spinner__track", classNames?.["track"])} />
-          <span className={cx("uir-spinner__arc", classNames?.["arc"])} />
-        </>
-      ) : (
-        [0, 1, 2].map((at) => (
-          <span key={at} className={cx("uir-spinner__mark", classNames?.["mark"])} />
-        ))
-      )}
+      {variant === "ring" || variant === "orbit" ? (
+        <span className={cx("uir-spinner__track", classNames?.["track"])} />
+      ) : null}
+      {Array.from({ length: ARCS[variant] ?? 0 }, (_, at) => (
+        <span key={at} className={cx("uir-spinner__arc", classNames?.["arc"])} />
+      ))}
+      {(MARKS[variant] ?? []).map((step, at) => (
+        <span
+          key={at}
+          className={cx("uir-spinner__mark", classNames?.["mark"])}
+          style={{ "--_at": step } as CSSProperties}
+        />
+      ))}
     </span>
   );
 });

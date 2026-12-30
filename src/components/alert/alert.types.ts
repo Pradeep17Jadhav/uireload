@@ -6,7 +6,7 @@
  */
 
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Tone } from "../../foundations";
+import type { Size, Tone } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../internal/slots";
 import type { Messages } from "../../i18n";
 
@@ -18,7 +18,7 @@ import type { Messages } from "../../i18n";
  * that interrupts or an info banner that shouts.
  */
 /** How loud it looks. A page of solid alerts is a page of stop signs. */
-export type AlertVariant = "soft" | "outline" | "solid" | "accent";
+export type AlertVariant = "soft" | "outline" | "solid" | "line" | "accent";
 
 /** Inner parts of an alert, for `classNames` and `slotProps`. */
 export type AlertPart = "root" | "icon" | "body" | "title" | "message" | "action" | "dismiss";
@@ -48,8 +48,6 @@ export interface AlertOwnProps {
    * `assertive` for `tone="danger"` — the one tone here that means "this will cost you" — and `polite`
    * for everything else. Assertive interrupts a screen reader mid-sentence, which is only worth it for
    * something the user must know about immediately.
-   *
-   * @default "polite"
    */
   urgency?: AlertUrgency | undefined;
 
@@ -67,15 +65,21 @@ export interface AlertOwnProps {
   /**
    * How loud it looks.
    *
-   * `soft` is the tone's pale fill, `outline` a tone border on the surface, `solid` a filled tone. A page of solid
+   * `soft` is the tone's pale fill, `outline` a tone border on the surface, `solid` a filled tone and `line` a
+   * bar at the start (`accent` is its older name). A page of solid
    * alerts is a page of stop signs, so solid is for the one thing that is actually wrong.
    *
    * @default "soft"
    */
   variant?: AlertVariant | undefined;
 
-  /** `sm` has less space and smaller text, for a message inside a form or a card. @default "md" */
-  size?: "sm" | "md" | undefined;
+  /**
+   * `sm` has less space and smaller text, for a message inside a form or a card. `lg` has more, for one that
+   * has a part of the page to itself.
+   *
+   * @default "md"
+   */
+  size?: Size | undefined;
 
   /** Goes from edge to edge without corners, for a message about the whole page or app. @default false */
   banner?: boolean | undefined;

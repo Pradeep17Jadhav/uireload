@@ -49,6 +49,11 @@
     padding-inline: var(--uir-table-cell-pad-inline, var(--uir-space-12));
   }
 
+  .uir-table[data-size="lg"] .uir-table__cell {
+    padding-block: var(--uir-table-cell-pad-block, var(--uir-space-16));
+    padding-inline: var(--uir-table-cell-pad-inline, var(--uir-space-20));
+  }
+
   .uir-table__cell[data-section="head"] {
     background-color: var(--uir-table-head-fill, var(--uir-surface));
     color: var(--uir-table-head-text, var(--uir-text-muted));

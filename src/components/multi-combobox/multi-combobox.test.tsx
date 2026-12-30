@@ -158,3 +158,21 @@ describe("MultiCombobox", () => {
     expect(new FormData(form).getAll("who")).toEqual(["asha", "sofia"]);
   });
 });
+
+describe("MultiCombobox: spaces in the search", () => {
+  it("finds an option when the search starts or ends with a space", async () => {
+    const user = userEvent.setup();
+    render(
+      <MultiCombobox
+        label="Country"
+        options={[
+          { value: "in", label: "India" },
+          { value: "no", label: "Norway" },
+        ]}
+      />
+    );
+    await user.type(screen.getByRole("combobox"), " norway ");
+    expect(screen.getByRole("option", { name: "Norway" })).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "India" })).not.toBeInTheDocument();
+  });
+});
