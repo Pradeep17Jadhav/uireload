@@ -7,6 +7,14 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-30
+
+### Fixed
+
+- **1.1.0 on npm was packed from an older build.** Its code has nothing of the list below. 1.1.1 has all of it, and no other
+  change to the components. If you installed 1.1.0, update to 1.1.1.
+- `npm publish` now builds the package first, so that an old build cannot be published again.
+
 ## [1.1.0] - 2026-12-30
 
 A review of every component. Nothing you use is removed or changes its default, so there is nothing to do when you update.

@@ -54,12 +54,13 @@ No new component, but more options in about 45 of them: bookings by the night in
 buttons, badges and chips, cards and chips in `RadioGroup`, tabs that close, and more. An option was added only when a
 common screen needs it, and none of them changes a default. The examples page of the documentation puts them together.
 
-## Done: 1.1.0, a review of every component
+## Done: 1.1.0 and 1.1.1, a review of every component
 
 No new component. About 25 bugs are fixed, and the looks that people miss first are there: ten for `Spinner`, and more for
 `TabBar`, `Navbar`, `Pagination`, `Divider`, `Skeleton`, `Tooltip`, `TrendValue`, `BottomNav` and `Carousel`. A look was added
 only where a common screen uses it. The same prop has the same name in more components, with the old name still there. What
-could not be done without breaking code is in [`next-major.md`](./next-major.md).
+could not be done without breaking code is in [`next-major.md`](./next-major.md). 1.1.0 was packed from an older build, so
+the work is in 1.1.1.
 
 ## Done: 1.0.0, the first stable version
 

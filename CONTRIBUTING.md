@@ -127,7 +127,7 @@ The manual steps are in the
 ### Why the command does not call `npm publish`
 
 npm adds provenance, the proof of which commit a version was built from, by itself when a
-trusted publisher uploads it. A local `npm publish` works too, but cannot produce that proof.
+trusted publisher uploads it. A local `npm publish` works too, and builds the package first, but cannot produce that proof.
 So `package.json` does not ask for provenance, which would make a local publish fail, and
 `.github/workflows/release.yml` publishes instead, after re-running `release:check` and
 asserting the tag matches `package.json` via `scripts/check-tag.mjs`.

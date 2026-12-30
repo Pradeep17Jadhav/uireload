@@ -1,6 +1,6 @@
 {
   "name": "uireload",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Accessible, themeable React components and icons with no runtime dependencies: 128 components with charts, 786 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",
@@ -1878,6 +1878,7 @@
     "check:pkg": "npm run sync:exports:check && publint --strict && attw --pack .",
     "pack:check": "npm pack --dry-run",
     "verify": "npm run format:check && npm run lint && npm run lint:css && npm run typecheck && npm run build && npm run test && npm run size && npm run check:pkg && npm run pack:check",
+    "prepublishOnly": "npm run build",
     "release:check": "npm run verify",
     "release:tag": "node scripts/check-tag.mjs",
     "release:patch": "node scripts/release.mjs patch",

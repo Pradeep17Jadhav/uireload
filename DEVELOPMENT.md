@@ -222,7 +222,9 @@ npm publish
 npm view uireload version
 ```
 
-`verify` builds the package first. `npm publish` does not: it uploads whatever is in `dist/`.
+`npm publish` builds the package again before it uploads (`prepublishOnly` in `package.json`), so an old `dist/` cannot be
+published. Never publish with `--ignore-scripts`, which skips that build. 1.1.0 was published without a build, and had the
+code of an earlier version.
 
 Then push the tag. The website builds its documentation from it, and cannot be updated or deployed without it:
 
