@@ -5,7 +5,7 @@
  * receives: a comment above the wrong statement looks fine in the source and is missing from the package.
  */
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
@@ -106,6 +106,15 @@ describe.skipIf(!HAS_BUILD)("agent docs", () => {
     });
     expect(errors).toEqual([]);
   }, 60_000);
+
+  // Read from the folders and not from `components`, which would miss the same one as the pages do.
+  it("leaves no component folder out", () => {
+    const folders = readdirSync(join(ROOT, "src", "components"), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && !entry.name.startsWith("_"))
+      .map((entry) => entry.name);
+    const documented = new Set(components.map((c) => c.folder));
+    expect(folders.filter((folder) => !documented.has(folder))).toEqual([]);
+  });
 
   it("lists every component in the index, and writes a page for each", () => {
     const docs = join(ROOT, "dist", "docs");

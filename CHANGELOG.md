@@ -7,6 +7,11 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- **`QRCode` was missing from the docs for AI agents.** `dist/docs/llms.txt` now lists it, and
+  `dist/docs/components/qr-code.md` has its props and an example. It was the only component left out.
+
 ## [1.0.0] - 2026-12-29
 
 1.0.0 is the first stable version. No component is new. From here on, a minor release adds and a patch release fixes, and

@@ -183,7 +183,8 @@ export function readComponents({ program, checker, files, names } = openPackage(
     const source = program.getSourceFile(files[index]);
     return checker.getExportsOfModule(checker.getSymbolAtLocation(source)).flatMap((entry) => {
       const symbol = entry.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(entry) : entry;
-      if (!(symbol.flags & ts.SymbolFlags.Value) || !/^[A-Z][a-z]/.test(entry.name)) return [];
+      // A component starts with a capital and has a small letter, so `QRCode` counts and `MAX_ROWS` does not.
+      if (!(symbol.flags & ts.SymbolFlags.Value) || !/^[A-Z].*[a-z]/.test(entry.name)) return [];
       const signature = checker.getTypeOfSymbolAtLocation(symbol, source).getCallSignatures()[0];
       if (!signature) return [];
 
