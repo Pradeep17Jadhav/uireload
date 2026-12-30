@@ -362,7 +362,7 @@ TONES.map((tone) => <option key={tone}>{tone}</option>);
 - [Component guides](https://github.com/Pradeep17Jadhav/uireload/blob/main/src/components): props, keyboard and styling for each component.
 - [Accessibility](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/accessibility.md), [right-to-left](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/rtl.md) and
   [translations](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/i18n.md).
-- [Changelog](./CHANGELOG.md), including how to update to 1.0.0.
+- [Changelog](./CHANGELOG.md), including how to update to 1.0.0, and what 1.1.1 fixed in 1.1.0.
 - [To do for 2.0.0](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/next-major.md): what the next major release will rename or change.
 
 ## Using it with AI coding agents
