@@ -7,6 +7,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- The homepage link on the npm page now goes to the website, https://uireload.pradeepjadhav.com/, instead of the GitHub README.
+
 ## [1.1.1] - 2026-12-30
 
 ### Fixed

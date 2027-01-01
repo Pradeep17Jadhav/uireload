@@ -1931,7 +1931,7 @@
     "url": "https://github.com/Pradeep17Jadhav/uireload/issues",
     "email": "uireload@pradeepjadhav.com"
   },
-  "homepage": "https://github.com/Pradeep17Jadhav/uireload#readme",
+  "homepage": "https://uireload.pradeepjadhav.com/",
   "overrides": {
     "jsdom": {
       "parse5": "^8.1.1"
