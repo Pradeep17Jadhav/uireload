@@ -70,6 +70,12 @@ The three sizes, disabled and read only.
 
 <Canvas of={NumberFieldStories.SizesAndStates} />
 
+### Floating label
+
+The label rests in the box until there is a value, beside fields that do the same.
+
+<Canvas of={NumberFieldStories.FloatingLabel} />
+
 ## Props
 
 <ArgTypes of={NumberFieldStories} />
@@ -99,7 +105,7 @@ These classes are stable:
 
 `classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `helper`, `start-adornment`, `end-adornment`, `decrement`, `increment`.
 
-State is exposed as `data-action`, `data-align`, `data-controls`, `data-disabled`, `data-full-width`, `data-invalid`, `data-readonly`, `data-size`, `data-tone`.
+State is exposed as `data-action`, `data-align`, `data-controls`, `data-disabled`, `data-floating-label`, `data-full-width`, `data-invalid`, `data-readonly`, `data-size`, `data-status`, `data-tone`.
 
 Set these on the component or any ancestor: `--uir-number-field-border`, `--uir-number-field-border-hover`, `--uir-number-field-button-fill`, `--uir-number-field-button-hover`, `--uir-number-field-button-size`, `--uir-number-field-fill`, `--uir-number-field-radius`, `--uir-number-field-ring`.
 

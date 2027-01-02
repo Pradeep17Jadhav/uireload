@@ -8,6 +8,8 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
+import { containsNode, isNode, rootOf, targetOf, windowOf } from "./dom";
+import { useSurfaceContainer, useSurfaceDocument, type SurfaceContainer } from "./surface";
 import { isInLayerAbove, layersAboveNode, ownsEscape, pushLayer, type Layer } from "./layers";
 import { isBrowser } from "./use-media-query";
 
@@ -49,10 +51,11 @@ export function Portal({
   container,
 }: {
   children: ReactNode;
-  /** Where to render. Defaults to `document.body`. Null is treated as "not mounted yet". */
-  container?: Element | null | undefined;
+  /** Where to render. The app's `container` by default, and the end of the page without one. */
+  container?: SurfaceContainer | undefined;
 }): ReactNode {
   const [mounted, setMounted] = useState(false);
+  const appContainer = useSurfaceContainer();
 
   /*
    * The mount gate, and the reason this is SSR safe.
@@ -72,7 +75,10 @@ export function Portal({
 
   if (!mounted || !isBrowser()) return null;
 
-  return createPortal(children, container ?? document.body);
+  const target = container ?? appContainer();
+  /* The app has a place for its surfaces, and it is not there yet. */
+  if (target === null) return null;
+  return createPortal(children, target ?? document.body);
 }
 
 /* ------------------------------------------------------------------ *
@@ -105,17 +111,18 @@ export function Portal({
  * rather than patched with a `touchmove` listener, which breaks momentum scrolling when it guesses
  * wrong.
  */
-let scrollLocks = 0;
-let restorePage: (() => void) | null = null;
+/** The locks of each page. An iframe is a page of its own, and locking it leaves the one around it alone. */
+const locks = new WeakMap<Document, { count: number; restore: () => void }>();
 
-function acquireScrollLock(): () => void {
-  if (!isBrowser()) return () => undefined;
-
-  scrollLocks += 1;
+function acquireScrollLock(doc: Document): () => void {
+  const held = locks.get(doc);
   // Already locked: this lock is a participant, not the one that mutated the document.
-  if (scrollLocks > 1) return release;
+  if (held !== undefined) {
+    held.count += 1;
+    return release;
+  }
 
-  const element = document.documentElement;
+  const element = doc.documentElement;
   const previousOverflow = element.style.overflow;
   const previousPadding = element.style.paddingInlineEnd;
 
@@ -124,25 +131,33 @@ function acquireScrollLock(): () => void {
   const gutter = element.clientWidth - widthBefore;
   if (gutter > 0) element.style.paddingInlineEnd = `${gutter}px`;
 
-  restorePage = () => {
+  const restore = (): void => {
     element.style.overflow = previousOverflow;
     element.style.paddingInlineEnd = previousPadding;
-    restorePage = null;
   };
+  locks.set(doc, { count: 1, restore });
 
   return release;
 
   function release(): void {
-    scrollLocks = Math.max(0, scrollLocks - 1);
-    if (scrollLocks === 0) restorePage?.();
+    const lock = locks.get(doc);
+    if (lock === undefined) return;
+    lock.count -= 1;
+    if (lock.count > 0) return;
+    locks.delete(doc);
+    lock.restore();
   }
 }
 
 export function useScrollLock(active: boolean): void {
+  const appContainer = useSurfaceContainer();
   useEffect(() => {
     if (!active) return;
-    return acquireScrollLock();
-  }, [active]);
+    const container = appContainer();
+    /* `Portal` draws nothing yet, and a page that is locked with nothing on top of it looks broken. */
+    if (container === null) return;
+    return acquireScrollLock(container?.ownerDocument ?? document);
+  }, [active, appContainer]);
 }
 
 /* ------------------------------------------------------------------ *
@@ -227,6 +242,7 @@ export function useDismiss({
   const dismissRef = useRef(onDismiss);
   dismissRef.current = onDismiss;
 
+  const surfaceDocument = useSurfaceDocument();
   const container = containerRef;
   const latestContainer = useRef(containerRef);
   latestContainer.current = containerRef;
@@ -242,10 +258,7 @@ export function useDismiss({
   }));
   layer.modal = modal;
   layer.outsidePress = outsidePress;
-  layer.escape = (target) =>
-    escape === "inside"
-      ? target instanceof Node && layer.node()?.contains(target) === true
-      : escape;
+  layer.escape = (target) => (escape === "inside" ? containsNode(layer.node(), target) : escape);
 
   useEffect(() => {
     if (!active || !isBrowser()) return;
@@ -255,23 +268,23 @@ export function useDismiss({
   useEffect(() => {
     if (!active || !isBrowser()) return;
 
-    const doc = container.current?.ownerDocument ?? document;
+    const doc = container.current?.ownerDocument ?? surfaceDocument();
     // The window rather than the document: a React root mounted on `document` itself listens there too,
     // and this has to run after it.
     const view = doc.defaultView ?? window;
 
     const onPointerDown = (event: Event): void => {
-      const target = event.target;
-      if (!(target instanceof Node)) return;
+      const target = targetOf(event);
+      if (!isNode(target)) return;
 
       /*
        * A press on the anchor is a toggle, not an outside press. Without this, pressing a
        * trigger while its surface is open closes it and then the click reopens it, which
        * reads as the surface being stuck open.
        */
-      if (ignoreRef?.current?.contains(target)) return;
+      if (containsNode(ignoreRef?.current, target)) return;
       if (backdropRef?.current === target) return;
-      if (container.current?.contains(target)) return;
+      if (containsNode(container.current, target)) return;
       if (isInLayerAbove(layer, target)) return;
 
       dismissRef.current("outside-press");
@@ -282,7 +295,7 @@ export function useDismiss({
       // A modifier means the browser was asked for something else, and while text is being composed
       // Escape belongs to the input method.
       if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
-      if (!ownsEscape(layer, event.target)) return;
+      if (!ownsEscape(layer, targetOf(event))) return;
 
       event.preventDefault();
       dismissRef.current("escape");
@@ -295,7 +308,7 @@ export function useDismiss({
       if (outsidePress) doc.removeEventListener("pointerdown", onPointerDown, true);
       view.removeEventListener("keydown", onKeyDown);
     };
-  }, [active, backdropRef, container, ignoreRef, layer, outsidePress]);
+  }, [active, backdropRef, container, ignoreRef, layer, outsidePress, surfaceDocument]);
 }
 
 /* ------------------------------------------------------------------ *
@@ -314,10 +327,11 @@ export function useInnerLayerPress(
   active: boolean
 ): () => boolean {
   const pressed = useRef(false);
+  const surfaceDocument = useSurfaceDocument();
 
   useEffect(() => {
     if (!active || !isBrowser()) return;
-    const view = containerRef.current?.ownerDocument.defaultView ?? window;
+    const view = surfaceDocument().defaultView ?? window;
     const onPointerDown = (): void => {
       const container = containerRef.current;
       pressed.current =
@@ -326,7 +340,7 @@ export function useInnerLayerPress(
     };
     view.addEventListener("pointerdown", onPointerDown, true);
     return () => view.removeEventListener("pointerdown", onPointerDown, true);
-  }, [active, containerRef]);
+  }, [active, containerRef, surfaceDocument]);
 
   /* Asked once for each press. A click without one, from a script, closes as before. */
   return useCallback(() => {
@@ -436,10 +450,24 @@ export function useRepositionOnChange(
 
     const handle = (): void => changeRef.current();
 
-    window.addEventListener("scroll", handle, { passive: true, capture: true });
-    window.addEventListener("resize", handle);
-    // The keyboard of a phone changes what is visible, and tells only this one about it.
-    window.visualViewport?.addEventListener("resize", handle);
+    /*
+     * The window of each element, which is the one of an iframe for an element in it, and its shadow root:
+     * the window does not hear what scrolls in there.
+     */
+    const scrollers = new Set<Window | Document | ShadowRoot>([window]);
+    for (const element of resolvedRef.current) {
+      scrollers.add(windowOf(element));
+      const root = rootOf(element);
+      if (root.nodeType === 11) scrollers.add(root);
+    }
+    const views = new Set([window, ...resolvedRef.current.map(windowOf)]);
+    for (const scroller of scrollers)
+      scroller.addEventListener("scroll", handle, { passive: true, capture: true });
+    for (const view of views) {
+      view.addEventListener("resize", handle);
+      // The keyboard of a phone changes what is visible, and tells only this one about it.
+      view.visualViewport?.addEventListener("resize", handle);
+    }
 
     let observer: ResizeObserver | undefined;
     if (typeof ResizeObserver !== "undefined") {
@@ -450,9 +478,12 @@ export function useRepositionOnChange(
     }
 
     return () => {
-      window.removeEventListener("scroll", handle, { capture: true });
-      window.removeEventListener("resize", handle);
-      window.visualViewport?.removeEventListener("resize", handle);
+      for (const scroller of scrollers)
+        scroller.removeEventListener("scroll", handle, { capture: true });
+      for (const view of views) {
+        view.removeEventListener("resize", handle);
+        view.visualViewport?.removeEventListener("resize", handle);
+      }
       observer?.disconnect();
     };
     // Only `key` and `active`. `refs` and `resolvedRef.current` are fresh every render, and

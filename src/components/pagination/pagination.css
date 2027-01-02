@@ -123,11 +123,11 @@
     transform: scaleX(-1);
   }
 
-  [dir="rtl"] .uir-pagination__chevron:is([data-direction="prev"], [data-direction="first"]) {
+  .uir-pagination__chevron:is([data-direction="prev"], [data-direction="first"]):dir(rtl) {
     transform: scaleX(-1);
   }
 
-  [dir="rtl"] .uir-pagination__chevron:is([data-direction="next"], [data-direction="last"]) {
+  .uir-pagination__chevron:is([data-direction="next"], [data-direction="last"]):dir(rtl) {
     transform: none;
   }
 

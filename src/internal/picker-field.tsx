@@ -22,7 +22,7 @@ import type { PartClassNames, PartSlotProps } from "../types";
 import { cx } from "./classnames";
 import { composeRefs } from "./compose-refs";
 import { useFieldContext, useSafeId } from "./field";
-import { FloatingNotch } from "./floating-notch";
+import { fieldLabel } from "./field-label";
 import { glyph, type GlyphName } from "./glyphs";
 import { isRenderable } from "./renderable";
 import { partProps } from "./slots";
@@ -215,35 +215,22 @@ export function PickerField({
   const showPopup = open && !disabled && !readOnly;
 
   const text = draft ?? display(value);
-  const hasLabel = isRenderable(label);
-  /* The outline of a floating label is drawn by `FloatingNotch`, so that nothing crosses the label. */
-  const floating = floatingLabel && hasLabel;
-  const raised = floating && (showPopup || text !== "");
-  const labelElement = hasLabel ? (
-    <label
-      {...partProps(
-        "label",
-        cx(`${base}__label`, floating && "uir-floating-notch__label"),
-        classNames,
-        slotProps
-      )}
-      htmlFor={id}
-    >
-      {label}
-      {required ? (
-        <>
-          <span aria-hidden="true" className={`${base}__required`}>
-            {" *"}
-          </span>
-          <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-        </>
-      ) : null}
-    </label>
-  ) : null;
+  const labelled = fieldLabel({
+    base,
+    label,
+    floating: floatingLabel,
+    raised: showPopup || text !== "",
+    inert: disabled,
+    required,
+    htmlFor: id,
+    classNames,
+    slotProps,
+    t,
+  });
 
   return (
     <div
-      {...partProps("root", base, classNames, slotProps, className)}
+      {...partProps("root", labelled.className, classNames, slotProps, className)}
       style={{ ...slotProps?.root?.style, ...style }}
       data-size={size}
       data-open={showPopup ? "" : undefined}
@@ -251,18 +238,16 @@ export function PickerField({
       data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
-      data-floating-label={floating ? "" : undefined}
+      {...labelled.root}
     >
-      {floating ? null : labelElement}
+      {labelled.above}
 
       <div
         {...partProps("control", `${base}__control`, classNames, slotProps)}
         ref={controlRef}
-        data-floating-notch={floating ? "" : undefined}
-        data-notch-raised={raised ? "" : undefined}
-        data-notch-inert={floating && disabled ? "" : undefined}
+        {...labelled.control}
       >
-        {floating ? labelElement : null}
+        {labelled.inside}
         <input
           autoComplete="off"
           {...slotProps?.input}
@@ -311,7 +296,7 @@ export function PickerField({
         >
           {glyph(icon)}
         </button>
-        {floating ? <FloatingNotch label={label} required={required} /> : null}
+        {labelled.outline}
       </div>
 
       {hasHelper ? (

@@ -77,6 +77,12 @@ The three sizes, and the states a field in a form can be in.
 
 <Canvas of={MultiComboboxStories.HighlightMatches} />
 
+### Floating label
+
+The label rests in the box until there is a value, beside fields that do the same.
+
+<Canvas of={MultiComboboxStories.FloatingLabel} />
+
 ## Props
 
 <ArgTypes of={MultiComboboxStories} />
@@ -125,7 +131,7 @@ These classes are stable:
 
 `classNames` has a key for each of these parts: `root`, `label`, `control`, `chips`, `chip`, `chip-remove`, `more`, `input`, `clear`, `toggle`, `helper`, `popup`, `listbox`, `group`, `option`.
 
-State is exposed as `data-active`, `data-chip-remove`, `data-disabled`, `data-filled`, `data-full-width`, `data-index`, `data-invalid`, `data-kind`, `data-loading`, `data-open`, `data-selected`, `data-size`, `data-state`, `data-tone`.
+State is exposed as `data-active`, `data-chip-remove`, `data-disabled`, `data-filled`, `data-floating-label`, `data-full-width`, `data-index`, `data-invalid`, `data-kind`, `data-loading`, `data-open`, `data-selected`, `data-size`, `data-state`, `data-status`, `data-tone`.
 
 Set these on the component or any ancestor: `--uir-multi-combobox-active`, `--uir-multi-combobox-border`, `--uir-multi-combobox-border-hover`, `--uir-multi-combobox-chip-fill`, `--uir-multi-combobox-chip-radius`, `--uir-multi-combobox-chip-text`, `--uir-multi-combobox-fill`, `--uir-multi-combobox-input-min`, `--uir-multi-combobox-menu-max-height`, `--uir-multi-combobox-radius`, `--uir-multi-combobox-ring`.
 

@@ -1,6 +1,8 @@
 /** SearchField: a text field for searching. Built on `Textbox` and `Spinner`. */
 
 import { forwardRef, useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { documentOf, targetOf } from "../../internal/dom";
+import { keysShown } from "../../internal/key-names";
 import {
   composeHandlers,
   composeRefs,
@@ -60,6 +62,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
       shortcut,
       endAction,
       label,
+      floatingLabel = false,
       helperText,
       invalid,
       status,
@@ -149,27 +152,21 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
           .join("+")
       );
       setHint(
-        [
-          wanted.mod ? (apple ? "⌘" : "Ctrl") : "",
-          wanted.ctrl ? (apple ? "⌃" : "Ctrl") : "",
-          wanted.meta ? (apple ? "⌘" : "Meta") : "",
-          wanted.alt ? (apple ? "⌥" : "Alt") : "",
-          wanted.shift ? (apple ? "⇧" : "Shift") : "",
-          wanted.key.length === 1 ? wanted.key.toUpperCase() : wanted.key,
-        ]
-          .filter((part) => part !== "")
+        keysShown(shortcut, apple)
+          .map(({ text }) => text)
           .join(apple ? "" : " ")
       );
       const onKey = (event: globalThis.KeyboardEvent): void => {
         if (event.defaultPrevented || !matchesHotkey(event, wanted)) return;
         const isChord = wanted.mod || wanted.ctrl || wanted.meta || wanted.alt;
-        if (!isChord && isInField(event.target)) return;
+        if (!isChord && isInField(targetOf(event))) return;
         event.preventDefault();
         inputRef.current?.focus();
         inputRef.current?.select();
       };
-      document.addEventListener("keydown", onKey);
-      return () => document.removeEventListener("keydown", onKey);
+      const doc = documentOf(inputRef.current);
+      doc.addEventListener("keydown", onKey);
+      return () => doc.removeEventListener("keydown", onKey);
     }, [shortcut]);
 
     const showHint = shortcut !== undefined && hint !== undefined && value === "";
@@ -191,6 +188,8 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
         onValueChange={change}
         onKeyDown={handleKeyDown}
         label={label}
+        /* Only when asked for. Otherwise the app's own default for `Textbox` decides, as it always did. */
+        {...(floatingLabel && isRenderable(label) ? { variant: "outline" as const } : undefined)}
         helperText={helperText}
         invalid={invalid}
         status={status}

@@ -21,7 +21,8 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { announce } from "../../announce";
+import { activeElementOf, isElement } from "../../internal/dom";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   capitalize,
   composeRefs,
@@ -113,7 +114,7 @@ function asText(value: DataTableValue, locale: string | undefined): string {
  * that was opened from the row: it is elsewhere in the page, and its events still come by here.
  */
 function isControl({ target, currentTarget }: MouseEvent<HTMLElement>): boolean {
-  if (!(target instanceof Element) || !currentTarget.contains(target)) return true;
+  if (!isElement(target) || !currentTarget.contains(target)) return true;
   const control = target.closest("a, button, input, select, textarea, label, [role='button']");
   return control !== null && currentTarget.contains(control);
 }
@@ -223,6 +224,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
   } = props;
   const locale = useLocale(localeProp);
   const t = useTranslator(messages, locale);
+  const announce = useAnnounce();
   const id = useSafeId("uir-data-table");
 
   const view = useTableView(props);
@@ -615,7 +617,7 @@ function DataTableInner<Row>(inProps: DataTableProps<Row>, ref: ForwardedRef<HTM
   /* A press on a cell that has the focus already edits it, which makes a double click work too. */
   const pressed = useRef<Element | null>(null);
   const onBodyPointerDown = (event: PointerEvent<HTMLTableSectionElement>): void => {
-    pressed.current = document.activeElement;
+    pressed.current = activeElementOf(event.currentTarget);
     rowOrder.onPointerDown(event);
   };
   const onBodyClick = (event: MouseEvent<HTMLTableSectionElement>): void => {

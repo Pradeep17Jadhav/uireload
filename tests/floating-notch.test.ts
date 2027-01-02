@@ -21,9 +21,28 @@ describe("the outline and the focus halo of a floating label", () => {
   });
 
   it("follows the edge of a host that has a border of its own", () => {
-    for (const name of ["textbox", "combobox", "date-field", "time-field", "date-time-field"]) {
+    const edge = "--uir-floating-notch-edge: var(--uir-control-border-width)";
+    for (const name of ["textbox", "combobox"]) {
       const host = readFileSync(join(__dirname, `../src/components/${name}/${name}.css`), "utf8");
-      expect(host, name).toContain("--uir-floating-notch-edge: var(--uir-control-border-width)");
+      expect(host, name).toContain(edge);
     }
+    /* All other fields share these rules. */
+    expect(/\.uir-floating-field > \[data-floating-notch\] \{([^}]*)\}/.exec(css)?.[1]).toContain(
+      edge
+    );
+  });
+
+  it("shows the focus of a read-only field, which takes the focus and draws no ring itself", () => {
+    const halo =
+      /\n {2}([^{}]*)\s*\{\s*display: block;/.exec(css.slice(css.indexOf("/* Focus")))?.[1] ?? "";
+    const host = document.body.appendChild(document.createElement("div"));
+    host.setAttribute("data-floating-notch", "");
+    host.setAttribute("data-notch-inert", "");
+    host.innerHTML = '<input readonly /><i class="uir-floating-notch__halo"></i>';
+    const selector = halo.replace(/\/\*[\s\S]*?\*\//g, "").replace(/:focus-visible/g, ":focus");
+    expect(document.querySelector(selector)).toBeNull();
+    host.querySelector("input")?.focus();
+    expect(document.querySelector(selector)).not.toBeNull();
+    host.remove();
   });
 });

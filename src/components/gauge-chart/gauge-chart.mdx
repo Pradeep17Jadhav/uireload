@@ -30,6 +30,7 @@ A dial with a needle that shows one value on its scale.
 - `formatValue` gets `"axis"` as its second argument for the numbers around the dial, where it has to be short.
 - `size` is its width. Turn off `showTicks` below about 180 pixels.
 - It takes much room for one number. In a card or a list, `Meter` says the same in less, also as a half circle.
+- `dataTable` adds the numbers as a table, which everybody sees with `"visible"` and only screen readers and search engines get with `"hidden"`. `--uir-chart-table-height` makes a long one scroll.
 
 ## Examples
 
@@ -56,6 +57,12 @@ Without `zones` the dial is filled up to the value.
 `size` sets its width. Small ones are clearer without the numbers.
 
 <Canvas of={GaugeChartStories.Sizes} />
+
+### Numbers as table
+
+`dataTable` adds the numbers as a table. With `"hidden"` only screen readers and search engines get it.
+
+<Canvas of={GaugeChartStories.NumbersAsTable} />
 
 ### High contrast
 
@@ -90,6 +97,7 @@ These classes are stable. Those that begin with `.uir-chart` are the same in all
 - `.uir-gauge-chart__value`
 - `.uir-gauge-chart__label`
 - `.uir-gauge-chart__caption`
+- `.uir-chart__table`
 
 `classNames` has a key for each of these parts: `root`, `dial`, `zone`, `fill`, `tick`, `needle`, `target`, `value`, `label`, `caption`.
 
@@ -101,3 +109,4 @@ Set these on the component or any ancestor: `--uir-chart-duration`, `--uir-chart
 
 - It is a meter named after `label`, with the value, the `label` of its zone and the target.
 - Give the zones a `label`, or their meaning is in the colour only.
+- `dataTable="hidden"` puts every number in the HTML as a table, for a screen reader to go through and for a search engine to find. `"visible"` shows it under the chart.

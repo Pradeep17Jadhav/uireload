@@ -1,5 +1,6 @@
 export { DateTimeField } from "./date-time-field";
 export type {
+  DateTimeFieldPreset,
   DateTimeFieldProps,
   DateTimeFieldOwnProps,
   DateTimeFieldPart,

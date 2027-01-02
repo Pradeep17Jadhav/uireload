@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode, Ref } from "react";
 import type { Messages } from "../../i18n";
-import type { Size, Tone } from "../../foundations";
+import type { FieldStatus, Size, Tone } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
 
 /** Where a file is on its way. */
@@ -126,6 +126,8 @@ export interface FileUploadOwnProps {
   itemActions?: ((item: FileUploadItem) => ReactNode) | undefined;
   /** Marks the field as having a problem. @default false */
   invalid?: boolean | undefined;
+  /** Something to say about the files that is not an error. `invalid` goes before it. Each file has a `status` of its own too, for its upload. */
+  status?: FieldStatus | undefined;
   /** Colour while files are dragged over, and of the progress bar. @default "primary" */
   tone?: Tone | undefined;
   /** Size of the drop area or the button. @default "md" */

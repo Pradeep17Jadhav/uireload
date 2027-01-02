@@ -10,8 +10,8 @@ import {
   type PointerEvent,
   type ReactElement,
 } from "react";
-import { cx, glyph, type Translate } from "../../internal";
-import type { PartClassNames } from "../../types";
+import { glyph, partProps, type Translate } from "../../internal";
+import type { PartClassNames, PartSlotProps } from "../../types";
 import { hexToHsva, hsvaToHex, normalizeHex, type Hsva } from "./color";
 import type { ColorPickerPart, ColorSwatch } from "./color-picker.types";
 
@@ -27,11 +27,14 @@ export interface ColorPanelProps {
   swatchesOnly: boolean;
   clearable: boolean;
   disabled: boolean;
+  /** Shows the colour without a way to change it. */
+  readOnly: boolean;
   /** `settled` is false in the middle of a drag. */
   onPick: (value: string | null, settled: boolean) => void;
   /** Ends a drag that is still going on, at the colour it is at. */
   onSettle: () => void;
   classNames: PartClassNames<ColorPickerPart> | undefined;
+  slotProps: PartSlotProps<ColorPickerPart> | undefined;
   t: Translate;
 }
 
@@ -45,12 +48,17 @@ export function ColorPanel({
   swatches,
   swatchesOnly,
   clearable,
-  disabled,
+  disabled: isDisabled,
+  readOnly,
   onPick,
   onSettle,
   classNames,
+  slotProps,
   t,
 }: ColorPanelProps): ReactElement {
+  const disabled = isDisabled || readOnly;
+  const part = (name: ColorPickerPart) =>
+    partProps(name, `uir-color-picker__${name}`, classNames, slotProps);
   /*
    * Black has no hue and grey has no saturation, so hex text forgets where the thumbs were. The last position
    * is kept for as long as it stands for the same colour.
@@ -174,12 +182,12 @@ export function ColorPanel({
   };
 
   const opaque = hsvaToHex({ ...color, a: 1 });
-  const bar = (part: "hue" | "alpha") => ({
+  const bar = (name: "hue" | "alpha") => ({
+    ...partProps(name, "uir-color-picker__bar", classNames, slotProps, `uir-color-picker__${name}`),
     type: "range" as const,
     disabled,
     dir: "ltr",
-    className: cx("uir-color-picker__bar", `uir-color-picker__${part}`, classNames?.[part]),
-    "aria-label": t(part === "hue" ? "colorPicker.hue" : "colorPicker.alpha"),
+    "aria-label": t(name === "hue" ? "colorPicker.hue" : "colorPicker.alpha"),
     onPointerUp: onSettle,
     onPointerCancel: onSettle,
     onKeyUp: onSettle,
@@ -188,9 +196,10 @@ export function ColorPanel({
 
   return (
     <div
-      className={cx("uir-color-picker__panel", classNames?.panel)}
+      {...part("panel")}
       style={
         {
+          ...slotProps?.panel?.style,
           "--_hue": hsvaToHex({ h: color.h, s: 1, v: 1, a: 1 }),
           "--_opaque": opaque,
           "--_color": hsvaToHex(color),
@@ -201,6 +210,7 @@ export function ColorPanel({
         <>
           {/* Hue and brightness run the same way in every language, as they do in a picture. */}
           <div
+            {...part("area")}
             ref={areaRef}
             dir="ltr"
             role="slider"
@@ -214,13 +224,13 @@ export function ColorPanel({
               brightness: percent(color.v),
             })}
             aria-disabled={disabled || undefined}
-            className={cx("uir-color-picker__area", classNames?.area)}
             onPointerDown={startDrag}
             onKeyDown={handleAreaKey}
           >
             <span
-              className={cx("uir-color-picker__thumb", classNames?.thumb)}
+              {...part("thumb")}
               style={{
+                ...slotProps?.thumb?.style,
                 left: `${color.s * 100}%`,
                 top: `${(1 - color.v) * 100}%`,
               }} /* uir-css-disable: a colour plane does not mirror */
@@ -251,15 +261,16 @@ export function ColorPanel({
           <div className="uir-color-picker__row">
             <span className="uir-color-picker__preview" aria-hidden="true" data-large="" />
             <input
+              {...part("input")}
               type="text"
               dir="ltr"
               spellCheck={false}
               autoComplete="off"
-              disabled={disabled}
+              disabled={isDisabled}
+              readOnly={readOnly}
               aria-label={t("colorPicker.hex")}
               placeholder="#000000"
               value={draft ?? value ?? ""}
-              className={cx("uir-color-picker__input", classNames?.input)}
               onChange={(event) => setDraft(event.target.value)}
               onBlur={commitDraft}
               onKeyDown={(event) => {
@@ -270,11 +281,11 @@ export function ColorPanel({
             />
             {canPickScreen ? (
               <button
+                {...part("eyedropper")}
                 type="button"
                 disabled={disabled}
                 aria-label={t("colorPicker.eyedropper")}
                 title={t("colorPicker.eyedropper")}
-                className={cx("uir-color-picker__eyedropper", classNames?.eyedropper)}
                 onClick={pickFromScreen}
               >
                 {glyph("dropper")}
@@ -284,25 +295,21 @@ export function ColorPanel({
         </>
       )}
       {swatches.length > 0 ? (
-        <div
-          role="group"
-          aria-label={t("colorPicker.swatches")}
-          className={cx("uir-color-picker__swatches", classNames?.swatches)}
-        >
+        <div {...part("swatches")} role="group" aria-label={t("colorPicker.swatches")}>
           {swatches.map((entry) => {
             const swatch: ColorSwatch = typeof entry === "string" ? { value: entry } : entry;
             const hex = normalizeHex(swatch.value, true) ?? swatch.value;
             const chosen = hex === value;
             return (
               <button
+                {...part("swatch")}
                 key={swatch.value}
                 type="button"
                 disabled={disabled}
                 aria-label={swatch.label ?? hex}
                 title={swatch.label ?? hex}
                 aria-pressed={chosen}
-                className={cx("uir-color-picker__swatch", classNames?.swatch)}
-                style={{ "--_color": hex } as CSSProperties}
+                style={{ ...slotProps?.swatch?.style, "--_color": hex } as CSSProperties}
                 data-light={hexToHsva(hex).v > 0.7 && hexToHsva(hex).s < 0.6 ? "" : undefined}
                 onClick={() => pick(hex)}
               >

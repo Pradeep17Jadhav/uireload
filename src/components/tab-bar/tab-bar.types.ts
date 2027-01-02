@@ -66,7 +66,7 @@ export interface TabItem {
 
 /** Inner parts of a tab bar, for `classNames`: each takes a class next to the stable `uir-tab-bar__<part>` one. */
 export type TabBarPart =
-  "root" | "badge" | "label" | "panel" | "strip" | "tab" | "icon" | "close" | "actions";
+  "root" | "badge" | "label" | "panel" | "strip" | "tab" | "icon" | "close" | "handle" | "actions";
 
 export interface TabBarOwnProps {
   /** Accessible name for the whole tab bar. */
@@ -95,6 +95,12 @@ export interface TabBarOwnProps {
    * the values in their new order. Reorder `items` by it.
    */
   onReorder?: ((order: string[]) => void) | undefined;
+
+  /**
+   * Adds a handle to each tab that can be moved, so that a finger can drag it. Anywhere else a finger scrolls.
+   * Only with `onReorder`. @default false
+   */
+  dragHandle?: boolean | undefined;
 
   /** Adds a cross to each tab, for pages or files that people open and close. The Delete key does the same. Take the tab out of `items`. */
   onClose?: ((value: string) => void) | undefined;

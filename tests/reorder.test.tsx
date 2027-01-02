@@ -33,8 +33,13 @@ function layOut(selector: string, axis: "x" | "y"): void {
     return axis === "y" ? new DOMRect(0, at, 100, 20) : new DOMRect(at, 0, 20, 20);
   });
 }
-const drag = (from: Element, to: { x?: number; y?: number }, end = "pointerUp"): void => {
-  const pointer = { pointerId: 1, isPrimary: true, button: 0, pointerType: "mouse" };
+const drag = (
+  from: Element,
+  to: { x?: number; y?: number },
+  end = "pointerUp",
+  pointerType = "mouse"
+): void => {
+  const pointer = { pointerId: 1, isPrimary: true, button: 0, pointerType };
   const at = { clientX: to.x ?? 0, clientY: to.y ?? 0 };
   fireEvent.pointerDown(from, { ...pointer, clientX: 0, clientY: 0 });
   fireEvent.pointerMove(window, { ...pointer, clientX: at.clientX / 2, clientY: at.clientY / 2 });
@@ -135,13 +140,14 @@ describe("a List with onReorder", () => {
 });
 
 describe("a TabBar with onReorder", () => {
-  function Tabs(): ReactElement {
+  function Tabs({ dragHandle }: { dragHandle?: boolean }): ReactElement {
     const [items, setItems] = useState(["a", "b", "c"]);
     return (
       <TabBar
         label="Files"
         items={items.map((value) => ({ value, label: `File ${value}` }))}
         onReorder={setItems}
+        dragHandle={dragHandle}
       />
     );
   }
@@ -182,6 +188,28 @@ describe("a TabBar with onReorder", () => {
     expect(order()).toBe("cab");
     expect(screen.getByRole("tab", { name: "File a" })).toHaveAttribute("aria-selected", "true");
   });
+
+  it("leaves a finger to scroll, except on a handle", () => {
+    const { rerender } = render(<Tabs />);
+    layOut("[role='tab']", "x");
+    drag(screen.getByText("File c"), { x: 6 }, "pointerUp", "touch");
+    expect(order()).toBe("abc");
+    expect(document.querySelector("[data-uir-handle]")).toBeNull();
+
+    rerender(<Tabs dragHandle />);
+    // The handle is not part of the name, and adds no stop.
+    const tab = screen.getByRole("tab", { name: "File c" });
+    expect(tab.querySelector("[data-uir-handle]")).toHaveAttribute("aria-hidden", "true");
+    drag(screen.getByText("File c"), { x: 6 }, "pointerUp", "touch");
+    expect(order()).toBe("abc");
+    drag(tab.querySelector("[data-uir-handle]")!, { x: 6 }, "pointerUp", "touch");
+    expect(order()).toBe("cab");
+  });
+
+  it("has no handles without onReorder", () => {
+    render(<TabBar label="Files" items={[{ value: "a", label: "A" }]} dragHandle />);
+    expect(document.querySelector("[data-uir-handle]")).toBeNull();
+  });
 });
 
 describe("a Tree with onItemMove", () => {
@@ -193,7 +221,13 @@ describe("a Tree with onItemMove", () => {
   const shape = (items: readonly TreeItem[]): string =>
     items.map((item) => (item.items ? `${item.id}(${shape(item.items)})` : item.id)).join(" ");
   let now = "";
-  function Folders({ canMove }: { canMove?: (move: TreeMove) => boolean }): ReactElement {
+  function Folders({
+    canMove,
+    dragHandle,
+  }: {
+    canMove?: (move: TreeMove) => boolean;
+    dragHandle?: boolean;
+  }): ReactElement {
     const [items, setItems] = useState<TreeItem[]>(START);
     now = shape(items);
     return (
@@ -202,6 +236,7 @@ describe("a Tree with onItemMove", () => {
         items={items}
         defaultExpanded={["work"]}
         canMoveItem={canMove}
+        dragHandle={dragHandle}
         onItemMove={(move) => setItems((current) => moveTreeItem(current, move))}
       />
     );
@@ -241,6 +276,16 @@ describe("a Tree with onItemMove", () => {
     expect(now).toBe("work(bills) home(misc)");
     drag(screen.getByText("Bills"), { y: 41 });
     expect(now).toBe("work() bills home(misc)");
+  });
+
+  it("leaves a finger to scroll, except on a handle", () => {
+    render(<Folders dragHandle />);
+    layOut(".uir-tree__row", "y");
+    drag(screen.getByText("Misc"), { y: 50 }, "pointerUp", "touch");
+    expect(now).toBe("work(bills) home misc");
+    const row = screen.getByText("Misc").closest(".uir-tree__row");
+    drag(row!.querySelector("[data-uir-handle]")!, { y: 50 }, "pointerUp", "touch");
+    expect(now).toBe("work(bills) home(misc)");
   });
 
   it("asks canMoveItem", async () => {

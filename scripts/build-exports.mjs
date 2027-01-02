@@ -47,6 +47,9 @@ export function conditions(importPath, requirePath) {
  * `tests/package-structure.test.ts` enumerates. The inventory is still asserted -
  * just against `src/icons`, which is the thing that can actually drift.
  *
+ * Every component also has its stylesheet, with or without styles of its own, so that nobody has to look up
+ * which ones do.
+ *
  * @param {string[]} names
  * @param {string[]} icons
  * @param {string[]} locales
@@ -60,14 +63,19 @@ export function buildExports(names, icons = [], locales = []) {
       "./dist/color-scheme-script.cjs"
     ),
     "./styles.css": "./dist/index.css",
+    "./core.css": "./dist/core.css",
+    "./shadow.css": "./dist/shadow.css",
     "./baseline.css": "./dist/baseline.css",
     "./tokens.css": "./dist/theme/tokens.css",
     "./tones.css": "./dist/tones.css",
     "./package.json": "./package.json",
     ...Object.fromEntries(
-      names.map((name) => [
-        `./components/${name}`,
-        conditions(`./dist/components/${name}/index.js`, `./dist/components/${name}/index.cjs`),
+      names.flatMap((name) => [
+        [
+          `./components/${name}`,
+          conditions(`./dist/components/${name}/index.js`, `./dist/components/${name}/index.cjs`),
+        ],
+        [`./components/${name}/styles.css`, `./dist/components/${name}/styles.css`],
       ])
     ),
     ...Object.fromEntries(
@@ -121,6 +129,9 @@ export function buildTypesVersions(names, icons = [], locales = []) {
   map["color-scheme-script"] = ["./dist/color-scheme-script.d.ts"];
   map["baseline.css"] = ["./dist/baseline.css"];
   map["styles.css"] = ["./dist/index.css"];
+  map["core.css"] = ["./dist/core.css"];
+  map["components/*/styles.css"] = ["./dist/components/*/styles.css"];
+  map["shadow.css"] = ["./dist/shadow.css"];
   map["tokens.css"] = ["./dist/theme/tokens.css"];
   map["tones.css"] = ["./dist/tones.css"];
 

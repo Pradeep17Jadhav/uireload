@@ -162,6 +162,14 @@ comments, because that is the file to read. `baseline.css` and `tones.css` are o
 `scripts/mark-client.mjs` puts `"use client"` on the component entry points. An entry with a plain function of its
 own, such as `toCsv` beside `DataTable`, stays unmarked and passes its components on from a marked `client.js`.
 
+`scripts/component-css.mjs` writes `dist/components/<name>/styles.css` as well, for a page that loads `dist/core.css` (1 to 3)
+and only what it uses. It follows the imports of a component, and the classes it draws, to the components it is made of. All
+files share one layer, so a rule that changes another component has to weigh more than the one it changes: the order of the
+files says nothing.
+
+`dist/shadow.css` has the tokens on `:host`. They are not in `index.css`, because a page that loads it in both places would
+get the default colours back in the shadow root.
+
 No `@import` survives into the output, so the published file is self-contained with no
 runtime resolution step.
 
@@ -425,7 +433,7 @@ React logs a warning on mismatch instead of throwing. Those tests spy on
 ## 8. Tree shaking and bundle size
 
 `scripts/report-sizes.mjs` reports raw and gzipped size per entry point and fails
-on a budget: 9 kB gzipped for the barrel, 5 kB per component and 64 kB for the stylesheet. The reason for each increase is recorded in the
+on a budget: 9 kB gzipped for the barrel, 5 kB per component and 90 kB for the stylesheet with everything. The reason for each increase is recorded in the
 script.
 
 "Lightweight" is a requirement, so it has a measurement. The package has no source maps, and `scripts/compact-dist.mjs` removes the comments that no editor shows. Chunks are excluded from
@@ -528,10 +536,6 @@ are now fixed and guarded by tests:
 
 Stated rather than hidden:
 
-- **No component-level CSS splitting.** One stylesheet, about 78 kB gzipped. A consumer
-  who imports one component still downloads all component CSS. Per-file CSS is a
-  build change away if bundle data justifies it, and it would need the export map
-  to gain per-component stylesheet entries.
 - **`box-shadow` linting is heuristic** and may need an inline `uir-css-disable` for
   a deliberately asymmetric shadow.
 - **`useDirection` does not observe a `dir` attribute added to an ancestor that

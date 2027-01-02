@@ -91,6 +91,27 @@
     border-color: var(--uir-danger);
   }
 
+  /* ---- Status ---- */
+
+  .uir-color-picker[data-status] .uir-color-picker__trigger {
+    border-color: var(--_status);
+  }
+
+  .uir-color-picker[data-status] .uir-color-picker__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  .uir-color-picker[data-full-width] {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .uir-color-picker[data-readonly] .uir-color-picker__trigger {
+    background-color: var(--uir-surface-sunken);
+    cursor: default;
+  }
+
   .uir-color-picker[data-disabled] {
     opacity: var(--uir-disabled-opacity);
   }
@@ -148,6 +169,12 @@
 
   .uir-color-picker[data-alpha] .uir-color-picker__value {
     --_characters: 9;
+  }
+
+  /* A code is read from its "#" on, in every language. */
+  .uir-color-picker__value:not([data-empty]):dir(rtl) {
+    direction: ltr;
+    text-align: end;
   }
 
   .uir-color-picker__value[data-empty],

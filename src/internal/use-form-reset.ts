@@ -7,6 +7,7 @@
  */
 
 import { useEffect, useRef, type RefObject } from "react";
+import { rootOf } from "./dom";
 
 /** The form a node belongs to, with the `form` attribute of a native control taken into account. */
 function formOf(node: Element): HTMLFormElement | null {
@@ -31,7 +32,9 @@ export function useFormReset(ref: RefObject<Element | null>, onReset: () => void
       if (event.defaultPrevented || node === null || formOf(node) !== event.target) return;
       latest.current();
     };
-    document.addEventListener("reset", handle);
-    return () => document.removeEventListener("reset", handle);
+    /* A reset does not leave the shadow root that its form is in. */
+    const root = rootOf(ref.current);
+    root.addEventListener("reset", handle);
+    return () => root.removeEventListener("reset", handle);
   }, [ref]);
 }

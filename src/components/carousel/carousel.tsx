@@ -15,6 +15,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { activeElementOf, documentOf } from "../../internal/dom";
 import {
   composeRefs,
   cssLength,
@@ -188,7 +189,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
   useEffect(() => {
     if (!playing) return;
     const timer = setInterval(() => {
-      if (document.visibilityState === "hidden") return;
+      if (documentOf(rootRef.current).visibilityState === "hidden") return;
       setAnnounce(false);
       move(1);
     }, autoPlay);
@@ -242,7 +243,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
       }}
       onPointerLeave={(event) => {
         onPointerLeave?.(event);
-        setHeld(rootRef.current?.contains(document.activeElement) === true);
+        setHeld(rootRef.current?.contains(activeElementOf(rootRef.current)) === true);
       }}
       onFocus={(event) => {
         onFocus?.(event);

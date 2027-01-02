@@ -55,7 +55,8 @@ export type ScatterChartPart =
   | "dot"
   | "reference"
   | "tooltip"
-  | "empty";
+  | "empty"
+  | "table";
 
 export interface ScatterChartOwnProps extends ChartBaseProps, ChartLegendProps {
   /** The groups of points. */

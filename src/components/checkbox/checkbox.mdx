@@ -82,6 +82,12 @@ Keep the value in your own state with `checked` and `onCheckedChange` when somet
 
 <Canvas of={CheckboxStories.Invalid} />
 
+### Status
+
+`status` is for something that is not an error, with the reason in `helperText`.
+
+<Canvas of={CheckboxStories.Status} />
+
 ### Tones
 
 The tone colours the box when it is checked.
@@ -108,7 +114,7 @@ Every styled part has a stable class and a matching `classNames` key. Add classe
 - `label` — `.uir-checkbox__label` — the `<label for>`.
 - `helper` — `.uir-checkbox__helper` — the description on its own line.
 
-State is exposed as `data-checked`, `data-disabled`, `data-indeterminate`, `data-invalid`, `data-label-position`, `data-required`, `data-size`, `data-tone`.
+State is exposed as `data-checked`, `data-disabled`, `data-indeterminate`, `data-invalid`, `data-label-position`, `data-required`, `data-size`, `data-status`, `data-tone`.
 
 ```css
 .uir-checkbox              /* root */
@@ -134,6 +140,7 @@ The tick is a mask painted in `--uir-checkbox-on-checked`.
 
 ## Accessibility
 
+- `status` says something about a value that is not wrong: `warning`, `success` or `info`. It shows an icon and says the word, so the colour is never the only sign. `invalid` goes before it.
 - A real `<input type="checkbox">` supplies the role, name, state, form participation and keyboard behaviour.
 - One focusable element: the input covers the whole control, so the box does not become a second interactive target.
 - A real `<label for>` provides the visible label. The box is `aria-hidden` so the state is not announced twice.

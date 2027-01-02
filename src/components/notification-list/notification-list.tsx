@@ -4,6 +4,7 @@
  */
 
 import { forwardRef, useEffect, useRef, type CSSProperties } from "react";
+import { isFocusLost } from "../../internal/dom";
 import {
   composeRefs,
   cssLength,
@@ -84,8 +85,7 @@ export const NotificationList = forwardRef<HTMLElement, NotificationListProps>(
       lost.current = null;
       const root = rootRef.current;
       if (index === null || root === null) return;
-      const focused = root.ownerDocument.activeElement;
-      if (focused !== null && focused !== root.ownerDocument.body) return;
+      if (!isFocusLost(root)) return;
       const rows = root.querySelectorAll<HTMLElement>(".uir-notification-list__item");
       const row = rows[Math.min(index, rows.length - 1)];
       const target = row?.querySelector<HTMLElement>("a[href], button:not(:disabled)") ?? root;

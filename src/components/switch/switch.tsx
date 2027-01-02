@@ -22,6 +22,7 @@ import {
   composeRefs,
   useTranslator,
   isRenderable,
+  withStatus,
 } from "../../internal";
 import type { SwitchProps } from "./switch.types";
 
@@ -79,6 +80,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     onCheckedChange,
     disabled = field?.disabled ?? false,
     required = field?.required ?? false,
+    invalid = false,
+    status: statusProp,
     size = "md",
     tone = "primary",
     labelPosition = "end",
@@ -106,7 +109,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     idProp ??
     (inField
       ? field.id
-      : isRenderable(label) || isRenderable(helperText)
+      : isRenderable(label) || isRenderable(helperText) || statusProp !== undefined
         ? generatedId
         : undefined);
 
@@ -155,7 +158,10 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   });
 
   const hasLabel = isRenderable(label);
-  const hasHelper = isRenderable(helperText);
+  /* Not from the `FormField` around it, which shows its own: it would change the look of fields in use. */
+  const status = invalid ? undefined : statusProp;
+  const helper = withStatus(status, helperText, t);
+  const hasHelper = isRenderable(helper);
   const helperId = hasHelper && id !== undefined ? `${id}-helper` : undefined;
   const icon = checked ? checkedIcon : uncheckedIcon;
   const labelledBy = rest["aria-label"] ?? rest["aria-labelledby"];
@@ -200,6 +206,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       data-checked={checked ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       data-required={required ? "" : undefined}
+      data-invalid={invalid ? "" : undefined}
+      data-status={status}
       data-label-position={labelPosition}
       data-loading={loading ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
@@ -223,6 +231,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         aria-checked={checked}
         aria-disabled={loading || rest["aria-disabled"]}
         aria-busy={loading || undefined}
+        aria-invalid={invalid ? true : rest["aria-invalid"]}
         aria-describedby={
           rest["aria-describedby"] ?? helperId ?? (inField ? field.helperId : undefined)
         }
@@ -252,7 +261,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       ) : null}
       {hasHelper ? (
         <span className={cx("uir-switch__helper", classNames?.["helper"])} id={helperId}>
-          {helperText}
+          {helper}
         </span>
       ) : null}
     </span>

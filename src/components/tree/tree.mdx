@@ -71,6 +71,12 @@ Something for a tree with no items.
 
 <Canvas of={TreeStories.Movable} />
 
+### Movable with handles
+
+`dragHandle` adds a handle to each row, by which a finger can drag it. Anywhere else a finger scrolls, and a mouse can still drag the whole row. It is off by default, because it takes room.
+
+<Canvas of={TreeStories.MovableWithHandles} />
+
 ## Props
 
 <ArgTypes of={TreeStories} />
@@ -94,6 +100,7 @@ These classes are stable:
 - `.uir-tree__item`
 - `.uir-tree__row`
 - `.uir-tree__toggle`
+- `.uir-tree__handle`
 - `.uir-tree__checkbox`
 - `.uir-tree__icon`
 - `.uir-tree__end-content`

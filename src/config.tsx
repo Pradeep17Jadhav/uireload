@@ -1,5 +1,5 @@
 /**
- * App-wide settings: default props, and the language.
+ * App-wide settings: default props, the language, and where surfaces open.
  *
  * ```tsx
  * import { es } from "uireload/locales/es";
@@ -23,10 +23,16 @@ import type { ReactNode } from "react";
 import { getDefaultsContext } from "./internal/defaults";
 import type { DefaultsMap } from "./internal/defaults";
 import { getLanguageContext, type LanguageContextValue } from "./internal/translate";
+import {
+  getSurfaceContext,
+  useSurfaceReader,
+  type SurfaceContainerSource,
+} from "./internal/surface";
 import type { Messages } from "./i18n";
 import type { ComponentDefaults } from "./config.types";
 
 export type { ComponentDefaults } from "./config.types";
+export type { SurfaceContainer, SurfaceContainerSource } from "./internal/surface";
 
 export interface UIReloadConfigProviderProps {
   /** Default props per component, keyed by component name. */
@@ -41,6 +47,12 @@ export interface UIReloadConfigProviderProps {
    * `messages` win, and a string that is in neither is English.
    */
   messages?: Messages | undefined;
+  /**
+   * Where dialogs, menus, lists, tooltips and messages open, for an app in a shadow root or an iframe: an
+   * element, a shadow root, or a function that returns one. While it is `null`, they wait. The end of the
+   * page by default.
+   */
+  container?: SurfaceContainerSource | undefined;
   children?: ReactNode;
 }
 
@@ -48,6 +60,7 @@ export function UIReloadConfigProvider({
   defaults,
   locale,
   messages,
+  container,
   children,
 }: UIReloadConfigProviderProps): ReactNode {
   const Context = getDefaultsContext();
@@ -72,9 +85,14 @@ export function UIReloadConfigProvider({
     [locale, messages, outer]
   );
 
+  const Surface = getSurfaceContext();
+  const surface = useSurfaceReader(container);
+
   return (
     <Context.Provider value={value}>
-      <Language.Provider value={language}>{children}</Language.Provider>
+      <Language.Provider value={language}>
+        <Surface.Provider value={surface}>{children}</Surface.Provider>
+      </Language.Provider>
     </Context.Provider>
   );
 }

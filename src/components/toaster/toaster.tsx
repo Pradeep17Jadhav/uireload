@@ -10,6 +10,8 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
+import { useSurfaceDocument } from "../../internal/surface";
+import { activeElementOf, containsNode, isFocusable } from "../../internal/dom";
 import {
   composeRefs,
   cx,
@@ -24,7 +26,7 @@ import {
 import type { PartClassNames } from "../../types";
 import { Spinner } from "../spinner";
 import { close, serverSnapshot, snapshot, subscribe } from "./toast";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import { topModalNode } from "../../internal/layers";
 import type { ToastCloseReason, ToasterPart, ToasterProps, ToastRecord } from "./toaster.types";
 
@@ -79,6 +81,7 @@ export const Toaster = forwardRef<HTMLElement, ToasterProps>(function Toaster(in
     ...rest
   } = useDefaultProps("Toaster", inProps);
   const t = useTranslator(messages);
+  const announce = useAnnounce();
 
   const all = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const shown = all.filter((entry) => entry.toasterId === toasterId).slice(0, Math.max(1, max));
@@ -87,6 +90,7 @@ export const Toaster = forwardRef<HTMLElement, ToasterProps>(function Toaster(in
   const ordered = top ? [...shown].reverse() : shown;
 
   const rootRef = useRef<HTMLElement | null>(null);
+  const surfaceDocument = useSurfaceDocument();
   const cameFrom = useRef<HTMLElement | null>(null);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -94,11 +98,12 @@ export const Toaster = forwardRef<HTMLElement, ToasterProps>(function Toaster(in
 
   /* A countdown nobody can see is not time to read. */
   useEffect(() => {
-    const sync = (): void => setAway(document.visibilityState === "hidden");
+    const doc = surfaceDocument();
+    const sync = (): void => setAway(doc.visibilityState === "hidden");
     sync();
-    document.addEventListener("visibilitychange", sync);
-    return () => document.removeEventListener("visibilitychange", sync);
-  }, []);
+    doc.addEventListener("visibilitychange", sync);
+    return () => doc.removeEventListener("visibilitychange", sync);
+  }, [surfaceDocument]);
 
   useEffect(() => {
     if (hotkey === null) return;
@@ -110,18 +115,19 @@ export const Toaster = forwardRef<HTMLElement, ToasterProps>(function Toaster(in
       event.preventDefault();
       newest.focus();
     };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [hotkey, top]);
+    const doc = surfaceDocument();
+    doc.addEventListener("keydown", onKey);
+    return () => doc.removeEventListener("keydown", onKey);
+  }, [hotkey, surfaceDocument, top]);
 
   /* Closing the toast that holds the focus hands it to the next toast, or back where it came from. */
   const closeToast = useCallback((id: string, reason: ToastCloseReason) => {
     const root = rootRef.current;
-    const active = document.activeElement;
+    const active = activeElementOf(root);
     const item = active?.closest<HTMLElement>(".uir-toaster__toast");
     if (root !== null && item !== null && item !== undefined && item.dataset["id"] === id) {
       const next = item.nextElementSibling ?? item.previousElementSibling;
-      const target = next instanceof HTMLElement ? next : cameFrom.current;
+      const target = isFocusable(next) ? next : cameFrom.current;
       if (target?.isConnected) target.focus({ preventScroll: true });
       else setFocused(false);
     }
@@ -138,7 +144,7 @@ export const Toaster = forwardRef<HTMLElement, ToasterProps>(function Toaster(in
       const node = Array.from(
         rootRef.current?.querySelectorAll<HTMLElement>("[data-id]") ?? []
       ).find((item) => item.dataset["id"] === entry.id);
-      if (modal !== null && node !== undefined && !modal.contains(node)) {
+      if (modal !== null && node !== undefined && !containsNode(modal, node)) {
         /* The message and the description, without the names of the buttons. */
         const copy = node.querySelector(".uir-toaster__copy")?.children ?? [];
         announce(Array.from(copy, (part) => part.textContent).join(". "));
@@ -176,7 +182,7 @@ export const Toaster = forwardRef<HTMLElement, ToasterProps>(function Toaster(in
         onFocus={(event) => {
           onFocus?.(event);
           const from = event.relatedTarget;
-          if (from instanceof HTMLElement && !event.currentTarget.contains(from)) {
+          if (isFocusable(from) && !event.currentTarget.contains(from)) {
             cameFrom.current = from;
           }
           setFocused(true);

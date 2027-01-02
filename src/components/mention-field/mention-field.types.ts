@@ -78,6 +78,13 @@ export interface MentionFieldOwnProps {
   footer?: ReactNode | undefined;
   /** Text above the field. */
   label?: ReactNode | undefined;
+  /**
+   * Puts the label inside the box, where a placeholder would be, and moves it up onto the edge once there
+   * is a value or the field is in use. As `Textbox` does with `variant="outline"`.
+   *
+   * @default false
+   */
+  floatingLabel?: boolean | undefined;
   /** Text under the field: a hint, or what is wrong. */
   helperText?: ReactNode | undefined;
   /** The text is not accepted. Say why in `helperText`. @default false */

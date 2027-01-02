@@ -32,6 +32,9 @@ A day and a time in one field, with a calendar and a clock in its popup.
 | `max`               | `string`                                   | —              | The latest moment allowed: `"2026-03-31T18:00"`, or a date alone for the end of that day.                                                                                           |
 | `defaultTime`       | `string`                                   | `"09:00"`      | The time given to a day that is picked while the field is empty.                                                                                                                    |
 | `shouldDisableDate` | `((date: string) => boolean)`              | —              | Turns single days off. It gets the date as `"YYYY-MM-DD"`.                                                                                                                          |
+| `presets`           | `readonly DateTimeFieldPreset[]`           | —              | Quick choices under the calendar, such as "Tomorrow morning": a `label` and a `value`, or a function that works it out.                                                             |
+| `renderDay`         | `(date: string) => ReactNode`              | —              | Draws something short under the number of a day, such as its price. The day is `YYYY-MM-DD`.                                                                                        |
+| `showWeekNumbers`   | `boolean`                                  | `false`        | Writes the number of each week before its days.                                                                                                                                     |
 | `locale`            | `string`                                   | —              | Language of the calendar, of AM and PM, and of the clock when `hour12` is not set.                                                                                                  |
 | `weekStartsOn`      | `number`                                   | —              | First day of the week, where 0 is Sunday. Follows `locale` when left out.                                                                                                           |
 | `label`             | `ReactNode`                                | —              | The field's label.                                                                                                                                                                  |
@@ -73,6 +76,8 @@ Provenance is in `docs/references.md`.
 .uir-date-time-field__button
 .uir-date-time-field__helper
 .uir-date-time-field__popup
+.uir-date-time-field__presets
+.uir-date-time-field__preset
 ```
 
 Variables (read, never declared): `--uir-date-time-field-border`, `--uir-date-time-field-border-hover`, `--uir-date-time-field-fill`, `--uir-date-time-field-radius`, `--uir-date-time-field-ring`.

@@ -1,6 +1,6 @@
 import type { PartClassNames } from "../../types";
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Size, Tone } from "../../foundations";
+import type { FieldStatus, Size, Tone } from "../../foundations";
 import type { Messages } from "../../i18n";
 
 /** Inner parts of a checkbox, for `classNames`: each takes a class next to the stable `uir-checkbox__<part>` one. */
@@ -111,6 +111,9 @@ export interface CheckboxOwnProps {
 
   /** Marks the box as wrong, such as terms that were not accepted, and `helperText` as the reason. @default false */
   invalid?: boolean | undefined;
+
+  /** Something to say about the box that is not an error. `invalid` goes before it. */
+  status?: FieldStatus | undefined;
 
   /** Merged onto the component root, never onto the input. */
   className?: string | undefined;

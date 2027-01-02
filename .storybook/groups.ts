@@ -80,6 +80,7 @@ export const GROUPS: readonly ComponentGroup[] = [
       "AvatarGroup",
       "Chip",
       "Badge",
+      "Kbd",
       "Divider",
       "Skeleton",
       "Spinner",

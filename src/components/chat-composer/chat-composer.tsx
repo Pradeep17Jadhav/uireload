@@ -9,7 +9,7 @@ import {
   type DragEvent,
   type KeyboardEvent,
 } from "react";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   composeRefs,
   cx,
@@ -113,6 +113,7 @@ export const ChatComposer = forwardRef<HTMLTextAreaElement, ChatComposerProps>(
     } = useDefaultProps("ChatComposer", inProps);
     const locale = useLocale(undefined);
     const t = useTranslator(messages);
+    const announce = useAnnounce();
     const id = useSafeId("uir-chat-composer");
     const label = labelProp ?? t("chatComposer.label");
 

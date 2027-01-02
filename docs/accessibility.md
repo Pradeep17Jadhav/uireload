@@ -131,6 +131,7 @@ A change that a sighted user sees somewhere else on the page is announced throug
 - **Use `announce()`** for something that happened with nothing on the page to show it, such as "Copied" or "Row 3 deleted".
   It is exported for apps too: `announce("Copied")`, or `announce("Connection lost", { urgent: true })`. It keeps its
   regions in the page, and speaks from inside a modal surface when one is open, where the rest of the page is silent.
+  In a component it is `useAnnounce()` from `src/internal/use-announce.ts`, which speaks from the app's `container`.
 - **The region is there before the message.** Text put into a region that arrives at the same moment is often
   not read. `Toaster` and `Snackbar` keep theirs in the page.
 - **A message that disappears is never the only place for something.** Toasts wait while they are hovered or

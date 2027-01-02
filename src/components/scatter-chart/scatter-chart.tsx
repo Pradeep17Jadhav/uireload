@@ -13,9 +13,14 @@ import {
   type Ink,
   type TooltipContent,
 } from "../../internal/chart-frame";
+import { ChartTable } from "../../internal/chart-table";
 import { fitScale } from "../../internal/chart-scale";
 import type { ChartNumberPlace } from "../../internal/chart-types";
-import type { ScatterChartPoint, ScatterChartProps } from "./scatter-chart.types";
+import type {
+  ScatterChartPoint,
+  ScatterChartProps,
+  ScatterChartSeries,
+} from "./scatter-chart.types";
 
 /** With more points than this, those of one colour are drawn as one path, without rings between them. */
 const SEPARATE = 500;
@@ -86,6 +91,7 @@ export const ScatterChart = forwardRef<HTMLDivElement, ScatterChartProps>(
       onHiddenSeriesChange: _onHidden,
       animate = true,
       empty,
+      dataTable,
       locale: localeProp,
       messages,
       className,
@@ -151,6 +157,12 @@ export const ScatterChart = forwardRef<HTMLDivElement, ScatterChartProps>(
     const wordY = (value: number, place: ChartNumberPlace): string =>
       formatY?.(value, place) ?? writeY(value, place);
 
+    /** Which point it is, where there is something to tell it by. */
+    const nameOf = (point: ScatterChartPoint, of: ScatterChartSeries): string =>
+      [point.label, series.length > 1 ? of.label : undefined].filter(Boolean).join(", ");
+    const isNamed =
+      series.length > 1 || series.some((entry) => entry.points.some((point) => point.label));
+
     const active = useActive(spots.length, {
       first: 0,
       nearest: (x, y, box) => {
@@ -175,9 +187,7 @@ export const ScatterChart = forwardRef<HTMLDivElement, ScatterChartProps>(
         : {
             x: spot.x,
             y: spot.y,
-            title: [spot.point.label, series.length > 1 ? item.label : undefined]
-              .filter(Boolean)
-              .join(", "),
+            title: nameOf(spot.point, item),
             rows: [
               { key: "x", label: xTitle, value: wordX(spot.point.x, "value"), ink: inkAt(spot) },
               { key: "y", label: yTitle, value: wordY(spot.point.y, "value"), ink: inkAt(spot) },
@@ -260,6 +270,31 @@ export const ScatterChart = forwardRef<HTMLDivElement, ScatterChartProps>(
       // `inkAt` reads `shown`, which is part of the model.
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [model, lines, showGrid, classNames]);
+
+    /* Written once for the values, and not again for each move of the pointer. */
+    const numbersTable = useMemo(
+      () =>
+        dataTable && hasPoints ? (
+          <ChartTable
+            show={dataTable}
+            label={label}
+            head={isNamed ? ["", xTitle, yTitle] : [xTitle, yTitle]}
+            rows={series.flatMap((entry) =>
+              entry.points
+                .filter(({ x, y }) => Number.isFinite(x) && Number.isFinite(y))
+                .map((point) => [
+                  ...(isNamed ? [nameOf(point, entry)] : []),
+                  wordX(point.x, "value"),
+                  wordY(point.y, "value"),
+                ])
+            )}
+            classNames={classNames}
+          />
+        ) : null,
+      // The words follow the formats and the model.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [dataTable, label, series, xTitle, yTitle, formatX, formatY, model, locale, classNames]
+    );
 
     const bar =
       legend === "none" ? null : (
@@ -346,6 +381,7 @@ export const ScatterChart = forwardRef<HTMLDivElement, ScatterChartProps>(
           )}
         </ChartFrame>
         {legend === "bottom" ? bar : null}
+        {numbersTable}
       </div>
     );
   }

@@ -24,6 +24,7 @@ Lines, or filled areas, that show how values change.
 - `rightAxis` gives series with `axis: "right"` a scale of their own. Where the two lines cross then means nothing, so two charts under each other are often the better choice.
 - The colours are taken in turn, and stay with their series when another one is hidden. Use `tone` only for values that are good or bad.
 - Keep `labels` and `series` the same objects between renders, such as with `useMemo`, when there are thousands of values.
+- `dataTable` adds the numbers as a table, which everybody sees with `"visible"` and only screen readers and search engines get with `"hidden"`. `--uir-chart-table-height` makes a long one scroll.
 
 ## Props
 
@@ -50,6 +51,7 @@ Lines, or filled areas, that show how values change.
 | `height`               | `number \| string`                                                       | `280`                           | Height of the drawing with its axes, without the legend. A number is pixels.                                                                                           |
 | `animate`              | `boolean`                                                                | `true`                          | Draws itself in when it appears.                                                                                                                                       |
 | `empty`                | `ReactNode`                                                              | —                               | Shown instead of the drawing when there are no values.                                                                                                                 |
+| `dataTable`            | `"hidden" \| "visible" \| false`                                         | —                               | The numbers as a table, in the HTML. `"hidden"` is for screen readers and search engines only, and `"visible"` shows it under the chart.                               |
 | `locale`               | `string`                                                                 | —                               | Locale for writing numbers and dates. The browser's by default.                                                                                                        |
 | `messages`             | `Messages`                                                               | —                               | Replaces the built-in strings, for translation.                                                                                                                        |
 | `legend`               | `"top" \| "bottom" \| "none"`                                            | `"top"` with two or more series | Where the names of the series are. Each one there hides and shows its series.                                                                                          |
@@ -98,9 +100,10 @@ The `.uir-chart` classes are shared by all charts, and their styles are in `line
 .uir-chart__tooltip-value
 .uir-chart__tooltip-detail
 .uir-chart__empty
+.uir-chart__table
 ```
 
-Variables: `--uir-chart-1` to `--uir-chart-8`, `--uir-chart-band`, `--uir-chart-crosshair`, `--uir-chart-duration`, `--uir-chart-grid`, `--uir-chart-label-color`, `--uir-chart-label-width`, `--uir-chart-line-width`, `--uir-chart-reference`, `--uir-chart-ring`, `--uir-chart-zero`, `--uir-chart-area-opacity`, `--uir-chart-dot-size`, `--uir-chart-stacked-opacity`. The numbered ones are in every theme, and the others are read and never declared.
+Variables: `--uir-chart-1` to `--uir-chart-8`, `--uir-chart-band`, `--uir-chart-crosshair`, `--uir-chart-duration`, `--uir-chart-grid`, `--uir-chart-label-color`, `--uir-chart-label-width`, `--uir-chart-line-width`, `--uir-chart-reference`, `--uir-chart-ring`, `--uir-chart-table-height`, `--uir-chart-zero`, `--uir-chart-area-opacity`, `--uir-chart-dot-size`, `--uir-chart-stacked-opacity`. The numbered ones are in every theme, and the others are read and never declared.
 
 ## Keyboard
 
@@ -111,4 +114,4 @@ Variables: `--uir-chart-1` to `--uir-chart-8`, `--uir-chart-band`, `--uir-chart-
 
 - The chart is one stop for `Tab`. It is a group named after `label` with a summary of the values, and each value that the arrow keys reach is read out.
 - In the high contrast scheme the lines differ in their dashes as well as in their colours.
-- Where every value has to be reachable at once, put a `Table` with the same values beside it.
+- `dataTable="hidden"` puts every number in the HTML as a table, for a screen reader to go through and for a search engine to find. `"visible"` shows it under the chart.

@@ -17,7 +17,20 @@ export type DateTimeFieldPart =
   | "picker"
   | "calendar"
   | "time"
+  | "presets"
+  | "preset"
   | "footer";
+
+/** A quick choice under the calendar. */
+export interface DateTimeFieldPreset {
+  /** The text of the button: "Tomorrow morning". */
+  label: string;
+  /**
+   * The moment, `YYYY-MM-DDTHH:mm`, or a function that works it out. It runs each time the open calendar is
+   * drawn, to show what can be chosen, and when the button is pressed. A date alone gets `defaultTime`.
+   */
+  value: string | (() => string);
+}
 
 export interface DateTimeFieldOwnProps {
   /** The date and time as `"YYYY-MM-DDTHH:mm"`, with `:ss` when `seconds` is set. `null` is empty. */
@@ -42,6 +55,12 @@ export interface DateTimeFieldOwnProps {
   defaultTime?: string | undefined;
   /** Days that mean something, such as holidays, with a dot or a colour in the calendar. */
   marks?: readonly CalendarMark[] | undefined;
+  /** Draws something short under the number of a day, such as its price. The day is `YYYY-MM-DD`. */
+  renderDay?: ((date: string) => ReactNode) | undefined;
+  /** Quick choices under the calendar, such as "Tomorrow morning". */
+  presets?: readonly DateTimeFieldPreset[] | undefined;
+  /** Writes the number of each week before its days. @default false */
+  showWeekNumbers?: boolean | undefined;
   /** Turns single days off. It gets the date as `"YYYY-MM-DD"`. */
   shouldDisableDate?: ((date: string) => boolean) | undefined;
   /** Language of the calendar, of AM and PM, and of the clock when `hour12` is not set. */

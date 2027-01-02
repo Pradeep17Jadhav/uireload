@@ -24,7 +24,10 @@ export interface DateRangeText {
 export interface DateRangePreset {
   /** The button's text, such as "Last 7 days". */
   label: ReactNode;
-  /** The range. A function is run when it is needed, so that "today" is today. */
+  /**
+   * The range, or a function that works it out, so that "today" is today. It runs each time the open calendar
+   * is drawn, and when the button is pressed.
+   */
   range: DateRange | (() => DateRange);
   /** What it is called in `defaultPreset` and `onPresetChange`. The label is used when it is text. */
   id?: string | undefined;
@@ -123,6 +126,13 @@ export interface DateRangeFieldOwnProps {
   weekStartsOn?: number | undefined;
   /** Visible label for the pair. */
   label?: ReactNode | undefined;
+  /**
+   * Puts the label inside the box, where a placeholder would be, and moves it up onto the edge once there
+   * is a value or the field is in use. As `Textbox` does with `variant="outline"`.
+   *
+   * @default false
+   */
+  floatingLabel?: boolean | undefined;
   /** Accessible name of the first date. @default "Start date" */
   startLabel?: string | undefined;
   /** Accessible name of the second date. @default "End date" */

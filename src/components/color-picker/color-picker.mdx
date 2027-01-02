@@ -63,11 +63,17 @@ Three sizes, empty, wrong and disabled.
 
 <Canvas of={ColorPickerStories.ChangeDelay} />
 
+### Status and read-only
+
+`status` is for something that is not an error, with the reason in `helperText`. With `readOnly` the colour is shown, sent with the form, and not changed.
+
+<Canvas of={ColorPickerStories.StatusAndReadOnly} />
+
 ## Props
 
 <ArgTypes of={ColorPickerStories} />
 
-`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
 
 ## Keyboard
 
@@ -102,12 +108,13 @@ These classes are stable:
 
 `classNames` has a key for each of these parts: `root`, `label`, `trigger`, `preview`, `value`, `helper`, `popup`, `panel`, `area`, `thumb`, `hue`, `alpha`, `input`, `eyedropper`, `swatches`, `swatch`.
 
-State is exposed as `data-alpha`, `data-disabled`, `data-empty`, `data-inline`, `data-invalid`, `data-large`, `data-light`, `data-size`.
+State is exposed as `data-alpha`, `data-disabled`, `data-empty`, `data-full-width`, `data-inline`, `data-invalid`, `data-large`, `data-light`, `data-readonly`, `data-size`, `data-status`.
 
 Set these on the component or any ancestor: `--uir-color-picker-area-height`, `--uir-color-picker-border`, `--uir-color-picker-border-hover`, `--uir-color-picker-fill`, `--uir-color-picker-radius`, `--uir-color-picker-ring`, `--uir-color-picker-swatch-radius`, `--uir-color-picker-swatch-size`, `--uir-color-picker-width`.
 
 ## Accessibility
 
+- `status` says something about a value that is not wrong: `warning`, `success` or `info`. It shows an icon and says the word, so the colour is never the only sign. `invalid` goes before it.
 - The button reads its label and the hex code of the colour.
 - The area is a `slider` that reads both of its values.
 - A swatch is read by its `label`, or by its code. The chosen one has a tick as well as `aria-pressed`.

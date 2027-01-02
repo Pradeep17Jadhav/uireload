@@ -38,8 +38,8 @@ spans add up to a full row whatever the spacing.
 | `container`                    | `boolean`                                 | `false`       | Lays children out on the grid.                                                                                                                           |
 | `columns`                      | `number`                                  | `12`          | Columns in this container.                                                                                                                               |
 | `minItemWidth`                 | `number \| string`                        | —             | Lets a `container` decide how many columns fit: as many as can be this wide, all as wide as each other. The items need no `size`. A number is in pixels. |
-| `spacing`                      | `number \| string`                        | `0`           | Gap; a number is a multiple of `--uir-space`.                                                                                                            |
-| `rowSpacing` / `columnSpacing` | `number \| string`                        | —             | One axis only.                                                                                                                                           |
+| `spacing`                      | `number \| string`                        | `0`           | Gap; a number is a multiple of `--uir-space`. Or one for each width: `{ xs: 1, md: 3 }`.                                                                 |
+| `rowSpacing` / `columnSpacing` | `number \| string`                        | —             | One axis only, in the same forms.                                                                                                                        |
 | `direction`, `wrap`            | flex values                               | `row`, `wrap` |                                                                                                                                                          |
 | `alignItems`, `justifyContent` | CSS values                                | —             |                                                                                                                                                          |
 | `size`                         | `GridSpan \| { xs?, sm?, md?, lg?, xl? }` | —             | A number of columns, `"auto"` (content width) or `"grow"`.                                                                                               |
@@ -51,7 +51,8 @@ spans add up to a full row whatever the spacing.
 ## CSS contract
 
 ```
-.uir-grid   data-container, data-item (a child of a container), data-auto
+.uir-grid   data-container, data-item (a child of a container), data-auto,
+            data-spacing = responsive, data-parent-spacing = responsive (a gap per breakpoint),
             data-xs | data-sm | data-md | data-lg | data-xl  = span | auto | grow,
             data-offset-xs, data-offset-sm, data-offset-md, data-offset-lg, data-offset-xl
 ```
@@ -67,5 +68,5 @@ reversals and offsets move things visually, not for assistive technology.
 ## Gaps
 
 - Breakpoints are fixed at 600/900/1200/1536; container queries are not used.
-- Responsive `spacing`, `direction` and `columns` (per-breakpoint objects) are not supported;
+- Responsive `direction` and `columns` (per-breakpoint objects) are not supported;
   set them from your own media query if you need them.

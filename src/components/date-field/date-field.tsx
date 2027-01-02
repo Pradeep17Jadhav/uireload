@@ -9,7 +9,6 @@
 import { forwardRef, useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   CalendarPanel,
-  FloatingNotch,
   composeRefs,
   cx,
   formatDate,
@@ -31,6 +30,7 @@ import {
   withStatus,
   isRenderable,
 } from "../../internal";
+import { fieldLabel } from "../../internal/field-label";
 import { Popover } from "../popover";
 import type { DateFieldProps } from "./date-field.types";
 
@@ -221,35 +221,22 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
     const helperId = hasHelper ? `${id}-helper` : field?.helperId;
     const chooseLabel = t(month ? "date.chooseMonth" : "date.choose");
 
-    const hasLabel = isRenderable(label);
-    /* The outline of a floating label is drawn by `FloatingNotch`, so that nothing crosses the label. */
-    const floating = floatingLabel && hasLabel;
-    const raised = floating && (open || text !== "");
-    const labelElement = hasLabel ? (
-      <label
-        {...partProps(
-          "label",
-          cx("uir-date-field__label", floating && "uir-floating-notch__label"),
-          classNames,
-          slotProps
-        )}
-        htmlFor={id}
-      >
-        {label}
-        {required ? (
-          <>
-            <span aria-hidden="true" className="uir-date-field__required">
-              {" *"}
-            </span>
-            <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-          </>
-        ) : null}
-      </label>
-    ) : null;
+    const labelled = fieldLabel({
+      base: "uir-date-field",
+      label,
+      floating: floatingLabel,
+      raised: open || text !== "",
+      inert: disabled,
+      required,
+      htmlFor: id,
+      classNames,
+      slotProps,
+      t,
+    });
 
     return (
       <div
-        {...partProps("root", "uir-date-field", classNames, slotProps, className)}
+        {...partProps("root", labelled.className, classNames, slotProps, className)}
         style={{ ...slotProps?.root?.style, ...style }}
         data-size={size}
         data-granularity={granularity}
@@ -258,18 +245,16 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
         data-status={status}
         data-disabled={disabled ? "" : undefined}
         data-full-width={fullWidth ? "" : undefined}
-        data-floating-label={floating ? "" : undefined}
+        {...labelled.root}
       >
-        {floating ? null : labelElement}
+        {labelled.above}
 
         <div
           {...partProps("control", "uir-date-field__control", classNames, slotProps)}
           ref={controlRef}
-          data-floating-notch={floating ? "" : undefined}
-          data-notch-raised={raised ? "" : undefined}
-          data-notch-inert={floating && disabled ? "" : undefined}
+          {...labelled.control}
         >
-          {floating ? labelElement : null}
+          {labelled.inside}
           <input
             {...slotProps?.input}
             {...rest}
@@ -338,7 +323,7 @@ export const DateField = forwardRef<HTMLInputElement, DateFieldProps>(
               <path d="M3.875 10h16.25M8 3.5v3.5M16 3.5v3.5" />
             </svg>
           </button>
-          {floating ? <FloatingNotch label={label} required={required} /> : null}
+          {labelled.outline}
         </div>
 
         {hasHelper ? (

@@ -11,6 +11,8 @@ const LIBRARY = "https://github.com/Pradeep17Jadhav/uireload/blob/main/";
 const page = (name: string): string => `?path=/docs/getting-started-${name}--docs`;
 
 const PAGES: Record<string, string> = {
+  "docs/frameworks.md": page("frameworks"),
+  "docs/shadow-dom.md": page("shadow-dom-and-iframes"),
   "docs/theming.md": page("theming"),
   "docs/theming.md#token-reference": page("theme-variables"),
   "docs/theming.md#color-schemes": page("color-schemes"),

@@ -23,7 +23,8 @@ export type PieChartPart =
   | "label"
   | "value"
   | "tooltip"
-  | "empty";
+  | "empty"
+  | "table";
 
 export interface PieChartOwnProps extends Omit<ChartBaseProps, "height"> {
   /** The slices, from the top and clockwise. */

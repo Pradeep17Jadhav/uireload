@@ -10,6 +10,7 @@ import {
   useTranslator,
 } from "../../internal";
 import { numberWriter } from "../../internal/chart-frame";
+import { ChartTable } from "../../internal/chart-table";
 import { fitScale } from "../../internal/chart-scale";
 import type { GaugeChartProps } from "./gauge-chart.types";
 
@@ -76,6 +77,7 @@ export const GaugeChart = forwardRef<HTMLDivElement, GaugeChartProps>(
       showTicks = true,
       size = 240,
       caption,
+      dataTable,
       animate = true,
       locale: localeProp,
       messages,
@@ -203,6 +205,29 @@ export const GaugeChart = forwardRef<HTMLDivElement, GaugeChartProps>(
         ) : null}
         {isRenderable(caption) ? (
           <div className={cx("uir-gauge-chart__caption", classNames?.caption)}>{caption}</div>
+        ) : null}
+        {dataTable ? (
+          <ChartTable
+            show={dataTable}
+            label={label}
+            rows={[
+              [t("chart.value"), write(value, "value")],
+              ...(target === undefined
+                ? []
+                : [[targetLabel ?? t("meter.targetName"), write(target, "value")]]),
+              ...zones.flatMap(({ label: name, upTo }, index) =>
+                name === undefined
+                  ? []
+                  : [
+                      [
+                        name,
+                        `${write(zones[index - 1]?.upTo ?? min, "value")} – ${write(index === zones.length - 1 ? max : upTo, "value")}`,
+                      ],
+                    ]
+              ),
+            ]}
+            classNames={classNames}
+          />
         ) : null}
       </div>
     );

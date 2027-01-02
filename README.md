@@ -10,7 +10,7 @@ React.
 
 ## Features
 
-- **128 components:** 93 building blocks, such as buttons, forms, dates, dialogs, tables and charts, and 35
+- **129 components:** 94 building blocks, such as buttons, forms, dates, dialogs, tables and charts, and 35
   ready-made blocks built from them.
 - **Charts without a chart library:** lines, areas, bars, pies, scatter plots, heatmaps, radars and gauges, in your
   theme's colors, with tooltips for the pointer and the arrow keys.
@@ -21,8 +21,9 @@ React.
 - **Ready for search engines:** HTML from the server, real links and headings, closed menus and panels that crawlers can read.
 - **Phones, tablets and desktops:** every component works from 320px up, with larger controls where you use a finger.
 - **Right-to-left and translations** work out of the box.
-- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 83 kB compressed.
-- **Works with server rendering**, including Next.js.
+- **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 86 kB compressed,
+  or about 7 kB for a page with one button, when you load them per component.
+- **Works with server rendering**, including Next.js, and inside a shadow root or an iframe.
 
 ## Install
 
@@ -54,10 +55,24 @@ export function Settings() {
 }
 ```
 
-- Load the stylesheet once, at the root of your app.
+- Load the stylesheet once, at the root of your app. Where that is in Vite, Next.js, React Router, TanStack, Astro,
+  Storybook and Tailwind is in the [guide for frameworks](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/frameworks.md).
 - Import components from `uireload`, or one at a time from `uireload/components/<name>`.
 - Every component works with or without state of your own: pass `value` and `onValueChange`, or
   just a `defaultValue`.
+
+### Only the styles you use
+
+`uireload/styles.css` is the simplest way, and a browser keeps it after the first visit. For a page that has to be small, such as
+a landing page or a widget, load the styles of each component in its place:
+
+```tsx
+import "uireload/core.css"; // once
+import "uireload/components/button/styles.css";
+import "uireload/components/dialog/styles.css";
+```
+
+Each file has the styles of what the component is made of as well, and the order does not matter.
 
 ## Looks
 
@@ -163,6 +178,7 @@ Native `Date` and `Intl`, no date library.
 | `AvatarGroup`    | Overlapping avatars that end in "+3".                          |
 | `Chip`           | A compact label: selectable, removable or clickable.           |
 | `Badge`          | A count or a dot, alone or on a corner.                        |
+| `Kbd`            | A key or a shortcut, drawn as the keys to press.               |
 | `Divider`        | A horizontal or vertical separator, with an optional label.    |
 | `Skeleton`       | A loading placeholder.                                         |
 | `Spinner`        | Shows that something is busy, in ten looks.                    |
@@ -360,6 +376,8 @@ TONES.map((tone) => <option key={tone}>{tone}</option>);
 
 - [Theming](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/theming.md): every color, size and setting you can change.
 - [Customizing components](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/customizing.md): styling one part, default props, hooks.
+- [Frameworks](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/frameworks.md): Vite, Next.js, React Router, TanStack, Astro, Storybook and Tailwind.
+- [Shadow DOM and iframes](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/shadow-dom.md): for widgets, browser extensions and previews.
 - [Component guides](https://github.com/Pradeep17Jadhav/uireload/blob/main/src/components): props, keyboard and styling for each component.
 - [Accessibility](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/accessibility.md), [right-to-left](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/rtl.md) and
   [translations](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/i18n.md).
@@ -369,8 +387,15 @@ TONES.map((tone) => <option key={tone}>{tone}</option>);
 
 ## Using it with AI coding agents
 
-The package includes docs written for coding agents, always at the version you have installed. Add this to
-your project's `AGENTS.md` (or `CLAUDE.md`, or your editor's rules file):
+The package includes docs written for coding agents, always at the version you have installed. This tells the agents in your
+project where they are:
+
+```bash
+npx uireload init
+```
+
+It adds a few lines to `AGENTS.md`, and to `CLAUDE.md` if you have one that does not mention `AGENTS.md`. Nothing else changes.
+With `--dry` it only says what it would do. For another tool, put the lines into its rules file yourself:
 
 ```md
 This project uses the `uireload` component library. Before writing UI, read

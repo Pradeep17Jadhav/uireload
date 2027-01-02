@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { UIReloadConfigProvider } from "uireload";
 import { SearchField } from "uireload/components/search-field";
 
 afterEach(() => vi.useRealTimers());
@@ -95,6 +96,26 @@ describe("SearchField: name and shortcut", () => {
       </FormField>
     );
     expect(screen.getByRole("searchbox", { name: "Find an invoice" })).toBeInTheDocument();
+  });
+
+  it("looks as the app's defaults for Textbox say, unless its label floats by itself", () => {
+    const app = (floatingLabel?: boolean) => (
+      <UIReloadConfigProvider defaults={{ Textbox: { variant: "outline" } }}>
+        <SearchField label="Find" floatingLabel={floatingLabel} />
+      </UIReloadConfigProvider>
+    );
+    const { container, rerender } = render(app());
+    const box = () => container.querySelector(".uir-search-field");
+    expect(box()).toHaveAttribute("data-variant", "outline");
+    rerender(app(true));
+    expect(box()).toHaveAttribute("data-variant", "outline");
+    rerender(<SearchField label="Find" />);
+    expect(box()).toHaveAttribute("data-variant", "simple");
+  });
+
+  it("names the Windows key as `Kbd` does", () => {
+    const { container } = render(<SearchField label="Find" shortcut="meta+k" />);
+    expect(container.querySelector("kbd")).toHaveTextContent(/^(Win K|⌘K)$/);
   });
 
   it("writes the shortcut the way ARIA spells keys", () => {

@@ -172,7 +172,7 @@
   }
 
   /* The borders mirror by themselves; a gradient's direction is physical. */
-  [dir="rtl"] .uir-link__external::after {
+  .uir-link__external:dir(rtl)::after {
     background-image: linear-gradient(
       to bottom left,
       transparent calc(50% - var(--_half)),

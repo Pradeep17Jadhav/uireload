@@ -246,6 +246,7 @@ const CASES: Record<string, Case> = {
       maxRows: [20],
       footer: ["Foot"],
       helperText: ["Help"],
+      floatingLabel: [true],
       invalid: [true],
       status: ["warning"],
       variant: ["filled"],
@@ -528,11 +529,13 @@ const CASES: Record<string, Case> = {
   },
   LineChart: {
     base: {
+      dataTable: "visible",
       label: "Sales",
       labels: ["A", "B", "C"],
       series: [{ label: "One", values: [1, 5, 3] }],
     },
     props: {
+      dataTable: ["hidden", false],
       ...CHART,
       ...CARTESIAN,
       type: ["area"],
@@ -554,11 +557,13 @@ const CASES: Record<string, Case> = {
   },
   BarChart: {
     base: {
+      dataTable: "visible",
       label: "Sales",
       labels: ["A", "B", "C"],
       series: [{ label: "One", values: [1, 5, 3] }],
     },
     props: {
+      dataTable: ["hidden", false],
       ...CHART,
       ...CARTESIAN,
       orientation: ["horizontal"],
@@ -579,6 +584,7 @@ const CASES: Record<string, Case> = {
   },
   PieChart: {
     base: {
+      dataTable: "visible",
       label: "Spending",
       items: [
         { label: "Rent", value: 6 },
@@ -586,6 +592,7 @@ const CASES: Record<string, Case> = {
       ],
     },
     props: {
+      dataTable: ["hidden", false],
       label: ["Costs"],
       items: [[{ label: "Rent", value: 6, tone: "danger" }]],
       type: ["pie"],
@@ -602,12 +609,14 @@ const CASES: Record<string, Case> = {
   },
   ScatterChart: {
     base: {
+      dataTable: "visible",
       label: "Rent",
       xTitle: "Size",
       yTitle: "Price",
       series: [{ label: "City", points: POINTS }],
     },
     props: {
+      dataTable: ["hidden", false],
       ...CHART,
       xTitle: ["Room"],
       yTitle: ["Cost"],
@@ -634,6 +643,7 @@ const CASES: Record<string, Case> = {
   },
   HeatmapChart: {
     base: {
+      dataTable: "visible",
       label: "Visits",
       rows: ["Mon", "Tue"],
       columns: ["9", "10"],
@@ -643,6 +653,7 @@ const CASES: Record<string, Case> = {
       ],
     },
     props: {
+      dataTable: ["hidden", false],
       label: ["Orders"],
       scale: ["diverging"],
       max: [20],
@@ -663,11 +674,13 @@ const CASES: Record<string, Case> = {
   },
   RadarChart: {
     base: {
+      dataTable: "visible",
       label: "Review",
       labels: ["A", "B", "C"],
       series: [{ label: "One", values: [1, 5, 3] }],
     },
     props: {
+      dataTable: ["hidden", false],
       ...CHART,
       min: [-5],
       max: [50],
@@ -678,8 +691,9 @@ const CASES: Record<string, Case> = {
     later: ["tooltip"],
   },
   GaugeChart: {
-    base: { label: "Score", value: 72 },
+    base: { dataTable: "visible", label: "Score", value: 72 },
     props: {
+      dataTable: ["hidden", false],
       label: ["Load"],
       value: [30],
       min: [-100],
@@ -886,8 +900,11 @@ const CASES: Record<string, Case> = {
       helperText: ["Help"],
       placeholder: { try: ["Pick"], with: { inline: false, defaultValue: null } },
       invalid: [true],
+      status: ["warning", "success", "info"],
       required: [true],
       disabled: [true],
+      readOnly: [true],
+      fullWidth: [true],
       size: SIZES,
       name: ["brand"],
     },
@@ -897,6 +914,10 @@ const CASES: Record<string, Case> = {
 
   /* ---- Options added to older components ---------------------------------------------- */
 
+  Kbd: {
+    base: { keys: "ctrl+k" },
+    props: { size: ["sm", "lg"], keys: ["shift+k"] },
+  },
   Badge: {
     parts: false,
     base: { content: "New" },
@@ -984,7 +1005,11 @@ const CASES: Record<string, Case> = {
     },
     props: { variant: ["card", "chip"], columns: [2], invalid: [true] },
   },
-  Checkbox: { parts: false, base: { label: "Agree" }, props: { invalid: [true] } },
+  Checkbox: {
+    parts: false,
+    base: { label: "Agree" },
+    props: { invalid: [true], status: ["warning", "success", "info"] },
+  },
   Switch: {
     parts: false,
     base: { label: "Wifi" },
@@ -992,6 +1017,8 @@ const CASES: Record<string, Case> = {
       loading: [true],
       fullWidth: [true],
       helperText: ["Help"],
+      invalid: [true],
+      status: ["warning", "success", "info"],
       checkedIcon: { try: ["x"], with: { defaultChecked: true } },
       uncheckedIcon: ["x"],
     },
@@ -1077,7 +1104,12 @@ const CASES: Record<string, Case> = {
   Grid: {
     parts: false,
     base: { container: true, children: "x" },
-    props: { minItemWidth: [160, "10rem"] },
+    props: {
+      minItemWidth: [160, "10rem"],
+      spacing: [2, { xs: 1, md: 3 }],
+      rowSpacing: [2, { sm: 2 }],
+      columnSpacing: [2, { lg: 2 }],
+    },
   },
   Stack: {
     parts: false,

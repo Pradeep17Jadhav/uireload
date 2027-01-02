@@ -35,6 +35,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
+import { activeElementOf, focusedElement, isElement, isFocusable } from "../../internal/dom";
 import {
   composeHandlers,
   composeRefs,
@@ -187,7 +188,7 @@ const MenuLevel = forwardRef<
   /* Resolve the anchor, which may be an element or a ref, into a node we can read. */
   const resolveAnchor = useCallback((): Element | null => {
     if (anchor === null || anchor === undefined) return null;
-    if (anchor instanceof Element) return anchor;
+    if (isElement(anchor)) return anchor;
     return anchor.current ?? null;
   }, [anchor]);
 
@@ -355,7 +356,7 @@ const MenuLevel = forwardRef<
 
   useEffect(() => {
     if (!open || !hasSurface || !takesFocus) return;
-    focusedBefore.current = surfaceRef.current?.ownerDocument.activeElement ?? null;
+    focusedBefore.current = focusedElement(surfaceRef.current?.ownerDocument);
     focusItem(initialFocus);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, hasSurface, takesFocus]);
@@ -372,11 +373,8 @@ const MenuLevel = forwardRef<
   const close = useCallback(() => {
     const surface = surfaceRef.current;
     const element = anchorRef.current ?? focusedBefore.current;
-    const active = surface?.ownerDocument.activeElement ?? null;
-    if (
-      surface?.contains(active) === true &&
-      (element instanceof HTMLElement || element instanceof SVGElement)
-    ) {
+    const active = activeElementOf(surface);
+    if (surface?.contains(active) === true && isFocusable(element)) {
       element.focus({ preventScroll: true });
     }
     setOpen(false);
@@ -535,7 +533,7 @@ const MenuLevel = forwardRef<
      * same letter again moves on from the focused row, which is what makes repeated letters cycle. A longer
      * prefix starts at the focused row itself, because the row one letter found may well match two.
      */
-    const at = Math.max(rows.indexOf(document.activeElement as HTMLElement), 0);
+    const at = Math.max(rows.indexOf(activeElementOf(surfaceRef.current) as HTMLElement), 0);
     const repeated = query.length > 1 && [...query].every((letter) => letter === query[0]);
     const from = wasEmpty ? 0 : repeated ? at + 1 : at;
     const ordered = [...rows.slice(from), ...rows.slice(0, from)];

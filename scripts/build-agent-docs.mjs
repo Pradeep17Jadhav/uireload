@@ -29,7 +29,16 @@ import ts from "typescript";
 const ROOT = process.cwd();
 const OUT = join(ROOT, "dist", "docs");
 const REPOSITORY = "https://github.com/Pradeep17Jadhav/uireload/blob/main";
-const GUIDES = ["theming", "customizing", "accessibility", "seo", "rtl", "i18n"];
+const GUIDES = [
+  "frameworks",
+  "theming",
+  "customizing",
+  "accessibility",
+  "seo",
+  "rtl",
+  "i18n",
+  "shadow-dom",
+];
 
 /** Props every component takes in the same way. Explained once, in `llms.txt`. */
 const SHARED = new Set(["className", "classNames", "slotProps", "style", "ref"]);

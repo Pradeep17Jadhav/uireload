@@ -111,7 +111,7 @@
   }
 
   /* Transforms have no logical form, so the bar travels the other way in a right-to-left page. */
-  [dir="rtl"] .uir-loader:not([data-determinate]) .uir-loader__fill {
+  .uir-loader:not([data-determinate]) .uir-loader__fill:dir(rtl) {
     animation-name: uir-loader-slide-rtl;
   }
 

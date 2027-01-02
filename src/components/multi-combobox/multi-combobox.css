@@ -451,21 +451,6 @@
 
   /* ---- Status ---- */
 
-  .uir-multi-combobox[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-multi-combobox[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-multi-combobox[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-multi-combobox[data-status] .uir-multi-combobox__control {
     border-color: var(--_status);
   }
@@ -479,5 +464,42 @@
   .uir-multi-combobox[data-status] .uir-multi-combobox__helper {
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);
+  }
+
+  /* ---- Floating label ---- */
+
+  /* The rest of it is in src/internal/floating-notch.css, for all fields. */
+  .uir-multi-combobox[data-floating-label] .uir-multi-combobox__control {
+    --_notch-border: var(--uir-multi-combobox-border);
+    --_notch-hover: var(--uir-multi-combobox-border-hover);
+    --_notch-radius: var(--uir-multi-combobox-radius);
+    --_notch-ring: var(--uir-multi-combobox-ring);
+  }
+
+  /*
+   * Half of the label is inside the box, and a chip stays below it. The room is taken from around the chips, so
+   * that one line of them is as tall as the other fields of its size.
+   */
+  .uir-multi-combobox[data-floating-label][data-size] .uir-multi-combobox__control {
+    padding-block: 0;
+  }
+
+  .uir-multi-combobox[data-floating-label] .uir-multi-combobox__values {
+    padding-block: var(--uir-space-6) var(--uir-space-4);
+  }
+
+  .uir-multi-combobox[data-floating-label][data-size="sm"] .uir-multi-combobox__values {
+    padding-block: var(--uir-space-4) 0;
+  }
+
+  /* A small field has no room to take, and a chip would touch the label. */
+  .uir-multi-combobox[data-floating-label][data-size="sm"]
+    [data-filled]
+    .uir-multi-combobox__values {
+    padding-block: var(--uir-space-6) var(--uir-space-2);
+  }
+
+  .uir-multi-combobox[data-floating-label][data-size="lg"] .uir-multi-combobox__values {
+    padding-block: var(--uir-space-8) var(--uir-space-6);
   }
 }

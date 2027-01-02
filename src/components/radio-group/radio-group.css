@@ -216,6 +216,17 @@
     font-weight: var(--uir-control-font-weight);
   }
 
+  /* ---- Status ---- */
+
+  .uir-radio-group[data-status] {
+    --uir-radio-border: var(--_status);
+  }
+
+  .uir-radio-group[data-status] .uir-radio-group__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
   .uir-radio-group .uir-radio-group__options[data-columns] {
     --_gap-columns: var(--uir-radio-option-gap, var(--uir-space-12));
     --_share: calc(

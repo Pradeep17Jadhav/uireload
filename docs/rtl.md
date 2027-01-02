@@ -71,7 +71,7 @@ comment saying why:
   box-shadow: -2px 0 4px rgb(0 0 0 / 20%);
 }
 
-[dir="rtl"] .uir-example {
+.uir-example:dir(rtl) {
   box-shadow: 2px 0 4px rgb(0 0 0 / 20%);
 }
 ```
@@ -101,13 +101,17 @@ Mark them with a logical attribute so consumers decide:
   scale: -1 1;
 }
 
-:dir(rtl) .uir-carousel__next-icon {
+.uir-carousel__next-icon:dir(rtl) {
   scale: 1 1;
 }
 ```
 
-`:dir()` is preferred over `[dir="rtl"]` because it respects inheritance and does
-not leak out of nested direction changes.
+Use `:dir()` and not `[dir="rtl"]`, which a test checks. It does not leak out of nested
+direction changes, and it works in a shadow root: there `dir` is on the host or on the
+page around it, where a selector inside cannot look.
+
+Chrome and Edge know `:dir()` from version 120 on. For 111 to 119 the build writes each of these
+rules a second time with `[dir="rtl"]`, in `withDirectionFallback` of `scripts/component-css.mjs`.
 
 ## Reading direction in JavaScript
 

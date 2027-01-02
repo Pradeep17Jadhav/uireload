@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode, Ref } from "react";
-import type { Size } from "../../foundations";
+import type { FieldStatus, Size } from "../../foundations";
 import type { Messages } from "../../i18n";
-import type { PartClassNames } from "../../types";
+import type { PartClassNames, PartSlotProps } from "../../types";
 
 /** A ready-made colour. */
 export interface ColorSwatch {
@@ -11,7 +11,7 @@ export interface ColorSwatch {
   label?: string | undefined;
 }
 
-/** Inner parts of a color picker, for `classNames`. */
+/** Inner parts of a color picker, for `classNames` and `slotProps`. */
 export type ColorPickerPart =
   | "root"
   | "label"
@@ -65,10 +65,16 @@ export interface ColorPickerOwnProps {
   placeholder?: string | undefined;
   /** Marks the field as wrong. @default false */
   invalid?: boolean | undefined;
+  /** Something to say about the colour that is not an error. `invalid` goes before it. */
+  status?: FieldStatus | undefined;
   /** Marks the field as required. @default false */
   required?: boolean | undefined;
   /** Stops changes. @default false */
   disabled?: boolean | undefined;
+  /** Shows the colour, and does not let it be changed. It is still sent with a form. @default false */
+  readOnly?: boolean | undefined;
+  /** Takes the width of what it is in. @default false */
+  fullWidth?: boolean | undefined;
   /** Size of the field. @default "md" */
   size?: Size | undefined;
   /** Name of the value in a form. */
@@ -79,6 +85,8 @@ export interface ColorPickerOwnProps {
   messages?: Messages | undefined;
   /** Extra class names per inner part. */
   classNames?: PartClassNames<ColorPickerPart> | undefined;
+  /** Native attributes per inner part. */
+  slotProps?: PartSlotProps<ColorPickerPart> | undefined;
   /** Forwarded to the root element. */
   ref?: Ref<HTMLDivElement> | undefined;
 }

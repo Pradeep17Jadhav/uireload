@@ -10,24 +10,25 @@ choice — is recorded in `docs/references.md`, which is not published.
 
 ## Props
 
-| Prop              | Type                         | Default     | Notes                                                                                                 |
-| ----------------- | ---------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `label`           | `ReactNode`                  | —           | Visible `<label for>`.                                                                                |
-| `checked`         | `boolean`                    | —           | Controlled.                                                                                           |
-| `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled, read at mount only.                                                                     |
-| `onCheckedChange` | `(checked: boolean) => void` | —           | Reports the new state, not an event.                                                                  |
-| `indeterminate`   | `boolean`                    | `false`     | Never reachable by interaction.                                                                       |
-| `disabled`        | `boolean`                    | `false`     | Native attribute.                                                                                     |
-| `required`        | `boolean`                    | `false`     | Hidden "Required" on the label.                                                                       |
-| `tone`            | `Tone`                       | `"primary"` | Checked state only.                                                                                   |
-| `size`            | `"sm" \| "md" \| "lg"`       | `"md"`      |                                                                                                       |
-| `labelPosition`   | `"start" \| "end"`           | `"end"`     | Logical, so it mirrors in RTL.                                                                        |
-| `value` / `name`  | `string`                     | —           | Form submission.                                                                                      |
-| `helperText`      | `ReactNode`                  | —           | Announced via `aria-describedby`.                                                                     |
-| `invalid`         | `boolean`                    | `false`     | Marks the box as wrong, such as terms that were not accepted, and `helperText` as the reason.         |
-| `className`       | `string`                     | —           | Merged onto the root.                                                                                 |
-| `ref`             | `Ref<HTMLInputElement>`      | —           | The input.                                                                                            |
-| `messages`        | `Messages`                   | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop              | Type                               | Default     | Notes                                                                                                             |
+| ----------------- | ---------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| `label`           | `ReactNode`                        | —           | Visible `<label for>`.                                                                                            |
+| `checked`         | `boolean`                          | —           | Controlled.                                                                                                       |
+| `defaultChecked`  | `boolean`                          | `false`     | Uncontrolled, read at mount only.                                                                                 |
+| `onCheckedChange` | `(checked: boolean) => void`       | —           | Reports the new state, not an event.                                                                              |
+| `indeterminate`   | `boolean`                          | `false`     | Never reachable by interaction.                                                                                   |
+| `disabled`        | `boolean`                          | `false`     | Native attribute.                                                                                                 |
+| `required`        | `boolean`                          | `false`     | Hidden "Required" on the label.                                                                                   |
+| `tone`            | `Tone`                             | `"primary"` | Checked state only.                                                                                               |
+| `size`            | `"sm" \| "md" \| "lg"`             | `"md"`      |                                                                                                                   |
+| `labelPosition`   | `"start" \| "end"`                 | `"end"`     | Logical, so it mirrors in RTL.                                                                                    |
+| `value` / `name`  | `string`                           | —           | Form submission.                                                                                                  |
+| `helperText`      | `ReactNode`                        | —           | Announced via `aria-describedby`.                                                                                 |
+| `invalid`         | `boolean`                          | `false`     | Marks the box as wrong, such as terms that were not accepted, and `helperText` as the reason.                     |
+| `status`          | `"warning" \| "success" \| "info"` | —           | Something to say about the choice that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
+| `className`       | `string`                           | —           | Merged onto the root.                                                                                             |
+| `ref`             | `Ref<HTMLInputElement>`            | —           | The input.                                                                                                        |
+| `messages`        | `Messages`                         | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.             |
 
 **There is no `readOnly` prop.** It is typed `readOnly?: never`, so passing it is a compile error
 rather than a prop that is silently accepted. The reasoning is long and is repeated in
@@ -98,7 +99,7 @@ Clicking the label toggles, because it is a real `<label for>`.
 
 ```
 .uir-checkbox                  the root; data-size, data-tone, data-checked, data-indeterminate, data-invalid
-                              data-disabled, data-required, data-label-position
+                              data-status, data-disabled, data-required, data-label-position
 .uir-checkbox__input           the real input, stretched over the control and transparent
 .uir-checkbox__box             the drawn box; carries the tick via ::after
 .uir-checkbox__label           real <label for>; carries the id aria-labelledby points at

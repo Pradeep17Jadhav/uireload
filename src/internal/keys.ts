@@ -1,5 +1,7 @@
 /** What a key press means. Shared, so that every component and `useHotkey` read one the same way. */
 
+import { isFocusable } from "./dom";
+
 interface Modifiers {
   readonly altKey: boolean;
   readonly ctrlKey: boolean;
@@ -22,7 +24,7 @@ export function isApple(): boolean {
 /** Whether the press goes into a field, where a letter is text. */
 export function isInField(target: EventTarget | null): boolean {
   return (
-    target instanceof HTMLElement &&
+    isFocusable(target) &&
     (target.isContentEditable || target.closest("input, textarea, select") !== null)
   );
 }

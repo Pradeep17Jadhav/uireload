@@ -8,7 +8,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   foldText,
   markText,
@@ -103,6 +103,7 @@ export const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(
       ...rest
     } = useDefaultProps("TreeSelect", inProps);
     const t = useTranslator(messages);
+    const announce = useAnnounce();
 
     const [value, setValue, resetValue] = useControllableState<readonly string[]>({
       value: valueProp,

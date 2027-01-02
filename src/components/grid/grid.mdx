@@ -17,7 +17,7 @@ Mark the parent with `container` and give each child a `size`. The breakpoints a
 
 - `size` accepts a number of columns, `"auto"` (content width), `"grow"` (fill what is left), or an object with one value per breakpoint such as `{ xs: 12, md: 8 }`.
 - `columns` sets the column count for a container and defaults to `12`.
-- `spacing` sets the gap on both axes. A number is a multiple of `--uir-space`; a string is used as a CSS length. Use `rowSpacing` or `columnSpacing` to set one axis only.
+- `spacing` sets the gap on both axes. A number is a multiple of `--uir-space`; a string is used as a CSS length. Use `rowSpacing` or `columnSpacing` to set one axis only. Each can be an object with one value per breakpoint, such as `{ xs: 1, md: 3 }`.
 - `direction` defaults to `"row"` and `wrap` defaults to `"wrap"`. `alignItems` and `justifyContent` accept CSS values.
 - `offset` pushes an item along by a number of columns, either one number for every breakpoint or an object with one value per breakpoint.
 - `as` renders a different element and defaults to `"div"`.
@@ -31,7 +31,7 @@ The layout is pure CSS: spans are written to custom properties and the styleshee
 ### Limitations
 
 - Breakpoints are fixed at 600, 900, 1200 and 1536 pixels; container queries are not used.
-- Responsive `spacing`, `direction` and `columns` (per-breakpoint objects) are not supported. Set them from your own media query if you need them.
+- Responsive `direction` and `columns` (per-breakpoint objects) are not supported. Set them from your own media query if you need them.
 
 ## Examples
 
@@ -52,6 +52,12 @@ The older `item xs` way of writing sizes still works, to make moving existing co
 With `minItemWidth` the grid decides how many columns fit. There are no breakpoints to choose.
 
 <Canvas of={GridStories.AsManyAsFit} />
+
+### Spacing per width
+
+A smaller gap on a phone, and a larger one from `md` up. The items still fill each row exactly.
+
+<Canvas of={GridStories.ResponsiveSpacing} />
 
 ## Props
 
@@ -81,7 +87,7 @@ Custom properties are set inline by the component:
 - `--uir-grid-parent-columns` — the parent container's column count.
 - `--uir-grid-parent-gap` — the parent container's column gap.
 
-More state: `data-auto`.
+More state: `data-auto`, and `data-spacing` and `data-parent-spacing`, which are `responsive` when the gap changes with the width.
 
 ## Accessibility
 

@@ -29,7 +29,8 @@ export type BarChartPart =
   | "reference"
   | "crosshair"
   | "tooltip"
-  | "empty";
+  | "empty"
+  | "table";
 
 export interface BarChartOwnProps extends CartesianChartProps {
   /** What each bar belongs to, in order: names, numbers or dates. */

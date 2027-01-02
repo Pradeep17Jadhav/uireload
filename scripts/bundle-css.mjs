@@ -23,6 +23,14 @@
  *   3. `src/index.css` (base and utilities)
  *   4. Every `src/components/<name>/*.css`, in sorted order
  *
+ * The same again in parts, for an app that uses a few components:
+ *
+ *   - `dist/core.css`: 1 to 3, which every component needs.
+ *   - `dist/components/<name>/styles.css`: the styles of one component and of those it is made of. Two of them
+ *     may hold the same rules, which costs bytes and changes nothing.
+ *
+ * And `dist/shadow.css`, the tokens for the host of a shadow root. See `component-css.mjs`.
+ *
  * Both files are published without comments or extra whitespace, which more than halves the download.
  * Selectors, properties and values are not rewritten. The stylesheet to read is `dist/theme/tokens.css`,
  * which keeps its comments.
@@ -40,6 +48,14 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { transformSync } from "esbuild";
+import {
+  hostTokens,
+  missingAnimations,
+  stylesPerComponent,
+  withDirectionFallback,
+  withHostSchemes,
+} from "./component-css.mjs";
+import { missingClasses } from "./missing-classes.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
@@ -113,20 +129,29 @@ function main() {
     process.exit(1);
   }
 
-  const sources = [
+  const coreCss = [
     join(SRC, "theme", "tokens.css"),
     join(SRC, "index.css"),
     // Shared by several components (the outline of a floating label), so it is not a component's own.
     join(SRC, "internal", "floating-notch.css"),
-    ...componentCss,
+    // The same for the colours of a `status`.
+    join(SRC, "internal", "field-status.css"),
   ].filter(existsSync);
+  const sources = [...coreCss, ...componentCss];
 
-  const sections = [
-    `@layer ${LAYERS};`,
-    ...sources.map((file) => stripImports(readFileSync(file, "utf8")).trim()),
-  ];
+  /** One stylesheet out of several files, with the order of the layers first. */
+  const assemble = (/** @type {string[]} */ files) =>
+    compact(
+      [
+        `@layer ${LAYERS};`,
+        ...files.map((file) => {
+          const css = stripImports(readFileSync(file, "utf8"));
+          return withDirectionFallback(withHostSchemes(css)).trim();
+        }),
+      ].join("\n\n")
+    );
 
-  const output = `${BANNER}\n${compact(sections.join("\n\n"))}`;
+  const output = `${BANNER}\n${assemble(sources)}`;
 
   mkdirSync(DIST, { recursive: true });
   writeFileSync(join(DIST, "index.css"), output, "utf8");
@@ -137,6 +162,41 @@ function main() {
     ["tones.css", join(SRC, "theme", "tones.css")],
   ]) {
     writeFileSync(join(DIST, name), compact(readFileSync(source, "utf8")), "utf8");
+  }
+
+  const core = assemble(coreCss);
+  writeFileSync(
+    join(DIST, "core.css"),
+    `/* uireload core. Import it once, before the styles of single components. */\n${core}`,
+    "utf8"
+  );
+  writeFileSync(
+    join(DIST, "shadow.css"),
+    compact(hostTokens(coreCss.map((file) => readFileSync(file, "utf8")).join("\n"))),
+    "utf8"
+  );
+
+  const styles = stylesPerComponent(SRC);
+  const unstyled = missingClasses(SRC, styles);
+  if (unstyled.size > 0) {
+    for (const [name, classes] of unstyled) {
+      console.error(`\nThe styles of ${name} do not have the rules for ${classes.join(", ")}.`);
+    }
+    console.error("\nSee `stylesPerComponent` in scripts/component-css.mjs.\n");
+    process.exit(1);
+  }
+
+  for (const [name, needed] of styles) {
+    const css = assemble(needed.map((other) => join(SRC, "components", other, `${other}.css`)));
+    const missing = missingAnimations(`${core}\n${css}`);
+    if (missing.length > 0) {
+      console.error(
+        `\nThe styles of ${name} play ${missing.join(", ")}, which they do not have.\n`
+      );
+      process.exit(1);
+    }
+    mkdirSync(join(DIST, "components", name), { recursive: true });
+    writeFileSync(join(DIST, "components", name, "styles.css"), css, "utf8");
   }
 
   const kib = (Buffer.byteLength(output) / 1024).toFixed(2);

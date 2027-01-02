@@ -177,7 +177,6 @@
   }
 
   .uir-date-field__popover {
-    min-inline-size: 0;
     padding: 0;
   }
 
@@ -238,21 +237,6 @@
 
   /* ---- Status ---- */
 
-  .uir-date-field[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-date-field[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-date-field[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-date-field[data-status] .uir-date-field__control {
     border-color: var(--_status);
   }
@@ -270,62 +254,13 @@
 
   /* ---- Floating label ---- */
 
-  /* The label goes up onto the edge, so there is room above the box for half of it. */
-  .uir-date-field[data-floating-label] {
-    padding-block-start: calc(var(--uir-control-font-size-xs) * var(--uir-line-height-tight) / 2);
-  }
-
-  /*
-   * The outline, the focus halo and the label are drawn by `FloatingNotch` (src/internal/floating-notch.css),
-   * which reads these variables. The box draws no border or halo itself: they would cross the label.
-   */
+  /* The rest of it is in src/internal/floating-notch.css, for all fields. */
   .uir-date-field[data-floating-label] .uir-date-field__control {
-    --uir-floating-notch-border: var(
-      --uir-date-field-border,
-      color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
-    );
-    --uir-floating-notch-edge: var(--uir-control-border-width);
-    --uir-floating-notch-font-size: var(--uir-control-font-size-xs);
-    --uir-floating-notch-hover: var(
-      --uir-date-field-border-hover,
-      color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
-    );
-    --uir-floating-notch-inline: var(--uir-control-pad-inline-md);
-    --uir-floating-notch-radius: var(--uir-date-field-radius, var(--uir-control-radius));
-    --uir-floating-notch-ring: var(--uir-date-field-ring, var(--uir-primary));
-  }
-
-  .uir-date-field[data-floating-label][data-size="sm"] .uir-date-field__control {
-    --uir-floating-notch-inline: var(--uir-control-pad-inline-sm);
-  }
-
-  .uir-date-field[data-floating-label][data-size="lg"] .uir-date-field__control {
-    --uir-floating-notch-inline: var(--uir-control-pad-inline-lg);
-  }
-
-  .uir-date-field[data-floating-label][data-status] .uir-date-field__control {
-    --uir-floating-notch-border: var(--_status);
-    --uir-floating-notch-hover: var(--_status);
-    --uir-floating-notch-ring: var(--_status);
-  }
-
-  .uir-date-field[data-floating-label][data-invalid] .uir-date-field__control {
-    --uir-floating-notch-border: var(--uir-danger);
-    --uir-floating-notch-hover: var(--uir-danger);
-    --uir-floating-notch-ring: var(--uir-danger);
-  }
-
-  .uir-date-field[data-floating-label]
-    .uir-date-field__control:is([data-floating-notch], :hover, :focus-within) {
-    border-color: transparent;
-  }
-
-  .uir-date-field[data-floating-label] .uir-date-field__control:focus-within,
-  .uir-date-field[data-floating-label][data-open] .uir-date-field__control {
-    box-shadow: none;
-  }
-
-  .uir-date-field[data-floating-label][data-invalid] .uir-date-field__label {
-    color: var(--uir-danger-text);
+    --_notch-border: var(--uir-date-field-border);
+    --_notch-hover: var(--uir-date-field-border-hover);
+    --_notch-radius: var(--uir-date-field-radius);
+    --_notch-ring: var(--uir-date-field-ring, var(--uir-primary));
+    /* The same in every size, as it has always been here. */
+    --uir-floating-notch-rest-size: var(--uir-control-font-size-md);
   }
 }

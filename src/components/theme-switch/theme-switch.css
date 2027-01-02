@@ -2,6 +2,12 @@
 @layer uireload.components {
   .uir-theme-switch .uir-theme-switch__option.uir-button[aria-label] {
     min-inline-size: var(--uir-theme-switch-option-size, var(--uir-space-32));
-    padding-inline: var(--uir-space-6);
+  }
+
+  /* On a phone the options are as wide as those of any other group. */
+  @media (width >= 600px) {
+    .uir-theme-switch .uir-theme-switch__option.uir-button[aria-label] {
+      padding-inline: var(--uir-space-6);
+    }
   }
 }

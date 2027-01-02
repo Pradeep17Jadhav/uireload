@@ -4,15 +4,23 @@ import { render, screen } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
 import {
+  CascadeSelect,
+  Checkbox,
+  RadioGroup,
+  TreeSelect,
+  ColorPicker,
   Combobox,
   DateField,
   DateRangeField,
   DateTimeField,
+  FileUpload,
   FormField,
+  MentionField,
   MultiCombobox,
   NumberField,
   SearchField,
   Select,
+  Switch,
   Textbox,
   TimeField,
 } from "../src";
@@ -24,6 +32,7 @@ interface Shared {
   invalid?: boolean;
 }
 
+const TREE = [{ id: "a", label: "A" }];
 const options = [{ value: "a", label: "A" }];
 const FIELDS: Record<string, (shared: Shared) => ReactElement> = {
   Textbox: (p) => <Textbox label="Field" {...p} />,
@@ -36,6 +45,14 @@ const FIELDS: Record<string, (shared: Shared) => ReactElement> = {
   DateRangeField: (p) => <DateRangeField label="Field" {...p} />,
   TimeField: (p) => <TimeField label="Field" {...p} />,
   DateTimeField: (p) => <DateTimeField label="Field" {...p} />,
+  MentionField: (p) => <MentionField label="Field" {...p} />,
+  ColorPicker: (p) => <ColorPicker label="Field" {...p} />,
+  FileUpload: (p) => <FileUpload label="Field" {...p} />,
+  Checkbox: (p) => <Checkbox label="Field" {...p} />,
+  RadioGroup: (p) => <RadioGroup label="Field" options={options} {...p} />,
+  TreeSelect: (p) => <TreeSelect label="Field" items={TREE} {...p} />,
+  CascadeSelect: (p) => <CascadeSelect label="Field" options={options} {...p} />,
+  Switch: (p) => <Switch label="Field" {...p} />,
   FormField: (p) => (
     <FormField label="Field" {...p}>
       <Textbox />
@@ -81,5 +98,31 @@ describe("status", () => {
     );
     expect(container.querySelector(".uir-textbox")).toHaveAttribute("data-status", "info");
     expect(container.querySelectorAll(".uir-field-status")).toHaveLength(1);
+  });
+
+  /* These got their `status` in 1.3.0, and an app that sets one on the `FormField` keeps the look it had. */
+  it.each([
+    ["checkbox", <Checkbox key="field" />],
+    ["switch", <Switch key="field" />],
+    ["radio-group", <RadioGroup key="field" options={[{ value: "a", label: "A" }]} />],
+    ["color-picker", <ColorPicker key="field" />],
+    ["file-upload", <FileUpload key="field" />],
+  ])("leaves a %s in a FormField with a status as it was", (name, field) => {
+    const { container } = render(
+      <FormField label="Name" status="info">
+        {field}
+      </FormField>
+    );
+    expect(container.querySelector(`.uir-${name}`)).not.toHaveAttribute("data-status");
+  });
+
+  it("leaves a Switch in an invalid FormField as it was", () => {
+    const { container } = render(
+      <FormField label="Name" invalid>
+        <Switch />
+      </FormField>
+    );
+    expect(container.querySelector(".uir-switch")).not.toHaveAttribute("data-invalid");
+    expect(screen.getByRole("switch")).not.toHaveAttribute("aria-invalid");
   });
 });

@@ -228,4 +228,35 @@ describe("ColorPicker: the width of the field", () => {
     render(<ColorPicker label="Brand" alpha />);
     expect(document.querySelector(".uir-color-picker")).toHaveAttribute("data-alpha");
   });
+
+  it("shows its colour without a way to change it while read-only, and still sends it", async () => {
+    const { container, onValueChange } = setup({ readOnly: true, name: "brand" });
+    const trigger = screen.getByRole("button", { name: "Brand #ff0000" });
+    expect(trigger).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(trigger);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(container.querySelector("input[name=brand]")).toHaveValue("#ff0000");
+    expect(container.querySelector("input[name=brand]")).toBeEnabled();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("holds the panel in the page while read-only", () => {
+    setup({ readOnly: true, inline: true, swatches: ["#00ff00"] });
+    expect(area()).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("button", { name: "#00ff00" })).toBeDisabled();
+    // The code can still be copied.
+    expect(screen.getByRole("textbox")).toHaveAttribute("readonly");
+    expect(screen.getByRole("textbox")).toBeEnabled();
+  });
+});
+
+it("keeps the style of `slotProps.root` beside its own", () => {
+  const { container } = render(
+    <ColorPicker
+      label="Colour"
+      slotProps={{ root: { style: { margin: 4 } } }}
+      style={{ padding: 2 }}
+    />
+  );
+  expect(container.firstElementChild).toHaveStyle({ margin: "4px", padding: "2px" });
 });

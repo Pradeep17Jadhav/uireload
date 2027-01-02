@@ -91,7 +91,7 @@
     position: absolute;
   }
 
-  [dir="rtl"] .uir-action-card__arrow {
+  .uir-action-card__arrow:dir(rtl) {
     transform: scaleX(-1);
   }
 
@@ -106,7 +106,7 @@
       transform: translate(var(--uir-space-2), calc(-1 * var(--uir-space-2)));
     }
 
-    [dir="rtl"] .uir-action-card:hover .uir-action-card__arrow {
+    .uir-action-card:hover .uir-action-card__arrow:dir(rtl) {
       transform: scaleX(-1) translate(var(--uir-space-2), calc(-1 * var(--uir-space-2)));
     }
   }

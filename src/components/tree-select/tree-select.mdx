@@ -74,6 +74,12 @@ Sizes, a filled field, and the states of any field.
 
 <Canvas of={TreeSelectStories.States} />
 
+### Floating label
+
+The label rests in the box until there is a value, beside fields that do the same.
+
+<Canvas of={TreeSelectStories.FloatingLabel} />
+
 ## Props
 
 <ArgTypes of={TreeSelectStories} />
@@ -117,7 +123,7 @@ These classes are stable:
 
 `classNames` has a key for each of these parts: `root`, `label`, `control`, `trigger`, `value`, `chip`, `more`, `helper`, `popup`, `search`, `panel`, `footer`.
 
-State is exposed as `data-disabled`, `data-empty`, `data-full-width`, `data-invalid`, `data-multiple`, `data-open`, `data-size`, `data-status`, `data-tone`, `data-variant`.
+State is exposed as `data-disabled`, `data-empty`, `data-floating-label`, `data-full-width`, `data-invalid`, `data-multiple`, `data-open`, `data-size`, `data-status`, `data-tone`, `data-variant`.
 
 Set these on the component or any ancestor: `--uir-tree-select-border`, `--uir-tree-select-border-hover`, `--uir-tree-select-chip-fill`, `--uir-tree-select-chip-radius`, `--uir-tree-select-chip-text`, `--uir-tree-select-fill`, `--uir-tree-select-max-height`, `--uir-tree-select-radius`, `--uir-tree-select-ring`.
 

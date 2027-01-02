@@ -176,4 +176,26 @@ describe("ImageViewer: search engines", () => {
     rerender(<ImageViewer images={images} imageLoading="eager" />);
     expect(picture()).toHaveAttribute("loading", "eager");
   });
+
+  it("keeps captions and the other pictures in the HTML when asked to", async () => {
+    const all = [
+      { src: "/1.jpg", alt: "One", caption: "The first" },
+      { src: "/2.jpg", alt: "Two" },
+      { src: "/3.jpg", alt: "Three" },
+    ];
+    const { container, rerender } = render(<ImageViewer images={all} maxVisible={2} />);
+    expect(container.querySelector("figure")).toBeNull();
+
+    rerender(<ImageViewer images={all} maxVisible={2} prerender />);
+    const figures = [...container.querySelectorAll("figure")];
+    // The second one is on the page already, and has nothing to add.
+    expect(figures.map((figure) => figure.querySelector("img")?.alt)).toEqual(["One", "Three"]);
+    expect(figures[0]?.querySelector("figcaption")).toHaveTextContent("The first");
+    expect(figures[0]?.querySelector("img")).toHaveAttribute("loading", "lazy");
+    expect(figures[0]?.parentElement).not.toBeVisible();
+
+    await userEvent.click(screen.getByRole("button", { name: /One/ }));
+    expect(container.querySelector("figure")).toBeNull();
+    expect(screen.getAllByText("The first")).toHaveLength(1);
+  });
 });

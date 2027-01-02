@@ -339,21 +339,6 @@
 
   /* ---- Status ---- */
 
-  .uir-combobox[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-combobox[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-combobox[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-combobox[data-status] .uir-combobox__control {
     border-color: var(--_status);
   }

@@ -74,6 +74,12 @@ Sizes, a filled field, and the states of any field.
 
 <Canvas of={CascadeSelectStories.States} />
 
+### Floating label
+
+The label rests in the box until there is a value, beside fields that do the same.
+
+<Canvas of={CascadeSelectStories.FloatingLabel} />
+
 ## Props
 
 <ArgTypes of={CascadeSelectStories} />
@@ -122,7 +128,7 @@ These classes are stable:
 
 `classNames` has a key for each of these parts: `root`, `label`, `control`, `trigger`, `value`, `helper`, `popup`, `search`, `panel`, `footer`, `column`, `option`.
 
-State is exposed as `data-active`, `data-disabled`, `data-empty`, `data-full-width`, `data-invalid`, `data-multiple`, `data-open`, `data-path`, `data-searching`, `data-selected`, `data-size`, `data-status`, `data-tone`, `data-turns`, `data-variant`.
+State is exposed as `data-active`, `data-disabled`, `data-empty`, `data-floating-label`, `data-full-width`, `data-invalid`, `data-multiple`, `data-open`, `data-path`, `data-searching`, `data-selected`, `data-size`, `data-status`, `data-tone`, `data-turns`, `data-variant`.
 
 Set these on the component or any ancestor: `--uir-cascade-select-active`, `--uir-cascade-select-border`, `--uir-cascade-select-border-hover`, `--uir-cascade-select-column`, `--uir-cascade-select-fill`, `--uir-cascade-select-max-height`, `--uir-cascade-select-radius`, `--uir-cascade-select-ring`, `--uir-cascade-select-selected`.
 

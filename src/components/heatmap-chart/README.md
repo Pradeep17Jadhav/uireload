@@ -23,6 +23,7 @@ A grid of squares coloured by their values, to find the busy and the quiet place
 - `showValues` writes the values in the squares. The colours are lighter then, so that the text can be read.
 - Where the names of the columns do not all fit, some are left out.
 - For a value per day, use `CalendarHeatmap`.
+- `dataTable` adds the numbers as a table, which everybody sees with `"visible"` and only screen readers and search engines get with `"hidden"`. `--uir-chart-table-height` makes a long one scroll.
 
 ## Props
 
@@ -45,6 +46,7 @@ A grid of squares coloured by their values, to find the busy and the quiet place
 | `label`        | `string`                                       | —                                                  | Required. What it shows: "Revenue by month". The accessible name. It is not drawn.                                                                 |
 | `animate`      | `boolean`                                      | `true`                                             | Draws itself in when it appears.                                                                                                                   |
 | `empty`        | `ReactNode`                                    | —                                                  | Shown instead of the drawing when there are no values.                                                                                             |
+| `dataTable`    | `"hidden" \| "visible" \| false`               | —                                                  | The numbers as a table, in the HTML. `"hidden"` is for screen readers and search engines only, and `"visible"` shows it under the chart.           |
 | `locale`       | `string`                                       | —                                                  | Locale for writing numbers and dates. The browser's by default.                                                                                    |
 | `messages`     | `Messages`                                     | —                                                  | Replaces the built-in strings, for translation.                                                                                                    |
 
@@ -82,9 +84,10 @@ The `.uir-chart` classes are shared by all charts, and their styles are in `line
 .uir-chart__tooltip-value
 .uir-chart__tooltip-detail
 .uir-chart__empty
+.uir-chart__table
 ```
 
-Variables: `--uir-chart-duration`, `--uir-chart-label-color`, `--uir-chart-label-width`, `--uir-chart-ring`, `--uir-heatmap-chart-empty`, `--uir-heatmap-chart-gap`, `--uir-heatmap-chart-radius`, `--uir-heatmap-chart-zero`. They are read, and never declared.
+Variables: `--uir-chart-duration`, `--uir-chart-label-color`, `--uir-chart-label-width`, `--uir-chart-ring`, `--uir-chart-table-height`, `--uir-heatmap-chart-empty`, `--uir-heatmap-chart-gap`, `--uir-heatmap-chart-radius`, `--uir-heatmap-chart-zero`. They are read, and never declared.
 
 ## Keyboard
 
@@ -94,3 +97,4 @@ Variables: `--uir-chart-duration`, `--uir-chart-label-color`, `--uir-chart-label
 
 - The chart is one stop for `Tab`. It is a group named after `label` with the first and last names and the lowest and highest value, and each square that the arrow keys reach is read out.
 - Colour cannot be read exactly. The value is in the tooltip, and in the square with `showValues`.
+- `dataTable="hidden"` puts every number in the HTML as a table, for a screen reader to go through and for a search engine to find. `"visible"` shows it under the chart.

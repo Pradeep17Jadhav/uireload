@@ -33,7 +33,7 @@ const { preference, setPreference } = useColorScheme();
 
 ## Avoid a flash on load
 
-Put `colorSchemeScript()` in the head of the page, so that a saved choice is there at first paint. In Next.js:
+Put `colorSchemeScript()` in the head of the page, so that a saved choice is there at first paint. This is for Next.js, and [Frameworks](?path=/docs/getting-started-frameworks--docs) has the others:
 
 ```tsx
 import { colorSchemeScript } from "uireload/color-scheme-script";

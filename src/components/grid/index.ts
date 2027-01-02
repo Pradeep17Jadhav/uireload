@@ -5,5 +5,6 @@ export type {
   GridProps,
   GridSize,
   GridSpacing,
+  GridResponsiveSpacing,
   GridSpan,
 } from "./grid.types";

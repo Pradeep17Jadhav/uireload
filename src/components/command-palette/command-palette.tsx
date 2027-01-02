@@ -15,7 +15,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import { useHotkey } from "../../hooks";
 import {
   cx,
@@ -29,6 +29,8 @@ import {
   useSafeId,
   useTranslator,
 } from "../../internal";
+import { keysShown } from "../../internal/key-names";
+import { isApple } from "../../internal/keys";
 import { Dialog, DialogContent } from "../dialog";
 import { Spinner } from "../spinner";
 import { flatten, rank, type Found } from "./search";
@@ -42,22 +44,7 @@ function useKeys(shortcut: string | undefined): string[] | null {
       setKeys(null);
       return;
     }
-    const apple = /mac|iphone|ipad/i.test(navigator.userAgent);
-    const names: Record<string, string> = {
-      mod: apple ? "⌘" : "Ctrl",
-      ctrl: apple ? "⌃" : "Ctrl",
-      meta: apple ? "⌘" : "Win",
-      alt: apple ? "⌥" : "Alt",
-      shift: apple ? "⇧" : "Shift",
-      enter: "↵",
-      escape: "Esc",
-    };
-    setKeys(
-      shortcut
-        .toLowerCase()
-        .split("+")
-        .map((key) => names[key.trim()] ?? (key.length <= 1 ? key.toUpperCase() || "+" : key))
-    );
+    setKeys(keysShown(shortcut, isApple()).map(({ text }) => text));
   }, [shortcut]);
   return keys;
 }
@@ -111,6 +98,7 @@ function Body({
   classNames,
 }: BodyProps) {
   const t = useTranslator(messages);
+  const announce = useAnnounce();
   const id = useSafeId("uir-command-palette");
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -208,7 +196,7 @@ function Body({
     if (report === "") return;
     const timer = setTimeout(() => announce(report), 600);
     return () => clearTimeout(timer);
-  }, [report]);
+  }, [announce, report]);
 
   const change = (next: string): void => {
     setQuery(next);

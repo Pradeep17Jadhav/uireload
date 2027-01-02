@@ -56,6 +56,13 @@ export interface NumberFieldOwnProps {
   align?: "start" | "center" | "end" | undefined;
   /** Visible label. */
   label?: ReactNode | undefined;
+  /**
+   * Puts the label inside the box, where a placeholder would be, and moves it up onto the edge once there
+   * is a value or the field is in use. As `Textbox` does with `variant="outline"`.
+   *
+   * @default false
+   */
+  floatingLabel?: boolean | undefined;
   /** Help or error text under the field. */
   helperText?: ReactNode | undefined;
   /** Marks the field as having a problem. @default false */

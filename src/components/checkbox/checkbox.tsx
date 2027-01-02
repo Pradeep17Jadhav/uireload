@@ -21,6 +21,7 @@ import {
   useFormReset,
   useTranslator,
   isRenderable,
+  withStatus,
 } from "../../internal";
 import type { CheckboxProps } from "./checkbox.types";
 
@@ -73,6 +74,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       disabled = field?.disabled ?? false,
       required = field?.required ?? false,
       invalid = field?.invalid ?? false,
+      status: statusProp,
       tone = "primary",
       size = "md",
       labelPosition = "end",
@@ -98,7 +100,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       idProp ??
       (inField
         ? field.id
-        : isRenderable(label) || isRenderable(helperText)
+        : isRenderable(label) || isRenderable(helperText) || statusProp !== undefined
           ? generatedId
           : undefined);
 
@@ -113,7 +115,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     });
 
     const hasLabel = isRenderable(label);
-    const hasHelper = isRenderable(helperText);
+    /* Not from the `FormField` around it, which shows its own: it would change the look of fields in use. */
+    const status = invalid ? undefined : statusProp;
+    const helper = withStatus(status, helperText, t);
+    const hasHelper = isRenderable(helper);
     const labelledBy = rest["aria-label"] ?? rest["aria-labelledby"];
     const helperId =
       hasHelper && id !== undefined ? `${id}-helper` : inField ? field.helperId : undefined;
@@ -196,6 +201,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         data-indeterminate={indeterminate ? "" : undefined}
         data-disabled={disabled ? "" : undefined}
         data-invalid={invalid ? "" : undefined}
+        data-status={status}
         data-required={required ? "" : undefined}
         data-label-position={labelPosition}
       >
@@ -254,7 +260,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
         {hasHelper ? (
           <span className={cx("uir-checkbox__helper", classNames?.["helper"])} id={helperId}>
-            {helperText}
+            {helper}
           </span>
         ) : null}
       </span>

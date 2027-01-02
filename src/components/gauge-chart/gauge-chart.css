@@ -2,7 +2,6 @@
 @layer uireload.components {
   .uir-gauge-chart {
     align-items: center;
-    gap: var(--uir-space-4);
     max-inline-size: 100%;
     text-align: center;
   }

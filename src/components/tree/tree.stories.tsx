@@ -114,3 +114,14 @@ export const Movable: Story = {
     );
   },
 };
+
+/** `dragHandle` is for a finger, which scrolls everywhere else. */
+export const MovableWithHandles: Story = {
+  args: { dragHandle: true },
+  render: function MovableWithHandles(args) {
+    const [items, setItems] = useState(args.items);
+    return (
+      <Tree {...args} items={items} onItemMove={(move) => setItems(moveTreeItem(items, move))} />
+    );
+  },
+};

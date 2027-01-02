@@ -70,21 +70,6 @@
     --uir-select-helper: var(--uir-tone-text);
   }
 
-  .uir-select[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-select[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-select[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-select[data-status] {
     --uir-select-border: var(--_status);
     --uir-select-border-hover: var(--_status);
@@ -209,15 +194,15 @@
   }
 
   /* Logical borders swap sides in RTL, so the glyphs turn the other way to keep their shape. */
-  [dir="rtl"] .uir-select__chevron {
+  .uir-select__chevron:dir(rtl) {
     transform: rotate(-45deg);
   }
 
-  [dir="rtl"] .uir-select__trigger[aria-expanded="true"] .uir-select__chevron {
+  .uir-select__trigger[aria-expanded="true"] .uir-select__chevron:dir(rtl) {
     transform: rotate(-225deg);
   }
 
-  [dir="rtl"] .uir-select__option[data-selected] .uir-select__option-label::after {
+  .uir-select__option[data-selected] .uir-select__option-label:dir(rtl)::after {
     transform: translateY(calc(var(--uir-space-2) * -1)) rotate(-45deg);
   }
 

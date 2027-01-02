@@ -118,3 +118,19 @@ export const HighlightMatches: Story = { args: { highlightMatches: true } };
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
 };
+
+/** The label rests in the box until there is a value, beside fields that do the same. */
+export const FloatingLabel: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "1.25rem", maxWidth: "20rem" }}>
+      <MultiCombobox
+        options={PEOPLE}
+        label="Reviewers"
+        floatingLabel
+        fullWidth
+        defaultValue={PEOPLE.slice(0, 2)}
+      />
+      <MultiCombobox options={PEOPLE} label="Empty" floatingLabel fullWidth />
+    </div>
+  ),
+};

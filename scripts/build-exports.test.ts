@@ -63,6 +63,8 @@ describe("buildExports", () => {
       ".",
       "./color-scheme-script",
       "./styles.css",
+      "./core.css",
+      "./shadow.css",
       "./baseline.css",
       "./tokens.css",
       "./tones.css",
@@ -84,7 +86,12 @@ describe("buildExports", () => {
       key.startsWith("./components/")
     );
 
-    expect(subpaths).toEqual(["./components/button", "./components/dialog"]);
+    expect(subpaths).toEqual([
+      "./components/button",
+      "./components/button/styles.css",
+      "./components/dialog",
+      "./components/dialog/styles.css",
+    ]);
   });
 
   it("does not let a component overwrite the root entry", () => {

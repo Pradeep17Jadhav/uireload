@@ -63,6 +63,12 @@ A function for `options` asks a server. An answer to an older question is not sh
 
 <Canvas of={MentionFieldStories.Invalid} />
 
+### Floating label
+
+The label rests in the box until there is a value, beside fields that do the same.
+
+<Canvas of={MentionFieldStories.FloatingLabel} />
+
 ## Props
 
 <ArgTypes of={MentionFieldStories} />
@@ -100,7 +106,7 @@ These classes are stable:
 
 `classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `mention`, `helper`, `popup`, `listbox`, `option`.
 
-State is exposed as `data-active`, `data-disabled`, `data-full-width`, `data-highlight`, `data-index`, `data-invalid`, `data-size`, `data-status`, `data-tone`, `data-variant`.
+State is exposed as `data-active`, `data-disabled`, `data-floating-label`, `data-full-width`, `data-highlight`, `data-index`, `data-invalid`, `data-size`, `data-status`, `data-tone`, `data-variant`.
 
 Set these on the component or any ancestor: `--uir-mention-field-active`, `--uir-mention-field-border`, `--uir-mention-field-border-hover`, `--uir-mention-field-fill`, `--uir-mention-field-mark`, `--uir-mention-field-menu-max-height`, `--uir-mention-field-radius`, `--uir-mention-field-ring`.
 

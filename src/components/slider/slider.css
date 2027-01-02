@@ -232,9 +232,8 @@
       scale var(--uir-duration) var(--uir-easing);
   }
 
-  [dir="rtl"]
-    .uir-slider:not([data-orientation="vertical"])
-    :is(.uir-slider__thumb, .uir-slider__value-label) {
+  .uir-slider:not([data-orientation="vertical"])
+    :is(.uir-slider__thumb, .uir-slider__value-label):dir(rtl) {
     transform: translateX(50%);
   }
 
@@ -343,7 +342,7 @@
    * properties and mirror on their own, so the root already renders correctly. Only the platform's key
    * mapping needs telling, and only the input has a platform.
    */
-  [dir="rtl"] .uir-slider__input {
+  .uir-slider__input:dir(rtl) {
     direction: rtl;
   }
 
@@ -414,7 +413,7 @@
     white-space: nowrap;
   }
 
-  [dir="rtl"] .uir-slider__mark-label {
+  .uir-slider__mark-label:dir(rtl) {
     transform: translateX(50%);
   }
 
@@ -439,11 +438,11 @@
     transform: translateX(-100%);
   }
 
-  [dir="rtl"] .uir-slider__marks > .uir-slider__mark:first-child .uir-slider__mark-label {
+  .uir-slider__marks > .uir-slider__mark:first-child .uir-slider__mark-label:dir(rtl) {
     transform: none;
   }
 
-  [dir="rtl"] .uir-slider__marks > .uir-slider__mark:last-child .uir-slider__mark-label {
+  .uir-slider__marks > .uir-slider__mark:last-child .uir-slider__mark-label:dir(rtl) {
     transform: translateX(100%);
   }
 

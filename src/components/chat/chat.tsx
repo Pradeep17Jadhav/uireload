@@ -10,7 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   cssLength,
   cx,
@@ -23,6 +23,7 @@ import {
   longDate,
   initialsOf,
 } from "../../internal";
+import { windowOf } from "../../internal/dom";
 import { Avatar } from "../avatar";
 import { Button } from "../button";
 import { Skeleton } from "../skeleton";
@@ -121,6 +122,7 @@ export const Chat = forwardRef<HTMLDivElement, ChatProps>(function Chat(inProps,
   } = useDefaultProps("Chat", inProps);
   const locale = useLocale(localeProp);
   const t = useTranslator(messages, locale);
+  const announce = useAnnounce();
   const label = labelProp ?? t("chat.label");
 
   const scrollerRef = useRef<HTMLDivElement | null>(null);
@@ -147,7 +149,7 @@ export const Chat = forwardRef<HTMLDivElement, ChatProps>(function Chat(inProps,
   const toLatest = useCallback((smooth: boolean) => {
     const node = scrollerRef.current;
     if (node === null) return;
-    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const calm = windowOf(node).matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     if (smooth && !calm && typeof node.scrollTo === "function") {
       node.scrollTo({ top: node.scrollHeight, behavior: "smooth" });
     } else {
@@ -257,13 +259,13 @@ export const Chat = forwardRef<HTMLDivElement, ChatProps>(function Chat(inProps,
       const text = node?.querySelector("[data-uir-said]")?.textContent ?? "";
       announce(item.author === undefined ? text : `${item.author}: ${text}`);
     });
-  }, [items]);
+  }, [announce, items]);
 
   const isTyping = isRenderable(typing);
   const typingWords = typeof typing === "string" ? typing : t("chat.typing");
   useEffect(() => {
     if (isTyping) announce(typingWords);
-  }, [isTyping, typingWords]);
+  }, [announce, isTyping, typingWords]);
 
   /* ---- Days --------------------------------------------------------------- */
 

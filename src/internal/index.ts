@@ -13,7 +13,7 @@ export { composeRefs, type PossibleRef } from "./compose-refs";
 export { useControllableState, type ControllableState } from "./use-controllable-state";
 export { useSlidingMark, type SlidingMarkOptions } from "./use-sliding-mark";
 export { endingAnimations, usePresence, useWhileOpen, type Presence } from "./use-presence";
-export { useDrag, useRefocus, useReorder, placeAlong, type DropPlace } from "./reorder";
+export { useDrag, useRefocus, useReorder, isScroll, placeAlong, type DropPlace } from "./reorder";
 export { DragHandle } from "./drag-handle";
 export { withStatus } from "./field-status";
 export { useFormReset } from "./use-form-reset";

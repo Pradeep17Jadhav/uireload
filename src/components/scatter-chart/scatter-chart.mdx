@@ -37,6 +37,7 @@ A point for each pair of numbers, to see whether one goes with the other.
 - `negativeTone` of a series colours the points below 0.
 - Up to three series can be told apart. For more, use several charts.
 - Keep `series` the same object between renders, such as with `useMemo`, when there are thousands of points.
+- `dataTable` adds the numbers as a table, which everybody sees with `"visible"` and only screen readers and search engines get with `"hidden"`. `--uir-chart-table-height` makes a long one scroll.
 
 ## Examples
 
@@ -69,6 +70,12 @@ The point nearest to the pointer shows its values. The arrow keys go from left t
 Without points.
 
 <Canvas of={ScatterChartStories.Empty} />
+
+### Numbers as table
+
+`dataTable` adds the numbers as a table. With `"hidden"` only screen readers and search engines get it.
+
+<Canvas of={ScatterChartStories.NumbersAsTable} />
 
 ### High contrast
 
@@ -114,6 +121,7 @@ These classes are stable. Those that begin with `.uir-chart` are the same in all
 - `.uir-chart__tooltip-value`
 - `.uir-chart__tooltip-detail`
 - `.uir-chart__empty`
+- `.uir-chart__table`
 
 `classNames` has a key for each of these parts: `root`, `legend`, `legend-item`, `title`, `axis`, `plot`, `grid`, `dot`, `reference`, `tooltip`, `empty`.
 
@@ -124,4 +132,4 @@ Set these on the component or any ancestor: `--uir-chart-1` to `--uir-chart-8`, 
 ## Accessibility
 
 - The chart is one stop for `Tab`. It is a group named after `label` with the two scales, and each point that the arrow keys reach is read out.
-- Where every value has to be reachable at once, put a `Table` with the same values beside it.
+- `dataTable="hidden"` puts every number in the HTML as a table, for a screen reader to go through and for a search engine to find. `"visible"` shows it under the chart.

@@ -130,7 +130,7 @@
     transform: translateX(calc(var(--_w) - var(--_h)));
   }
 
-  [dir="rtl"] .uir-switch[data-checked] .uir-switch__handle {
+  .uir-switch[data-checked] .uir-switch__handle:dir(rtl) {
     transform: translateX(calc(var(--_h) - var(--_w)));
   }
 
@@ -238,6 +238,27 @@
 
   .uir-switch[data-label-position="start"] .uir-switch__helper {
     grid-column: 1;
+  }
+
+  /* A line around the track, in both positions: a setting can be wrong when it is on, too. */
+  .uir-switch[data-invalid] .uir-switch__track {
+    box-shadow: 0 0 0 var(--uir-border-width-medium) var(--uir-danger);
+  }
+
+  .uir-switch[data-invalid] .uir-switch__helper {
+    color: var(--uir-danger-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
+  /* ---- Status ---- */
+
+  .uir-switch[data-status] .uir-switch__track {
+    box-shadow: 0 0 0 var(--uir-border-width-medium) var(--_status);
+  }
+
+  .uir-switch[data-status] .uir-switch__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
   }
 
   .uir-switch[data-full-width] {

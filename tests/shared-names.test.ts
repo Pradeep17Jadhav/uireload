@@ -58,4 +58,20 @@ describe("names that are the same everywhere", () => {
       closes.filter((name) => name !== "toaster" && !withText(/\bonOpenChange\?:/).includes(name))
     ).toEqual([]);
   });
+
+  it("gives every field the options that a form needs in all of them", () => {
+    // `PickFieldOwnProps` has the shared ones of `TreeSelect` and `CascadeSelect`.
+    const has = (prop: string) => withText(new RegExp(`\\b${prop}\\?:|PickFieldOwnProps`));
+    // A slider always stands on a value that is allowed.
+    const sliders = ["slider", "preset-slider"];
+    const fields = withText(/\bonValueChange\?:/).filter(
+      (name) => has("helperText").includes(name) && !sliders.includes(name)
+    );
+    expect(fields.length).toBeGreaterThan(15);
+
+    const without = (prop: string) => fields.filter((name) => !has(prop).includes(name));
+    expect(without("status")).toEqual([]);
+    expect(without("invalid")).toEqual([]);
+    expect(without("classNames")).toEqual([]);
+  });
 });

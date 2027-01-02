@@ -230,6 +230,17 @@
     font-weight: var(--uir-control-font-weight);
   }
 
+  /* ---- Status ---- */
+
+  .uir-checkbox[data-status]:not([data-checked], [data-indeterminate]) .uir-checkbox__box {
+    border-color: var(--_status);
+  }
+
+  .uir-checkbox[data-status] .uir-checkbox__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .uir-checkbox__box,
     .uir-checkbox__box::after {

@@ -79,3 +79,20 @@ export const HighContrastRtl: Story = {
   args: { inline: true, alpha: true },
   globals: { scheme: "high-contrast", direction: "rtl" },
 };
+
+/** `status` is for something that is not an error, with the reason in `helperText`. With `readOnly` the colour is shown, sent with the form, and not changed. */
+export const StatusAndReadOnly: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <ColorPicker
+        {...args}
+        label="Text color"
+        status="warning"
+        helperText="Hard to read on white"
+        defaultValue="#facc15"
+      />
+      <ColorPicker {...args} label="Logo color" readOnly helperText="Set by your organisation" />
+      <ColorPicker {...args} label="As wide as its place" fullWidth />
+    </div>
+  ),
+};

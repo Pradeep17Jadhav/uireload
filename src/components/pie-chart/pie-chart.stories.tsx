@@ -53,6 +53,9 @@ export const Tones: Story = {
 /** Without amounts. */
 export const Empty: Story = { args: { items: [] } };
 
+/** `dataTable` adds the numbers as a table. With `"hidden"` only screen readers and search engines get it. */
+export const NumbersAsTable: Story = { args: { dataTable: "visible" } };
+
 /** Right to left in the dark scheme. */
 export const DarkRtl: Story = {
   globals: { scheme: "dark", direction: "rtl" },

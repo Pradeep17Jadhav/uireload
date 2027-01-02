@@ -43,6 +43,7 @@ A text field where typing `@` opens a list of people to mention.
 | `noOptionsText` | `ReactNode`                                                          | —           | Shown in the list when nothing fits. "No options" by default.                                            |
 | `footer`        | `ReactNode`                                                          | —           | Something under the text, inside the frame: buttons to attach or send.                                   |
 | `label`         | `ReactNode`                                                          | —           | Text above the field.                                                                                    |
+| `floatingLabel` | `boolean`                                                            | `false`     | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                      |
 | `helperText`    | `ReactNode`                                                          | —           | Text under the field: a hint, or what is wrong.                                                          |
 | `invalid`       | `boolean`                                                            | `false`     | The text is not accepted. Say why in `helperText`.                                                       |
 | `status`        | `FieldStatus`                                                        | —           | Something to say about the text that is not an error. `invalid` goes before it.                          |
@@ -66,7 +67,7 @@ Provenance is in `docs/references.md`.
 
 ```
 .uir-mention-field__mention
-.uir-mention-field                       data-disabled, data-full-width, data-highlight, data-invalid, data-size, data-status, data-tone, data-variant
+.uir-mention-field                       data-disabled, data-floating-label, data-full-width, data-highlight, data-invalid, data-size, data-status, data-tone, data-variant
 .uir-mention-field__label
 .uir-mention-field__required
 .uir-mention-field__control
@@ -86,6 +87,10 @@ Provenance is in `docs/references.md`.
 ```
 
 Variables (read, never declared): `--uir-mention-field-active`, `--uir-mention-field-border`, `--uir-mention-field-border-hover`, `--uir-mention-field-fill`, `--uir-mention-field-mark`, `--uir-mention-field-menu-max-height`, `--uir-mention-field-radius`, `--uir-mention-field-ring`.
+
+With `floatingLabel`, the outline and the focus ring are drawn by `FloatingNotch` (`src/internal`), which cuts a gap for
+the label, so nothing has to be painted behind it. The same variables colour them. The control then carries
+`data-floating-notch`, `data-notch-raised` and `data-notch-inert`, and `data-notch-plain` with `variant="soft"`.
 
 ## Keyboard
 

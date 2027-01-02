@@ -87,6 +87,9 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
       defaultTime = "09:00",
       shouldDisableDate,
       marks,
+      renderDay,
+      presets,
+      showWeekNumbers = false,
       locale: localeProp,
       weekStartsOn,
       label,
@@ -199,6 +202,8 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
                 <CalendarPanel
                   t={t}
                   marks={marks}
+                  renderDay={renderDay}
+                  showWeekNumbers={showWeekNumbers}
                   className={cx(classNames?.calendar, slotProps?.calendar?.className)}
                   mode="date"
                   value={day}
@@ -241,6 +246,44 @@ export const DateTimeField = forwardRef<HTMLInputElement, DateTimeFieldProps>(
                   t={t}
                 />
               </div>
+              {presets === undefined || presets.length === 0 ? null : (
+                <div
+                  {...partProps("presets", "uir-date-time-field__presets", classNames, slotProps)}
+                >
+                  {presets.map((preset) => {
+                    const read = (): string | null => {
+                      const wanted =
+                        typeof preset.value === "function" ? preset.value() : preset.value;
+                      const at = split(wanted, start);
+                      return at === null || !allowed(at) ? null : toValue(at);
+                    };
+                    const iso = read();
+                    return (
+                      <button
+                        {...partProps(
+                          "preset",
+                          "uir-date-time-field__preset",
+                          classNames,
+                          slotProps
+                        )}
+                        key={preset.label}
+                        type="button"
+                        disabled={iso === null}
+                        aria-pressed={iso !== null && moment !== null && iso === toValue(moment)}
+                        onClick={() => {
+                          /* Once more: "in an hour" is another time than when the calendar was opened. */
+                          const now = read();
+                          if (now === null) return;
+                          pick(now);
+                          close();
+                        }}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
               <div {...partProps("footer", "uir-date-time-field__footer", classNames, slotProps)}>
                 <Button
                   size="sm"

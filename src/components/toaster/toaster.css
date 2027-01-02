@@ -99,7 +99,7 @@
     color: inherit;
   }
 
-  .uir-toaster__icon > * {
+  .uir-toaster .uir-toaster__icon > * {
     block-size: var(--uir-icon-size-md);
     font-size: var(--uir-icon-size-md);
     inline-size: var(--uir-icon-size-md);

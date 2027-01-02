@@ -27,6 +27,7 @@ import {
   rangeProblem,
   type RangeRules,
 } from "../../internal";
+import { fieldLabel } from "../../internal/field-label";
 import { breakpointQuery } from "../../foundations";
 import { Button } from "../button";
 import { Popover } from "../popover";
@@ -112,6 +113,7 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       locale: localeProp,
       weekStartsOn,
       label,
+      floatingLabel = false,
       startLabel,
       endLabel,
       startPlaceholder,
@@ -457,10 +459,24 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
       />
     );
 
+    const labelled = fieldLabel({
+      base: "uir-date-range-field",
+      label,
+      floating: floatingLabel,
+      raised: open || picked.start !== null || picked.end !== null || badText,
+      inert: disabled || readOnly,
+      required,
+      id: `${id}-label`,
+      htmlFor: id,
+      classNames,
+      slotProps,
+      t,
+    });
+
     return (
       <div
         {...rest}
-        {...partProps("root", "uir-date-range-field", classNames, slotProps, className)}
+        {...partProps("root", labelled.className, classNames, slotProps, className)}
         style={{ ...slotProps?.root?.style, ...style }}
         role="group"
         aria-labelledby={rest["aria-labelledby"] ?? (hasLabel ? `${id}-label` : field?.labelId)}
@@ -470,28 +486,17 @@ export const DateRangeField = forwardRef<HTMLInputElement, DateRangeFieldProps>(
         data-status={status}
         data-disabled={disabled ? "" : undefined}
         data-full-width={fullWidth ? "" : undefined}
+        {...labelled.root}
       >
-        {hasLabel ? (
-          <label
-            {...partProps("label", "uir-date-range-field__label", classNames, slotProps)}
-            id={`${id}-label`}
-            htmlFor={id}
-          >
-            {label}
-            {required ? (
-              <>
-                <span aria-hidden="true" className="uir-date-range-field__required">
-                  {" *"}
-                </span>
-                <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-              </>
-            ) : null}
-          </label>
-        ) : null}
+        {labelled.above}
         <div
           {...partProps("control", "uir-date-range-field__control", classNames, slotProps)}
+          {...labelled.control}
           ref={controlRef}
         >
+          {labelled.inside}
+          {labelled.outline}
+
           {showPreset && activePreset !== undefined ? (
             <span
               {...partProps("chosen", "uir-date-range-field__chosen", classNames, slotProps)}

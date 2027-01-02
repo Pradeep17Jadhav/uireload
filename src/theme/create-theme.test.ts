@@ -134,6 +134,28 @@ describe("createTheme", () => {
     expect(css).not.toContain("@media");
   });
 
+  it("writes the blocks of a page for the host of a shadow root", () => {
+    const css = createTheme({
+      shape: 0.5,
+      colors: { primary: "#123456" },
+      dark: { background: "#000" },
+      highContrast: { text: "#000" },
+    }).css(":host");
+
+    expect(css).toContain(':host, [data-uir-scheme="light"] {');
+    expect(css).toContain(
+      ':host(:where(:not([data-uir-scheme="high-contrast"]))), [data-uir-scheme="light"] {'
+    );
+    expect(css).toContain(
+      ':host(:where([data-uir-scheme="dark"])), [data-uir-scheme="dark"] {\n  --uir-background: #000;'
+    );
+    expect(css).toContain(
+      "@media (prefers-color-scheme: dark) {\n  :host(:where(:not([data-uir-scheme]))) {"
+    );
+    expect(css).toContain(':host(:where([data-uir-scheme="high-contrast"])), ');
+    expect(css).not.toContain(":root");
+  });
+
   it("exposes the light values as a style object", () => {
     const theme = createTheme({ text: "#222222", vars: { "--uir-custom": 3 } });
     expect(theme.style).toEqual({ "--uir-text": "#222222", "--uir-custom": "3" });

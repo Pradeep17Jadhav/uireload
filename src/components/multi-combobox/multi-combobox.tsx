@@ -13,6 +13,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { isElement } from "../../internal/dom";
 import {
   composeHandlers,
   composeRefs,
@@ -31,6 +32,7 @@ import {
   withStatus,
   foldText,
 } from "../../internal";
+import { fieldLabel } from "../../internal/field-label";
 import { markText } from "../../internal/pick-field";
 import { Popover } from "../popover";
 import type { ComboboxInputReason } from "../combobox";
@@ -100,6 +102,7 @@ function MultiComboboxInner<T>(
     noOptionsText,
     loadingText,
     label,
+    floatingLabel = false,
     helperText,
     status: statusProp,
     invalid = field?.invalid ?? false,
@@ -526,9 +529,22 @@ function MultiComboboxInner<T>(
     );
   };
 
+  const labelled = fieldLabel({
+    base: "uir-multi-combobox",
+    label,
+    floating: floatingLabel,
+    raised: open || value.length > 0 || inputValue !== "" || isRenderable(startAdornment),
+    inert: disabled || readOnly,
+    required,
+    htmlFor: id,
+    classNames,
+    slotProps,
+    t,
+  });
+
   return (
     <div
-      {...partProps("root", "uir-multi-combobox", classNames, slotProps, className)}
+      {...partProps("root", labelled.className, classNames, slotProps, className)}
       style={{ ...slotProps?.root?.style, ...style }}
       data-size={size}
       data-tone={tone}
@@ -537,26 +553,13 @@ function MultiComboboxInner<T>(
       data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
+      {...labelled.root}
       data-loading={loading ? "" : undefined}
     >
-      {isRenderable(label) ? (
-        <label
-          {...partProps("label", "uir-multi-combobox__label", classNames, slotProps)}
-          htmlFor={id}
-        >
-          {label}
-          {required ? (
-            <>
-              <span aria-hidden="true" className="uir-multi-combobox__required">
-                {" *"}
-              </span>
-              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-            </>
-          ) : null}
-        </label>
-      ) : null}
+      {labelled.above}
       <div
         {...partProps("control", "uir-multi-combobox__control", classNames, slotProps)}
+        {...labelled.control}
         ref={controlRef}
         data-filled={value.length > 0 ? "" : undefined}
         /* The chips count as the field too: folding them away while one has focus would lose it. */
@@ -566,13 +569,16 @@ function MultiComboboxInner<T>(
         }}
         onPointerDown={(event) => {
           /* The space around the chips belongs to the field, so it behaves like the input. */
-          if (event.target instanceof Element && event.target.closest("button, input") === null) {
+          if (isElement(event.target) && event.target.closest("button, input") === null) {
             event.preventDefault();
             inputRef.current?.focus();
             openList();
           }
         }}
       >
+        {labelled.inside}
+        {labelled.outline}
+
         {isRenderable(startAdornment) ? (
           <span className="uir-multi-combobox__adornment" aria-hidden="true">
             {startAdornment}

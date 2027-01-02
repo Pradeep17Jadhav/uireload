@@ -97,7 +97,7 @@
 
   /* ---- The whole card is pressed through its title ------------------------ */
 
-  .uir-record-card .uir-record-card__link {
+  .uir-record-card .uir-record-card__link.uir-link {
     appearance: none;
     background: none;
     border: 0;

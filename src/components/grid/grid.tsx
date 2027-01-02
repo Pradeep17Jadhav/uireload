@@ -9,20 +9,41 @@
 
 import { createContext, forwardRef, useContext, type CSSProperties } from "react";
 import { cx, useDefaultProps } from "../../internal";
-import type { GridBreakpoint, GridProps, GridSpacing, GridSpan } from "./grid.types";
+import type {
+  GridBreakpoint,
+  GridProps,
+  GridResponsiveSpacing,
+  GridSpacing,
+  GridSpan,
+} from "./grid.types";
 
 const BREAKPOINTS: readonly GridBreakpoint[] = ["xs", "sm", "md", "lg", "xl"];
 
+/** A gap as CSS: one for every width, or one from each breakpoint up. */
+type Gap = string | Record<GridBreakpoint, string>;
+
 interface Parent {
   columns: number;
-  columnGap: string;
+  columnGap: Gap;
 }
 
 const GridContext = createContext<Parent | null>(null);
 
-function space(value: GridSpacing | undefined): string | undefined {
-  if (value === undefined) return undefined;
+function space(value: GridSpacing): string {
   return typeof value === "number" ? `calc(var(--uir-space) * ${value})` : value;
+}
+
+function gapOf(value: GridResponsiveSpacing | undefined): Gap {
+  if (value === undefined) return "0px";
+  if (typeof value !== "object") return space(value);
+  let last = "0px";
+  return Object.fromEntries(
+    BREAKPOINTS.map((breakpoint) => {
+      const given = value[breakpoint];
+      if (given !== undefined) last = space(given);
+      return [breakpoint, last];
+    })
+  ) as Record<GridBreakpoint, string>;
 }
 
 /**
@@ -115,16 +136,32 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(inProps, re
 
   if (parent !== null) {
     vars["--uir-grid-parent-columns"] = parent.columns;
-    vars["--uir-grid-parent-gap"] = parent.columnGap;
+    /* Each item is told for itself: an item that is a container too has a gap of its own. */
+    if (typeof parent.columnGap === "string") vars["--uir-grid-parent-gap"] = parent.columnGap;
+    else {
+      for (const breakpoint of BREAKPOINTS) {
+        vars[`--uir-grid-parent-gap-${breakpoint}`] = parent.columnGap[breakpoint];
+      }
+    }
   }
 
-  const rowGap = space(rowSpacing ?? spacing) ?? "0px";
-  const columnGap = space(columnSpacing ?? spacing) ?? "0px";
+  const rowGap = gapOf(rowSpacing ?? spacing);
+  const columnGap = gapOf(columnSpacing ?? spacing);
+  const perWidth = typeof rowGap === "object" || typeof columnGap === "object";
+  if (container && perWidth) {
+    for (const breakpoint of BREAKPOINTS) {
+      vars[`--uir-grid-row-gap-${breakpoint}`] =
+        typeof rowGap === "string" ? rowGap : rowGap[breakpoint];
+      vars[`--uir-grid-column-gap-${breakpoint}`] =
+        typeof columnGap === "string" ? columnGap : columnGap[breakpoint];
+    }
+  }
 
   const containerStyle: CSSProperties = container
     ? {
-        rowGap,
-        columnGap,
+        ...(typeof rowGap === "string" && typeof columnGap === "string"
+          ? { rowGap, columnGap }
+          : {}),
         flexDirection: direction,
         flexWrap: wrap,
         alignItems,
@@ -148,6 +185,10 @@ export const Grid = forwardRef<HTMLElement, GridProps>(function Grid(inProps, re
       data-container={container ? "" : undefined}
       data-auto={container && minItemWidth !== undefined ? "" : undefined}
       data-item={parent !== null ? "" : undefined}
+      data-spacing={container && perWidth ? "responsive" : undefined}
+      data-parent-spacing={
+        parent !== null && typeof parent.columnGap === "object" ? "responsive" : undefined
+      }
     >
       {children}
     </Element>

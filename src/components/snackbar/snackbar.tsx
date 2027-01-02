@@ -15,6 +15,7 @@
  */
 
 import { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { activeElementOf, containsNode, targetOf } from "../../internal/dom";
 import {
   composeHandlers,
   composeRefs,
@@ -269,7 +270,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
 
   useIsomorphicLayoutEffect(() => {
     const root = rootRef.current;
-    if (open || root === null || !root.contains(root.ownerDocument.activeElement)) return;
+    if (open || root === null || !root.contains(activeElementOf(root))) return;
     (focusedBefore.current as HTMLElement | null)?.focus?.({ preventScroll: true });
   }, [open]);
 
@@ -299,7 +300,7 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
 
     // On the document, because a press outside never reaches the message.
     const onPointerDown = (event: PointerEvent): void => {
-      if (!(event.target instanceof Node) || rootRef.current?.contains(event.target)) return;
+      if (containsNode(rootRef.current, targetOf(event))) return;
       requestClose("dismiss");
     };
     doc.addEventListener("pointerdown", onPointerDown, true);

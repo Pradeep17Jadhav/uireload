@@ -11,12 +11,14 @@
  */
 
 import { forwardRef, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { activeElementOf } from "../../internal/dom";
 import {
   composeHandlers,
   composeRefs,
   dataAttributes,
   cx,
   FoundPanel,
+  glyph,
   idPart,
   useControllableState,
   useDefaultProps,
@@ -62,6 +64,7 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
     defaultValue,
     onValueChange,
     onReorder,
+    dragHandle = false,
     onClose,
     actions,
     messages,
@@ -90,6 +93,7 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
     enabled: movable,
     container: stripRef,
     items: "[role='tab']",
+    grip: "[data-uir-handle]",
     axis: orientation === "vertical" ? "block" : "inline",
     onMove: (order) => onReorder?.(order),
     nameOf: (value) => {
@@ -236,7 +240,7 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
   const closeTab = (value: string): void => {
     const at = reachable.indexOf(value);
     const next = reachable[at + 1] ?? reachable[at - 1];
-    const hadFocus = stripRef.current?.contains(stripRef.current.ownerDocument.activeElement);
+    const hadFocus = stripRef.current?.contains(activeElementOf(stripRef.current));
     onClose?.(value);
     if (next === undefined) return;
     if (value === selected) setSelected(next);
@@ -319,7 +323,7 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
   useEffect(() => {
     if (selected === undefined) return;
     if (stripRef.current === null) return;
-    if (stripRef.current.contains(document.activeElement)) return;
+    if (stripRef.current.contains(activeElementOf(stripRef.current))) return;
 
     setFocused(selected);
   }, [selected]);
@@ -427,6 +431,16 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
                 select(item.value);
               }, undefined)}
             >
+              {movable && dragHandle && !isDisabled ? (
+                /* For a finger. A mouse drags the whole tab, and the keyboard has Alt with an arrow key. */
+                <span
+                  className={cx("uir-tab-bar__handle", classNames?.["handle"])}
+                  aria-hidden="true"
+                  data-uir-handle=""
+                >
+                  {glyph("grip")}
+                </span>
+              ) : null}
               {isRenderable(item.icon) ? (
                 <span className={cx("uir-tab-bar__icon", classNames?.["icon"])} aria-hidden="true">
                   {item.icon}

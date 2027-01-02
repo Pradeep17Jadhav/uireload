@@ -40,21 +40,6 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  .uir-tree-select[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-tree-select[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-tree-select[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-tree-select[data-status] .uir-tree-select__helper {
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);
@@ -393,5 +378,44 @@
     .uir-tree-select__chip {
       outline: var(--uir-border-width) solid CanvasText;
     }
+  }
+
+  /* ---- Floating label ---- */
+
+  /* The rest of it is in src/internal/floating-notch.css, for all fields. */
+  .uir-tree-select[data-floating-label] .uir-tree-select__control {
+    --_notch-border: var(--uir-tree-select-border);
+    --_notch-hover: var(--uir-tree-select-border-hover);
+    --_notch-radius: var(--uir-tree-select-radius);
+    --_notch-ring: var(--uir-tree-select-ring);
+  }
+
+  /*
+   * Half of the label is inside the box, and a chip stays below it. One line of them is as tall as the other
+   * fields of its size.
+   */
+  .uir-tree-select[data-floating-label][data-multiple][data-size] .uir-tree-select__control {
+    padding-block: var(--uir-space-6) var(--uir-space-4);
+  }
+
+  .uir-tree-select[data-floating-label][data-multiple][data-size="sm"] .uir-tree-select__control {
+    padding-block: var(--uir-space-4) 0;
+  }
+
+  /* A small field has no room to take, and a chip would touch the label. */
+  .uir-tree-select[data-floating-label][data-multiple][data-size="sm"]
+    .uir-tree-select__control:has(.uir-tree-select__chip) {
+    padding-block: var(--uir-space-6) var(--uir-space-2);
+  }
+
+  .uir-tree-select[data-floating-label][data-multiple] .uir-tree-select__value {
+    min-block-size: var(--uir-space-24);
+  }
+
+  /* The placeholder is where the label rests. It stays part of the name, so it is not hidden. */
+  .uir-tree-select[data-floating-label]
+    .uir-tree-select__control:not([data-notch-raised], :focus-within)
+    .uir-tree-select__value {
+    color: transparent;
   }
 }

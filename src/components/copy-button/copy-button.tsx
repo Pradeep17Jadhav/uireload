@@ -1,7 +1,7 @@
 /** CopyButton: puts a text on the clipboard and says so. Built on `Button` and `IconButton`. */
 
 import { forwardRef, useState, type MouseEvent } from "react";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import { useClipboard } from "../../hooks";
 import {
   composeHandlers,
@@ -55,6 +55,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
       ...rest
     } = useDefaultProps("CopyButton", inProps);
     const t = useTranslator(messages);
+    const announce = useAnnounce();
     const label = labelProp ?? t("copyButton.copy");
     const copiedLabel = copiedProp ?? t("copyButton.copied");
     const [busy, setBusy] = useState(false);

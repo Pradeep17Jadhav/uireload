@@ -11,6 +11,7 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from "react";
+import { activeElementOf } from "../../internal/dom";
 import {
   composeRefs,
   cx,
@@ -28,6 +29,7 @@ import {
   numberFormat,
   decimalsOf,
 } from "../../internal";
+import { fieldLabel } from "../../internal/field-label";
 import { clampNumber, parseNumber, roundTo, snap } from "./number";
 import type { NumberFieldProps } from "./number-field.types";
 
@@ -82,6 +84,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       selectOnFocus = false,
       align = "start",
       label,
+      floatingLabel = false,
       helperText,
       status: statusProp,
       invalid: invalidProp = field?.invalid ?? false,
@@ -274,7 +277,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       if (!changeOnWheel || input === null) return;
       /* Attached by hand, because React's wheel listener cannot stop the page from scrolling. */
       const onWheel = (event: WheelEvent): void => {
-        if (document.activeElement !== input || event.deltaY === 0) return;
+        if (activeElementOf(input) !== input || event.deltaY === 0) return;
         event.preventDefault();
         changeRef.current(event.deltaY < 0 ? step : -step);
       };
@@ -362,9 +365,22 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       );
     };
 
+    const labelled = fieldLabel({
+      base: "uir-number-field",
+      label,
+      floating: floatingLabel,
+      raised: text !== "" || isRenderable(startAdornment) || controls === "split",
+      inert: disabled || readOnly,
+      required,
+      htmlFor: id,
+      classNames,
+      slotProps,
+      t,
+    });
+
     return (
       <div
-        {...partProps("root", "uir-number-field", classNames, slotProps, className)}
+        {...partProps("root", labelled.className, classNames, slotProps, className)}
         style={{ ...slotProps?.root?.style, ...style }}
         data-size={size}
         data-tone={tone}
@@ -375,24 +391,16 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
         data-disabled={disabled ? "" : undefined}
         data-readonly={readOnly ? "" : undefined}
         data-full-width={fullWidth ? "" : undefined}
+        {...labelled.root}
       >
-        {isRenderable(label) ? (
-          <label
-            {...partProps("label", "uir-number-field__label", classNames, slotProps)}
-            htmlFor={id}
-          >
-            {label}
-            {required ? (
-              <>
-                <span aria-hidden="true" className="uir-number-field__required">
-                  {" *"}
-                </span>
-                <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-              </>
-            ) : null}
-          </label>
-        ) : null}
-        <div {...partProps("control", "uir-number-field__control", classNames, slotProps)}>
+        {labelled.above}
+        <div
+          {...partProps("control", "uir-number-field__control", classNames, slotProps)}
+          {...labelled.control}
+        >
+          {labelled.inside}
+          {labelled.outline}
+
           {controls === "split" ? button("decrement") : null}
           {isRenderable(startAdornment) ? (
             <span

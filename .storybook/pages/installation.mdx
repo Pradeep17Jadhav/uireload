@@ -18,7 +18,7 @@ npx uireload@latest codemod v1 src
 
 ## Add the stylesheet
 
-Load it once, at the root of your app. It has the styles of every component, in about 83 kB compressed.
+Load it once, at the root of your app. It has the styles of every component, in about 86 kB compressed. Where it goes in your framework is in [Frameworks](?path=/docs/getting-started-frameworks--docs).
 
 ```tsx
 import "uireload/styles.css";
@@ -30,6 +30,24 @@ The stylesheet styles components and never the page itself. If your app has no p
 import "uireload/baseline.css";
 ```
 
+### Only the styles you use
+
+Each component has a file of its own too, for a page that has to be small. Load `core.css` once, and the file of each component you use. They bring the styles of what the component is made of, and their order does not matter.
+
+```tsx
+import "uireload/core.css";
+import "uireload/components/button/styles.css";
+import "uireload/components/dialog/styles.css";
+```
+
+| The page uses                           | `styles.css` | `core.css` and single files |
+| --------------------------------------- | ------------ | --------------------------- |
+| `Button`                                | 86 kB        | 7 kB                        |
+| `Button`, `Textbox`, `Select`, `Dialog` | 86 kB        | 12 kB                       |
+| `DataTable`                             | 86 kB        | 27 kB                       |
+
+The sizes are compressed. Start with `styles.css`: it cannot miss anything, and the browser loads it once for every page. Use one way or the other, not both.
+
 ## Import components
 
 Import from `uireload`, or one at a time from `uireload/components/<name>`. Each icon has its own file.
@@ -40,4 +58,12 @@ import { Textbox } from "uireload/components/textbox";
 import Add from "uireload/icons/Add";
 ```
 
-There is no provider to put around your app.
+There is no provider to put around your app. Inside a shadow root or an iframe you need one, as [Shadow DOM and iframes](?path=/docs/getting-started-shadow-dom-and-iframes--docs) shows.
+
+## Tell your coding agents
+
+```bash
+npx uireload init
+```
+
+This adds a few lines to `AGENTS.md` that say where the documentation of the installed version is. [AI agents](?path=/docs/getting-started-ai-agents--docs) has more.

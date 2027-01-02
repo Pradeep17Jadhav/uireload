@@ -173,6 +173,8 @@ export type { TabBarProps, TabBarOwnProps, TabItem } from "./components/tab-bar"
 export { Snackbar } from "./components/snackbar";
 export type { SnackbarProps, SnackbarOwnProps, SnackbarCloseReason } from "./components/snackbar";
 
+export { Kbd } from "./components/kbd";
+export type { KbdProps, KbdOwnProps, KbdPart } from "./components/kbd";
 export { Divider } from "./components/divider";
 export type {
   DividerProps,
@@ -323,6 +325,8 @@ export {
   UIReloadConfigProvider,
   type UIReloadConfigProviderProps,
   type ComponentDefaults,
+  type SurfaceContainer,
+  type SurfaceContainerSource,
 } from "./config";
 
 /* ---------------------------------------------------------------- hooks --- */
@@ -442,6 +446,7 @@ export type {
   GridProps,
   GridSize,
   GridSpacing,
+  GridResponsiveSpacing,
   GridSpan,
   GridOwnProps,
 } from "./components/grid";
@@ -666,6 +671,7 @@ export type { ButtonGroupProps, ButtonGroupOwnProps } from "./components/button-
 
 export { DateTimeField } from "./components/date-time-field";
 export type {
+  DateTimeFieldPreset,
   DateTimeFieldProps,
   DateTimeFieldOwnProps,
   DateTimeFieldPart,

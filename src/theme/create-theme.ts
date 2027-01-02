@@ -238,7 +238,7 @@ export interface Theme {
   /**
    * A stylesheet. The light block targets `selector`; the dark block targets
    * `[data-uir-scheme="dark"]` on or inside it, plus the auto-dark media query when the selector
-   * is `:root`.
+   * is `:root`. `:host` is the root of a shadow root, and gets the same blocks as `:root`.
    */
   css: (selector?: string) => string;
 }
@@ -553,27 +553,31 @@ export function createTheme(config: ThemeConfig = {}): Theme {
           .join("\n")}\n${indent}}\n`;
 
   const css = (selector = ":root"): string => {
-    const root = selector === ":root";
+    const host = selector === ":host";
+    const root = selector === ":root" || host;
+    /* Weighs as much as `:host` or `:root` alone, so what comes later still wins. */
+    const rootWhen = (condition: string): string =>
+      host ? `:host(:where(${condition}))` : `:root:where(${condition})`;
     const scoped = (scheme: string): string =>
       root
-        ? `[data-uir-scheme="${scheme}"]`
+        ? `${host ? `${rootWhen(`[data-uir-scheme="${scheme}"]`)}, ` : ""}[data-uir-scheme="${scheme}"]`
         : `${selector}[data-uir-scheme="${scheme}"], ${selector} [data-uir-scheme="${scheme}"]`;
 
     const entries = Object.entries(vars);
     const shared = Object.fromEntries(entries.filter(([name]) => !(name in lightOnly)));
     const colors = Object.fromEntries(entries.filter(([name]) => name in lightOnly));
 
-    let out = block(root ? `:root, [data-uir-scheme="light"]` : selector, shared);
+    let out = block(root ? `${selector}, [data-uir-scheme="light"]` : selector, shared);
     out += block(
       root
-        ? `:root:where(:not([data-uir-scheme="high-contrast"])), [data-uir-scheme="light"]`
+        ? `${rootWhen(`:not([data-uir-scheme="high-contrast"])`)}, [data-uir-scheme="light"]`
         : `${selector}:where(:not([data-uir-scheme="high-contrast"], [data-uir-scheme="high-contrast"] *))`,
       colors
     );
     out += block(scoped("dark"), darkVars);
     if (root && Object.keys(darkVars).length > 0) {
       out += `@media (prefers-color-scheme: dark) {\n${block(
-        ":root:where(:not([data-uir-scheme]))",
+        rootWhen(":not([data-uir-scheme])"),
         darkVars,
         "  "
       )}}\n`;

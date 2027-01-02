@@ -94,3 +94,16 @@ export const FloatingLabel: Story = {
 export const Clearable: Story = {
   args: { clearable: true, defaultValue: "2026-03-15T14:30" },
 };
+
+/** `presets` are buttons under the calendar. `showWeekNumbers` and `renderDay` add to the calendar what `DateField` can show. */
+export const Presets: Story = {
+  args: {
+    label: "Send",
+    showWeekNumbers: true,
+    presets: [
+      { label: "Monday morning", value: "2026-03-16T09:00" },
+      { label: "End of the month", value: "2026-03-31T17:00" },
+    ],
+    renderDay: (date) => (date.endsWith("-16") ? "Busy" : null),
+  },
+};

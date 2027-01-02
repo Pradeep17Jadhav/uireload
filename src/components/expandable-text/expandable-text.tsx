@@ -6,6 +6,7 @@
  */
 
 import { forwardRef, useEffect, useRef, useState, type CSSProperties } from "react";
+import { activeElementOf } from "../../internal/dom";
 import {
   cx,
   useTranslator,
@@ -95,8 +96,8 @@ export const ExpandableText = forwardRef<HTMLDivElement, ExpandableTextProps>(
           onFocus={() => {
             /* Focus on a link that is cut off would be focus on nothing. */
             const content = contentRef.current;
-            const focused = content?.ownerDocument.activeElement;
-            if (expanded || content === null || !(focused instanceof Element)) return;
+            const focused = activeElementOf(content);
+            if (expanded || content === null || focused === null) return;
             const cut = content.getBoundingClientRect().bottom;
             if (focused.getBoundingClientRect().bottom > cut || content.scrollTop > 0) {
               content.scrollTop = 0;

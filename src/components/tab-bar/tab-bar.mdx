@@ -137,6 +137,12 @@ With `onReorder` the user can drag a tab, or press `Alt` and an arrow key to mov
 
 <Canvas of={TabBarStories.Reorderable} />
 
+### Reorderable with handles
+
+`dragHandle` adds a handle to each tab, by which a finger can drag it. Anywhere else a finger scrolls, and a mouse can still drag the whole tab. It is off by default, because it takes room.
+
+<Canvas of={TabBarStories.ReorderableWithHandles} />
+
 ### With icons
 
 An `icon` before each label, in all three looks.
@@ -216,6 +222,8 @@ More state: `data-has-actions`.
 `.uir-tab-bar__icon` is stable too.
 
 `.uir-tab-bar__close` is stable too.
+
+`.uir-tab-bar__handle` is stable too.
 
 `.uir-tab-bar__actions` is stable too.
 

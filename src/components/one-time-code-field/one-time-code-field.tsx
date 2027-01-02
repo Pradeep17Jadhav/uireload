@@ -14,6 +14,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
+import { activeElementOf } from "../../internal/dom";
 import {
   composeHandlers,
   composeRefs,
@@ -338,7 +339,8 @@ export const OneTimeCodeField = forwardRef<HTMLInputElement, OneTimeCodeFieldPro
               const at = Math.min(event.target.selectionStart ?? next.length, next.length);
               change(next);
               requestAnimationFrame(() => {
-                if (document.activeElement === inputRef.current) goTo(at);
+                const input = inputRef.current;
+                if (input !== null && activeElementOf(input) === input) goTo(at);
               });
             }}
             onKeyDown={composeHandlers(handleKeyDown, onKeyDown)}

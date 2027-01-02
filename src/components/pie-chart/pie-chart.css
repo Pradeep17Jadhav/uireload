@@ -1,6 +1,6 @@
 /* PieChart. The colours, the tooltip and the empty state are shared by all charts, in `line-chart.css`. */
 @layer uireload.components {
-  .uir-pie-chart {
+  .uir-pie-chart.uir-chart {
     align-items: center;
     flex-flow: row wrap;
     gap: var(--uir-space-16) var(--uir-space-24);

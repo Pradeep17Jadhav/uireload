@@ -61,6 +61,11 @@ export interface ChartBaseProps {
   animate?: boolean | undefined;
   /** Shown instead of the drawing when there are no values. */
   empty?: ReactNode | undefined;
+  /**
+   * The numbers as a table, in the HTML. `"hidden"` is for screen readers and search engines only, and
+   * `"visible"` shows it under the chart.
+   */
+  dataTable?: "hidden" | "visible" | false | undefined;
   /** Locale for writing numbers and dates. The browser's by default. */
   locale?: string | undefined;
   /** Replaces the built-in strings, for translation. */

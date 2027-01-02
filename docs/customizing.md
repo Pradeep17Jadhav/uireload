@@ -58,6 +58,8 @@ export const MainAction = (props: ButtonProps) => <Button {...props} variant="so
 `uireload`, cannot be marked as client code, because a server calls its plain functions, such as `createTheme`.
 Import components from it in a file that starts with `"use client"`.
 
+`next/link`, the layout file and the other frameworks are in [the guide for frameworks](./frameworks.md).
+
 ## Defaults, hooks and polymorphism
 
 **Default props.** `UIReloadConfigProvider` sets default props per component for a subtree.
@@ -70,6 +72,8 @@ import { UIReloadConfigProvider } from "uireload";
   <App />
 </UIReloadConfigProvider>;
 ```
+
+Its `container` is where dialogs, menus and messages open. You need it in [a shadow root or an iframe](./shadow-dom.md).
 
 **Hooks.** SSR-safe media queries:
 

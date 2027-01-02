@@ -19,7 +19,17 @@ export interface GaugeChartZone {
 
 /** Inner parts of a gauge chart, for `classNames`. */
 export type GaugeChartPart =
-  "root" | "dial" | "zone" | "fill" | "tick" | "needle" | "target" | "value" | "label" | "caption";
+  | "root"
+  | "dial"
+  | "zone"
+  | "fill"
+  | "tick"
+  | "needle"
+  | "target"
+  | "value"
+  | "label"
+  | "caption"
+  | "table";
 
 export interface GaugeChartOwnProps extends Omit<ChartBaseProps, "height" | "empty"> {
   /** Where the needle points. Outside the scale it stays at the end. */

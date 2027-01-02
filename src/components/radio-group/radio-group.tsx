@@ -11,6 +11,7 @@
  */
 
 import { forwardRef, useCallback, useEffect, useMemo, useRef } from "react";
+import { isInput } from "../../internal/dom";
 import {
   composeHandlers,
   cx,
@@ -23,6 +24,7 @@ import {
   useFormReset,
   useTranslator,
   isRenderable,
+  withStatus,
 } from "../../internal";
 import type { PartClassNames } from "../../types";
 import type { RadioGroupPart, RadioGroupProps, RadioOption } from "./radio-group.types";
@@ -95,6 +97,7 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
       name,
       helperText,
       invalid = field?.invalid ?? false,
+      status: statusProp,
       variant = "plain",
       columns,
       clearable = false,
@@ -266,7 +269,8 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
     };
 
     const hasLabel = isRenderable(label);
-    const hasHelper = isRenderable(helperText);
+    const helper = withStatus(invalid ? undefined : statusProp, helperText, t);
+    const hasHelper = isRenderable(helper);
     const legendId = hasLabel ? `${id}-label` : undefined;
     const helperId = hasHelper ? `${id}-helper` : field?.helperId;
 
@@ -296,9 +300,7 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
 
     /** Whether an event came from one of the radios, and not from a field that an option holds. */
     const isOwn = (target: EventTarget): target is HTMLInputElement =>
-      target instanceof HTMLInputElement &&
-      target.dataset["uirValue"] !== undefined &&
-      target.name === groupName;
+      isInput(target) && target.dataset["uirValue"] !== undefined && target.name === groupName;
 
     /** The option an event came from, if it came from one at all. */
     const optionFrom = (event: React.SyntheticEvent<HTMLFieldSetElement>): string | null =>
@@ -352,6 +354,8 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
         aria-invalid={invalid || undefined}
         data-variant={variant === "plain" ? undefined : variant}
         data-invalid={invalid ? "" : undefined}
+        /* Not from the `FormField` around it, which shows its own. */
+        data-status={invalid ? undefined : statusProp}
         data-orientation={orientation}
         data-size={size}
         data-tone={tone}
@@ -399,7 +403,7 @@ export const RadioGroup = forwardRef<HTMLFieldSetElement, RadioGroupProps>(
 
         {hasHelper ? (
           <div className={cx("uir-radio-group__helper", classNames?.["helper"])} id={helperId}>
-            {helperText}
+            {helper}
           </div>
         ) : null}
       </fieldset>

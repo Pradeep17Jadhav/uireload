@@ -12,7 +12,7 @@
  */
 
 import { forwardRef, useCallback, useEffect, useRef, type ChangeEvent } from "react";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   composeHandlers,
   FloatingNotch,
@@ -172,6 +172,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
     ...rest
   } = props;
   const t = useTranslator(messages);
+  const announce = useAnnounce();
   const ownStatus = invalid ? undefined : statusProp;
   const status = invalid ? undefined : (statusProp ?? field?.status);
   const helper = withStatus(ownStatus, helperText, t);
@@ -281,7 +282,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
       1000
     );
     return () => clearTimeout(timer);
-  }, [count, left, near, t]);
+  }, [announce, count, left, near, t]);
 
   /*
    * `aria-invalid` is derived from `invalid`, so a field cannot look invalid to a
@@ -311,7 +312,7 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
   const elementRef = useCallback(
     (node: TextboxElement | null): void => {
       fieldNode.current = node;
-      textareaNode.current = node instanceof HTMLTextAreaElement ? node : null;
+      textareaNode.current = node?.localName === "textarea" ? (node as HTMLTextAreaElement) : null;
       if (typeof ref === "function") ref(node);
       else if (ref !== null && ref !== undefined) {
         // `RefObject.current` is readonly in the type system; the cast is the standard

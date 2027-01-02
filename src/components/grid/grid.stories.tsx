@@ -76,3 +76,16 @@ export const AsManyAsFit: Story = {
     </Grid>
   ),
 };
+
+/** A smaller gap on a phone, and a larger one from `md` up. The items still fill each row exactly. */
+export const ResponsiveSpacing: Story = {
+  render: () => (
+    <Grid container spacing={{ xs: 1, md: 3 }}>
+      {[1, 2, 3, 4].map((n) => (
+        <Grid key={n} size={{ xs: 6, md: 3 }}>
+          <div style={cell}>{n}</div>
+        </Grid>
+      ))}
+    </Grid>
+  ),
+};

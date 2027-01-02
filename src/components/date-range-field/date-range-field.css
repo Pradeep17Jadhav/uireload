@@ -312,6 +312,12 @@
       padding-inline-end: calc(var(--_button) * 2);
     }
 
+    /* Room for the label on the edge over two lines of dates. One line is lower than the box, and stays where it is. */
+    .uir-date-range-field[data-floating-label]
+      .uir-date-range-field__control.uir-date-range-field__control {
+      padding-block: var(--uir-space-8);
+    }
+
     /* Wide enough for a whole date. The second one goes under the first where both do not fit. */
     .uir-date-range-field .uir-date-range-field__input {
       flex-basis: 5.4em; /* uir-allow-literal: ten figures of its own text */
@@ -367,21 +373,6 @@
 
   /* ---- Status ---- */
 
-  .uir-date-range-field[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-date-range-field[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-date-range-field[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-date-range-field[data-status] .uir-date-range-field__control {
     border-color: var(--_status);
   }
@@ -395,5 +386,22 @@
   .uir-date-range-field[data-status] .uir-date-range-field__helper {
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);
+  }
+
+  /* ---- Floating label ---- */
+
+  /* The rest of it is in src/internal/floating-notch.css, for all fields. */
+  .uir-date-range-field[data-floating-label] .uir-date-range-field__control {
+    --_notch-border: var(--uir-date-range-field-border);
+    --_notch-hover: var(--uir-date-range-field-border-hover);
+    --_notch-radius: var(--uir-date-range-field-radius);
+    --_notch-ring: var(--uir-date-range-field-ring, var(--uir-primary));
+  }
+
+  /* A resting label stands where the dash between the dates is. */
+  .uir-date-range-field[data-floating-label]
+    .uir-date-range-field__control:not([data-notch-raised], :focus-within)
+    > .uir-date-range-field__separator {
+    visibility: hidden;
   }
 }

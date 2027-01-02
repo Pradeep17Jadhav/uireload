@@ -58,6 +58,17 @@ const TOTALS = {
  */
 const CSS_BUDGETS = {
   "index.css": 90,
+  "core.css": 6.5,
+  "shadow.css": 4.5,
+};
+
+/**
+ * The same for the styles of a single component, which bring those of what it is made of. Most are far under
+ * it. `DataTable` can draw a field of every kind, so it has a budget of its own.
+ */
+const COMPONENT_CSS_BUDGET = 8;
+const COMPONENT_CSS_BUDGETS = {
+  "data-table": 24,
 };
 
 const KIB = 1024;
@@ -173,11 +184,24 @@ for (const name of readdirSync(DIST)) {
     css.push({ entry: name, raw: statSync(full).size, gzip: gzipSize(full) });
   }
 }
+const componentCss = readdirSync(join(DIST, "components"))
+  .map((name) => ({ name, file: join(DIST, "components", name, "styles.css") }))
+  .filter(({ file }) => existsSync(file))
+  .map(({ name, file }) => ({
+    entry: `components/${name}/styles.css`,
+    raw: statSync(file).size,
+    gzip: gzipSize(file),
+    budget: COMPONENT_CSS_BUDGETS[name] ?? COMPONENT_CSS_BUDGET,
+  }))
+  .sort((a, b) => b.gzip - a.gzip);
 if (css.length > 0) {
   console.log("");
   console.log("CSS (opt-in, with its own budget):");
-  for (const row of css) {
-    const budget = CSS_BUDGETS[row.entry];
+  const isOver = (row) => row.gzip / KIB > row.budget;
+  // The largest few, and any that is over, as for the entries above.
+  const listed = componentCss.filter((row, index) => index < 5 || isOver(row));
+  for (const row of [...css, ...listed]) {
+    const budget = row.budget ?? CSS_BUDGETS[row.entry];
     const over = budget !== undefined && row.gzip / KIB > budget;
     if (over) failures += 1;
     console.log(
@@ -185,6 +209,9 @@ if (css.length > 0) {
         over ? "OVER BUDGET" : ""
       }`.trimEnd()
     );
+  }
+  if (componentCss.length > listed.length) {
+    console.log(`... and ${componentCss.length - listed.length} more component stylesheets.`);
   }
 }
 

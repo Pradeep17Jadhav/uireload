@@ -72,6 +72,12 @@ Use `sm` inside a form, and `lg` when uploading is the main thing on the page.
 
 <Canvas of={FileUploadStories.Sizes} />
 
+### Status
+
+`status` is for something that is not an error, with the reason in `helperText`. Each file has a status of its own too.
+
+<Canvas of={FileUploadStories.Status} />
+
 ## Props
 
 <ArgTypes of={FileUploadStories} />
@@ -116,6 +122,7 @@ Set these on the component or any ancestor: `--uir-file-upload-active`, `--uir-f
 
 ## Accessibility
 
+- `status` says something about a value that is not wrong: `warning`, `success` or `info`. It shows an icon and says the word, so the colour is never the only sign. `invalid` goes before it.
 - The control is the browser's own file input, stretched over the drop area, so dropping is never the only way.
 - Its name is the label and the prompt. The hint and the problems describe it.
 - Files that are turned away, and uploads that fail, are read out at once.

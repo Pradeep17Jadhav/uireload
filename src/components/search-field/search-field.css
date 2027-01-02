@@ -14,10 +14,16 @@
     background-color: var(--uir-textbox-bg);
   }
 
-  .uir-search-field[data-fill] .uir-search-field__control:not(:focus-within) {
+  .uir-search-field[data-fill] .uir-search-field__control:where(:not(:focus-within)) {
     background-color: var(--uir-search-field-fill, var(--uir-neutral-wash));
     border-color: transparent;
     box-shadow: none;
+  }
+
+  /* With a floating label the outline is not the box's own, and a filled field has none at rest. */
+  .uir-search-field.uir-textbox[data-fill]
+    .uir-search-field__control[data-floating-notch]:not(:focus-within) {
+    --uir-floating-notch-border: transparent;
   }
 
   /* The browser's own clear button would sit next to ours. */

@@ -36,8 +36,12 @@
   .uir-button-group[data-attached] > * {
     border-radius: 0;
     flex-shrink: 1;
-    min-inline-size: 0;
     position: relative;
+  }
+
+  /* An icon button stays square. */
+  .uir-button-group[data-attached] > :where(:not(.uir-icon-button)) {
+    min-inline-size: 0;
   }
 
   /* An icon has no text to cut short. */

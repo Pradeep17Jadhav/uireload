@@ -65,6 +65,7 @@ import type { HeatmapChartProps } from "./components/heatmap-chart";
 import type { IconProps } from "./components/icon";
 import type { IconButtonProps } from "./components/icon-button";
 import type { ImageViewerProps } from "./components/image-viewer";
+import type { KbdProps } from "./components/kbd";
 import type { KeyValueListProps } from "./components/key-value-list";
 import type { LineChartProps } from "./components/line-chart";
 import type { LinkProps } from "./components/link";
@@ -210,6 +211,7 @@ export interface ComponentDefaults {
   Icon?: Partial<IconProps> | undefined;
   IconButton?: Partial<IconButtonProps> | undefined;
   ImageViewer?: Partial<ImageViewerProps> | undefined;
+  Kbd?: Partial<KbdProps> | undefined;
   KeyValueList?: Partial<KeyValueListProps> | undefined;
   LineChart?: Partial<LineChartProps> | undefined;
   Link?: Partial<LinkProps> | undefined;

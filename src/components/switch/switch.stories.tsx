@@ -293,3 +293,28 @@ export const IconsInTheHandle: Story = {
     </div>
   ),
 };
+
+/** `status` is for something that is not an error, and `invalid` for one that is, with the reason in `helperText`. */
+export const Status: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <Switch
+        {...args}
+        id="public"
+        label="Public profile"
+        status="warning"
+        helperText="Anyone can read it"
+        defaultChecked
+      />
+      <Switch
+        {...args}
+        id="backup"
+        label="Backup"
+        status="success"
+        helperText="The last one is from today"
+        defaultChecked
+      />
+      <Switch {...args} id="sync" label="Sync" invalid helperText="Sign in first" />
+    </div>
+  ),
+};

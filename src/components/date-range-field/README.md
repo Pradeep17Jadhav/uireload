@@ -52,6 +52,7 @@ A start and an end date, typed or picked from a calendar.
 | `locale`              | `string`                                                 | —              | Locale for month and day names. The browser's by default.                                                                                                                                     |
 | `weekStartsOn`        | `number`                                                 | —              | First day of the week, from 0 for Sunday. The locale's by default.                                                                                                                            |
 | `label`               | `ReactNode`                                              | —              | Visible label for the pair.                                                                                                                                                                   |
+| `floatingLabel`       | `boolean`                                                | `false`        | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                                                                                                           |
 | `startLabel`          | `string`                                                 | `"Start date"` | Accessible name of the first date.                                                                                                                                                            |
 | `endLabel`            | `string`                                                 | `"End date"`   | Accessible name of the second date.                                                                                                                                                           |
 | `startPlaceholder`    | `string`                                                 | —              | Placeholder of the first date. The format by default.                                                                                                                                         |
@@ -90,7 +91,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-date-range-field             data-size, data-open, data-invalid, data-status, data-disabled, data-full-width
+.uir-date-range-field             data-size, data-open, data-invalid, data-status, data-disabled, data-floating-label, data-full-width
 .uir-date-range-field__input      data-active
 .uir-date-range-field__label
 .uir-date-range-field__required
@@ -110,6 +111,10 @@ Provenance is in `docs/references.md`.
 ```
 
 Variables (read, never declared): `--uir-date-range-field-border`, `--uir-date-range-field-border-hover`, `--uir-date-range-field-fill`, `--uir-date-range-field-presets-width`, `--uir-date-range-field-radius`, `--uir-date-range-field-ring`.
+
+With `floatingLabel`, the outline and the focus ring are drawn by `FloatingNotch` (`src/internal`), which cuts a gap for
+the label, so nothing has to be painted behind it. The same variables colour them. The control then carries
+`data-floating-notch`, `data-notch-raised` and `data-notch-inert`.
 
 ## Keyboard
 

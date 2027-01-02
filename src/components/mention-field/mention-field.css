@@ -43,21 +43,6 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  .uir-mention-field[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-mention-field[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-mention-field[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-mention-field[data-status] .uir-mention-field__helper {
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);
@@ -312,5 +297,23 @@
     .uir-mention-field[data-highlight] .uir-mention-field__mention {
       outline: var(--uir-border-width) solid Highlight;
     }
+  }
+
+  /* ---- Floating label ---- */
+
+  /* The rest of it is in src/internal/floating-notch.css, for all fields. */
+  .uir-mention-field[data-floating-label] .uir-mention-field__control {
+    --_notch-border: var(--uir-mention-field-border);
+    --_notch-hover: var(--uir-mention-field-border-hover);
+    --_notch-radius: var(--uir-mention-field-radius);
+    --_notch-ring: var(--uir-mention-field-ring);
+    /* It rests on the first line, however many there are. An `em` is that of the label, which is the field's then. */
+    --uir-floating-notch-rest-block: calc(var(--_pad-block) + 1em * var(--uir-line-height) / 2);
+  }
+
+  .uir-mention-field[data-floating-label]
+    .uir-mention-field__control:not([data-notch-raised], :focus-within)
+    .uir-mention-field__input::placeholder {
+    color: transparent;
   }
 }

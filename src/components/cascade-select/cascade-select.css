@@ -40,21 +40,6 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  .uir-cascade-select[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-cascade-select[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-cascade-select[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-cascade-select[data-status] .uir-cascade-select__helper {
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);
@@ -465,5 +450,22 @@
       color: HighlightText;
       forced-color-adjust: none;
     }
+  }
+
+  /* ---- Floating label ---- */
+
+  /* The rest of it is in src/internal/floating-notch.css, for all fields. */
+  .uir-cascade-select[data-floating-label] .uir-cascade-select__control {
+    --_notch-border: var(--uir-cascade-select-border);
+    --_notch-hover: var(--uir-cascade-select-border-hover);
+    --_notch-radius: var(--uir-cascade-select-radius);
+    --_notch-ring: var(--uir-cascade-select-ring);
+  }
+
+  /* The placeholder is where the label rests. It stays part of the name, so it is not hidden. */
+  .uir-cascade-select[data-floating-label]
+    .uir-cascade-select__control:not([data-notch-raised], :focus-within)
+    .uir-cascade-select__value {
+    color: transparent;
   }
 }

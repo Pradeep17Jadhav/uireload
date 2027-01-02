@@ -84,6 +84,12 @@ A stay: prices under the days, booked days that can still be the day of leaving,
 
 <Canvas of={DateRangeFieldStories.HotelBooking} />
 
+### Floating label
+
+The label rests in the box until there is a value, beside fields that do the same.
+
+<Canvas of={DateRangeFieldStories.FloatingLabel} />
+
 ## Props
 
 <ArgTypes of={DateRangeFieldStories} />
@@ -121,7 +127,7 @@ These classes are stable:
 
 `classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `separator`, `clear`, `button`, `helper`, `popup`, `presets`, `preset`, `calendar`, `footer`, `summary`.
 
-State is exposed as `data-active`, `data-disabled`, `data-full-width`, `data-invalid`, `data-open`, `data-selected`, `data-size`.
+State is exposed as `data-active`, `data-disabled`, `data-floating-label`, `data-full-width`, `data-invalid`, `data-open`, `data-selected`, `data-size`, `data-status`.
 
 Set these on the component or any ancestor: `--uir-date-range-field-border`, `--uir-date-range-field-border-hover`, `--uir-date-range-field-fill`, `--uir-date-range-field-presets-width`, `--uir-date-range-field-radius`, `--uir-date-range-field-ring`.
 

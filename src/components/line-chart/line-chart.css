@@ -456,6 +456,60 @@
     }
   }
 
+  /* ---- Numbers ----------------------------------------------------------- */
+
+  .uir-chart__table {
+    inline-size: 100%;
+    max-block-size: var(--uir-chart-table-height, none);
+    overflow: auto;
+    position: relative;
+  }
+
+  .uir-chart__table:focus-visible {
+    outline: var(--uir-focus-ring-width) solid var(--uir-focus-ring-color);
+    outline-offset: var(--uir-focus-ring-offset);
+  }
+
+  .uir-chart__table > table {
+    border-collapse: collapse;
+    font-size: var(--uir-font-size-sm);
+    font-variant-numeric: tabular-nums;
+    inline-size: 100%;
+    line-height: var(--uir-line-height);
+  }
+
+  .uir-chart__table caption {
+    color: var(--uir-text);
+    font-weight: var(--uir-font-weight-semibold);
+    padding-block-end: var(--uir-space-6);
+    text-align: start;
+  }
+
+  .uir-chart__table :is(th, td) {
+    border-block-end: var(--uir-control-border-width) solid var(--uir-border);
+    font-weight: var(--uir-font-weight-regular);
+    padding-block: var(--uir-space-6);
+    padding-inline: var(--uir-space-12);
+    text-align: end;
+    vertical-align: top;
+  }
+
+  .uir-chart__table :is(th, td):first-child {
+    padding-inline-start: 0;
+    text-align: start;
+  }
+
+  .uir-chart__table :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+
+  .uir-chart__table thead :is(th, td) {
+    color: var(--uir-text-muted);
+    font-size: var(--uir-font-size-xs);
+    font-weight: var(--uir-font-weight-medium);
+    vertical-align: bottom;
+  }
+
   /* ---- High contrast ------------------------------------------------------ */
 
   /* The dark colours there are closer to each other, so lines differ in their dashes as well. */

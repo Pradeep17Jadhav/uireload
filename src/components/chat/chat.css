@@ -477,7 +477,7 @@
     visibility: visible;
   }
 
-  .uir-chat .uir-chat__latest {
+  .uir-chat .uir-chat__latest.uir-button {
     background-color: var(--uir-surface-raised);
     border-radius: var(--uir-radius-pill);
     box-shadow: var(--uir-shadow-md);

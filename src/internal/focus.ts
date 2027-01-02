@@ -1,6 +1,8 @@
 import { useEffect, useRef, type RefObject } from "react";
+import { activeElementOf, containsNode, focusedElement, isInput } from "./dom";
 import { hasModifier } from "./keys";
 import { layersAboveNode } from "./layers";
+import { useSurfaceDocument } from "./surface";
 import { useIsomorphicLayoutEffect } from "./use-media-query";
 
 /** Selector for elements that can receive keyboard focus. */
@@ -45,7 +47,7 @@ function isTabbable(element: HTMLElement): boolean {
 
 /** An unchecked radio is not a tab stop once another one in its group is checked. */
 function isSkippedRadio(element: HTMLElement, container: HTMLElement): boolean {
-  if (!(element instanceof HTMLInputElement) || element.type !== "radio") return false;
+  if (!isInput(element) || element.type !== "radio") return false;
   if (element.checked || element.name === "") return false;
   return Array.from(container.querySelectorAll<HTMLInputElement>("input[type='radio']")).some(
     (other) => other.name === element.name && other.form === element.form && other.checked
@@ -276,6 +278,7 @@ export function useFocusTrap({
   restoreFocus = true,
 }: FocusTrapOptions): void {
   const previouslyFocused = useRef<Element | null>(null);
+  const surfaceDocument = useSurfaceDocument();
 
   // Read when the trap starts, never a reason to start it again: an inline function is a new value on
   // every render, and re-running would pull focus back to the start while the user is typing.
@@ -284,8 +287,11 @@ export function useFocusTrap({
   const restoreFocusRef = useRef(restoreFocus);
   restoreFocusRef.current = restoreFocus;
 
+  /* Once for each time it is active. Later on the focus is in the surface, which is not where it came from. */
+  const surfaceDocumentRef = useRef(surfaceDocument);
+  surfaceDocumentRef.current = surfaceDocument;
   useIsomorphicLayoutEffect(() => {
-    if (active) previouslyFocused.current = document.activeElement;
+    if (active) previouslyFocused.current = focusedElement(surfaceDocumentRef.current());
   }, [active]);
 
   useIsomorphicLayoutEffect(() => {
@@ -310,22 +316,22 @@ export function useFocusTrap({
     if (wanted !== false) {
       const requested = typeof wanted === "function" ? wanted() : wanted?.current;
       /* A field that took the focus as it appeared keeps it: the container would only take it away. */
-      const settled = requested === container && container.contains(doc.activeElement);
+      const settled = requested === container && container.contains(activeElementOf(container));
       if (requested && !settled) focusElement(requested);
 
       // Nothing was asked for, or it could not take focus: a disabled button, say. Focus left on the page
       // behind would put the user outside the surface they were just moved to.
-      if (!container.contains(doc.activeElement)) focusElement(items[0] ?? null);
-      if (!container.contains(doc.activeElement)) focusContainer();
+      if (!container.contains(activeElementOf(container))) focusElement(items[0] ?? null);
+      if (!container.contains(activeElementOf(container))) focusContainer();
     }
 
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.key !== "Tab" || event.defaultPrevented) return;
 
-      const current = doc.activeElement;
+      const current = activeElementOf(container);
       const above = layersAboveNode(container);
       // A surface opened from this one, such as a dropdown list, handles its own Tab.
-      if (above.some((layer) => layer.modal || layer.node()?.contains(current) === true)) return;
+      if (above.some((layer) => layer.modal || containsNode(layer.node(), current))) return;
 
       const tabbable = getTabbableElements(container);
       if (tabbable.length === 0) {

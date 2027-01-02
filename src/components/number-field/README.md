@@ -44,6 +44,7 @@ A field for a number, with buttons to step it.
 | `selectOnFocus`  | `boolean`                           | `false`     | Selects the text when the field gets focus, so that typing replaces it.                                                                                  |
 | `align`          | `"start" \| "center" \| "end"`      | `"start"`   | Where the number sits in the field.                                                                                                                      |
 | `label`          | `ReactNode`                         | —           | Visible label.                                                                                                                                           |
+| `floatingLabel`  | `boolean`                           | `false`     | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                                                                      |
 | `helperText`     | `ReactNode`                         | —           | Help or error text under the field.                                                                                                                      |
 | `invalid`        | `boolean`                           | `false`     | Marks the field as having a problem.                                                                                                                     |
 | `status`         | `"warning" \| "success" \| "info"`  | —           | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it.                                         |
@@ -69,7 +70,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-number-field             data-size, data-tone, data-align, data-controls, data-invalid, data-status, data-disabled, data-readonly, data-full-width
+.uir-number-field             data-size, data-tone, data-align, data-controls, data-invalid, data-status, data-disabled, data-readonly, data-floating-label, data-full-width
 .uir-number-field__button     data-action
 .uir-number-field__label
 .uir-number-field__required
@@ -81,6 +82,10 @@ Provenance is in `docs/references.md`.
 ```
 
 Variables (read, never declared): `--uir-number-field-border`, `--uir-number-field-border-hover`, `--uir-number-field-button-fill`, `--uir-number-field-button-hover`, `--uir-number-field-button-size`, `--uir-number-field-fill`, `--uir-number-field-radius`, `--uir-number-field-ring`.
+
+With `floatingLabel`, the outline and the focus ring are drawn by `FloatingNotch` (`src/internal`), which cuts a gap for
+the label, so nothing has to be painted behind it. The same variables colour them. The control then carries
+`data-floating-notch`, `data-notch-raised` and `data-notch-inert`.
 
 ## Keyboard
 

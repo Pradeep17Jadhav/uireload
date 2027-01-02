@@ -130,3 +130,13 @@ export const DarkRtl: Story = {
   args: { multiple: true, defaultValue: ["design", "web"], defaultOpen: true, fullWidth: true },
   globals: { scheme: "dark", direction: "rtl" },
 };
+
+/** The label rests in the box until there is a value, beside fields that do the same. */
+export const FloatingLabel: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1.25rem", maxWidth: "20rem" }}>
+      <TreeSelect {...args} label="Department" floatingLabel fullWidth defaultValue={["mobile"]} />
+      <TreeSelect {...args} label="Empty" floatingLabel fullWidth />
+    </div>
+  ),
+};

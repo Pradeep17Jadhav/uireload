@@ -9,6 +9,7 @@
  * element that actually inherits `dir`.
  */
 
+import { closestAround, parentAround } from "./dom";
 import { useIsomorphicLayoutEffect } from "./use-media-query";
 import { useState, type RefObject } from "react";
 
@@ -17,7 +18,7 @@ export type Direction = "ltr" | "rtl";
 /** Read the effective direction of an element, defaulting to `ltr`. */
 export function readDirection(element: Element | null | undefined): Direction {
   if (!element) return "ltr";
-  const dir = element.closest("[dir]")?.getAttribute("dir");
+  const dir = closestAround(element, "[dir]")?.getAttribute("dir");
   return dir === "rtl" ? "rtl" : "ltr";
 }
 
@@ -30,7 +31,7 @@ export function readDirection(element: Element | null | undefined): Direction {
 export function portalDirection(anchor: Element | null, surface: Element): Direction | undefined {
   if (anchor === null) return undefined;
   const direction = readDirection(anchor);
-  return direction === readDirection(surface.parentElement) ? undefined : direction;
+  return direction === readDirection(parentAround(surface)) ? undefined : direction;
 }
 
 /**
@@ -60,7 +61,7 @@ export function useDirection(ref: RefObject<Element | null>, defaultDirection: D
     if (typeof MutationObserver === "undefined") return;
 
     const observer = new MutationObserver(sync);
-    const host = node.closest("[dir]") ?? node.ownerDocument.documentElement;
+    const host = closestAround(node, "[dir]") ?? node.ownerDocument.documentElement;
     observer.observe(host, { attributes: true, attributeFilter: ["dir"] });
     return () => observer.disconnect();
   }, [ref]);

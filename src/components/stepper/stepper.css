@@ -415,7 +415,7 @@
   }
 
   /* Logical borders swap sides in RTL, so the tick turns the other way to stay a tick. */
-  [dir="rtl"] .uir-stepper__tick {
+  .uir-stepper__tick:dir(rtl) {
     /* uir-allow-literal: the mirrored nudge of the tick above */
     transform: rotate(-45deg) translate(0.05em, -0.1em);
   }

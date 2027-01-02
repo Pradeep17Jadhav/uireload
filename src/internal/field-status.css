@@ -1,0 +1,22 @@
+/*
+ * The colours of a field's `status`. Every field with one reads them, and decides itself what they colour.
+ *
+ * This stylesheet is bundled with the base styles by scripts/bundle-css.mjs, as floating-notch.css is.
+ */
+
+@layer uireload.components {
+  [data-status="warning"] {
+    --_status: var(--uir-warning-border);
+    --_status-text: var(--uir-warning-text);
+  }
+
+  [data-status="success"] {
+    --_status: var(--uir-success-border);
+    --_status-text: var(--uir-success-text);
+  }
+
+  [data-status="info"] {
+    --_status: var(--uir-info-border);
+    --_status-text: var(--uir-info-text);
+  }
+}

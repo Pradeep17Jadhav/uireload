@@ -13,26 +13,28 @@ Keyboard and semantics follow the WAI-ARIA APG Switch pattern, which a native
 
 ## Props
 
-| Prop              | Type                         | Default     | Notes                                                                                                 |
-| ----------------- | ---------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `label`           | `ReactNode`                  | —           | Visible `<label for>`.                                                                                |
-| `helperText`      | `ReactNode`                  | —           | A second line under the label.                                                                        |
-| `checked`         | `boolean`                    | —           | Controlled state.                                                                                     |
-| `defaultChecked`  | `boolean`                    | `false`     | Uncontrolled initial state.                                                                           |
-| `onCheckedChange` | `(checked: boolean) => void` | —           | Every change.                                                                                         |
-| `disabled`        | `boolean`                    | `false`     | Native `disabled`.                                                                                    |
-| `loading`         | `boolean`                    | `false`     | Shows a spinner in the handle and holds the switch, while the change is being saved.                  |
-| `readOnly`        | `never`                      | —           | Not implemented. See the gap below.                                                                   |
-| `required`        | `boolean`                    | `false`     | Native `required` + a hidden "Required".                                                              |
-| `size`            | `"sm" \| "md" \| "lg"`       | `"md"`      | `docs/foundations.md` §2.                                                                             |
-| `tone`            | `Tone`                       | `"primary"` | The colour of the track when on.                                                                      |
-| `checkedIcon`     | `ReactNode`                  | —           | A small icon in the handle while it is on.                                                            |
-| `uncheckedIcon`   | `ReactNode`                  | —           | A small icon in the handle while it is off.                                                           |
-| `labelPosition`   | `"end" \| "start"`           | `"end"`     | Logical, so it mirrors in RTL.                                                                        |
-| `fullWidth`       | `boolean`                    | `false`     | Fills the width, with the switch at one end and the label at the other, as in a list of settings.     |
-| `ref`             | `Ref<HTMLInputElement>`      | —           | The `<input>`.                                                                                        |
-| `className`       | `string`                     | —           | Always merged onto the **root**.                                                                      |
-| `messages`        | `Messages`                   | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
+| Prop              | Type                               | Default     | Notes                                                                                                              |
+| ----------------- | ---------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `label`           | `ReactNode`                        | —           | Visible `<label for>`.                                                                                             |
+| `helperText`      | `ReactNode`                        | —           | A second line under the label.                                                                                     |
+| `invalid`         | `boolean`                          | `false`     | Marks the setting as wrong, and `helperText` as the reason.                                                        |
+| `status`          | `"warning" \| "success" \| "info"` | —           | Something to say about the setting that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
+| `checked`         | `boolean`                          | —           | Controlled state.                                                                                                  |
+| `defaultChecked`  | `boolean`                          | `false`     | Uncontrolled initial state.                                                                                        |
+| `onCheckedChange` | `(checked: boolean) => void`       | —           | Every change.                                                                                                      |
+| `disabled`        | `boolean`                          | `false`     | Native `disabled`.                                                                                                 |
+| `loading`         | `boolean`                          | `false`     | Shows a spinner in the handle and holds the switch, while the change is being saved.                               |
+| `readOnly`        | `never`                            | —           | Not implemented. See the gap below.                                                                                |
+| `required`        | `boolean`                          | `false`     | Native `required` + a hidden "Required".                                                                           |
+| `size`            | `"sm" \| "md" \| "lg"`             | `"md"`      | `docs/foundations.md` §2.                                                                                          |
+| `tone`            | `Tone`                             | `"primary"` | The colour of the track when on.                                                                                   |
+| `checkedIcon`     | `ReactNode`                        | —           | A small icon in the handle while it is on.                                                                         |
+| `uncheckedIcon`   | `ReactNode`                        | —           | A small icon in the handle while it is off.                                                                        |
+| `labelPosition`   | `"end" \| "start"`                 | `"end"`     | Logical, so it mirrors in RTL.                                                                                     |
+| `fullWidth`       | `boolean`                          | `false`     | Fills the width, with the switch at one end and the label at the other, as in a list of settings.                  |
+| `ref`             | `Ref<HTMLInputElement>`            | —           | The `<input>`.                                                                                                     |
+| `className`       | `string`                           | —           | Always merged onto the **root**.                                                                                   |
+| `messages`        | `Messages`                         | —           | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app.              |
 
 Native `InputHTMLAttributes` are forwarded to the `<input>`, so `name`, `form`, `value` and
 every `on*` handler behave as on a bare checkbox.
@@ -151,7 +153,7 @@ Use `disabled`, or the controlled-and-declined pattern above. Recorded here and 
 ```
 
 State attributes on the root: `data-size`, `data-tone`, `data-checked`, `data-disabled`,
-`data-required`, `data-label-position`.
+`data-required`, `data-invalid`, `data-status`, `data-label-position`.
 
 Component tokens, read with fallbacks: `--uir-switch-width`, `--uir-switch-height`, `--uir-switch-handle`, `--uir-switch-inset`, `--uir-switch-track-checked`, `--uir-switch-gap`, `--uir-switch-label-color`, and for motion `--uir-switch-duration` (140ms) and `--uir-switch-easing`. `--uir-switch-track-height` is derived internally.
 
@@ -175,7 +177,7 @@ control. No wrapper ring, and no second outline underneath.
 `translateX` rather than a positional property, so the move is composited and reflows
 nothing. The distance is computed rather than written — `track width - handle size - inset` —
 so a change to any of the three updates it automatically. A handle that does not reach the
-end of its track is the specific failure this prevents. One `[dir="rtl"]` rule negates the
+end of its track is the specific failure this prevents. One `:dir(rtl)` rule negates the
 whole `calc`; the handle does not move in its own coordinate system, it moves in the track's.
 
 ## Accessibility

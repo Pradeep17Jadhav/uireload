@@ -32,7 +32,6 @@
 
   .uir-app-shell__skip-link:focus {
     background-color: var(--uir-surface-raised);
-    border-radius: var(--uir-radius-md);
     box-shadow: var(--uir-shadow-lg);
     inset-block-start: var(--uir-space-8);
     inset-inline-start: var(--uir-space-8);

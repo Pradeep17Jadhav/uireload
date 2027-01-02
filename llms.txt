@@ -10,10 +10,11 @@
 ## Use this first
 
 - Prefer importing from `uireload` or per-component subpaths: `import { Button } from "uireload/components/button";`
-- Always load styles once in app root: `import "uireload/styles.css";`
+- Always load styles once in app root: `import "uireload/styles.css";`. For a small page, `uireload/core.css` once and `uireload/components/<name>/styles.css` for each component used, not both ways.
 - Types are the contract. Every component has a summary, "Use when" and an example in its JSDoc, and every prop is described; use IDE/LSP hover/autocomplete.
 - No `sx`/CSS-in-JS/theme provider. Theming is CSS custom properties (`--uir-*`) via `createTheme()` or plain CSS.
-- `UIReloadConfigProvider` sets default *props* only (not theme): `<UIReloadConfigProvider defaults={{ Button: { variant: "solid" } }}>`.
+- `UIReloadConfigProvider` sets default *props*, not a theme: `<UIReloadConfigProvider defaults={{ Button: { variant: "solid" } }}>`. Its `container` is where dialogs, menus and messages open, for an app in a shadow root or an iframe.
+- `npx uireload init` writes where the docs of the installed version are into the `AGENTS.md` of a project.
 
 ## Core conventions (apply across components)
 
@@ -31,7 +32,7 @@
   - On `Textbox`, `Checkbox` and `Switch`, `onChange` is the native event, not the value.
 - **Labels:** `label` and `helperText` are connected to the control without an `id`. Your own `id` wins.
 - **Forms:** `Textbox`, `NumberField`, `SearchField`, `MultiCombobox`, `DateRangeField`, `FileUpload`, `TimeField`, `DateTimeField`, `Rating`, `ColorPicker`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `DateField`, `MonthPicker`, `Combobox` integrate with labels/form semantics; use `FormField`/`Label`/`HelperText` when composing custom fields.
-- **Search engines:** everything renders on a server; destinations are `<a href>`; closed menus, `Accordion` and `TabBar` panels stay in the HTML. Use `getPageHref` on `Pagination`, `structuredData` on `Breadcrumbs`, `prerender` on a `Dialog`, `Drawer` or `Popover` with text to be found. Avoid `lazy` and `unmountOnExit` for such text. Guide: `uireload/docs/seo.md`.
+- **Search engines:** everything renders on a server; destinations are `<a href>`; closed menus, `Accordion` and `TabBar` panels stay in the HTML. Use `getPageHref` on `Pagination`, `structuredData` on `Breadcrumbs`, `prerender` on a `Dialog`, `Drawer`, `Popover` or `ImageViewer` with text to be found, and `dataTable` on a chart for its numbers. Avoid `lazy` and `unmountOnExit` for such text. Guide: `uireload/docs/seo.md`.
 - **Accessibility:** components follow WAI-ARIA APG patterns where applicable. Prefer semantic props (`label`, `aria-*`, `title` for icon-only actions) over visual-only usage.
 
 ## Quick import patterns
@@ -100,6 +101,7 @@ import Add from "uireload/icons/Add";
 - `AvatarGroup`: overlapping avatars; `max` counts the rest in a "+3".
 - `Chip`: compact label/tag; selectable/removable/clickable depending on props.
 - `Badge`: count, word or dot, alone or on the corner of `children`.
+- `Kbd`: a key or a shortcut in a text; `keys="mod+k"` shows ⌘ on a Mac and Ctrl elsewhere.
 - `Divider`: visual/semantic separator.
 - `Skeleton`: loading placeholder shaped like content.
 - `Spinner`: indeterminate busy indicator (unknown duration/progress). Ten looks in `variant`: `ring`, `comet`, `dual-ring`, `segments`, `orbit`, `dots`, `bars`, `pulse`, `ripple`, `grid`.
@@ -115,7 +117,7 @@ import Add from "uireload/icons/Add";
 - `List` (+ `ListItem`, `ListItemButton`, `ListItemIcon`, `ListItemText`, `ListSubheader`): plain/interactive/selectable lists.
 - `Tree`: nested `items` to expand and select, one or several; loads on demand.
 
-### Charts (SVG, no chart library; each needs a `label`, its accessible name)
+### Charts (SVG, no chart library; each needs a `label`, its accessible name; `dataTable` adds the numbers as a table)
 - `LineChart`: `labels` + `series` as lines or areas; dates, `stacked`, `references` for targets, `rightAxis`.
 - `BarChart`: `labels` + `series` side by side, `stacked` or `orientation="horizontal"`; `negativeTone` for losses; a series can be a line.
 - `PieChart`: `items` as a ring or a circle, with `center` text.
@@ -207,5 +209,7 @@ import Add from "uireload/icons/Add";
 - Per-component behavior/keyboard/CSS contract: `uireload/src/components/*/README.md` (repo)
 - Names that 2.0.0 will remove (use the new ones in new code): `uireload/docs/next-major.md`
 - Search engines: `uireload/docs/seo.md`
+- Where the styles, the scheme and the router's link go in each framework: `uireload/docs/frameworks.md`
+- Shadow DOM and iframes: `uireload/docs/shadow-dom.md`
 - Theming/customization: `uireload/docs/theming.md`, `uireload/docs/customizing.md`
 - Examples: `uireload/src/components/*/*.stories.tsx`, tests

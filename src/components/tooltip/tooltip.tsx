@@ -16,6 +16,7 @@
  */
 
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
+import { isFocusable } from "../../internal/dom";
 import {
   FOCUSABLE_SELECTOR,
   composeHandlers,
@@ -64,7 +65,7 @@ const CONTROL_SELECTOR = `${FOCUSABLE_SELECTOR},[tabindex]:not([aria-hidden="tru
 function controlIn(trigger: HTMLElement | null): HTMLElement | null {
   if (trigger?.childNodes.length !== 1) return null;
   const child = trigger.firstElementChild;
-  return child instanceof HTMLElement && child.matches(CONTROL_SELECTOR) ? child : null;
+  return isFocusable(child) && child.matches(CONTROL_SELECTOR) ? child : null;
 }
 
 /** Adds an id to `aria-describedby`, next to what is there, and returns how to take it out again. */

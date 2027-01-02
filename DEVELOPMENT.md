@@ -43,19 +43,19 @@ dist/docs/             generated docs for AI coding agents; never edited by hand
 
 ## Scripts
 
-| Script                                                      | What it does                                                                                                                                    |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run verify`                                            | Format check, ESLint, CSS lint, typecheck, build, tests, size budget, `check:pkg` and `pack:check`, in that order.                              |
-| `npm run build`                                             | Cleans `dist/`, runs the CSS lint, builds ESM and CJS with tsup, removes comments nobody sees, then writes `dist/index.css` and the agent docs. |
-| `npm run build:js` / `build:css`                            | Just the JS, or just the stylesheet. Storybook assembles the stylesheet itself.                                                                 |
-| `npm run build:docs`                                        | Writes the agent docs to `dist/docs/` from the built types. Runs at the end of `npm run build`.                                                 |
-| `npm run storybook`                                         | Builds the CSS, then serves Storybook on port 8999, and shows saved changes.                                                                    |
-| `npm test` / `test:watch` / `test:coverage`                 | Vitest once, in watch mode, or with v8 coverage.                                                                                                |
-| `npm run lint` / `lint:css` / `typecheck` / `format`        | The individual gates. `format` writes; `format:check` only checks.                                                                              |
-| `npm run sync:exports`                                      | Regenerates the `package.json` export map from `src/components` and `src/icons`. `sync:exports:check` fails if it is stale.                     |
-| `npm run size`                                              | Reports gzipped sizes and fails over the budget.                                                                                                |
-| `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                                         |
-| `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                                          |
+| Script                                                      | What it does                                                                                                                                                                     |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run verify`                                            | Format check, ESLint, CSS lint, typecheck, build, tests, size budget, `check:pkg` and `pack:check`, in that order.                                                               |
+| `npm run build`                                             | Cleans `dist/`, runs the CSS lint, builds ESM and CJS with tsup, removes comments nobody sees, then writes `dist/index.css`, a stylesheet for each component and the agent docs. |
+| `npm run build:js` / `build:css`                            | Just the JS, or just the stylesheet. Storybook assembles the stylesheet itself.                                                                                                  |
+| `npm run build:docs`                                        | Writes the agent docs to `dist/docs/` from the built types. Runs at the end of `npm run build`.                                                                                  |
+| `npm run storybook`                                         | Builds the CSS, then serves Storybook on port 8999, and shows saved changes.                                                                                                     |
+| `npm test` / `test:watch` / `test:coverage`                 | Vitest once, in watch mode, or with v8 coverage.                                                                                                                                 |
+| `npm run lint` / `lint:css` / `typecheck` / `format`        | The individual gates. `format` writes; `format:check` only checks.                                                                                                               |
+| `npm run sync:exports`                                      | Regenerates the `package.json` export map from `src/components` and `src/icons`. `sync:exports:check` fails if it is stale.                                                      |
+| `npm run size`                                              | Reports gzipped sizes and fails over the budget.                                                                                                                                 |
+| `npm run check:pkg`                                         | Export map check, `publint --strict` and `attw --pack`.                                                                                                                          |
+| `npm run release:patch` / `release:minor` / `release:major` | Bump, move `[Unreleased]` in the changelog, verify, commit, tag and push. See [Releasing](#releasing).                                                                           |
 
 **Declarations are made from one-line files.** The declaration step of tsup loads the project again for every
 folder that an entry is in, which ran past 8 GB with 95 components. `tsup.config.ts` puts its entries in one

@@ -113,6 +113,11 @@ describe("package manifest", () => {
 
   it("exposes the stylesheet subpaths", () => {
     expect(pkg.exports["./styles.css"]).toBe("./dist/index.css");
+    expect(pkg.exports["./core.css"]).toBe("./dist/core.css");
+    expect(pkg.exports["./components/button/styles.css"]).toBe(
+      "./dist/components/button/styles.css"
+    );
+    expect(pkg.exports["./shadow.css"]).toBe("./dist/shadow.css");
     expect(pkg.exports["./baseline.css"]).toBe("./dist/baseline.css");
     expect(pkg.exports["./tokens.css"]).toBe("./dist/theme/tokens.css");
     expect(pkg.exports["./tones.css"]).toBe("./dist/tones.css");
@@ -192,7 +197,9 @@ describe("component packaging", () => {
     // honest as components land.
     const subpaths = Object.keys(pkg.exports).filter((key) => key.startsWith("./components/"));
 
-    expect(subpaths).toEqual(componentDirs().map((name) => `./components/${name}`));
+    expect(subpaths).toEqual(
+      componentDirs().flatMap((name) => [`./components/${name}`, `./components/${name}/styles.css`])
+    );
   });
 
   it("never exposes a wildcard component subpath", () => {

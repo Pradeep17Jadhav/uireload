@@ -12,6 +12,7 @@ import {
   usePlotSize,
   type TooltipContent,
 } from "../../internal/chart-frame";
+import { ChartTable } from "../../internal/chart-table";
 import { fitScale, isKnown } from "../../internal/chart-scale";
 import type { RadarChartProps } from "./radar-chart.types";
 
@@ -64,6 +65,7 @@ export const RadarChart = forwardRef<HTMLDivElement, RadarChartProps>(
       onHiddenSeriesChange: _onHidden,
       animate = true,
       empty,
+      dataTable,
       locale: localeProp,
       messages,
       className,
@@ -267,6 +269,21 @@ export const RadarChart = forwardRef<HTMLDivElement, RadarChartProps>(
           </svg>
         </ChartFrame>
         {legend === "bottom" ? bar : null}
+        {dataTable && !isEmpty ? (
+          <ChartTable
+            show={dataTable}
+            label={label}
+            head={["", ...series.map((item) => item.label)]}
+            rows={labels.map((name, index) => [
+              name,
+              ...series.map((item) => {
+                const value = item.values[index];
+                return isKnown(value) ? write(value) : t("calendarHeatmap.none");
+              }),
+            ])}
+            classNames={classNames}
+          />
+        ) : null}
       </div>
     );
   }

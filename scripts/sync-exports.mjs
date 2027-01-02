@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Regenerate the per-component `exports` entries in package.json, and the icon
- * pattern that goes with them.
+ * pattern that goes with them. `.attw.json` gets the list of the stylesheets, because
+ * `attw` looks for types behind every entry and a stylesheet has none.
  *
  * Why explicit entries instead of an `"./components/*"` wildcard:
  *
@@ -30,6 +31,7 @@ import { buildExports, buildTypesVersions } from "./build-exports.mjs";
 
 const ROOT = process.cwd();
 const PKG_PATH = join(ROOT, "package.json");
+const ATTW_PATH = join(ROOT, ".attw.json");
 const COMPONENTS_DIR = join(ROOT, "src", "components");
 const ICONS_DIR = join(ROOT, "src", "icons");
 const LOCALES_DIR = join(ROOT, "src", "locales");
@@ -88,24 +90,31 @@ function render() {
   pkg.exports = buildExports(names, icons, locales);
   pkg.typesVersions = buildTypesVersions(names, icons, locales);
 
-  return `${JSON.stringify(pkg, null, 2)}\n`;
+  const attw = JSON.parse(readFileSync(ATTW_PATH, "utf8"));
+  attw.excludeEntrypoints = Object.keys(pkg.exports).filter(
+    (key) => typeof pkg.exports[key] === "string"
+  );
+
+  return [
+    [PKG_PATH, `${JSON.stringify(pkg, null, 2)}\n`],
+    [ATTW_PATH, `${JSON.stringify(attw, null, 2)}\n`],
+  ];
 }
 
 const check = process.argv.includes("--check");
-const next = render();
+const files = render();
 
 if (check) {
-  const current = readFileSync(PKG_PATH, "utf8");
-  if (current !== next) {
+  if (files.some(([path, next]) => readFileSync(path, "utf8") !== next)) {
     console.error(
-      "package.json exports are out of date with src/components and src/icons.\n" +
+      "package.json exports or .attw.json are out of date with src/components and src/icons.\n" +
         "Run `npm run sync:exports` and commit the result."
     );
     process.exit(1);
   }
   console.log("package.json exports match src/components and src/icons.");
 } else {
-  writeFileSync(PKG_PATH, next, "utf8");
+  for (const [path, next] of files) writeFileSync(path, next, "utf8");
   console.log(
     `Synced exports for ${componentNames().length} component(s) and ${iconNames().length} icon(s).`
   );

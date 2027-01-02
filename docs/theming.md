@@ -424,6 +424,7 @@ before anything else is loaded:
 ```
 
 With Tailwind, name its layers in the same line: `@layer theme, base, uireload, components, utilities;`.
+The whole stylesheet is in [the guide for frameworks](./frameworks.md).
 The variables on `:root` are in no layer, so to change one, set it after `uireload/styles.css`.
 
 ## Best practices

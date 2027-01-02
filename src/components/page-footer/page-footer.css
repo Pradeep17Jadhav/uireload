@@ -75,7 +75,7 @@
     margin-block-start: var(--uir-space-8);
   }
 
-  .uir-page-footer .uir-page-footer__link {
+  .uir-page-footer .uir-page-footer__link.uir-link {
     color: var(--uir-page-footer-link-color, var(--uir-text-muted));
     display: inline-block;
     /* Tall enough to tap without a gap that makes the column look loose. */

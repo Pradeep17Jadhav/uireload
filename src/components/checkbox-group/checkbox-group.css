@@ -34,21 +34,6 @@
     font-weight: var(--uir-control-font-weight);
   }
 
-  .uir-checkbox-group[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-checkbox-group[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-checkbox-group[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-checkbox-group[data-status] .uir-checkbox-group__helper {
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);

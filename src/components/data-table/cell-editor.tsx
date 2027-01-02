@@ -8,6 +8,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { isInput } from "../../internal/dom";
 import { getTabbableElements, type Translate } from "../../internal";
 import { DateField } from "../date-field";
 import { NumberField } from "../number-field";
@@ -86,7 +87,7 @@ export function CellEditor<Row>({
     const field = getTabbableElements(box.current)[0];
     if (field === undefined) return;
     field.focus({ preventScroll: true });
-    if (field instanceof HTMLInputElement && field.type === "text") {
+    if (isInput(field) && field.type === "text") {
       if (seed === undefined) field.select();
       else field.setSelectionRange(field.value.length, field.value.length);
     }

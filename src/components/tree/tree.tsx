@@ -17,6 +17,7 @@ import {
   type ReactElement,
   type Ref,
 } from "react";
+import { activeElementOf, isElement } from "../../internal/dom";
 import {
   composeRefs,
   cx,
@@ -30,13 +31,14 @@ import {
   useDefaultProps,
   useSafeId,
   composeHandlers,
+  isScroll,
   useDrag,
   useRefocus,
   type DropPlace,
 } from "../../internal";
 import { Spinner } from "../spinner";
 import { checkStates, flatten, isParent, toggleChecked } from "../../internal/tree-selection";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import { placeOf } from "./move";
 import type { TreeItem, TreeProps, TreeMove } from "./tree.types";
 
@@ -47,7 +49,7 @@ const NONE: readonly string[] = [];
 
 /** Whether a press was on a control in `endContent`, which is not a press on the row. */
 const isControl = (target: EventTarget): boolean =>
-  target instanceof Element && target.closest("a, button, input, select, textarea, label") !== null;
+  isElement(target) && target.closest("a, button, input, select, textarea, label") !== null;
 
 /**
  * Nested items that expand, for folders, categories and organisations.
@@ -90,6 +92,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
     onItemAction,
     onItemMove,
     canMoveItem,
+    dragHandle = false,
     expandOnClick = false,
     guides = false,
     tone = "primary",
@@ -103,6 +106,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
     ...rest
   } = useDefaultProps("Tree", inProps);
   const t = useTranslator(messages);
+  const announce = useAnnounce();
   const baseId = useSafeId("uir-tree");
   const rootRef = useRef<HTMLUListElement>(null);
 
@@ -148,7 +152,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
       return;
     }
     /* Focus inside a branch that closes would be lost with it. */
-    const active = rootRef.current?.ownerDocument.activeElement;
+    const active = activeElementOf(rootRef.current);
     for (const id of change) {
       const node = nodeOf(id);
       if (node !== undefined && node !== active && node.contains(active ?? null)) node.focus();
@@ -227,8 +231,8 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
   };
   const startDrag = useDrag<string>({
     start: (event) => {
-      if (onItemMove === undefined || event.pointerType === "touch") return null;
-      if (!(event.target instanceof Element)) return null;
+      if (onItemMove === undefined || isScroll(event, "[data-uir-handle]")) return null;
+      if (!isElement(event.target)) return null;
       const row = event.target.closest(".uir-tree__row");
       const node = row?.parentElement;
       const id = node?.dataset["treeId"];
@@ -396,6 +400,16 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(inProp
               else if (!expandOnClick) toggleOpen(item);
             }}
           >
+            {onItemMove !== undefined && dragHandle ? (
+              /* For a finger. A mouse drags the whole row, and the keyboard has Alt with an arrow key. */
+              <span
+                className={cx("uir-tree__handle", classNames?.handle)}
+                aria-hidden="true"
+                data-uir-handle={disabled ? undefined : ""}
+              >
+                {disabled ? null : glyph("grip")}
+              </span>
+            ) : null}
             <span
               className={cx("uir-tree__toggle", classNames?.toggle)}
               aria-hidden="true"

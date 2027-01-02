@@ -1,6 +1,6 @@
 import type { PartClassNames } from "../../types";
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
-import type { Size, Tone } from "../../foundations";
+import type { FieldStatus, Size, Tone } from "../../foundations";
 import type { Messages } from "../../i18n";
 
 /**
@@ -144,6 +144,9 @@ export interface RadioGroupOwnProps {
 
   /** Marks the group as wrong, and `helperText` as the reason. @default false */
   invalid?: boolean | undefined;
+
+  /** Something to say about the choice that is not an error. `invalid` goes before it. */
+  status?: FieldStatus | undefined;
 
   /**
    * Whether the selection can be cleared by selecting the already-selected option.

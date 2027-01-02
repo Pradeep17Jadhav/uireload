@@ -289,21 +289,6 @@
 
   /* ---- Status ---- */
 
-  .uir-number-field[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-number-field[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-number-field[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-number-field[data-status] .uir-number-field__control {
     border-color: var(--_status);
   }
@@ -317,5 +302,15 @@
   .uir-number-field[data-status] .uir-number-field__helper {
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);
+  }
+
+  /* ---- Floating label ---- */
+
+  /* The rest of it is in src/internal/floating-notch.css, for all fields. */
+  .uir-number-field[data-floating-label] .uir-number-field__control {
+    --_notch-border: var(--uir-number-field-border);
+    --_notch-hover: var(--uir-number-field-border-hover);
+    --_notch-radius: var(--uir-number-field-radius);
+    --_notch-ring: var(--uir-number-field-ring);
   }
 }

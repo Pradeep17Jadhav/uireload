@@ -4,6 +4,7 @@ const OWN = {
   label: 1,
   height: 1,
   empty: 1,
+  dataTable: 1,
   locale: 1,
   messages: 1,
   legend: 1,

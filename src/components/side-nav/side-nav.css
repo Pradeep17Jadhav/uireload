@@ -323,7 +323,7 @@
     color: var(--uir-side-nav-text-muted, var(--uir-text-muted));
   }
 
-  .uir-side-nav__flyout {
+  .uir-side-nav__flyout.uir-popover {
     min-inline-size: 0;
     padding: 0;
   }

@@ -27,6 +27,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
+import { activeElementOf, isElement } from "../../internal/dom";
 import {
   composeHandlers,
   FloatingNotch,
@@ -368,8 +369,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
    */
   const closeList = useCallback(
     (highlight: number) => {
-      const active = listboxNode?.ownerDocument.activeElement ?? null;
-      if (listboxNode?.contains(active) === true)
+      if (listboxNode?.contains(activeElementOf(listboxNode)) === true)
         triggerRef.current?.focus({ preventScroll: true });
       setOpen(false);
       setActiveIndex(highlight);
@@ -703,8 +703,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
 
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      const from = event.currentTarget.ownerDocument.activeElement;
-      const index = from instanceof HTMLElement ? numberOf(from, flat) : -1;
+      const from = activeElementOf(event.currentTarget);
+      const index = isElement(from) ? numberOf(from as HTMLElement, flat) : -1;
       setActiveIndex(step(index, event.key === "ArrowDown" ? 1 : -1));
       return;
     }
@@ -758,7 +758,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   }
 
   const inPopup = (node: EventTarget | null): boolean =>
-    node instanceof Element && node.closest(".uir-select__popover")?.id === `${id}-listbox`;
+    isElement(node) && node.closest(".uir-select__popover")?.id === `${id}-listbox`;
 
   const labelElement = hasLabel ? (
     <label
@@ -1043,7 +1043,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             // Committing on the listbox's own click means a press anywhere on an option selects it,
             // without each option carrying its own handler.
             const target = event.target;
-            if (!(target instanceof HTMLElement)) return;
+            if (!isElement(target)) return;
 
             const option = target.closest<HTMLElement>(OPTION_SELECTOR);
             if (option === null) return;

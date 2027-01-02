@@ -432,7 +432,7 @@
       border-width: var(--uir-border-width-thick);
     }
 
-    .uir-drawer__close:focus-visible {
+    .uir-drawer__close.uir-button:focus-visible {
       outline-color: Highlight;
     }
   }

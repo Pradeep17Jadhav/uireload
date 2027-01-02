@@ -10,6 +10,7 @@
  */
 
 import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { activeElementOf } from "../../internal/dom";
 import {
   Portal,
   composeRefs,
@@ -407,7 +408,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
      * Focus that is inside a non-modal surface would fall to the page when the surface goes. Escape
      * takes it back to the anchor. An outside press moves focus by itself, to whatever was pressed.
      */
-    const active = surfaceRef.current?.ownerDocument.activeElement ?? null;
+    const active = activeElementOf(surfaceRef.current);
     if (
       (reason === "escape" || backdrop !== undefined) &&
       !modal &&

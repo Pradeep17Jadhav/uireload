@@ -1,0 +1,22 @@
+import { Canvas, Meta } from "@storybook/blocks";
+import text from "../../docs/shadow-dom.md?raw";
+import * as Isolated from "../examples/isolated.stories";
+import { Guide } from "../guide";
+
+<Meta title="Getting started/Shadow DOM and iframes" />
+
+# Shadow DOM and iframes
+
+<Guide text={text} />
+
+## Try it
+
+Both boxes have a list and a dialog. They open inside, with the styles and the keyboard they have anywhere else.
+
+### In a shadow root
+
+<Canvas of={Isolated.InAShadowRoot} />
+
+### In an iframe
+
+<Canvas of={Isolated.InAnIframe} />

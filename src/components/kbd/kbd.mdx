@@ -1,0 +1,75 @@
+import { ArgTypes, Canvas, Meta } from "@storybook/blocks";
+import * as KbdStories from "./kbd.stories";
+
+<Meta of={KbdStories} />
+
+# Kbd
+
+```tsx
+import { Kbd } from "uireload/components/kbd";
+```
+
+A key or a shortcut, drawn as the keys to press.
+
+## Usage
+
+```tsx
+<p>
+  Press <Kbd keys="mod+k" /> to search.
+</p>
+```
+
+- `keys` is written as for `useHotkey`, so one string can both show the shortcut and make it work.
+- `mod` is ⌘ on a Mac and Ctrl elsewhere. A server writes Ctrl, and the page corrects it when it starts.
+- `children` is for one key that you write yourself, such as `F1`.
+- It only shows the keys. `useHotkey` listens for them.
+
+## Examples
+
+### Default
+
+`mod` follows the keyboard of the reader.
+
+<Canvas of={KbdStories.Default} />
+
+### In text
+
+In a sentence it stays with its line. Arrows and Enter have signs.
+
+<Canvas of={KbdStories.InText} />
+
+### Own key
+
+`children` is one key as you write it.
+
+<Canvas of={KbdStories.OwnKey} />
+
+### Sizes
+
+Use `sm` in a menu or a tooltip, and `lg` beside large text.
+
+<Canvas of={KbdStories.Sizes} />
+
+## Props
+
+<ArgTypes of={KbdStories} />
+
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+
+## Keyboard
+
+- None. It is not a control.
+
+## Styling
+
+These classes are stable:
+
+- `.uir-kbd`
+- `.uir-kbd__key`
+
+Variables: `--uir-kbd-fill`, `--uir-kbd-border`, `--uir-kbd-radius`, `--uir-kbd-color`.
+
+## Accessibility
+
+- A `<kbd>` with a `<kbd>` for each key, which is how HTML writes a shortcut.
+- A screen reader hears "Command" for ⌘, in the language of the app.

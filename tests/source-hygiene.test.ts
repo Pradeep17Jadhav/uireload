@@ -205,6 +205,8 @@ describe("CSS data attributes", () => {
       ].map((match) => match[1] as string)
     );
 
+  const NOTCH_CSS = strip(readFileSync(join(ROOT, "src/internal/floating-notch.css"), "utf8"));
+
   it("consumes every component-local token its stylesheet declares", () => {
     /*
      * The bug this exists to prevent: `Popover` declared `--uir-popover-border` in each of its four
@@ -297,8 +299,14 @@ describe("CSS data attributes", () => {
        * `var(--uir-button-radius, var(--uir-control-radius))` — is the public component-token
        * pattern: the token is deliberately undeclared so a consumer can set it at any scope, and
        * the fallback is what renders until they do.
+       *
+       * A token handed to `floating-notch.css` has its fallback there, where `--_notch-border` is read. Not
+       * setting it leaves that one without a value too.
        */
-      for (const match of css.matchAll(/var\(\s*(--uir-[a-z0-9-]+)\s*\)/g)) {
+      const own = css.replace(/^\s*(--_notch-[a-z]+): var\([^;]*;$/gm, (line, name: string) =>
+        NOTCH_CSS.includes(`${name},`) ? "" : line
+      );
+      for (const match of own.matchAll(/var\(\s*(--uir-[a-z0-9-]+)\s*\)/g)) {
         const token = match[1] as string;
         if (!read.has(token)) read.set(token, []);
         read.get(token)?.push(`${dir}.css`);

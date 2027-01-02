@@ -126,6 +126,9 @@ export const Empty: Story = {
   args: { series: [], empty: "No sales in this period" },
 };
 
+/** `dataTable` adds the numbers as a table. With `"hidden"` only screen readers and search engines get it. */
+export const NumbersAsTable: Story = { args: { dataTable: "visible" } };
+
 /** Right to left in the dark scheme. Time still runs from left to right. */
 export const DarkRtl: Story = {
   args: { type: "area" },

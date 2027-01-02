@@ -6,6 +6,7 @@
  */
 
 import { cloneElement, forwardRef, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { isElement } from "../../internal/dom";
 import {
   cx,
   fromISO,
@@ -236,7 +237,7 @@ export const CalendarHeatmap = forwardRef<HTMLDivElement, CalendarHeatmapProps>(
       onDayClick?.(date, byDate.get(date) ?? null);
     };
     const indexOf = (target: EventTarget): number | null => {
-      const day = target instanceof Element ? target.closest<HTMLElement>("[data-day]") : null;
+      const day = isElement(target) ? target.closest<HTMLElement>("[data-day]") : null;
       return day === null ? null : Number(day.dataset["day"]);
     };
 

@@ -64,6 +64,7 @@ import { FormField } from "uireload/components/form-field";
 import { IconButton } from "uireload/components/icon-button";
 import { ImageViewer } from "uireload/components/image-viewer";
 import { KeyValueList } from "uireload/components/key-value-list";
+import { Kbd } from "uireload/components/kbd";
 import { Link } from "uireload/components/link";
 import { List, ListItem, ListItemIcon, ListItemText } from "uireload/components/list";
 import { Loader } from "uireload/components/loader";
@@ -874,6 +875,13 @@ const DATA: OverviewGroup = {
       description: "Pictures that open large, to zoom and go through.",
       keywords: "image lightbox gallery preview",
       preview: <ImageViewer size="sm" layout="row" images={[PICTURE, PICTURE_TWO]} />,
+    },
+    {
+      name: "Kbd",
+      description: "A key or a shortcut, drawn as the keys to press.",
+      keywords: "keyboard hotkey shortcut",
+      preview: <Kbd keys="mod+shift+k" />,
+      zoom: 1,
     },
     {
       name: "KeyValueList",

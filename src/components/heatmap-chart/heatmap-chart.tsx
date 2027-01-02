@@ -16,6 +16,7 @@ import {
   usePlotSize,
   type TooltipContent,
 } from "../../internal/chart-frame";
+import { ChartTable } from "../../internal/chart-table";
 import { labelsThatFit, isKnown } from "../../internal/chart-scale";
 import type { HeatmapChartProps } from "./heatmap-chart.types";
 
@@ -71,6 +72,7 @@ export const HeatmapChart = forwardRef<HTMLDivElement, HeatmapChartProps>(
       renderDetail,
       animate = true,
       empty,
+      dataTable,
       locale: localeProp,
       messages,
       className,
@@ -215,6 +217,30 @@ export const HeatmapChart = forwardRef<HTMLDivElement, HeatmapChartProps>(
       [classNames?.value, columns, formatValue, locale, rows, showValues, tall, values, wide]
     );
 
+    const none = t("calendarHeatmap.none");
+    /* Written once for the values, and not again for each move of the pointer. */
+    const numbersTable = useMemo(
+      () =>
+        dataTable && !isEmpty ? (
+          <ChartTable
+            show={dataTable}
+            label={label}
+            head={[rowTitle ?? "", ...columns]}
+            rows={rows.map((name, y) => [
+              name,
+              ...columns.map((_, x) => {
+                const cell = values[y]?.[x];
+                return isKnown(cell) ? write(cell) : none;
+              }),
+            ])}
+            classNames={classNames}
+          />
+        ) : null,
+      // `write` follows `formatValue`.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [dataTable, label, rows, columns, values, rowTitle, formatValue, locale, none, classNames]
+    );
+
     const centres = columns.map((_, index) => (index + 0.5) * wide);
     const fitting = labelsThatFit(centres, (textRoom(columns) / size.width) * 100);
     const swatch = (strength: number, name: string, key: string) => (
@@ -279,6 +305,7 @@ export const HeatmapChart = forwardRef<HTMLDivElement, HeatmapChartProps>(
             <span>{write(largest)}</span>
           </div>
         ) : null}
+        {numbersTable}
       </div>
     );
   }

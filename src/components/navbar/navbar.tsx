@@ -36,6 +36,7 @@ import {
   type MouseEvent,
   type MouseEventHandler,
 } from "react";
+import { documentOf, isElement, windowOf } from "../../internal/dom";
 import {
   composeHandlers,
   composeRefs,
@@ -129,11 +130,12 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
     const leave = (event: Event): void => {
       if (event !== insideEvent.current) setOpen(false);
     };
-    document.addEventListener("pointerdown", leave);
-    document.addEventListener("focusin", leave);
+    const doc = documentOf(toggleRef.current);
+    doc.addEventListener("pointerdown", leave);
+    doc.addEventListener("focusin", leave);
     return () => {
-      document.removeEventListener("pointerdown", leave);
-      document.removeEventListener("focusin", leave);
+      doc.removeEventListener("pointerdown", leave);
+      doc.removeEventListener("focusin", leave);
     };
   }, [expanded]);
 
@@ -234,7 +236,7 @@ export const Navbar = forwardRef<HTMLElement, NavbarProps>(function Navbar(inPro
             role="presentation"
             className={cx("uir-navbar__panel", classNames?.["panel"])}
             onClick={(event: MouseEvent<HTMLElement>) => {
-              if (!expanded || !(event.target instanceof Element)) return;
+              if (!expanded || !isElement(event.target)) return;
               const used = event.target.closest("a, button.uir-navbar__link:not([aria-expanded])");
               if (used !== null && used.getAttribute("aria-disabled") !== "true") close();
             }}
@@ -300,7 +302,7 @@ function NavbarGroup({ item, inner, ...shared }: EntryProps & { inner: readonly 
     if (!open || node === null) return;
     delete node.dataset["align"];
     const { left, right } = node.getBoundingClientRect();
-    if (left < 0 || right > window.innerWidth) node.dataset["align"] = "end";
+    if (left < 0 || right > windowOf(node).innerWidth) node.dataset["align"] = "end";
   }, [open]);
 
   return (
@@ -347,7 +349,7 @@ function NavbarGroup({ item, inner, ...shared }: EntryProps & { inner: readonly 
         }}
         onClick={(event: MouseEvent<HTMLElement>) => {
           if (inPlace) return;
-          const used = event.target instanceof Element ? event.target.closest("a, button") : null;
+          const used = isElement(event.target) ? event.target.closest("a, button") : null;
           if (used !== null && used.getAttribute("aria-disabled") !== "true") setOpen(false);
         }}
       >

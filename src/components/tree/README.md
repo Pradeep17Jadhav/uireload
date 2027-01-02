@@ -41,6 +41,7 @@ Nested items that expand, for folders, categories and organisations.
 | `onItemAction`     | `((id: string) => void)`         | —           | Called when an item is opened for use: Enter, or a double click.                                                                                       |
 | `onItemMove`       | `((move: TreeMove) => void)`     | —           | Lets the user move items. Pass the move to `moveTreeItem(items, move)` to get the new `items`.                                                         |
 | `canMoveItem`      | `((move: TreeMove) => boolean)`  | —           | Whether a move is allowed. Every move is by default.                                                                                                   |
+| `dragHandle`       | `boolean`                        | `false`     | Adds a handle to each row that can be moved, so that a finger can drag it. Only with `onItemMove`.                                                     |
 | `expandOnClick`    | `boolean`                        | `false`     | Whether a press on a row also opens and closes it, not only a press on its arrow.                                                                      |
 | `guides`           | `boolean`                        | `false`     | Draws lines from an item down to the ones inside it.                                                                                                   |
 | `tone`             | `Tone`                           | `"primary"` | Colour of the selection.                                                                                                                               |
@@ -65,6 +66,7 @@ Provenance is in `docs/references.md`.
 .uir-tree__item         data-tree-id
 .uir-tree__row          data-selected, data-disabled, data-dragging, data-drop (before | after | inside)
 .uir-tree__toggle       data-open
+.uir-tree__handle
 .uir-tree__checkbox     data-state
 .uir-tree__icon
 .uir-tree__end-content
@@ -92,5 +94,5 @@ Variables (read, never declared): `--uir-tree-guide`, `--uir-tree-hover`, `--uir
 
 ## Gaps
 
-- Moving with a finger is not possible, because that scrolls. One item moves at a time, whatever is selected.
+- Moving with a finger needs `dragHandle`, because a finger scrolls everywhere else. One item moves at a time, whatever is selected.
 - No renaming in place, and no virtual rows. Past a few thousand open items, load on demand.

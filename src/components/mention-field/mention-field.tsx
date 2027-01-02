@@ -10,7 +10,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   composeHandlers,
   composeRefs,
@@ -28,6 +28,8 @@ import {
   useTranslator,
   withStatus,
 } from "../../internal";
+import { documentOf } from "../../internal/dom";
+import { fieldLabel } from "../../internal/field-label";
 import { Popover } from "../popover";
 import { findMentions, findQuery, type KnownMentions } from "./find-mentions";
 import type { MentionFieldProps, MentionOption, MentionTrigger } from "./mention-field.types";
@@ -97,6 +99,7 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
       noOptionsText,
       footer,
       label,
+      floatingLabel = false,
       helperText,
       invalid = field?.invalid ?? false,
       status: statusProp,
@@ -120,6 +123,7 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
       ...rest
     } = useDefaultProps("MentionField", inProps);
     const t = useTranslator(messages);
+    const announce = useAnnounce();
     const generated = useSafeId("uir-mention");
     const id = idProp ?? field?.id ?? generated;
     const listboxId = `${id}-listbox`;
@@ -247,9 +251,10 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
       if (node === null) return;
       node.focus({ preventScroll: true });
       node.setSelectionRange(from, to);
+      const doc = documentOf(node);
       const typed =
-        typeof document.execCommand === "function" &&
-        document.execCommand(next === "" ? "delete" : "insertText", false, next);
+        typeof doc.execCommand === "function" &&
+        doc.execCommand(next === "" ? "delete" : "insertText", false, next);
       if (!typed) {
         caretAfter.current = from + next.length;
         setValue(value.slice(0, from) + next + value.slice(to));
@@ -363,9 +368,23 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
     const helperId = hasHelper ? `${id}-helper` : field?.helperId;
     const popupName = t("mentionField.list");
 
+    const labelled = fieldLabel({
+      base: "uir-mention-field",
+      label,
+      floating: floatingLabel,
+      raised: value !== "",
+      inert: disabled || readOnly,
+      plain: variant !== "outline",
+      required,
+      htmlFor: id,
+      classNames,
+      slotProps,
+      t,
+    });
+
     return (
       <div
-        {...partProps("root", "uir-mention-field", classNames, slotProps, className)}
+        {...partProps("root", labelled.className, classNames, slotProps, className)}
         style={{ ...slotProps?.root?.style, ...style }}
         data-size={size}
         data-tone={tone}
@@ -374,25 +393,17 @@ export const MentionField = forwardRef<HTMLTextAreaElement, MentionFieldProps>(
         data-status={status}
         data-disabled={disabled ? "" : undefined}
         data-full-width={fullWidth ? "" : undefined}
+        {...labelled.root}
         data-highlight={highlight ? "" : undefined}
       >
-        {isRenderable(label) ? (
-          <label
-            {...partProps("label", "uir-mention-field__label", classNames, slotProps)}
-            htmlFor={id}
-          >
-            {label}
-            {required ? (
-              <>
-                <span aria-hidden="true" className="uir-mention-field__required">
-                  {" *"}
-                </span>
-                <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-              </>
-            ) : null}
-          </label>
-        ) : null}
-        <div {...partProps("control", "uir-mention-field__control", classNames, slotProps)}>
+        {labelled.above}
+        <div
+          {...partProps("control", "uir-mention-field__control", classNames, slotProps)}
+          {...labelled.control}
+        >
+          {labelled.inside}
+          {labelled.outline}
+
           <div
             className="uir-mention-field__area"
             style={

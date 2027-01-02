@@ -10,7 +10,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   composeRefs,
   glyph,
@@ -79,6 +79,7 @@ export const ImageViewer = forwardRef<HTMLDivElement, ImageViewerProps>(
       imageLoading = "lazy",
       maxVisible = Number.POSITIVE_INFINITY,
       actions = ACTIONS,
+      prerender = false,
       extraActions,
       loop = true,
       showStrip = true,
@@ -97,6 +98,7 @@ export const ImageViewer = forwardRef<HTMLDivElement, ImageViewerProps>(
       ...rest
     } = useDefaultProps("ImageViewer", inProps);
     const t = useTranslator(messages);
+    const announce = useAnnounce();
     const name = label ?? t("imageViewer.label");
 
     const [wanted, setOpen] = useControllableState<boolean>({
@@ -516,6 +518,18 @@ export const ImageViewer = forwardRef<HTMLDivElement, ImageViewerProps>(
               ) : null}
             </div>
           </Portal>
+        ) : null}
+        {prerender && !present ? (
+          <div hidden>
+            {images.map((one, at) =>
+              at < shown.length && !isRenderable(one.caption) ? null : (
+                <figure key={`${at}-${one.src}`}>
+                  <img loading="lazy" src={one.src} alt={one.alt} />
+                  {isRenderable(one.caption) ? <figcaption>{one.caption}</figcaption> : null}
+                </figure>
+              )
+            )}
+          </div>
         ) : null}
       </>
     );

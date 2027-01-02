@@ -15,6 +15,9 @@ put `UIReloadConfigProvider` at the root with `locale` and `messages` from `uire
 import "uireload/styles.css";
 ```
 
+For a page that uses a few components, `uireload/core.css` once and `uireload/components/<name>/styles.css` for each is
+smaller. Use one way or the other, not both. Where it goes in your framework is in [frameworks](guides/frameworks.md).
+
 Import from `uireload/components/<name>`, or everything from `uireload`. Icons are one per file:
 `import Add from "uireload/icons/Add"`. Every icon name is in [icons.md](icons.md).
 
@@ -49,7 +52,7 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
   `Splitter`, `Wizard`, `Timeline` and `Stepper` take an `options`, `items`, `steps`, `panels`
   or `rows` array, not child elements.
 - **Errors on fields:** set `invalid` and put the message in `helperText`. For a value that is not wrong, set
-  `status` to `warning`, `success` or `info`.
+  `status` to `warning`, `success` or `info`. Sliders have neither.
 - **Forms:** fields with a `name` submit with a native `<form>`, and go back to their default when it is reset.
 - **Toasts:** render `<Toaster />` once at the root, then call `toast("Saved")` from anywhere.
 - **Screen reader messages:** `announce("Copied")` when nothing on the page shows it.
@@ -65,7 +68,7 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
   `SideNav` in an `AppShell`, which makes it a drawer.
 - **Search engines:** they follow `<a href>` and read only what is in the HTML. Give navigation an `href`, `Pagination` a
   `getPageHref` and pictures an `alt`. Keep text that should be found out of `lazy` and `unmountOnExit`, and set `prerender` on
-  a `Dialog`, `Drawer` or `Popover` that holds it. `Breadcrumbs` adds structured data with `structuredData`. One `h1` on a page:
+  a `Dialog`, `Drawer`, `Popover` or `ImageViewer` that holds it. A chart puts its numbers in the HTML with `dataTable`. `Breadcrumbs` adds structured data with `structuredData`. One `h1` on a page:
   `PageHeader` makes it. See [search engines](guides/seo.md).
 - **Styling:** set `--uir-*` variables in CSS. Do not hardcode colors or override internal class names.
 
@@ -75,9 +78,11 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
 
 ## Guides
 
+- [Frameworks](guides/frameworks.md): Vite, Next.js, React Router, TanStack, Astro, Storybook and Tailwind
 - [Theming](guides/theming.md): every token, `createTheme`, dark and high-contrast schemes
 - [Customizing](guides/customizing.md): styling one part, app-wide default props, hooks
 - [Accessibility](guides/accessibility.md)
 - [Search engines](guides/seo.md): links, headings, closed content, structured data, pictures
 - [Right-to-left](guides/rtl.md)
 - [Translations](guides/i18n.md)
+- [Shadow DOM and iframes](guides/shadow-dom.md): styles and a `container` for a widget or a preview

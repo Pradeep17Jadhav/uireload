@@ -61,6 +61,7 @@ Tokens (read, never declared): `--uir-form-field-gap`, `--uir-label-color`,
 ## Accessibility
 
 - A `status` has an icon and a word as well as a colour: "Warning: Looks unusual". With no `helperText` the word is shown.
+- Text fields, lists and date fields take the colour of the `status` too. `Checkbox`, `RadioGroup`, `Switch`, `ColorPicker` and `FileUpload` only show a `status` of their own, and `Switch` its own `invalid`.
 - The label is a real `<label for>`, so clicking it focuses the control.
 - The description is wired by `aria-describedby`; a control's own `aria-describedby` wins.
 - "Required" is a visually hidden string from `base-messages.ts`; the asterisk is `aria-hidden`.

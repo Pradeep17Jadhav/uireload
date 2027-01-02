@@ -152,3 +152,19 @@ export const HoldBackSaving: Story = {
     );
   },
 };
+
+/** The label rests in the box until there is a value, beside fields that do the same. */
+export const FloatingLabel: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1.25rem", maxWidth: "20rem" }}>
+      <DateRangeField
+        {...args}
+        label="Period"
+        floatingLabel
+        fullWidth
+        defaultValue={{ start: "2026-03-09", end: "2026-04-14" }}
+      />
+      <DateRangeField {...args} label="Empty" floatingLabel fullWidth defaultValue={null} />
+    </div>
+  ),
+};

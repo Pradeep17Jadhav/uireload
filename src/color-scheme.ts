@@ -11,6 +11,8 @@ import { useCallback, useSyncExternalStore } from "react";
 
 import { COLOR_SCHEME_STORAGE_KEY, type ColorSchemeOptions } from "./color-scheme-script";
 import { usePrefersDark } from "./hooks";
+import { schemeRootOf } from "./internal/dom";
+import { useSurfaceContainer, type SurfaceContainer } from "./internal/surface";
 import { useIsomorphicLayoutEffect } from "./internal/use-media-query";
 import { COLOR_SCHEMES, SCHEME_ATTRIBUTE, type ColorScheme } from "./theme/tokens";
 
@@ -55,8 +57,10 @@ function write(key: string, preference: ColorSchemePreference): void {
   }
 }
 
-function apply(preference: ColorSchemePreference): void {
-  const root = document.documentElement;
+/** Sets the scheme where the app is. Nowhere while its `container` is not there yet: the page is not its own. */
+function apply(preference: ColorSchemePreference, container: SurfaceContainer | undefined): void {
+  if (container === null) return;
+  const root = schemeRootOf(container);
   if (preference === "system") root.removeAttribute(SCHEME_ATTRIBUTE);
   else root.setAttribute(SCHEME_ATTRIBUTE, preference);
 }
@@ -81,27 +85,31 @@ const serverPreference = (): ColorSchemePreference => "system";
  * ```
  *
  * Pair it with `colorSchemeScript()` in `<head>` so a saved choice is there at first paint.
+ *
+ * With a `container` on `UIReloadConfigProvider`, the choice goes on the host of its shadow root, or on the
+ * `<html>` of its iframe.
  */
 export function useColorScheme(options: ColorSchemeOptions = {}): UseColorSchemeResult {
   const key = options.storageKey ?? COLOR_SCHEME_STORAGE_KEY;
   const preference = useSyncExternalStore(subscribe, () => read(key), serverPreference);
   const prefersDark = usePrefersDark();
+  const container = useSurfaceContainer();
 
   /*
    * Reads the store rather than the rendered value: during hydration that is still `system`, and
    * applying it would strip the attribute the inline script has just set.
    */
   useIsomorphicLayoutEffect(() => {
-    apply(read(key));
-  }, [key, preference]);
+    apply(read(key), container());
+  }, [container, key, preference]);
 
   const setPreference = useCallback(
     (next: ColorSchemePreference) => {
       write(key, next);
-      apply(next);
+      apply(next, container());
       for (const listener of listeners) listener();
     },
-    [key]
+    [container, key]
   );
 
   return {

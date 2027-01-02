@@ -33,6 +33,7 @@ Lines, or filled areas, that show how values change.
 - `rightAxis` gives series with `axis: "right"` a scale of their own. Where the two lines cross then means nothing, so two charts under each other are often the better choice.
 - The colours are taken in turn, and stay with their series when another one is hidden. Use `tone` only for values that are good or bad.
 - Keep `labels` and `series` the same objects between renders, such as with `useMemo`, when there are thousands of values.
+- `dataTable` adds the numbers as a table, which everybody sees with `"visible"` and only screen readers and search engines get with `"hidden"`. `--uir-chart-table-height` makes a long one scroll.
 
 ## Examples
 
@@ -84,6 +85,12 @@ Without values.
 
 <Canvas of={LineChartStories.Empty} />
 
+### Numbers as table
+
+`dataTable` adds the numbers as a table. With `"hidden"` only screen readers and search engines get it.
+
+<Canvas of={LineChartStories.NumbersAsTable} />
+
 ### High contrast
 
 The high contrast scheme. Lines differ in their dashes too.
@@ -130,6 +137,7 @@ These classes are stable. Those that begin with `.uir-chart` are the same in all
 - `.uir-chart__tooltip-value`
 - `.uir-chart__tooltip-detail`
 - `.uir-chart__empty`
+- `.uir-chart__table`
 
 `classNames` has a key for each of these parts: `root`, `legend`, `legend-item`, `title`, `axis`, `plot`, `grid`, `line`, `area`, `dot`, `reference`, `crosshair`, `tooltip`, `empty`.
 
@@ -141,4 +149,4 @@ Set these on the component or any ancestor: `--uir-chart-1` to `--uir-chart-8`, 
 
 - The chart is one stop for `Tab`. It is a group named after `label` with a summary of the values, and each value that the arrow keys reach is read out.
 - In the high contrast scheme the lines differ in their dashes as well as in their colours.
-- Where every value has to be reachable at once, put a `Table` with the same values beside it.
+- `dataTable="hidden"` puts every number in the HTML as a table, for a screen reader to go through and for a search engine to find. `"visible"` shows it under the chart.

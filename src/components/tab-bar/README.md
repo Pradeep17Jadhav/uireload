@@ -17,6 +17,7 @@ choice — is recorded in `docs/references.md`, which is not published.
 | `defaultValue`      | `string`                                                   | first selectable | Uncontrolled, mount only.                                                                                                           |
 | `onValueChange`     | `(value: string) => void`                                  | —                |                                                                                                                                     |
 | `onReorder`         | `(order: string[]) => void`                                | —                | Lets the user reorder the tabs. Put `items` in the order it gives.                                                                  |
+| `dragHandle`        | `boolean`                                                  | `false`          | Adds a handle to each tab, so that a finger can drag it. Only with `onReorder`.                                                     |
 | `onClose`           | `((value: string) => void)`                                | —                | Adds a cross to each tab, for pages or files that people open and close. The Delete key does the same. Take the tab out of `items`. |
 | `actions`           | `ReactNode`                                                | —                | Something at the end of the row, such as a button that adds a tab.                                                                  |
 | `lazy`              | `boolean`                                                  | `false`          | Unmount the unselected panels.                                                                                                      |
@@ -170,6 +171,7 @@ With `onReorder`, `Alt` and an arrow key along the strip move the focused tab, a
 .uir-tab-bar__panel    role="tabpanel"; hidden when not selected
 .uir-tab-bar__icon
 .uir-tab-bar__close
+.uir-tab-bar__handle
 .uir-tab-bar__actions
 ```
 
@@ -208,8 +210,8 @@ the keyboard appears to be doing nothing.
 - **Overflow into a dropdown.** When a strip has more tabs than fit and scrolling is the wrong answer,
   that is a dropdown of tabs with its own keyboard contract. Recorded rather than half-built; the
   scroll container is what exists today.
-- **Reordering by touch.** A finger that moves over the strip scrolls it, so with `onReorder` tabs are dragged with a
-  mouse or a pen, and moved with a keyboard.
+- **Reordering by touch.** A finger that moves over the strip scrolls it, so a finger can
+  drag a tab only by the handle that `dragHandle` adds.
 - **A router integration.** `value` is a string; wiring it to a route is the consumer's.
 - **`aria-setsize` / `aria-posinset`.** Not stated, because every tab in this strip is present in the
   DOM. They matter only when some tabs are not — which is the overflow case above.

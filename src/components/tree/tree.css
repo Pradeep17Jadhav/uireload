@@ -190,6 +190,24 @@
 
   /* ---- Moving items ---------------------------------------------------- */
 
+  /* A finger here drags the row. Everywhere else it scrolls. */
+  .uir-tree__handle {
+    align-items: center;
+    block-size: max(var(--uir-space-20), var(--uir-touch-part));
+    color: var(--uir-text-muted);
+    cursor: grab;
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-sm);
+    inline-size: max(var(--uir-space-16), var(--uir-touch-part));
+    justify-content: center;
+    touch-action: none;
+  }
+
+  .uir-tree__row[data-selected] .uir-tree__handle {
+    color: inherit;
+  }
+
   .uir-tree__item[data-dragging] {
     cursor: grabbing;
   }

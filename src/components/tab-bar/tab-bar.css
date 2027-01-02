@@ -578,6 +578,27 @@
 
   /* ---- Moving tabs ---------------------------------------------------- */
 
+  /* A finger here drags the tab. Everywhere else it scrolls. */
+  .uir-tab-bar__handle {
+    align-items: center;
+    block-size: max(var(--uir-space-20), var(--uir-touch-part));
+    color: var(--uir-text-muted);
+    cursor: grab;
+    display: inline-flex;
+    flex: none;
+    font-size: var(--uir-icon-size-sm);
+    inline-size: max(var(--uir-space-16), var(--uir-touch-part));
+    justify-content: center;
+    margin-inline-start: calc(var(--uir-space-6) * -1);
+    touch-action: none;
+  }
+
+  .uir-tab-bar:is([data-variant="solid"], [data-variant="soft"])
+    .uir-tab-bar__tab[data-selected]
+    .uir-tab-bar__handle {
+    color: inherit;
+  }
+
   .uir-tab-bar__tab[data-dragging] {
     cursor: grabbing;
     opacity: var(--uir-opacity-50);

@@ -26,6 +26,7 @@ import {
   type Scale,
   isKnown,
 } from "./chart-scale";
+import { ChartTable } from "./chart-table";
 import type { CartesianChartProps, ChartNumberPlace, ChartSeries } from "./chart-types";
 import { cx } from "./classnames";
 import { linePath, runsOf, type Place } from "./line-path";
@@ -107,6 +108,7 @@ export function CartesianChart(props: CartesianProps) {
     renderDetail,
     legend = series.length > 1 ? "top" : "none",
     empty,
+    dataTable,
     locale: localeProp,
     messages,
     classNames,
@@ -583,6 +585,47 @@ export function CartesianChart(props: CartesianProps) {
     );
   })();
 
+  const none = t("calendarHeatmap.none");
+  /* Written once for the values, and not again for each move of the pointer. */
+  const numbersTable = useMemo(
+    () =>
+      dataTable && model.hasValues ? (
+        <ChartTable
+          show={dataTable}
+          label={label}
+          head={[labelTitle ?? "", ...series.map((item) => item.label)]}
+          rows={labels.map((entry, index) => [
+            writeLabel(entry, "value"),
+            ...series.map((item) => {
+              const value = item.values[index];
+              return isKnown(value)
+                ? write(value, "value", isHorizontal ? undefined : item.axis)
+                : none;
+            }),
+          ])}
+          classNames={classNames}
+        />
+      ) : null,
+    // `write` and `writeLabel` follow the formats and the model.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [
+      dataTable,
+      label,
+      labels,
+      series,
+      labelTitle,
+      isHorizontal,
+      formatValue,
+      formatLabel,
+      rightAxis,
+      model,
+      locale,
+      timeZone,
+      none,
+      classNames,
+    ]
+  );
+
   const values = (scale: Scale, side: "left" | "right"): AxisLabel[] =>
     scale.ticks.map((tick) => ({
       at: isHorizontal ? scale.at(tick) : 100 - scale.at(tick),
@@ -670,6 +713,7 @@ export function CartesianChart(props: CartesianProps) {
             })}
       </ChartFrame>
       {legend === "bottom" ? bar : null}
+      {numbersTable}
     </>
   );
 }

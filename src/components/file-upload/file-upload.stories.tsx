@@ -113,3 +113,8 @@ export const HighContrastRtl: Story = {
   args: { defaultValue: FILES },
   globals: { scheme: "high-contrast", direction: "rtl" },
 };
+
+/** `status` is for something that is not an error, with the reason in `helperText`. Each file has a status of its own too. */
+export const Status: Story = {
+  args: { status: "warning", helperText: "Files are deleted after 30 days" },
+};

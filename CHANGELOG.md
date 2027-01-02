@@ -7,6 +7,48 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.3.0] - 2027-01-02
+
+The library works inside a shadow root and an iframe, an app can load the styles of only the components it uses, and every field
+has the same options. Everything new is off until you ask for it, so there is nothing to do when you update.
+
+### Added
+
+- **Shadow DOM and iframes.** `container` on `UIReloadConfigProvider` says where dialogs, menus, lists, tooltips and messages open, and
+  the focus, keys and presses are followed there. `uireload/shadow.css` has the theme for a shadow root, and `createTheme().css(":host")`
+  writes your own. See [the guide](./docs/shadow-dom.md).
+- **Styles for single components.** `uireload/core.css` and `uireload/components/<name>/styles.css`, in any order. A page with one
+  `Button` loads about 7 kB in place of 86 kB. `uireload/styles.css` is still the simplest way.
+- **`npx uireload init`** tells the coding agents in your project where the documentation of the installed version is. `--dry` only
+  says what it would change, and `--check` is for CI. `npx uireload` lists the commands.
+- **Guides** for [Vite, Next.js, React Router, TanStack, Astro, Storybook and Tailwind](./docs/frameworks.md).
+- **`Kbd`:** a key or a shortcut in a text. `<Kbd keys="mod+k" />` shows ⌘ on a Mac and Ctrl elsewhere.
+- **`dataTable` on every chart** puts its numbers in the HTML as a table: `"hidden"` for screen readers and search engines, or
+  `"visible"` under the chart.
+- **`dragHandle` on `TabBar` and `Tree`,** to change the order with a finger. Anywhere else a finger still scrolls.
+- **`status`** on `Checkbox`, `RadioGroup`, `Switch`, `ColorPicker` and `FileUpload`, and `invalid` on `Switch`. In a `FormField` that has
+  one they look as they did, unless they get it themselves.
+- **`floatingLabel`** on `NumberField`, `SearchField`, `MentionField`, `MultiCombobox`, `TreeSelect`, `CascadeSelect` and `DateRangeField`.
+- **`presets`, `renderDay` and `showWeekNumbers`** on `DateTimeField`, as on `DateField`.
+- **`readOnly`, `fullWidth` and `slotProps`** on `ColorPicker`.
+- **`spacing` of `Grid` for each screen width,** `{ xs: 1, md: 3 }`, and the same for `rowSpacing` and `columnSpacing`.
+- **`prerender` on `ImageViewer`:** keeps the captions and pictures in the HTML while it is closed, so that they can be found.
+
+### Changed
+
+- The stylesheet for every component is about 86 kB compressed. It was 84 kB.
+
+### Fixed
+
+- `createTheme().css(":host")` wrote selectors that no browser understands.
+- In a right-to-left page, `ColorPicker` could show a code as `facc15#`.
+- **A read-only `Textbox` or `Combobox` with its label on the edge did not show that it has the focus.**
+- In a part of a page with another direction than the page, `Switch`, `Slider`, `Select`, `Pagination`, `Accordion`, `Stepper`, `ActionCard`,
+  `Link` and `Loader` followed the page.
+- **In Chrome and Edge 111 to 119, arrows and other signs did not turn around in a right-to-left page,** in `Breadcrumbs`, `Calendar`,
+  `SideNav`, `Tree`, `Tour`, `ProgressRing` and others.
+- `SearchField` called the Windows key "Meta" in the hint for its `shortcut`. It names all keys as `Kbd` does.
+
 ## [1.2.0] - 2027-01-02
 
 A review of every component, hook and icon for search engines. Nothing you use is removed or changes its look, so there is

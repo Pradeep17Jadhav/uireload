@@ -3,6 +3,7 @@
 import { forwardRef, useMemo } from "react";
 import {
   cssLength,
+  formatNumber,
   cx,
   isRenderable,
   useDefaultProps,
@@ -11,6 +12,7 @@ import {
   numberFormat,
 } from "../../internal";
 import { ChartTooltip, inkOf, useActive } from "../../internal/chart-frame";
+import { ChartTable } from "../../internal/chart-table";
 import type { PieChartProps } from "./pie-chart.types";
 
 /** Half of the box that the circle is drawn in. */
@@ -70,6 +72,7 @@ export const PieChart = forwardRef<HTMLDivElement, PieChartProps>(function PieCh
     formatValue,
     animate = true,
     empty,
+    dataTable,
     locale: localeProp,
     messages,
     className,
@@ -94,6 +97,7 @@ export const PieChart = forwardRef<HTMLDivElement, PieChartProps>(function PieCh
     return {
       key: item.id ?? `${index}`,
       name: item.label,
+      value,
       ink: inkOf(item, index),
       from,
       to: total === 0 ? 0 : sum / total,
@@ -201,6 +205,19 @@ export const PieChart = forwardRef<HTMLDivElement, PieChartProps>(function PieCh
               ))}
             </ul>
           )}
+          {dataTable ? (
+            <ChartTable
+              show={dataTable}
+              label={label}
+              head={["", t("chart.value"), t("chart.share")]}
+              rows={parts.map((part) => [
+                part.name,
+                formatValue === undefined ? formatNumber(part.value, locale) : part.text,
+                percent.format(part.share),
+              ])}
+              classNames={classNames}
+            />
+          ) : null}
         </>
       )}
     </div>

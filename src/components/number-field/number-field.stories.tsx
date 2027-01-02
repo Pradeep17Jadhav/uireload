@@ -127,3 +127,13 @@ export const HighContrastRtl: Story = {
   ...Controls,
   globals: { scheme: "high-contrast", direction: "rtl" },
 };
+
+/** The label rests in the box until there is a value, beside fields that do the same. */
+export const FloatingLabel: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1.25rem", maxWidth: "20rem" }}>
+      <NumberField {...args} label="Quantity" floatingLabel fullWidth defaultValue={2} />
+      <NumberField {...args} label="Empty" floatingLabel fullWidth defaultValue={null} />
+    </div>
+  ),
+};

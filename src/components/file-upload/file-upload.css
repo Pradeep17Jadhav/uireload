@@ -142,6 +142,17 @@
     border-color: var(--uir-danger);
   }
 
+  /* ---- Status ---- */
+
+  .uir-file-upload[data-status] .uir-file-upload__dropzone {
+    border-color: var(--_status);
+  }
+
+  .uir-file-upload[data-status] .uir-file-upload__helper {
+    color: var(--_status-text);
+    font-weight: var(--uir-control-font-weight);
+  }
+
   .uir-file-upload[data-dragging] .uir-file-upload__dropzone {
     background-color: var(--uir-file-upload-active, var(--uir-tone-soft));
     border-color: var(--uir-tone-border);

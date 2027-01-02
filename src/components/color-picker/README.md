@@ -24,30 +24,34 @@ Lets people choose a colour: on an area, from swatches, or by typing its hex cod
 
 ## Props
 
-| Prop            | Type                                 | Default            | Notes                                                                                                       |
-| --------------- | ------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `value`         | `string \| null`                     | —                  | The colour as `#rrggbb`, or `#rrggbbaa` with `alpha`, when you control it. `null` is none.                  |
-| `defaultValue`  | `string \| null`                     | `null`             | The colour it starts with.                                                                                  |
-| `onValueChange` | `((value: string \| null) => void)`  | —                  | Called with the new colour, also while a thumb is dragged: once in every `changeDelay`.                     |
-| `onValueCommit` | `((value: string \| null) => void)`  | —                  | Called once a drag, a key press or typing has settled on a colour. The place to save it.                    |
-| `changeDelay`   | `number`                             | `100`              | The least time between two calls of `onValueChange` during a drag, in milliseconds. `0` reports every step. |
-| `alpha`         | `boolean`                            | `false`            | Lets people choose how see-through the colour is.                                                           |
-| `swatches`      | `readonly (string \| ColorSwatch)[]` | —                  | Colours to choose from with one press.                                                                      |
-| `swatchesOnly`  | `boolean`                            | `false`            | Shows only the swatches, for a fixed set of colours.                                                        |
-| `inline`        | `boolean`                            | `false`            | Shows the panel in the page, without a field to open it.                                                    |
-| `clearable`     | `boolean`                            | `false`            | Adds a button that empties the field.                                                                       |
-| `label`         | `ReactNode`                          | —                  | The label above the field.                                                                                  |
-| `helperText`    | `ReactNode`                          | —                  | Help or an error under the field.                                                                           |
-| `placeholder`   | `string`                             | `"Choose a color"` | Text of the field when there is no colour.                                                                  |
-| `invalid`       | `boolean`                            | `false`            | Marks the field as wrong.                                                                                   |
-| `required`      | `boolean`                            | `false`            | Marks the field as required.                                                                                |
-| `disabled`      | `boolean`                            | `false`            | Stops changes.                                                                                              |
-| `size`          | `Size`                               | `"md"`             | Size of the field.                                                                                          |
-| `name`          | `string`                             | —                  | Name of the value in a form.                                                                                |
-| `form`          | `string`                             | —                  | Id of the form to send the value with, when the field is not inside it.                                     |
-| `messages`      | `Messages`                           | —                  | Replaces the built-in strings, for translation.                                                             |
+| Prop            | Type                                 | Default            | Notes                                                                                                             |
+| --------------- | ------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `value`         | `string \| null`                     | —                  | The colour as `#rrggbb`, or `#rrggbbaa` with `alpha`, when you control it. `null` is none.                        |
+| `defaultValue`  | `string \| null`                     | `null`             | The colour it starts with.                                                                                        |
+| `onValueChange` | `((value: string \| null) => void)`  | —                  | Called with the new colour, also while a thumb is dragged: once in every `changeDelay`.                           |
+| `onValueCommit` | `((value: string \| null) => void)`  | —                  | Called once a drag, a key press or typing has settled on a colour. The place to save it.                          |
+| `changeDelay`   | `number`                             | `100`              | The least time between two calls of `onValueChange` during a drag, in milliseconds. `0` reports every step.       |
+| `alpha`         | `boolean`                            | `false`            | Lets people choose how see-through the colour is.                                                                 |
+| `swatches`      | `readonly (string \| ColorSwatch)[]` | —                  | Colours to choose from with one press.                                                                            |
+| `swatchesOnly`  | `boolean`                            | `false`            | Shows only the swatches, for a fixed set of colours.                                                              |
+| `inline`        | `boolean`                            | `false`            | Shows the panel in the page, without a field to open it.                                                          |
+| `clearable`     | `boolean`                            | `false`            | Adds a button that empties the field.                                                                             |
+| `label`         | `ReactNode`                          | —                  | The label above the field.                                                                                        |
+| `helperText`    | `ReactNode`                          | —                  | Help or an error under the field.                                                                                 |
+| `placeholder`   | `string`                             | `"Choose a color"` | Text of the field when there is no colour.                                                                        |
+| `invalid`       | `boolean`                            | `false`            | Marks the field as wrong.                                                                                         |
+| `status`        | `"warning" \| "success" \| "info"`   | —                  | Something to say about the colour that is not an error. Put the reason in `helperText`. `invalid` goes before it. |
+| `required`      | `boolean`                            | `false`            | Marks the field as required.                                                                                      |
+| `disabled`      | `boolean`                            | `false`            | Stops changes.                                                                                                    |
+| `readOnly`      | `boolean`                            | `false`            | Shows the colour, and does not let it be changed. It is still sent with a form.                                   |
+| `size`          | `Size`                               | `"md"`             | Size of the field.                                                                                                |
+| `fullWidth`     | `boolean`                            | `false`            | Takes the width of what it is in.                                                                                 |
+| `name`          | `string`                             | —                  | Name of the value in a form.                                                                                      |
+| `form`          | `string`                             | —                  | Id of the form to send the value with, when the field is not inside it.                                           |
+| `messages`      | `Messages`                           | —                  | Replaces the built-in strings, for translation.                                                                   |
+| `slotProps`     | `PartSlotProps<ColorPickerPart>`     | —                  | Native attributes per inner part.                                                                                 |
 
-`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part.
+`className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
 
 ## Design notes
 
@@ -59,7 +63,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-color-picker              data-size, data-inline, data-alpha, data-invalid, data-disabled
+.uir-color-picker              data-size, data-inline, data-alpha, data-invalid, data-status, data-disabled, data-readonly, data-full-width
 .uir-color-picker__label
 .uir-color-picker__required
 .uir-color-picker__trigger

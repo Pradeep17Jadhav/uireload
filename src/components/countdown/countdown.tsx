@@ -1,7 +1,7 @@
 /** Countdown: the time left until a moment, or passed since one. */
 
 import { forwardRef, Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import { useCountdown } from "../../hooks";
 import {
   isRenderable,
@@ -87,6 +87,7 @@ export const Countdown = forwardRef<HTMLDivElement, CountdownProps>(
     } = useDefaultProps("Countdown", inProps);
     const locale = useLocale(localeProp);
     const t = useTranslator(messages, localeProp);
+    const announce = useAnnounce();
     const id = useSafeId("uir-countdown");
 
     const { time, finished } = useCountdown({

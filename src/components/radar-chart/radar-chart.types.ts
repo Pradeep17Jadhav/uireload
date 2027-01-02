@@ -22,7 +22,8 @@ export type RadarChartPart =
   | "line"
   | "dot"
   | "tooltip"
-  | "empty";
+  | "empty"
+  | "table";
 
 export interface RadarChartOwnProps extends ChartBaseProps, ChartLegendProps {
   /** What is scored, from the top and clockwise. Three or more, and best no more than eight. */

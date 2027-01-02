@@ -1391,6 +1391,12 @@ describe("colour schemes", () => {
 });
 
 describe("the 12 components added in 0.6.0", () => {
+  it("Kbd", async () => {
+    const { Kbd } = await import("uireload/components/kbd");
+    const { container } = render(<Kbd keys="mod+enter" />);
+    await expectNoViolations(container);
+  });
+
   it("Badge", async () => {
     const { Badge } = await import("uireload/components/badge");
     const { container } = render(

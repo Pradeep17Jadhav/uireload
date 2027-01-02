@@ -4,10 +4,14 @@
     --_font-size: var(--uir-font-size-sm);
     --_row: var(--uir-space-8);
 
-    color: var(--uir-text);
     font-family: var(--uir-font-family);
     font-size: var(--_font-size);
     line-height: var(--uir-line-height-snug);
+  }
+
+  /* In a dialog the text has the colour of the dialog. */
+  .uir-command-palette[data-display="inline"] {
+    color: var(--uir-text);
   }
 
   .uir-command-palette[data-size="sm"] {
@@ -41,7 +45,13 @@
     inset-block-start: var(--uir-command-palette-top, 12dvh);
     margin-block-start: 0;
     max-block-size: 76dvh;
-    max-inline-size: var(--uir-command-palette-width, var(--uir-size-3xl));
+  }
+
+  /* A narrower dialog takes the whole width. */
+  @media (width > 30rem) {
+    .uir-command-palette.uir-dialog {
+      max-inline-size: var(--uir-command-palette-width, var(--uir-size-3xl));
+    }
   }
 
   .uir-command-palette.uir-dialog[data-size="sm"] {

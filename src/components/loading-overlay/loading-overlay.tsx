@@ -1,7 +1,8 @@
 /** LoadingOverlay: covers a part of the page, or all of it, while something loads. */
 
 import { forwardRef, useEffect, useRef, useState, type ReactNode } from "react";
-import { announce } from "../../announce";
+import { activeElementOf, isFocusLost, isFocusable } from "../../internal/dom";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   composeRefs,
   isRenderable,
@@ -111,6 +112,7 @@ export const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
       ...rest
     } = useDefaultProps("LoadingOverlay", inProps);
     const t = useTranslator(messages);
+    const announce = useAnnounce();
     const shown = useSteady(loading, delay, minDuration);
     const root = useRef<HTMLDivElement | null>(null);
     const [cover, attachCover] = useNodeRef<HTMLDivElement>();
@@ -120,22 +122,18 @@ export const LoadingOverlay = forwardRef<HTMLDivElement, LoadingOverlayProps>(
     const words = typeof label === "string" ? label : t("common.loading");
     useEffect(() => {
       if (shown) announce(words);
-    }, [shown, words]);
+    }, [announce, shown, words]);
 
     /* The focus is lost when its element is covered. It goes back there, unless it went on meanwhile. */
     useEffect(() => {
       const node = content.current;
       if (!shown || node === null || fullPage) return;
-      const had = node.contains(document.activeElement) ? document.activeElement : null;
+      const active = activeElementOf(node);
+      const had = node.contains(active) ? active : null;
       node.inert = true;
       return () => {
         node.inert = false;
-        const now = document.activeElement;
-        if (
-          had instanceof HTMLElement &&
-          had.isConnected &&
-          (now === null || now === document.body)
-        ) {
+        if (isFocusable(had) && had.isConnected && isFocusLost(node)) {
           had.focus({ preventScroll: true });
         }
       };

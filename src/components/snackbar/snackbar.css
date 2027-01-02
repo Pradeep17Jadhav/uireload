@@ -284,7 +284,7 @@
       color: CanvasText;
     }
 
-    .uir-snackbar__close:focus-visible {
+    .uir-snackbar__close.uir-button:focus-visible {
       outline-color: Highlight;
     }
   }

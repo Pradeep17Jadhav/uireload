@@ -10,6 +10,8 @@
  * CommonJS entry points still share one stack.
  */
 
+import { containsNode } from "./dom";
+
 export interface Layer {
   /** The surface's node, read when it is needed because it mounts after the layer opens. */
   node: () => Element | null;
@@ -65,7 +67,7 @@ export function ownsEscape(layer: Layer, target: EventTarget | null): boolean {
 
 /** Whether something that happened at `target` happened in a layer above. */
 export function isInLayerAbove(layer: Layer, target: Node): boolean {
-  return layersAbove(layer).some((above) => above.modal || above.node()?.contains(target) === true);
+  return layersAbove(layer).some((above) => above.modal || containsNode(above.node(), target));
 }
 
 /** The surface of the topmost modal layer, which is all of the page that is in use while it is open. */

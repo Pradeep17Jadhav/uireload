@@ -87,3 +87,19 @@ export const DarkRtl: Story = {
   args: { defaultValue: "@Asha Rao " },
   globals: { scheme: "dark", direction: "rtl" },
 };
+
+/** The label rests in the box until there is a value, beside fields that do the same. */
+export const FloatingLabel: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1.25rem", maxWidth: "20rem" }}>
+      <MentionField
+        {...args}
+        label="Comment"
+        floatingLabel
+        fullWidth
+        defaultValue="Thanks for the report"
+      />
+      <MentionField {...args} label="Empty" floatingLabel fullWidth />
+    </div>
+  ),
+};

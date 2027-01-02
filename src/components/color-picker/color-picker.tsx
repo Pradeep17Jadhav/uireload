@@ -2,9 +2,10 @@
 
 import { forwardRef, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import {
-  cx,
   glyph,
   isRenderable,
+  partProps,
+  withStatus,
   useTranslator,
   useControllableState,
   useDefaultProps,
@@ -55,15 +56,20 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       helperText,
       placeholder,
       invalid: invalidProp,
+      status: statusProp,
       required: requiredProp,
       disabled: disabledProp,
+      readOnly = false,
+      fullWidth = false,
       size = "md",
       name,
       form,
       messages,
       id: idProp,
       className,
+      style,
       classNames,
+      slotProps,
       "aria-label": ariaLabel,
       "aria-labelledby": ariaLabelledBy,
       "aria-describedby": ariaDescribedBy,
@@ -77,7 +83,9 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     const disabled = disabledProp ?? field?.disabled ?? false;
     const invalid = invalidProp ?? field?.invalid ?? false;
     const hasLabel = isRenderable(label);
-    const hasHelper = isRenderable(helperText);
+    const helper = withStatus(invalid ? undefined : statusProp, helperText, t);
+    const hasHelper = isRenderable(helper);
+    const locked = disabled || readOnly;
 
     const clean = (text: string | null | undefined): string | null | undefined =>
       text === undefined || text === null ? text : normalizeHex(text, true);
@@ -160,24 +168,31 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         swatchesOnly={swatchesOnly}
         clearable={clearable}
         disabled={disabled}
+        readOnly={readOnly}
         onPick={pick}
         onSettle={settle}
         classNames={classNames}
+        slotProps={slotProps}
         t={t}
       />
     );
-    const showPopup = open && !disabled;
+    const showPopup = open && !locked;
 
     return (
       <div
+        {...partProps("root", "uir-color-picker", classNames, slotProps, className)}
         {...rest}
+        style={{ ...slotProps?.root?.style, ...style }}
         ref={composeRefs(rootRef, ref)}
-        className={cx("uir-color-picker", classNames?.root, className)}
         data-size={size}
         data-inline={inline ? "" : undefined}
         data-alpha={alpha ? "" : undefined}
         data-invalid={invalid ? "" : undefined}
+        /* Not from the `FormField` around it, which shows its own. */
+        data-status={invalid ? undefined : statusProp}
         data-disabled={disabled ? "" : undefined}
+        data-readonly={readOnly ? "" : undefined}
+        data-full-width={fullWidth ? "" : undefined}
         {...(inline
           ? {
               id: idProp,
@@ -190,9 +205,9 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       >
         {hasLabel ? (
           <label
+            {...partProps("label", "uir-color-picker__label", classNames, slotProps)}
             id={labelId}
             htmlFor={inline ? undefined : id}
-            className={cx("uir-color-picker__label", classNames?.label)}
           >
             {label}
             {required ? (
@@ -209,6 +224,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           panel
         ) : (
           <button
+            {...partProps("trigger", "uir-color-picker__trigger", classNames, slotProps)}
             ref={triggerRef}
             id={id}
             type="button"
@@ -218,17 +234,21 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             aria-label={ariaLabel === undefined ? undefined : `${ariaLabel} ${shown ?? ""}`.trim()}
             aria-labelledby={labelledBy === undefined ? undefined : `${labelledBy} ${valueId}`}
             aria-describedby={describedBy}
-            className={cx("uir-color-picker__trigger", classNames?.trigger)}
-            onClick={() => setOpen(!open)}
+            aria-disabled={readOnly || undefined}
+            onClick={() => setOpen(!open && !locked)}
           >
             <span
-              className={cx("uir-color-picker__preview", classNames?.preview)}
-              style={shown === null ? undefined : ({ "--_color": shown } as CSSProperties)}
+              {...partProps("preview", "uir-color-picker__preview", classNames, slotProps)}
+              style={
+                shown === null
+                  ? slotProps?.preview?.style
+                  : ({ ...slotProps?.preview?.style, "--_color": shown } as CSSProperties)
+              }
               data-empty={shown === null ? "" : undefined}
             />
             <span
+              {...partProps("value", "uir-color-picker__value", classNames, slotProps)}
               id={valueId}
-              className={cx("uir-color-picker__value", classNames?.value)}
               data-empty={shown === null ? "" : undefined}
             >
               {shown ?? placeholder ?? t("colorPicker.placeholder")}
@@ -237,8 +257,11 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           </button>
         )}
         {hasHelper ? (
-          <div id={`${id}-helper`} className={cx("uir-color-picker__helper", classNames?.helper)}>
-            {helperText}
+          <div
+            {...partProps("helper", "uir-color-picker__helper", classNames, slotProps)}
+            id={`${id}-helper`}
+          >
+            {helper}
           </div>
         ) : null}
         {name === undefined ? null : (
@@ -246,6 +269,7 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
         )}
         {inline ? null : (
           <Popover
+            {...partProps("popup", "uir-color-picker__popup", classNames, slotProps)}
             ref={enterPanel}
             open={showPopup}
             onOpenChange={setOpen}
@@ -253,7 +277,6 @@ export const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             align="start"
             offset={4}
             label={t("colorPicker.panel")}
-            className={cx("uir-color-picker__popup", classNames?.popup)}
             onBlur={(event) => {
               /* Tabbing out of the panel is leaving it. */
               const next = event.relatedTarget;

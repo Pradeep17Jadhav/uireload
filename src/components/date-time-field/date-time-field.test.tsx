@@ -196,4 +196,67 @@ describe("DateTimeField: clearing", () => {
     rerender(<DateTimeField label="When" clearable readOnly value="2026-03-15T14:30" />);
     expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
   });
+
+  it("offers quick choices, and closes on one", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <DateTimeField
+        label="When"
+        defaultValue="2026-03-15T09:00"
+        defaultTime="08:00"
+        max="2026-03-31"
+        onValueChange={onValueChange}
+        presets={[
+          { label: "Launch", value: "2026-03-20T12:30" },
+          { label: "Next morning", value: () => "2026-03-16" },
+          { label: "Too late", value: "2026-04-01T09:00" },
+          { label: "Now set", value: "2026-03-15T09:00" },
+        ]}
+      />
+    );
+    const dialog = await open();
+    expect(within(dialog).getByRole("button", { name: "Too late" })).toBeDisabled();
+    expect(within(dialog).getByRole("button", { name: "Now set" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+    // A day without a time gets the default one.
+    await userEvent.click(within(dialog).getByRole("button", { name: "Next morning" }));
+    expect(onValueChange).toHaveBeenLastCalledWith("2026-03-16T08:00");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("works a quick choice out again when it is pressed, and takes a class for it", async () => {
+    const onValueChange = vi.fn();
+    let hour = 10;
+    render(
+      <DateTimeField
+        label="When"
+        onValueChange={onValueChange}
+        presets={[{ label: "Soon", value: () => `2026-03-15T${hour}:00` }]}
+        classNames={{ preset: "choice" }}
+        slotProps={{ preset: { title: "Quick" } }}
+      />
+    );
+    const choice = within(await open()).getByRole("button", { name: "Soon" });
+    expect(choice).toHaveClass("uir-date-time-field__preset", "choice");
+    expect(choice).toHaveAttribute("title", "Quick");
+    hour = 11;
+    await userEvent.click(choice);
+    expect(onValueChange).toHaveBeenLastCalledWith("2026-03-15T11:00");
+  });
+
+  it("numbers the weeks, and draws under a day", async () => {
+    render(
+      <DateTimeField
+        label="When"
+        defaultValue="2026-03-15T09:00"
+        showWeekNumbers
+        renderDay={(day) => (day === "2026-03-16" ? "€9" : null)}
+      />
+    );
+    const dialog = await open();
+    expect(within(dialog).getByText("€9")).toBeInTheDocument();
+    expect(dialog.querySelector("[data-week-numbers]")).not.toBeNull();
+  });
 });

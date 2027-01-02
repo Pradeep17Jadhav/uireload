@@ -24,7 +24,7 @@ import {
   useSafeId,
   useTranslator,
 } from "../../internal";
-import { announce } from "../../announce";
+import { useAnnounce } from "../../internal/use-announce";
 import { Button } from "../button";
 import { CheckList } from "../check-list";
 import { IconButton } from "../icon-button";
@@ -94,6 +94,7 @@ export const PasswordField = forwardRef<TextboxElement, PasswordFieldProps>(
       ...rest
     } = useDefaultProps("PasswordField", inProps);
     const t = useTranslator(messages);
+    const announce = useAnnounce();
     const id = useSafeId("uir-password");
 
     const [value, setValue, resetValue] = useControllableState<string>({

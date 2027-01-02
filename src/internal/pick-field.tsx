@@ -17,6 +17,7 @@ import {
   type Ref,
   type RefObject,
 } from "react";
+import { activeElementOf, isFocusLost } from "./dom";
 import type { FieldStatus, Size, Tone } from "../foundations";
 import type { PartClassNames, PartSlotProps } from "../types";
 import { cx } from "./classnames";
@@ -24,6 +25,7 @@ import { composeHandlers } from "./compose-handlers";
 import { composeRefs } from "./compose-refs";
 import { withStatus } from "./field-status";
 import { useFieldContext, useSafeId } from "./field";
+import { fieldLabel } from "./field-label";
 import { getTabbableElements } from "./focus";
 import { glyph } from "./glyphs";
 import { isRenderable } from "./renderable";
@@ -71,6 +73,13 @@ export interface PickChip {
 export interface PickFieldOwnProps<Part extends string> {
   /** Shown above the field, and names it. */
   label?: ReactNode | undefined;
+  /**
+   * Puts the label inside the box, where a placeholder would be, and moves it up onto the edge once there
+   * is a value or the field is in use. As `Textbox` does with `variant="outline"`.
+   *
+   * @default false
+   */
+  floatingLabel?: boolean | undefined;
   /** Shown below the field. */
   helperText?: ReactNode | undefined;
   /** Shown while nothing is chosen. */
@@ -163,6 +172,7 @@ export function PickField({
   base,
   t,
   label,
+  floatingLabel = false,
   helperText,
   placeholder,
   invalid: invalidProp,
@@ -253,8 +263,7 @@ export function PickField({
   /* Focus that is in what closes goes back to the field. Anywhere else it was put there. */
   const wasOpen = useRef(open);
   useEffect(() => {
-    const now = document.activeElement;
-    if (wasOpen.current && !open && (now === null || now === document.body)) {
+    if (wasOpen.current && !open && isFocusLost(trigger.current)) {
       trigger.current?.focus({ preventScroll: true });
     }
     wasOpen.current = open;
@@ -293,16 +302,31 @@ export function PickField({
   const handleTab = (event: KeyboardEvent<HTMLDivElement>): void => {
     if (event.key !== "Tab" || event.defaultPrevented) return;
     const stops = getTabbableElements(event.currentTarget);
-    const at = stops.indexOf(document.activeElement as HTMLElement);
+    const at = stops.indexOf(activeElementOf(event.currentTarget) as HTMLElement);
     if (event.shiftKey ? at > 0 : at !== -1 && at < stops.length - 1) return;
     if (event.shiftKey) event.preventDefault();
     trigger.current?.focus({ preventScroll: true });
     onOpenChange(false);
   };
 
+  const labelled = fieldLabel({
+    base,
+    label,
+    floating: floatingLabel,
+    raised: open || !isEmpty || isRenderable(startAdornment),
+    inert: disabled || readOnly,
+    plain: variant !== "outline",
+    required,
+    id: labelId,
+    htmlFor: id,
+    classNames,
+    slotProps,
+    t,
+  });
+
   return (
     <div
-      {...partProps("root", base, classNames, slotProps, className)}
+      {...partProps("root", labelled.className, classNames, slotProps, className)}
       style={{ ...slotProps?.root?.style, ...style }}
       data-size={size}
       data-tone={tone}
@@ -312,26 +336,17 @@ export function PickField({
       data-status={status}
       data-disabled={disabled ? "" : undefined}
       data-full-width={fullWidth ? "" : undefined}
+      {...labelled.root}
       data-multiple={chips === undefined ? undefined : ""}
     >
-      {hasLabel ? (
-        <label
-          {...partProps("label", `${base}__label`, classNames, slotProps)}
-          id={labelId}
-          htmlFor={id}
-        >
-          {label}
-          {required ? (
-            <>
-              <span aria-hidden="true" className={`${base}__required`}>
-                {" *"}
-              </span>
-              <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>
-            </>
-          ) : null}
-        </label>
-      ) : null}
-      <div {...partProps("control", `${base}__control`, classNames, slotProps)} ref={control}>
+      {labelled.above}
+      <div
+        {...partProps("control", `${base}__control`, classNames, slotProps)}
+        ref={control}
+        {...labelled.control}
+      >
+        {labelled.inside}
+        {labelled.outline}
         {/* A button cannot be `required`. This one can: the browser stops the form and shows its message here. */}
         {required && !disabled && isEmpty ? (
           <input

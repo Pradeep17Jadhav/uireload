@@ -40,6 +40,7 @@ A dropdown in steps, where each choice opens the options of the next: country, s
 | `showLevels`        | `boolean`                                                                             | `false`     | Shows the names of the steps above the columns.                                                      |
 | `messages`          | `Messages`                                                                            | —           | Replaces the built-in strings, for translation.                                                      |
 | `label`             | `ReactNode`                                                                           | —           | Shown above the field, and names it.                                                                 |
+| `floatingLabel`     | `boolean`                                                                             | `false`     | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                  |
 | `helperText`        | `ReactNode`                                                                           | —           | Shown below the field.                                                                               |
 | `placeholder`       | `string`                                                                              | —           | Shown while nothing is chosen.                                                                       |
 | `invalid`           | `boolean`                                                                             | —           | Marks the value as wrong. Say why in the helper text.                                                |
@@ -76,7 +77,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-cascade-select                 data-disabled, data-full-width, data-invalid, data-multiple, data-open, data-size, data-status, data-tone, data-variant
+.uir-cascade-select                 data-disabled, data-floating-label, data-full-width, data-invalid, data-multiple, data-open, data-size, data-status, data-tone, data-variant
 .uir-cascade-select__label
 .uir-cascade-select__required
 .uir-cascade-select__control
@@ -107,6 +108,10 @@ Provenance is in `docs/references.md`.
 ```
 
 Variables (read, never declared): `--uir-cascade-select-active`, `--uir-cascade-select-border`, `--uir-cascade-select-border-hover`, `--uir-cascade-select-column`, `--uir-cascade-select-fill`, `--uir-cascade-select-max-height`, `--uir-cascade-select-radius`, `--uir-cascade-select-ring`, `--uir-cascade-select-selected`.
+
+With `floatingLabel`, the outline and the focus ring are drawn by `FloatingNotch` (`src/internal`), which cuts a gap for
+the label, so nothing has to be painted behind it. The same variables colour them. The control then carries
+`data-floating-notch`, `data-notch-raised` and `data-notch-inert`, and `data-notch-plain` with `variant="soft"`.
 
 ## Keyboard
 

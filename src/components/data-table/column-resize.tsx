@@ -8,6 +8,7 @@ import {
   type PointerEvent,
   type ReactElement,
 } from "react";
+import { isFocusable, windowOf } from "../../internal/dom";
 import { holdPointer, readDirection, type Translate, hasModifier } from "../../internal";
 
 /** Narrowest a column gets when it does not say so itself, in pixels. */
@@ -17,8 +18,7 @@ const BIG_STEP = 50;
 
 const headingsOf = (cell: HTMLElement): HTMLElement[] =>
   [...(cell.parentElement?.children ?? [])].filter(
-    (other): other is HTMLElement =>
-      other instanceof HTMLElement && other.dataset["uirValue"] !== undefined
+    (other): other is HTMLElement => isFocusable(other) && other.dataset["uirValue"] !== undefined
   );
 
 /** The width of every column on show. All of them are held, or the others would move as one is changed. */
@@ -99,20 +99,21 @@ export function ResizeHandle({
       cell.style.inlineSize = `${next}px`;
       if (table !== null) table.style.minInlineSize = `${sum}px`;
     };
+    const view = windowOf(handle);
     const move = (moved: globalThis.PointerEvent): void => {
       next = Math.max(narrowest, Math.round(first + (moved.clientX - from) * turn));
       draw();
     };
     const end = (): void => {
       delete handle.dataset["active"];
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", end);
-      window.removeEventListener("pointercancel", end);
+      view.removeEventListener("pointermove", move);
+      view.removeEventListener("pointerup", end);
+      view.removeEventListener("pointercancel", end);
       if (next !== first) onResize({ ...start, [id]: next });
     };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", end);
-    window.addEventListener("pointercancel", end);
+    view.addEventListener("pointermove", move);
+    view.addEventListener("pointerup", end);
+    view.addEventListener("pointercancel", end);
   };
 
   const fit = (node: HTMLElement): void => {

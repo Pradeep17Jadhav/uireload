@@ -54,6 +54,7 @@ Choose files, drop them or paste them, and follow each one until it is uploaded.
 | `previews`      | `boolean`                                                                                    | `true`       | Shows small pictures of image files.                                                                                                                                                                                                                           |
 | `itemActions`   | `((item: FileUploadItem) => ReactNode)`                                                      | —            | Extra controls for a file, such as a download button.                                                                                                                                                                                                          |
 | `invalid`       | `boolean`                                                                                    | `false`      | Marks the field as having a problem.                                                                                                                                                                                                                           |
+| `status`        | `"warning" \| "success" \| "info"`                                                           | —            | Something to say about the files that is not an error. Put the reason in `helperText`. `invalid` goes before it. Each file has a `status` of its own too, for its upload.                                                                                      |
 | `tone`          | `Tone`                                                                                       | `"primary"`  | Colour while files are dragged over, and of the progress bar.                                                                                                                                                                                                  |
 | `size`          | `Size`                                                                                       | `"md"`       | Size of the drop area or the button.                                                                                                                                                                                                                           |
 | `locale`        | `string`                                                                                     | —            | Locale for file sizes. The browser's by default.                                                                                                                                                                                                               |
@@ -72,7 +73,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-file-upload            data-variant, data-size, data-tone, data-dragging, data-invalid, data-disabled
+.uir-file-upload            data-variant, data-size, data-tone, data-dragging, data-invalid, data-status, data-disabled
 .uir-file-upload__label
 .uir-file-upload__required
 .uir-file-upload__dropzone

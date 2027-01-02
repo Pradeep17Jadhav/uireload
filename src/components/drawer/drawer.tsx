@@ -10,6 +10,7 @@
  */
 
 import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { activeElementOf, containsNode, focusedElement, isFocusLost } from "../../internal/dom";
 import {
   composeRefs,
   cx,
@@ -132,14 +133,12 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
   restoreFocusRef.current = restoreFocus;
   useEffect(() => {
     if (panel === null || !movesFocus) return;
-    const doc = panel.ownerDocument;
-    const previous = doc.activeElement as HTMLElement | null;
-    if (!panel.contains(previous)) (firstRef?.current ?? panel).focus({ preventScroll: true });
+    const previous = focusedElement(panel.ownerDocument) as HTMLElement | null;
+    if (!containsNode(panel, previous)) (firstRef?.current ?? panel).focus({ preventScroll: true });
 
     return () => {
       if (!restoreFocusRef.current) return;
-      const current = doc.activeElement;
-      if (current !== null && current !== doc.body && !panel.contains(current)) return;
+      if (!isFocusLost(panel) && !panel.contains(activeElementOf(panel))) return;
       previous?.focus?.({ preventScroll: true });
     };
   }, [firstRef, movesFocus, panel]);

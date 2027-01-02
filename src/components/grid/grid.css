@@ -41,6 +41,15 @@
     );
   }
 
+  .uir-grid[data-spacing="responsive"] {
+    column-gap: var(--uir-grid-column-gap-xs, 0px);
+    row-gap: var(--uir-grid-row-gap-xs, 0px);
+  }
+
+  .uir-grid[data-parent-spacing="responsive"] {
+    --uir-grid-parent-gap: var(--uir-grid-parent-gap-xs, 0px);
+  }
+
   .uir-grid[data-xs="span"] {
     --uir-grid-span: var(--uir-grid-xs, 12);
     flex: 0 0 auto;
@@ -61,6 +70,15 @@
   }
 
   @media (width >= 600px) {
+    .uir-grid[data-spacing="responsive"] {
+      column-gap: var(--uir-grid-column-gap-sm, 0px);
+      row-gap: var(--uir-grid-row-gap-sm, 0px);
+    }
+
+    .uir-grid[data-parent-spacing="responsive"] {
+      --uir-grid-parent-gap: var(--uir-grid-parent-gap-sm, 0px);
+    }
+
     .uir-grid[data-sm="span"] {
       --uir-grid-span: var(--uir-grid-sm, 12);
       flex: 0 0 auto;
@@ -82,6 +100,15 @@
   }
 
   @media (width >= 900px) {
+    .uir-grid[data-spacing="responsive"] {
+      column-gap: var(--uir-grid-column-gap-md, 0px);
+      row-gap: var(--uir-grid-row-gap-md, 0px);
+    }
+
+    .uir-grid[data-parent-spacing="responsive"] {
+      --uir-grid-parent-gap: var(--uir-grid-parent-gap-md, 0px);
+    }
+
     .uir-grid[data-md="span"] {
       --uir-grid-span: var(--uir-grid-md, 12);
       flex: 0 0 auto;
@@ -103,6 +130,15 @@
   }
 
   @media (width >= 1200px) {
+    .uir-grid[data-spacing="responsive"] {
+      column-gap: var(--uir-grid-column-gap-lg, 0px);
+      row-gap: var(--uir-grid-row-gap-lg, 0px);
+    }
+
+    .uir-grid[data-parent-spacing="responsive"] {
+      --uir-grid-parent-gap: var(--uir-grid-parent-gap-lg, 0px);
+    }
+
     .uir-grid[data-lg="span"] {
       --uir-grid-span: var(--uir-grid-lg, 12);
       flex: 0 0 auto;
@@ -124,6 +160,15 @@
   }
 
   @media (width >= 1536px) {
+    .uir-grid[data-spacing="responsive"] {
+      column-gap: var(--uir-grid-column-gap-xl, 0px);
+      row-gap: var(--uir-grid-row-gap-xl, 0px);
+    }
+
+    .uir-grid[data-parent-spacing="responsive"] {
+      --uir-grid-parent-gap: var(--uir-grid-parent-gap-xl, 0px);
+    }
+
     .uir-grid[data-xl="span"] {
       --uir-grid-span: var(--uir-grid-xl, 12);
       flex: 0 0 auto;

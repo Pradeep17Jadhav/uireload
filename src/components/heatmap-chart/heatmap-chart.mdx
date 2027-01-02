@@ -32,6 +32,7 @@ A grid of squares coloured by their values, to find the busy and the quiet place
 - `showValues` writes the values in the squares. The colours are lighter then, so that the text can be read.
 - Where the names of the columns do not all fit, some are left out.
 - For a value per day, use `CalendarHeatmap`.
+- `dataTable` adds the numbers as a table, which everybody sees with `"visible"` and only screen readers and search engines get with `"hidden"`. `--uir-chart-table-height` makes a long one scroll.
 
 ## Examples
 
@@ -58,6 +59,12 @@ The stronger the colour, the larger the value. The arrow keys go from square to 
 Without values.
 
 <Canvas of={HeatmapChartStories.Empty} />
+
+### Numbers as table
+
+`dataTable` adds the numbers as a table. With `"hidden"` only screen readers and search engines get it.
+
+<Canvas of={HeatmapChartStories.NumbersAsTable} />
 
 ### High contrast
 
@@ -99,6 +106,7 @@ These classes are stable. Those that begin with `.uir-chart` are the same in all
 - `.uir-chart__tooltip-value`
 - `.uir-chart__tooltip-detail`
 - `.uir-chart__empty`
+- `.uir-chart__table`
 
 `classNames` has a key for each of these parts: `root`, `title`, `axis`, `plot`, `cell`, `value`, `legend`, `tooltip`, `empty`.
 
@@ -110,3 +118,4 @@ Set these on the component or any ancestor: `--uir-chart-duration`, `--uir-chart
 
 - The chart is one stop for `Tab`. It is a group named after `label` with the first and last names and the lowest and highest value, and each square that the arrow keys reach is read out.
 - Colour cannot be read exactly. The value is in the tooltip, and in the square with `showValues`.
+- `dataTable="hidden"` puts every number in the HTML as a table, for a screen reader to go through and for a search engine to find. `"visible"` shows it under the chart.

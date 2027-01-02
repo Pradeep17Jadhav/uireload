@@ -174,11 +174,11 @@
    * The chevron's borders are logical, so in RTL they swap sides; the rotation turns the other way
    * to keep it pointing down (and up when open) rather than sideways.
    */
-  [dir="rtl"] .uir-accordion__icon {
+  .uir-accordion__icon:dir(rtl) {
     rotate: -45deg;
   }
 
-  [dir="rtl"] .uir-accordion__item[data-expanded] .uir-accordion__icon {
+  .uir-accordion__item[data-expanded] .uir-accordion__icon:dir(rtl) {
     rotate: -225deg;
   }
 
@@ -280,7 +280,7 @@
     rotate: none;
   }
 
-  [dir="rtl"] .uir-accordion[data-indicator="plus"] .uir-accordion__item .uir-accordion__icon {
+  .uir-accordion[data-indicator="plus"] .uir-accordion__item .uir-accordion__icon:dir(rtl) {
     rotate: none;
   }
 

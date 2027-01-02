@@ -6,6 +6,8 @@
  */
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useSurfaceDocument } from "./internal/surface";
+import { documentOf, focusedElement, isFocusable, targetOf } from "./internal/dom";
 import { BREAKPOINT_KEYS, BREAKPOINTS, breakpointQuery } from "./foundations";
 import type { Breakpoint } from "./foundations";
 import { isInField, matchesHotkey, parseHotkey } from "./internal/keys";
@@ -99,7 +101,7 @@ export interface UseClipboardResult {
 
 /** The way for a page with no secure origin, where there is no clipboard to write to. */
 function copyBySelection(text: string): void {
-  const from = document.activeElement;
+  const from = focusedElement();
   /* Inside the surface in use, or its focus trap would take the focus back before the copy. */
   const host = from?.closest("[role=dialog], [role=alertdialog], dialog") ?? document.body;
   const field = document.createElement("textarea");
@@ -111,7 +113,7 @@ function copyBySelection(text: string): void {
   field.select();
   const done = document.execCommand("copy");
   field.remove();
-  if (from instanceof HTMLElement) from.focus({ preventScroll: true });
+  if (isFocusable(from)) from.focus({ preventScroll: true });
   if (!done) throw new Error("The browser did not copy the text.");
 }
 
@@ -346,11 +348,13 @@ export function useClickAway(
       if (list.some((ref) => ref.current !== null && path.includes(ref.current))) return;
       call(event);
     };
-    document.addEventListener("pointerdown", handle, true);
-    if (focus) document.addEventListener("focusin", handle);
+    const first = latest.current.refs;
+    const doc = documentOf(("current" in first ? first : first[0])?.current);
+    doc.addEventListener("pointerdown", handle, true);
+    if (focus) doc.addEventListener("focusin", handle);
     return () => {
-      document.removeEventListener("pointerdown", handle, true);
-      document.removeEventListener("focusin", handle);
+      doc.removeEventListener("pointerdown", handle, true);
+      doc.removeEventListener("focusin", handle);
     };
   }, [enabled, focus]);
 }
@@ -439,19 +443,21 @@ export function useHotkey(
 ): void {
   const latest = useRef(onPress);
   latest.current = onPress;
+  const surfaceDocument = useSurfaceDocument();
   useEffect(() => {
     if (!enabled) return;
     const wanted = parseHotkey(keys);
     const isChord = wanted.mod || wanted.ctrl || wanted.meta || wanted.alt;
     const handle = (event: KeyboardEvent): void => {
       if (event.defaultPrevented || event.isComposing || !matchesHotkey(event, wanted)) return;
-      if (!isChord && !inFields && isInField(event.target)) return;
+      if (!isChord && !inFields && isInField(targetOf(event))) return;
       event.preventDefault();
       latest.current(event);
     };
-    document.addEventListener("keydown", handle);
-    return () => document.removeEventListener("keydown", handle);
-  }, [keys, enabled, inFields]);
+    const doc = surfaceDocument();
+    doc.addEventListener("keydown", handle);
+    return () => doc.removeEventListener("keydown", handle);
+  }, [keys, enabled, inFields, surfaceDocument]);
 }
 
 /**

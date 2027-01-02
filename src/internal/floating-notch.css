@@ -6,7 +6,7 @@
  * that holds the field's box, marked with `data-floating-notch`. The host sets, on itself:
  *
  *   data-notch-raised     the label floats (the gap opens)
- *   data-notch-inert      disabled or read-only: no focus ring, no hover colour
+ *   data-notch-inert      disabled or read-only: no hover colour. A read-only field still shows its focus
  *   data-notch-disabled   disabled: dimmed
  *   data-notch-plain      ghost and solid fields: no outline at rest
  *
@@ -17,6 +17,8 @@
  *   --uir-floating-notch-inline   where the label starts, from the box's inline start
  *   --uir-floating-notch-radius   the box's corner radius
  *   --uir-floating-notch-font-size the floated label's size
+ *   --uir-floating-notch-rest-size  the label's size while it rests in the box (defaults to the medium control's)
+ *   --uir-floating-notch-rest-block where the middle of a resting label is, from the box's block start (defaults to 50%)
  *   --uir-floating-notch-edge     the width of the host's own transparent border, if it has one (defaults to 0px)
  *
  * The host must be `position: relative`. A fieldset's top border runs through the middle of its legend, so
@@ -25,6 +27,11 @@
  *
  * A host may also give its label the class `uir-floating-notch__label`. The label then rests in the box
  * and goes up into the gap, by the same state.
+ *
+ * Most fields leave all of this to `fieldLabel` (src/internal/field-label.tsx) and to "A field" below: the root
+ * has the class `uir-floating-field`, the host is its child, and the field only says what its own variables are
+ * called: `--_notch-border`, `--_notch-hover`, `--_notch-radius` and `--_notch-ring`.
+ * Each without a fallback: one that is not set is no value either, so that the one below is used.
  */
 
 @layer uireload.components {
@@ -109,17 +116,17 @@
   }
 
   /* Focus, from the keyboard or a pointer, and open: the halo shows and the outline takes the ring colour. */
-  [data-floating-notch]:not([data-notch-inert]):is(
+  [data-floating-notch]:is(
       :has(:focus-visible),
-      :has([aria-expanded="true"])
+      :not([data-notch-inert]):has([aria-expanded="true"])
     )
     > .uir-floating-notch__halo {
     display: block;
   }
 
-  [data-floating-notch]:not([data-notch-inert]):is(
+  [data-floating-notch]:is(
       :has(:focus-visible),
-      :has([aria-expanded="true"])
+      :not([data-notch-inert]):has([aria-expanded="true"])
     )
     > .uir-floating-notch__outline {
     border-color: var(--uir-floating-notch-ring, var(--uir-focus-ring-color));
@@ -151,9 +158,12 @@
   /* At rest it stands where the placeholder would. */
   [data-floating-notch] > .uir-floating-notch__label {
     color: var(--uir-text-muted);
-    font-size: max(var(--uir-control-font-size-md), var(--uir-field-font-size-min));
+    font-size: max(
+      var(--uir-floating-notch-rest-size, var(--uir-control-font-size-md)),
+      var(--uir-field-font-size-min)
+    );
     font-weight: var(--uir-font-weight-regular);
-    inset-block-start: 50%;
+    inset-block-start: var(--uir-floating-notch-rest-block, 50%);
     inset-inline-start: var(--uir-floating-notch-inline, var(--uir-space-5));
     line-height: var(--uir-line-height-tight);
     max-inline-size: calc(
@@ -186,6 +196,71 @@
   [data-floating-notch]:not([data-notch-raised], :focus-within):has(> .uir-floating-notch__label)
     > input::placeholder {
     color: transparent;
+  }
+
+  /* ---- A field ---------------------------------------------------------- */
+
+  /* The label goes up onto the edge, so there is room above the box for half of it. */
+  .uir-floating-field {
+    padding-block-start: calc(var(--uir-control-font-size-xs) * var(--uir-line-height-tight) / 2);
+  }
+
+  .uir-floating-field > [data-floating-notch] {
+    --uir-floating-notch-border: var(
+      --_notch-border,
+      color-mix(in srgb, var(--uir-border-strong) 45%, var(--uir-border))
+    );
+    --uir-floating-notch-edge: var(--uir-control-border-width);
+    --uir-floating-notch-font-size: var(--uir-control-font-size-xs);
+    --uir-floating-notch-hover: var(
+      --_notch-hover,
+      color-mix(in srgb, var(--uir-border-strong) 80%, var(--uir-border))
+    );
+    --uir-floating-notch-inline: var(--uir-control-pad-inline-md);
+    --uir-floating-notch-radius: var(--_notch-radius, var(--uir-control-radius));
+    --uir-floating-notch-ring: var(--_notch-ring, var(--uir-tone-border));
+  }
+
+  .uir-floating-field[data-size="sm"] > [data-floating-notch] {
+    --uir-floating-notch-inline: var(--uir-control-pad-inline-sm);
+    --uir-floating-notch-rest-size: var(--uir-control-font-size-sm);
+  }
+
+  .uir-floating-field[data-size="lg"] > [data-floating-notch] {
+    --uir-floating-notch-inline: var(--uir-control-pad-inline-lg);
+    --uir-floating-notch-rest-size: var(--uir-control-font-size-lg);
+  }
+
+  .uir-floating-field[data-status] > [data-floating-notch] {
+    --uir-floating-notch-border: var(--_status);
+    --uir-floating-notch-hover: var(--_status);
+    --uir-floating-notch-ring: var(--_status);
+  }
+
+  .uir-floating-field[data-invalid] > [data-floating-notch] {
+    --uir-floating-notch-border: var(--uir-danger);
+    --uir-floating-notch-hover: var(--uir-danger);
+    --uir-floating-notch-ring: var(--uir-danger);
+  }
+
+  /*
+   * The box draws no border, halo or ring itself: they would cross the label. The attribute is there three times
+   * to weigh more than what the field's own stylesheet, which comes later, says for hover, focus and a status.
+   */
+  .uir-floating-field[data-floating-label]
+    > [data-floating-notch][data-floating-notch][data-floating-notch] {
+    border-color: transparent;
+    outline: none;
+  }
+
+  .uir-floating-field[data-floating-label]
+    > [data-floating-notch][data-floating-notch]:focus-within,
+  .uir-floating-field[data-floating-label][data-open] > [data-floating-notch][data-floating-notch] {
+    box-shadow: none;
+  }
+
+  .uir-floating-field[data-invalid] > [data-floating-notch] > .uir-floating-notch__label {
+    color: var(--uir-danger-text);
   }
 
   @media (prefers-reduced-motion: reduce) {

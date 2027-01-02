@@ -330,6 +330,23 @@ export const Reorderable: Story = {
   },
 };
 
+/** `dragHandle` is for a finger, which scrolls everywhere else. */
+export const ReorderableWithHandles: Story = {
+  args: { dragHandle: true },
+  render: function ReorderableWithHandles(args) {
+    const [items, setItems] = useState(args.items);
+    return (
+      <TabBar
+        {...args}
+        items={items}
+        onReorder={(order) =>
+          setItems(order.flatMap((value) => items.filter((item) => item.value === value)))
+        }
+      />
+    );
+  },
+};
+
 /** `tone` on the bar colours the selected tab, in every look. */
 export const BarTone: Story = {
   render: (args) => (

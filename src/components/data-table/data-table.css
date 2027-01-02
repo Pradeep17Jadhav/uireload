@@ -85,7 +85,6 @@
     appearance: none;
     background: none;
     border: 0;
-    color: inherit;
     cursor: pointer;
     font: inherit;
     margin: 0;
@@ -150,7 +149,6 @@
   /* ---- Headings ---------------------------------------------------------- */
 
   .uir-data-table__column-group.uir-table__cell {
-    color: var(--uir-text);
     padding-block: var(--uir-space-6);
   }
 
@@ -242,7 +240,7 @@
     text-overflow: ellipsis;
   }
 
-  .uir-data-table .uir-data-table__tree-button,
+  .uir-data-table .uir-data-table__tree-button.uir-button,
   .uir-data-table__tree-space {
     block-size: max(var(--uir-space-24), var(--uir-touch-part));
     flex: none;
@@ -336,7 +334,7 @@
 
   /* ---- Filters ----------------------------------------------------------- */
 
-  .uir-data-table .uir-data-table__filter-button {
+  .uir-data-table .uir-data-table__filter-button.uir-button {
     block-size: max(var(--uir-space-24), var(--uir-touch-part));
     inline-size: max(var(--uir-space-24), var(--uir-touch-part));
     margin-inline-start: var(--uir-space-4);

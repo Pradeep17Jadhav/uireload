@@ -1004,6 +1004,15 @@ advancing the current point; the drawn-out curves in the set are arcs, which adv
 
 `pulse`, `ring` and a spoken `label` are our own.
 
+### Kbd - `src/components/kbd/`
+
+| Choice          | Source                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------- |
+| Nested elements | HTML standard, "The kbd element": a `kbd` for each key inside a `kbd` for the shortcut |
+| Names of keys   | `useHotkey` in `src/hooks.ts`, so that one string shows a shortcut and makes it work   |
+
+Neither library has it.
+
 ### Breadcrumbs - `src/components/breadcrumbs/`
 
 | Choice                             | Source                                                                                                                            |
@@ -1693,7 +1702,7 @@ Read when every component was reviewed for what a crawler gets. Neither library 
 | Choice                                                      | Source                                                                                                                                                   |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Closed panels stay in the HTML                              | `@mui/material/Accordion/Accordion.js` and `Collapse/Collapse.js` - mounted unless `unmountOnExit`                                                       |
-| `prerender` on `Dialog`, `Drawer` and `Popover`             | `@mui/material/Modal/Modal.d.ts` - `keepMounted`, "useful in SEO situation". Named otherwise, because ours mounts the content again when it opens        |
+| `prerender` on `Dialog`, `Drawer`, `Popover`, `ImageViewer` | `@mui/material/Modal/Modal.d.ts` - `keepMounted`, "useful in SEO situation". Named otherwise, because ours mounts the content again when it opens        |
 | Hidden steps of `Breadcrumbs` stay links in the page        | `@ui5/webcomponents/dist/BreadcrumbsTemplate.js` - the overflow keeps its links. `@mui/material/Breadcrumbs/Breadcrumbs.js` drops them                   |
 | Pages as links                                              | `@mui/material/PaginationItem/PaginationItem.js` - `component` and `href`                                                                                |
 | No `rel` by itself                                          | Against `@ui5/webcomponents/dist/Link.js`, which adds `noreferrer noopener` to a link of another site in a new tab. Browsers do the second by themselves |

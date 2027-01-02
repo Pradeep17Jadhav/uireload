@@ -54,4 +54,25 @@ describe("Grid", () => {
     expect(node).not.toHaveAttribute("data-item");
     expect(node).not.toHaveAttribute("item");
   });
+
+  it("takes a spacing per breakpoint, which the next ones up keep", () => {
+    render(
+      <Grid container spacing={{ xs: 1, md: 3 }} rowSpacing="4px" data-testid="c">
+        <Grid container size={6} spacing={5} data-testid="a" />
+      </Grid>
+    );
+    const style = (id: string) => screen.getByTestId(id).style;
+    const gap = (times: number) => `calc(var(--uir-space) * ${times})`;
+
+    expect(screen.getByTestId("c")).toHaveAttribute("data-spacing", "responsive");
+    expect(style("c").columnGap).toBe("");
+    expect(style("c").getPropertyValue("--uir-grid-column-gap-sm")).toBe(gap(1));
+    expect(style("c").getPropertyValue("--uir-grid-column-gap-xl")).toBe(gap(3));
+    expect(style("c").getPropertyValue("--uir-grid-row-gap-md")).toBe("4px");
+
+    // An item that is a container too measures with the gap around it, and has its own inside.
+    expect(screen.getByTestId("a")).toHaveAttribute("data-parent-spacing", "responsive");
+    expect(style("a").getPropertyValue("--uir-grid-parent-gap-md")).toBe(gap(3));
+    expect(style("a").columnGap).toBe(gap(5));
+  });
 });

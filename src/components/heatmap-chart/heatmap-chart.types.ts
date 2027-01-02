@@ -5,7 +5,7 @@ import type { PartClassNames } from "../../types";
 
 /** Inner parts of a heatmap chart, for `classNames`. */
 export type HeatmapChartPart =
-  "root" | "title" | "axis" | "plot" | "cell" | "value" | "legend" | "tooltip" | "empty";
+  "root" | "title" | "axis" | "plot" | "cell" | "value" | "legend" | "tooltip" | "empty" | "table";
 
 export interface HeatmapChartOwnProps extends Omit<ChartBaseProps, "height"> {
   /** The names from top to bottom, such as the days of the week. */

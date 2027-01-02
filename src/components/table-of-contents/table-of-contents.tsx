@@ -1,6 +1,7 @@
 /** TableOfContents: links to the headings of a page, with a mark at the current one. */
 
 import { forwardRef, useEffect, useRef, useState } from "react";
+import { documentOf, isElement, rootOf, windowOf } from "../../internal/dom";
 import {
   cx,
   composeRefs,
@@ -17,6 +18,10 @@ import type { TableOfContentsItem, TableOfContentsProps } from "./table-of-conte
 
 /** How long after the last scroll event a jump to a heading is over, in milliseconds. */
 const SETTLED = 150;
+
+/** A heading, next to the list in a shadow root or anywhere in the page. */
+const headingOf = (id: string, nav: Element | null): HTMLElement | null =>
+  rootOf(nav).getElementById(id) ?? documentOf(nav).getElementById(id);
 
 /** The headings in an element that can be linked to. The rank that comes first is level 1. */
 function readHeadings(root: HTMLElement, selector: string): TableOfContentsItem[] {
@@ -125,14 +130,15 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
     useEffect(() => {
       if (ids === "") return;
       let frame = 0;
+      const root = rootOf(navRef.current);
       const update = (scroller?: EventTarget | null): void => {
         const { items: now, offset: line, active: current, setActive: set } = latest.current;
-        const headings = now.flatMap((item) => document.getElementById(item.id) ?? []);
+        const headings = now.flatMap((item) => headingOf(item.id, navRef.current) ?? []);
         let reached = headings[0];
         for (const heading of headings)
           if (heading.getBoundingClientRect().top <= line) reached = heading;
         /* The last headings may never get to the top, so the end of the page is the last one. */
-        const box = scroller instanceof HTMLElement ? scroller : document.scrollingElement;
+        const box = isElement(scroller) ? scroller : documentOf(navRef.current).scrollingElement;
         const last = headings[headings.length - 1];
         if (
           box?.contains(last ?? null) &&
@@ -155,10 +161,16 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
         frame = requestAnimationFrame(() => update(target));
       };
       update();
-      /* Captured, because a page that scrolls inside a frame does not tell the window. */
-      window.addEventListener("scroll", handleScroll, { capture: true, passive: true });
+      /*
+       * Captured, because a page that scrolls inside a frame does not tell the window. Neither does what
+       * scrolls in a shadow root, and there the root hears it.
+       */
+      const scrollers = [windowOf(navRef.current), ...(root.nodeType === 11 ? [root] : [])];
+      for (const scroller of scrollers)
+        scroller.addEventListener("scroll", handleScroll, { capture: true, passive: true });
       return () => {
-        window.removeEventListener("scroll", handleScroll, { capture: true });
+        for (const scroller of scrollers)
+          scroller.removeEventListener("scroll", handleScroll, { capture: true });
         cancelAnimationFrame(frame);
         clearTimeout(settle.current);
       };
@@ -213,6 +225,9 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
                     jumping.current = false;
                   }, SETTLED);
                   if (item.id !== active) setActive(item.id);
+                  /* The browser does not look for an id in a shadow root. */
+                  const heading = headingOf(item.id, navRef.current);
+                  if (heading?.getRootNode().nodeType === 11) heading.scrollIntoView?.();
                 }}
               >
                 {item.label}

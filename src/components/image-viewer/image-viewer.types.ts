@@ -69,6 +69,12 @@ export interface ImageViewerOwnProps {
   maxVisible?: number | undefined;
   /** The buttons, in their order. @default ["zoom", "rotate", "reset", "download"] */
   actions?: readonly ImageViewerAction[] | undefined;
+  /**
+   * Keeps the captions, and the pictures that have no small one on the page, in the HTML while the viewer is
+   * closed, where a search engine finds them. Nobody sees them, and the browser does not load them.
+   * @default false
+   */
+  prerender?: boolean | undefined;
   /** More buttons, before the one that closes the viewer. */
   extraActions?: ((image: ImageViewerImage, index: number) => ReactNode) | undefined;
   /** Goes on with the first picture after the last one. @default true */

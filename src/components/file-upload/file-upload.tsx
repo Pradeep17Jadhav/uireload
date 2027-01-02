@@ -14,6 +14,7 @@ import {
   cx,
   glyph,
   isRenderable,
+  withStatus,
   partProps,
   statusGlyph,
   useTranslator,
@@ -106,6 +107,7 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
       previews = true,
       itemActions,
       invalid: invalidProp = field?.invalid ?? false,
+      status: statusProp,
       required = field?.required ?? false,
       disabled = field?.disabled ?? false,
       tone = "primary",
@@ -309,7 +311,8 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
     const problems = rejections.map((rejection) => rejection.message);
     const invalid = invalidProp || problems.length > 0;
     const hasLabel = isRenderable(label);
-    const hasHelper = isRenderable(helperText);
+    const helper = withStatus(invalid ? undefined : statusProp, helperText, t);
+    const hasHelper = isRenderable(helper);
     const helperId = hasHelper ? `${id}-helper` : field?.helperId;
     const describedBy = [
       rest["aria-describedby"],
@@ -360,6 +363,8 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
         data-tone={tone}
         data-dragging={dragging ? "" : undefined}
         data-invalid={invalid ? "" : undefined}
+        /* Not from the `FormField` around it, which shows its own. */
+        data-status={invalid ? undefined : statusProp}
         data-disabled={disabled ? "" : undefined}
         onDragEnter={(event) => {
           if (!hasFiles(event) || disabled) return;
@@ -477,7 +482,7 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
             {...partProps("helper", "uir-file-upload__helper", classNames, slotProps)}
             id={helperId}
           >
-            {helperText}
+            {helper}
           </div>
         ) : null}
         {showList && items.length > 0 ? (

@@ -44,6 +44,7 @@ export type TreePart =
   | "item"
   | "row"
   | "toggle"
+  | "handle"
   | "checkbox"
   | "icon"
   | "label"
@@ -87,6 +88,11 @@ export interface TreeOwnProps {
   onItemMove?: ((move: TreeMove) => void) | undefined;
   /** Whether a move is allowed. Every move is by default. */
   canMoveItem?: ((move: TreeMove) => boolean) | undefined;
+  /**
+   * Adds a handle to each row that can be moved, so that a finger can drag it. Anywhere else a finger scrolls.
+   * Only with `onItemMove`. @default false
+   */
+  dragHandle?: boolean | undefined;
   /** Whether a press on a row also opens and closes it, not only a press on its arrow. @default false */
   expandOnClick?: boolean | undefined;
   /** Draws lines from an item down to the ones inside it. @default false */

@@ -1,7 +1,7 @@
 {
   "name": "uireload",
-  "version": "1.2.0",
-  "description": "Accessible, themeable React components and icons with no runtime dependencies: 128 components with charts, 786 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
+  "version": "1.3.0",
+  "description": "Accessible, themeable React components and icons with no runtime dependencies: 129 components with charts, 786 icons, CSS-variable theming, dark and high-contrast schemes, RTL and i18n.",
   "keywords": [
     "react",
     "react-components",
@@ -62,6 +62,8 @@
       }
     },
     "./styles.css": "./dist/index.css",
+    "./core.css": "./dist/core.css",
+    "./shadow.css": "./dist/shadow.css",
     "./baseline.css": "./dist/baseline.css",
     "./tokens.css": "./dist/theme/tokens.css",
     "./tones.css": "./dist/tones.css",
@@ -76,6 +78,7 @@
         "default": "./dist/components/accordion/index.cjs"
       }
     },
+    "./components/accordion/styles.css": "./dist/components/accordion/styles.css",
     "./components/action-card": {
       "import": {
         "types": "./dist/components/action-card/index.d.ts",
@@ -86,6 +89,7 @@
         "default": "./dist/components/action-card/index.cjs"
       }
     },
+    "./components/action-card/styles.css": "./dist/components/action-card/styles.css",
     "./components/alert": {
       "import": {
         "types": "./dist/components/alert/index.d.ts",
@@ -96,6 +100,7 @@
         "default": "./dist/components/alert/index.cjs"
       }
     },
+    "./components/alert/styles.css": "./dist/components/alert/styles.css",
     "./components/app-shell": {
       "import": {
         "types": "./dist/components/app-shell/index.d.ts",
@@ -106,6 +111,7 @@
         "default": "./dist/components/app-shell/index.cjs"
       }
     },
+    "./components/app-shell/styles.css": "./dist/components/app-shell/styles.css",
     "./components/avatar": {
       "import": {
         "types": "./dist/components/avatar/index.d.ts",
@@ -116,6 +122,7 @@
         "default": "./dist/components/avatar/index.cjs"
       }
     },
+    "./components/avatar/styles.css": "./dist/components/avatar/styles.css",
     "./components/avatar-group": {
       "import": {
         "types": "./dist/components/avatar-group/index.d.ts",
@@ -126,6 +133,7 @@
         "default": "./dist/components/avatar-group/index.cjs"
       }
     },
+    "./components/avatar-group/styles.css": "./dist/components/avatar-group/styles.css",
     "./components/badge": {
       "import": {
         "types": "./dist/components/badge/index.d.ts",
@@ -136,6 +144,7 @@
         "default": "./dist/components/badge/index.cjs"
       }
     },
+    "./components/badge/styles.css": "./dist/components/badge/styles.css",
     "./components/bar-chart": {
       "import": {
         "types": "./dist/components/bar-chart/index.d.ts",
@@ -146,6 +155,7 @@
         "default": "./dist/components/bar-chart/index.cjs"
       }
     },
+    "./components/bar-chart/styles.css": "./dist/components/bar-chart/styles.css",
     "./components/bar-list": {
       "import": {
         "types": "./dist/components/bar-list/index.d.ts",
@@ -156,6 +166,7 @@
         "default": "./dist/components/bar-list/index.cjs"
       }
     },
+    "./components/bar-list/styles.css": "./dist/components/bar-list/styles.css",
     "./components/bottom-nav": {
       "import": {
         "types": "./dist/components/bottom-nav/index.d.ts",
@@ -166,6 +177,7 @@
         "default": "./dist/components/bottom-nav/index.cjs"
       }
     },
+    "./components/bottom-nav/styles.css": "./dist/components/bottom-nav/styles.css",
     "./components/box": {
       "import": {
         "types": "./dist/components/box/index.d.ts",
@@ -176,6 +188,7 @@
         "default": "./dist/components/box/index.cjs"
       }
     },
+    "./components/box/styles.css": "./dist/components/box/styles.css",
     "./components/breadcrumbs": {
       "import": {
         "types": "./dist/components/breadcrumbs/index.d.ts",
@@ -186,6 +199,7 @@
         "default": "./dist/components/breadcrumbs/index.cjs"
       }
     },
+    "./components/breadcrumbs/styles.css": "./dist/components/breadcrumbs/styles.css",
     "./components/breakdown-bar": {
       "import": {
         "types": "./dist/components/breakdown-bar/index.d.ts",
@@ -196,6 +210,7 @@
         "default": "./dist/components/breakdown-bar/index.cjs"
       }
     },
+    "./components/breakdown-bar/styles.css": "./dist/components/breakdown-bar/styles.css",
     "./components/button": {
       "import": {
         "types": "./dist/components/button/index.d.ts",
@@ -206,6 +221,7 @@
         "default": "./dist/components/button/index.cjs"
       }
     },
+    "./components/button/styles.css": "./dist/components/button/styles.css",
     "./components/button-group": {
       "import": {
         "types": "./dist/components/button-group/index.d.ts",
@@ -216,6 +232,7 @@
         "default": "./dist/components/button-group/index.cjs"
       }
     },
+    "./components/button-group/styles.css": "./dist/components/button-group/styles.css",
     "./components/calendar": {
       "import": {
         "types": "./dist/components/calendar/index.d.ts",
@@ -226,6 +243,7 @@
         "default": "./dist/components/calendar/index.cjs"
       }
     },
+    "./components/calendar/styles.css": "./dist/components/calendar/styles.css",
     "./components/calendar-heatmap": {
       "import": {
         "types": "./dist/components/calendar-heatmap/index.d.ts",
@@ -236,6 +254,7 @@
         "default": "./dist/components/calendar-heatmap/index.cjs"
       }
     },
+    "./components/calendar-heatmap/styles.css": "./dist/components/calendar-heatmap/styles.css",
     "./components/call-to-action": {
       "import": {
         "types": "./dist/components/call-to-action/index.d.ts",
@@ -246,6 +265,7 @@
         "default": "./dist/components/call-to-action/index.cjs"
       }
     },
+    "./components/call-to-action/styles.css": "./dist/components/call-to-action/styles.css",
     "./components/callout": {
       "import": {
         "types": "./dist/components/callout/index.d.ts",
@@ -256,6 +276,7 @@
         "default": "./dist/components/callout/index.cjs"
       }
     },
+    "./components/callout/styles.css": "./dist/components/callout/styles.css",
     "./components/carousel": {
       "import": {
         "types": "./dist/components/carousel/index.d.ts",
@@ -266,6 +287,7 @@
         "default": "./dist/components/carousel/index.cjs"
       }
     },
+    "./components/carousel/styles.css": "./dist/components/carousel/styles.css",
     "./components/cascade-select": {
       "import": {
         "types": "./dist/components/cascade-select/index.d.ts",
@@ -276,6 +298,7 @@
         "default": "./dist/components/cascade-select/index.cjs"
       }
     },
+    "./components/cascade-select/styles.css": "./dist/components/cascade-select/styles.css",
     "./components/chat": {
       "import": {
         "types": "./dist/components/chat/index.d.ts",
@@ -286,6 +309,7 @@
         "default": "./dist/components/chat/index.cjs"
       }
     },
+    "./components/chat/styles.css": "./dist/components/chat/styles.css",
     "./components/chat-composer": {
       "import": {
         "types": "./dist/components/chat-composer/index.d.ts",
@@ -296,6 +320,7 @@
         "default": "./dist/components/chat-composer/index.cjs"
       }
     },
+    "./components/chat-composer/styles.css": "./dist/components/chat-composer/styles.css",
     "./components/check-list": {
       "import": {
         "types": "./dist/components/check-list/index.d.ts",
@@ -306,6 +331,7 @@
         "default": "./dist/components/check-list/index.cjs"
       }
     },
+    "./components/check-list/styles.css": "./dist/components/check-list/styles.css",
     "./components/checkbox": {
       "import": {
         "types": "./dist/components/checkbox/index.d.ts",
@@ -316,6 +342,7 @@
         "default": "./dist/components/checkbox/index.cjs"
       }
     },
+    "./components/checkbox/styles.css": "./dist/components/checkbox/styles.css",
     "./components/checkbox-group": {
       "import": {
         "types": "./dist/components/checkbox-group/index.d.ts",
@@ -326,6 +353,7 @@
         "default": "./dist/components/checkbox-group/index.cjs"
       }
     },
+    "./components/checkbox-group/styles.css": "./dist/components/checkbox-group/styles.css",
     "./components/chip": {
       "import": {
         "types": "./dist/components/chip/index.d.ts",
@@ -336,6 +364,7 @@
         "default": "./dist/components/chip/index.cjs"
       }
     },
+    "./components/chip/styles.css": "./dist/components/chip/styles.css",
     "./components/collapse": {
       "import": {
         "types": "./dist/components/collapse/index.d.ts",
@@ -346,6 +375,7 @@
         "default": "./dist/components/collapse/index.cjs"
       }
     },
+    "./components/collapse/styles.css": "./dist/components/collapse/styles.css",
     "./components/color-picker": {
       "import": {
         "types": "./dist/components/color-picker/index.d.ts",
@@ -356,6 +386,7 @@
         "default": "./dist/components/color-picker/index.cjs"
       }
     },
+    "./components/color-picker/styles.css": "./dist/components/color-picker/styles.css",
     "./components/combobox": {
       "import": {
         "types": "./dist/components/combobox/index.d.ts",
@@ -366,6 +397,7 @@
         "default": "./dist/components/combobox/index.cjs"
       }
     },
+    "./components/combobox/styles.css": "./dist/components/combobox/styles.css",
     "./components/command-palette": {
       "import": {
         "types": "./dist/components/command-palette/index.d.ts",
@@ -376,6 +408,7 @@
         "default": "./dist/components/command-palette/index.cjs"
       }
     },
+    "./components/command-palette/styles.css": "./dist/components/command-palette/styles.css",
     "./components/confirm-dialog": {
       "import": {
         "types": "./dist/components/confirm-dialog/index.d.ts",
@@ -386,6 +419,7 @@
         "default": "./dist/components/confirm-dialog/index.cjs"
       }
     },
+    "./components/confirm-dialog/styles.css": "./dist/components/confirm-dialog/styles.css",
     "./components/confirm-popover": {
       "import": {
         "types": "./dist/components/confirm-popover/index.d.ts",
@@ -396,6 +430,7 @@
         "default": "./dist/components/confirm-popover/index.cjs"
       }
     },
+    "./components/confirm-popover/styles.css": "./dist/components/confirm-popover/styles.css",
     "./components/container": {
       "import": {
         "types": "./dist/components/container/index.d.ts",
@@ -406,6 +441,7 @@
         "default": "./dist/components/container/index.cjs"
       }
     },
+    "./components/container/styles.css": "./dist/components/container/styles.css",
     "./components/copy-button": {
       "import": {
         "types": "./dist/components/copy-button/index.d.ts",
@@ -416,6 +452,7 @@
         "default": "./dist/components/copy-button/index.cjs"
       }
     },
+    "./components/copy-button/styles.css": "./dist/components/copy-button/styles.css",
     "./components/countdown": {
       "import": {
         "types": "./dist/components/countdown/index.d.ts",
@@ -426,6 +463,7 @@
         "default": "./dist/components/countdown/index.cjs"
       }
     },
+    "./components/countdown/styles.css": "./dist/components/countdown/styles.css",
     "./components/data-table": {
       "import": {
         "types": "./dist/components/data-table/index.d.ts",
@@ -436,6 +474,7 @@
         "default": "./dist/components/data-table/index.cjs"
       }
     },
+    "./components/data-table/styles.css": "./dist/components/data-table/styles.css",
     "./components/date-field": {
       "import": {
         "types": "./dist/components/date-field/index.d.ts",
@@ -446,6 +485,7 @@
         "default": "./dist/components/date-field/index.cjs"
       }
     },
+    "./components/date-field/styles.css": "./dist/components/date-field/styles.css",
     "./components/date-range-field": {
       "import": {
         "types": "./dist/components/date-range-field/index.d.ts",
@@ -456,6 +496,7 @@
         "default": "./dist/components/date-range-field/index.cjs"
       }
     },
+    "./components/date-range-field/styles.css": "./dist/components/date-range-field/styles.css",
     "./components/date-time-field": {
       "import": {
         "types": "./dist/components/date-time-field/index.d.ts",
@@ -466,6 +507,7 @@
         "default": "./dist/components/date-time-field/index.cjs"
       }
     },
+    "./components/date-time-field/styles.css": "./dist/components/date-time-field/styles.css",
     "./components/dialog": {
       "import": {
         "types": "./dist/components/dialog/index.d.ts",
@@ -476,6 +518,7 @@
         "default": "./dist/components/dialog/index.cjs"
       }
     },
+    "./components/dialog/styles.css": "./dist/components/dialog/styles.css",
     "./components/divider": {
       "import": {
         "types": "./dist/components/divider/index.d.ts",
@@ -486,6 +529,7 @@
         "default": "./dist/components/divider/index.cjs"
       }
     },
+    "./components/divider/styles.css": "./dist/components/divider/styles.css",
     "./components/drawer": {
       "import": {
         "types": "./dist/components/drawer/index.d.ts",
@@ -496,6 +540,7 @@
         "default": "./dist/components/drawer/index.cjs"
       }
     },
+    "./components/drawer/styles.css": "./dist/components/drawer/styles.css",
     "./components/editable-text": {
       "import": {
         "types": "./dist/components/editable-text/index.d.ts",
@@ -506,6 +551,7 @@
         "default": "./dist/components/editable-text/index.cjs"
       }
     },
+    "./components/editable-text/styles.css": "./dist/components/editable-text/styles.css",
     "./components/empty-state": {
       "import": {
         "types": "./dist/components/empty-state/index.d.ts",
@@ -516,6 +562,7 @@
         "default": "./dist/components/empty-state/index.cjs"
       }
     },
+    "./components/empty-state/styles.css": "./dist/components/empty-state/styles.css",
     "./components/error-boundary": {
       "import": {
         "types": "./dist/components/error-boundary/index.d.ts",
@@ -526,6 +573,7 @@
         "default": "./dist/components/error-boundary/index.cjs"
       }
     },
+    "./components/error-boundary/styles.css": "./dist/components/error-boundary/styles.css",
     "./components/expandable-text": {
       "import": {
         "types": "./dist/components/expandable-text/index.d.ts",
@@ -536,6 +584,7 @@
         "default": "./dist/components/expandable-text/index.cjs"
       }
     },
+    "./components/expandable-text/styles.css": "./dist/components/expandable-text/styles.css",
     "./components/feature-list": {
       "import": {
         "types": "./dist/components/feature-list/index.d.ts",
@@ -546,6 +595,7 @@
         "default": "./dist/components/feature-list/index.cjs"
       }
     },
+    "./components/feature-list/styles.css": "./dist/components/feature-list/styles.css",
     "./components/file-upload": {
       "import": {
         "types": "./dist/components/file-upload/index.d.ts",
@@ -556,6 +606,7 @@
         "default": "./dist/components/file-upload/index.cjs"
       }
     },
+    "./components/file-upload/styles.css": "./dist/components/file-upload/styles.css",
     "./components/filter-bar": {
       "import": {
         "types": "./dist/components/filter-bar/index.d.ts",
@@ -566,6 +617,7 @@
         "default": "./dist/components/filter-bar/index.cjs"
       }
     },
+    "./components/filter-bar/styles.css": "./dist/components/filter-bar/styles.css",
     "./components/form-field": {
       "import": {
         "types": "./dist/components/form-field/index.d.ts",
@@ -576,6 +628,7 @@
         "default": "./dist/components/form-field/index.cjs"
       }
     },
+    "./components/form-field/styles.css": "./dist/components/form-field/styles.css",
     "./components/gauge-chart": {
       "import": {
         "types": "./dist/components/gauge-chart/index.d.ts",
@@ -586,6 +639,7 @@
         "default": "./dist/components/gauge-chart/index.cjs"
       }
     },
+    "./components/gauge-chart/styles.css": "./dist/components/gauge-chart/styles.css",
     "./components/grid": {
       "import": {
         "types": "./dist/components/grid/index.d.ts",
@@ -596,6 +650,7 @@
         "default": "./dist/components/grid/index.cjs"
       }
     },
+    "./components/grid/styles.css": "./dist/components/grid/styles.css",
     "./components/heatmap-chart": {
       "import": {
         "types": "./dist/components/heatmap-chart/index.d.ts",
@@ -606,6 +661,7 @@
         "default": "./dist/components/heatmap-chart/index.cjs"
       }
     },
+    "./components/heatmap-chart/styles.css": "./dist/components/heatmap-chart/styles.css",
     "./components/icon": {
       "import": {
         "types": "./dist/components/icon/index.d.ts",
@@ -616,6 +672,7 @@
         "default": "./dist/components/icon/index.cjs"
       }
     },
+    "./components/icon/styles.css": "./dist/components/icon/styles.css",
     "./components/icon-button": {
       "import": {
         "types": "./dist/components/icon-button/index.d.ts",
@@ -626,6 +683,7 @@
         "default": "./dist/components/icon-button/index.cjs"
       }
     },
+    "./components/icon-button/styles.css": "./dist/components/icon-button/styles.css",
     "./components/image-viewer": {
       "import": {
         "types": "./dist/components/image-viewer/index.d.ts",
@@ -636,6 +694,18 @@
         "default": "./dist/components/image-viewer/index.cjs"
       }
     },
+    "./components/image-viewer/styles.css": "./dist/components/image-viewer/styles.css",
+    "./components/kbd": {
+      "import": {
+        "types": "./dist/components/kbd/index.d.ts",
+        "default": "./dist/components/kbd/index.js"
+      },
+      "require": {
+        "types": "./dist/components/kbd/index.d.cts",
+        "default": "./dist/components/kbd/index.cjs"
+      }
+    },
+    "./components/kbd/styles.css": "./dist/components/kbd/styles.css",
     "./components/key-value-list": {
       "import": {
         "types": "./dist/components/key-value-list/index.d.ts",
@@ -646,6 +716,7 @@
         "default": "./dist/components/key-value-list/index.cjs"
       }
     },
+    "./components/key-value-list/styles.css": "./dist/components/key-value-list/styles.css",
     "./components/line-chart": {
       "import": {
         "types": "./dist/components/line-chart/index.d.ts",
@@ -656,6 +727,7 @@
         "default": "./dist/components/line-chart/index.cjs"
       }
     },
+    "./components/line-chart/styles.css": "./dist/components/line-chart/styles.css",
     "./components/link": {
       "import": {
         "types": "./dist/components/link/index.d.ts",
@@ -666,6 +738,7 @@
         "default": "./dist/components/link/index.cjs"
       }
     },
+    "./components/link/styles.css": "./dist/components/link/styles.css",
     "./components/list": {
       "import": {
         "types": "./dist/components/list/index.d.ts",
@@ -676,6 +749,7 @@
         "default": "./dist/components/list/index.cjs"
       }
     },
+    "./components/list/styles.css": "./dist/components/list/styles.css",
     "./components/loader": {
       "import": {
         "types": "./dist/components/loader/index.d.ts",
@@ -686,6 +760,7 @@
         "default": "./dist/components/loader/index.cjs"
       }
     },
+    "./components/loader/styles.css": "./dist/components/loader/styles.css",
     "./components/loading-overlay": {
       "import": {
         "types": "./dist/components/loading-overlay/index.d.ts",
@@ -696,6 +771,7 @@
         "default": "./dist/components/loading-overlay/index.cjs"
       }
     },
+    "./components/loading-overlay/styles.css": "./dist/components/loading-overlay/styles.css",
     "./components/media-feature": {
       "import": {
         "types": "./dist/components/media-feature/index.d.ts",
@@ -706,6 +782,7 @@
         "default": "./dist/components/media-feature/index.cjs"
       }
     },
+    "./components/media-feature/styles.css": "./dist/components/media-feature/styles.css",
     "./components/mention-field": {
       "import": {
         "types": "./dist/components/mention-field/index.d.ts",
@@ -716,6 +793,7 @@
         "default": "./dist/components/mention-field/index.cjs"
       }
     },
+    "./components/mention-field/styles.css": "./dist/components/mention-field/styles.css",
     "./components/menu": {
       "import": {
         "types": "./dist/components/menu/index.d.ts",
@@ -726,6 +804,7 @@
         "default": "./dist/components/menu/index.cjs"
       }
     },
+    "./components/menu/styles.css": "./dist/components/menu/styles.css",
     "./components/meter": {
       "import": {
         "types": "./dist/components/meter/index.d.ts",
@@ -736,6 +815,7 @@
         "default": "./dist/components/meter/index.cjs"
       }
     },
+    "./components/meter/styles.css": "./dist/components/meter/styles.css",
     "./components/metric-panel": {
       "import": {
         "types": "./dist/components/metric-panel/index.d.ts",
@@ -746,6 +826,7 @@
         "default": "./dist/components/metric-panel/index.cjs"
       }
     },
+    "./components/metric-panel/styles.css": "./dist/components/metric-panel/styles.css",
     "./components/month-picker": {
       "import": {
         "types": "./dist/components/month-picker/index.d.ts",
@@ -756,6 +837,7 @@
         "default": "./dist/components/month-picker/index.cjs"
       }
     },
+    "./components/month-picker/styles.css": "./dist/components/month-picker/styles.css",
     "./components/multi-combobox": {
       "import": {
         "types": "./dist/components/multi-combobox/index.d.ts",
@@ -766,6 +848,7 @@
         "default": "./dist/components/multi-combobox/index.cjs"
       }
     },
+    "./components/multi-combobox/styles.css": "./dist/components/multi-combobox/styles.css",
     "./components/navbar": {
       "import": {
         "types": "./dist/components/navbar/index.d.ts",
@@ -776,6 +859,7 @@
         "default": "./dist/components/navbar/index.cjs"
       }
     },
+    "./components/navbar/styles.css": "./dist/components/navbar/styles.css",
     "./components/notification-list": {
       "import": {
         "types": "./dist/components/notification-list/index.d.ts",
@@ -786,6 +870,7 @@
         "default": "./dist/components/notification-list/index.cjs"
       }
     },
+    "./components/notification-list/styles.css": "./dist/components/notification-list/styles.css",
     "./components/number-field": {
       "import": {
         "types": "./dist/components/number-field/index.d.ts",
@@ -796,6 +881,7 @@
         "default": "./dist/components/number-field/index.cjs"
       }
     },
+    "./components/number-field/styles.css": "./dist/components/number-field/styles.css",
     "./components/one-time-code-field": {
       "import": {
         "types": "./dist/components/one-time-code-field/index.d.ts",
@@ -806,6 +892,7 @@
         "default": "./dist/components/one-time-code-field/index.cjs"
       }
     },
+    "./components/one-time-code-field/styles.css": "./dist/components/one-time-code-field/styles.css",
     "./components/page-footer": {
       "import": {
         "types": "./dist/components/page-footer/index.d.ts",
@@ -816,6 +903,7 @@
         "default": "./dist/components/page-footer/index.cjs"
       }
     },
+    "./components/page-footer/styles.css": "./dist/components/page-footer/styles.css",
     "./components/page-header": {
       "import": {
         "types": "./dist/components/page-header/index.d.ts",
@@ -826,6 +914,7 @@
         "default": "./dist/components/page-header/index.cjs"
       }
     },
+    "./components/page-header/styles.css": "./dist/components/page-header/styles.css",
     "./components/pagination": {
       "import": {
         "types": "./dist/components/pagination/index.d.ts",
@@ -836,6 +925,7 @@
         "default": "./dist/components/pagination/index.cjs"
       }
     },
+    "./components/pagination/styles.css": "./dist/components/pagination/styles.css",
     "./components/password-field": {
       "import": {
         "types": "./dist/components/password-field/index.d.ts",
@@ -846,6 +936,7 @@
         "default": "./dist/components/password-field/index.cjs"
       }
     },
+    "./components/password-field/styles.css": "./dist/components/password-field/styles.css",
     "./components/period-navigator": {
       "import": {
         "types": "./dist/components/period-navigator/index.d.ts",
@@ -856,6 +947,7 @@
         "default": "./dist/components/period-navigator/index.cjs"
       }
     },
+    "./components/period-navigator/styles.css": "./dist/components/period-navigator/styles.css",
     "./components/pie-chart": {
       "import": {
         "types": "./dist/components/pie-chart/index.d.ts",
@@ -866,6 +958,7 @@
         "default": "./dist/components/pie-chart/index.cjs"
       }
     },
+    "./components/pie-chart/styles.css": "./dist/components/pie-chart/styles.css",
     "./components/popover": {
       "import": {
         "types": "./dist/components/popover/index.d.ts",
@@ -876,6 +969,7 @@
         "default": "./dist/components/popover/index.cjs"
       }
     },
+    "./components/popover/styles.css": "./dist/components/popover/styles.css",
     "./components/preset-slider": {
       "import": {
         "types": "./dist/components/preset-slider/index.d.ts",
@@ -886,6 +980,7 @@
         "default": "./dist/components/preset-slider/index.cjs"
       }
     },
+    "./components/preset-slider/styles.css": "./dist/components/preset-slider/styles.css",
     "./components/pricing-card": {
       "import": {
         "types": "./dist/components/pricing-card/index.d.ts",
@@ -896,6 +991,7 @@
         "default": "./dist/components/pricing-card/index.cjs"
       }
     },
+    "./components/pricing-card/styles.css": "./dist/components/pricing-card/styles.css",
     "./components/progress-ring": {
       "import": {
         "types": "./dist/components/progress-ring/index.d.ts",
@@ -906,6 +1002,7 @@
         "default": "./dist/components/progress-ring/index.cjs"
       }
     },
+    "./components/progress-ring/styles.css": "./dist/components/progress-ring/styles.css",
     "./components/qr-code": {
       "import": {
         "types": "./dist/components/qr-code/index.d.ts",
@@ -916,6 +1013,7 @@
         "default": "./dist/components/qr-code/index.cjs"
       }
     },
+    "./components/qr-code/styles.css": "./dist/components/qr-code/styles.css",
     "./components/radar-chart": {
       "import": {
         "types": "./dist/components/radar-chart/index.d.ts",
@@ -926,6 +1024,7 @@
         "default": "./dist/components/radar-chart/index.cjs"
       }
     },
+    "./components/radar-chart/styles.css": "./dist/components/radar-chart/styles.css",
     "./components/radio-group": {
       "import": {
         "types": "./dist/components/radio-group/index.d.ts",
@@ -936,6 +1035,7 @@
         "default": "./dist/components/radio-group/index.cjs"
       }
     },
+    "./components/radio-group/styles.css": "./dist/components/radio-group/styles.css",
     "./components/rating": {
       "import": {
         "types": "./dist/components/rating/index.d.ts",
@@ -946,6 +1046,7 @@
         "default": "./dist/components/rating/index.cjs"
       }
     },
+    "./components/rating/styles.css": "./dist/components/rating/styles.css",
     "./components/record-card": {
       "import": {
         "types": "./dist/components/record-card/index.d.ts",
@@ -956,6 +1057,7 @@
         "default": "./dist/components/record-card/index.cjs"
       }
     },
+    "./components/record-card/styles.css": "./dist/components/record-card/styles.css",
     "./components/scatter-chart": {
       "import": {
         "types": "./dist/components/scatter-chart/index.d.ts",
@@ -966,6 +1068,7 @@
         "default": "./dist/components/scatter-chart/index.cjs"
       }
     },
+    "./components/scatter-chart/styles.css": "./dist/components/scatter-chart/styles.css",
     "./components/search-field": {
       "import": {
         "types": "./dist/components/search-field/index.d.ts",
@@ -976,6 +1079,7 @@
         "default": "./dist/components/search-field/index.cjs"
       }
     },
+    "./components/search-field/styles.css": "./dist/components/search-field/styles.css",
     "./components/section-header": {
       "import": {
         "types": "./dist/components/section-header/index.d.ts",
@@ -986,6 +1090,7 @@
         "default": "./dist/components/section-header/index.cjs"
       }
     },
+    "./components/section-header/styles.css": "./dist/components/section-header/styles.css",
     "./components/select": {
       "import": {
         "types": "./dist/components/select/index.d.ts",
@@ -996,6 +1101,7 @@
         "default": "./dist/components/select/index.cjs"
       }
     },
+    "./components/select/styles.css": "./dist/components/select/styles.css",
     "./components/setting-row": {
       "import": {
         "types": "./dist/components/setting-row/index.d.ts",
@@ -1006,6 +1112,7 @@
         "default": "./dist/components/setting-row/index.cjs"
       }
     },
+    "./components/setting-row/styles.css": "./dist/components/setting-row/styles.css",
     "./components/side-nav": {
       "import": {
         "types": "./dist/components/side-nav/index.d.ts",
@@ -1016,6 +1123,7 @@
         "default": "./dist/components/side-nav/index.cjs"
       }
     },
+    "./components/side-nav/styles.css": "./dist/components/side-nav/styles.css",
     "./components/skeleton": {
       "import": {
         "types": "./dist/components/skeleton/index.d.ts",
@@ -1026,6 +1134,7 @@
         "default": "./dist/components/skeleton/index.cjs"
       }
     },
+    "./components/skeleton/styles.css": "./dist/components/skeleton/styles.css",
     "./components/slider": {
       "import": {
         "types": "./dist/components/slider/index.d.ts",
@@ -1036,6 +1145,7 @@
         "default": "./dist/components/slider/index.cjs"
       }
     },
+    "./components/slider/styles.css": "./dist/components/slider/styles.css",
     "./components/snackbar": {
       "import": {
         "types": "./dist/components/snackbar/index.d.ts",
@@ -1046,6 +1156,7 @@
         "default": "./dist/components/snackbar/index.cjs"
       }
     },
+    "./components/snackbar/styles.css": "./dist/components/snackbar/styles.css",
     "./components/sparkline": {
       "import": {
         "types": "./dist/components/sparkline/index.d.ts",
@@ -1056,6 +1167,7 @@
         "default": "./dist/components/sparkline/index.cjs"
       }
     },
+    "./components/sparkline/styles.css": "./dist/components/sparkline/styles.css",
     "./components/spinner": {
       "import": {
         "types": "./dist/components/spinner/index.d.ts",
@@ -1066,6 +1178,7 @@
         "default": "./dist/components/spinner/index.cjs"
       }
     },
+    "./components/spinner/styles.css": "./dist/components/spinner/styles.css",
     "./components/split-button": {
       "import": {
         "types": "./dist/components/split-button/index.d.ts",
@@ -1076,6 +1189,7 @@
         "default": "./dist/components/split-button/index.cjs"
       }
     },
+    "./components/split-button/styles.css": "./dist/components/split-button/styles.css",
     "./components/splitter": {
       "import": {
         "types": "./dist/components/splitter/index.d.ts",
@@ -1086,6 +1200,7 @@
         "default": "./dist/components/splitter/index.cjs"
       }
     },
+    "./components/splitter/styles.css": "./dist/components/splitter/styles.css",
     "./components/stack": {
       "import": {
         "types": "./dist/components/stack/index.d.ts",
@@ -1096,6 +1211,7 @@
         "default": "./dist/components/stack/index.cjs"
       }
     },
+    "./components/stack/styles.css": "./dist/components/stack/styles.css",
     "./components/stat-group": {
       "import": {
         "types": "./dist/components/stat-group/index.d.ts",
@@ -1106,6 +1222,7 @@
         "default": "./dist/components/stat-group/index.cjs"
       }
     },
+    "./components/stat-group/styles.css": "./dist/components/stat-group/styles.css",
     "./components/step-cards": {
       "import": {
         "types": "./dist/components/step-cards/index.d.ts",
@@ -1116,6 +1233,7 @@
         "default": "./dist/components/step-cards/index.cjs"
       }
     },
+    "./components/step-cards/styles.css": "./dist/components/step-cards/styles.css",
     "./components/stepper": {
       "import": {
         "types": "./dist/components/stepper/index.d.ts",
@@ -1126,6 +1244,7 @@
         "default": "./dist/components/stepper/index.cjs"
       }
     },
+    "./components/stepper/styles.css": "./dist/components/stepper/styles.css",
     "./components/switch": {
       "import": {
         "types": "./dist/components/switch/index.d.ts",
@@ -1136,6 +1255,7 @@
         "default": "./dist/components/switch/index.cjs"
       }
     },
+    "./components/switch/styles.css": "./dist/components/switch/styles.css",
     "./components/tab-bar": {
       "import": {
         "types": "./dist/components/tab-bar/index.d.ts",
@@ -1146,6 +1266,7 @@
         "default": "./dist/components/tab-bar/index.cjs"
       }
     },
+    "./components/tab-bar/styles.css": "./dist/components/tab-bar/styles.css",
     "./components/table": {
       "import": {
         "types": "./dist/components/table/index.d.ts",
@@ -1156,6 +1277,7 @@
         "default": "./dist/components/table/index.cjs"
       }
     },
+    "./components/table/styles.css": "./dist/components/table/styles.css",
     "./components/table-of-contents": {
       "import": {
         "types": "./dist/components/table-of-contents/index.d.ts",
@@ -1166,6 +1288,7 @@
         "default": "./dist/components/table-of-contents/index.cjs"
       }
     },
+    "./components/table-of-contents/styles.css": "./dist/components/table-of-contents/styles.css",
     "./components/text": {
       "import": {
         "types": "./dist/components/text/index.d.ts",
@@ -1176,6 +1299,7 @@
         "default": "./dist/components/text/index.cjs"
       }
     },
+    "./components/text/styles.css": "./dist/components/text/styles.css",
     "./components/textbox": {
       "import": {
         "types": "./dist/components/textbox/index.d.ts",
@@ -1186,6 +1310,7 @@
         "default": "./dist/components/textbox/index.cjs"
       }
     },
+    "./components/textbox/styles.css": "./dist/components/textbox/styles.css",
     "./components/theme-switch": {
       "import": {
         "types": "./dist/components/theme-switch/index.d.ts",
@@ -1196,6 +1321,7 @@
         "default": "./dist/components/theme-switch/index.cjs"
       }
     },
+    "./components/theme-switch/styles.css": "./dist/components/theme-switch/styles.css",
     "./components/tile": {
       "import": {
         "types": "./dist/components/tile/index.d.ts",
@@ -1206,6 +1332,7 @@
         "default": "./dist/components/tile/index.cjs"
       }
     },
+    "./components/tile/styles.css": "./dist/components/tile/styles.css",
     "./components/time-field": {
       "import": {
         "types": "./dist/components/time-field/index.d.ts",
@@ -1216,6 +1343,7 @@
         "default": "./dist/components/time-field/index.cjs"
       }
     },
+    "./components/time-field/styles.css": "./dist/components/time-field/styles.css",
     "./components/timeline": {
       "import": {
         "types": "./dist/components/timeline/index.d.ts",
@@ -1226,6 +1354,7 @@
         "default": "./dist/components/timeline/index.cjs"
       }
     },
+    "./components/timeline/styles.css": "./dist/components/timeline/styles.css",
     "./components/toaster": {
       "import": {
         "types": "./dist/components/toaster/index.d.ts",
@@ -1236,6 +1365,7 @@
         "default": "./dist/components/toaster/index.cjs"
       }
     },
+    "./components/toaster/styles.css": "./dist/components/toaster/styles.css",
     "./components/toggle-button": {
       "import": {
         "types": "./dist/components/toggle-button/index.d.ts",
@@ -1246,6 +1376,7 @@
         "default": "./dist/components/toggle-button/index.cjs"
       }
     },
+    "./components/toggle-button/styles.css": "./dist/components/toggle-button/styles.css",
     "./components/toggle-button-group": {
       "import": {
         "types": "./dist/components/toggle-button-group/index.d.ts",
@@ -1256,6 +1387,7 @@
         "default": "./dist/components/toggle-button-group/index.cjs"
       }
     },
+    "./components/toggle-button-group/styles.css": "./dist/components/toggle-button-group/styles.css",
     "./components/toolbar": {
       "import": {
         "types": "./dist/components/toolbar/index.d.ts",
@@ -1266,6 +1398,7 @@
         "default": "./dist/components/toolbar/index.cjs"
       }
     },
+    "./components/toolbar/styles.css": "./dist/components/toolbar/styles.css",
     "./components/tooltip": {
       "import": {
         "types": "./dist/components/tooltip/index.d.ts",
@@ -1276,6 +1409,7 @@
         "default": "./dist/components/tooltip/index.cjs"
       }
     },
+    "./components/tooltip/styles.css": "./dist/components/tooltip/styles.css",
     "./components/tour": {
       "import": {
         "types": "./dist/components/tour/index.d.ts",
@@ -1286,6 +1420,7 @@
         "default": "./dist/components/tour/index.cjs"
       }
     },
+    "./components/tour/styles.css": "./dist/components/tour/styles.css",
     "./components/transition": {
       "import": {
         "types": "./dist/components/transition/index.d.ts",
@@ -1296,6 +1431,7 @@
         "default": "./dist/components/transition/index.cjs"
       }
     },
+    "./components/transition/styles.css": "./dist/components/transition/styles.css",
     "./components/tree": {
       "import": {
         "types": "./dist/components/tree/index.d.ts",
@@ -1306,6 +1442,7 @@
         "default": "./dist/components/tree/index.cjs"
       }
     },
+    "./components/tree/styles.css": "./dist/components/tree/styles.css",
     "./components/tree-select": {
       "import": {
         "types": "./dist/components/tree-select/index.d.ts",
@@ -1316,6 +1453,7 @@
         "default": "./dist/components/tree-select/index.cjs"
       }
     },
+    "./components/tree-select/styles.css": "./dist/components/tree-select/styles.css",
     "./components/trend-value": {
       "import": {
         "types": "./dist/components/trend-value/index.d.ts",
@@ -1326,6 +1464,7 @@
         "default": "./dist/components/trend-value/index.cjs"
       }
     },
+    "./components/trend-value/styles.css": "./dist/components/trend-value/styles.css",
     "./components/user-menu": {
       "import": {
         "types": "./dist/components/user-menu/index.d.ts",
@@ -1336,6 +1475,7 @@
         "default": "./dist/components/user-menu/index.cjs"
       }
     },
+    "./components/user-menu/styles.css": "./dist/components/user-menu/styles.css",
     "./components/wizard": {
       "import": {
         "types": "./dist/components/wizard/index.d.ts",
@@ -1346,6 +1486,7 @@
         "default": "./dist/components/wizard/index.cjs"
       }
     },
+    "./components/wizard/styles.css": "./dist/components/wizard/styles.css",
     "./locales/ar": {
       "import": {
         "types": "./dist/locales/ar.d.ts",
@@ -1593,6 +1734,9 @@
       "components/image-viewer": [
         "./dist/components/image-viewer/index.d.ts"
       ],
+      "components/kbd": [
+        "./dist/components/kbd/index.d.ts"
+      ],
       "components/key-value-list": [
         "./dist/components/key-value-list/index.d.ts"
       ],
@@ -1836,6 +1980,15 @@
       "styles.css": [
         "./dist/index.css"
       ],
+      "core.css": [
+        "./dist/core.css"
+      ],
+      "components/*/styles.css": [
+        "./dist/components/*/styles.css"
+      ],
+      "shadow.css": [
+        "./dist/shadow.css"
+      ],
       "tokens.css": [
         "./dist/theme/tokens.css"
       ],
@@ -1907,6 +2060,7 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "globals": "^15.14.0",
     "jsdom": "^25.0.1",
+    "postcss": "^8.5.6",
     "prettier": "^3.4.2",
     "publint": "^0.3.2",
     "react": "^19.0.0",

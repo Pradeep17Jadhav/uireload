@@ -6,12 +6,18 @@
  * has something to say. This finds the right place for each message.
  */
 
+import { documentOf, isElement } from "./internal/dom";
 import { topModalNode } from "./internal/layers";
 
 /** Settings of one announcement. */
 export interface AnnounceOptions {
   /** Interrupts what is being read. Only for something that cannot wait, such as a lost connection. @default false */
   urgent?: boolean | undefined;
+  /**
+   * Where the text is put, for an app in a shadow root or an iframe: the `container` of its
+   * `UIReloadConfigProvider`. The components do this by themselves. The end of the page by default.
+   */
+  container?: Element | DocumentFragment | null | undefined;
 }
 
 /** A new region has to be known to the screen reader before its text arrives, or the text is not read. */
@@ -19,14 +25,28 @@ const SETTLE = 100;
 /** Long enough to be read, and short enough that nobody comes across it afterwards. */
 const KEPT = 5000;
 
+/** What `uir-visually-hidden` does. */
+const HIDDEN = {
+  position: "absolute",
+  inlineSize: "1px",
+  blockSize: "1px",
+  margin: "-1px",
+  overflow: "hidden",
+  clipPath: "inset(50%)",
+  whiteSpace: "nowrap",
+} as const;
+
 /** The live region of a host, made on first use. */
-function regionIn(host: Element, urgent: boolean): HTMLElement {
+function regionIn(host: Element | DocumentFragment, urgent: boolean): HTMLElement {
   const politeness = urgent ? "assertive" : "polite";
   for (const child of host.children) {
-    if (child instanceof HTMLElement && child.dataset["uirAnnouncer"] === politeness) return child;
+    if (isElement(child) && (child as HTMLElement).dataset["uirAnnouncer"] === politeness)
+      return child as HTMLElement;
   }
-  const region = host.ownerDocument.createElement("div");
+  const region = documentOf(host).createElement("div");
   region.className = "uir-visually-hidden";
+  /* By hand too: an app in a shadow root has its styles in there, and this may be in the page around it. */
+  Object.assign(region.style, HIDDEN);
   region.dataset["uirAnnouncer"] = politeness;
   region.setAttribute("aria-live", politeness);
   region.setAttribute("aria-relevant", "additions");
@@ -52,9 +72,9 @@ function regionIn(host: Element, urgent: boolean): HTMLElement {
  * <Button onClick={() => announce("Draft saved")}>Save draft</Button>;
  * ```
  */
-export function announce(text: string, { urgent = false }: AnnounceOptions = {}): void {
+export function announce(text: string, { urgent = false, container }: AnnounceOptions = {}): void {
   if (typeof document === "undefined" || text.trim() === "") return;
-  const host = topModalNode() ?? document.querySelector("body");
+  const host = topModalNode() ?? container ?? document.querySelector("body");
   if (host === null) return;
   const region = regionIn(host, urgent);
   /* Each message is an element of its own, so the same words twice are read twice. */

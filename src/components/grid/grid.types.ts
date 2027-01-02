@@ -12,6 +12,9 @@ export type GridSize = GridSpan | Partial<Record<GridBreakpoint, GridSpan>>;
 /** Spacing in multiples of `--uir-space` (a number), or any CSS length (a string). */
 export type GridSpacing = number | string;
 
+/** One spacing, or one per breakpoint. A breakpoint applies from its width upwards. */
+export type GridResponsiveSpacing = GridSpacing | Partial<Record<GridBreakpoint, GridSpacing>>;
+
 export interface GridOwnProps {
   /** Lays its children out on the column grid. @default false */
   container?: boolean | undefined;
@@ -20,12 +23,12 @@ export interface GridOwnProps {
 
   /** Lets a `container` decide how many columns fit: as many as can be this wide, all as wide as each other. The items need no `size`. A number is in pixels. */
   minItemWidth?: number | string | undefined;
-  /** Gap between items, both axes. */
-  spacing?: GridSpacing | undefined;
+  /** Gap between items, both axes. One value, or one per breakpoint: `{ xs: 1, md: 3 }`. */
+  spacing?: GridResponsiveSpacing | undefined;
   /** Gap between rows. Overrides `spacing`. */
-  rowSpacing?: GridSpacing | undefined;
+  rowSpacing?: GridResponsiveSpacing | undefined;
   /** Gap between columns. Overrides `spacing`. */
-  columnSpacing?: GridSpacing | undefined;
+  columnSpacing?: GridResponsiveSpacing | undefined;
   /** Which way the children flow. @default "row" */
   direction?: "row" | "row-reverse" | "column" | "column-reverse" | undefined;
   /** Whether items continue on a new line. @default "wrap" */

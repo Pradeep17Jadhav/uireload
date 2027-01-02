@@ -54,6 +54,13 @@ No new component, but more options in about 45 of them: bookings by the night in
 buttons, badges and chips, cards and chips in `RadioGroup`, tabs that close, and more. An option was added only when a
 common screen needs it, and none of them changes a default. The examples page of the documentation puts them together.
 
+## Done: 1.3.0, shadow roots, smaller stylesheets and equal fields
+
+One new component, `Kbd`. The library works inside a shadow root and an iframe, an app can load the styles of only the components it
+uses, and `npx uireload init` tells coding agents where the docs are. The fields have the same options, every chart can put its
+numbers in the HTML, and tabs and trees can be put in order with a finger. What was planned, and what came out
+differently, is in [`next-minor.md`](./next-minor.md).
+
 ## Done: 1.2.0, search engines
 
 No new component. Every component, hook and icon was read as a search engine reads it, and what it could not see is now in the
@@ -113,19 +120,13 @@ for AI coding agents, are in the same release.
 
 ## Next
 
-| Candidate                                                                                             | Why                                                                                                                                        |
-| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Virtualised `List` and `Table`                                                                        | Only when a consumer's row count makes rendering every row measurable.                                                                     |
-| Responsive `spacing` on Grid                                                                          | `Stack` has it. Add it to Grid when a consumer needs it.                                                                                   |
-| Pasting over several cells in `DataTable`                                                             | Cells are edited one at a time. Add it when a consumer moves work from a spreadsheet.                                                      |
-| Split `BASE_MESSAGES` into one per component                                                          | Every component with a built-in string brings all of them, about 2.5 kB gzipped once per app. Splitting them touches every such component. |
-| Times in `DateRangeField`                                                                             | It picks whole days. Add it with `TimeField` when a consumer needs it.                                                                     |
-| `status` on `Checkbox`, `Switch`, `ColorPicker` and `FileUpload`                                      | The text fields have it. `Switch` has no `invalid` either.                                                                                 |
-| `floatingLabel` on `DateRangeField`, `SearchField`, `NumberField`, `MultiCombobox` and `MentionField` | A form with floating labels has to mix two kinds of label when it uses one of these.                                                       |
-| `presets`, `renderDay` and `showWeekNumbers` on `DateTimeField`                                       | `DateField` has them.                                                                                                                      |
-| The numbers of a chart as a table that is hidden from sight                                           | A chart has a name and no data in the HTML. It helps screen readers and search engines.                                                    |
-| Captions and the rest of the pictures of `ImageViewer` in the HTML                                    | They are there once the viewer is open. Add it when a gallery has to be found by its captions.                                             |
-| `fullWidth`, `readOnly` and `slotProps` on `ColorPicker`                                              | The other fields have them.                                                                                                                |
+These are open:
+
+| Candidate                                 | Why                                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------------------------- |
+| Virtualised `List` and `Table`            | Only when a consumer's row count makes rendering every row measurable.                |
+| Pasting over several cells in `DataTable` | Cells are edited one at a time. Add it when a consumer moves work from a spreadsheet. |
+| Times in `DateRangeField`                 | It picks whole days. Add it with `TimeField` when a consumer needs it.                |
 
 ## Known gaps
 
@@ -134,7 +135,6 @@ Found while building the secondary components and the agent docs, and not fixed 
 | Gap                                                                                                                      | What to do                                                                                                                                                 |
 | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The six language packs were not reviewed by native speakers                                                              | Have each read by someone who speaks it, and note it in `i18n.md`.                                                                                         |
-| Reordering has no way to drag with a finger in `TabBar` and `Tree`, where that scrolls                                   | Add an optional handle, as in `List` and `DataTable`.                                                                                                      |
 | Most AI, social and payment logos are missing from the icons: Claude, OpenAI, Gemini, WhatsApp, Discord, Visa and others | They cannot be drawn exactly by hand. They need a source with the exact shapes, such as Simple Icons. The list is in [`brand-logos.md`](./brand-logos.md). |
 | No measurement of how well an agent uses the library                                                                     | Give an agent the same few screens to build with and without `dist/docs/`, and compare.                                                                    |
 | Phones and tablets were tried in the device mode of Chrome only                                                          | Try the fields, the lists above the keyboard, the drawers and the messages on a real iPhone and a real Android phone.                                      |
@@ -151,7 +151,6 @@ Each of these has a trigger, not a date.
 
 | Deferred                                                | Revisit when                                                                                                                                                                                                                                                                                                                                                                                              |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Per-component CSS                                       | Bundle data shows the stylesheet is a real cost for a consumer.                                                                                                                                                                                                                                                                                                                                           |
 | i18n extraction tooling                                 | The key count makes manual extraction painful. `BASE_MESSAGES` means extraction is optional, not required.                                                                                                                                                                                                                                                                                                |
 | Monorepo packages                                       | Components need independent release cadences, or publishing is slow enough to matter.                                                                                                                                                                                                                                                                                                                     |
 | Automated visual regression                             | A specific class of regression is escaping review.                                                                                                                                                                                                                                                                                                                                                        |

@@ -1,0 +1,48 @@
+/* Kbd. The keys keep their order in every language, as on `Ctrl K`. */
+@layer uireload.components {
+  .uir-kbd {
+    align-items: center;
+    direction: ltr;
+    display: inline-flex;
+    font-family: var(--uir-font-family);
+    font-size: var(--uir-font-size-xs);
+    gap: var(--uir-space-3);
+    unicode-bidi: isolate;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .uir-kbd__key {
+    background-color: var(--uir-kbd-fill, var(--uir-surface-raised));
+    border: var(--uir-control-border-width) solid var(--uir-kbd-border, var(--uir-border));
+    border-block-end-width: var(--uir-border-width-thick);
+    border-radius: var(--uir-kbd-radius, var(--uir-radius-xs));
+    box-sizing: border-box;
+    color: var(--uir-kbd-color, var(--uir-text-muted));
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--uir-font-weight-medium);
+    line-height: var(--uir-line-height-tight);
+    min-inline-size: var(--uir-space-20);
+    padding: var(--uir-space-1) var(--uir-space-4);
+    /* The name of a sign is placed out of the flow, and has to stay with its key. */
+    position: relative;
+    text-align: center;
+  }
+
+  .uir-kbd[data-size="sm"] .uir-kbd__key {
+    min-inline-size: var(--uir-space-16);
+    padding-block: 0;
+    padding-inline: var(--uir-space-3);
+  }
+
+  .uir-kbd[data-size="lg"] {
+    font-size: var(--uir-font-size-sm);
+  }
+
+  .uir-kbd[data-size="lg"] .uir-kbd__key {
+    min-inline-size: var(--uir-space-24);
+    padding-block: var(--uir-space-2);
+    padding-inline: var(--uir-space-6);
+  }
+}

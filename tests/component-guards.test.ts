@@ -76,6 +76,33 @@ describe("mistakes made before", () => {
     ).toEqual(exceptions);
   });
 
+  it("asks `src/internal/dom.ts` about the focus and the page, so that it works in a shadow root", () => {
+    // In one, `document.activeElement` is the host. In an iframe, nothing is an `instanceof` our `Element`.
+    expect(
+      breaking(({ source }) =>
+        /\.activeElement\b|document\.body\b|instanceof (Element|Node|(HTML|SVG)\w*Element)\b/.test(
+          source
+        )
+      )
+    ).toEqual([]);
+  });
+
+  it("asks the document that it is in, and not the one of the page around an iframe", () => {
+    // `documentOf`, `windowOf`, `selectionOf` or `useSurfaceDocument`. What an element is made with does not matter.
+    expect(
+      breaking(({ source }) =>
+        /\bdocument\.(?!createElement\b)|\bwindow\.(matchMedia|getSelection|visualViewport|(inner|outer)\w+|scroll\w*|(add|remove)EventListener)\b|(?<![.\w])(getSelection|matchMedia)\(/.test(
+          source
+        )
+      )
+    ).toEqual([]);
+  });
+
+  it("asks for the direction with `:dir()`, which sees past the edge of a shadow root", () => {
+    // `[dir="rtl"] .uir-switch` looks for an element around it, and the host is out of sight in there.
+    expect(breaking(({ css }) => /\[dir\b/.test(css))).toEqual([]);
+  });
+
   it("takes its `ref` through forwardRef, because React 18 does not pass it as a prop", () => {
     // As a prop it is `undefined` there, without a warning: focus did not go into a popover.
     const takesRef = (name: string): boolean => {

@@ -16,8 +16,9 @@ import {
   type PointerEvent as ReactPointerEvent,
   type RefObject,
 } from "react";
-import { announce } from "../announce";
+import { useAnnounce } from "./use-announce";
 import type { Translate } from "./translate";
+import { activeElementOf, isElement, isFocusLost } from "./dom";
 import { holdPointer } from "./hold-pointer";
 import { useIsomorphicLayoutEffect } from "./use-media-query";
 import { readDirection } from "./use-direction";
@@ -156,6 +157,11 @@ export function useDrag<T>(options: DragOptions<T>): (event: ReactPointerEvent) 
   }, []);
 }
 
+/** A finger on a whole item scrolls the page. Only a handle is there to be dragged. */
+export const isScroll = (event: PointerEvent, grip: string | undefined): boolean =>
+  event.pointerType === "touch" &&
+  (grip === undefined || !isElement(event.target) || event.target.closest(grip) === null);
+
 /** Whether an element comes after the middle of another along an axis, in reading order. */
 export function placeAlong(
   event: PointerEvent,
@@ -181,10 +187,9 @@ export function useRefocus(
     }
     const node = find(wanted.current.id);
     if (!node) return;
-    const active = node.ownerDocument.activeElement;
-    if (active === node) return;
+    if (activeElementOf(node) === node) return;
     /* A lost focus is on the page as a whole. On anything else the user has moved on. */
-    if (active === null || active === node.ownerDocument.querySelector("body")) node.focus();
+    if (isFocusLost(node)) node.focus();
     else wanted.current = null;
   });
   return useCallback((id: string) => {
@@ -202,6 +207,8 @@ export interface ReorderOptions {
   items: string;
   /** Finds the part of an item that is dragged and has the keys. The whole item when left out. */
   handle?: string | undefined;
+  /** Finds the part of an item that a finger drags it by, where the whole item is dragged by a mouse. */
+  grip?: string | undefined;
   axis: "block" | "inline";
   /** The items in their new order, by id, and the one that moved. */
   onMove: (order: string[], id: string) => void;
@@ -220,6 +227,7 @@ export function useReorder({
   container,
   items,
   handle,
+  grip,
   axis,
   onMove,
   nameOf,
@@ -231,6 +239,7 @@ export function useReorder({
   /** Whether the key moved something. */
   onKeyDown: (event: KeyboardEvent) => boolean;
 } {
+  const announce = useAnnounce();
   const all = (): HTMLElement[] =>
     [...(container.current?.querySelectorAll<HTMLElement>(items) ?? [])].filter((node) => {
       /* A list in an item of this list has its own, and a column that is hidden has no place to drop at. */
@@ -263,7 +272,7 @@ export function useReorder({
     );
   };
   const itemAt = (target: EventTarget | null): HTMLElement | null => {
-    if (!(target instanceof Element) || !enabled) return null;
+    if (!isElement(target) || !enabled) return null;
     if (handle !== undefined && target.closest(handle) === null) return null;
     const item = target.closest<HTMLElement>(items);
     return item !== null && all().includes(item) ? item : null;
@@ -271,8 +280,7 @@ export function useReorder({
 
   const onPointerDown = useDrag<HTMLElement>({
     start: (event) => {
-      /* A finger on a whole item scrolls the page. Only a handle is there to be dragged. */
-      if (event.pointerType === "touch" && handle === undefined) return null;
+      if (handle === undefined && isScroll(event, grip)) return null;
       const element = itemAt(event.target);
       return element === null ? null : { element, data: element };
     },

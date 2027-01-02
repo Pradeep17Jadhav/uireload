@@ -10,7 +10,16 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { announce } from "../../announce";
+import { useSurfaceDocument } from "../../internal/surface";
+import {
+  activeElementOf,
+  documentOf,
+  focusedElement,
+  isElement,
+  isFocusable,
+  rootOf,
+} from "../../internal/dom";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   composeRefs,
   computeOverlayPosition,
@@ -41,8 +50,10 @@ import type { TourProps, TourSkipReason, TourStep } from "./tour.types";
 const LOOK_EVERY = 100;
 const LOOK_TIMES = 50;
 
-function findTarget(target: TourStep["target"]): Element | null {
-  if (typeof target === "string") return document.querySelector(target);
+function findTarget(target: TourStep["target"], card: Element): Element | null {
+  /* Around the card first, which is the shadow root of an app that is in one. */
+  if (typeof target === "string")
+    return rootOf(card).querySelector(target) ?? documentOf(card).querySelector(target);
   if (typeof target === "function") return target() ?? null;
   if (target !== null && target !== undefined && "current" in target) return target.current;
   return target ?? null;
@@ -137,6 +148,7 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(inProps,
     ...rest
   } = useDefaultProps("Tour", inProps);
   const t = useTranslator(messages);
+  const announce = useAnnounce();
   const id = useSafeId("uir-tour");
 
   const [wanted, setOpen] = useControllableState<boolean>({
@@ -249,12 +261,13 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(inProps,
 
   /* A step begins: find its target, bring it into view and go there. */
   useIsomorphicLayoutEffect(() => {
-    if (!open || card.current === null) return;
+    const surface = card.current;
+    if (!open || surface === null) return;
     onEnter.current?.();
     let looked = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
     const look = (): boolean => {
-      const node = findTarget(targetOf.current);
+      const node = findTarget(targetOf.current, surface);
       target.current = node;
       if (node !== null) {
         const rect = node.getBoundingClientRect();
@@ -297,15 +310,17 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(inProps,
 
   const next = useRef<HTMLButtonElement | null>(null);
   const opener = useRef<Element | null>(null);
+  const surfaceDocument = useSurfaceDocument();
+  const surfaceDocumentRef = useRef(surfaceDocument);
+  surfaceDocumentRef.current = surfaceDocument;
   useIsomorphicLayoutEffect(() => {
-    if (open) opener.current = document.activeElement;
+    if (open) opener.current = focusedElement(surfaceDocumentRef.current());
   }, [open]);
   useEffect(() => {
     if (!open) return;
     return () => {
       const before = opener.current;
-      if (before instanceof HTMLElement && before.isConnected)
-        before.focus({ preventScroll: true });
+      if (isFocusable(before) && before.isConnected) before.focus({ preventScroll: true });
     };
   }, [open]);
   useFocusTrap({
@@ -332,13 +347,13 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(inProps,
       return;
     }
     /* A button that was pressed may not be there on the next step. */
-    if (!surface.contains(document.activeElement)) {
+    if (!surface.contains(activeElementOf(surface))) {
       (next.current ?? surface).focus({ preventScroll: true });
     }
     /* The first step is read with the dialog. */
     if (first.current) first.current = false;
     else announce(`${progress}. ${body.current?.textContent ?? ""}`);
-  }, [card, index, open, progress]);
+  }, [announce, card, index, open, progress]);
 
   /* ---- Going on ------------------------------------------------------------- */
 
@@ -370,7 +385,7 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(inProps,
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     /* In a field they move the caret. */
     const field = "input, textarea, select, [contenteditable]";
-    if (event.target instanceof Element && event.target.closest(field) !== null) return;
+    if (isElement(event.target) && event.target.closest(field) !== null) return;
     event.preventDefault();
     const ahead = readDirection(event.currentTarget) === "rtl" ? "ArrowLeft" : "ArrowRight";
     if (event.key === ahead) {

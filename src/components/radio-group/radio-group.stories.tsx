@@ -245,3 +245,17 @@ export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },
   args: { label: "كيف نتواصل معك؟", defaultValue: "email" },
 };
+
+/** `status` is for something that is not an error, with the reason in `helperText`. */
+export const Status: Story = {
+  args: {
+    label: "Delivery",
+    status: "warning",
+    helperText: "Express is late this week",
+    defaultValue: "express",
+    options: [
+      { value: "standard", label: "Standard" },
+      { value: "express", label: "Express" },
+    ],
+  },
+};

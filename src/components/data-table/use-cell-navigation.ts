@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
   type RefObject,
 } from "react";
+import { isElement, selectionOf } from "../../internal/dom";
 import { getTabbableElements, readDirection } from "../../internal";
 
 type Cell = HTMLTableCellElement;
@@ -18,7 +19,7 @@ const isShown = (cell: Cell): boolean => getComputedStyle(cell).display !== "non
 
 /** The cell that an event came from. */
 const cellOf = (target: EventTarget, table: HTMLTableElement | null): Cell | null => {
-  const cell = target instanceof Element ? target.closest<Cell>("th, td") : null;
+  const cell = isElement(target) ? target.closest<Cell>("th, td") : null;
   return cell !== null && cell.closest("table") === table ? cell : null;
 };
 
@@ -185,7 +186,7 @@ export function useCellNavigation({
         break;
       case "c":
         /* Text that is marked goes before the cell. */
-        if (!isAll || String(getSelection() ?? "") !== "") return;
+        if (!isAll || String(selectionOf(cell) ?? "") !== "") return;
         void navigator.clipboard?.writeText(cell.innerText).catch(() => undefined);
         break;
       default:

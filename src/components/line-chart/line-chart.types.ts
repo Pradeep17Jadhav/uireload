@@ -28,7 +28,8 @@ export type LineChartPart =
   | "reference"
   | "crosshair"
   | "tooltip"
-  | "empty";
+  | "empty"
+  | "table";
 
 export interface LineChartOwnProps extends CartesianChartProps {
   /**

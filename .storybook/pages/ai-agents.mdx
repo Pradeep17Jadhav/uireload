@@ -8,7 +8,16 @@ The package has documentation written for coding agents, always at the version y
 
 ## Tell your agent about it
 
-Add this to your project's `AGENTS.md`, `CLAUDE.md` or your editor's rules file:
+```bash
+npx uireload init
+```
+
+This adds a few lines to `AGENTS.md`, and makes the file if there is none. If you have a `CLAUDE.md` that does not mention `AGENTS.md`, they go there too. Run it again after an update: it changes only its own lines.
+
+- `--dry` says what it would change, and changes nothing.
+- `--check` fails when the lines are missing or old, for CI.
+
+For another tool, add them to its rules file yourself:
 
 ```md
 This project uses the `uireload` component library. Before writing UI, read

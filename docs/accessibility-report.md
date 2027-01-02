@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 1037 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 1065 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -37,7 +37,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Avatar](#avatar)                           | 16       | 3        | 2     | Yes                | Yes           |
 | [AvatarGroup](#avatar-group)                | 5        | –        | –     | –                  | –             |
 | [Badge](#badge)                             | 7        | –        | –     | –                  | Yes           |
-| [BarChart](#bar-chart)                      | 10       | 2        | –     | –                  | –             |
+| [BarChart](#bar-chart)                      | 11       | 2        | –     | –                  | –             |
 | [BarList](#bar-list)                        | 7        | –        | –     | –                  | Yes           |
 | [BottomNav](#bottom-nav)                    | 6        | –        | –     | –                  | Yes           |
 | [Box](#box)                                 | 1        | –        | –     | –                  | –             |
@@ -50,15 +50,15 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [CallToAction](#call-to-action)             | 5        | –        | –     | –                  | Yes           |
 | [Callout](#callout)                         | 5        | –        | –     | –                  | Yes           |
 | [Carousel](#carousel)                       | 6        | 5        | 1     | Yes                | Yes           |
-| [CascadeSelect](#cascade-select)            | 8        | 3        | 3     | Yes                | Yes           |
+| [CascadeSelect](#cascade-select)            | 9        | 3        | 3     | Yes                | Yes           |
 | [Chat](#chat)                               | 12       | –        | –     | –                  | Yes           |
 | [ChatComposer](#chat-composer)              | 10       | 1        | 1     | –                  | Yes           |
 | [CheckList](#check-list)                    | 5        | –        | –     | –                  | Yes           |
-| [Checkbox](#checkbox)                       | 12       | 4        | 2     | Yes                | Yes           |
+| [Checkbox](#checkbox)                       | 13       | 4        | 2     | Yes                | Yes           |
 | [CheckboxGroup](#checkbox-group)            | 8        | 1        | 1     | –                  | Yes           |
 | [Chip](#chip)                               | 16       | 6        | 4     | Yes                | Yes           |
 | [Collapse](#collapse)                       | 2        | –        | –     | –                  | –             |
-| [ColorPicker](#color-picker)                | 6        | 5        | 1     | –                  | Yes           |
+| [ColorPicker](#color-picker)                | 7        | 5        | 1     | –                  | Yes           |
 | [Combobox](#combobox)                       | 5        | 7        | –     | –                  | Yes           |
 | [CommandPalette](#command-palette)          | 10       | 7        | 1     | –                  | Yes           |
 | [ConfirmDialog](#confirm-dialog)            | 6        | 3        | 1     | –                  | –             |
@@ -68,8 +68,8 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Countdown](#countdown)                     | 9        | –        | –     | –                  | Yes           |
 | [DataTable](#data-table)                    | 20       | 17       | 8     | Yes                | Yes           |
 | [DateField](#date-field)                    | 9        | 11       | 3     | –                  | –             |
-| [DateRangeField](#date-range-field)         | 9        | 7        | –     | –                  | Yes           |
-| [DateTimeField](#date-time-field)           | 7        | 3        | 2     | –                  | Yes           |
+| [DateRangeField](#date-range-field)         | 10       | 7        | –     | –                  | Yes           |
+| [DateTimeField](#date-time-field)           | 8        | 3        | 2     | –                  | Yes           |
 | [Dialog](#dialog)                           | 12       | 10       | 7     | Yes                | Yes           |
 | [Divider](#divider)                         | 12       | –        | –     | Yes                | Yes           |
 | [Drawer](#drawer)                           | 12       | 6        | 4     | Yes                | Yes           |
@@ -78,49 +78,50 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [ErrorBoundary](#error-boundary)            | 7        | –        | –     | –                  | –             |
 | [ExpandableText](#expandable-text)          | 4        | –        | 1     | –                  | –             |
 | [FeatureList](#feature-list)                | 5        | –        | –     | –                  | –             |
-| [FileUpload](#file-upload)                  | 7        | –        | –     | –                  | Yes           |
+| [FileUpload](#file-upload)                  | 8        | –        | –     | –                  | Yes           |
 | [FilterBar](#filter-bar)                    | 6        | –        | –     | –                  | Yes           |
 | [FormField, Label, HelperText](#form-field) | 3        | –        | –     | –                  | –             |
-| [GaugeChart](#gauge-chart)                  | 6        | –        | –     | –                  | Yes           |
-| [Grid](#grid)                               | 3        | –        | –     | –                  | –             |
-| [HeatmapChart](#heatmap-chart)              | 6        | 2        | –     | –                  | Yes           |
+| [GaugeChart](#gauge-chart)                  | 7        | –        | –     | –                  | Yes           |
+| [Grid](#grid)                               | 4        | –        | –     | –                  | –             |
+| [HeatmapChart](#heatmap-chart)              | 7        | 2        | –     | –                  | Yes           |
 | [Icon](#icon)                               | 1        | –        | –     | –                  | –             |
 | [IconButton](#icon-button)                  | 7        | 1        | 1     | Yes                | –             |
 | [ImageViewer](#image-viewer)                | 8        | 5        | 1     | –                  | Yes           |
+| [Kbd](#kbd)                                 | 5        | –        | –     | –                  | –             |
 | [KeyValueList](#key-value-list)             | 5        | –        | –     | –                  | –             |
-| [LineChart](#line-chart)                    | 10       | 3        | –     | –                  | Yes           |
+| [LineChart](#line-chart)                    | 11       | 3        | –     | –                  | Yes           |
 | [Link](#link)                               | 11       | 2        | 2     | Yes                | Yes           |
 | [List](#list)                               | 3        | 1        | 1     | –                  | Yes           |
 | [Loader](#loader)                           | 13       | –        | –     | Yes                | Yes           |
 | [LoadingOverlay](#loading-overlay)          | 7        | 1        | 2     | –                  | Yes           |
 | [MediaFeature](#media-feature)              | 3        | –        | –     | –                  | –             |
-| [MentionField](#mention-field)              | 6        | 3        | 1     | –                  | Yes           |
+| [MentionField](#mention-field)              | 7        | 3        | 1     | –                  | Yes           |
 | [Menu](#menu)                               | 15       | 23       | 19    | Yes                | Yes           |
 | [Meter](#meter)                             | 8        | –        | –     | –                  | Yes           |
 | [MetricPanel](#metric-panel)                | 6        | –        | –     | –                  | Yes           |
 | [MonthPicker](#month-picker)                | 3        | –        | –     | –                  | –             |
-| [MultiCombobox](#multi-combobox)            | 8        | 4        | –     | –                  | Yes           |
+| [MultiCombobox](#multi-combobox)            | 9        | 4        | –     | –                  | Yes           |
 | [Navbar](#navbar)                           | 17       | 5        | 4     | Yes                | Yes           |
 | [NotificationList](#notification-list)      | 5        | –        | 1     | –                  | Yes           |
-| [NumberField](#number-field)                | 7        | 7        | –     | –                  | –             |
+| [NumberField](#number-field)                | 8        | 7        | –     | –                  | –             |
 | [OneTimeCodeField](#one-time-code-field)    | 8        | 1        | –     | –                  | Yes           |
 | [PageFooter](#page-footer)                  | 4        | –        | –     | –                  | –             |
 | [PageHeader](#page-header)                  | 5        | –        | –     | –                  | –             |
 | [Pagination](#pagination)                   | 20       | –        | –     | Yes                | Yes           |
 | [PasswordField](#password-field)            | 7        | 2        | –     | –                  | Yes           |
 | [PeriodNavigator](#period-navigator)        | 7        | 3        | –     | –                  | –             |
-| [PieChart](#pie-chart)                      | 7        | 1        | –     | –                  | –             |
+| [PieChart](#pie-chart)                      | 8        | 1        | –     | –                  | –             |
 | [Popover](#popover)                         | 11       | 8        | 5     | Yes                | Yes           |
 | [PresetSlider](#preset-slider)              | 4        | 1        | –     | –                  | –             |
 | [PricingCard](#pricing-card)                | 4        | –        | –     | –                  | Yes           |
 | [ProgressRing](#progress-ring)              | 6        | –        | –     | –                  | Yes           |
 | [QRCode](#qr-code)                          | 8        | –        | –     | –                  | –             |
-| [RadarChart](#radar-chart)                  | 5        | 1        | –     | –                  | –             |
-| [RadioGroup](#radio-group)                  | 18       | 14       | 6     | Yes                | Yes           |
+| [RadarChart](#radar-chart)                  | 6        | 1        | –     | –                  | –             |
+| [RadioGroup](#radio-group)                  | 19       | 14       | 6     | Yes                | Yes           |
 | [Rating](#rating)                           | 6        | 3        | 1     | Yes                | Yes           |
 | [RecordCard](#record-card)                  | 7        | –        | –     | –                  | Yes           |
-| [ScatterChart](#scatter-chart)              | 7        | 1        | –     | –                  | –             |
-| [SearchField](#search-field)                | 6        | 3        | 2     | –                  | Yes           |
+| [ScatterChart](#scatter-chart)              | 8        | 1        | –     | –                  | –             |
+| [SearchField](#search-field)                | 7        | 3        | 2     | –                  | Yes           |
 | [SectionHeader](#section-header)            | 5        | –        | –     | –                  | –             |
 | [Select](#select)                           | 19       | 29       | 18    | Yes                | Yes           |
 | [SettingRow](#setting-row)                  | 5        | –        | –     | –                  | –             |
@@ -136,8 +137,8 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [StatGroup](#stat-group)                    | 9        | –        | –     | –                  | Yes           |
 | [StepCards](#step-cards)                    | 5        | –        | –     | –                  | Yes           |
 | [Stepper](#stepper)                         | 17       | 1        | 1     | Yes                | Yes           |
-| [Switch](#switch)                           | 16       | 5        | 4     | Yes                | Yes           |
-| [TabBar](#tab-bar)                          | 18       | 18       | 10    | Yes                | Yes           |
+| [Switch](#switch)                           | 17       | 5        | 4     | Yes                | Yes           |
+| [TabBar](#tab-bar)                          | 19       | 18       | 10    | Yes                | Yes           |
 | [Table](#table)                             | 3        | –        | –     | –                  | Yes           |
 | [TableOfContents](#table-of-contents)       | 4        | –        | –     | –                  | Yes           |
 | [Text](#text)                               | 11       | –        | –     | Yes                | –             |
@@ -153,8 +154,8 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [Tooltip](#tooltip)                         | 11       | 3        | –     | Yes                | Yes           |
 | [Tour](#tour)                               | 6        | 4        | 2     | –                  | Yes           |
 | [Transition](#transition)                   | 7        | –        | –     | –                  | –             |
-| [Tree](#tree)                               | 7        | 9        | 5     | Yes                | Yes           |
-| [TreeSelect](#tree-select)                  | 8        | 6        | 3     | –                  | Yes           |
+| [Tree](#tree)                               | 8        | 9        | 5     | Yes                | Yes           |
+| [TreeSelect](#tree-select)                  | 9        | 6        | 3     | –                  | Yes           |
 | [TrendValue](#trend-value)                  | 9        | –        | –     | –                  | Yes           |
 | [UserMenu](#user-menu)                      | 4        | 1        | 3     | –                  | –             |
 | [Wizard](#wizard)                           | 5        | –        | 2     | –                  | –             |
@@ -780,6 +781,14 @@ Tested with keys:
 - stops at the ends without a loop
 - zooms, turns, mirrors and goes back, and starts the next picture afresh
 - zooms by zoomStep, up to maxZoom
+
+<a id="kbd"></a>
+
+### Kbd
+
+Roles, keys and known gaps are in its [README](../src/components/kbd/README.md).
+
+No test presses keys.
 
 <a id="key-value-list"></a>
 

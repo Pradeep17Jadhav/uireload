@@ -56,6 +56,7 @@ A field to choose several options from a list, by typing. The choices show as ch
 | `noOptionsText`     | `ReactNode`                                                     | `"No options"` | Shown when nothing matches.                                                                                                         |
 | `loadingText`       | `ReactNode`                                                     | `"Loading"`    | Shown while loading.                                                                                                                |
 | `label`             | `ReactNode`                                                     | —              | Visible label.                                                                                                                      |
+| `floatingLabel`     | `boolean`                                                       | `false`        | The label rests in the box and moves up onto the edge, as in an outlined `Textbox`.                                                 |
 | `helperText`        | `ReactNode`                                                     | —              | Help or error text under the field.                                                                                                 |
 | `invalid`           | `boolean`                                                       | `false`        | Marks the field as having a problem.                                                                                                |
 | `status`            | `"warning" \| "success" \| "info"`                              | —              | Something to say about the value that is not an error. Put the reason in `helperText`. `invalid` goes before it.                    |
@@ -80,7 +81,7 @@ Provenance is in `docs/references.md`.
 ## CSS contract
 
 ```
-.uir-multi-combobox                      data-size, data-tone, data-open, data-loading, data-invalid, data-status, data-disabled, data-full-width
+.uir-multi-combobox                      data-size, data-tone, data-open, data-loading, data-invalid, data-status, data-disabled, data-floating-label, data-full-width
 .uir-multi-combobox__check               data-state
 .uir-multi-combobox__option-label
 .uir-multi-combobox__plus
@@ -110,6 +111,10 @@ Provenance is in `docs/references.md`.
 ```
 
 Variables (read, never declared): `--uir-multi-combobox-active`, `--uir-multi-combobox-border`, `--uir-multi-combobox-border-hover`, `--uir-multi-combobox-chip-fill`, `--uir-multi-combobox-chip-radius`, `--uir-multi-combobox-chip-text`, `--uir-multi-combobox-fill`, `--uir-multi-combobox-input-min`, `--uir-multi-combobox-menu-max-height`, `--uir-multi-combobox-radius`, `--uir-multi-combobox-ring`.
+
+With `floatingLabel`, the outline and the focus ring are drawn by `FloatingNotch` (`src/internal`), which cuts a gap for
+the label, so nothing has to be painted behind it. The same variables colour them. The control then carries
+`data-floating-notch`, `data-notch-raised` and `data-notch-inert`.
 
 ## Keyboard
 

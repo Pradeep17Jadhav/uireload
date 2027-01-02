@@ -232,3 +232,32 @@ export const HighContrastRtl: Story = {
     </div>
   ),
 };
+
+/** `status` is for something that is not an error, with the reason in `helperText`. */
+export const Status: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      <Checkbox
+        {...args}
+        id="share"
+        label="Share with everyone"
+        status="warning"
+        helperText="Anyone with the link can read it"
+      />
+      <Checkbox
+        {...args}
+        id="two-step"
+        label="Two-step sign-in"
+        status="success"
+        helperText="Your account is safe"
+      />
+      <Checkbox
+        {...args}
+        id="copy"
+        label="Keep a copy"
+        status="info"
+        helperText="Copies are deleted after 30 days"
+      />
+    </div>
+  ),
+};

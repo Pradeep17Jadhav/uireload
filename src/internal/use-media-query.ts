@@ -11,6 +11,7 @@
  */
 
 import { useEffect, useLayoutEffect, useState } from "react";
+import { useSurfaceDocument } from "./surface";
 
 /** `useLayoutEffect` in the browser, `useEffect` on the server (avoids React warnings). */
 export const useIsomorphicLayoutEffect: typeof useLayoutEffect =
@@ -31,11 +32,15 @@ export function isBrowser(): boolean {
  */
 export function useMediaQuery(query: string, defaultMatches = false): boolean {
   const [matches, setMatches] = useState(defaultMatches);
+  const surfaceDocument = useSurfaceDocument();
 
   useIsomorphicLayoutEffect(() => {
-    if (!isBrowser() || typeof window.matchMedia !== "function") return;
+    if (!isBrowser()) return;
+    /* An app in an iframe has the width of the iframe, as its stylesheet has. */
+    const view = surfaceDocument().defaultView ?? window;
+    if (typeof view.matchMedia !== "function") return;
 
-    const list = window.matchMedia(query);
+    const list = view.matchMedia(query);
     const update = (event: MediaQueryList | MediaQueryListEvent): void => {
       setMatches(event.matches);
     };
@@ -50,7 +55,7 @@ export function useMediaQuery(query: string, defaultMatches = false): boolean {
     // Safari < 14 and jsdom fallback.
     list.addListener(update);
     return () => list.removeListener(update);
-  }, [query, setMatches]);
+  }, [query, setMatches, surfaceDocument]);
 
   return matches;
 }

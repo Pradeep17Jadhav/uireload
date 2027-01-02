@@ -10,6 +10,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import { activeElementOf, isFocusLost, selectionOf } from "../../internal/dom";
 import {
   composeRefs,
   cx,
@@ -155,8 +156,8 @@ export const EditableText = forwardRef<HTMLElement, EditableTextProps>(
     };
     /** False once people went on to something else while it was saving. */
     const isHere = (): boolean => {
-      const now = document.activeElement;
-      return now === null || now === document.body || root.current?.contains(now) === true;
+      const node = root.current;
+      return isFocusLost(node) || node?.contains(activeElementOf(node)) === true;
     };
     const save = (refocus: boolean): void => {
       if (busy) return;
@@ -217,7 +218,7 @@ export const EditableText = forwardRef<HTMLElement, EditableTextProps>(
       if (busy || onLeave === "keep") return;
       if (event.currentTarget.contains(event.relatedTarget)) return;
       /* The window lost the focus, and not the field. */
-      if (event.target === document.activeElement) return;
+      if (event.target === activeElementOf(event.target)) return;
       if (onLeave === "save") save(false);
       else cancel(false);
     };
@@ -333,7 +334,8 @@ export const EditableText = forwardRef<HTMLElement, EditableTextProps>(
             {...partProps("display", "uir-editable-text__display", classNames, slotProps)}
             onClick={(event) => {
               /* Someone selecting a part of the text to copy it is not asking to edit it. */
-              if (trigger !== "press" || document.getSelection()?.isCollapsed === false) return;
+              if (trigger !== "press" || selectionOf(event.currentTarget)?.isCollapsed === false)
+                return;
               if ((event.target as Element).closest("a, button") === null) start();
             }}
             onDoubleClick={trigger === "double-press" ? start : undefined}

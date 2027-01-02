@@ -9,7 +9,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { announce } from "../../announce";
+import { activeElementOf } from "../../internal/dom";
+import { useAnnounce } from "../../internal/use-announce";
 import {
   foldText,
   glyph,
@@ -265,7 +266,7 @@ export const CascadeSelect = forwardRef<HTMLButtonElement, CascadeSelectProps>(
     useIsomorphicLayoutEffect(() => {
       const isDeeper = columns.length > depth.current;
       depth.current = columns.length;
-      if (!isDeeper || panel.current?.contains(document.activeElement) !== true) return;
+      if (!isDeeper || panel.current?.contains(activeElementOf(panel.current)) !== true) return;
       panel.current.lastElementChild?.scrollIntoView?.({
         behavior: "smooth",
         block: "nearest",
@@ -563,8 +564,9 @@ export const CascadeSelect = forwardRef<HTMLButtonElement, CascadeSelectProps>(
 
 /** A column that is not there yet, or did not come. Said once, as nothing in a tree is read by itself. */
 function Waiting({ text }: { text: string }): ReactNode {
+  const announce = useAnnounce();
   useIsomorphicLayoutEffect(() => {
     announce(text);
-  }, [text]);
+  }, [announce, text]);
   return <div className="uir-cascade-select__note">{text}</div>;
 }

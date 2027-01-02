@@ -58,6 +58,12 @@ The label rests in the box until there is a value, beside fields that do the sam
 
 <Canvas of={DateTimeFieldStories.FloatingLabel} />
 
+### Quick choices
+
+`presets` are buttons under the calendar. `showWeekNumbers` and `renderDay` add to the calendar what `DateField` can show.
+
+<Canvas of={DateTimeFieldStories.Presets} />
+
 ### Clearable
 
 `clearable` adds a button that empties the field while it has a value.
@@ -92,8 +98,10 @@ These classes are stable:
 - `.uir-date-time-field__button`
 - `.uir-date-time-field__helper`
 - `.uir-date-time-field__popup`
+- `.uir-date-time-field__presets`
+- `.uir-date-time-field__preset`
 
-`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `button`, `helper`, `popup`, `picker`, `calendar`, `time`, `footer`.
+`classNames` has a key for each of these parts: `root`, `label`, `control`, `input`, `button`, `clear`, `helper`, `popup`, `picker`, `calendar`, `time`, `presets`, `preset`, `footer`.
 
 State is exposed as `data-disabled`, `data-full-width`, `data-invalid`, `data-open`, `data-size`.
 

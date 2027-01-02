@@ -118,3 +118,19 @@ export const DarkRtl: Story = {
   args: { defaultValue: ["in", "mh", "pune"], defaultOpen: true, fullWidth: true },
   globals: { scheme: "dark", direction: "rtl" },
 };
+
+/** The label rests in the box until there is a value, beside fields that do the same. */
+export const FloatingLabel: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1.25rem", maxWidth: "20rem" }}>
+      <CascadeSelect
+        {...args}
+        label="City"
+        floatingLabel
+        fullWidth
+        defaultValue={["in", "mh", "pune"]}
+      />
+      <CascadeSelect {...args} label="Empty" floatingLabel fullWidth />
+    </div>
+  ),
+};

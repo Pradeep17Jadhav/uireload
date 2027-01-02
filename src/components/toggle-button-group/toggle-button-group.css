@@ -158,12 +158,17 @@
     }
   }
 
-  .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed],
+  /* Twice, to weigh more than the colours of a pressed `Button`. */
+  .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed][data-pressed],
   .uir-toggle-button-group
     > .uir-toggle-button.uir-button[data-pressed]:not([data-disabled]):hover {
     background-color: transparent;
     border-color: transparent;
     color: var(--uir-button-tint, var(--uir-text));
+  }
+
+  /* Once, so that the one with the focus still goes on top. */
+  .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed] {
     position: relative;
     z-index: auto;
   }
@@ -219,7 +224,8 @@
       flex: 1 1 auto;
     }
 
-    .uir-toggle-button-group[data-orientation="horizontal"] > .uir-toggle-button.uir-button {
+    .uir-toggle-button-group[data-orientation="horizontal"]
+      > .uir-toggle-button.uir-button[data-size] {
       padding-inline: var(--uir-space-8);
     }
   }
@@ -234,7 +240,7 @@
   }
 
   @media (forced-colors: active) {
-    .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed] {
+    .uir-toggle-button-group > .uir-toggle-button.uir-button[data-pressed][data-pressed] {
       color: HighlightText;
     }
 

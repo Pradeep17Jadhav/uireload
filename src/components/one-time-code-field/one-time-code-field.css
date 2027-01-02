@@ -40,21 +40,6 @@
     opacity: var(--uir-disabled-opacity);
   }
 
-  .uir-one-time-code-field[data-status="warning"] {
-    --_status: var(--uir-warning-border);
-    --_status-text: var(--uir-warning-text);
-  }
-
-  .uir-one-time-code-field[data-status="success"] {
-    --_status: var(--uir-success-border);
-    --_status-text: var(--uir-success-text);
-  }
-
-  .uir-one-time-code-field[data-status="info"] {
-    --_status: var(--uir-info-border);
-    --_status-text: var(--uir-info-text);
-  }
-
   .uir-one-time-code-field[data-status] .uir-one-time-code-field__helper {
     color: var(--_status-text);
     font-weight: var(--uir-control-font-weight);
