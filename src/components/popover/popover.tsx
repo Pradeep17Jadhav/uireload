@@ -206,6 +206,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
     style,
     onClose,
     children,
+    prerender = false,
     id,
     ...rest
   } = props;
@@ -474,9 +475,16 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
   /*
    * Nothing is rendered when closed. Not `display: none`, not an empty portal: a surface in the
    * DOM with `aria-hidden` is still reachable by some assistive technology and still creates
-   * a node for a consumer's own `:first-child` selector to trip over.
+   * a node for a consumer's own `:first-child` selector to trip over. `prerender` asks for the
+   * content alone, in a plain hidden element with no role.
    */
-  if (!open) return null;
+  if (!open)
+    return prerender ? (
+      <div hidden>
+        {isRenderable(title) ? <h2>{title}</h2> : null}
+        {children}
+      </div>
+    ) : null;
 
   const resolved = resolveAnchor(source);
   const hasAnchor = isPositionSource(resolved);

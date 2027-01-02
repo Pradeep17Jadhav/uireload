@@ -440,3 +440,16 @@ describe("Pagination: numbers of the language", () => {
     expect(screen.getByRole("status")).toHaveTextContent("٥");
   });
 });
+
+describe("Pagination: search engines", () => {
+  it("names its arrows in text and says which page comes before and after", () => {
+    render(<Pagination page={1} pageCount={4} getPageHref={(page) => `?page=${page + 1}`} />);
+    const previous = screen.getByRole("link", { name: "Previous page" });
+    const next = screen.getByRole("link", { name: "Next page" });
+    expect(previous).toHaveAttribute("rel", "prev");
+    expect(previous).toHaveTextContent("Previous page");
+    expect(next).toHaveAttribute("rel", "next");
+    expect(next).toHaveTextContent("Next page");
+    expect(screen.getByRole("link", { name: "Page 3" })).not.toHaveAttribute("rel");
+  });
+});

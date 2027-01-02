@@ -48,7 +48,7 @@ export interface TransitionOwnProps extends SharedTransitionProps {
   appear?: boolean | undefined;
   /** How long to wait before it starts to come in, in milliseconds. @default 0 */
   delay?: number | undefined;
-  /** Takes the content off the page once it is gone, and with it the room it had. @default false */
+  /** Takes the content off the page once it is gone, and with it the room it had. A search engine does not find it then. @default false */
   unmountOnExit?: boolean | undefined;
   /** Called when it has come in, with `true`, or gone, with `false`. */
   onTransitionDone?: ((open: boolean) => void) | undefined;

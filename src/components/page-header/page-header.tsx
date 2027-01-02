@@ -41,6 +41,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
       title,
       eyebrow,
       breadcrumbs,
+      structuredData,
       back,
       media,
       status,
@@ -76,6 +77,7 @@ export const PageHeader = forwardRef<HTMLElement, PageHeaderProps>(
             items={breadcrumbs}
             maxItems="auto"
             size="sm"
+            structuredData={structuredData}
             linkComponent={linkComponent}
             messages={messages}
             className={cx("uir-page-header__breadcrumbs", classNames?.breadcrumbs)}

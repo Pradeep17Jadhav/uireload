@@ -29,6 +29,10 @@ export interface UserMenuItem {
   badge?: ReactNode | undefined;
   /** Makes the row a link. */
   href?: string | undefined;
+  /** Where the link opens. Only with `href`. */
+  target?: string | undefined;
+  /** The link's `rel`, such as `"nofollow"`. Only with `href`; never defaulted. */
+  rel?: string | undefined;
   /** Colour of the row. Use `danger` for something that cannot be undone. */
   tone?: Tone | undefined;
   /** Greys out the row. */

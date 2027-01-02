@@ -14,6 +14,7 @@ is recorded in `docs/references.md`, which is not published.
 | `children`             | `ReactNode`                                                      | —                      |                                                                                                       |
 | `open`                 | `boolean`                                                        | `false`                | Controlled when set.                                                                                  |
 | `defaultOpen`          | `boolean`                                                        | `false`                | Uncontrolled initial state.                                                                           |
+| `prerender`            | `boolean`                                                        | `false`                | Keeps the content in the HTML while it is closed, hidden, for search engines.                         |
 | `onOpenChange`         | `(open: boolean) => void`                                        | —                      | Called when the drawer asks to close, controlled or not.                                              |
 | `onClose`              | `(reason: DrawerCloseReason) => void`                            | —                      | Called when the drawer asks to close, with why.                                                       |
 | `placement`            | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"`       | Logical.                                                                                              |
@@ -123,7 +124,7 @@ if (!present) return null;
 go of the focus and the scroll for that moment.
 
 A drawer that is always in the DOM and merely `hidden` puts a `role="dialog"` and an `aria-modal` in the
-accessibility tree for a panel nobody is looking at.
+accessibility tree for a panel nobody is looking at. `prerender` keeps only the content, in a plain hidden element.
 
 This is the **opposite** of what `Tooltip` does with its surface, and deliberately: a tooltip's
 description is read as part of the trigger's name, so the element has to exist first (see
@@ -218,6 +219,10 @@ wait for it. With `transition="slide"` it moves for `--uir-duration`, and not at
 ## On phones and tablets
 
 - A drawer is never wider or higher than the screen, and stays clear of the notch and the home bar.
+
+## Search engines
+
+- The content is not in the HTML while the drawer is closed. `prerender` puts it there, hidden. Use it for a menu whose links are nowhere else on the page.
 
 ## Accessibility
 

@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 1033 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 1035 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -41,7 +41,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [BarList](#bar-list)                        | 7        | –        | –     | –                  | Yes           |
 | [BottomNav](#bottom-nav)                    | 6        | –        | –     | –                  | Yes           |
 | [Box](#box)                                 | 1        | –        | –     | –                  | –             |
-| [Breadcrumbs](#breadcrumbs)                 | 6        | –        | 1     | –                  | Yes           |
+| [Breadcrumbs](#breadcrumbs)                 | 7        | –        | 1     | –                  | Yes           |
 | [BreakdownBar](#breakdown-bar)              | 4        | –        | –     | –                  | Yes           |
 | [Button](#button)                           | 11       | 4        | 1     | Yes                | –             |
 | [ButtonGroup](#button-group)                | 8        | –        | –     | –                  | –             |
@@ -100,13 +100,13 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [MetricPanel](#metric-panel)                | 6        | –        | –     | –                  | Yes           |
 | [MonthPicker](#month-picker)                | 3        | –        | –     | –                  | –             |
 | [MultiCombobox](#multi-combobox)            | 8        | 4        | –     | –                  | Yes           |
-| [Navbar](#navbar)                           | 16       | 4        | 3     | Yes                | Yes           |
+| [Navbar](#navbar)                           | 16       | 5        | 4     | Yes                | Yes           |
 | [NotificationList](#notification-list)      | 5        | –        | 1     | –                  | Yes           |
 | [NumberField](#number-field)                | 7        | 7        | –     | –                  | –             |
 | [OneTimeCodeField](#one-time-code-field)    | 8        | 1        | –     | –                  | Yes           |
 | [PageFooter](#page-footer)                  | 4        | –        | –     | –                  | –             |
 | [PageHeader](#page-header)                  | 5        | –        | –     | –                  | –             |
-| [Pagination](#pagination)                   | 19       | –        | –     | Yes                | Yes           |
+| [Pagination](#pagination)                   | 20       | –        | –     | Yes                | Yes           |
 | [PasswordField](#password-field)            | 7        | 2        | –     | –                  | Yes           |
 | [PeriodNavigator](#period-navigator)        | 7        | 3        | –     | –                  | –             |
 | [PieChart](#pie-chart)                      | 7        | 1        | –     | –                  | –             |
@@ -941,6 +941,7 @@ Tested with keys:
 - activates a link on Enter
 - closes on Escape and gives focus back to the toggle
 - opens them at a press, and closes with Escape and a press outside
+- keeps the links of a closed item in the page, out of reach
 
 <a id="notification-list"></a>
 

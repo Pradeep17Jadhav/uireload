@@ -57,6 +57,10 @@ export interface MenuItem {
   tone?: Tone | undefined;
   /** Makes the item a link. */
   href?: string | undefined;
+  /** Where the link opens. Only with `href`. */
+  target?: string | undefined;
+  /** The link's `rel`, such as `"nofollow"`. Only with `href`; never defaulted. */
+  rel?: string | undefined;
 
   /** Secondary text under or beside the label. */
   description?: ReactNode | undefined;

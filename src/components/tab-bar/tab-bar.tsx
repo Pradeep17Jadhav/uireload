@@ -16,6 +16,7 @@ import {
   composeRefs,
   dataAttributes,
   cx,
+  FoundPanel,
   idPart,
   useControllableState,
   useDefaultProps,
@@ -479,8 +480,8 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
         scroll it — a panel with no tab stop is a panel whose overflow is unreachable from the
         keyboard.
         *
-        `hidden` rather than unmounted unless `lazy` is set, so find-in-page still finds a panel the
-        user cannot currently see.
+        `hidden` rather than unmounted unless `lazy` is set, so that the text is in the page
+        for a search engine. `FoundPanel` lets find in page and a link from a search result open it.
         */}
       {items.map((item) => {
         if (!isRenderable(item.panel)) return null;
@@ -489,13 +490,12 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
          * `lazy` unmounts the unselected panels; the default keeps them mounted and `hidden`.
          *
          * Unmounting is what a consumer opts into — it is cheaper — and it is opt-in because it costs
-         * find-in-page: a user searching the page for text they can see in another tab cannot find it
-         * if that tab was never rendered.
+         * find-in-page and the search engine: neither can find text in a tab that was never rendered.
          */
         if (lazy && item.value !== selected) return null;
 
         return (
-          <div
+          <FoundPanel
             key={`panel-${item.value}`}
             id={`${baseId}-panel-${idPart(item.value)}`}
             role="tabpanel"
@@ -503,9 +503,17 @@ export const TabBar = forwardRef<HTMLDivElement, TabBarProps>(function TabBar(in
             aria-labelledby={`${baseId}-tab-${idPart(item.value)}`}
             tabIndex={0}
             hidden={item.value !== selected}
+            onFound={
+              disabled || item.disabled === true
+                ? undefined
+                : () => {
+                    setSelected(item.value);
+                    setFocused(item.value);
+                  }
+            }
           >
             {item.panel}
-          </div>
+          </FoundPanel>
         );
       })}
     </div>

@@ -101,7 +101,7 @@ export const UserMenu = forwardRef<HTMLButtonElement, UserMenuProps>(
         <ListItemButton
           {...(item.href === undefined || item.disabled
             ? {}
-            : { as: linkComponent, href: item.href })}
+            : { as: linkComponent, href: item.href, target: item.target, rel: item.rel })}
           disabled={item.disabled}
           className={cx("uir-user-menu__item", classNames?.item)}
           data-tone={item.tone}

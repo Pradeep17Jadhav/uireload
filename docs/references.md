@@ -1685,6 +1685,22 @@ Read when every component was reviewed for keys that belong to the browser.
 | The same in `TabBar` and `Slider`        | Our own. `@mui/material/Tabs/Tabs.js` and `Slider/useSlider.js` do not look at modifiers                     |
 | One message for the name of `Pagination` | `@mui/material/Pagination/Pagination.js` - `aria-label` is one text, "pagination navigation"                 |
 
+### Search engines
+
+Read when every component was reviewed for what a crawler gets. Neither library writes structured data, uses
+`hidden="until-found"`, or sets `rel="prev"` and `"next"`.
+
+| Choice                                                      | Source                                                                                                                                                   |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Closed panels stay in the HTML                              | `@mui/material/Accordion/Accordion.js` and `Collapse/Collapse.js` - mounted unless `unmountOnExit`                                                       |
+| `prerender` on `Dialog`, `Drawer` and `Popover`             | `@mui/material/Modal/Modal.d.ts` - `keepMounted`, "useful in SEO situation". Named otherwise, because ours mounts the content again when it opens        |
+| Hidden steps of `Breadcrumbs` stay links in the page        | `@ui5/webcomponents/dist/BreadcrumbsTemplate.js` - the overflow keeps its links. `@mui/material/Breadcrumbs/Breadcrumbs.js` drops them                   |
+| Pages as links                                              | `@mui/material/PaginationItem/PaginationItem.js` - `component` and `href`                                                                                |
+| No `rel` by itself                                          | Against `@ui5/webcomponents/dist/Link.js`, which adds `noreferrer noopener` to a link of another site in a new tab. Browsers do the second by themselves |
+| Pictures as `<img>`                                         | Against `@mui/material/CardMedia/CardMedia.js`, which draws a CSS background unless `component="img"`                                                    |
+| Names of icons                                              | `@mui/material/SvgIcon/SvgIcon.js` - `titleAccess` as `<title>`; `@ui5/webcomponents/dist/IconTemplate.js` - the same                                    |
+| Structured data, `until-found`, names as text in icon links | Our own                                                                                                                                                  |
+
 ## Versions
 
 Read from `../referenceUILibraries/package.json` and the installed `package.json` before citing a

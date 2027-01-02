@@ -13,13 +13,17 @@ export interface SideNavItem {
   icon?: ReactNode | undefined;
   /** Where the item goes. Without it, the item is a button. */
   href?: string | undefined;
+  /** Where the link opens. Only with `href`. */
+  target?: string | undefined;
+  /** The link's `rel`, such as `"nofollow"`. Only with `href`; never defaulted. */
+  rel?: string | undefined;
   /** Runs when an item without an `href` is chosen. */
   onSelect?: (() => void) | undefined;
   /** Something small after the label, such as a `Badge` with a count. */
   badge?: ReactNode | undefined;
   /** Shows the item but does not follow it. @default false */
   disabled?: boolean | undefined;
-  /** Items under this one. It then opens and closes. */
+  /** Items under this one. It then opens and closes. Their links stay in the HTML while it is closed. */
   items?: readonly SideNavItem[] | undefined;
 }
 

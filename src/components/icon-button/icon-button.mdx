@@ -112,6 +112,10 @@ State is exposed through `data-edge` (when `edge` is set) plus every attribute `
 
 `edge` uses logical `margin-inline-start` / `margin-inline-end`, so it mirrors in RTL. The square box is driven by `--uir-control-height-*`, so it lines up with a `Button` of the same size.
 
+## Search engines
+
+- As a link, it has its `aria-label` as hidden text too, because a search engine names a link by its text.
+
 ## Accessibility
 
 - **The accessible name is the whole contract here.** An unnamed icon button is announced as "button".

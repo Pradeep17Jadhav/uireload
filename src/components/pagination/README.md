@@ -228,6 +228,12 @@ overflows is a row whose last pages are unreachable.
 The current page is a **solid accent fill**, not an outline: an outlined current page on a row of
 filled ones reads as "selected but not active", and the whole point is that this is where the user is.
 
+## Search engines
+
+- With `getPageHref` each page is a link that a crawler follows. Without it the pages are buttons, and it finds the first page only.
+- The arrows have `rel="prev"` and `rel="next"`, and their name as text.
+- Give every page its own address, with no `#`.
+
 ## Accessibility
 
 - A `<nav>` with `aria-label`, so it is distinguishable from every other landmark by a user moving
@@ -249,10 +255,8 @@ filled ones reads as "selected but not active", and the whole point is that this
 
 - **No `sizes` prop.** There is no items-per-page control. It changes what "page 3" means, so it
   belongs to whatever owns the query, not to the pagination row.
-- **No `href` / router links.** Every control is a `<button>`, because a client-side router is a
-  per-project decision (see `Link`'s README for the same reasoning). A consumer who wants real links
-  gets them by rendering their own list — which is why `pageCount` and `onPageChange` are separated from
-  the markup.
+- **No router links.** `getPageHref` makes the pages real links, and with `onPageChange` a plain press is handled
+  by your code. There is no `linkComponent`.
 - **Jump-to-page.** A number input for "go to page 47" is a real need at 200 pages and a real cost in
   complexity, and it duplicates the stepper. Not built; `page` being fully controlled means a consumer
   can drive the component from their own field.

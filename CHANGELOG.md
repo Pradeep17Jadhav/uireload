@@ -7,9 +7,40 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.2.0] - 2027-01-02
+
+A review of every component, hook and icon for search engines. Nothing you use is removed or changes its look, so there is
+nothing to do when you update. What each component does, and what is left to you, is in
+[the guide for search engines](./docs/seo.md).
+
+### Added
+
+- **`structuredData` on `Breadcrumbs` and `PageHeader`:** the path as `BreadcrumbList`, which a search engine can show in place
+  of the address. `{ baseUrl }` makes whole addresses of paths, and `textValue` on an item names a label that is not text.
+- **`prerender` on `Dialog`, `Drawer` and `Popover`:** keeps the content in the HTML while it is closed, hidden, so that its
+  text and links can be found.
+- **Closed panels of `Accordion` and `TabBar` can be found.** Find in page, a link to an `id` inside and the link to a piece of
+  text on a search result open the right panel, in browsers that know `hidden="until-found"`.
+- **`target` and `rel` on the items of `Navbar`, `SideNav`, `BarList`, `Menu`, `UserMenu` and `NotificationList`, and on
+  `RecordCard`,** for links to other sites and for `nofollow`.
+- **`imageLoading` on `ImageViewer`:** `eager` for pictures at the top of a page.
+- `rel="prev"` and `rel="next"` on the arrows of `Pagination`, when its pages are links.
+- A guide for search engines, in the repository and in the docs for coding agents.
+
 ### Changed
 
 - The homepage link on the npm page now goes to the website, https://uireload.pradeepjadhav.com/, instead of the GitHub README.
+
+### Fixed
+
+- **Links in a closed item of `Navbar`, and in closed items, closed groups and the icon-only mode of `SideNav`, were not in the
+  HTML,** so a search engine did not find those pages. They are there now, hidden. In a test, query them by role, which skips
+  what is hidden.
+- **The steps that `Breadcrumbs` puts behind its button were not in the HTML.** They are now.
+- **Links that show only an icon had no text:** the way back in `PageHeader`, an `IconButton` with an `href`, and the arrows of
+  `Pagination`. Their name is there as hidden text too.
+- **The small pictures of `ImageViewer` had an empty `alt`.** They have the one you give.
+- **The stylesheet switched `hidden="until-found"` off everywhere on the page,** also outside the components.
 
 ## [1.1.1] - 2026-12-30
 

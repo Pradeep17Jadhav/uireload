@@ -160,6 +160,10 @@ Notes:
 - Everything that scrolls inside a popover gets a thin scrollbar in the theme's text colour instead of the platform's arrowed default.
 - There are no built-in entry or exit animations. Add your own CSS keyed off the surface's `data-*` attributes if needed.
 
+## Search engines
+
+- The content is not in the HTML while the popover is closed. `prerender` puts it there, hidden.
+
 ## Accessibility
 
 - `role="dialog"` is emitted for every popover, modal or not, so a non-modal surface is still a group of content a screen-reader user can enter and leave deliberately.

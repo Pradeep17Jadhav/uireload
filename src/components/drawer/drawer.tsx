@@ -64,6 +64,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
   const props = useDefaultProps("Drawer", inProps);
   const {
     children,
+    prerender = false,
     open: openProp,
     defaultOpen = false,
     onClose,
@@ -274,6 +275,17 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
         'A `role="dialog"` with no name is announced as "dialog" and nothing else.'
     );
   }, [isNamed, open]);
+
+  if (!present && prerender) {
+    return (
+      <div hidden>
+        {header}
+        {isRenderable(title) ? <h2>{title}</h2> : null}
+        {children}
+        {footer}
+      </div>
+    );
+  }
 
   return (
     <Portal>

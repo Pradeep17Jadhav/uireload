@@ -1,6 +1,6 @@
 /** Breadcrumbs: the path from the top of the site to this page. */
 
-import { forwardRef, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, forwardRef, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   composeRefs,
   cx,
@@ -12,6 +12,7 @@ import {
   useIsomorphicLayoutEffect,
 } from "../../internal";
 import { Popover } from "../popover";
+import { breadcrumbList } from "./structured-data";
 import type { BreadcrumbItem, BreadcrumbsProps } from "./breadcrumbs.types";
 
 /**
@@ -46,6 +47,7 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       itemsBeforeCollapse = 1,
       itemsAfterCollapse = 1,
       collapseTo = "menu",
+      structuredData = false,
       wrap = true,
       underline = "hover",
       size = "md",
@@ -113,6 +115,8 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
 
     const marked = items.findIndex((item) => item.current === true);
     const currentIndex = marked === -1 ? items.length - 1 : marked;
+    const data =
+      structuredData === false ? null : breadcrumbList(items, currentIndex, structuredData);
 
     const content = (item: BreadcrumbItem): ReactNode => (
       <>
@@ -194,39 +198,45 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       >
         <ol {...partProps("list", "uir-breadcrumbs__list", classNames, slotProps)} ref={listRef}>
           {items.map((item, index) => {
-            const firstHidden = hiddenCount > 0 && index === before;
-            if (index >= before && index < before + hiddenCount && !firstHidden) return null;
+            const collapsed = index >= before && index < before + hiddenCount;
             return (
-              <li
-                {...partProps("item", "uir-breadcrumbs__item", classNames, slotProps)}
-                key={item.id}
-              >
-                {firstHidden ? (
-                  <button
-                    {...partProps("more", "uir-breadcrumbs__more", classNames, slotProps)}
-                    ref={moreRef}
-                    type="button"
-                    aria-label={t("breadcrumbs.more", { count: hiddenCount })}
-                    aria-haspopup={collapseTo === "menu" ? "dialog" : undefined}
-                    aria-expanded={collapseTo === "menu" ? open : undefined}
-                    onClick={() => {
-                      if (collapseTo === "menu") setOpen(!open);
-                      else {
-                        setExpanded(true);
-                        /* The button is about to go, so the focus moves to the path itself. */
-                        listRef.current
-                          ?.querySelector<HTMLElement>("a, button:not(.uir-breadcrumbs__more)")
-                          ?.focus();
-                      }
-                    }}
-                  >
-                    {glyph("more")}
-                  </button>
-                ) : (
-                  step(item, index === currentIndex)
-                )}
-                {index < items.length - 1 ? divider : null}
-              </li>
+              <Fragment key={item.id}>
+                {collapsed && index === before ? (
+                  <li {...partProps("item", "uir-breadcrumbs__item", classNames, slotProps)}>
+                    <button
+                      {...partProps("more", "uir-breadcrumbs__more", classNames, slotProps)}
+                      ref={moreRef}
+                      type="button"
+                      aria-label={t("breadcrumbs.more", { count: hiddenCount })}
+                      aria-haspopup={collapseTo === "menu" ? "dialog" : undefined}
+                      aria-expanded={collapseTo === "menu" ? open : undefined}
+                      onClick={() => {
+                        if (collapseTo === "menu") setOpen(!open);
+                        else {
+                          setExpanded(true);
+                          /* The button is about to go, so the focus moves to the path itself. */
+                          listRef.current
+                            ?.querySelector<HTMLElement>(
+                              "li:not([hidden]) > :is(a, button:not(.uir-breadcrumbs__more))"
+                            )
+                            ?.focus();
+                        }
+                      }}
+                    >
+                      {glyph("more")}
+                    </button>
+                    {divider}
+                  </li>
+                ) : null}
+                {/* A collapsed step stays in the page: a search engine follows links, and presses no button. */}
+                <li
+                  {...partProps("item", "uir-breadcrumbs__item", classNames, slotProps)}
+                  hidden={collapsed}
+                >
+                  {step(item, index === currentIndex)}
+                  {index < items.length - 1 ? divider : null}
+                </li>
+              </Fragment>
             );
           })}
         </ol>
@@ -248,6 +258,9 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             </ul>
           </Popover>
         ) : null}
+        {data === null ? null : (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: data }} />
+        )}
       </nav>
     );
   }

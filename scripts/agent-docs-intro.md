@@ -63,6 +63,10 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
   needs `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`. For a `DataTable`
   with many columns set `narrowColumns="cards"`, for a long form in a `Dialog` set `fullScreenBelow="sm"`, and put a
   `SideNav` in an `AppShell`, which makes it a drawer.
+- **Search engines:** they follow `<a href>` and read only what is in the HTML. Give navigation an `href`, `Pagination` a
+  `getPageHref` and pictures an `alt`. Keep text that should be found out of `lazy` and `unmountOnExit`, and set `prerender` on
+  a `Dialog`, `Drawer` or `Popover` that holds it. `Breadcrumbs` adds structured data with `structuredData`. One `h1` on a page:
+  `PageHeader` makes it. See [search engines](guides/seo.md).
 - **Styling:** set `--uir-*` variables in CSS. Do not hardcode colors or override internal class names.
 
 ## Components
@@ -74,5 +78,6 @@ Import from `uireload/components/<name>`, or everything from `uireload`. Icons a
 - [Theming](guides/theming.md): every token, `createTheme`, dark and high-contrast schemes
 - [Customizing](guides/customizing.md): styling one part, app-wide default props, hooks
 - [Accessibility](guides/accessibility.md)
+- [Search engines](guides/seo.md): links, headings, closed content, structured data, pictures
 - [Right-to-left](guides/rtl.md)
 - [Translations](guides/i18n.md)

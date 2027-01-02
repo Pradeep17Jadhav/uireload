@@ -103,6 +103,10 @@ State attributes: `data-edge`, plus everything `Button` renders.
 `edge` uses logical `margin-inline-start` / `margin-inline-end`, so it mirrors in
 RTL. MUI calls it `edge` and implements it the same way.
 
+## Search engines
+
+- As a link, it has its `aria-label` as hidden text too, because a search engine names a link by its text.
+
 ## Accessibility
 
 - **The accessible name is the whole contract here.** An unnamed icon button is

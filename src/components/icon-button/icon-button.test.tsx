@@ -284,3 +284,20 @@ describe("IconButton: direction and scheme", () => {
     }
   });
 });
+
+describe("IconButton: as a link", () => {
+  it("has its name in text too, and a button does not", () => {
+    render(
+      <>
+        <IconButton as="a" href="/back" aria-label="Back">
+          <svg aria-hidden="true" />
+        </IconButton>
+        <IconButton aria-label="Close">
+          <svg aria-hidden="true" />
+        </IconButton>
+      </>
+    );
+    expect(screen.getByRole("link", { name: "Back" })).toHaveTextContent("Back");
+    expect(screen.getByRole("button", { name: "Close" })).toHaveTextContent("");
+  });
+});

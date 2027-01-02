@@ -108,9 +108,8 @@ export interface TabBarOwnProps {
   /**
    * Whether the panels are rendered only for the selected tab.
    *
-   * Off by default. Hiding a panel removes it from the accessibility tree and from find-in-page, so a
-   * user searching the page for text they can see in another tab cannot find it. Mounting every panel
-   * costs the consumer's own code; the choice is theirs.
+   * Off by default, so that the text of every tab is in the HTML, where find in page and a search engine find
+   * it. Mounting every panel costs the consumer's own code; the choice is theirs.
    *
    * @default false
    */

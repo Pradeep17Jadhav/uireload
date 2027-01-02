@@ -18,6 +18,7 @@ React.
 - **Light, dark and high-contrast themes**, switched with one attribute.
 - **Easy to theme:** change a few colors in CSS, or build a whole theme from one object.
 - **Accessible:** full keyboard support, screen-reader labels and visible focus.
+- **Ready for search engines:** HTML from the server, real links and headings, closed menus and panels that crawlers can read.
 - **Phones, tablets and desktops:** every component works from 320px up, with larger controls where you use a finger.
 - **Right-to-left and translations** work out of the box.
 - **Plain CSS:** no CSS-in-JS and no provider needed. The styles for every component are about 83 kB compressed.
@@ -362,6 +363,7 @@ TONES.map((tone) => <option key={tone}>{tone}</option>);
 - [Component guides](https://github.com/Pradeep17Jadhav/uireload/blob/main/src/components): props, keyboard and styling for each component.
 - [Accessibility](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/accessibility.md), [right-to-left](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/rtl.md) and
   [translations](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/i18n.md).
+- [Search engines](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/seo.md): what the components do for SEO, and what is left to you.
 - [Changelog](./CHANGELOG.md), including how to update to 1.0.0, and what 1.1.1 fixed in 1.1.0.
 - [To do for 2.0.0](https://github.com/Pradeep17Jadhav/uireload/blob/main/docs/next-major.md): what the next major release will rename or change.
 

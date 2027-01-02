@@ -58,6 +58,8 @@ export const RecordCard = forwardRef<HTMLElement, RecordCardProps>(
       children,
       footer,
       href,
+      target,
+      rel,
       onClick,
       linkComponent,
       selected,
@@ -120,6 +122,8 @@ export const RecordCard = forwardRef<HTMLElement, RecordCardProps>(
                   as={isLink ? linkComponent : "button"}
                   type={isLink ? undefined : "button"}
                   href={href}
+                  target={target}
+                  rel={rel}
                   onClick={onClick}
                   tone="neutral"
                   underline="none"

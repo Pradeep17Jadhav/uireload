@@ -124,6 +124,12 @@ Only the position between the arrows, for a phone.
 
 <Canvas of={PaginationStories.ThreeSiblings} />
 
+### Links
+
+`getPageHref` makes each page a link, for a list that search engines should find.
+
+<Canvas of={PaginationStories.Links} />
+
 ### Few pages
 
 A short collection shows every page, with nothing left out.
@@ -189,6 +195,12 @@ Every control is square and sized off `--uir-control-height-md`, including the e
 `.uir-pagination__current` is stable too.
 
 `.uir-pagination__jump` is stable too.
+
+## Search engines
+
+- With `getPageHref` each page is a link that a crawler follows. Without it the pages are buttons, and it finds the first page only.
+- The arrows have `rel="prev"` and `rel="next"`, and their name as text.
+- Give every page its own address, with no `#`.
 
 ## Accessibility
 

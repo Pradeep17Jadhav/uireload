@@ -387,7 +387,11 @@ export interface UseInViewOptions {
   enabled?: boolean | undefined;
 }
 
-/** Whether an element is on the screen. For showing something as it is scrolled to, or loading more. */
+/**
+ * Whether an element is on the screen. For showing something as it is scrolled to, or loading more.
+ *
+ * It is `false` on a server. Render text that a search engine should find either way, and use this for how it comes in.
+ */
 export function useInView(
   ref: RefObject<Element | null>,
   { amount = 0, margin, once = false, enabled = true }: UseInViewOptions = {}

@@ -57,6 +57,10 @@ export interface RecordCardOwnProps {
   footer?: ReactNode | undefined;
   /** Makes the card a link to this address. The controls in it keep working. */
   href?: string | undefined;
+  /** Where the link opens. Only with `href`. */
+  target?: string | undefined;
+  /** The link's `rel`, such as `"nofollow"`. Only with `href`; never defaulted. */
+  rel?: string | undefined;
   /** Makes the card a button. */
   onClick?: MouseEventHandler<HTMLElement> | undefined;
   /** What renders the link: the link component of a router. @default "a" */

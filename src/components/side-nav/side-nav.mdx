@@ -112,6 +112,12 @@ State is exposed as `data-collapsed`, `data-current`, `data-disabled`, `data-gui
 
 Set these on the component or any ancestor: `--uir-side-nav-border`, `--uir-side-nav-collapsed-width`, `--uir-side-nav-current-fill`, `--uir-side-nav-current-text`, `--uir-side-nav-fill`, `--uir-side-nav-gap`, `--uir-side-nav-icon`, `--uir-side-nav-indent`, `--uir-side-nav-item-hover`, `--uir-side-nav-item-radius`, `--uir-side-nav-text`, `--uir-side-nav-text-muted`, `--uir-side-nav-tip-fill`, `--uir-side-nav-tip-text`, `--uir-side-nav-width`.
 
+## Search engines
+
+- The links of closed items, of closed groups and of the icon-only mode are in the HTML, hidden.
+- `target` and `rel` on an item reach its link.
+- In a `Drawer` the links are only there while it is open. Set `prerender` on the drawer, or have them in the page too.
+
 ## Accessibility
 
 - The root is a `nav`, and the items are lists inside lists. The current item has `aria-current="page"`.

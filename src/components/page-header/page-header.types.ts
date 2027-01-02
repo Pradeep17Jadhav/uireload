@@ -2,7 +2,7 @@ import type { ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Size } from "../../foundations";
 import type { Messages } from "../../i18n";
 import type { PartClassNames } from "../../types";
-import type { BreadcrumbItem } from "../breadcrumbs";
+import type { BreadcrumbItem, BreadcrumbsStructuredData } from "../breadcrumbs";
 
 /** Inner parts of a page header, for `classNames`. */
 export type PageHeaderPart =
@@ -38,6 +38,8 @@ export interface PageHeaderOwnProps {
   eyebrow?: ReactNode | undefined;
   /** The path to the page, as in `Breadcrumbs`. */
   breadcrumbs?: readonly BreadcrumbItem[] | undefined;
+  /** Adds the path as structured data for search engines, as in `Breadcrumbs`. @default false */
+  structuredData?: BreadcrumbsStructuredData | undefined;
   /** An arrow before the title that leads back. */
   back?: PageHeaderBack | undefined;
   /** An avatar, a logo or an icon before the title. */

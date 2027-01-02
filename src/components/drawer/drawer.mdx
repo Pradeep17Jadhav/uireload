@@ -183,6 +183,10 @@ More state: `data-backdrop`.
 
 - A drawer is never wider or higher than the screen, and stays clear of the notch and the home bar.
 
+## Search engines
+
+- The content is not in the HTML while the drawer is closed. `prerender` puts it there, hidden. Use it for a menu whose links are nowhere else on the page.
+
 ## Accessibility
 
 - `role="dialog"` always, with `aria-modal` only when `modal`. The dialog is named by `title` through `aria-labelledby`, or by the root's `aria-label`.

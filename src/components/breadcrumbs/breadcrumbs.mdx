@@ -57,6 +57,12 @@ The whole path, so people can see where they are and go back up. The last step i
 
 <Canvas of={BreadcrumbsStories.FitsItsWidth} />
 
+### Structured data
+
+`structuredData` adds the path for search engines. Nothing looks different: it is in the HTML.
+
+<Canvas of={BreadcrumbsStories.StructuredData} />
+
 ### Separators and sizes
 
 Any text or icon as the separator, and the three sizes.
@@ -94,6 +100,12 @@ These classes are stable:
 State is exposed as `data-current`, `data-custom`, `data-nowrap`, `data-size`, `data-static`, `data-underline`.
 
 Set these on the component or any ancestor: `--uir-breadcrumbs-current`, `--uir-breadcrumbs-gap`, `--uir-breadcrumbs-item-max`, `--uir-breadcrumbs-link`, `--uir-breadcrumbs-link-hover`, `--uir-breadcrumbs-radius`, `--uir-breadcrumbs-separator`.
+
+## Search engines
+
+- The steps behind the button stay in the HTML, hidden, so a crawler follows them.
+- `structuredData` adds the path as `BreadcrumbList`, which a search engine can show in its results in place of the address. Pass `{ baseUrl }` when each `href` is a path. Use it once on a page.
+- A step without an `href` is left out of it, unless it is the current page, and so is one whose `label` is not text and that has no `textValue`.
 
 ## Accessibility
 

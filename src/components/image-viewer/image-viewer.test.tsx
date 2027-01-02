@@ -165,3 +165,15 @@ describe("ImageViewer: without zoom", () => {
     expect(image.style.transform).toContain("scale(1)");
   });
 });
+
+describe("ImageViewer: search engines", () => {
+  it("gives the small pictures their text, and loads them at once when asked", () => {
+    const images = [{ src: "/a.jpg", alt: "A red boat" }];
+    const { container, rerender } = render(<ImageViewer images={images} />);
+    const picture = () => container.querySelector("img");
+    expect(picture()).toHaveAttribute("alt", "A red boat");
+    expect(picture()).toHaveAttribute("loading", "lazy");
+    rerender(<ImageViewer images={images} imageLoading="eager" />);
+    expect(picture()).toHaveAttribute("loading", "eager");
+  });
+});

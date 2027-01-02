@@ -24,6 +24,7 @@ import { forwardRef, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   composeHandlers,
   cx,
+  FoundPanel,
   isRenderable,
   useControllableState,
   useDefaultProps,
@@ -301,7 +302,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
                 ) : null}
               </div>
 
-              <div
+              <FoundPanel
                 id={panelId}
                 className={cx("uir-accordion__panel", classNames?.["panel"])}
                 /*
@@ -320,11 +321,20 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
                  * the tab sequence and from the accessibility tree. A panel hidden with `height: 0` and
                  * `overflow: hidden` is still focusable, so its links would be reachable by Tab while being
                  * invisible — which is the single worst failure a disclosure widget can have.
+                 *
+                 * `FoundPanel` hides it so that find in page, and a link from a search result, can open it.
                  */
                 hidden={!isOpen}
+                onFound={
+                  itemDisabled
+                    ? undefined
+                    : () => {
+                        if (!isOpen) toggle(item);
+                      }
+                }
               >
                 {lazy && !isOpen && !visited.has(item.id) ? null : item.children}
-              </div>
+              </FoundPanel>
             </div>
           );
         })}

@@ -55,12 +55,21 @@ export interface PopoverOwnProps {
   /**
    * Controlled open state. `undefined` means uncontrolled; see `useControllableState`.
    *
-   * When closed, nothing is rendered at all — not a hidden surface, not an empty portal.
+   * When closed, nothing is rendered unless `prerender` is set — not a hidden surface, not an empty portal.
    * An `inert` or `display: none` popover is still a node in the accessibility tree in some
    * assistive technology, and a stale `aria-expanded` on the anchor is a bug the consumer
    * then has to remember to fix.
    */
   open?: boolean | undefined;
+
+  /**
+   * Keeps the content in the HTML of the page while it is closed, hidden, so that a search engine reads it
+   * and follows its links. Without it the content is not there until it opens. The content is mounted
+   * again when it opens, so it starts fresh as it always does.
+   *
+   * @default false
+   */
+  prerender?: boolean | undefined;
 
   /** Initial state when uncontrolled. @default false */
   defaultOpen?: boolean | undefined;

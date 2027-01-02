@@ -50,6 +50,7 @@ export {
 export { partProps, type PartClassNames, type PartSlotProps } from "./slots";
 export { useDefaultProps, MemberDefaults, type DefaultsMap } from "./defaults";
 export { statusGlyph } from "./status-icon";
+export { FoundPanel, type FoundPanelProps } from "./found-panel";
 export { FloatingNotch, type FloatingNotchProps } from "./floating-notch";
 export { foldText } from "./fold-text";
 export { initialsOf } from "./initials";

@@ -322,7 +322,7 @@ function NavbarGroup({ item, inner, ...shared }: EntryProps & { inner: readonly 
         type="button"
         className={cx("uir-navbar__link", classNames?.["link"])}
         aria-expanded={open}
-        aria-controls={open ? id : undefined}
+        aria-controls={id}
         disabled={disabled || item.disabled === true}
         data-current={holds ? "" : undefined}
         data-disabled={disabled || item.disabled === true ? "" : undefined}
@@ -331,27 +331,30 @@ function NavbarGroup({ item, inner, ...shared }: EntryProps & { inner: readonly 
         <NavbarLabel item={item} classNames={classNames} />
         {glyph("chevron-down", cx("uir-navbar__caret", classNames?.["caret"]))}
       </button>
-      {open ? (
-        <ul
-          ref={panel}
-          id={id}
-          className={cx("uir-navbar__submenu", classNames?.["submenu"])}
-          data-columns={item.columns ?? 1}
-          onBlur={(event) => {
-            const next = event.relatedTarget;
-            if (!inPlace && next !== null && root.current?.contains(next) !== true) setOpen(false);
-          }}
-          onClick={(event: MouseEvent<HTMLElement>) => {
-            if (inPlace) return;
-            const used = event.target instanceof Element ? event.target.closest("a, button") : null;
-            if (used !== null && used.getAttribute("aria-disabled") !== "true") setOpen(false);
-          }}
-        >
-          {inner.map((entry) => (
-            <NavbarEntry key={entry.id} {...shared} item={{ ...entry, items: undefined }} />
-          ))}
-        </ul>
-      ) : null}
+      {/*
+        Always in the page, hidden while closed. A search engine reads the HTML and never presses a button,
+        so links that only exist once the list is open are links to pages it does not find from here.
+      */}
+      <ul
+        ref={panel}
+        id={id}
+        hidden={!open}
+        className={cx("uir-navbar__submenu", classNames?.["submenu"])}
+        data-columns={item.columns ?? 1}
+        onBlur={(event) => {
+          const next = event.relatedTarget;
+          if (!inPlace && next !== null && root.current?.contains(next) !== true) setOpen(false);
+        }}
+        onClick={(event: MouseEvent<HTMLElement>) => {
+          if (inPlace) return;
+          const used = event.target instanceof Element ? event.target.closest("a, button") : null;
+          if (used !== null && used.getAttribute("aria-disabled") !== "true") setOpen(false);
+        }}
+      >
+        {inner.map((entry) => (
+          <NavbarEntry key={entry.id} {...shared} item={{ ...entry, items: undefined }} />
+        ))}
+      </ul>
     </li>
   );
 }
@@ -436,6 +439,8 @@ function NavbarEntry(props: EntryProps) {
            * destination, which to assistive technology is indistinguishable from "there is nowhere to go".
            */
           href={item.href}
+          target={item.target}
+          rel={item.rel}
           onClick={composeHandlers((event: MouseEvent<HTMLElement>) => {
             if (!isDisabled) {
               onNavigate?.(item.id);

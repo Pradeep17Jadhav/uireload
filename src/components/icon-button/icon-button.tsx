@@ -38,6 +38,8 @@ const IconButtonImpl = forwardRef<HTMLButtonElement, IconButtonImplProps>(
       children,
       ...rest
     } = useDefaultProps("IconButton", inProps);
+    const name = rest["aria-label"];
+    const isLink = rest.as !== undefined && (rest as { href?: unknown }).href !== undefined;
 
     return (
       <Button
@@ -62,7 +64,15 @@ const IconButtonImpl = forwardRef<HTMLButtonElement, IconButtonImplProps>(
          * root, so `align-items: center` on `.uir-button` centres it, and the label is left empty
          * for the `:empty` collapse.
          */
-        startIcon={<span className="uir-icon-button__icon">{children}</span>}
+        startIcon={
+          <>
+            <span className="uir-icon-button__icon">{children}</span>
+            {isLink && name !== undefined ? (
+              /* A search engine takes the name of a link from its text, not from `aria-label`. */
+              <span className="uir-visually-hidden">{name}</span>
+            ) : null}
+          </>
+        }
       />
     );
   }

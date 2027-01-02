@@ -32,7 +32,7 @@ recorded in `docs/references.md`, which is not published.
 | `ref`           | `Ref<HTMLElement>`                | —                   |                                                                                                       |
 | `messages`      | `Messages`                        | —                   | Replaces the built-in strings, for translation. `UIReloadConfigProvider` sets them for the whole app. |
 
-`NavbarItem` is `{ id, label, href?, onSelect?, current?, disabled?, icon?, description?, items?, columns? }`.
+`NavbarItem` is `{ id, label, href?, target?, rel?, onSelect?, current?, disabled?, icon?, description?, items?, columns? }`.
 
 ## The whole accessibility contract is three things
 
@@ -192,6 +192,12 @@ scrolling beneath it on every frame. To get the translucent look, set both token
   --uir-navbar-backdrop-filter: saturate(180%) blur(12px);
 }
 ```
+
+## Search engines
+
+- The links of a closed item are in the HTML, hidden, so a crawler finds every page from the bar.
+- Give each destination an `href`. An item with only `onSelect` is a button, which a crawler does not press.
+- `target` and `rel` on an item reach its link: `rel="nofollow"` for one that you do not vouch for.
 
 ## Accessibility
 

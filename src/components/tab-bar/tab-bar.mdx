@@ -219,6 +219,11 @@ More state: `data-has-actions`.
 
 `.uir-tab-bar__actions` is stable too.
 
+## Search engines
+
+- The text of every panel is in the HTML, unless `lazy` is set.
+- Find in page, a link to an `id` in a panel and the link to a piece of text on a search result choose its tab, in browsers that know `hidden="until-found"`. `onValueChange` is called, as for a press, and the focus stays where it is.
+
 ## Accessibility
 
 - The strip uses `role="tablist"`, each tab uses `role="tab"`, and each panel uses `role="tabpanel"`, with `aria-controls` and `aria-labelledby` connecting tab and panel in both directions.

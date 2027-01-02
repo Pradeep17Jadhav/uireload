@@ -21,6 +21,10 @@ export interface BarListItem {
   tone?: Tone | undefined;
   /** Makes the name a link. */
   href?: string | undefined;
+  /** Where the link opens. Only with `href`. */
+  target?: string | undefined;
+  /** The link's `rel`, such as `"nofollow"`. Only with `href`; never defaulted. */
+  rel?: string | undefined;
 }
 
 /** Inner parts of a bar list, for `classNames`. */

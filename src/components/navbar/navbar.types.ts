@@ -22,6 +22,12 @@ export interface NavbarItem {
    */
   href?: string | undefined;
 
+  /** Where the link opens. Only with `href`. */
+  target?: string | undefined;
+
+  /** The link's `rel`, such as `"nofollow"`. Only with `href`; never defaulted. */
+  rel?: string | undefined;
+
   /** Called when an item with no `href` is activated. */
   onSelect?: (() => void) | undefined;
 
@@ -44,8 +50,8 @@ export interface NavbarItem {
   description?: ReactNode | undefined;
 
   /**
-   * Destinations inside this one, one level deep. The item becomes a button that opens a panel with them. It
-   * needs no `href` of its own: put the page it stands for first.
+   * Destinations inside this one, one level deep. The item becomes a button that opens a panel with them, and
+   * the links stay in the HTML while it is closed. It needs no `href` of its own: put the page it stands for first.
    */
   items?: readonly NavbarItem[] | undefined;
 

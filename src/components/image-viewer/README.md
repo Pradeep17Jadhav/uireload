@@ -34,6 +34,7 @@ Pictures on the page that open large, with zoom, turning and a way through the s
 | `layout`               | `ImageViewerLayout`                                       | `"grid"`                                  | The small pictures on the page.                                               |
 | `size`                 | `Size`                                                    | `"md"`                                    | Size of the small pictures.                                                   |
 | `aspectRatio`          | `string`                                                  | `"1"`                                     | Shape of the small pictures: `"1"`, `"16 / 9"`.                               |
+| `imageLoading`         | `"lazy" \| "eager"`                                       | `"lazy"`                                  | When the small pictures load. `eager` for pictures at the top of a page.      |
 | `maxVisible`           | `number`                                                  | —                                         | Shows this many small pictures, with how many more there are on the last one. |
 | `actions`              | `readonly ImageViewerAction[]`                            | `["zoom", "rotate", "reset", "download"]` | The buttons, in their order.                                                  |
 | `extraActions`         | `((image: ImageViewerImage, index: number) => ReactNode)` | —                                         | More buttons, before the one that closes the viewer.                          |
@@ -94,6 +95,12 @@ Variables (read, never declared): `--uir-image-viewer-gap`, `--uir-image-viewer-
 ## On phones and tablets
 
 - The buttons of the toolbar stay on one line, also on the smallest phone.
+
+## Search engines
+
+- Each small picture has its own `alt`. The name of the button around it is what a screen reader reads.
+- Set `imageLoading="eager"` when the pictures are at the top of the page, so that they do not wait.
+- Captions, and pictures past `maxVisible`, are not in the HTML until the viewer opens. Write what matters in the page.
 
 ## Accessibility
 

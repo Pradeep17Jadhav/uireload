@@ -17,7 +17,7 @@ A ready-made block, built on `Avatar`, `Button`, `List`, `Popover` and `Text`.
 
 ## Usage
 
-- `items` are links with `href`, or actions with `onSelect`. `onAction` reports the `id` of each, and `"sign-out"` for the last row.
+- `items` are links with `href`, and `target` and `rel`, or actions with `onSelect`. `onAction` reports the `id` of each, and `"sign-out"` for the last row.
 - "Sign out" is there only when `onSignOut` is set.
 - `children` go above it, for a `ThemeSwitch` or a list of workspaces.
 - `showName` puts the name beside the picture.

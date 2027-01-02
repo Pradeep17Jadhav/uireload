@@ -140,7 +140,8 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
       target: number,
       name: string,
       part: "control" | "page",
-      content: React.ReactNode
+      content: React.ReactNode,
+      rel?: "prev" | "next"
     ): React.ReactNode => {
       const here = part === "page" && target === current;
       const off =
@@ -156,6 +157,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
           <a
             {...shared}
             href={getPageHref(target)}
+            rel={rel}
             onClick={(event) => {
               if (
                 event.metaKey ||
@@ -170,6 +172,8 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             }}
           >
             {content}
+            {/* A search engine takes the name of a link from its text, and an arrow has none. */}
+            {part === "control" ? <span className="uir-visually-hidden">{name}</span> : null}
           </a>
         );
       }
@@ -225,7 +229,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
           </span>
         ) : null}
         {showEnds ? step(0, firstName, "control", arrow("first")) : null}
-        {showEdges || compact ? step(current - 1, prevName, "control", arrow("prev")) : null}
+        {showEdges || compact
+          ? step(current - 1, prevName, "control", arrow("prev"), "prev")
+          : null}
         {compact ? (
           <span
             className={cx("uir-pagination__current", classNames?.["current"])}
@@ -253,7 +259,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(
             )
           )
         )}
-        {showEdges || compact ? step(current + 1, nextName, "control", arrow("next")) : null}
+        {showEdges || compact
+          ? step(current + 1, nextName, "control", arrow("next"), "next")
+          : null}
         {showEnds ? step(last, lastName, "control", arrow("last")) : null}
         {showJump ? (
           <label className={cx("uir-pagination__jump", classNames?.["jump"])}>

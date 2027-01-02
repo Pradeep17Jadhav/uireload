@@ -657,7 +657,9 @@ const MenuLevel = forwardRef<
     return (
       <Row
         key={entry.id}
-        {...(Row === ("a" as string) ? { href: entry.href } : {})}
+        {...(Row === ("a" as string)
+          ? { href: entry.href, target: entry.target, rel: entry.rel }
+          : {})}
         data-tone={entry.tone}
         {...dataAttributes(entry)}
         aria-label={entry["aria-label"]}

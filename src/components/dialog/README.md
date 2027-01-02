@@ -17,6 +17,7 @@ Keyboard and focus follow the WAI-ARIA APG Dialog pattern, implemented by `useFo
 | ---------------------- | ------------------------------------------------ | ----------- | ----------------------------------------------------------------------------------------------------- |
 | `open`                 | `boolean`                                        | —           | Controlled. Nothing renders when false.                                                               |
 | `defaultOpen`          | `boolean`                                        | `false`     | Uncontrolled.                                                                                         |
+| `prerender`            | `boolean`                                        | `false`     | Keeps the content in the HTML while it is closed, hidden, for search engines.                         |
 | `onOpenChange`         | `(open: boolean) => void`                        | —           | Every intended change.                                                                                |
 | `onClose`              | `(reason: "escape" \| "backdrop-press") => void` | —           | Fires on every dismissal request.                                                                     |
 | `urgency`              | `"normal" \| "alert"`                            | `"normal"`  | `alert` takes `role="alertdialog"`.                                                                   |
@@ -182,6 +183,10 @@ it scrolls and the title and actions stay in view.
 - A dialog is never higher than the part of the screen that the bars of the browser leave free. Its body scrolls and its
   buttons stay in view. With `scroll="body"` the whole dialog scrolls instead.
 - At the bottom of the screen it stays clear of the home bar.
+
+## Search engines
+
+- The content is not in the HTML while the dialog is closed. `prerender` puts it there, hidden.
 
 ## Accessibility
 

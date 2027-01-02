@@ -73,3 +73,23 @@ describe("PageHeader", () => {
     expect(link).toHaveAttribute("data-router");
   });
 });
+
+describe("PageHeader: search engines", () => {
+  it("gives the way back a text, and the path as structured data", () => {
+    const { container } = render(
+      <PageHeader
+        title="March"
+        back={{ label: "Back to reports", href: "/reports" }}
+        breadcrumbs={[
+          { id: "reports", label: "Reports", href: "/reports" },
+          { id: "march", label: "March" },
+        ]}
+        structuredData
+      />
+    );
+    expect(screen.getByRole("link", { name: "Back to reports" })).toHaveTextContent(
+      "Back to reports"
+    );
+    expect(container.querySelector("script")?.textContent).toContain("BreadcrumbList");
+  });
+});

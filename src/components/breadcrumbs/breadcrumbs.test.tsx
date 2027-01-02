@@ -71,3 +71,61 @@ describe("Breadcrumbs", () => {
     expect(screen.getByText("D").closest("[aria-current]")).toBeNull();
   });
 });
+
+describe("Breadcrumbs: structured data", () => {
+  const PATH: BreadcrumbItem[] = [
+    { id: "home", label: "Home", href: "/" },
+    { id: "section", label: "Section" },
+    { id: "shoes", label: <b>Shoes</b>, textValue: "Shoes", href: "/shoes" },
+    { id: "boot", label: "Boot </script><b>", href: "/shoes/boot" },
+  ];
+  const script = (container: HTMLElement) =>
+    container.querySelector('script[type="application/ld+json"]');
+  const list = (container: HTMLElement) =>
+    (JSON.parse(script(container)?.textContent ?? "null") as { itemListElement: unknown[] })
+      .itemListElement;
+
+  it("describes the path, with whole addresses, and leaves out what it cannot describe", () => {
+    const logged = vi.spyOn(console, "error");
+    const { container } = render(
+      <Breadcrumbs items={PATH} structuredData={{ baseUrl: "https://example.com" }} maxItems={2} />
+    );
+    expect(list(container)).toEqual([
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://example.com/" },
+      { "@type": "ListItem", position: 2, name: "Shoes", item: "https://example.com/shoes" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Boot </script><b>",
+        item: "https://example.com/shoes/boot",
+      },
+    ]);
+    expect(script(container)?.innerHTML).not.toContain("<");
+    expect(logged).not.toHaveBeenCalled();
+    logged.mockRestore();
+  });
+
+  it("stops at the current page, which needs no address", () => {
+    const { container } = render(
+      <Breadcrumbs
+        structuredData
+        items={[
+          { id: "home", label: "Home", href: "/" },
+          { id: "here", label: "Here", current: true },
+          { id: "next", label: "Next", href: "/next" },
+        ]}
+      />
+    );
+    expect(list(container)).toEqual([
+      { "@type": "ListItem", position: 1, name: "Home", item: "/" },
+      { "@type": "ListItem", position: 2, name: "Here" },
+    ]);
+  });
+
+  it("adds nothing unless asked, and nothing for a path of one step", () => {
+    const { container, rerender } = render(<Breadcrumbs items={PATH} />);
+    expect(script(container)).toBeNull();
+    rerender(<Breadcrumbs items={PATH.slice(0, 1)} structuredData />);
+    expect(script(container)).toBeNull();
+  });
+});

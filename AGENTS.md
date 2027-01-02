@@ -502,6 +502,19 @@ every row that applies, and write a test for it. Rows marked **(tested)** fail t
 | Compare typed text with `foldText`, and trim it.                                                                                | Typing "e" did not find "École", and a space at the end found nothing.                            |
 | Give a message with a number in it a separate form for one.                                                                     | "1 files".                                                                                        |
 
+**Search engines**
+
+[`docs/seo.md`](./docs/seo.md) has the reasons and the sources. `tests/seo.test.ts` reads every story as a crawler does.
+
+| Do                                                                                                                                                               | Because                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Keep links and text that open later in the HTML, with `hidden`. Render nothing only where the content is an action or a surface. **(tested for the navigation)** | The links inside a closed `Navbar` item, and the middle steps of `Breadcrumbs`, were in no page. |
+| Give a link text, also when it shows an icon: `uir-visually-hidden` next to `aria-label`. **(tested)**                                                           | The way back in `PageHeader` was a link with no words for a search engine.                       |
+| Hide a closed panel of text with `FoundPanel`, so that find in page and a search result can open it.                                                             | Closed panels of `Accordion` and `TabBar` could not be found.                                    |
+| Give every item with an `href` a `target` and a `rel`, and set neither by yourself.                                                                              | A link in `Navbar` could not be `nofollow`.                                                      |
+| Draw pictures with `<img>` and a real `alt`, never as a CSS background. Put `loading` before `src`. **(tested in part)**                                         | The pictures of `ImageViewer` had an empty `alt`.                                                |
+| Place a new component in the table of `docs/seo.md`. **(tested)**                                                                                                | It is the list of what a search engine gets from each.                                           |
+
 **Speed and shared code**
 
 | Do                                                                                                                                | Because                                                                    |

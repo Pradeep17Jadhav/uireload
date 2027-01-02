@@ -235,8 +235,11 @@
    * UA's `[hidden]` rule, and a component that sets `display` would then render
    * content the author explicitly hid. Restoring native behaviour has to win, and
    * the `:where()` keeps the declaration at zero specificity for everything else.
+   *
+   * `hidden="until-found"` is left to the browser. It hides with `content-visibility`, so that find in page
+   * and a link from a search result can reveal what is inside. `display: none` would switch that off.
    */
-  :where([hidden]) {
+  :where([hidden]:not([hidden="until-found" i])) {
     display: none !important;
   }
 

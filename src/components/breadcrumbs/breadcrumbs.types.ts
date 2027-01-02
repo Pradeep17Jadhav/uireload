@@ -3,12 +3,17 @@ import type { Messages } from "../../i18n";
 import type { Size } from "../../foundations";
 import type { PartClassNames, PartSlotProps } from "../../types";
 
+/** `true`, or the site that the addresses belong to: `{ baseUrl: "https://example.com" }`. */
+export type BreadcrumbsStructuredData = boolean | { baseUrl?: string | undefined };
+
 /** One step of the path. */
 export interface BreadcrumbItem {
   /** Stable identity, reported to `onNavigate`. Also the React key. */
   id: string;
   /** The text of the step. */
   label: ReactNode;
+  /** The label as plain text, for `structuredData`. Needed when `label` is not text. */
+  textValue?: string | undefined;
   /** Where the step goes. Without it, the step is a button when it has `onSelect`, or plain text. */
   href?: string | undefined;
   /** Runs when a step without an `href` is chosen. */
@@ -30,7 +35,7 @@ export interface BreadcrumbsOwnProps {
   separator?: ReactNode | undefined;
   /**
    * Most steps to show before the middle ones collapse. `"auto"` collapses as many as it takes to
-   * stay on one line. Leave it out to always show them all.
+   * stay on one line. Leave it out to always show them all. The hidden ones stay in the HTML.
    */
   maxItems?: number | "auto" | undefined;
   /** Steps kept at the start when collapsed. @default 1 */
@@ -39,6 +44,14 @@ export interface BreadcrumbsOwnProps {
   itemsAfterCollapse?: number | undefined;
   /** What the collapsed steps do when pressed: open in a `menu`, or `expand` in place. @default "menu" */
   collapseTo?: "menu" | "expand" | undefined;
+  /**
+   * Adds the path as structured data (`BreadcrumbList`), which a search engine can show in its results in
+   * place of the address. Give `baseUrl` when each `href` is a path, because it wants whole addresses. Use
+   * it once on a page.
+   *
+   * @default false
+   */
+  structuredData?: BreadcrumbsStructuredData | undefined;
   /** Lets the path run on to a second line. Has no effect with `maxItems="auto"`. @default true */
   wrap?: boolean | undefined;
   /** When links are underlined. @default "hover" */

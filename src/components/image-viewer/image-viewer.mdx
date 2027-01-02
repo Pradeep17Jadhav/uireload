@@ -120,6 +120,12 @@ Set these on the component or any ancestor: `--uir-image-viewer-gap`, `--uir-ima
 
 - The buttons of the toolbar stay on one line, also on the smallest phone.
 
+## Search engines
+
+- Each small picture has its own `alt`. The name of the button around it is what a screen reader reads.
+- Set `imageLoading="eager"` when the pictures are at the top of the page, so that they do not wait.
+- Captions, and pictures past `maxVisible`, are not in the HTML until the viewer opens. Write what matters in the page.
+
 ## Accessibility
 
 - The large view is a `dialog` with the name of the set. The focus goes back to the small picture.

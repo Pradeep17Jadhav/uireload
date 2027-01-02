@@ -26,6 +26,15 @@ export interface DrawerOwnProps {
   open?: boolean | undefined;
 
   /**
+   * Keeps the content in the HTML of the page while it is closed, hidden, so that a search engine reads it
+   * and follows its links. Without it the content is not there until it opens. The content is mounted
+   * again when it opens, so it starts fresh as it always does.
+   *
+   * @default false
+   */
+  prerender?: boolean | undefined;
+
+  /**
    * Initial state when uncontrolled.
    *
    * Present for the same reason as on every other component with an open state: an uncontrolled

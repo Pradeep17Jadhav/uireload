@@ -24,22 +24,23 @@ The path from the top of the site to this page.
 
 ## Props
 
-| Prop                  | Type                             | Default        | Notes                                                                                                                                                 |
-| --------------------- | -------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`               | `readonly BreadcrumbItem[]`      | —              | The path, from the top of the site down to the current page.                                                                                          |
-| `separator`           | `ReactNode`                      | —              | Mark between the steps: any text or icon. A chevron by default.                                                                                       |
-| `maxItems`            | `number \| "auto"`               | —              | Most steps to show before the middle ones collapse. `"auto"` collapses as many as it takes to stay on one line. Leave it out to always show them all. |
-| `itemsBeforeCollapse` | `number`                         | `1`            | Steps kept at the start when collapsed.                                                                                                               |
-| `itemsAfterCollapse`  | `number`                         | `1`            | Steps kept at the end when collapsed.                                                                                                                 |
-| `collapseTo`          | `"menu" \| "expand"`             | `"menu"`       | What the collapsed steps do when pressed: open in a `menu`, or `expand` in place.                                                                     |
-| `wrap`                | `boolean`                        | `true`         | Lets the path run on to a second line. Has no effect with `maxItems="auto"`.                                                                          |
-| `underline`           | `"always" \| "hover" \| "none"`  | `"hover"`      | When links are underlined.                                                                                                                            |
-| `size`                | `Size`                           | `"md"`         | Size of the text.                                                                                                                                     |
-| `label`               | `string`                         | `"Breadcrumb"` | Accessible name of the landmark.                                                                                                                      |
-| `linkComponent`       | `ElementType`                    | `"a"`          | Component to render links with, such as a router's `Link`.                                                                                            |
-| `onNavigate`          | `((id: string) => void)`         | —              | Called with the id of any step that was followed, links included.                                                                                     |
-| `messages`            | `Messages`                       | —              | Replaces the built-in strings, by key.                                                                                                                |
-| `slotProps`           | `PartSlotProps<BreadcrumbsPart>` | —              | Extra props per inner part.                                                                                                                           |
+| Prop                  | Type                              | Default        | Notes                                                                                                                                                 |
+| --------------------- | --------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`               | `readonly BreadcrumbItem[]`       | —              | The path, from the top of the site down to the current page.                                                                                          |
+| `separator`           | `ReactNode`                       | —              | Mark between the steps: any text or icon. A chevron by default.                                                                                       |
+| `maxItems`            | `number \| "auto"`                | —              | Most steps to show before the middle ones collapse. `"auto"` collapses as many as it takes to stay on one line. Leave it out to always show them all. |
+| `itemsBeforeCollapse` | `number`                          | `1`            | Steps kept at the start when collapsed.                                                                                                               |
+| `itemsAfterCollapse`  | `number`                          | `1`            | Steps kept at the end when collapsed.                                                                                                                 |
+| `collapseTo`          | `"menu" \| "expand"`              | `"menu"`       | What the collapsed steps do when pressed: open in a `menu`, or `expand` in place.                                                                     |
+| `structuredData`      | `boolean \| { baseUrl?: string }` | `false`        | Adds the path as structured data (`BreadcrumbList`) for search engines.                                                                               |
+| `wrap`                | `boolean`                         | `true`         | Lets the path run on to a second line. Has no effect with `maxItems="auto"`.                                                                          |
+| `underline`           | `"always" \| "hover" \| "none"`   | `"hover"`      | When links are underlined.                                                                                                                            |
+| `size`                | `Size`                            | `"md"`         | Size of the text.                                                                                                                                     |
+| `label`               | `string`                          | `"Breadcrumb"` | Accessible name of the landmark.                                                                                                                      |
+| `linkComponent`       | `ElementType`                     | `"a"`          | Component to render links with, such as a router's `Link`.                                                                                            |
+| `onNavigate`          | `((id: string) => void)`          | —              | Called with the id of any step that was followed, links included.                                                                                     |
+| `messages`            | `Messages`                        | —              | Replaces the built-in strings, by key.                                                                                                                |
+| `slotProps`           | `PartSlotProps<BreadcrumbsPart>`  | —              | Extra props per inner part.                                                                                                                           |
 
 `className`, `style`, `ref` and native attributes reach the root. `classNames` takes a class for each inner part, and `slotProps` its attributes.
 
@@ -70,6 +71,12 @@ Variables (read, never declared): `--uir-breadcrumbs-current`, `--uir-breadcrumb
 
 - `Tab` goes through the links and the button for the hidden steps.
 - `Enter` or `Space` on that button opens the list, and `Escape` closes it.
+
+## Search engines
+
+- The steps behind the button stay in the HTML, hidden, so a crawler follows them.
+- `structuredData` adds the path as `BreadcrumbList`, which a search engine can show in its results in place of the address. Pass `{ baseUrl }` when each `href` is a path. Use it once on a page.
+- A step without an `href` is left out of it, unless it is the current page, and so is one whose `label` is not text and that has no `textValue`.
 
 ## Accessibility
 

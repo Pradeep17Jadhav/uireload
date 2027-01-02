@@ -111,6 +111,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(in
   const {
     open: openProp,
     defaultOpen = false,
+    prerender = false,
     onOpenChange,
     onClose,
     urgency = "normal",
@@ -260,7 +261,16 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(in
   const { present, closing } = usePresence(open, [trapContainerRef, backdropRef]);
   const content = useWhileOpen(open, { title, header, footer, children });
 
-  if (!present) return null;
+  if (!present) {
+    return prerender ? (
+      <div hidden>
+        {header}
+        {isRenderable(title) ? <h2>{title}</h2> : null}
+        {children}
+        {footer}
+      </div>
+    ) : null;
+  }
 
   const usesParts =
     hasTitlePart ||

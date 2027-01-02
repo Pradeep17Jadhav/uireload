@@ -153,6 +153,12 @@ Component tokens can be set at any scope:
 
 `.uir-accordion__row` is stable too.
 
+## Search engines
+
+- The text of closed panels is in the HTML, unless `lazy` is set.
+- Find in page, a link to an `id` in a panel and the link to a piece of text on a search result open the panel, in browsers that know `hidden="until-found"`. `onExpandedChange` is called, as for a press. A disabled item is not opened.
+- `headingLevel` puts the titles in the outline of the page.
+
 ## Accessibility
 
 - Each header is a `<button>` inside a heading element and the only thing inside that heading, so the heading's accessible name matches the button's.

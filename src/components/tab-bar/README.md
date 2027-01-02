@@ -97,8 +97,9 @@ the panel — and that is correct rather than an oversight.
 ## Panels: hidden, not unmounted
 
 By default every panel is mounted and the unselected ones carry `hidden`. Unmounting is what
-`lazy` opts into — it is cheaper — and it is opt-in because it costs find-in-page: a user searching the
-page for text they can see in another tab cannot find it if that tab was never rendered.
+`lazy` opts into — it is cheaper — and it is opt-in because it costs find-in-page and search engines: neither
+can find text in a tab that was never rendered. Where the browser knows it, the value is `until-found`, so that
+find in page chooses the tab. The closed box then has no role and no tab stop.
 
 Each panel is associated in **both** directions: `aria-controls` from the tab, `aria-labelledby` back
 at it. Passing `panel` as a prop rather than a render prop is what lets the component own that
@@ -182,6 +183,11 @@ exactly as wide as the tab it marks and needs no measuring in JavaScript.
 `data-focused` is styled as well as `:focus-visible`, because under manual activation the focused tab
 is deliberately _not_ the selected one — and without a visible distinction the two look identical and
 the keyboard appears to be doing nothing.
+
+## Search engines
+
+- The text of every panel is in the HTML, unless `lazy` is set.
+- Find in page, a link to an `id` in a panel and the link to a piece of text on a search result choose its tab, in browsers that know `hidden="until-found"`. `onValueChange` is called, as for a press, and the focus stays where it is.
 
 ## Accessibility
 

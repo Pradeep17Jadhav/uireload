@@ -134,6 +134,7 @@ once, with no suffix. Draw anything that encloses an area with a solid body, so 
 | `tests/agent-docs.test.ts`                                                      | Every component has a summary, "Use when" and an example that compiles; every prop is described.                             |
 | `tests/secondary-components.test.ts`                                            | Secondary components use primaries and tokens only.                                                                          |
 | `tests/ssr.test.tsx`                                                            | Server rendering and hydration without mismatches.                                                                           |
+| `tests/seo.test.ts`                                                             | Every story as a search engine reads it: links with an address and text, pictures with `alt`, closed content in the HTML.    |
 | `tests/accessibility.test.tsx`                                                  | axe over every component.                                                                                                    |
 | `tests/contrast.test.ts`, `theme-tokens.test.ts`                                | Contrast of every tone in every scheme; the token contract.                                                                  |
 | `tests/component-guards.test.ts`                                                | Mistakes made before, looked for in the source: section 5.6 of `AGENTS.md`.                                                  |

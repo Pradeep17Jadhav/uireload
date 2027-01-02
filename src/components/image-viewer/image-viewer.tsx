@@ -76,6 +76,7 @@ export const ImageViewer = forwardRef<HTMLDivElement, ImageViewerProps>(
       layout = "grid",
       size = "md",
       aspectRatio = "1",
+      imageLoading = "lazy",
       maxVisible = Number.POSITIVE_INFINITY,
       actions = ACTIONS,
       extraActions,
@@ -339,9 +340,10 @@ export const ImageViewer = forwardRef<HTMLDivElement, ImageViewerProps>(
                   </span>
                 ) : (
                   <img
+                    loading={imageLoading}
                     src={one.thumbnail ?? one.src}
-                    alt=""
-                    loading="lazy"
+                    /* The button has the name. This is for a search engine, which reads the picture's own. */
+                    alt={one.alt}
                     draggable={false}
                     onError={() => fail(one.thumbnail ?? one.src)}
                   />

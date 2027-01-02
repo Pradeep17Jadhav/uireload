@@ -4,4 +4,5 @@ export type {
   BreadcrumbsProps,
   BreadcrumbsOwnProps,
   BreadcrumbsPart,
+  BreadcrumbsStructuredData,
 } from "./breadcrumbs.types";

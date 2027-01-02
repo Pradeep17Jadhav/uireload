@@ -60,6 +60,11 @@ export interface ImageViewerOwnProps {
   size?: Size | undefined;
   /** Shape of the small pictures: `"1"`, `"16 / 9"`. @default "1" */
   aspectRatio?: string | undefined;
+  /**
+   * When the small pictures load. Use `eager` for pictures at the top of a page, which are seen at once.
+   * @default "lazy"
+   */
+  imageLoading?: "lazy" | "eager" | undefined;
   /** Shows this many small pictures, with how many more there are on the last one. */
   maxVisible?: number | undefined;
   /** The buttons, in their order. @default ["zoom", "rotate", "reset", "download"] */

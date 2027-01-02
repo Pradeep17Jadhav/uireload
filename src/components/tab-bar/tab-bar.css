@@ -285,7 +285,7 @@
    *
    * The panel is focusable so a keyboard user can scroll it — a panel with no tab stop is a panel
    * whose overflow is unreachable from the keyboard. The `hidden` attribute keeps the unselected ones
-   * out of the tree and out of find-in-page.
+   * out of the tree.
    */
   .uir-tab-bar__panel {
     color: var(--uir-text);
@@ -294,6 +294,12 @@
     line-height: var(--uir-line-height);
     overflow-x: auto;
     padding-block-start: var(--uir-space-16);
+  }
+
+  /* The ones the browser can find keep an empty box. Out of the grid, it takes no cell of its own. */
+  .uir-tab-bar .uir-tab-bar__panel[hidden] {
+    padding: 0;
+    position: absolute;
   }
 
   .uir-tab-bar__panel:focus-visible {

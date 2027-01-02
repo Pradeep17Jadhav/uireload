@@ -20,7 +20,7 @@ A ready-made block, built on `Avatar`, `Badge`, `Button`, `EmptyState`, `IconBut
 
 - The list does not change `items`. Do that in `onRead`, `onReadAll` and `onDismiss`.
 - Each callback also adds its button. Leave one out and its button is not there.
-- An item is a link with `href`, and a button with `onSelect`. Pressing an unread one also calls `onRead`.
+- An item is a link with `href`, and `target` and `rel`, and a button with `onSelect`. Pressing an unread one also calls `onRead`.
 - `actions` hold buttons under the text, such as "Accept" and "Decline".
 - `group` puts a heading where the group changes: "Today", "Earlier".
 - `maxHeight` scrolls the list, for one in a `Popover`.

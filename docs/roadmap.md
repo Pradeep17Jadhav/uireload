@@ -54,6 +54,12 @@ No new component, but more options in about 45 of them: bookings by the night in
 buttons, badges and chips, cards and chips in `RadioGroup`, tabs that close, and more. An option was added only when a
 common screen needs it, and none of them changes a default. The examples page of the documentation puts them together.
 
+## Done: 1.2.0, search engines
+
+No new component. Every component, hook and icon was read as a search engine reads it, and what it could not see is now in the
+HTML: links in closed menus, the steps that `Breadcrumbs` hides, names of links that are only an icon. Closed panels can be
+found, and dialogs can be. What each component does is in [`seo.md`](./seo.md).
+
 ## Done: 1.1.0 and 1.1.1, a review of every component
 
 No new component. About 25 bugs are fixed, and the looks that people miss first are there: ten for `Spinner`, and more for
@@ -117,6 +123,8 @@ for AI coding agents, are in the same release.
 | `status` on `Checkbox`, `Switch`, `ColorPicker` and `FileUpload`                                      | The text fields have it. `Switch` has no `invalid` either.                                                                                 |
 | `floatingLabel` on `DateRangeField`, `SearchField`, `NumberField`, `MultiCombobox` and `MentionField` | A form with floating labels has to mix two kinds of label when it uses one of these.                                                       |
 | `presets`, `renderDay` and `showWeekNumbers` on `DateTimeField`                                       | `DateField` has them.                                                                                                                      |
+| The numbers of a chart as a table that is hidden from sight                                           | A chart has a name and no data in the HTML. It helps screen readers and search engines.                                                    |
+| Captions and the rest of the pictures of `ImageViewer` in the HTML                                    | They are there once the viewer is open. Add it when a gallery has to be found by its captions.                                             |
 | `fullWidth`, `readOnly` and `slotProps` on `ColorPicker`                                              | The other fields have them.                                                                                                                |
 
 ## Known gaps

@@ -96,6 +96,12 @@ Variables (read, never declared): `--uir-side-nav-border`, `--uir-side-nav-colla
 - `Tab` goes through the items. `Enter` follows a link, and `Enter` or `Space` opens a parent.
 - In the icon mode a parent opens a panel, and `Escape` closes it and goes back to the icon.
 
+## Search engines
+
+- The links of closed items, of closed groups and of the icon-only mode are in the HTML, hidden.
+- `target` and `rel` on an item reach its link.
+- In a `Drawer` the links are only there while it is open. Set `prerender` on the drawer, or have them in the page too.
+
 ## Accessibility
 
 - The root is a `nav`, and the items are lists inside lists. The current item has `aria-current="page"`.

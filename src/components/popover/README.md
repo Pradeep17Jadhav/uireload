@@ -18,6 +18,7 @@ Keyboard and dismissal follow the WAI-ARIA APG Dialog pattern, implemented by `u
 | `anchorPosition`         | `{ x: number; y: number }`                      | —                    | Opens at a point of the window, such as the pointer.                                                                          |
 | `open`                   | `boolean`                                       | —                    | Controlled. Nothing renders when false.                                                                                       |
 | `defaultOpen`            | `boolean`                                       | `false`              | Uncontrolled.                                                                                                                 |
+| `prerender`              | `boolean`                                       | `false`              | Keeps the content in the HTML while it is closed, hidden, for search engines.                                                 |
 | `onOpenChange`           | `(open: boolean) => void`                       | —                    | Every intended change.                                                                                                        |
 | `placement`              | `"top" \| "bottom" \| "start" \| "end"`         | `"bottom"`           | Logical. Flips when it would overflow.                                                                                        |
 | `align`                  | `"center" \| "stretch" \| "start" \| "end"`     | `"center"`           | Cross-axis only. `start`/`end` mirror in RTL.                                                                                 |
@@ -156,6 +157,10 @@ exactly as wide as their fields.
 Everything that scrolls inside a popover gets a thin scrollbar in the theme's text colour
 (`scrollbar-width: thin`, `scrollbar-color`) instead of the platform's arrowed default.
 
+## Search engines
+
+- The content is not in the HTML while the popover is closed. `prerender` puts it there, hidden.
+
 ## Accessibility
 
 - `role="dialog"` is emitted for every popover, modal or not. A non-modal surface is still a
@@ -179,7 +184,7 @@ Everything that scrolls inside a popover gets a thin scrollbar in the theme's te
 - Dismissal is caught on `pointerdown` and `keydown` in the capture phase at the document level.
   A handler on the surface only sees presses that _reached_ the surface, so "click outside to
   dismiss" would fail precisely where it matters.
-- Nothing is rendered when closed — not a hidden surface. A node with `display: none` or
+- Nothing is rendered when closed, unless `prerender` is set — not a hidden surface. A node with `display: none` or
   `aria-hidden` is still reachable by some assistive technology and still a node for a
   consumer's selector to trip over.
 

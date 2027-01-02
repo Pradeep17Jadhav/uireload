@@ -202,8 +202,9 @@
     padding-block-end: var(--uir-space-20);
   }
 
-  .uir-accordion__panel[hidden] {
-    display: none;
+  /* Found by the browser, its content takes no room while hidden. Its padding would. */
+  .uir-accordion .uir-accordion__panel[hidden] {
+    padding-block: 0;
   }
 
   /* ---- Tone -------------------------------------------------------------- */

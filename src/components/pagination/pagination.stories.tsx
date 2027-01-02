@@ -253,6 +253,11 @@ export const Compact: Story = {
   },
 };
 
+/** `getPageHref` makes each page a link, for a list that search engines should find. */
+export const Links: Story = {
+  args: { page: 4, pageCount: 12, getPageHref: (page) => `#page-${page + 1}` },
+};
+
 /** RTL and high contrast. */
 export const HighContrastRtl: Story = {
   globals: { scheme: "high-contrast", direction: "rtl" },

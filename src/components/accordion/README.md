@@ -87,6 +87,9 @@ A collapsed panel carries the `hidden` attribute.
 that is invisible — the single worst failure a disclosure widget can have. `hidden` is what removes it from
 the tab sequence and from the accessibility tree.
 
+Where the browser knows it, the value is `until-found`, so that find in page can open the panel. Its box then stays, empty and
+without its role, and its padding is taken off.
+
 The trade-off is that there is no height animation, because an animated element cannot be `hidden`. The
 chevron's rotation is the only motion, and it is suppressed under `prefers-reduced-motion`.
 
@@ -136,6 +139,12 @@ adjacent items with a surface would read as separate cards instead of one divide
 
 The chevron is a rotated square with `border-block-start` and `border-inline-start`, so it mirrors in RTL
 with no second rule, and the same rotation then opens the panel in either reading direction.
+
+## Search engines
+
+- The text of closed panels is in the HTML, unless `lazy` is set.
+- Find in page, a link to an `id` in a panel and the link to a piece of text on a search result open the panel, in browsers that know `hidden="until-found"`. `onExpandedChange` is called, as for a press. A disabled item is not opened.
+- `headingLevel` puts the titles in the outline of the page.
 
 ## Accessibility
 

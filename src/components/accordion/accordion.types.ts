@@ -114,7 +114,7 @@ export interface AccordionOwnPropsBase {
    *
    * Collapsed panels already cost nothing in the tab sequence or the
    * accessibility tree. This is about render cost for expensive content — a chart
-   * per panel — not about hiding.
+   * per panel — not about hiding. Text that a search engine or find in page should find must not be lazy.
    *
    * @default false
    */

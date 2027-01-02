@@ -67,6 +67,11 @@ export const SeparatorsAndSizes: Story = {
   ),
 };
 
+/** `structuredData` adds the path for search engines. Nothing looks different: it is in the HTML. */
+export const StructuredData: Story = {
+  args: { structuredData: { baseUrl: "https://example.com" } },
+};
+
 /** Right to left in the high contrast scheme. */
 export const HighContrastRtl: Story = {
   args: { maxItems: 4 },

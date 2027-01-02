@@ -226,6 +226,12 @@ The bar is opaque by default and uses no backdrop filter. To opt into frosted gl
 }
 ```
 
+## Search engines
+
+- The links of a closed item are in the HTML, hidden, so a crawler finds every page from the bar.
+- Give each destination an `href`. An item with only `onSelect` is a button, which a crawler does not press.
+- `target` and `rel` on an item reach its link: `rel="nofollow"` for one that you do not vouch for.
+
 ## Accessibility
 
 - Renders a `<nav>` with an accessible name (`label`, default `"Main"`).

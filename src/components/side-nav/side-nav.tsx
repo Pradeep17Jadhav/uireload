@@ -166,7 +166,7 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
   const navRef = useRef<HTMLElement | null>(null);
   useSlidingMark({
     container: navRef,
-    selector: "[data-current]",
+    selector: "[data-current]:not([hidden] *)",
     pseudo: "::before",
     current,
   });
@@ -210,6 +210,12 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
     });
   }, []);
   const hideTip = useCallback(() => setTip(null), []);
+
+  /* With icons only, a parent that is also a page is the first link of its own list. */
+  const itself = (item: SideNavItem): ReactNode =>
+    item.href === undefined
+      ? null
+      : renderItem({ ...item, items: undefined, badge: undefined }, 1, true);
 
   const renderItem = (item: SideNavItem, depth: number, inFlyout: boolean): ReactNode => {
     const iconOnly = collapsed && depth === 0 && !inFlyout;
@@ -301,7 +307,7 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
           disabled={disabled}
           aria-haspopup={iconOnly ? "dialog" : undefined}
           aria-expanded={iconOnly ? flyout === item.id : isOpen}
-          aria-controls={isOpen ? listId : undefined}
+          aria-controls={iconOnly ? undefined : listId}
           onClick={(event) => {
             if (!iconOnly) {
               toggle(item.id);
@@ -321,6 +327,8 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
         <LinkElement
           {...shared}
           href={item.href}
+          target={item.target}
+          rel={item.rel}
           onClick={(event: MouseEvent<HTMLElement>) => {
             if (disabled) event.preventDefault();
             else choose();
@@ -356,7 +364,7 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
               type="button"
               disabled={disabled}
               aria-expanded={isOpen}
-              aria-controls={isOpen ? listId : undefined}
+              aria-controls={listId}
               aria-label={t("sideNav.toggleItem", { item: plainText(item.label) || item.id })}
               onClick={() => toggle(item.id)}
             >
@@ -366,11 +374,17 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
         ) : (
           row
         )}
-        {isOpen ? (
+        {/*
+          Always in the page, hidden while closed, so that every page of the site is linked from the HTML: a
+          search engine reads that and never presses a button. With icons only, the flyout takes its place.
+        */}
+        {isParent && !(iconOnly && flyout === item.id) ? (
           <ul
             {...partProps("sub-list", "uir-side-nav__sub-list", classNames, slotProps)}
             id={listId}
+            hidden={!isOpen}
           >
+            {iconOnly ? itself(item) : null}
             {children.map((child) => renderItem(child, depth + 1, inFlyout))}
           </ul>
         ) : null}
@@ -395,9 +409,7 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
             >
               <div className="uir-side-nav__group-label">{item.label}</div>
               <ul className="uir-side-nav__list">
-                {item.href === undefined
-                  ? null
-                  : renderItem({ ...item, items: undefined, badge: undefined }, 1, true)}
+                {itself(item)}
                 {children.map((child) => renderItem(child, 1, true))}
               </ul>
             </div>
@@ -452,11 +464,9 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(in
             {entry.label}
           </div>
         )}
-        {open ? (
-          <ul className="uir-side-nav__list" aria-labelledby={labelId}>
-            {entry.items.map((item) => renderItem(item, 0, false))}
-          </ul>
-        ) : null}
+        <ul className="uir-side-nav__list" aria-labelledby={labelId} hidden={!open}>
+          {entry.items.map((item) => renderItem(item, 0, false))}
+        </ul>
       </li>
     );
   };

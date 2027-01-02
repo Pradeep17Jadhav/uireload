@@ -22,7 +22,7 @@ A ready-made block, built on `List`, `Text`, `Link` and `Button`.
 - `variant="below"` draws a thin line under each row. It suits rows with an `icon` or a `description`.
 - `limit` shows the first ones, with a button for the rest.
 - `showShare` writes each part of the whole. The whole is the sum of the amounts, or `total`.
-- `href` on an item makes its name a link, and `onItemClick` makes the names buttons.
+- `href` on an item makes its name a link, with `target` and `rel`, and `onItemClick` makes the names buttons.
 - For parts of one whole in a single line, use `BreakdownBar`.
 
 ## Props
@@ -78,6 +78,10 @@ Variables (read, never declared): `--uir-bar-list-color`, `--uir-bar-list-gap`, 
 ## Keyboard
 
 - `Tab` reaches the names that are links or buttons, and the button for the rest.
+
+## Search engines
+
+- `target` and `rel` on an item reach its link.
 
 ## Accessibility
 

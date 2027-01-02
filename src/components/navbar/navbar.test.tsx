@@ -609,3 +609,40 @@ describe("Navbar: name", () => {
     });
   });
 });
+
+describe("Navbar: search engines", () => {
+  it("keeps the links of a closed item in the page, out of reach", async () => {
+    const { container } = render(
+      <Navbar
+        items={[
+          {
+            id: "products",
+            label: "Products",
+            items: [
+              { id: "lamps", label: "Lamps", href: "/lamps" },
+              {
+                id: "shop",
+                label: "Shop",
+                href: "https://shop.example",
+                target: "_blank",
+                rel: "nofollow",
+              },
+            ],
+          },
+        ]}
+      />
+    );
+    const opener = screen.getByRole("button", { name: "Products" });
+    const lamps = container.querySelector('a[href="/lamps"]');
+    expect(lamps).not.toBeVisible();
+    expect(opener).toHaveAttribute("aria-controls", lamps?.closest("ul")?.id);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(lamps).not.toHaveFocus();
+    await userEvent.click(opener);
+    expect(lamps).toBeVisible();
+    const shop = screen.getByRole("link", { name: "Shop" });
+    expect(shop).toHaveAttribute("rel", "nofollow");
+    expect(shop).toHaveAttribute("target", "_blank");
+  });
+});

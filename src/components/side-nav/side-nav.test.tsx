@@ -103,3 +103,40 @@ describe("SideNav: ids", () => {
     expect(list).toHaveTextContent("People");
   });
 });
+
+describe("SideNav: search engines", () => {
+  const NESTED: SideNavEntry[] = [
+    {
+      id: "projects",
+      label: "Projects",
+      href: "/projects",
+      items: [
+        {
+          id: "active",
+          label: "Active",
+          href: "/projects/active",
+          target: "_blank",
+          rel: "noopener",
+        },
+      ],
+    },
+  ];
+
+  it("keeps the links of a closed item in the page, out of sight", async () => {
+    const { container } = render(<SideNav items={NESTED} />);
+    const active = container.querySelector('a[href="/projects/active"]');
+    expect(active).not.toBeVisible();
+    expect(active).toHaveAttribute("rel", "noopener");
+    await userEvent.click(screen.getByRole("button"));
+    expect(active).toBeVisible();
+  });
+
+  it("has each link once while the flyout of an icon is open", async () => {
+    render(<SideNav items={NESTED} collapsed />);
+    const links = () => document.querySelectorAll('a[href="/projects/active"]');
+    expect(links()).toHaveLength(1);
+    await userEvent.click(screen.getByRole("button", { name: "Projects" }));
+    expect(links()).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Active" })).toBeVisible();
+  });
+});

@@ -25,6 +25,10 @@ export interface NotificationItem {
   unread?: boolean | undefined;
   /** Makes it a link. */
   href?: string | undefined;
+  /** Where the link opens. Only with `href`. */
+  target?: string | undefined;
+  /** The link's `rel`, such as `"nofollow"`. Only with `href`; never defaulted. */
+  rel?: string | undefined;
   /** Called when it is pressed. Makes it a button when there is no `href`. */
   onSelect?: (() => void) | undefined;
   /** Buttons under the text, such as "Accept" and "Decline". */

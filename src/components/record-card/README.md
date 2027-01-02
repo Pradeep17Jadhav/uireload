@@ -44,6 +44,8 @@ A ready-made block, built on `Tile`, `Text`, `Link`, `Checkbox` and `Skeleton`.
 | `children`         | `ReactNode`                      | —       | Anything else, under the facts.                                                 |
 | `footer`           | `ReactNode`                      | —       | Under a line at the end, such as buttons.                                       |
 | `href`             | `string`                         | —       | Makes the card a link to this address. The controls in it keep working.         |
+| `target`           | `string`                         | —       | Where the link opens. Only with `href`.                                         |
+| `rel`              | `string`                         | —       | The link's `rel`. Only with `href`; never defaulted.                            |
 | `onClick`          | `MouseEventHandler<HTMLElement>` | —       | Makes the card a button.                                                        |
 | `linkComponent`    | `ElementType`                    | `"a"`   | What renders the link: the link component of a router.                          |
 | `selected`         | `boolean`                        | —       | Adds a checkbox, and says whether it is ticked.                                 |
@@ -90,6 +92,10 @@ Variables (read, never declared): `--uir-record-card-gap`, `--uir-record-card-ho
 ## Keyboard
 
 - `Tab` goes to the checkbox, the title when it opens something, and the controls in the card.
+
+## Search engines
+
+- `target` and `rel` reach the link of the title.
 
 ## Accessibility
 

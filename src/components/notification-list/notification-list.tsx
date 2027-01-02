@@ -158,7 +158,9 @@ export const NotificationList = forwardRef<HTMLElement, NotificationListProps>(
           <div className="uir-notification-list__row">
             {pressable ? (
               <ListItemButton
-                {...(item.href === undefined ? {} : { as: linkComponent, href: item.href })}
+                {...(item.href === undefined
+                  ? {}
+                  : { as: linkComponent, href: item.href, target: item.target, rel: item.rel })}
                 className="uir-notification-list__main"
                 onClick={() => press(item)}
               >
