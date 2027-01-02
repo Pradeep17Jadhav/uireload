@@ -195,3 +195,5 @@ A component is done when:
 7. Under its size budget.
 8. It has been checked against "Mistakes made before" (section 5.6 of `AGENTS.md`), and every story has been
    looked at in a browser, at phone width too ("The browser check" in [`docs/testing.md`](./docs/testing.md)).
+9. A search engine can read it: it follows [`docs/seo.md`](./docs/seo.md), has a place in the table there, and
+   `tests/seo.test.ts` passes without an exception for it.

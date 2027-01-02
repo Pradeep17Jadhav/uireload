@@ -298,6 +298,8 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
    (duration tokens do this for you).
 7. **Schemes and direction:** check the CSS works in `light`, `dark` and `high-contrast`, under both
    densities and in `dir="rtl"`; a chevron or slide that points one way needs an RTL rule.
+   **Search engines:** links and text that open later stay in the HTML, a destination is an `<a href>` with a text in it,
+   and the component has a place in the table of `docs/seo.md` ("Search engines" in section 5.6).
 8. **Tests** (`thing.test.tsx`): rendering, every prop, keyboard paths, controlled and uncontrolled
    state, ARIA, RTL, `classNames` reaching each part, and every row of section 5.6 that applies. Your
    stories are tests too: `tests/stories-server.test.ts` renders each one without a browser, and
@@ -346,7 +348,8 @@ active)` rules wherever colour carries meaning, and make motion collapse under r
    for it in the other components, and add a row.
 
 5. **Update everything that describes it:** README (props, defaults, parts, variables, keyboard, "On phones and tablets"), the
-   component's comment and its example, prop comments and `@default`s, the `.mdx` page, stories, and a CHANGELOG entry (`Fixed`, `Changed`, or `Breaking` with a
+   component's comment and its example, prop comments and `@default`s, the `.mdx` page, stories, `docs/seo.md` and the
+   "Search engines" part of the README and the `.mdx` page when it changes what is in the HTML, and a CHANGELOG entry (`Fixed`, `Changed`, or `Breaking` with a
    migration note).
 6. **Finish** with `npm run verify`.
 
@@ -640,6 +643,8 @@ Additionally, because of the rule in section 1:
 15. **It works on phones, tablets and desktops:** at 320, 360, 768 and 1280px, on a phone on its side, with touch and
     with a mouse ("Phones, tablets and touch" in section 5.6). The device mode of a browser is not a real phone, so say
     which one you used.
+16. **A search engine can read it:** `tests/seo.test.ts` passes with no exception added for it, what is closed is in the HTML
+    or there is a reason why not in `docs/seo.md`, and a new prop that takes an `href` comes with `target` and `rel`.
 
 ---
 
@@ -678,6 +683,9 @@ Additionally, because of the rule in section 1:
     `docs/roadmap.md`.
 15. **Think of a phone with every change.** The library is used on desktops, tablets and phones alike. A change that
     only looks right on a desktop is not finished.
+16. **Think of a search engine with every change.** It reads the HTML from the server, follows `<a href>`, and presses
+    nothing. Read `docs/seo.md` before you hide, delay or unmount content, or draw a link or a picture. Structured data and
+    search rules change, so check the current documentation of Google before you add any, and cite it in `docs/seo.md`.
 
 ---
 
@@ -693,6 +701,7 @@ Additionally, because of the rule in section 1:
 | Component tokens   | Read as `var(--uir-<component>-<prop>, <global token>)` and left undeclared, so a consumer can set them at any scope. A declared variable must be read in the same file (`tests/source-hygiene.test.ts`).       |
 | Hardcoded sizes    | None for size, padding, margin or font size; use tokens (`tests/button-foundation.test.ts`).                                                                                                                    |
 | Screens            | Works from 320px up, with touch and with a mouse. A prop that adapts the layout to its room is called `responsive` and is on by default.                                                                        |
+| Search engines     | Content is in the server's HTML, also while it is closed. Destinations are `<a href>` with text, pictures are `<img alt>`. See `docs/seo.md`.                                                                   |
 | `as`               | Box, Button, Container, Grid, IconButton, Link, List, Stack, Table, Text and Tile render as another element or component (router links).                                                                        |
 | Ids                | A label, title or helper text is connected without the caller passing `id` (`useSafeId`). The caller's `id` wins, and nothing is generated when there is nothing to connect.                                    |
 | Callbacks          | Pass the value, not an event. Use `onValueChange` for a value and `onOpenChange` for open state. `onChange` is only ever a native event. What closes and says why has `onClose(reason)` next to `onOpenChange`. |

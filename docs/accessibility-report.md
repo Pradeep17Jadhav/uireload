@@ -8,7 +8,7 @@ yet gone through it with a screen reader for this report.
 
 ## Checked for every component
 
-- **Rules:** each of the 1035 examples is rendered on a server, brought to life in a simulated browser and
+- **Rules:** each of the 1037 examples is rendered on a server, brought to life in a simulated browser and
   checked with axe-core (`tests/stories-browser.test.tsx`). That covers names, roles, states and labels. The
   exceptions are listed under their component.
 - **Colour contrast:** measured between the tokens that go together, in the light, dark and high-contrast schemes
@@ -72,7 +72,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [DateTimeField](#date-time-field)           | 7        | 3        | 2     | –                  | Yes           |
 | [Dialog](#dialog)                           | 12       | 10       | 7     | Yes                | Yes           |
 | [Divider](#divider)                         | 12       | –        | –     | Yes                | Yes           |
-| [Drawer](#drawer)                           | 11       | 6        | 4     | Yes                | Yes           |
+| [Drawer](#drawer)                           | 12       | 6        | 4     | Yes                | Yes           |
 | [EditableText](#editable-text)              | 8        | 3        | 3     | –                  | Yes           |
 | [EmptyState](#empty-state)                  | 6        | –        | –     | –                  | –             |
 | [ErrorBoundary](#error-boundary)            | 7        | –        | –     | –                  | –             |
@@ -100,7 +100,7 @@ whether its stylesheet has rules for forced colours, such as in Windows High Con
 | [MetricPanel](#metric-panel)                | 6        | –        | –     | –                  | Yes           |
 | [MonthPicker](#month-picker)                | 3        | –        | –     | –                  | –             |
 | [MultiCombobox](#multi-combobox)            | 8        | 4        | –     | –                  | Yes           |
-| [Navbar](#navbar)                           | 16       | 5        | 4     | Yes                | Yes           |
+| [Navbar](#navbar)                           | 17       | 5        | 4     | Yes                | Yes           |
 | [NotificationList](#notification-list)      | 5        | –        | 1     | –                  | Yes           |
 | [NumberField](#number-field)                | 7        | 7        | –     | –                  | –             |
 | [OneTimeCodeField](#one-time-code-field)    | 8        | 1        | –     | –                  | Yes           |

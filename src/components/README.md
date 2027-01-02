@@ -187,3 +187,5 @@ type-checked, linted and tested in CI, so it cannot rot.
 11. Nothing is copied from another library, an application or a screenshot.
 12. It has been checked against "Mistakes made before" (section 5.6 of [`AGENTS.md`](../../AGENTS.md)), and its
     stories have been looked at in a browser, at phone width too.
+13. A search engine can read it: it follows [`docs/seo.md`](../../docs/seo.md) and has a place in the table there. Props
+    that change what is in the HTML are in its `README.md` and `.mdx` page under "Search engines".

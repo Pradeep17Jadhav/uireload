@@ -366,3 +366,21 @@ export const Looks: Story = {
     </div>
   ),
 };
+
+/** `target` and `rel` on an item, for a link to another site or one that you do not vouch for. */
+export const OtherSites: Story = {
+  args: {
+    current: "home",
+    items: [
+      { id: "home", label: "Home", href: "#home" },
+      {
+        id: "forum",
+        label: "Forum",
+        href: "https://example.com/forum",
+        target: "_blank",
+        rel: "noopener",
+      },
+      { id: "partner", label: "Partner", href: "https://example.com", rel: "sponsored" },
+    ],
+  },
+};

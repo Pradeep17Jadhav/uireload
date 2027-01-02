@@ -107,6 +107,7 @@ const preview: Preview = {
             "Hooks",
             "Accessibility",
             "Accessibility report",
+            "Search engines",
             "Right-to-left",
             "Translations",
             "AI agents",

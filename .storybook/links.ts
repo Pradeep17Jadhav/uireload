@@ -17,6 +17,7 @@ const PAGES: Record<string, string> = {
   "docs/customizing.md": page("customizing"),
   "docs/accessibility.md": page("accessibility"),
   "docs/accessibility-report.md": page("accessibility-report"),
+  "docs/seo.md": page("search-engines"),
   "docs/i18n.md": page("translations"),
   "docs/rtl.md": page("right-to-left"),
   "CHANGELOG.md": page("changelog"),

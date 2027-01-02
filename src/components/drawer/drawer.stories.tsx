@@ -340,3 +340,23 @@ export const Slide: Story = {
     );
   },
 };
+
+/**
+ * `prerender` keeps the links in the HTML while the drawer is closed, for a menu whose links are nowhere else on
+ * the page. Nothing looks different.
+ */
+export const Prerendered: Story = {
+  render: function Prerendered(args) {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open menu</Button>
+        <Drawer {...args} prerender modal open={open} onClose={() => setOpen(false)} title="Menu">
+          <nav aria-label="Site">
+            <a href="#rooms">Rooms</a> <a href="#prices">Prices</a>
+          </nav>
+        </Drawer>
+      </>
+    );
+  },
+};
