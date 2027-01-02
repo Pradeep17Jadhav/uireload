@@ -12,11 +12,9 @@ export const n = (v) => {
   return Object.is(r, -0) ? "0" : String(r);
 };
 
-/** A full circle. */
 export const circle = (cx, cy, r) =>
   `M${n(cx - r)} ${n(cy)}a${n(r)} ${n(r)} 0 1 0 ${n(2 * r)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-2 * r)} 0Z`;
 
-/** An ellipse. */
 export const ellipse = (cx, cy, rx, ry) =>
   `M${n(cx - rx)} ${n(cy)}a${n(rx)} ${n(ry)} 0 1 0 ${n(2 * rx)} 0a${n(rx)} ${n(ry)} 0 1 0 ${n(-2 * rx)} 0Z`;
 
@@ -70,7 +68,6 @@ export const at = (cx, cy, r, a) => [
 export const polygon = (sides, cx, cy, r, rot = -90) =>
   poly(...Array.from({ length: sides }, (_, i) => at(cx, cy, r, rot + (i * 360) / sides)).flat());
 
-/** A star. */
 export const star = (cx, cy, outer, inner, points, rot = -90) => {
   const pts = [];
   for (let i = 0; i < points * 2; i++) {

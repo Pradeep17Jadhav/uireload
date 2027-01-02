@@ -5,9 +5,6 @@
  * made incorrectly: a `<div>` with **no role at all** announces its members as loose buttons with
  * no indication that they are one control.
  *
- * Other designs are better but stop short: they use item navigation for arrow-key movement, so
- * the group behaves like a single widget, but their exposed surface does not promise a role either.
- *
  * So UIReload splits by selection mode, because the two cases have genuinely
  * different correct answers:
  *
@@ -100,10 +97,7 @@ export const ToggleButtonGroup = forwardRef<HTMLDivElement, ToggleButtonGroupPro
        * Destructured rather than read as `props.selectionMode` and friends, so they are
        * removed from `rest` and cannot reach the DOM.
        *
-       * Leaving them in `rest` emitted `<div selectionmode="single">`: React lowercases an
-       * unrecognised camelCase attribute and passes it straight through, so the DOM
-       * carried a meaningless attribute and React logged an unknown-prop warning. Caught
-       * by inspecting the rendered markup in Storybook, not by any assertion.
+       * React would pass them through as meaningless attributes and log an unknown-prop warning.
        */
       selectionMode,
       value,
@@ -235,10 +229,7 @@ export const ToggleButtonGroup = forwardRef<HTMLDivElement, ToggleButtonGroupPro
      * and this collapses them into a single valueless button with an empty label. That is
      * silent and looks like a rendering bug rather than a usage error, so it is made loud.
      *
-     * Context would remove the constraint entirely, and is the right answer at some point.
-     * It is not v1: cloning children is the common approach, and it silently mishandles a wrapped
-     * child in exactly this fashion.
-     * Recorded in `docs/roadmap.md`.
+     * A context would remove the constraint; see `docs/roadmap.md`.
      */
     if (process.env.NODE_ENV !== "production") {
       for (const child of members) {

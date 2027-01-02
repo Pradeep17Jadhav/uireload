@@ -122,13 +122,10 @@
   /* ---- Tone ---------------------------------------------------------- */
 
   /*
-   * A raised surface that follows the scheme: light in light mode, dark in dark mode.
-   *
-   * 0.3.0 and the first 0.4.0 draft pinned the toast to near-black in both schemes, which read as a
-   * foreign object on a light page. The surface is now the scheme's raised surface with a border and
-   * a large shadow, so it separates from whatever it covers by elevation rather than by inversion.
-   * The tone is carried by the glyph and an inline-start accent, not by the fill. A product that wants
-   * the inverse toast sets `--uir-snackbar-surface` and `--uir-snackbar-surface-text`.
+   * A raised surface that follows the scheme: light in light mode, dark in dark mode. A border and
+   * a large shadow separate it from whatever it covers. The tone is carried by the glyph and an
+   * inline-start accent, not by the fill. A product that wants the inverse toast sets
+   * `--uir-snackbar-surface` and `--uir-snackbar-surface-text`.
    */
   .uir-snackbar {
     --uir-snackbar-fill: var(--uir-snackbar-surface, var(--uir-surface-raised));
@@ -157,8 +154,8 @@
   /* ---- Glyph --------------------------------------------------------- */
 
   /*
-   * The shared status glyph, in the tone's border colour: a 3:1 boundary colour that also reads
-   * on the fixed dark surface, because every tone's border step is a mid-tone.
+   * The shared status glyph, in the tone's border colour: a 3:1 boundary colour that reads on a
+   * light and on a dark surface, because every tone's border step is a mid-tone.
    */
   .uir-snackbar__glyph {
     block-size: var(--uir-glyph-size-lg);
@@ -231,18 +228,8 @@
   }
 
   /*
-   * The cross.
-   *
-   * Two bars crossing, each a single `border-block-start` on a pseudo-element rotated about its
-   * centre, so four arms come from two declarations, with no SVG to import and no request to make.
-   * Rotating about the inline-start edge, as 0.3.0 did, fanned both bars out from one corner and drew
-   * a chevron instead of a cross.
-   *
-   * This replaces a square with a block-start and an inline-start border rotated 45 degrees. That drew
-   * **one** arm of a cross, not two, which is why the control read as an up-arrow: the other arm was
-   * never there. A box with all four borders and a background-coloured patch over the middle would draw
-   * a cross too, but the patch is the *page's* colour, which is what makes it wrong over the
-   * snackbar's own surface.
+   * The cross: two bars, each a single `border-block-start` on a pseudo-element rotated about its
+   * centre, so there is no SVG to import.
    */
   .uir-snackbar__close-glyph {
     block-size: var(--uir-glyph-size-md);
@@ -270,32 +257,6 @@
   .uir-snackbar__close-glyph::after {
     transform: rotate(-45deg);
   }
-
-  /* ---- States -------------------------------------------------------- */
-
-  /*
-   * Hover is gated on a fine pointer, for the reason every other component in this library states.
-   *
-   * Applied to the close control only. Hovering the *message* must not change it: the message is text,
-   * and a surface that shifts under text while the pointer crosses it is text the user cannot read.
-   */
-  /*
-   * The close control's hover, pressed and focus states are **not** restated here.
-   *
-   * They belong to `IconButton`, which is what the control now is. Keeping local copies would mean
-   * two places to change them and a close button that disagreed with every other icon button in the
-   * app the first time either was edited.
-   */
-
-  /* ---- Reduced motion ------------------------------------------------ */
-
-  /*
-   * Nothing to do.
-   *
-   * The message appears and disappears with no transition at all. An entrance animation on a live
-   * region means the text is still moving when it is announced, and a sliding toast reads as arriving
-   * late even when it is not. Recorded so the absence is a decision rather than an omission.
-   */
 
   /* ---- Forced colours ------------------------------------------------ */
 

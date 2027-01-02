@@ -13,7 +13,6 @@ import { renderWithProviders } from "uireload-test";
 
 import { Tooltip } from "uireload/components/tooltip";
 
-/** The trigger wrapper. */
 function trigger(): HTMLElement {
   return document.querySelector(".uir-tooltip-trigger") as HTMLElement;
 }

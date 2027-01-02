@@ -11,8 +11,7 @@
  *    `clientX` as `NaN`. Every attempt to test this through the DOM passed or failed for reasons that
  *    had nothing to do with the code. As functions, it is simply arithmetic and can be checked exactly.
  *
- * Private to the library. Nothing here observes a reference library's API: it is the geometry of one
- * rail and one thumb.
+ * Private to the library.
  */
 
 /** Which way the rail runs. */

@@ -23,7 +23,7 @@ const ITEMS = [
  * ToggleButtonGroup rebuilds each child to attach selection and roving focus, so it needs
  * each child's `value` prop directly. A component that *returns* the buttons hides that
  * prop one level deeper, and the group collapses them into a single empty button. The
- * group now logs an error for that case; this story previously tripped it.
+ * group logs an error for that case.
  */
 const members = ITEMS.map((item) => (
   <ToggleButton key={item.value} value={item.value}>

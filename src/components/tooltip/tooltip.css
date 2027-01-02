@@ -39,11 +39,9 @@
      * `position: fixed` here rather than in the inline style.
      *
      * The surface is measured to decide where to put it, and it has to be measured in the same
-     * layout mode it will be displayed in. A `position: static` block sizes to its container — so the
-     * measurement read the full width of whatever it happened to be a child of, the computed position
-     * was off by that difference, and the tooltip landed beside its trigger rather than under it. With
-     * `fixed` from the start it is already shrink-to-fit when measured, and the inline style only has
-     * to carry the two coordinates.
+     * layout mode it will be displayed in. A `position: static` block sizes to its container, so
+     * its width would be wrong. With `fixed` it is already shrink-to-fit when measured, and the
+     * inline style only has to carry the two coordinates.
      *
      * There is no flash at the origin: the coordinates are set in a layout effect, before paint.
      */
@@ -115,10 +113,10 @@
   /*
    * Tokens, declared on the surface rather than on `:root`.
    *
-   * A tooltip is inverted relative to the page — dark on light, light on dark — because it is almost
-   * always over content of the opposite colour and has to promise contrast against whatever it lands
-   * on. `--uir-tooltip-fill` is therefore the same in both schemes, for the same reason
-   * `Snackbar`'s is.
+   * A tooltip is inverted relative to the page — dark on light, light on dark — because it is
+   * almost always over content of the opposite colour and has to promise contrast against whatever
+   * it lands on. `--uir-neutral` is dark in a light scheme and light in a dark one, so it follows
+   * by itself.
    */
   .uir-tooltip {
     --uir-tooltip-fill: var(--uir-neutral);

@@ -1,13 +1,4 @@
 import type { PartClassNames } from "../../types";
-/**
- * Prop types for Accordion.
- *
- * Provenance for this component — the counterpart consulted in each reference
- * library and the symbol behind each non-obvious choice — is recorded in
- * `docs/references.md`. It is not repeated here, because these comments ship as
- * the published `.d.ts`.
- */
-
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, Tone } from "../../foundations";
 

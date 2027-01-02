@@ -43,12 +43,9 @@
     );
 
     /*
-     * Colours.
-     *
-     * All four were read by rules below and declared nowhere, which is why the rail rendered
-     * transparent and the value bubble had no background. An undeclared custom property does not
-     * throw and does not warn; it resolves to nothing, so the declaration reading it quietly stops
-     * existing. `tests/source-hygiene.test.ts` now fails on a token read but never declared.
+     * Every token that a rule below reads is declared here. One that is not resolves to nothing,
+     * without a warning, and the rule that reads it stops working. `tests/source-hygiene.test.ts`
+     * checks this.
      */
     --uir-slider-fill: var(--uir-neutral-wash-active);
     /* A mark's rule, which needs to read as darker than the rail it sits on. */
@@ -124,18 +121,9 @@
   /* ---- Rail, track and thumbs ---------------------------------------- */
 
   /*
-   * The rail is a *positioning box* the size of the thumb, and it paints nothing.
-   *
-   * It used to share a rule with the track — "they differ only in colour" — which set
-   * `position: absolute` and `block-size: var(--uir-slider-track-size)` on both. That made the rail a
-   * 4px out-of-flow box, so every `inset-block-start` inside it was measured against 4px instead of the
-   * thumb's height and the thumb hung 14px below the line it belonged to.
-   *
-   * Giving the rail the thumb's height instead fixed that and introduced a second bug: the rail was
-   * then an 18px tall bar in the fill colour with the 4px track drawn on top of it, so the slider read
-   * as a thick grey slab with a thin line in it. The rail is now transparent and the visible line is a
-   * `::before` on it — same thickness as the track by construction, because both are sized off
-   * `--uir-slider-track-size`.
+   * The rail is a positioning box the size of the thumb, and it paints nothing. Everything inside
+   * it is placed against the height of the thumb. The visible line is a `::before` on it, as thick
+   * as the track because both read `--uir-slider-track-size`.
    */
   .uir-slider__rail {
     block-size: var(--uir-slider-thumb-size);
@@ -182,7 +170,7 @@
    *
    * A pseudo-element rather than the rail's own background, because the rail has to be the thumb's
    * height and a background paints the whole box. Sized off the same token as the track, so the two
-   * can never differ — which is the property a shared rule was supposed to give and did not.
+   * can never differ.
    */
   .uir-slider__rail::before {
     background-color: var(--uir-slider-fill);
@@ -198,10 +186,7 @@
     background-color: var(--uir-slider-fill);
     border-radius: calc(var(--uir-slider-track-size) / 2);
     block-size: var(--uir-slider-track-size);
-    /*
-     * Centred in the rail box, which is the thumb's height. Stated here rather than on a shared rule
-     * because the rail is no longer absolutely positioned and must not inherit this.
-     */
+    /* Centred in the rail box, which is the height of the thumb. */
     inset-block-start: calc((var(--uir-slider-thumb-size) - var(--uir-slider-track-size)) / 2);
     position: absolute;
   }
@@ -226,8 +211,8 @@
    * rather than its edge — which is what lets `inset-inline-start` be a plain percentage of the
    * rail with no compensation at the ends.
    *
-   * `aria-hidden` upstream: the thumb is a picture of the input's own value, and announcing both
-   * would state the same number twice.
+   * The markup hides it from assistive technology: the thumb is a picture of the input's own value,
+   * and announcing both would state the same number twice.
    */
   .uir-slider__thumb {
     background-color: var(--uir-control-handle);
@@ -274,20 +259,16 @@
      * From the rail's top edge, by the fraction of the range still *below* the thumb.
      *
      * 100% - at, rather than at, because `--uir-slider-at` is the value's fraction from the minimum
-     * and the minimum is at the bottom. `translateY(50%)` then puts the thumb's own centre on that
+     * and the minimum is at the bottom. `translateY(-50%)` then puts the thumb's own centre on that
      * position, which is the only way a thumb lands *on* the value rather than its top edge on it.
      */
     inset-block-start: calc(100% - var(--uir-slider-at) * 100%);
     /*
-     * Minus, not plus — and the same sign as the horizontal rule's translateX(-50%).
+     * Minus, as in the `translateX(-50%)` of the horizontal rule: `inset-block-start` places the
+     * top edge of the thumb, so it is pulled back by half its height to put its centre on the
+     * value.
      *
-     * `inset-block-start` positions the thumb's **top edge**, so the fraction is where the top edge sits
-     * and the thumb has to be pulled back by half its height for its *centre* to land on the value. With
-     * `translateY(50%)` it went the other way: at 0% the thumb hung entirely below the rail and at 100%
-     * entirely inside it, which is why the extremes looked wrong and the middle looked right.
-     *
-     * Zero offset on the inline axis, and that one is deliberate: the vertical rail's inline size *is*
-     * the thumb's size, so the thumb already fills the rail across.
+     * Zero offset on the inline axis: the vertical rail is as wide as the thumb.
      */
     inset-inline-start: 0;
     transform: translateY(-50%);
@@ -306,10 +287,7 @@
   /*
    * The inputs' container.
    *
-   * `position: absolute; inset: 0` **inside the rail**, which is what makes the inputs cover it. As
-   * siblings they were separate grid rows of the root and sat 55px above the track they were meant to
-   * overlay — so nothing on the visible track was a hit target, and `pointer-events: auto` on the
-   * input changed nothing a user could feel.
+   * `position: absolute; inset: 0` **inside the rail**, which is what makes the inputs cover it.
    *
    * The rail is the positioning context rather than the root precisely because the rail is the thing
    * being covered: `inset: 0` against the rail is exact by construction, with nothing to measure and
@@ -321,24 +299,11 @@
   }
 
   /*
-   * Transparent, and the pointer target.
+   * Transparent, and not the pointer target: that is the rail, see below.
    *
    * The input has to stay in the accessibility tree, in the tab order, and focusable, so this is a
-   * transparent element rather than `display: none` or `visibility: hidden` — both of which take it
+   * transparent element rather than `display: none` or `visibility: hidden`, both of which take it
    * out of the tab order and out of the form entirely.
-   *
-   * It takes the pointer, and this used to be the bug: the rule said `pointer-events: none` on the
-   * reasoning that "the drawn rail and thumbs take the pointer", and then nothing did. The slider
-   * could not be dragged at all — no grab, no track click, no thumb drag — while every test passed,
-   * because the tests drive `change` and keyboard events rather than a gesture.
-   *
-   * Letting the real input take it is also the only way the drawn thumb and `aria-valuenow` cannot
-   * drift apart: the browser's own pointer maths moves the value, and the drawn thumb is a picture of
-   * the value the browser now holds. A hand-rolled track-click calculation cannot make that promise,
-   * which is why it went when this rule did.
-   *
-   * `z-index` above the drawn track and thumb, so the input is the hit target while the drawing stays
-   * visible through the input's `opacity: 0`.
    */
   .uir-slider__input {
     block-size: 100%;
@@ -351,10 +316,9 @@
     /*
      * The rail is the pointer target, and this is what makes that true.
      *
-     * A range slider draws one full-length input per thumb over a single rail, so exactly one of them is
-     * on top and receives every pointer event — the last one in the DOM. On a two-thumb slider that meant
-     * pressing the **left** thumb moved the **right** one, on every click and every drag, while the left
-     * thumb could not be touched at all.
+     * A range slider draws one full-length input per thumb over a single rail, so exactly one of
+     * them is on top and receives every pointer event — the last one in the DOM. On a two-thumb
+     * slider, pressing the **left** thumb would move the **right** one.
      *
      * Narrowing the inputs does not fix it: a native input maps its own value across its own width, so a
      * half-width input could only represent half the range and the drawn thumb would stop agreeing with
@@ -490,18 +454,13 @@
   /* ---- The value bubble ---------------------------------------------- */
 
   /*
-   * Positioned above the thumb from the same `--uir-slider-at`, so the bubble and the thumb are
-   * guaranteed to be over the same value rather than two independently-computed positions.
-   */
-  /*
    * The value bubble's container.
    *
-   * A child of the **rail**, which is what makes it work in both orientations. Absolutely positioned, it
-   * takes the nearest positioned ancestor as its containing block, and the rail is the element the bubble
-   * actually describes. It used to be a sibling of the rail, so the containing block was the slider root
-   * — which also holds the header, the readout and the helper text. A vertical bubble is placed along the
-   * block axis from its container's block start, so it tracked the *root's* height and slid sideways
-   * across a vertical slider instead of travelling with the thumb.
+   * A child of the **rail**, which is what makes it work in both orientations. Absolutely
+   * positioned, it takes the nearest positioned ancestor as its containing block, and the rail is
+   * the element the bubble actually describes. The slider root would be the wrong one: it also
+   * holds the header, the readout and the helper text, so a vertical bubble would not travel with
+   * the thumb.
    *
    * Above the rail rather than inside it, so the bubble never sits on the line or the thumb.
    */
@@ -515,8 +474,8 @@
   /*
    * The bubble, on the thumb's value.
    *
-   * \`inset-inline-start\` plus \`translateX(-50%)\`, so it is centred on the position the drawn thumb
-   * occupies — the same \`--uir-slider-at\`, which is what makes the two unable to disagree.
+   * `inset-inline-start` plus `translateX(-50%)`, so it is centred on the position the drawn thumb
+   * occupies — the same `--uir-slider-at`, which is what makes the two unable to disagree.
    */
   .uir-slider__value-label {
     background-color: var(--uir-slider-bubble);
@@ -559,14 +518,14 @@
   /*
    * A vertical slider's bubble.
    *
-   * Beside the rail rather than above it, and positioned along the **block** axis. This is the whole of
-   * the transposition: the horizontal rule moves the bubble with \`inset-inline-start\`, which for a
-   * vertical rail is the axis the bubble should not move on, so it tracked across the control instead of
-   * up and down it.
+   * Beside the rail rather than above it, and positioned along the **block** axis. This is the
+   * whole of the transposition: the horizontal rule moves the bubble with `inset-inline-start`,
+   * which for a vertical rail is the axis the bubble should not move on, and would take it across
+   * the control instead of up and down it.
    *
-   * \`100% - at\` rather than \`at\`, because \`--uir-slider-at\` is the value's fraction from the minimum and
+   * `100% - at` rather than `at`, because `--uir-slider-at` is the value's fraction from the minimum and
    * a vertical rail's minimum is at the bottom — the same inversion the thumb and the pointer maths both
-   * apply. \`translateY(-50%)\` then centres it on that position rather than hanging one line-height
+   * apply. `translateY(-50%)` then centres it on that position rather than hanging one line-height
    * below it.
    */
   .uir-slider[data-orientation="vertical"] .uir-slider__labels {
@@ -609,9 +568,8 @@
    * rotate the component: the header stays above the rail and the marks stay below it, because a label
    * on its side is unreadable and a mark under a rotated rail would be upside down.
    *
-   * Only four elements change, and each states its own dimensions. There is deliberately no shared rule
-   * between the rail and the line, because a shared rule is what made this section wrong twice: it let a
-   * block-size intended for one element land on the other, and the rail ended up with no length at all.
+   * Only four elements change, and each states its own dimensions. There is deliberately no shared
+   * rule between the rail and the line: a block-size meant for one would land on the other.
    */
   .uir-slider[data-orientation="vertical"] {
     justify-items: center;
@@ -626,9 +584,7 @@
    * The rail is the track's length along the main axis and the thumb's size across it.
    *
    * Stated as a length rather than a percentage, because every child of the rail is absolutely
-   * positioned: a percentage height has nothing to resolve against and collapses to zero. That is
-   * exactly what happened — two rules set a block-size on this element, the second said 100%, and the
-   * vertical slider rendered a rail of no length at all with the thumb overflowing a 4px-wide box.
+   * positioned: a percentage height has nothing to resolve against and collapses to zero.
    *
    * A vertical slider's length is a real design decision, not something to derive from its contents.
    */

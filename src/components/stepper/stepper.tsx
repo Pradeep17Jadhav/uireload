@@ -26,13 +26,6 @@ import {
   useTranslator,
 } from "../../internal";
 import { formatMessage } from "../../i18n";
-
-/*
- * NOTE: this file deliberately does NOT import "./stepper.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { StepperProps, StepperStep } from "./stepper.types";
 
 /** The narrowest column, in pixels, in which a step of a horizontal strip still reads well. */

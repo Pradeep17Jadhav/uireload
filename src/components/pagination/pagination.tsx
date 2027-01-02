@@ -1,8 +1,7 @@
 /**
  * Pagination.
  *
- * A `<nav>` of real `<button>`s. No counterpart exists in either reference library, so this surface is
- * derived from the WAI-ARIA pagination pattern and recorded as a finding in `docs/references.md`.
+ * A `<nav>` of real `<button>`s. The surface is derived from the WAI-ARIA pagination pattern.
  *
  * The one thing that makes it more than a row of buttons is the **status region**: pressing a page
  * number moves a pressed state and loads content, and neither is announced. Without it a screen reader
@@ -19,13 +18,6 @@ import {
   numberFormat,
 } from "../../internal";
 import { formatMessage } from "../../i18n";
-
-/*
- * NOTE: this file deliberately does NOT import "./pagination.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { PaginationProps } from "./pagination.types";
 
 import { GAP_END, GAP_START, paginationRange } from "./range";

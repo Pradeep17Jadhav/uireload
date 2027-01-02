@@ -12,13 +12,6 @@
 
 import { forwardRef, useEffect } from "react";
 import { cx, useDefaultProps, isRenderable } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./link.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { LinkProps } from "./link.types";
 
 /**

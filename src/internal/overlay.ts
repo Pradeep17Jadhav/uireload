@@ -101,9 +101,9 @@ export function Portal({
  *
  * ## Known gap
  *
- * iOS Safari ignores `overflow: hidden` on `<html>` and scrolls the body regardless. Both
- * reference libraries have the same gap. Recorded rather than patched with a `touchmove`
- * listener, which breaks momentum scrolling when it guesses wrong.
+ * iOS Safari ignores `overflow: hidden` on `<html>` and scrolls the body regardless. Recorded
+ * rather than patched with a `touchmove` listener, which breaks momentum scrolling when it guesses
+ * wrong.
  */
 let scrollLocks = 0;
 let restorePage: (() => void) | null = null;
@@ -183,8 +183,7 @@ export function useScrollLock(active: boolean): void {
  * ## Why the reason is reported
  *
  * A consumer whose surface holds unsaved input has to treat Escape differently from a click
- * outside, and cannot tell them apart from a single boolean. Comparable designs carry the same
- * information in `PopupBeforeCloseEventDetail`'s `escPressed`.
+ * outside, and cannot tell them apart from a single boolean.
  */
 /** Any element a press can be tested against, so an anchor need not be an `HTMLElement`. */
 export type DismissContainer = Element | null;
@@ -340,11 +339,9 @@ export function useInnerLayerPress(
 /**
  * Report when the anchor has left the viewport entirely.
  *
- * The opener is watched with an `IntersectionObserver` and the surface closes when it is
- * no longer visible (`_onOpenerIntersection` in
- * viewport). The reason is not cosmetic: a surface pinned to
- * an anchor that has scrolled away floats over unrelated content, still holds focus, and is
- * still announced.
+ * The opener is watched with an `IntersectionObserver` and the surface closes when it is no longer
+ * visible. The reason is not cosmetic: a surface pinned to an anchor that has scrolled away floats
+ * over unrelated content, still holds focus, and is still announced.
  *
  * A missing `IntersectionObserver` reports nothing rather than closing, because a surface
  * that closes itself because the environment cannot answer the question is worse than one

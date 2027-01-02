@@ -1,25 +1,14 @@
 /*
- * ToggleButtonGroup styles.
- *
- * The group is a container; its members come from `Button` and are joined edge to
- * edge. Segmented-control designs do the same:
- * `:host(:not(:first-child))` collapses one side.
+ * ToggleButtonGroup styles. The group is a container; its members come from `Button` and are joined
+ * edge to edge.
  */
 
 @layer uireload.components {
   .uir-toggle-button-group {
     /*
-     * A unit, not a row.
-     *
-     * The group is a container and its members come from `Button`, so it was doing layout and nothing
-     * else: no gap, collapsed interior borders, a negative-margin seam, rounded outer ends. Correct, and
-     * it looked like a row of buttons that happened to touch — because nothing about the group's *own*
-     * box said "one control", and a pressed member only tinted itself.
-     *
-     * A surface behind the members is the smallest change that makes the strip read as a single object:
-     * the gaps between segments become gaps in one surface rather than page showing through, which is
-     * what a segmented control actually is. `--uir-surface` rather than a new token, so it follows every
-     * scheme and a consumer's theme without a second declaration.
+     * A surface behind the members makes the strip read as a single object: the gaps between
+     * segments become gaps in one surface rather than the page showing through. `--uir-surface`
+     * rather than a new token, so it follows every scheme and a consumer's theme.
      */
     background-color: var(--uir-surface);
     display: inline-flex;
@@ -90,19 +79,12 @@
   }
 
   /*
-   * The shared seam.
-   *
-   * Two declarations, both required, and both on the axis named by `data-orientation`:
+   * The shared seam. Two declarations, both required, and both on the axis named by
+   * `data-orientation`, which is only known here and not in `button.css`:
    *
    * 1. `border-*-start-width: 0` on every member but the first, so two borders never stack.
    * 2. A negative start margin of exactly one border width, so each member sits *over* the
    *    previous member's end border, which then reads as the single visible line.
-   *
-   * Both halves used to be split. `button.css` stripped `border-inline-start-width`
-   * unconditionally on `[data-grouped]` and the group applied only the margin. That is correct for
-   * `horizontal` and wrong for `vertical`: every member but the first lost its **left** border
-   * while the vertical seam went unaddressed, so a vertical group rendered with a ragged left edge
-   * and no seam. The axis is only knowable here, so the whole seam lives here.
    */
   .uir-toggle-button-group[data-orientation="horizontal"] > *:not(:first-child) {
     border-inline-start-width: 0;
@@ -127,7 +109,7 @@
   }
 
   /*
-   * The segmented look (0.4.0).
+   * The segmented look.
    *
    * The group is a recessed track and each option a borderless segment; the pressed one lifts onto
    * the raised surface with a small shadow, like a physical switch. The adjoining-border rules above

@@ -25,13 +25,6 @@ import {
   hasModifier,
   isRenderable,
 } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./tab-bar.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { TabBarProps } from "./tab-bar.types";
 
 /**

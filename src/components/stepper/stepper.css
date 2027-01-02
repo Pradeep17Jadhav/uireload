@@ -75,10 +75,8 @@
     /*
      * A one-cell grid, so the step fills this item in **both** axes.
      *
-     * The item was a plain block, and that is what made the markers unevenly spaced: a `<button>` is
-     * inline-level by default, so an actionable step shrink-wrapped to `marker + its own label` while a
-     * `<div>` step — which *is* block-level — filled the column. One step's marker therefore sat at
-     * x = 84 and the next at x = 320, and the strip read as a ragged row rather than a sequence.
+     * In a plain block, a `<button>` step would shrink to its content while a `<div>` step filled
+     * the column, and the markers would be unevenly spaced.
      *
      * A grid item stretches on both axes by default, which fixes the inline axis and, just as
      * importantly, makes the item's height a definite box the block placements can position a marker
@@ -104,16 +102,9 @@
      */
     inset-inline-end: calc(-1 * var(--uir-stepper-gap));
     /*
-     * The fix for the connector crossing the label.
-     *
-     * This used to span the whole item at marker height, from `-50%` to `+50%`. The label is a grid
-     * column occupying exactly that band, so a 1px line ran straight through the middle of every
-     * step's text.
-     *
-     * The connector has to live where nothing else is drawn. So it starts at this item's marker's
-     * trailing edge and stops at the next item's marker's leading edge — the marker box plus the gap
-     * between the two grid columns, and nothing more. It still joins marker to marker, which is what
-     * makes the strip read as a sequence.
+     * The connector has to live where nothing else is drawn, or it runs through the text. So it
+     * starts at this item's marker's trailing edge and stops at the next item's marker's leading
+     * edge. It still joins marker to marker, which is what makes the strip read as a sequence.
      */
     inset-inline-start: var(--uir-stepper-marker);
     position: absolute;
@@ -127,11 +118,6 @@
     background-color: var(--uir-stepper-accent);
   }
 
-  /*
-   * A vertical stepper's connector runs down instead, and only part of the way — between one step's
-   * marker and the next, not across the whole row. `inset-inline-*` becomes the cross axis here,
-   * which is the whole reason the component uses logical properties throughout.
-   */
   /*
  * The connector, for a label placed above or below its marker.
  *
@@ -413,8 +399,8 @@
   /*
    * The tick.
    *
-   * A square with two borders, rotated, with the top and right borders removed. `currentcolor` and
-   * nothing else, so it is correct in every scheme and in forced colours without a rule.
+   * A rectangle with two borders, rotated. `currentcolor` and nothing else, so it is correct in
+   * every scheme and in forced colours without a rule.
    */
   .uir-stepper__tick {
     /* uir-allow-literal: the tick's arms and nudge are proportions of the marker's text, drawn to sit optically centred */
@@ -709,11 +695,9 @@
   /*
    * Horizontal, label beside its marker: a flex row in which each connector is a real column.
    *
-   * The first draft kept the equal-column grid and drew each connector in the 3rem gap before the
-   * next marker, so a short label left a wide hole after it and the line hugged the following
-   * marker. Here every step after the first is `[connector][marker + label]`: the step is as wide as
-   * its content and the connector takes the rest, so the lines run from the end of one label to the
-   * next marker, and every line gets the same share of the spare width.
+   * Every step after the first is `[connector][marker + label]`: the step is as wide as its content
+   * and the connector takes the rest, so the lines run from the end of one label to the next
+   * marker, and every line gets the same share of the spare width.
    */
   .uir-stepper[data-orientation="horizontal"][data-label-placement="inline-end"]
     .uir-stepper__strip {

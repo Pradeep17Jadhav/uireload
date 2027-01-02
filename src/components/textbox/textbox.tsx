@@ -30,16 +30,6 @@ import {
   isRenderable,
   numberFormat,
 } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./textbox.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by
- * `scripts/bundle-css.mjs`. Importing it from JavaScript would make the package
- * non-tree-shakeable (`sideEffects: false` would be a lie) and would duplicate the
- * rules in every consumer bundle. A story relies on the assembled stylesheet instead.
- */
-
 import type { TextboxElement, TextboxProps } from "./textbox.types";
 
 /** Types whose empty field still shows a browser-drawn hint, so the label must float. */
@@ -362,10 +352,9 @@ export const Textbox = forwardRef<TextboxElement, TextboxProps>(function Textbox
       {required ? (
         <>
           {/*
-            The symbol is decorative and the word is the signal. A bare
-            `*` from CSS (`InputLabel`'s `::after`), which tells a screen reader
-            nothing; `docs/foundations.md` section 8 requires every state to carry
-            text as well as colour.
+            The symbol is decorative and the word is the signal: a bare `*` tells a screen reader
+            nothing. `docs/foundations.md` section 8 requires every state to carry text as well as
+            colour.
           */}
           <span aria-hidden="true"> *</span>
           <span className="uir-visually-hidden">{` ${t("common.required")}`}</span>

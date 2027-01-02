@@ -8,13 +8,6 @@
 
 import { forwardRef, type CSSProperties } from "react";
 import { cx, useDefaultProps } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./text.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { TextProps, TextVariant } from "./text.types";
 
 /**

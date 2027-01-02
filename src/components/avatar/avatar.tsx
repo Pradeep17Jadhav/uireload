@@ -9,13 +9,6 @@
 import { forwardRef, useEffect, useRef, useState } from "react";
 import { TONES, type Tone } from "../../foundations";
 import { cx, useDefaultProps, useTranslator, isRenderable } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./avatar.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { AvatarProps } from "./avatar.types";
 
 /**

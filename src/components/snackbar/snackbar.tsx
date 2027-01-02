@@ -28,14 +28,7 @@ import {
   isRenderable,
 } from "../../internal";
 
-/*
- * NOTE: this file deliberately does NOT import "./snackbar.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import { IconButton } from "../icon-button";
-
 import type { SnackbarProps, SnackbarCloseReason } from "./snackbar.types";
 
 /**
@@ -168,13 +161,8 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
   const [paused, setPaused] = useState(false);
 
   /*
-   * The latest callbacks, read at call time.
-   *
-   * `requestClose` used to list `onClose` as a dependency, and the timer
-   * effect depends on it through `start`. A parent passing an inline `onClose` therefore gave it a new
-   * identity on every render, the effect re-ran, and the countdown restarted from the full duration:
-   * a snackbar whose owner re-rendered more often than the duration never timed out. Reading the
-   * callbacks through a ref keeps `requestClose`, `start` and the effect stable.
+   * The latest callback, read at call time. As a dependency of `requestClose`, an inline `onClose`
+   * would restart the countdown on every render of its owner, and the message might never time out.
    */
   const latestOnClose = useRef(onClose);
   latestOnClose.current = onClose;
@@ -409,12 +397,8 @@ export const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snack
 
         {showCloseButton ? (
           /*
-           * An `IconButton`, not a bare `<button>`.
-           *
-           * The close control is the same object as every other icon-only control in the library —
-           * square, one control height, the library's hover fill and focus ring — and hand-rolling it
-           * here is how it came to carry its own glyph and its own state rules. Composing the shared
-           * component makes them impossible to get wrong rather than merely fixed.
+           * An `IconButton`, so the close control has the size, the hover and the focus ring of
+           * every other icon-only control in the library.
            *
            * `stopPropagation` stays: the snackbar also closes on a click outside, and this click is
            * inside, so without it the close would fire twice.

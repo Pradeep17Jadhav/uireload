@@ -22,15 +22,6 @@ import {
   useTranslator,
   isRenderable,
 } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./checkbox.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`. Importing
- * it from JavaScript would make the package non-tree-shakeable and would duplicate the rules in
- * every consumer bundle.
- */
-
 import type { CheckboxProps } from "./checkbox.types";
 
 /*
@@ -224,10 +215,6 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
            * and it is emitted **only** when indeterminate. For the two ordinary states the native
            * checkedness already maps to `aria-checked`, and writing it by hand would mean two places
            * that can disagree.
-           *
-           * The ordering rule from `CheckBox.d.ts` is honoured by the markup above: checked and
-           * indeterminate together paint as partially checked, and unchecked wins over
-           * indeterminate.
            */
           aria-checked={indeterminate ? "mixed" : undefined}
           aria-invalid={invalid || rest["aria-invalid"]}

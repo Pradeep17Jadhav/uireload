@@ -1,10 +1,9 @@
 /*
  * Spinner styles.
  *
- * Two boxes, and the reason is geometric: a ring drawn as a single circle has no
- * landmarks, so rotating it in place is invisible. The track is a full circle that
- * does not move, and the arc is a quarter of one that turns — the gap is what makes
- * the rotation readable.
+ * Two boxes, and the reason is geometric: a ring drawn as a single circle has no landmarks, so
+ * rotating it in place is invisible. The track is a full circle that does not move, and the arc is
+ * half of one that turns — the gap is what makes the rotation readable.
  *
  * `currentcolor` throughout, so the spinner is correct in every colour scheme and
  * needs nothing extra in forced colours.

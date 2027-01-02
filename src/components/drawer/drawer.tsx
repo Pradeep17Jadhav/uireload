@@ -28,14 +28,7 @@ import {
   useWhileOpen,
 } from "../../internal";
 
-/*
- * NOTE: this file deliberately does NOT import "./drawer.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import { IconButton } from "../icon-button";
-
 import type { DrawerProps, DrawerCloseReason } from "./drawer.types";
 
 /**
@@ -389,13 +382,8 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
 
                 {showCloseButton ? (
                   /*
-                   * An `IconButton`, not a bare `<button>`.
-                   *
-                   * The drawer's close control is the same object as every other icon-only control in
-                   * the library — square, one control height, the library's hover and focus ring — and
-                   * hand-rolling it here is how it ended up with an up-arrow glyph and a glyph that was
-                   * not centred inside its own button. Composing the shared component makes both of
-                   * those impossible rather than merely fixed.
+                   * An `IconButton`, so the close control has the size, the hover and the focus
+                   * ring of every other icon-only control in the library.
                    */
                   <IconButton
                     className={cx("uir-drawer__close", classNames?.["close"])}
@@ -404,14 +392,8 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(in
                   >
                     {
                       /*
-                       * Two crossed bars, drawn from `::before` and `::after` on one span.
-                       *
-                       * An `X` needs four arms and the previous version drew two: a square with a
-                       * block-start and an inline-start border, rotated 45°, which is one arm of the
-                       * cross and reads as an up-arrow. A box with all four borders and a
-                       * background-coloured patch over the middle would draw a cross, but the patch is
-                       * the *page's* colour, which is what makes it wrong over a translucent backdrop and
-                       * on a scrollbar. Two bars need nothing but `currentColor`.
+                       * Two crossed bars, drawn from `::before` and `::after` on one span, so that
+                       * they need nothing but `currentColor`.
                        */
                       <span
                         className={cx("uir-drawer__close-glyph", classNames?.["close-glyph"])}

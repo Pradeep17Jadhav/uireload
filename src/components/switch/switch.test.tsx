@@ -245,8 +245,6 @@ describe("Switch: states", () => {
 
   it("has no readOnly prop, because it could not be implemented honestly", () => {
     /*
-     * A comparable component has `readonly` and this one deliberately does not.
-     *
      * `readonly` has no effect on a checkbox in the HTML spec, so implementing it means refusing a
      * toggle the browser has already performed. Three implementations were measured against React
      * 19 and all three ended with the control visually checked while announcing

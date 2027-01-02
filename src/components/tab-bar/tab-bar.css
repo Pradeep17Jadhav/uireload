@@ -301,24 +301,6 @@
     outline-offset: calc(-1 * var(--uir-focus-ring-width));
   }
 
-  /* ---- Reduced motion ------------------------------------------------ */
-
-  /*
-   * Nothing to undo. There is no transition in this file: the selection indicator moves because the
-   * selected tab moves, and animating it would make a keyboard user's arrow press look like it did not
-   * register. Recorded so the absence is a decision.
-   */
-
-  /* ---- Forced colours ------------------------------------------------ */
-
-  /*
-   * The indicator is the part that needs help.
-   *
-   * A `background-color` on a pseudo-element is replaced by the system palette in a forced-colours
-   * theme, which would leave every selected tab with the same bar and no way to tell which tab is
-   * selected. `forced-color-adjust: none` plus `Highlight` puts it back — `Highlight` is what a selected
-   * item is in every one of these themes.
-   */
   /* ---- Sizes and width ------------------------------------------------- */
 
   .uir-tab-bar[data-size="sm"] {

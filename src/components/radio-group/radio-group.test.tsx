@@ -48,7 +48,6 @@ function o(index: number): RadioOption {
   return found;
 }
 
-/** The group itself. */
 function group(): HTMLElement {
   return screen.getByRole("radiogroup");
 }

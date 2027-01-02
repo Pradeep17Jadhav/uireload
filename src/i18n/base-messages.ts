@@ -264,8 +264,6 @@ export const BASE_MESSAGES = {
   "pricingCard.notIncluded": "Not included:",
   "tableOfContents.title": "On this page",
 
-  /* Example namespace, showing the convention a first component will follow.
-     Not referenced by any shipped component yet. */
   /* Moving items by drag and by keyboard, in every component that can. */
   "reorder.handle": "Move {item}",
   "reorder.heading": "Move",
@@ -459,6 +457,7 @@ export const BASE_MESSAGES = {
   "filterBar.done": "Done",
   "calendar.week": "Week",
   "dataTable.opBetween": "Is between",
+  /* Shows the convention, for a new component. No component uses it. */
   "example.itemSelected": "{count} of {total} selected",
   "avatar.online": "Online",
   "avatar.away": "Away",

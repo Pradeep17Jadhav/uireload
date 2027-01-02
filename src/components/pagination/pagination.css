@@ -100,20 +100,11 @@
   /* ---- Chevron ------------------------------------------------------- */
 
   /*
-   * The edge controls' glyphs.
-   *
-   * Drawn from two borders meeting at a point, rotated per direction, so there is nothing to import
-   * and no request. `data-direction` rather than four rules keyed on the control's position, because
-   * the control carries no idea which end of the row it is in.
-   */
-  /*
    * The edge controls' glyphs: one chevron for previous and next, two for first and last.
    *
-   * Each glyph is a mask over `currentcolor`, drawn on one 16px grid with one stroke weight, so
-   * the single and double chevrons match in size and weight. 0.3.0 rotated bordered boxes, and the
-   * doubled pair came out larger, heavier and off-centre next to the single ones. Next and last
-   * are prev and first mirrored, and the whole set mirrors again in RTL, where "previous" points
-   * right.
+   * Each glyph is a mask over `currentcolor`, drawn on one 16px grid with one stroke weight, so the
+   * single and double chevrons match in size and weight. Next and last are prev and first mirrored,
+   * and the whole set mirrors again in RTL, where "previous" points right.
    */
   .uir-pagination__chevron {
     background-color: currentcolor;

@@ -6,7 +6,7 @@
  * a layer of indirection with nothing to configure — there is no consumer who wants "make my h4 the
  * size of my h3".
  *
- * `--uir-font-size` and `--uir-line-height` *are* tokens, because body text does vary by colour scheme.
+ * `--uir-font-size` and `--uir-line-height` *are* tokens, because body text does vary by density.
  */
 
 @layer uireload.components {
@@ -59,11 +59,7 @@
 
   /* ---- Body ---------------------------------------------------------- */
 
-  /*
-   * Reads `--uir-font-size` and `--uir-line-height`, both of which differ per colour scheme. A light
-   * scheme needs a slightly larger size and looser leading than a dark one to read as the same optical
-   * weight.
-   */
+  /* Reads `--uir-font-size` and `--uir-line-height`, both of which the density changes. */
   .uir-text[data-variant="body"] {
     font-size: var(--uir-font-size);
     font-weight: var(--uir-font-weight);

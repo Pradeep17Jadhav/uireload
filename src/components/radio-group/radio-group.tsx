@@ -24,13 +24,6 @@ import {
   useTranslator,
   isRenderable,
 } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./radio-group.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { PartClassNames } from "../../types";
 import type { RadioGroupPart, RadioGroupProps, RadioOption } from "./radio-group.types";
 

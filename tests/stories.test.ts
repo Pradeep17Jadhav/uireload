@@ -35,16 +35,9 @@ function libraryStories(): string[] {
 
 describe("which stories Storybook publishes", () => {
   /**
-   * The leak this exists to prevent.
-   *
-   * `_template/example.stories.tsx` was published as a component: `index.json` listed
-   * `template-example--*` alongside the nine real ones, and it appeared in the sidebar as
-   * "Template/Example". `libraryStories()` above already skipped `_template`, which is exactly why
-   * nothing caught it - the test suite and Storybook had two different definitions of "a component".
-   *
-   * The fix is the filename: `example.stories.template.tsx` cannot be matched by `*.stories.@(ts|tsx)`.
-   * Storybook's `!`-negated globs were tried in two forms and neither excluded anything, so this
-   * asserts the thing that actually holds rather than the thing that was tried.
+   * Storybook would publish a story file of `_template` as a component. Its `!`-negated globs
+   * exclude nothing in this setup, so the file is named `example.stories.template.tsx`, which
+   * `*.stories.@(ts|tsx)` cannot match.
    */
   it("has no discoverable story file under the authoring template", () => {
     const dir = join(root, "src", "components", "_template");

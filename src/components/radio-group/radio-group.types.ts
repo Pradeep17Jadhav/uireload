@@ -1,11 +1,4 @@
 import type { PartClassNames } from "../../types";
-/**
- * Radio group prop types.
- *
- * The reconciliation this file's props encode — which reference implementation backed each
- * non-obvious choice — is recorded in `docs/references.md`, which is not published.
- */
-
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Size, Tone } from "../../foundations";
 import type { Messages } from "../../i18n";

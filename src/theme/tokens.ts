@@ -126,25 +126,25 @@ export interface ThemeTokens {
   zIndexToast: string;
   zIndexTooltip: string;
 
-  /* ---- Shape (0.4.0 scales) ---- */
+  /* ---- Shape ---- */
   radius3xs: string;
   radius2xs: string;
   radiusXs: string;
 
-  /* ---- Border (0.4.0 scales) ---- */
+  /* ---- Border ---- */
   borderWidthMedium: string;
   borderWidthThick: string;
   borderWidthHeavy: string;
   strokeWidth: string;
   strokeWidthThick: string;
 
-  /* ---- Elevation (0.4.0 scales) ---- */
+  /* ---- Elevation ---- */
   shadowNone: string;
   shadowHandle: string;
   shadowThumb: string;
   shadowInset: string;
 
-  /* ---- Typography (0.4.0 scales) ---- */
+  /* ---- Typography ---- */
   letterSpacingTight: string;
   letterSpacingWide: string;
   letterSpacingCaps: string;
@@ -184,7 +184,7 @@ export interface ThemeTokens {
   glyphGap: string;
   iconBaselineOffset: string;
 
-  /* ---- Space (0.4.0 scales) ---- */
+  /* ---- Space ---- */
   space1: string;
   space2: string;
   space3: string;
@@ -210,7 +210,7 @@ export interface ThemeTokens {
   space56: string;
   space64: string;
 
-  /* ---- Sizes (0.4.0 scales) ---- */
+  /* ---- Sizes ---- */
   size2xs: string;
   sizeXs: string;
   sizeSm: string;
@@ -239,7 +239,7 @@ export interface ThemeTokens {
   touchPart: string;
   fieldFontSizeMin: string;
 
-  /* ---- Motion (0.4.0 scales) ---- */
+  /* ---- Motion ---- */
   durationQuick: string;
   durationSpinFast: string;
   durationSpin: string;
@@ -247,7 +247,7 @@ export interface ThemeTokens {
   durationLoopSlow: string;
   easingOut: string;
 
-  /* ---- Focus (0.4.0 scales) ---- */
+  /* ---- Focus ---- */
   zIndexFocus: string;
   focusRingOffsetTight: string;
   focusHaloWidth: string;
@@ -255,10 +255,10 @@ export interface ThemeTokens {
   haloWidthMd: string;
   haloWidthLg: string;
 
-  /* ---- Layers (0.4.0 scales) ---- */
+  /* ---- Layers ---- */
   zIndexRaised: string;
 
-  /* ---- Opacity (0.4.0 scales) ---- */
+  /* ---- Opacity ---- */
   disabledOpacity: string;
   opacity50: string;
   opacity60: string;

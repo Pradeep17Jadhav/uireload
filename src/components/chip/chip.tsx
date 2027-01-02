@@ -12,13 +12,6 @@
 
 import { forwardRef } from "react";
 import { composeHandlers, cx, useDefaultProps, useTranslator, isRenderable } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./chip.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { ChipProps } from "./chip.types";
 
 /**

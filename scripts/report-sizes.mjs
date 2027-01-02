@@ -20,25 +20,15 @@ const DIST = "dist";
 /**
  * Budgets in kilobytes, gzipped.
  *
- * Chosen deliberately tight. A single interactive component should stay well under
- * 5 kB gzipped; that is enough for a focus trap plus keyboard handling, and small
- * enough that a consumer importing twenty components is still defensible.
+ * Chosen deliberately tight. A single interactive component should stay well under 5 kB gzipped;
+ * that is enough for a focus trap plus keyboard handling, and small enough that a consumer
+ * importing twenty components is still defensible.
+ *
+ * `index` holds more than one component: `createTheme`, the default props, the media-query and
+ * color-scheme hooks, the name of every token, and the English strings of every component. What is
+ * not used tree-shakes away.
  *
  * Raise a budget only in the same PR that justifies it, with a reason in review.
- *
- * index: 4 -> 6 in 0.4.0. The barrel gained createTheme (a typed theme -> CSS variables
- * compiler with colour derivation), the default-props provider and the media-query
- * hooks: 4.4 kB ESM / 5.1 kB CJS. Every one of them tree-shakes away when unused.
- *
- * index: 6 -> 7 in 0.4.0. `TOKENS` gained the 112 tokens of the complete scale (length, size,
- * stroke, heading, motion, layer and opacity steps), and `createTheme` the keys that set them:
- * 6.1 kB ESM / 7.0 kB CJS. Both still tree-shake away when unused.
- *
- * index: 7 -> 8 in 0.5.0. `useColorScheme` and `colorSchemeScript`, the saved theme choice every
- * application with a theme switch otherwise writes itself. Unused, they tree-shake away.
- *
- * index: 8 -> 9 in 0.6.0, for its 12 new components. Every export adds its name to the barrel, and the
- * English strings of the new components are part of `BASE_MESSAGES`.
  */
 const BUDGETS = {
   index: 9,
@@ -50,46 +40,21 @@ const BUDGETS = {
 /**
  * Aggregate budgets, in kB gzipped, applied to the sum of a whole directory.
  *
- * The icon set is reported as one row rather than one row per icon, because 452 rows of
- * the same number is not a report. The per-icon budget above still runs on every one.
+ * The icon set is reported as one row rather than one row per icon, because hundreds of rows of the
+ * same number is not a report. The per-icon budget above still runs on every one.
  *
- * This number is a growth tripwire, not a download size. A consumer imports the four
- * glyphs their page uses - well under a kilobyte - and never fetches the rest, because
- * every icon is its own module behind one export pattern. What the aggregate catches is
- * path data accumulating without anyone noticing, which is the one way an icon set gets
- * expensive.
- *
- * Raised three times, and every raise are the same argument: more glyphs, same per-glyph cost.
- *
- *   120 -> 200  129 icons, 108 -> 195 kB. 344 B per module.
- *   200 -> 320  167 icons, 195 -> 306 kB. 347 B per module.
- *   320 -> 400  0.4.0 redraw: 388 glyphs, 644 modules, 356 kB. 276 B per module, down
- *               from 347, because each module is now one call with its path data and the
- *               shared renderer lives in one chunk.
- *
- * The per-module figure is the part that matters and it has not moved: a hundred more
- * glyphs cost the same as the last hundred did, which is what says the path data is not
- * accumulating per glyph. The ceiling sits just above the current total rather than being
- * removed, so it still bites if a future batch starts emitting heavier paths.
+ * This number is a growth tripwire, not a download size. A consumer imports the few glyphs their
+ * page uses, well under a kilobyte, and never fetches the rest. What the aggregate catches is path
+ * data accumulating without anyone noticing. So it may go up for more glyphs, at about 276 B for
+ * each module, and not for heavier ones.
  */
 const TOTALS = {
   "icons/*": 400,
 };
 
 /**
- * Budgets for the stylesheets, in kB gzipped. `index.css` is one download for every consumer, and its
- * comments once made it more than twice this size without anyone noticing.
- *
- * index.css: 55 -> 64 after 0.7.2, for 14 new components and `Transition`: 60.4 kB. The two pickers with a
- * popup and the two viewers that cover the page are the large ones.
- *
- * index.css: 64 -> 70 after 0.7.2, for `Chat`, `ChatComposer`, `CommandPalette`, `Sparkline`, and the filters,
- * marks and groups in eight others: 65.9 kB.
- *
- * index.css: 70 -> 80 for 0.8.0, for six components and the advanced tables: 70.5 kB.
- *
- * index.css: 80 -> 90 after 0.9.0, for the seven charts: 81.5 kB. The colour tokens, axes, legend and tooltip are one
- * set of rules for all of them.
+ * Budgets for the stylesheets, in kB gzipped. `index.css` is one download for every consumer. Raise
+ * it for new components, and not for comments: the build takes those out.
  */
 const CSS_BUDGETS = {
   "index.css": 90,

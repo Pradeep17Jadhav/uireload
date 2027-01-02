@@ -50,7 +50,7 @@ describe("Button: polymorphism", () => {
     expect(link).toHaveAttribute("tabindex", "-1");
     expect(link).toHaveAttribute("data-disabled");
     await userEvent.click(link);
-    // The handler used to run here, unlike on a disabled native button, which never gets a click.
+    // As on a disabled native button, which never gets a click.
     expect(onClick).not.toHaveBeenCalled();
     expect(fireEvent.click(link)).toBe(false);
   });

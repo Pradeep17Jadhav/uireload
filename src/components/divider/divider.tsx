@@ -10,13 +10,6 @@
 
 import { forwardRef, useId } from "react";
 import { cx, useDefaultProps, isRenderable } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./divider.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { DividerProps } from "./divider.types";
 
 /**

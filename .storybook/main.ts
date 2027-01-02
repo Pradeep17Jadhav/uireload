@@ -79,22 +79,10 @@ type Listener = (event: string, path: string) => void;
 
 const config: StorybookConfig = {
   /*
-   * No negation here, and that is deliberate.
-   *
-   * `_template` used to be published as a component: `index.json` listed `template-example--*`
-   * alongside the nine real ones and it appeared in the sidebar as "Template/Example", so a
-   * screenshot review or visual-regression sweep would pick up scaffolding.
-   *
-   * Storybook's `!`-negated `stories` globs were tried in two forms -- one excluding the whole
-   * `_template` directory and one excluding only `*.stories.tsx` beneath it -- and neither
-   * excluded anything: both builds
-   * still emitted all six template stories. Rather than depend on negation behaviour that is not
-   * observable here, the template's story file is named `example.stories.template.tsx`, so the glob
-   * cannot match it at all. `tests/stories.test.ts` fails if a `*.stories.tsx` reappears under
+   * There is no negation here for `_template`. Storybook's `!`-negated globs exclude nothing in
+   * this setup, so the template's story file is named `example.stories.template.tsx`, which the
+   * glob cannot match. `tests/stories.test.ts` fails if a `*.stories.tsx` appears under
    * `_template`.
-   *
-   * The template remains a complete, copyable starting point: `AGENTS.md` section 5 step 5 already
-   * requires renaming every `example` occurrence when copying it, so this suffix is renamed too.
    */
   // The written pages come first, so that a component opens on its page and not on an example.
   stories: [

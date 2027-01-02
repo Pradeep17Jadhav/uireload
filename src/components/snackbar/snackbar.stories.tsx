@@ -104,10 +104,6 @@ export const WithAction: Story = {
  * Opens on load and closes itself after five seconds, the shortest duration the component allows.
  * Hovering or focusing the message pauses the countdown; leaving resumes it with the time that was
  * left. "Show again" re-opens it with a fresh countdown.
- *
- * This story used to pass `open: true` as a fixed arg with `duration: 1000`. The timer fired
- * `onClose("timeout")`, but nothing set `open` back to false, so the message never closed; and 1000
- * was silently floored to 5000 anyway.
  */
 export const AutoDismiss: Story = {
   args: { duration: 5000 },

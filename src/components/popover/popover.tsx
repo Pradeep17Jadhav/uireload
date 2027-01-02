@@ -31,15 +31,6 @@ import {
   useSafeId,
   keepSame,
 } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./popover.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by
- * `scripts/bundle-css.mjs`. Importing it from JavaScript would make the package
- * non-tree-shakeable and would duplicate the rules in every consumer bundle.
- */
-
 import type { FocusTarget } from "../../types";
 import type { PopoverCloseReason, PopoverProps, PopoverVirtualAnchor } from "./popover.types";
 
@@ -107,9 +98,7 @@ function pointAnchor(x: number, y: number): PopoverVirtualAnchor {
  * Whether a node reports a positionable rectangle.
  *
  * Structural rather than `instanceof Element`, so it works across realms — an anchor from an
- * iframe, or from a different jsdom instance in a micro-frontend, is not this realm's
- * `Element`. A comparable design goes further and duck-types its own elements for
- * the same reason.
+ * iframe, or from a different jsdom instance in a micro-frontend, is not this realm's `Element`.
  */
 function isPositionSource(value: unknown): value is Element | PopoverVirtualAnchor {
   return (

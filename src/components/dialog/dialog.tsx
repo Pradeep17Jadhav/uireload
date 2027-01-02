@@ -41,15 +41,6 @@ import {
   isRenderable,
 } from "../../internal";
 import type { PartClassNames } from "../../types";
-
-/*
- * NOTE: this file deliberately does NOT import "./dialog.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`. Importing
- * it from JavaScript would make the package non-tree-shakeable and would duplicate the rules in
- * every consumer bundle.
- */
-
 import type {
   DialogActionsProps,
   DialogCloseReason,
@@ -198,9 +189,8 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(in
   /*
    * A dialog is always modal. That is its entire definition: it interrupts the page, and the rest
    * of the page cannot be interacted with until it is answered. `aria-modal` is therefore not
-   * configurable even though it is configurable elsewhere in the ecosystem, because a non-modal
-   * `dialog` role is a contradiction; there is no `modal` prop here because there is no non-modal
-   * mode.
+   * configurable, because a non-modal `dialog` role is a contradiction; there is no `modal` prop
+   * here because there is no non-modal mode.
    */
   useScrollLock(open);
   useDismiss({

@@ -137,9 +137,8 @@
   /*
    * The cross: two bars on pseudo-elements, each rotated about its centre.
    *
-   * 0.3.0 drew a square with two adjacent borders rotated 45 degrees, which is a chevron, not a
-   * cross: the remove control read as "expand". Bars inherit `currentcolor`, so the forced-colours
-   * rule below needs to say nothing about them.
+   * The bars inherit `currentcolor`, so the forced-colours rule below needs to say nothing about
+   * them.
    */
   .uir-chip__remove-glyph {
     block-size: var(--uir-glyph-size-sm);

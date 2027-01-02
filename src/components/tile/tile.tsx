@@ -8,13 +8,6 @@
 
 import { forwardRef, useRef } from "react";
 import { cx, useDefaultProps, useIsomorphicLayoutEffect, isRenderable } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./tile.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { TileProps } from "./tile.types";
 
 /**

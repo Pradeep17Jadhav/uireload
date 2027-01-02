@@ -1,13 +1,4 @@
 import type { PartClassNames } from "../../types";
-/**
- * Prop types for Menu.
- *
- * Provenance for this component — the counterpart consulted in each reference
- * library and the symbol behind each non-obvious choice — is recorded in
- * `docs/references.md`. It is not repeated here, because these comments ship as
- * the published `.d.ts`.
- */
-
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref, RefObject } from "react";
 import type { OverlayPlacement } from "../../internal";
 import type { Messages } from "../../i18n";

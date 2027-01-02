@@ -1,8 +1,8 @@
 /*
  * Link styles.
  *
- * Underline, colour, and the size ladder — nothing else. Everything a link *does* is the platform's,
- * so this stylesheet deliberately contains no `cursor`, no transition and no hover behaviour that
+ * Underline, colour, and the size ladder — nothing else. Everything a link *does* is the
+ * platform's, so this stylesheet deliberately contains no `cursor` and no hover behaviour that
  * changes anything a reader would miss.
  */
 
@@ -237,12 +237,8 @@
   /* ---- Reduced motion ------------------------------------------------ */
 
   /*
-   * Nothing to do.
-   *
-   * There is no transition anywhere in this file. A link's hover state is a decoration appearing and
-   * disappearing, which is not motion in the sense that `prefers-reduced-motion` is about, and
-   * animating an underline would make it harder to follow while it moves. Recorded so the absence is
-   * a decision rather than an omission.
+   * Nothing to do: only the colour of the underline has a transition, and that is not motion.
+   * Recorded so the absence is a decision.
    */
 
   /* ---- Forced colours ------------------------------------------------ */

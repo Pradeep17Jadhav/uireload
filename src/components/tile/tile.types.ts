@@ -1,11 +1,4 @@
 import type { PartClassNames } from "../../types";
-/**
- * Tile prop types.
- *
- * The reconciliation this file's props encode — which reference implementation backed each
- * non-obvious choice — is recorded in `docs/references.md`, which is not published.
- */
-
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode, Ref } from "react";
 import type { Tone } from "../../foundations";
 

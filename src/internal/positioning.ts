@@ -27,10 +27,8 @@
  * legible, and the arrow is what says where it went. Only when neither side fits is a shift
  * the lesser evil, and at that point the content is too large for the viewport anyway.
  *
- * Everything is in logical terms (`start` / `end`) and resolved to physical coordinates only
- * at the very end, from the direction read off the DOM. That keeps RTL out of the
- * algorithm instead of patching it afterwards, which is what a fixed-position surface has to do with
- * `getRTLCorrectionLeft()`.
+ * Everything is in logical terms (`start` / `end`) and resolved to physical coordinates only at the
+ * very end, from the direction read off the DOM. That keeps RTL out of the algorithm.
  */
 
 /** A resolved, physical position plus the placement that produced it. */
@@ -128,10 +126,9 @@ export function resolvePlacement(
 /**
  * The logical name of a physical side, so a reported placement stays direction-agnostic.
  *
- * The direction is required, and its absence was a real bug: mapping physical `right` to
- * logical `end` regardless of direction means an RTL popover that was asked for `start`,
- * flipped onto the physical right, reports `end` — so a consumer reading the resolved
- * placement is told the opposite of what it asked for.
+ * The direction is required: mapping physical `right` to logical `end` regardless of direction
+ * means an RTL popover that was asked for `start`, flipped onto the physical right, reports `end` —
+ * so a consumer reading the resolved placement is told the opposite of what it asked for.
  */
 function logicalOf(physical: PhysicalSide, direction: "ltr" | "rtl"): OverlayPlacement {
   if (physical === "left") return direction === "rtl" ? "end" : "start";
@@ -159,18 +156,15 @@ export function computeOverlayPosition({
   /**
    * Candidate coordinates for one physical side, as `{ top, left }`.
    *
-   * Written with `left` rather than a logical start edge because the result goes straight
-   * to the `left` style property of a `position: fixed` element, and `dir` does not mirror
-   * that property. All the direction-dependent arithmetic happens in the two places that ask
-   * for it, rather than being patched up afterwards the way a fixed-position surface has to do with
-   * `getRTLCorrectionLeft()`.
+   * Written with `left` rather than a logical start edge because the result goes straight to the
+   * `left` style property of a `position: fixed` element, and `dir` does not mirror that property.
+   * All the direction-dependent arithmetic happens in the two places that ask for it.
    */
   const candidate = (side: PhysicalSide): { top: number; left: number } => {
     /*
-     * The cross axis is implied by the side: a surface above or below its anchor is aligned
-     * along the inline axis, and one beside it along the block axis. Deriving the axis rather
-     * than passing it in is what makes `align` a single prop instead of two per-axis enums
-     * (`PopoverVerticalAlign` and `PopoverHorizontalAlign`).
+     * The cross axis is implied by the side: a surface above or below its anchor is aligned along
+     * the inline axis, and one beside it along the block axis. Deriving the axis rather than
+     * passing it in is what makes `align` a single prop instead of two per-axis enums.
      */
     if (side === "top" || side === "bottom") {
       const top =
@@ -190,15 +184,9 @@ export function computeOverlayPosition({
       }
 
       /*
-       * `stretch` pins the surface's inline-start edge to the anchor's, which is the
-       * physical right edge in RTL. That is what makes a stretched dropdown in an RTL
-       * layout line up under its trigger rather than off to the wrong side of it.
-       */
-      /*
-       * `left` is a physical coordinate, so in RTL the surface's *right* edge goes on the anchor's
-       * right edge: `right - width`. This used to return `anchorRect.right` itself, which put the
-       * surface's left edge there, hanging off past the trigger until the viewport clamp pulled it
-       * partly back.
+       * `stretch` pins the surface's inline-start edge to the anchor's, which is the physical right
+       * edge in RTL. `left` is a physical coordinate, so there it is that edge less the width of
+       * the surface.
        */
       return { top, left: direction === "rtl" ? anchorRect.right - surfaceWidth : anchorRect.left };
     }
@@ -302,10 +290,8 @@ export function computeOverlayPosition({
 /**
  * How far from a surface's edge the arrow may sit, as a percentage.
  *
- * Chosen so the arrow always lands on the surface rather than on its rounded corner, given
- * the arrow's own width. There is no token for the arrow's size yet because only one
- * component draws an arrow; a second would promote it to `tokens.css` under
- * `docs/foundations.md` §11 step 6.
+ * Chosen so the arrow always lands on the surface rather than on its rounded corner, given the
+ * arrow's own width.
  *
  * Declared after `computeOverlayPosition` because it is only read there, and hoisting is
  * not worth the indirection.

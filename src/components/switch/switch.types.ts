@@ -12,22 +12,8 @@ import type { Messages } from "../../i18n";
 /**
  * Props specific to `Switch`. Everything else comes from the native element.
  *
- * Deliberately absent, on purpose:
- *
- * - `color` — `tone` instead; there is no palette to key into.
- * - `icon` / `checkedIcon` — a glyph inside the handle. `role="switch"` with
- *   `aria-checked` already announces the state, so an icon beside it is a second,
- *   contradictory signal. A graphical design puts check/cross icons there for
- *   the same purpose; see the rejected list.
- * - `design` — `Textual` vs `Graphical`. Rejected: the second is a
- *   flourish whose meaning duplicates `aria-checked`, and its text mode truncates at three
- *   characters, which is a documented limitation of that design rather than a design.
- * - `textOn` / `textOff` — see the rejected list. The label is the consumer's.
- * - `edge` — a ripple-layout affordance; this library has no ripples.
- * - `tooltip` — a tooltip on a labelled control is noise. Its own documentation says an
- *   external label reference is always preferable.
- * - `disableRipple`, `disableFocusRipple` — Material machinery; a focus ring is never
- *   optional.
+ * Deliberately absent; `README.md` says why: a `color` (use `tone`), text inside the track, and a
+ * tooltip (a labelled control needs none).
  */
 /** Inner parts of a switch, for `classNames`: each takes a class next to the stable `uir-switch__<part>` one. */
 export type SwitchPart = "root" | "handle" | "input" | "label" | "track" | "helper";

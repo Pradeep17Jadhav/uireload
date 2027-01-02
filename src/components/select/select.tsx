@@ -44,12 +44,6 @@ import {
 } from "../../internal";
 import { Popover } from "../popover";
 
-/*
- * NOTE: this file deliberately does NOT import "./select.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 // The guard is imported from `select.types` because it belongs next to the union it narrows;
 // `index.ts` re-exports it, so a consumer gets both from one specifier.
 import {
@@ -241,9 +235,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
    * The index the user is on, separate from the index that is *selected*.
    *
    * APG listbox: moving the highlight does not change the selection until the user commits.
-   * Conflating the two is the common mistake this component exists to avoid —
-   * conflates them, which is why its Select highlights a new option as you arrow over it and a
-   * consumer has to undo it.
+   * Conflating the two would change the value as the user arrows over the options.
    */
   const [activeIndex, setActiveIndex] = useState(-1);
   /** Whether the browser refused the form because nothing is chosen here. */
@@ -943,9 +935,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       ) : null}
 
       {/*
-        The trigger is a `<button>`, and a button submits nothing. A hidden input carries the value
-        so the form actually receives it
-        behaviour, reached through the one element the platform offers.
+        The trigger is a `<button>`, and a button submits nothing. A hidden input carries the value,
+        so the form receives it.
       */}
       {name === undefined ? null : multiple ? (
         selectedValues.map((value) => (

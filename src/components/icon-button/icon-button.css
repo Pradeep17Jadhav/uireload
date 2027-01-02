@@ -7,12 +7,7 @@
  */
 
 @layer uireload.components {
-  /*
-   * Square, and sized by the control height so it lines up with a `Button` of the
-   * same size. A button's min-width and padding are collapsed when it is
-   * icon-only, so the box is square rather than a wide rectangle with a glyph centred inside it:
-   * padding:0}`.
-   */
+  /* Square, and sized by the control height so it lines up with a `Button` of the same size. */
   .uir-icon-button {
     min-inline-size: var(--uir-control-height-md);
   }

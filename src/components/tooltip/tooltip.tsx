@@ -34,13 +34,6 @@ import {
   isRenderable,
   keepSame,
 } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./tooltip.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { TooltipProps, TooltipPlacement } from "./tooltip.types";
 
 /** The component's placement vocabulary, mapped onto the shared overlay one. */
@@ -266,15 +259,9 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
   /**
    * Measure and place the surface against the trigger.
    *
-   * A function rather than an effect body, because it has to run from **two** places and an effect can
-   * only be keyed on one set of dependencies.
-   *
-   * The reason it is not enough to key on `open`: `Portal` renders `null` on its first pass so the
-   * server and the client produce the same markup. On a tooltip that is open from the first render —
-   * which is what `open` and the "always described" story both do — the positioning effect ran while
-   * `surfaceRef.current` was still `null`, returned at its first line, and never ran again because
-   * none of `open`, `offset` or `placement` had changed. The surface kept no `style` at all and
-   * rendered as a static block at the end of `<body>`: correct role, correct content, wrong place.
+   * It runs from two places. An effect that depends on `open` is not enough: `Portal` renders
+   * `null` on its first pass, so for a tooltip that is open from the first render there is no
+   * surface yet when the effect runs, and nothing would run it again.
    */
   const measure = useCallback((): void => {
     const trigger = anchorRef.current ?? triggerRef.current;
@@ -364,16 +351,8 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       <span
         {...rest}
         /*
-         * Both refs, and `triggerRef` is not optional here.
-         *
-         * The positioning effect measures the trigger, so the trigger has to actually be in the DOM as
-         * something this component holds a reference to. Passing only the consumer's `ref` left
-         * `triggerRef.current` permanently `null`, the measuring effect returned at its first line
-         * every time, and the surface never received a `position` — so it rendered as a static block
-         * at the end of `<body>`, at whatever horizontal position that happened to be. That is the
-         * "the tooltip appears at the far right of the screen" symptom, and it is why every test
-         * passed: the tests assert attributes and roles, and a tooltip in the wrong place still has
-         * the right role.
+         * Both refs: the positioning measures the trigger, so this component needs a reference of
+         * its own as well as the one that the consumer asked for.
          */
         ref={composeRefs<HTMLSpanElement>(triggerRef, ref)}
         className={cx("uir-tooltip-trigger", className)}
@@ -390,7 +369,8 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
             : undefined
         }
         /*
-         * `aria-describedby` while `aria-label` when the tooltip *is* the name.
+         * `aria-describedby` when the tooltip adds to the name, and `aria-label` when it *is* the
+         * name.
          *
          * The two are not interchangeable. A described-by supplements a name, so an icon button with
          * no name and a tooltip still has no name; `aria-label` supplies one, and for a tooltip that

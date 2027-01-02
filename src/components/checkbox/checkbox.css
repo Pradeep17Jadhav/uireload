@@ -106,10 +106,9 @@
   }
 
   /*
-   * The tick is a mask over `currentcolor`, centred in the box at every size. 0.3.0 rotated an
-   * L-shaped border, whose bounding box is not its visual centre, so the tick sat off-centre and
-   * drifted further at larger sizes. The mask is the same glyph in LTR and RTL: a tick is a symbol,
-   * not a direction.
+   * The tick is a mask over `currentcolor`, centred in the box at every size. A rotated L-shaped
+   * border would sit off-centre, because its bounding box is not its visual centre. The mask is the
+   * same glyph in LTR and RTL: a tick is a symbol, not a direction.
    */
   .uir-checkbox[data-checked] .uir-checkbox__box::after {
     background-color: currentcolor;

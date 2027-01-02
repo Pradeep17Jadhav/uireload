@@ -23,15 +23,6 @@ import {
   useTranslator,
   isRenderable,
 } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./switch.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by
- * `scripts/bundle-css.mjs`. Importing it from JavaScript would make the package
- * non-tree-shakeable and would duplicate the rules in every consumer bundle.
- */
-
 import type { SwitchProps } from "./switch.types";
 
 /**
@@ -120,13 +111,11 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         : undefined);
 
   /*
-   * `readOnly` is destructured and dropped.
+   * There is no `readOnly`.
    *
-   * It is a genuine gap rather than an oversight, and the reason is a real blocker rather than an
-   * oversight of effort. `readonly` has no effect on a checkbox in the HTML spec, so implementing it
-   * means *refusing* a toggle the browser has already performed. Three approaches were implemented
-   * and measured, and all three end with the switch visually checked while announcing
-   * `aria-checked="false"`:
+   * `readonly` has no effect on a checkbox in the HTML spec, so implementing it means *refusing* a
+   * toggle the browser has already performed. Three approaches were implemented and measured, and
+   * all three end with the switch visually checked while announcing `aria-checked="false"`:
    *
    * 1. `event.target.checked = checked` in the change handler. React snapshots a controlled
    *    checkbox's value when it dispatches `change` and restores that snapshot at the end of the

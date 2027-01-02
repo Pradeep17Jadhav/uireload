@@ -11,13 +11,6 @@
 
 import { forwardRef } from "react";
 import { cx, useDefaultProps, useTranslator, cssLength } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./skeleton.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { SkeletonProps } from "./skeleton.types";
 
 /**

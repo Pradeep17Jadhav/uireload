@@ -164,8 +164,7 @@ export const Discrete: Story = {
  * An inverted track, which takes **two** thumbs.
  *
  * The prop only does something with two of them: a single thumb has no centre to be symmetrical about,
- * so the component falls back to a normal fill. This story used to pass one thumb, which made the prop
- * look inert — and an inert `track` reads as a broken slider rather than as a deliberate fallback.
+ * so the component falls back to a normal fill.
  *
  * Both cases are shown, because the fallback is the part worth being able to see.
  */

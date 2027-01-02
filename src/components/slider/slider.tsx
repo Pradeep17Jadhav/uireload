@@ -36,13 +36,6 @@ import {
   isRenderable,
   decimalsOf,
 } from "../../internal";
-
-/*
- * NOTE: this file deliberately does NOT import "./slider.css".
- *
- * Component CSS is assembled into `uireload/styles.css` by `scripts/bundle-css.mjs`.
- */
-
 import type { SliderProps, SliderValue } from "./slider.types";
 
 /** Where a thumb currently sits, as a fraction of the track. */
@@ -54,9 +47,8 @@ interface Fraction {
 /**
  * Clamp to the range and snap to the step grid.
  *
- * Two roundings, and the order matters. Clamping first stops a snap from pushing a value back
- * outside the range — `max` is not always a multiple of `step`, so snapping after clamping would let
- * `step={7}` on a `0..10` range produce 14, which is outside the slider.
+ * The value is clamped again after the snap, because `max` is not always a whole number of steps
+ * from `min`: `step={7}` on a `0..10` range would otherwise give 14.
  */
 function snap(value: number, min: number, max: number, step: number | null): number {
   const clamped = Math.min(Math.max(value, min), max);
@@ -221,9 +213,9 @@ const SliderImpl = forwardRef<HTMLInputElement, SliderProps<number> | SliderProp
     /**
      * `inverted` only means something with two thumbs.
      *
-     * A single thumb has no centre to be symmetrical about, so an inverted track would be a bar filled
-     * from the middle to the thumb — which reads as "half the range" for a value that is not half.
-     * Falling back to `normal` is right and `readme` records why.
+     * A single thumb has no centre to be symmetrical about, so an inverted track would be a bar
+     * filled from the middle to the thumb — which reads as "half the range" for a value that is not
+     * half. So it falls back to `normal`; see `README.md`.
      */
     const bipolar = trackProp === "inverted" && thumbCount > 1;
     /*
@@ -236,8 +228,6 @@ const SliderImpl = forwardRef<HTMLInputElement, SliderProps<number> | SliderProp
     const ats = thumbs.map((thumb) => thumb.at);
     /*
      * The filled stretch. One thumb: from the track's start to the thumb. Two thumbs: between them.
-     * 0.4.0 before this fix filled a range from the start of the track to the far thumb, so a
-     * 25–75 range drew as 0–75.
      */
     const far = bipolar ? Math.max(...ats, 0.5) : Math.max(...ats, 0);
     const start = bipolar ? Math.min(midpoint, far) : thumbCount > 1 ? Math.min(...ats) : 0;
@@ -407,15 +397,12 @@ const SliderImpl = forwardRef<HTMLInputElement, SliderProps<number> | SliderProp
     /**
      * The value under the pointer, from the rail's own box.
      *
-     * The **rail**, not the root. The root also holds the header, the readout, the marks and the helper
-     * text, so it is 64px tall where the rail is 4px; measuring the root mapped a press on the visible
-     * line across a box sixteen times its height, which is what made a click land somewhere the user had
-     * not clicked.
+     * The **rail**, not the root. The root also holds the header, the readout, the marks and the
+     * helper text, so a press measured against it would land somewhere the user had not clicked.
      *
-     * `bottom - clientY` rather than `clientY - top` on the block axis, because a vertical slider's low
-     * end is at the **bottom**: the value grows upward, which is what `--uir-slider-at` and the drawn thumb
-     * both assume. Getting this backwards is why a vertical slider jumped between the two ends instead of
-     * tracking the pointer.
+     * `bottom - clientY` rather than `clientY - top` on the block axis, because a vertical slider's
+     * low end is at the **bottom**: the value grows upward, which is what `--uir-slider-at` and the
+     * drawn thumb both assume.
      */
     const valueFromPointer = (event: React.PointerEvent<HTMLElement>): number | null => {
       const box = railRef.current?.getBoundingClientRect();
@@ -424,10 +411,10 @@ const SliderImpl = forwardRef<HTMLInputElement, SliderProps<number> | SliderProp
       const vertical = orientation === "vertical";
 
       /*
-       * Measured from the end the orientation implies: the inline start for a horizontal rail (its right end in RTL), and the
-       * **bottom** for a vertical one, because a vertical slider's minimum is at the bottom. Reading the
-       * block axis from the top is the obvious transcription and it transposes the two ends — which is why a
-       * vertical slider used to snap between its extremes instead of tracking the pointer.
+       * Measured from the end the orientation implies: the inline start for a horizontal rail (its
+       * right end in RTL), and the **bottom** for a vertical one, because a vertical slider's
+       * minimum is at the bottom. Reading the block axis from the top is the obvious transcription
+       * and it transposes the two ends.
        *
        * The mapping is `fractionFromPointer`: a pure function, tested as one. It has to be, because this
        * environment cannot deliver a pointer gesture to a component at all — `jsdom` has no
@@ -441,9 +428,9 @@ const SliderImpl = forwardRef<HTMLInputElement, SliderProps<number> | SliderProp
 
       const fraction = fractionFromPointer(
         /*
-         * `thumb: 0`: the stylesheet centres each thumb on `at * 100%` of the full rail, so the value
-         * maps across the whole length. Passing the thumb's size inset the mapping by half a thumb at
-         * each end, and a press landed a few percent away from where the thumb was then drawn.
+         * `thumb: 0`: the stylesheet centres each thumb on `at * 100%` of the full rail, so the
+         * value maps across the whole length. The thumb's size would inset the mapping by half a
+         * thumb at each end, and a press would land a few percent away from the drawn thumb.
          */
         { length: vertical ? box.height : box.width, thumb: 0 },
         position
@@ -455,11 +442,10 @@ const SliderImpl = forwardRef<HTMLInputElement, SliderProps<number> | SliderProp
     /**
      * The thumb a gesture should move: the one nearest the pointer.
      *
-     * This is the whole reason the pointer is handled here rather than by the native inputs. A range
-     * slider draws two full-length `<input type="range">` elements over one rail, so exactly one of them
-     * is on top and receives every pointer event — whichever is later in the DOM. The result was that
-     * pressing the **left** thumb moved the **right** one, on every click and every drag, because the
-     * right input was the only one the pointer ever reached.
+     * This is the whole reason the pointer is handled here rather than by the native inputs. A
+     * range slider draws two full-length `<input type="range">` elements over one rail, so exactly
+     * one of them is on top and receives every pointer event — whichever is later in the DOM.
+     * Pressing the **left** thumb would move the **right** one.
      *
      * Narrowing the inputs would not fix it either: a native input maps its own value across its own
      * width, so giving each thumb half the rail would also halve the value range it could represent, and
@@ -499,10 +485,8 @@ const SliderImpl = forwardRef<HTMLInputElement, SliderProps<number> | SliderProp
        * `isPrimary === false`, not `!isPrimary`.
        *
        * The point is to ignore the *second* finger of a two-finger gesture. Treating a missing
-       * `isPrimary` as "not primary" quietly disables the control outright in any environment that does not
-       * populate the property — which is not hypothetical: it is exactly what happened under jsdom, where
-       * `PointerEvent` drops it from the init dictionary, so every press was ignored and the suite passed
-       * because it had no pointer tests at all. Unknown is not false.
+       * `isPrimary` as "not primary" quietly disables the control outright in any environment that
+       * does not populate the property, such as jsdom. Unknown is not false.
        */
       if (event.isPrimary === false) return;
       if (event.button !== 0 && event.pointerType === "mouse") return;
@@ -675,16 +659,12 @@ const SliderImpl = forwardRef<HTMLInputElement, SliderProps<number> | SliderProp
           ))}
 
           {/*
-          The real controls: transparent, `pointer-events: none`, and full length.
-          *
-          * `pointer-events: none` because the rail above is the pointer target and a gesture has to
-          * reach the *nearest* thumb. Two full-length inputs over one rail cannot do that — one is on
-          * top and takes every event, so pressing one thumb moved the other. See `nearestThumb`.
-          *
-          * Still focusable, still the platform's keyboard, still a real form control, and still what
-          * `aria-valuenow` reads. The value is written through `move`, so the drawn thumb and the
-          * announced value cannot disagree — which is the property the native pointer maths used to
-          * provide, and the reason it had to be given up deliberately rather than by accident.
+          The real controls: transparent, full length, and `pointer-events: none`, because a gesture
+          has to reach the *nearest* thumb. See `nearestThumb`.
+
+          Still focusable, still the platform's keyboard, still a real form control, and still what
+          `aria-valuenow` reads. The value is written through `move`, so the drawn thumb and the
+          announced value cannot disagree.
           */}
           <div className={cx("uir-slider__inputs", classNames?.["inputs"])}>
             {thumbs.map((thumb, index) => (

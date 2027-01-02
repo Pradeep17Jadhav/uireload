@@ -34,15 +34,8 @@
 
     align-items: center;
     /*
-     * The box is the token, not the content.
-     *
-     * This was the reason "even `lg` is too small": `--uir-avatar-size` sized the *font* and nothing
-     * else, and the root is an `inline-flex` that shrink-wrapped to its initials. An avatar was
-     * therefore exactly as wide as two letters — 11px at `sm`, 19px at `lg` — and the ladder did
-     * nothing except make the letters bigger inside a box that followed them.
-     *
-     * A fixed `inline-size` / `block-size` also makes the ladder meaningful for an avatar with a
-     * one-letter initial or a long two-letter one, and keeps a row of avatars on one baseline when
+     * The box is the token, not the content: a root that shrinks to its initials would be as wide
+     * as two letters at every size. A fixed box also keeps a row of avatars on one baseline when
      * their labels differ.
      */
     block-size: var(--uir-avatar-size);
@@ -81,15 +74,8 @@
 
   .uir-avatar[data-size="xl"] {
     /*
-     * 4rem — 64px, and about 1.45x `lg`.
-     *
-     * This was 8rem, and 128px is a nearly threefold jump from `lg`'s 44px: large enough that an `xl`
-     * avatar beside an `lg` one stopped reading as the same component at two sizes and started reading
-     * as a portrait and an icon. 64px keeps the step clearly visible while staying in the range where a
-     * row of avatars still reads as a set, and it matches the largest avatar most design systems ship.
-     *
-     * The step is deliberately close to `md`'s 1.5x over `sm`, so the top of the ladder has the same
-     * rhythm as the middle of it.
+     * 4rem: 64px, about 1.45 times `lg`. Clearly a step up, and still in the range where a row of
+     * avatars reads as a set.
      */
     --uir-avatar-size: var(--uir-space-64);
   }
@@ -98,21 +84,6 @@
     border-radius: var(--uir-radius);
   }
 
-  /*
-   * Text inside the circle.
-   *
-   * Initial-bearing type sizes run larger than the surrounding prose at the same `font-size`, so the
-   * initials are scaled down. A capital "A" at 1rem inside a 24px circle is a letter, not an avatar.
-   *
-   * The ratio is 0.32, not the 0.4 this used to use, and 0.4 was visibly too large: two capitals at
-   * 0.4em are about 1.2em wide, so they needed a circle at least 1.2em across to clear the edge, and
-   * the ratio was quietly producing initials that touched the border at every size. 0.32 gives two
-   * capitals about 0.96em of width in a 1em circle, which leaves a visible ring of fill on each side
-   * and scales to the top of the ladder without the letters growing into the edge.
-   *
-   * `line-height: 1` as well, so the line box cannot be taller than the circle and push the glyphs
-   * off the centre.
-   */
   .uir-avatar[data-variant="square"] {
     border-radius: 0;
   }
@@ -124,6 +95,10 @@
     border-radius: inherit;
     display: flex;
     font-family: var(--uir-font-family);
+    /*
+     * Two capitals are then about as wide as the circle less a visible ring of fill on each side, at
+     * every size. At 0.4 they touch the edge.
+     */
     font-size: calc(var(--uir-avatar-size) * 0.32);
     font-weight: var(--uir-control-font-weight);
     inline-size: 100%;
@@ -228,7 +203,6 @@
     --uir-avatar-fill: var(--uir-neutral-wash);
     --uir-avatar-text: var(--uir-neutral-on-wash);
     --uir-avatar-border: transparent;
-    /* Read by `:hover` below, and previously declared nowhere — so hover did nothing at all. */
     --uir-avatar-hover: var(--uir-neutral-wash-active);
     --uir-avatar-badge-fill: var(--uir-success);
     --uir-avatar-badge-text: var(--uir-success-contrast);
