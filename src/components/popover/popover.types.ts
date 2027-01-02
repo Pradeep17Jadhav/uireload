@@ -30,11 +30,10 @@ export type PopoverPlacement = "top" | "bottom" | "start" | "end";
  * `PopoverHorizontalAlign` (`.../types/PopoverVerticalAlign.d.ts`,
  * `.../types/PopoverHorizontalAlign.d.ts`), each of which offers `Center`, `Start`, `End`
  * and `Stretch`. That is two props where one suffices, and the cross axis is already
- * determined by the placement, so the useful values here are `center` and `stretch`.
+ * determined by the placement, so the most-used values here are `center` and `stretch`.
  *
- * `start` and `end` are rejected: the cross axis is implied by the placement, so
- * `placement="bottom" align="end"` is the same request as `placement="bottom"`, and
- * accepting both would let them disagree.
+ * `start` and `end` are accepted too: they line the surface up with the start or end edge of
+ * the anchor, mirrored in RTL. A field's popup (a calendar under a date field) is the usual use.
  */
 export type PopoverAlign = "center" | "stretch" | "start" | "end";
 
